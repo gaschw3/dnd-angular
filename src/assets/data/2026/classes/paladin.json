@@ -842,8 +842,8 @@
       "classSource": "PHB'24",
       "level": 2,
       "entries": [
-        "You gain a <a href='./other-features/FS/archery'>Fighting Style feat</a> of your choice. Instead of choosing one of those feats, you can choose the option below.",
-        "<a href='./other-features/FS/blessed-warrior'>Blessed Warrior</a>"
+        "You gain a {@other-features archery?type=FS|Fighting Style feat} of your choice. Instead of choosing one of those feats, you can choose the option below.",
+        "{@other-features blessed-warrior?type=FS|Blessed Warrior}"
       ]
     },
     {

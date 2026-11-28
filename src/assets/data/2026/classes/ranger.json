@@ -80,7 +80,7 @@
       },
       "startingEquipment": {
         "entries": [
-          "{@i Choose A or B:} (A) {@item Studded Leather Armor}, {@item Scimitar}, {@item Shortsword}, {@item Longbow}, {@item Arrows (20)|20 Arrows}, {@item Quiver}, {@item Druidic Focus} ({@item sprig of mistletoe}), {@item Explorer's Pack}, and 7 GP; or (B) 150 GP"
+          "{@i Choose A or B:} (A) {@item Studded Leather Armor}, {@item Scimitar}, {@item Shortsword}, {@item Longbow}, {@item Arrow|20 Arrows}, {@item Quiver}, {@item Druidic Focus} ({@item sprig of mistletoe}), {@item Explorer's Pack}, and 7 GP; or (B) 150 GP"
         ],
         "defaultData": [
           {
@@ -796,8 +796,8 @@
       "classSource": "PHB'24",
       "level": 2,
       "entries": [
-        "You gain a <a href='./other-features/FS/archery'>Fighting Style feat</a> of your choice. Instead of choosing one of those feats, you can choose the option below.",
-        "<a href='./other-features/FS/druidic-warrior'>Druidic Warrior</a>"
+        "You gain a {@other-features archery?type=FS|Fighting Style feat} of your choice. Instead of choosing one of those feats, you can choose the option below.",
+        "{@other-features druidic-warrior?type=FS|Druidic Warrior}"
       ]
     },
     {

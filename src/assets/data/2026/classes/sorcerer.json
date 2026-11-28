@@ -1205,7 +1205,7 @@
       "classSource": "PHB'24",
       "level": 2,
       "entries": [
-        "Because your magic flows from within, you can alter your spells to suit your needs; you gain two Metamagic options of your choice from \"<a href='./other-features/MM/careful-spell'>Metamagic Options</a>\" later in this class's description. You use the chosen options to temporarily modify spells you cast. To use an option, you must spend the number of Sorcery Points that it costs.",
+        "Because your magic flows from within, you can alter your spells to suit your needs; you gain two Metamagic options of your choice from \"{@other-features careful-spell?type=MM|Metamagic Options}\" later in this class's description. You use the chosen options to temporarily modify spells you cast. To use an option, you must spend the number of Sorcery Points that it costs.",
         "You can use only one Metamagic option on a spell when you cast it unless otherwise noted in one of those options.",
         "Whenever you gain a Sorcerer level, you can replace one of your Metamagic options with one you don't know. You gain two more options at Sorcerer level 10 and two more at Sorcerer level 17."
       ]
@@ -1219,7 +1219,7 @@
       "level": 2,
       "entries": [
         "The following options are available to your Metamagic feature. The options are presented in alphabetical order.",
-        "See <a href='./other-features/MM/careful-spell'>Metamagic</a> for the available options."
+        "See {@other-features careful-spell?type=MM|Metamagic} for the available options."
       ]
     },
     {
@@ -1275,7 +1275,7 @@
       "level": 7,
       "entries": [
         "If you have no uses of Innate Sorcery left, you can use it if you spend 2 Sorcery Points when you take the {@rule Bonus Action} to activate it.",
-        "In addition, while your Innate Sorcery feature is active, you can use up to two of your <a href='./other-features/MM/careful-spell'>Metamagic options</a> on each spell you cast."
+        "In addition, while your Innate Sorcery feature is active, you can use up to two of your {@other-features careful-spell?type=MM|Metamagic options} on each spell you cast."
       ]
     },
     {
@@ -1297,7 +1297,7 @@
       "classSource": "PHB'24",
       "level": 10,
       "entries": [
-        "Because your magic flows from within you, you can alter your spells to suit your needs; you gain two Metamagic options of your choice from the \"<a href='./other-features/MM/careful-spell'>Metamagic Options</a>\" section later in this class's description.",
+        "Because your magic flows from within you, you can alter your spells to suit your needs; you gain two Metamagic options of your choice from the \"{@other-features careful-spell?type=MM|Metamagic Options}\" section later in this class's description.",
         "You can use only one Metamagic option on a spell when you cast it, unless otherwise noted in one of those options.",
         "Whenever you gain a Sorcerer level, you can replace one of your Metamagic options with one you don't know."
       ]
@@ -1343,7 +1343,7 @@
       "classSource": "PHB'24",
       "level": 17,
       "entries": [
-        "Because your magic flows from within you, you can alter your spells to suit your needs; you gain two Metamagic options of your choice from the \"<a href='./other-features/MM/careful-spell'>Metamagic Options</a>\" section later in this class's description.",
+        "Because your magic flows from within you, you can alter your spells to suit your needs; you gain two Metamagic options of your choice from the \"{@other-features careful-spell?type=MM|Metamagic Options}\" section later in this class's description.",
         "You can use only one Metamagic option on a spell when you cast it, unless otherwise noted in one of those options.",
         "Whenever you gain a Sorcerer level, you can replace one of your Metamagic options with one you don't know."
       ]

@@ -133,7 +133,7 @@
       "classTableGroups": [
         {
           "colLabels": [
-            "<a href='./other-features/EI/agonizing-blast'>Invocations</a>",
+            "{@other-features agonizing-blast?type=EI|Invocations}",
             "Cantrips",
             "Prepared Spells",
             "Spell Slots",
@@ -828,7 +828,7 @@
       "classSource": "PHB'24",
       "level": 1,
       "entries": [
-        "You have unearthed Eldritch Invocations, pieces of forbidden knowledge that imbue you with an abiding magical ability or other lessons. You gain one invocation of your choice, such as Pact of the Tome. Invocations are described in the \"<a href='./other-features/EI/agonizing-blast'>Eldritch Invocation Options</a>\" section later in this class's description.",
+        "You have unearthed Eldritch Invocations, pieces of forbidden knowledge that imbue you with an abiding magical ability or other lessons. You gain one invocation of your choice, such as Pact of the Tome. Invocations are described in the \"{@other-features agonizing-blast?type=EI|Eldritch Invocation Options}\" section later in this class's description.",
         {
           "type": "entries",
           "name": "Prerequisites",
@@ -913,7 +913,7 @@
       "level": 1,
       "entries": [
         "Eldritch Invocation options appear in alphabetical order.",
-        "See <a href='./other-features/EI/agonizing-blast'>Eldritch Invocations</a> for the available options."
+        "See {@other-features agonizing-blast?type=EI|Eldritch Invocations} for the available options."
       ]
     },
     {

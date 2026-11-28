@@ -5632,7 +5632,7 @@
 				{
 					"ac": 18,
 					"from": [
-						"{@items plate armor|plate}"
+						"{@items plate}"
 					]
 				}
 			],
@@ -7265,7 +7265,7 @@
 				{
 					"ac": 17,
 					"from": [
-						"{@items half plate armor|half plate}"
+						"{@items half plate}"
 					]
 				}
 			],
@@ -15050,7 +15050,7 @@
 				{
 					"ac": 17,
 					"from": [
-						"{@items half plate armor|half plate}"
+						"{@items half plate}"
 					]
 				}
 			],
@@ -15190,7 +15190,7 @@
 				{
 					"ac": 17,
 					"from": [
-						"{@items half plate armor|half plate}"
+						"{@items half plate}"
 					]
 				}
 			],
@@ -18679,7 +18679,7 @@
 				{
 					"ac": 18,
 					"from": [
-						"{@items plate armor|plate}"
+						"{@items plate}"
 					]
 				}
 			],
@@ -23653,7 +23653,7 @@
 				{
 					"ac": 18,
 					"from": [
-						"{@items plate armor|plate}"
+						"{@items plate}"
 					]
 				}
 			],
@@ -30466,7 +30466,7 @@
 				{
 					"ac": 18,
 					"from": [
-						"{@items plate armor|plate}"
+						"{@items plate}"
 					]
 				}
 			],
@@ -40716,7 +40716,7 @@
 				{
 					"ac": 20,
 					"from": [
-						"{@items plate armor|plate}",
+						"{@items plate}",
 						"{@items shield}"
 					]
 				}
@@ -45950,7 +45950,7 @@
 				{
 					"ac": 17,
 					"from": [
-						"{@items half plate armor|half plate}"
+						"{@items half plate}"
 					]
 				}
 			],
@@ -48819,7 +48819,7 @@
 				{
 					"ac": 20,
 					"from": [
-						"{@items plate armor}",
+						"{@items plate|plate armor}",
 						"{@items shield}"
 					]
 				}
@@ -48975,7 +48975,7 @@
 				{
 					"ac": 18,
 					"from": [
-						"{@items plate armor}"
+						"{@items plate|plate armor}"
 					]
 				}
 			],
@@ -50038,7 +50038,7 @@
 				{
 					"ac": 18,
 					"from": [
-						"{@items plate armor|plate}"
+						"{@items plate}"
 					]
 				}
 			],
@@ -53219,7 +53219,7 @@
 				{
 					"name": "Special Equipment",
 					"entries": [
-						"In addition to her magic armor and weapons, Ezmerelda has two {@items potion of greater healing|potions of greater healing}, six {@items holy water (flask)|flasks of holy water}, and three wooden stakes."
+						"In addition to her magic armor and weapons, Ezmerelda has two {@items potion of greater healing|potions of greater healing}, six {@items holy water|flasks of holy water}, and three wooden stakes."
 					]
 				}
 			],
@@ -55250,7 +55250,7 @@
 				{
 					"ac": 18,
 					"from": [
-						"{@items plate armor|plate}"
+						"{@items plate}"
 					]
 				}
 			],
@@ -55525,7 +55525,7 @@
 				{
 					"ac": 21,
 					"from": [
-						"{@items plate armor|plate}",
+						"{@items plate}",
 						"{@items shield|Dual Shields}"
 					]
 				}
@@ -66650,7 +66650,7 @@
 				{
 					"ac": 18,
 					"from": [
-						"{@items plate armor|plate}"
+						"{@items plate}"
 					]
 				}
 			],
@@ -66771,7 +66771,7 @@
 				{
 					"ac": 17,
 					"from": [
-						"{@items half plate armor|half plate}"
+						"{@items half plate}"
 					]
 				}
 			],
@@ -67234,7 +67234,7 @@
 				{
 					"ac": 17,
 					"from": [
-						"{@items half plate armor|half plate}"
+						"{@items half plate}"
 					]
 				}
 			],
@@ -67385,7 +67385,7 @@
 				{
 					"ac": 18,
 					"from": [
-						"{@items plate armor|plate}"
+						"{@items plate}"
 					]
 				}
 			],
@@ -67778,7 +67778,7 @@
 				{
 					"ac": 18,
 					"from": [
-						"{@items plate armor|plate}"
+						"{@items plate}"
 					]
 				}
 			],
@@ -88845,14 +88845,14 @@
 								{
 									"name": "1: Acid",
 									"entries": [
-										"The kobold hurls a {@items acid (vial)|flask of acid}. {@atk rw} {@hit 4} to hit, range 5/20 ft., one target. {@h}7 ({@damage 2d6}) acid damage."
+										"The kobold hurls a {@items acid|flask of acid}. {@atk rw} {@hit 4} to hit, range 5/20 ft., one target. {@h}7 ({@damage 2d6}) acid damage."
 									],
 									"type": "item"
 								},
 								{
 									"name": "2: Alchemist's Fire",
 									"entries": [
-										"The kobold throws a {@items Alchemist's Fire (flask)|flask of alchemist's fire}. {@atk rw} {@hit 4} to hit, range 5/20 ft., one target. {@h}2 ({@damage 1d4}) fire damage at the start of each of the target's turns. The target can end this damage by using its action to make a DC 10 Dexterity check to extinguish the flames."
+										"The kobold throws a {@items Alchemist's Fire|flask of alchemist's fire}. {@atk rw} {@hit 4} to hit, range 5/20 ft., one target. {@h}2 ({@damage 1d4}) fire damage at the start of each of the target's turns. The target can end this damage by using its action to make a DC 10 Dexterity check to extinguish the flames."
 									],
 									"type": "item"
 								},
@@ -95678,7 +95678,7 @@
 				{
 					"ac": 18,
 					"from": [
-						"{@items plate armor|plate}"
+						"{@items plate}"
 					]
 				}
 			],
@@ -105401,7 +105401,7 @@
 				{
 					"ac": 20,
 					"from": [
-						"{@items plate armor}",
+						"{@items plate|plate armor}",
 						"{@items shield}"
 					]
 				}
@@ -113767,7 +113767,7 @@
 				{
 					"ac": 17,
 					"from": [
-						"{@items half plate armor|half plate}"
+						"{@items half plate}"
 					]
 				}
 			],
@@ -132133,7 +132133,7 @@
 				{
 					"ac": 18,
 					"from": [
-						"{@items plate armor|plate}"
+						"{@items plate}"
 					]
 				}
 			],
@@ -152799,7 +152799,7 @@
 				{
 					"ac": 17,
 					"from": [
-						"{@items half plate armor|half plate}"
+						"{@items half plate}"
 					]
 				}
 			],
@@ -153959,7 +153959,7 @@
 				{
 					"ac": 18,
 					"from": [
-						"{@items plate armor|plate}"
+						"{@items plate}"
 					]
 				}
 			],
@@ -154738,7 +154738,7 @@
 				{
 					"ac": 18,
 					"from": [
-						"{@items plate armor|plate}"
+						"{@items plate}"
 					]
 				}
 			],
@@ -155201,7 +155201,7 @@
 				{
 					"ac": 18,
 					"from": [
-						"{@items plate armor|plate}"
+						"{@items plate}"
 					]
 				}
 			],

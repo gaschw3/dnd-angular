@@ -4593,7 +4593,7 @@
                 "type": "entries",
                 "name": "Eldritch Invocation",
                 "entries": [
-                    "You learn one <a href='./other-features/EI/armor-of-shadows'>Eldritch Invocation</a> from the following options: Armor of Shadows, Devil's Sight, Eldritch Sight, Eyes of the Rune Keeper, Fiendish Vigor, Mask of Many Faces, Misty Visions, Nature's Speech, or Otherworldly Leap.",
+                    "You learn one {@other-features armor-of-shadows?type=EI|Eldritch Invocation} from the following options: Armor of Shadows, Devil's Sight, Eldritch Sight, Eyes of the Rune Keeper, Fiendish Vigor, Mask of Many Faces, Misty Visions, Nature's Speech, or Otherworldly Leap.",
                     "Intelligence, Wisdom, or Charisma is your spellcasting ability for any spell granted by the invocation (choose when you select this feat)."
                 ]
             },
@@ -4629,7 +4629,7 @@
                 "type": "entries",
                 "name": "Fighting Style",
                 "entries": [
-                    "You learn one <a href='./other-features/FS/archery'>Fighting Style</a> option of your choice from the Fighter class. If you already have a style, the one you choose must be different."
+                    "You learn one {@other-features archery?type=FS|Fighting Style} option of your choice from the Fighter class. If you already have a style, the one you choose must be different."
                 ]
             },
             {
@@ -4702,7 +4702,7 @@
                 "type": "entries",
                 "name": "Metamagic Options",
                 "entries": [
-                    "You learn two <a href='./other-features/MM/careful-spell'>Metamagic</a> options of your choice from the Sorcerer class. You can use only one Metamagic option on a spell when you cast it, unless the option says otherwise. Whenever you reach a level that grants the Ability Score Improvement feature, you can replace one of these Metamagic options with another one from the Sorcerer class."
+                    "You learn two {@other-features careful-spell?type=MM|Metamagic} options of your choice from the Sorcerer class. You can use only one Metamagic option on a spell when you cast it, unless the option says otherwise. Whenever you reach a level that grants the Ability Score Improvement feature, you can replace one of these Metamagic options with another one from the Sorcerer class."
                 ]
             },
             {
