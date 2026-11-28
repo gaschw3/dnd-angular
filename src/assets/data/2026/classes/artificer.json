@@ -734,7 +734,7 @@
           "type": "list",
           "style": "list-hang",
           "items": [
-            "{@item Ball Bearings}",
+            "{@item Ball Bearing|Ball Bearings}",
             "{@item Basket}",
             "{@item Bedroll}",
             "{@item Bell}",
@@ -1910,7 +1910,7 @@
           "type": "entries",
           "name": "Wand Crafting",
           "entries": [
-            "When you craft a magic {@item Wand}, the amount of time required to craft it is halved."
+            "When you craft a magic {@item Arcane Focus, Wand|Wand}, the amount of time required to craft it is halved."
           ]
         }
       ]
@@ -1989,7 +1989,7 @@
       "level": 5,
       "header": 2,
       "entries": [
-        "When you finish a {@rule Long Rest}, you can use {@item Woodcarver's Tools} to carve special sigils into a {@item Rod}, {@item Staff}, {@item Wand}, or Martial Ranged weapon and thereby turn it into your Arcane Firearm. The sigils disappear from the object if you later carve them on a different item. The sigils otherwise last indefinitely.",
+        "When you finish a {@rule Long Rest}, you can use {@item Woodcarver's Tools} to carve special sigils into a {@item Arcane Focus, Rod|Rod}, {@item Arcane Focus, Staff|Staff}, {@item Arcane Focus, Wand|Wand}, or Martial Ranged weapon and thereby turn it into your Arcane Firearm. The sigils disappear from the object if you later carve them on a different item. The sigils otherwise last indefinitely.",
         "You can use your Arcane Firearm as a {@rule Spellcasting Focus} for your Artificer spells. When you cast an Artificer spell through the firearm, roll {@damage 1d8}, and you gain a bonus to one of the spell's damage rolls equal to the number rolled."
       ]
     },

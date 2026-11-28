@@ -82,7 +82,6 @@
 		},
 		{
 			"name": "Aarakocra",
-			"id": "aarakocra",
 			"source": "MM",
 			"page": 12,
 			"otherSources": [
@@ -812,7 +811,6 @@
 		},
 		{
 			"name": "Abhorrent Overlord",
-			"id": "abhorrent-overlord",
 			"source": "MOT",
 			"page": 219,
 			"size": "L",
@@ -958,7 +956,6 @@
 		},
 		{
 			"name": "Abjurer",
-			"id": "abjurer",
 			"source": "VGM",
 			"page": 209,
 			"size": "M",
@@ -1262,7 +1259,6 @@
 		},
 		{
 			"name": "Aboleth",
-			"id": "aboleth",
 			"source": "MM",
 			"page": 13,
 			"srd": true,
@@ -1572,7 +1568,6 @@
 		},
 		{
 			"name": "Abominable Yeti",
-			"id": "abominable-yeti",
 			"source": "MM",
 			"page": 306,
 			"otherSources": [
@@ -1714,7 +1709,6 @@
 		},
 		{
 			"name": "Abyssal Wretch",
-			"id": "abyssal-wretch",
 			"source": "MTF",
 			"page": 136,
 			"otherSources": [
@@ -2093,7 +2087,6 @@
 		},
 		{
 			"name": "Acolyte",
-			"id": "acolyte",
 			"source": "MM",
 			"page": 342,
 			"srd": true,
@@ -2226,7 +2219,6 @@
 		},
 		{
 			"name": "Adult Black Dragon",
-			"id": "adult-black-dragon",
 			"group": "Chromatic Dragon",
 			"source": "MM",
 			"page": 88,
@@ -2421,7 +2413,6 @@
 		},
 		{
 			"name": "Adult Blue Dracolich",
-			"id": "adult-blue-dracolich",
 			"source": "MM",
 			"page": 84,
 			"otherSources": [
@@ -2617,7 +2608,6 @@
 		},
 		{
 			"name": "Adult Blue Dragon",
-			"id": "adult-blue-dragon",
 			"group": "Chromatic Dragon",
 			"source": "MM",
 			"page": 91,
@@ -2806,7 +2796,6 @@
 		},
 		{
 			"name": "Adult Brass Dragon",
-			"id": "adult-brass-dragon",
 			"group": "Metallic Dragon",
 			"source": "MM",
 			"page": 105,
@@ -3005,7 +2994,6 @@
 		},
 		{
 			"name": "Adult Bronze Dragon",
-			"id": "adult-bronze-dragon",
 			"group": "Metallic Dragon",
 			"source": "MM",
 			"page": 108,
@@ -3227,7 +3215,6 @@
 		},
 		{
 			"name": "Adult Copper Dragon",
-			"id": "adult-copper-dragon",
 			"group": "Metallic Dragon",
 			"source": "MM",
 			"page": 112,
@@ -3420,7 +3407,6 @@
 		},
 		{
 			"name": "Adult Gold Dragon",
-			"id": "adult-gold-dragon",
 			"group": "Metallic Dragon",
 			"source": "MM",
 			"page": 114,
@@ -3632,7 +3618,6 @@
 		},
 		{
 			"name": "Adult Green Dragon",
-			"id": "adult-green-dragon",
 			"group": "Chromatic Dragon",
 			"source": "MM",
 			"page": 94,
@@ -4296,7 +4281,6 @@
 		},
 		{
 			"name": "Adult Red Dragon",
-			"id": "adult-red-dragon",
 			"group": "Chromatic Dragon",
 			"source": "MM",
 			"page": 98,
@@ -4490,7 +4474,6 @@
 		},
 		{
 			"name": "Adult Silver Dragon",
-			"id": "adult-silver-dragon",
 			"group": "Metallic Dragon",
 			"source": "MM",
 			"page": 117,
@@ -4860,7 +4843,6 @@
 		},
 		{
 			"name": "Adult White Dragon",
-			"id": "adult-white-dragon",
 			"group": "Chromatic Dragon",
 			"source": "MM",
 			"page": 101,
@@ -5061,7 +5043,6 @@
 		},
 		{
 			"name": "Aeorian Absorber",
-			"id": "aeorian-absorber",
 			"source": "EGW",
 			"page": 283,
 			"size": "L",
@@ -5192,7 +5173,6 @@
 		},
 		{
 			"name": "Aeorian Nullifier",
-			"id": "aeorian-nullifier",
 			"source": "EGW",
 			"page": 283,
 			"size": "L",
@@ -5338,7 +5318,6 @@
 		},
 		{
 			"name": "Aeorian Reverser",
-			"id": "aeorian-reverser",
 			"source": "EGW",
 			"page": 284,
 			"size": "L",
@@ -5453,7 +5432,6 @@
 		},
 		{
 			"name": "Air Elemental",
-			"id": "air-elemental",
 			"source": "MM",
 			"page": 124,
 			"srd": true,
@@ -5632,7 +5610,7 @@
 				{
 					"ac": 18,
 					"from": [
-						"{@items plate}"
+						"{@items plate armor|plate}"
 					]
 				}
 			],
@@ -5724,7 +5702,6 @@
 		},
 		{
 			"name": "Akroan Hoplite",
-			"id": "akroan-hoplite",
 			"source": "MOT",
 			"page": 228,
 			"size": "M",
@@ -6630,7 +6607,6 @@
 		},
 		{
 			"name": "Allosaurus",
-			"id": "allosaurus",
 			"group": "Dinosaurs",
 			"source": "MM",
 			"page": 79,
@@ -6796,7 +6772,6 @@
 		},
 		{
 			"name": "Alseid",
-			"id": "alseid",
 			"group": "Nymph",
 			"source": "MOT",
 			"page": 235,
@@ -7265,7 +7240,7 @@
 				{
 					"ac": 17,
 					"from": [
-						"{@items half plate}"
+						"{@items half plate armor|half plate}"
 					]
 				}
 			],
@@ -7889,7 +7864,6 @@
 		},
 		{
 			"name": "Ambush Drake",
-			"id": "ambush-drake",
 			"source": "HotDQ",
 			"page": 88,
 			"size": "M",
@@ -8189,7 +8163,6 @@
 		},
 		{
 			"name": "Amphisbaena",
-			"id": "amphisbaena",
 			"source": "GoS",
 			"page": 230,
 			"otherSources": [
@@ -8273,7 +8246,6 @@
 		},
 		{
 			"name": "Anarch",
-			"id": "anarch",
 			"source": "GGR",
 			"page": 239,
 			"size": "M",
@@ -8359,7 +8331,6 @@
 		},
 		{
 			"name": "Ancient Black Dragon",
-			"id": "ancient-black-dragon",
 			"group": "Chromatic Dragon",
 			"source": "MM",
 			"page": 87,
@@ -8540,7 +8511,6 @@
 		},
 		{
 			"name": "Ancient Blue Dragon",
-			"id": "ancient-blue-dragon",
 			"group": "Chromatic Dragon",
 			"source": "MM",
 			"page": 90,
@@ -8725,7 +8695,6 @@
 		},
 		{
 			"name": "Ancient Brass Dragon",
-			"id": "ancient-brass-dragon",
 			"group": "Metallic Dragon",
 			"source": "MM",
 			"page": 104,
@@ -8926,7 +8895,6 @@
 		},
 		{
 			"name": "Ancient Bronze Dragon",
-			"id": "ancient-bronze-dragon",
 			"group": "Metallic Dragon",
 			"source": "MM",
 			"page": 107,
@@ -9136,7 +9104,6 @@
 		},
 		{
 			"name": "Ancient Copper Dragon",
-			"id": "ancient-copper-dragon",
 			"group": "Metallic Dragon",
 			"source": "MM",
 			"page": 110,
@@ -9336,7 +9303,6 @@
 		},
 		{
 			"name": "Ancient Gold Dragon",
-			"id": "ancient-gold-dragon",
 			"group": "Metallic Dragon",
 			"source": "MM",
 			"page": 113,
@@ -9540,7 +9506,6 @@
 		},
 		{
 			"name": "Ancient Green Dragon",
-			"id": "ancient-green-dragon",
 			"group": "Chromatic Dragon",
 			"source": "MM",
 			"page": 93,
@@ -9908,7 +9873,6 @@
 		},
 		{
 			"name": "Ancient Red Dragon",
-			"id": "ancient-red-dragon",
 			"group": "Chromatic Dragon",
 			"source": "MM",
 			"page": 97,
@@ -10096,7 +10060,6 @@
 		},
 		{
 			"name": "Ancient Silver Dragon",
-			"id": "ancient-silver-dragon",
 			"group": "Metallic Dragon",
 			"source": "MM",
 			"page": 116,
@@ -10459,7 +10422,6 @@
 		},
 		{
 			"name": "Ancient White Dragon",
-			"id": "ancient-white-dragon",
 			"group": "Chromatic Dragon",
 			"source": "MM",
 			"page": 100,
@@ -10648,7 +10610,6 @@
 		},
 		{
 			"name": "Androsphinx",
-			"id": "androsphinx",
 			"source": "MM",
 			"page": 281,
 			"srd": true,
@@ -11013,7 +10974,6 @@
 		},
 		{
 			"name": "Animated Armor",
-			"id": "animated-armor",
 			"group": "Animated Objects",
 			"source": "MM",
 			"page": 19,
@@ -11257,7 +11217,6 @@
 		},
 		{
 			"name": "Animated Table",
-			"id": "animated-table",
 			"source": "TftYP",
 			"page": 230,
 			"size": "L",
@@ -11356,7 +11315,6 @@
 		},
 		{
 			"name": "Ankheg",
-			"id": "ankheg",
 			"source": "MM",
 			"page": 21,
 			"srd": true,
@@ -11456,7 +11414,6 @@
 		},
 		{
 			"name": "Ankylosaurus",
-			"id": "ankylosaurus",
 			"group": "Dinosaurs",
 			"source": "MM",
 			"page": 79,
@@ -11741,7 +11698,6 @@
 		},
 		{
 			"name": "Anvilwrought Raptor",
-			"id": "anvilwrought-raptor",
 			"source": "MOT",
 			"page": 209,
 			"size": "T",
@@ -11861,7 +11817,6 @@
 		},
 		{
 			"name": "Ape",
-			"id": "ape",
 			"source": "MM",
 			"page": 317,
 			"srd": true,
@@ -11948,7 +11903,6 @@
 		},
 		{
 			"name": "Aphemia",
-			"id": "aphemia",
 			"source": "MOT",
 			"page": 226,
 			"size": "M",
@@ -12183,7 +12137,6 @@
 		},
 		{
 			"name": "Apprentice Wizard",
-			"id": "apprentice-wizard",
 			"source": "VGM",
 			"page": 209,
 			"otherSources": [
@@ -12300,7 +12253,6 @@
 		},
 		{
 			"name": "Arasta",
-			"id": "arasta",
 			"isNamedCreature": true,
 			"source": "MOT",
 			"page": 248,
@@ -12511,7 +12463,6 @@
 		},
 		{
 			"name": "Arcanaloth",
-			"id": "arcanaloth",
 			"source": "MM",
 			"page": 313,
 			"otherSources": [
@@ -13036,7 +12987,6 @@
 		},
 		{
 			"name": "Archmage",
-			"id": "archmage",
 			"source": "MM",
 			"page": 342,
 			"srd": true,
@@ -13270,7 +13220,6 @@
 		},
 		{
 			"name": "Archon of Falling Stars",
-			"id": "archon-of-falling-stars",
 			"source": "MOT",
 			"page": 212,
 			"size": "M",
@@ -13283,7 +13232,7 @@
 				{
 					"ac": 18,
 					"from": [
-						"{@items plate|plate armor}"
+						"{@items plate armor}"
 					]
 				}
 			],
@@ -13437,7 +13386,6 @@
 		},
 		{
 			"name": "Archon of the Triumvirate",
-			"id": "archon-of-the-triumvirate",
 			"source": "GGR",
 			"page": 192,
 			"size": "M",
@@ -13450,7 +13398,7 @@
 				{
 					"ac": 18,
 					"from": [
-						"{@items plate|plate armor}"
+						"{@items plate armor}"
 					]
 				}
 			],
@@ -13589,7 +13537,6 @@
 		},
 		{
 			"name": "Arclight Phoenix",
-			"id": "arclight-phoenix",
 			"source": "GGR",
 			"page": 193,
 			"size": "M",
@@ -14242,7 +14189,6 @@
 		},
 		{
 			"name": "Ashen Rider",
-			"id": "ashen-rider",
 			"source": "MOT",
 			"page": 213,
 			"size": "M",
@@ -14255,7 +14201,7 @@
 				{
 					"ac": 18,
 					"from": [
-						"{@items plate|plate armor}"
+						"{@items plate armor}"
 					]
 				}
 			],
@@ -14407,7 +14353,6 @@
 		},
 		{
 			"name": "Assassin",
-			"id": "assassin",
 			"source": "MM",
 			"page": 343,
 			"srd": true,
@@ -14473,7 +14418,7 @@
 				{
 					"ac": 15,
 					"from": [
-						"{{@items plate|plate armor}"
+						"{@items plate armor}"
 					]
 				}
 			],
@@ -15050,7 +14995,7 @@
 				{
 					"ac": 17,
 					"from": [
-						"{@items half plate}"
+						"{@items half plate armor|half plate}"
 					]
 				}
 			],
@@ -15190,7 +15135,7 @@
 				{
 					"ac": 17,
 					"from": [
-						"{@items half plate}"
+						"{@items half plate armor|half plate}"
 					]
 				}
 			],
@@ -15716,7 +15661,6 @@
 		},
 		{
 			"name": "Aurelia",
-			"id": "aurelia",
 			"isNamedCreature": true,
 			"source": "GGR",
 			"page": 230,
@@ -17062,7 +17006,6 @@
 		},
 		{
 			"name": "Awakened Shrub",
-			"id": "awakened-shrub",
 			"source": "MM",
 			"page": 317,
 			"srd": true,
@@ -17152,7 +17095,6 @@
 		},
 		{
 			"name": "Awakened Tree",
-			"id": "awakened-tree",
 			"source": "MM",
 			"page": 317,
 			"srd": true,
@@ -17354,7 +17296,6 @@
 		},
 		{
 			"name": "Axe Beak",
-			"id": "axe-beak",
 			"source": "MM",
 			"page": 317,
 			"srd": true,
@@ -17859,7 +17800,6 @@
 		},
 		{
 			"name": "Azer",
-			"id": "azer",
 			"source": "MM",
 			"page": 22,
 			"srd": true,
@@ -18053,7 +17993,6 @@
 		},
 		{
 			"name": "Baba Lysaga",
-			"id": "baba-lysaga",
 			"group": "Hags",
 			"isNpc": true,
 			"source": "CoS",
@@ -18249,7 +18188,6 @@
 		},
 		{
 			"name": "Baba Lysaga's Creeping Hut",
-			"id": "baba-lysaga's creeping hut",
 			"isNpc": true,
 			"source": "CoS",
 			"page": 226,
@@ -18510,7 +18448,6 @@
 		},
 		{
 			"name": "Baboon",
-			"id": "baboon",
 			"source": "MM",
 			"page": 318,
 			"srd": true,
@@ -18583,7 +18520,6 @@
 		},
 		{
 			"name": "Badger",
-			"id": "badger",
 			"source": "MM",
 			"page": 318,
 			"srd": true,
@@ -18679,7 +18615,7 @@
 				{
 					"ac": 18,
 					"from": [
-						"{@items plate}"
+						"{@items plate armor|plate}"
 					]
 				}
 			],
@@ -19174,7 +19110,6 @@
 		},
 		{
 			"name": "Balor",
-			"id": "balor",
 			"source": "MM",
 			"page": 55,
 			"srd": true,
@@ -19489,7 +19424,6 @@
 		},
 		{
 			"name": "Bandit",
-			"id": "bandit",
 			"source": "MM",
 			"page": 343,
 			"srd": true,
@@ -19625,7 +19559,6 @@
 		},
 		{
 			"name": "Bandit Captain",
-			"id": "bandit-captain",
 			"source": "MM",
 			"page": 344,
 			"srd": true,
@@ -19688,7 +19621,7 @@
 				{
 					"ac": 15,
 					"from": [
-						"{{@items plate|plate armor}"
+						"{@items plate armor}"
 					]
 				}
 			],
@@ -19784,7 +19717,6 @@
 		},
 		{
 			"name": "Banshee",
-			"id": "banshee",
 			"source": "MM",
 			"page": 23,
 			"otherSources": [
@@ -20145,7 +20077,6 @@
 		},
 		{
 			"name": "Barbed Devil",
-			"id": "barbed-devil",
 			"source": "MM",
 			"page": 70,
 			"srd": true,
@@ -20643,7 +20574,6 @@
 		},
 		{
 			"name": "Barlgura",
-			"id": "barlgura",
 			"source": "MM",
 			"page": 56,
 			"otherSources": [
@@ -20823,7 +20753,6 @@
 		},
 		{
 			"name": "Basilisk",
-			"id": "basilisk",
 			"source": "MM",
 			"page": 24,
 			"srd": true,
@@ -20920,7 +20849,6 @@
 		},
 		{
 			"name": "Bat",
-			"id": "bat",
 			"source": "MM",
 			"page": 318,
 			"srd": true,
@@ -21008,7 +20936,6 @@
 		},
 		{
 			"name": "Battleforce Angel",
-			"id": "battleforce-angel",
 			"source": "GGR",
 			"page": 189,
 			"size": "M",
@@ -21021,7 +20948,7 @@
 				{
 					"ac": 18,
 					"from": [
-						"{@items plate|plate armor}"
+						"{@items plate armor}"
 					]
 				}
 			],
@@ -21241,7 +21168,6 @@
 		},
 		{
 			"name": "Bearded Devil",
-			"id": "bearded-devil",
 			"source": "MM",
 			"page": 70,
 			"srd": true,
@@ -21598,7 +21524,6 @@
 		},
 		{
 			"name": "Behir",
-			"id": "behir",
 			"source": "MM",
 			"page": 25,
 			"srd": true,
@@ -21725,7 +21650,6 @@
 		},
 		{
 			"name": "Beholder",
-			"id": "beholder",
 			"group": "Beholders",
 			"source": "MM",
 			"page": 28,
@@ -21950,7 +21874,6 @@
 		},
 		{
 			"name": "Beholder Zombie",
-			"id": "beholder-zombie",
 			"source": "MM",
 			"page": 316,
 			"otherSources": [
@@ -22241,7 +22164,6 @@
 		},
 		{
 			"name": "Berserker",
-			"id": "berserker",
 			"source": "MM",
 			"page": 344,
 			"srd": true,
@@ -22740,7 +22662,6 @@
 		},
 		{
 			"name": "Biomancer",
-			"id": "biomancer",
 			"source": "GGR",
 			"page": 256,
 			"size": "M",
@@ -23171,7 +23092,6 @@
 		},
 		{
 			"name": "Black Bear",
-			"id": "black-bear",
 			"source": "MM",
 			"page": 318,
 			"srd": true,
@@ -23276,7 +23196,6 @@
 		},
 		{
 			"name": "Black Dragon Wyrmling",
-			"id": "black-dragon-wyrmling",
 			"group": "Chromatic Dragon",
 			"source": "MM",
 			"page": 88,
@@ -23387,7 +23306,6 @@
 		},
 		{
 			"name": "Black Guard Drake",
-			"id": "black-guard-drake",
 			"source": "VGM",
 			"page": 158,
 			"size": "M",
@@ -23493,7 +23411,6 @@
 		},
 		{
 			"name": "Black Pudding",
-			"id": "black-pudding",
 			"source": "MM",
 			"page": 241,
 			"srd": true,
@@ -23653,7 +23570,7 @@
 				{
 					"ac": 18,
 					"from": [
-						"{@items plate}"
+						"{@items plate armor|plate}"
 					]
 				}
 			],
@@ -23790,7 +23707,6 @@
 		},
 		{
 			"name": "Blink Dog",
-			"id": "blink-dog",
 			"source": "MM",
 			"page": 318,
 			"srd": true,
@@ -23892,7 +23808,6 @@
 		},
 		{
 			"name": "Blistercoil Weird",
-			"id": "blistercoil-weird",
 			"source": "GGR",
 			"page": 207,
 			"size": "M",
@@ -24001,7 +23916,6 @@
 		},
 		{
 			"name": "Blood Drinker Vampire",
-			"id": "blood-drinker-vampire",
 			"source": "GGR",
 			"page": 223,
 			"size": "M",
@@ -24118,7 +24032,6 @@
 		},
 		{
 			"name": "Blood Hawk",
-			"id": "blood-hawk",
 			"source": "MM",
 			"page": 319,
 			"srd": true,
@@ -24212,7 +24125,6 @@
 		},
 		{
 			"name": "Blood Hunter",
-			"id": "blood-hunter",
 			"source": "EGW",
 			"page": 284,
 			"size": "M",
@@ -24229,7 +24141,7 @@
 				{
 					"ac": 16,
 					"from": [
-						"{@items half plate}"
+						"{@items half plate armor|half plate}"
 					]
 				}
 			],
@@ -24350,7 +24262,6 @@
 		},
 		{
 			"name": "Blood Witch",
-			"id": "blood-witch",
 			"source": "GGR",
 			"page": 248,
 			"size": "M",
@@ -24499,7 +24410,6 @@
 		},
 		{
 			"name": "Blood-Toll Harpy",
-			"id": "blood-toll-harpy",
 			"source": "MOT",
 			"page": 227,
 			"size": "M",
@@ -24586,7 +24496,6 @@
 		},
 		{
 			"name": "Bloodfray Giant",
-			"id": "bloodfray-giant",
 			"source": "GGR",
 			"page": 200,
 			"size": "H",
@@ -24855,7 +24764,6 @@
 		},
 		{
 			"name": "Blue Dragon Wyrmling",
-			"id": "blue-dragon-wyrmling",
 			"group": "Chromatic Dragon",
 			"source": "MM",
 			"page": 91,
@@ -24955,7 +24863,6 @@
 		},
 		{
 			"name": "Blue Guard Drake",
-			"id": "blue-guard-drake",
 			"source": "VGM",
 			"page": 158,
 			"size": "M",
@@ -25050,7 +24957,6 @@
 		},
 		{
 			"name": "Blue Slaad",
-			"id": "blue-slaad",
 			"source": "MM",
 			"page": 276,
 			"otherSources": [
@@ -25185,7 +25091,6 @@
 		},
 		{
 			"name": "Boar",
-			"id": "boar",
 			"source": "MM",
 			"page": 319,
 			"srd": true,
@@ -25577,7 +25482,6 @@
 		},
 		{
 			"name": "Boggle",
-			"id": "boggle",
 			"source": "VGM",
 			"page": 128,
 			"otherSources": [
@@ -25694,7 +25598,6 @@
 		},
 		{
 			"name": "Bone Devil",
-			"id": "bone-devil",
 			"source": "MM",
 			"page": 71,
 			"srd": true,
@@ -25877,7 +25780,6 @@
 		},
 		{
 			"name": "Bone Naga (Guardian)",
-			"id": "bone-naga-guardian",
 			"source": "MM",
 			"page": 233,
 			"otherSources": [
@@ -26009,7 +25911,6 @@
 		},
 		{
 			"name": "Bone Naga (Spirit)",
-			"id": "bone-naga-spirit",
 			"source": "MM",
 			"page": 233,
 			"size": "L",
@@ -26289,7 +26190,6 @@
 		},
 		{
 			"name": "Borborygmos",
-			"id": "borborygmos",
 			"isNamedCreature": true,
 			"source": "GGR",
 			"page": 238,
@@ -26452,7 +26352,6 @@
 		},
 		{
 			"name": "Brass Dragon Wyrmling",
-			"id": "brass-dragon-wyrmling",
 			"group": "Metallic Dragon",
 			"source": "MM",
 			"page": 106,
@@ -26704,7 +26603,6 @@
 		},
 		{
 			"name": "Bristled Moorbounder",
-			"id": "bristled-moorbounder",
 			"source": "EGW",
 			"page": 295,
 			"size": "L",
@@ -26790,7 +26688,6 @@
 		},
 		{
 			"name": "Broken King Antigonos",
-			"id": "broken-king-antigonos",
 			"source": "MOT",
 			"page": 189,
 			"size": "L",
@@ -26986,7 +26883,6 @@
 		},
 		{
 			"name": "Bronze Dragon Wyrmling",
-			"id": "bronze-dragon-wyrmling",
 			"group": "Metallic Dragon",
 			"source": "MM",
 			"page": 109,
@@ -27108,7 +27004,6 @@
 		},
 		{
 			"name": "Bronze Sable",
-			"id": "bronze-sable",
 			"source": "MOT",
 			"page": 210,
 			"size": "M",
@@ -27219,7 +27114,6 @@
 		},
 		{
 			"name": "Bronze Scout",
-			"id": "bronze-scout",
 			"source": "MTF",
 			"page": 125,
 			"size": "M",
@@ -27328,7 +27222,6 @@
 		},
 		{
 			"name": "Brown Bear",
-			"id": "brown-bear",
 			"source": "MM",
 			"page": 319,
 			"srd": true,
@@ -27526,7 +27419,6 @@
 		},
 		{
 			"name": "Bugbear",
-			"id": "bugbear",
 			"source": "MM",
 			"page": 33,
 			"srd": true,
@@ -27675,7 +27567,6 @@
 		},
 		{
 			"name": "Bugbear Chief",
-			"id": "bugbear-chief",
 			"source": "MM",
 			"page": 33,
 			"otherSources": [
@@ -27806,7 +27697,6 @@
 		},
 		{
 			"name": "Bulette",
-			"id": "bulette",
 			"source": "MM",
 			"page": 34,
 			"srd": true,
@@ -28030,7 +27920,6 @@
 		},
 		{
 			"name": "Bullywug",
-			"id": "bullywug",
 			"source": "MM",
 			"page": 35,
 			"otherSources": [
@@ -28172,7 +28061,6 @@
 		},
 		{
 			"name": "Bullywug Croaker",
-			"id": "bullywug-croaker",
 			"source": "GoS",
 			"page": 232,
 			"size": "M",
@@ -28293,7 +28181,6 @@
 		},
 		{
 			"name": "Bullywug Royal",
-			"id": "bullywug-royal",
 			"source": "GoS",
 			"page": 232,
 			"size": "M",
@@ -28435,7 +28322,6 @@
 		},
 		{
 			"name": "Burnished Hart",
-			"id": "burnished-hart",
 			"source": "MOT",
 			"page": 211,
 			"size": "M",
@@ -28551,7 +28437,6 @@
 		},
 		{
 			"name": "Cackler",
-			"id": "cackler",
 			"source": "GGR",
 			"page": 195,
 			"size": "S",
@@ -28823,7 +28708,6 @@
 		},
 		{
 			"name": "Cambion",
-			"id": "cambion",
 			"source": "MM",
 			"page": 36,
 			"otherSources": [
@@ -29026,7 +28910,6 @@
 		},
 		{
 			"name": "Camel",
-			"id": "camel",
 			"source": "MM",
 			"page": 320,
 			"srd": true,
@@ -29241,7 +29124,6 @@
 		},
 		{
 			"name": "Carrion Crawler",
-			"id": "carrion-crawler",
 			"source": "MM",
 			"page": 37,
 			"otherSources": [
@@ -29372,7 +29254,6 @@
 		},
 		{
 			"name": "Cat",
-			"id": "cat",
 			"source": "MM",
 			"page": 320,
 			"srd": true,
@@ -29470,7 +29351,6 @@
 		},
 		{
 			"name": "Category 1 Krasis",
-			"id": "category-1-krasis",
 			"source": "GGR",
 			"page": 210,
 			"size": "M",
@@ -29548,7 +29428,6 @@
 		},
 		{
 			"name": "Category 2 Krasis",
-			"id": "category-2-krasis",
 			"source": "GGR",
 			"page": 211,
 			"size": "L",
@@ -29626,7 +29505,6 @@
 		},
 		{
 			"name": "Category 3 Krasis",
-			"id": "category-3-krasis",
 			"source": "GGR",
 			"page": 212,
 			"size": "H",
@@ -29809,7 +29687,6 @@
 		},
 		{
 			"name": "Cave Bear",
-			"id": "cave-bear",
 			"source": "MM",
 			"page": 334,
 			"srd": true,
@@ -30176,7 +30053,6 @@
 		},
 		{
 			"name": "Centaur",
-			"id": "centaur",
 			"source": "MM",
 			"page": 38,
 			"srd": true,
@@ -30298,7 +30174,6 @@
 		},
 		{
 			"name": "Chain Devil",
-			"id": "chain-devil",
 			"source": "MM",
 			"page": 72,
 			"srd": true,
@@ -30466,7 +30341,7 @@
 				{
 					"ac": 18,
 					"from": [
-						"{@items plate}"
+						"{@items plate armor|plate}"
 					]
 				}
 			],
@@ -30820,7 +30695,6 @@
 		},
 		{
 			"name": "Chasme",
-			"id": "chasme",
 			"source": "MM",
 			"page": 57,
 			"otherSources": [
@@ -30963,7 +30837,6 @@
 		},
 		{
 			"name": "Chimera",
-			"id": "chimera",
 			"source": "MM",
 			"page": 39,
 			"srd": true,
@@ -31837,7 +31710,6 @@
 		},
 		{
 			"name": "Chuul",
-			"id": "chuul",
 			"source": "MM",
 			"page": 40,
 			"srd": true,
@@ -32286,7 +32158,6 @@
 		},
 		{
 			"name": "Clay Golem",
-			"id": "clay-golem",
 			"source": "MM",
 			"page": 168,
 			"srd": true,
@@ -32438,7 +32309,6 @@
 		},
 		{
 			"name": "Cloaker",
-			"id": "cloaker",
 			"source": "MM",
 			"page": 41,
 			"srd": true,
@@ -33111,7 +32981,6 @@
 		},
 		{
 			"name": "Cloud Giant",
-			"id": "cloud-giant",
 			"source": "MM",
 			"page": 154,
 			"srd": true,
@@ -33472,7 +33341,6 @@
 		},
 		{
 			"name": "Cockatrice",
-			"id": "cockatrice",
 			"source": "MM",
 			"page": 42,
 			"srd": true,
@@ -33668,7 +33536,6 @@
 		},
 		{
 			"name": "Colossus of Akros",
-			"id": "colossus-of-akros",
 			"source": "MOT",
 			"page": 218,
 			"size": "G",
@@ -33822,7 +33689,6 @@
 		},
 		{
 			"name": "Commoner",
-			"id": "commoner",
 			"source": "MM",
 			"page": 345,
 			"srd": true,
@@ -33968,7 +33834,6 @@
 		},
 		{
 			"name": "Conclave Dryad",
-			"id": "conclave-dryad",
 			"source": "GGR",
 			"page": 194,
 			"size": "M",
@@ -34128,7 +33993,6 @@
 		},
 		{
 			"name": "Conjurer",
-			"id": "conjurer",
 			"source": "VGM",
 			"page": 212,
 			"otherSources": [
@@ -34416,7 +34280,6 @@
 		},
 		{
 			"name": "Constrictor Snake",
-			"id": "constrictor-snake",
 			"source": "MM",
 			"page": 320,
 			"srd": true,
@@ -34665,7 +34528,6 @@
 		},
 		{
 			"name": "Copper Dragon Wyrmling",
-			"id": "copper-dragon-wyrmling",
 			"group": "Metallic Dragon",
 			"source": "MM",
 			"page": 111,
@@ -34776,7 +34638,6 @@
 		},
 		{
 			"name": "Core Spawn Crawler",
-			"id": "core-spawn-crawler",
 			"source": "EGW",
 			"page": 286,
 			"size": "S",
@@ -34884,7 +34745,6 @@
 		},
 		{
 			"name": "Core Spawn Emissary",
-			"id": "core-spawn-emissary",
 			"source": "EGW",
 			"page": 286,
 			"size": "M",
@@ -35009,7 +34869,6 @@
 		},
 		{
 			"name": "Core Spawn Seer",
-			"id": "core-spawn-seer",
 			"source": "EGW",
 			"page": 286,
 			"size": "M",
@@ -35142,7 +35001,6 @@
 		},
 		{
 			"name": "Core Spawn Worm",
-			"id": "core-spawn-worm",
 			"source": "EGW",
 			"page": 287,
 			"size": "G",
@@ -35651,7 +35509,6 @@
 		},
 		{
 			"name": "Cosmotronic Blastseeker",
-			"id": "cosmotronic-blastseeker",
 			"source": "GGR",
 			"page": 242,
 			"size": "M",
@@ -35759,7 +35616,6 @@
 		},
 		{
 			"name": "Couatl",
-			"id": "couatl",
 			"source": "MM",
 			"page": 43,
 			"srd": true,
@@ -35940,7 +35796,6 @@
 		},
 		{
 			"name": "Counterflux Blastseeker",
-			"id": "counterflux-blastseeker",
 			"source": "GGR",
 			"page": 242,
 			"size": "M",
@@ -36045,7 +35900,6 @@
 		},
 		{
 			"name": "Cow",
-			"id": "cow",
 			"source": "VGM",
 			"page": 207,
 			"otherSources": [
@@ -36113,7 +35967,6 @@
 		},
 		{
 			"name": "Crab",
-			"id": "crab",
 			"source": "MM",
 			"page": 320,
 			"srd": true,
@@ -36293,7 +36146,6 @@
 		},
 		{
 			"name": "Crawling Claw",
-			"id": "crawling-claw",
 			"source": "MM",
 			"page": 44,
 			"otherSources": [
@@ -36398,7 +36250,6 @@
 		},
 		{
 			"name": "Crocodile",
-			"id": "crocodile",
 			"source": "MM",
 			"page": 320,
 			"srd": true,
@@ -36501,7 +36352,6 @@
 		},
 		{
 			"name": "Cult Fanatic",
-			"id": "cult-fanatic",
 			"source": "MM",
 			"page": 345,
 			"srd": true,
@@ -36697,7 +36547,6 @@
 		},
 		{
 			"name": "Cultist",
-			"id": "cultist",
 			"source": "MM",
 			"page": 345,
 			"srd": true,
@@ -36845,7 +36694,6 @@
 		},
 		{
 			"name": "Cyclops",
-			"id": "cyclops",
 			"source": "MM",
 			"page": 45,
 			"otherSources": [
@@ -37074,7 +36922,6 @@
 		},
 		{
 			"name": "Dancing Item",
-			"id": "dancing-item",
 			"source": "TCE",
 			"cr": "N/A",
 			"page": 29,
@@ -37162,7 +37009,6 @@
 		},
 		{
 			"name": "Dao",
-			"id": "dao",
 			"group": "Genies",
 			"source": "MM",
 			"page": 143,
@@ -37599,7 +37445,6 @@
 		},
 		{
 			"name": "Darkmantle",
-			"id": "darkmantle",
 			"source": "MM",
 			"page": 46,
 			"srd": true,
@@ -37700,7 +37545,6 @@
 		},
 		{
 			"name": "Death Dog",
-			"id": "death-dog",
 			"source": "MM",
 			"page": 321,
 			"srd": true,
@@ -38049,7 +37893,6 @@
 		},
 		{
 			"name": "Death Knight",
-			"id": "death-knight",
 			"source": "MM",
 			"page": 47,
 			"otherSources": [
@@ -38082,7 +37925,7 @@
 				{
 					"ac": 20,
 					"from": [
-						"{@items plate|plate armor}",
+						"{@items plate armor}",
 						"{@items shield}"
 					]
 				}
@@ -38252,7 +38095,6 @@
 		},
 		{
 			"name": "Death Slaad",
-			"id": "death-slaad",
 			"source": "MM",
 			"page": 278,
 			"otherSources": [
@@ -38463,7 +38305,6 @@
 		},
 		{
 			"name": "Death Tyrant",
-			"id": "death-tyrant",
 			"group": "Beholders",
 			"source": "MM",
 			"page": 29,
@@ -39177,7 +39018,6 @@
 		},
 		{
 			"name": "Deathpact Angel",
-			"id": "deathpact-angel",
 			"source": "GGR",
 			"page": 192,
 			"size": "M",
@@ -39337,7 +39177,6 @@
 		},
 		{
 			"name": "Deep Gnome (Svirfneblin)",
-			"id": "deep-gnome-svirfneblin",
 			"source": "MM",
 			"page": 164,
 			"srd": true,
@@ -39713,7 +39552,6 @@
 		},
 		{
 			"name": "Deer",
-			"id": "deer",
 			"source": "MM",
 			"page": 321,
 			"srd": true,
@@ -39878,7 +39716,6 @@
 		},
 		{
 			"name": "Demilich",
-			"id": "demilich",
 			"source": "MM",
 			"page": 48,
 			"otherSources": [
@@ -40716,7 +40553,7 @@
 				{
 					"ac": 20,
 					"from": [
-						"{@items plate}",
+						"{@items plate armor|plate}",
 						"{@items shield}"
 					]
 				}
@@ -41098,7 +40935,6 @@
 		},
 		{
 			"name": "Deva",
-			"id": "deva",
 			"group": "Angels",
 			"source": "MM",
 			"page": 16,
@@ -41254,7 +41090,6 @@
 		},
 		{
 			"name": "Devkarin Lich",
-			"id": "devkarin-lich",
 			"source": "GGR",
 			"page": 198,
 			"size": "M",
@@ -41975,7 +41810,6 @@
 		},
 		{
 			"name": "Dire Wolf",
-			"id": "dire-wolf",
 			"source": "MM",
 			"page": 321,
 			"srd": true,
@@ -42075,7 +41909,6 @@
 		},
 		{
 			"name": "Displacer Beast",
-			"id": "displacer-beast",
 			"source": "MM",
 			"page": 81,
 			"otherSources": [
@@ -42180,7 +42013,6 @@
 		},
 		{
 			"name": "Diviner",
-			"id": "diviner",
 			"source": "VGM",
 			"page": 213,
 			"size": "M",
@@ -42491,7 +42323,6 @@
 		},
 		{
 			"name": "Djinni",
-			"id": "djinni",
 			"group": "Genies",
 			"source": "MM",
 			"page": 144,
@@ -42979,7 +42810,6 @@
 		},
 		{
 			"name": "Doomwake Giant",
-			"id": "doomwake-giant",
 			"source": "MOT",
 			"page": 224,
 			"size": "H",
@@ -43097,7 +42927,6 @@
 		},
 		{
 			"name": "Doppelganger",
-			"id": "doppelganger",
 			"source": "MM",
 			"page": 82,
 			"srd": true,
@@ -43407,7 +43236,6 @@
 		},
 		{
 			"name": "Draft Horse",
-			"id": "draft-horse",
 			"source": "MM",
 			"page": 321,
 			"srd": true,
@@ -43476,7 +43304,6 @@
 		},
 		{
 			"name": "Dragon Turtle",
-			"id": "dragon-turtle",
 			"source": "MM",
 			"page": 119,
 			"srd": true,
@@ -43731,7 +43558,6 @@
 		},
 		{
 			"name": "Dragonclaw",
-			"id": "dragonclaw",
 			"source": "HotDQ",
 			"page": 89,
 			"otherSources": [
@@ -43839,7 +43665,6 @@
 		},
 		{
 			"name": "Dragonfang",
-			"id": "dragonfang",
 			"source": "RoT",
 			"page": 89,
 			"size": "M",
@@ -43958,7 +43783,6 @@
 		},
 		{
 			"name": "Dragonsoul",
-			"id": "dragonsoul",
 			"source": "RoT",
 			"page": 89,
 			"size": "M",
@@ -44077,7 +43901,6 @@
 		},
 		{
 			"name": "Dragonwing",
-			"id": "dragonwing",
 			"source": "HotDQ",
 			"page": 90,
 			"otherSources": [
@@ -44194,7 +44017,6 @@
 		},
 		{
 			"name": "Dread Warrior",
-			"id": "dread-warrior",
 			"source": "TftYP",
 			"page": 233,
 			"size": "M",
@@ -44301,7 +44123,6 @@
 		},
 		{
 			"name": "Dretch",
-			"id": "dretch",
 			"source": "MM",
 			"page": 57,
 			"srd": true,
@@ -44431,7 +44252,6 @@
 		},
 		{
 			"name": "Drider",
-			"id": "drider",
 			"source": "MM",
 			"page": 120,
 			"srd": true,
@@ -44614,7 +44434,6 @@
 		},
 		{
 			"name": "Drow",
-			"id": "drow",
 			"source": "MM",
 			"page": 128,
 			"srd": true,
@@ -44975,7 +44794,6 @@
 		},
 		{
 			"name": "Drow Elite Warrior",
-			"id": "drow-elite-warrior",
 			"source": "MM",
 			"page": 128,
 			"otherSources": [
@@ -45019,7 +44837,7 @@
 				{
 					"ac": 18,
 					"from": [
-						"{{@items plate|plate armor}",
+						"{@items plate armor}",
 						"{@items shield}"
 					]
 				}
@@ -45704,7 +45522,6 @@
 		},
 		{
 			"name": "Drow Mage",
-			"id": "drow-mage",
 			"source": "MM",
 			"page": 129,
 			"otherSources": [
@@ -45950,7 +45767,7 @@
 				{
 					"ac": 17,
 					"from": [
-						"{@items half plate}"
+						"{@items half plate armor|half plate}"
 					]
 				}
 			],
@@ -46168,7 +45985,6 @@
 		},
 		{
 			"name": "Drow Priestess of Lolth",
-			"id": "drow-priestess-of-lolth",
 			"source": "MM",
 			"page": 129,
 			"otherSources": [
@@ -46572,7 +46388,6 @@
 		},
 		{
 			"name": "Drowned Ascetic",
-			"id": "drowned-ascetic",
 			"source": "GoS",
 			"page": 233,
 			"otherSources": [
@@ -46686,7 +46501,6 @@
 		},
 		{
 			"name": "Drowned Assassin",
-			"id": "drowned-assassin",
 			"source": "GoS",
 			"page": 234,
 			"otherSources": [
@@ -46820,7 +46634,6 @@
 		},
 		{
 			"name": "Drowned Blade",
-			"id": "drowned-blade",
 			"source": "GoS",
 			"page": 235,
 			"otherSources": [
@@ -46928,7 +46741,6 @@
 		},
 		{
 			"name": "Drowned Master",
-			"id": "drowned-master",
 			"source": "GoS",
 			"page": 235,
 			"otherSources": [
@@ -47062,7 +46874,6 @@
 		},
 		{
 			"name": "Druid",
-			"id": "druid",
 			"source": "MM",
 			"page": 346,
 			"srd": true,
@@ -47217,7 +47028,6 @@
 		},
 		{
 			"name": "Druid of the Old Ways",
-			"id": "druid-of-the-old-ways",
 			"source": "GGR",
 			"page": 239,
 			"size": "M",
@@ -47378,7 +47188,6 @@
 		},
 		{
 			"name": "Dryad",
-			"id": "dryad",
 			"source": "MM",
 			"page": 121,
 			"srd": true,
@@ -47538,7 +47347,6 @@
 		},
 		{
 			"name": "Duergar",
-			"id": "duergar",
 			"source": "MM",
 			"page": 122,
 			"srd": true,
@@ -48508,7 +48316,6 @@
 		},
 		{
 			"name": "Duergar Spy",
-			"id": "duergar-spy",
 			"source": "TftYP",
 			"page": 234,
 			"size": "M",
@@ -48819,7 +48626,7 @@
 				{
 					"ac": 20,
 					"from": [
-						"{@items plate|plate armor}",
+						"{@items plate armor}",
 						"{@items shield}"
 					]
 				}
@@ -48975,7 +48782,7 @@
 				{
 					"ac": 18,
 					"from": [
-						"{@items plate|plate armor}"
+						"{@items plate armor}"
 					]
 				}
 			],
@@ -49082,7 +48889,6 @@
 		},
 		{
 			"name": "Duodrone",
-			"id": "duodrone",
 			"group": "Modrons",
 			"source": "MM",
 			"page": 225,
@@ -49193,7 +48999,6 @@
 		},
 		{
 			"name": "Dust Mephit",
-			"id": "dust-mephit",
 			"source": "MM",
 			"page": 215,
 			"srd": true,
@@ -49808,7 +49613,6 @@
 		},
 		{
 			"name": "Eagle",
-			"id": "eagle",
 			"source": "MM",
 			"page": 322,
 			"srd": true,
@@ -49878,7 +49682,6 @@
 		},
 		{
 			"name": "Earth Elemental",
-			"id": "earth-elemental",
 			"source": "MM",
 			"page": 124,
 			"srd": true,
@@ -50038,7 +49841,7 @@
 				{
 					"ac": 18,
 					"from": [
-						"{@items plate}"
+						"{@items plate armor|plate}"
 					]
 				}
 			],
@@ -50125,7 +49928,6 @@
 		},
 		{
 			"name": "Eater of Hope",
-			"id": "eater-of-hope",
 			"source": "MOT",
 			"page": 220,
 			"size": "L",
@@ -50335,7 +50137,6 @@
 		},
 		{
 			"name": "Efreeti",
-			"id": "efreeti",
 			"group": "Genies",
 			"source": "MM",
 			"page": 145,
@@ -51482,7 +51283,6 @@
 		},
 		{
 			"name": "Elephant",
-			"id": "elephant",
 			"source": "MM",
 			"page": 322,
 			"srd": true,
@@ -51562,7 +51362,6 @@
 		},
 		{
 			"name": "Elk",
-			"id": "elk",
 			"source": "MM",
 			"page": 322,
 			"srd": true,
@@ -51653,7 +51452,6 @@
 		},
 		{
 			"name": "Empyrean",
-			"id": "empyrean",
 			"source": "MM",
 			"page": 130,
 			"otherSources": [
@@ -51853,7 +51651,6 @@
 		},
 		{
 			"name": "Enchanter",
-			"id": "enchanter",
 			"source": "VGM",
 			"page": 213,
 			"otherSources": [
@@ -52130,7 +51927,6 @@
 		},
 		{
 			"name": "Erinyes",
-			"id": "erinyes",
 			"source": "MM",
 			"page": 73,
 			"srd": true,
@@ -52160,7 +51956,7 @@
 				{
 					"ac": 18,
 					"from": [
-						"{@items plate|plate armor}"
+						"{@items plate armor}"
 					]
 				}
 			],
@@ -52418,7 +52214,6 @@
 		},
 		{
 			"name": "Ettercap",
-			"id": "ettercap",
 			"source": "MM",
 			"page": 131,
 			"srd": true,
@@ -52580,7 +52375,6 @@
 		},
 		{
 			"name": "Ettin",
-			"id": "ettin",
 			"source": "MM",
 			"page": 132,
 			"srd": true,
@@ -52706,7 +52500,6 @@
 		},
 		{
 			"name": "Evoker",
-			"id": "evoker",
 			"source": "VGM",
 			"page": 214,
 			"otherSources": [
@@ -53109,7 +52902,6 @@
 		},
 		{
 			"name": "Ezmerelda d'Avenir",
-			"id": "ezmerelda-d'avenir",
 			"isNpc": true,
 			"source": "CoS",
 			"page": 231,
@@ -53288,7 +53080,6 @@
 		},
 		{
 			"name": "Faerie Dragon (Blue)",
-			"id": "faerie-dragon-blue",
 			"source": "MM",
 			"page": 133,
 			"size": "T",
@@ -53433,7 +53224,6 @@
 		},
 		{
 			"name": "Faerie Dragon (Green)",
-			"id": "faerie-dragon-green",
 			"source": "MM",
 			"page": 133,
 			"otherSources": [
@@ -53582,7 +53372,6 @@
 		},
 		{
 			"name": "Faerie Dragon (Indigo)",
-			"id": "faerie-dragon-indigo",
 			"source": "MM",
 			"page": 133,
 			"size": "T",
@@ -53728,7 +53517,6 @@
 		},
 		{
 			"name": "Faerie Dragon (Orange)",
-			"id": "faerie-dragon-orange",
 			"source": "MM",
 			"page": 133,
 			"size": "T",
@@ -53870,7 +53658,6 @@
 		},
 		{
 			"name": "Faerie Dragon (Red)",
-			"id": "faerie-dragon-red",
 			"source": "MM",
 			"page": 133,
 			"size": "T",
@@ -54008,7 +53795,6 @@
 		},
 		{
 			"name": "Faerie Dragon (Violet)",
-			"id": "faerie-dragon-violet",
 			"source": "MM",
 			"page": 133,
 			"otherSources": [
@@ -54166,7 +53952,6 @@
 		},
 		{
 			"name": "Faerie Dragon (Yellow)",
-			"id": "faerie-dragon-yellow",
 			"source": "MM",
 			"page": 133,
 			"size": "T",
@@ -54309,7 +54094,6 @@
 		},
 		{
 			"name": "Felidar",
-			"id": "felidar",
 			"source": "GGR",
 			"page": 199,
 			"size": "L",
@@ -55081,7 +54865,6 @@
 		},
 		{
 			"name": "Fire Elemental",
-			"id": "fire-elemental",
 			"source": "MM",
 			"page": 125,
 			"srd": true,
@@ -55250,7 +55033,7 @@
 				{
 					"ac": 18,
 					"from": [
-						"{@items plate}"
+						"{@items plate armor|plate}"
 					]
 				}
 			],
@@ -55354,7 +55137,6 @@
 		},
 		{
 			"name": "Fire Giant",
-			"id": "fire-giant",
 			"source": "MM",
 			"page": 154,
 			"srd": true,
@@ -55391,7 +55173,7 @@
 				{
 					"ac": 18,
 					"from": [
-						"{@items plate|plate armor}"
+						"{@items plate armor}"
 					]
 				}
 			],
@@ -55525,7 +55307,7 @@
 				{
 					"ac": 21,
 					"from": [
-						"{@items plate}",
+						"{@items plate armor|plate}",
 						"{@items shield|Dual Shields}"
 					]
 				}
@@ -55626,7 +55408,6 @@
 		},
 		{
 			"name": "Fire Snake",
-			"id": "fire-snake",
 			"source": "MM",
 			"page": 265,
 			"otherSources": [
@@ -55743,7 +55524,6 @@
 		},
 		{
 			"name": "Firefist",
-			"id": "firefist",
 			"source": "GGR",
 			"page": 231,
 			"size": "M",
@@ -55761,7 +55541,7 @@
 				{
 					"ac": 18,
 					"from": [
-						"{@items plate|plate armor}"
+						"{@items plate armor}"
 					]
 				}
 			],
@@ -55891,7 +55671,6 @@
 		},
 		{
 			"name": "Firemane Angel",
-			"id": "firemane-angel",
 			"source": "GGR",
 			"page": 190,
 			"size": "M",
@@ -55904,7 +55683,7 @@
 				{
 					"ac": 18,
 					"from": [
-						"{@items plate|plate armor}"
+						"{@items plate armor}"
 					]
 				}
 			],
@@ -56393,7 +56172,6 @@
 		},
 		{
 			"name": "Flameskull",
-			"id": "flameskull",
 			"source": "MM",
 			"page": 134,
 			"otherSources": [
@@ -56598,7 +56376,6 @@
 		},
 		{
 			"name": "Fleecemane Lion",
-			"id": "fleecemane-lion",
 			"source": "MOT",
 			"page": 223,
 			"size": "L",
@@ -56722,7 +56499,6 @@
 		},
 		{
 			"name": "Flesh Golem",
-			"id": "flesh-golem",
 			"source": "MM",
 			"page": 169,
 			"srd": true,
@@ -57030,7 +56806,6 @@
 		},
 		{
 			"name": "Flitterstep Eidolon",
-			"id": "flitterstep-eidolon",
 			"source": "MOT",
 			"page": 222,
 			"size": "M",
@@ -57149,7 +56924,6 @@
 		},
 		{
 			"name": "Flumph",
-			"id": "flumph",
 			"source": "MM",
 			"page": 135,
 			"otherSources": [
@@ -57264,7 +57038,6 @@
 		},
 		{
 			"name": "Flux Blastseeker",
-			"id": "flux-blastseeker",
 			"source": "GGR",
 			"page": 242,
 			"size": "M",
@@ -57369,7 +57142,6 @@
 		},
 		{
 			"name": "Fluxcharger",
-			"id": "fluxcharger",
 			"source": "GGR",
 			"page": 208,
 			"size": "L",
@@ -57479,7 +57251,6 @@
 		},
 		{
 			"name": "Flying Horror",
-			"id": "flying-horror",
 			"source": "GGR",
 			"page": 203,
 			"size": "M",
@@ -57641,7 +57412,6 @@
 		},
 		{
 			"name": "Flying Snake",
-			"id": "flying-snake",
 			"source": "MM",
 			"page": 322,
 			"srd": true,
@@ -57732,7 +57502,6 @@
 		},
 		{
 			"name": "Flying Sword",
-			"id": "flying-sword",
 			"group": "Animated Objects",
 			"source": "MM",
 			"page": 20,
@@ -57871,7 +57640,6 @@
 		},
 		{
 			"name": "Fomorian",
-			"id": "fomorian",
 			"source": "MM",
 			"page": 136,
 			"otherSources": [
@@ -57977,7 +57745,6 @@
 		},
 		{
 			"name": "Four-Armed Gargoyle",
-			"id": "four-armed-gargoyle",
 			"source": "TftYP",
 			"page": 129,
 			"size": "M",
@@ -58369,7 +58136,6 @@
 		},
 		{
 			"name": "Frog",
-			"id": "frog",
 			"source": "MM",
 			"page": 322,
 			"srd": true,
@@ -58574,7 +58340,6 @@
 		},
 		{
 			"name": "Frontline Medic",
-			"id": "frontline-medic",
 			"source": "GGR",
 			"page": 231,
 			"size": "M",
@@ -58592,7 +58357,7 @@
 				{
 					"ac": 20,
 					"from": [
-						"{@items plate|plate armor}",
+						"{@items plate armor}",
 						"{@items shield}"
 					]
 				}
@@ -58869,7 +58634,6 @@
 		},
 		{
 			"name": "Frost Giant",
-			"id": "frost-giant",
 			"source": "MM",
 			"page": 155,
 			"srd": true,
@@ -59259,7 +59023,6 @@
 		},
 		{
 			"name": "Frost Giant Zombie",
-			"id": "frost-giant-zombie",
 			"source": "EGW",
 			"page": 288,
 			"size": "H",
@@ -59507,7 +59270,6 @@
 		},
 		{
 			"name": "Frost Worm",
-			"id": "frost-worm",
 			"source": "EGW",
 			"page": 289,
 			"size": "G",
@@ -59728,7 +59490,6 @@
 		},
 		{
 			"name": "Galeb Duhr",
-			"id": "galeb-duhr",
 			"source": "MM",
 			"page": 139,
 			"otherSources": [
@@ -60545,7 +60306,6 @@
 		},
 		{
 			"name": "Galvanic Blastseeker",
-			"id": "galvanic-blastseeker",
 			"source": "GGR",
 			"page": 243,
 			"size": "M",
@@ -60663,7 +60423,6 @@
 		},
 		{
 			"name": "Galvanice Weird",
-			"id": "galvanice-weird",
 			"source": "GGR",
 			"page": 209,
 			"size": "M",
@@ -60751,7 +60510,6 @@
 		},
 		{
 			"name": "Gargoyle",
-			"id": "gargoyle",
 			"source": "MM",
 			"page": 140,
 			"srd": true,
@@ -60898,7 +60656,6 @@
 		},
 		{
 			"name": "Gas Spore",
-			"id": "gas-spore",
 			"source": "MM",
 			"page": 138,
 			"otherSources": [
@@ -61355,7 +61112,6 @@
 		},
 		{
 			"name": "Gearkeeper Construct",
-			"id": "gearkeeper-construct",
 			"source": "EGW",
 			"page": 290,
 			"size": "L",
@@ -61485,7 +61241,6 @@
 		},
 		{
 			"name": "Gelatinous Cube",
-			"id": "gelatinous-cube",
 			"source": "MM",
 			"page": 242,
 			"srd": true,
@@ -61851,7 +61606,6 @@
 		},
 		{
 			"name": "Ghast",
-			"id": "ghast",
 			"source": "MM",
 			"page": 148,
 			"srd": true,
@@ -61997,7 +61751,6 @@
 		},
 		{
 			"name": "Ghost",
-			"id": "ghost",
 			"source": "MM",
 			"page": 147,
 			"srd": true,
@@ -62185,7 +61938,6 @@
 		},
 		{
 			"name": "Ghostblade Eidolon",
-			"id": "ghostblade-eidolon",
 			"source": "MOT",
 			"page": 222,
 			"size": "M",
@@ -62293,7 +62045,6 @@
 		},
 		{
 			"name": "Ghoul",
-			"id": "ghoul",
 			"source": "MM",
 			"page": 148,
 			"srd": true,
@@ -62430,7 +62181,6 @@
 		},
 		{
 			"name": "Giant Ape",
-			"id": "giant-ape",
 			"source": "MM",
 			"page": 323,
 			"srd": true,
@@ -62509,7 +62259,6 @@
 		},
 		{
 			"name": "Giant Badger",
-			"id": "giant-badger",
 			"source": "MM",
 			"page": 323,
 			"srd": true,
@@ -62600,7 +62349,6 @@
 		},
 		{
 			"name": "Giant Bat",
-			"id": "giant-bat",
 			"source": "MM",
 			"page": 323,
 			"srd": true,
@@ -62691,7 +62439,6 @@
 		},
 		{
 			"name": "Giant Boar",
-			"id": "giant-boar",
 			"source": "MM",
 			"page": 323,
 			"srd": true,
@@ -62784,7 +62531,6 @@
 		},
 		{
 			"name": "Giant Centipede",
-			"id": "giant-centipede",
 			"source": "MM",
 			"page": 323,
 			"srd": true,
@@ -62874,7 +62620,6 @@
 		},
 		{
 			"name": "Giant Constrictor Snake",
-			"id": "giant-constrictor-snake",
 			"source": "MM",
 			"page": 324,
 			"srd": true,
@@ -62969,7 +62714,6 @@
 		},
 		{
 			"name": "Giant Coral Snake",
-			"id": "giant-coral-snake",
 			"source": "GoS",
 			"page": 236,
 			"size": "L",
@@ -63027,7 +62771,6 @@
 		},
 		{
 			"name": "Giant Crab",
-			"id": "giant-crab",
 			"source": "MM",
 			"page": 324,
 			"srd": true,
@@ -63137,7 +62880,6 @@
 		},
 		{
 			"name": "Giant Crayfish",
-			"id": "giant-crayfish",
 			"source": "TftYP",
 			"page": 235,
 			"size": "L",
@@ -63219,7 +62961,6 @@
 		},
 		{
 			"name": "Giant Crocodile",
-			"id": "giant-crocodile",
 			"source": "MM",
 			"page": 324,
 			"srd": true,
@@ -63327,7 +63068,6 @@
 		},
 		{
 			"name": "Giant Eagle",
-			"id": "giant-eagle",
 			"source": "MM",
 			"page": 324,
 			"srd": true,
@@ -63431,7 +63171,6 @@
 		},
 		{
 			"name": "Giant Elk",
-			"id": "giant-elk",
 			"source": "MM",
 			"page": 325,
 			"srd": true,
@@ -63532,7 +63271,6 @@
 		},
 		{
 			"name": "Giant Fire Beetle",
-			"id": "giant-fire-beetle",
 			"source": "MM",
 			"page": 325,
 			"srd": true,
@@ -63730,7 +63468,6 @@
 		},
 		{
 			"name": "Giant Frog",
-			"id": "giant-frog",
 			"source": "MM",
 			"page": 325,
 			"srd": true,
@@ -63846,7 +63583,6 @@
 		},
 		{
 			"name": "Giant Goat",
-			"id": "giant-goat",
 			"source": "MM",
 			"page": 326,
 			"srd": true,
@@ -63936,7 +63672,6 @@
 		},
 		{
 			"name": "Giant Hyena",
-			"id": "giant-hyena",
 			"source": "MM",
 			"page": 326,
 			"srd": true,
@@ -64016,7 +63751,6 @@
 		},
 		{
 			"name": "Giant Ice Toad",
-			"id": "giant-ice-toad",
 			"source": "TftYP",
 			"page": 235,
 			"size": "L",
@@ -64121,7 +63855,6 @@
 		},
 		{
 			"name": "Giant Lightning Eel",
-			"id": "giant-lightning-eel",
 			"source": "TftYP",
 			"page": 236,
 			"size": "L",
@@ -64205,7 +63938,6 @@
 		},
 		{
 			"name": "Giant Lizard",
-			"id": "giant-lizard",
 			"source": "MM",
 			"page": 326,
 			"srd": true,
@@ -64317,7 +64049,6 @@
 		},
 		{
 			"name": "Giant Octopus",
-			"id": "giant-octopus",
 			"source": "MM",
 			"page": 326,
 			"srd": true,
@@ -64440,7 +64171,6 @@
 		},
 		{
 			"name": "Giant Owl",
-			"id": "giant-owl",
 			"source": "MM",
 			"page": 327,
 			"srd": true,
@@ -64550,7 +64280,6 @@
 		},
 		{
 			"name": "Giant Poisonous Snake",
-			"id": "giant-poisonous-snake",
 			"source": "MM",
 			"page": 327,
 			"srd": true,
@@ -64639,7 +64368,6 @@
 		},
 		{
 			"name": "Giant Rat",
-			"id": "giant-rat",
 			"source": "MM",
 			"page": 327,
 			"srd": true,
@@ -64763,7 +64491,6 @@
 		},
 		{
 			"name": "Giant Scorpion",
-			"id": "giant-scorpion",
 			"source": "MM",
 			"page": 327,
 			"srd": true,
@@ -64860,7 +64587,6 @@
 		},
 		{
 			"name": "Giant Sea Eel",
-			"id": "giant-sea-eel",
 			"source": "GoS",
 			"page": 237,
 			"size": "L",
@@ -64935,7 +64661,6 @@
 		},
 		{
 			"name": "Giant Sea Horse",
-			"id": "giant-sea-horse",
 			"source": "MM",
 			"page": 328,
 			"srd": true,
@@ -65020,7 +64745,6 @@
 		},
 		{
 			"name": "Giant Shark",
-			"id": "giant-shark",
 			"source": "MM",
 			"page": 328,
 			"srd": true,
@@ -65127,7 +64851,6 @@
 		},
 		{
 			"name": "Giant Skeleton",
-			"id": "giant-skeleton",
 			"source": "TftYP",
 			"page": 236,
 			"otherSources": [
@@ -65373,7 +65096,6 @@
 		},
 		{
 			"name": "Giant Spider",
-			"id": "giant-spider",
 			"source": "MM",
 			"page": 328,
 			"srd": true,
@@ -65628,7 +65350,6 @@
 		},
 		{
 			"name": "Giant Subterranean Lizard",
-			"id": "giant-subterranean-lizard",
 			"source": "TftYP",
 			"page": 236,
 			"size": "H",
@@ -65712,7 +65433,6 @@
 		},
 		{
 			"name": "Giant Toad",
-			"id": "giant-toad",
 			"source": "MM",
 			"page": 329,
 			"srd": true,
@@ -65823,7 +65543,6 @@
 		},
 		{
 			"name": "Giant Vulture",
-			"id": "giant-vulture",
 			"source": "MM",
 			"page": 329,
 			"srd": true,
@@ -66021,7 +65740,6 @@
 		},
 		{
 			"name": "Giant Wasp",
-			"id": "giant-wasp",
 			"source": "MM",
 			"page": 329,
 			"srd": true,
@@ -66092,7 +65810,6 @@
 		},
 		{
 			"name": "Giant Weasel",
-			"id": "giant-weasel",
 			"source": "MM",
 			"page": 329,
 			"srd": true,
@@ -66175,7 +65892,6 @@
 		},
 		{
 			"name": "Giant Wolf Spider",
-			"id": "giant-wolf-spider",
 			"source": "MM",
 			"page": 330,
 			"srd": true,
@@ -66292,7 +66008,6 @@
 		},
 		{
 			"name": "Gibbering Mouther",
-			"id": "gibbering-mouther",
 			"source": "MM",
 			"page": 157,
 			"srd": true,
@@ -66650,7 +66365,7 @@
 				{
 					"ac": 18,
 					"from": [
-						"{@items plate}"
+						"{@items plate armor|plate}"
 					]
 				}
 			],
@@ -66771,7 +66486,7 @@
 				{
 					"ac": 17,
 					"from": [
-						"{@items half plate}"
+						"{@items half plate armor|half plate}"
 					]
 				}
 			],
@@ -67234,7 +66949,7 @@
 				{
 					"ac": 17,
 					"from": [
-						"{@items half plate}"
+						"{@items half plate armor|half plate}"
 					]
 				}
 			],
@@ -67385,7 +67100,7 @@
 				{
 					"ac": 18,
 					"from": [
-						"{@items plate}"
+						"{@items plate armor|plate}"
 					]
 				}
 			],
@@ -67510,7 +67225,6 @@
 		},
 		{
 			"name": "Githyanki Knight",
-			"id": "githyanki-knight",
 			"source": "MM",
 			"page": 160,
 			"otherSources": [
@@ -67533,7 +67247,7 @@
 				{
 					"ac": 18,
 					"from": [
-						"{@items plate|plate armor}"
+						"{@items plate armor}"
 					]
 				}
 			],
@@ -67778,7 +67492,7 @@
 				{
 					"ac": 18,
 					"from": [
-						"{@items plate}"
+						"{@items plate armor|plate}"
 					]
 				}
 			],
@@ -67928,7 +67642,6 @@
 		},
 		{
 			"name": "Githyanki Warrior",
-			"id": "githyanki-warrior",
 			"source": "MM",
 			"page": 160,
 			"otherSources": [
@@ -67951,7 +67664,7 @@
 				{
 					"ac": 17,
 					"from": [
-						"{@items half plate}"
+						"{@items half plate armor|half plate}"
 					]
 				}
 			],
@@ -68488,7 +68201,6 @@
 		},
 		{
 			"name": "Githzerai Monk",
-			"id": "githzerai-monk",
 			"source": "MM",
 			"page": 161,
 			"size": "M",
@@ -68602,7 +68314,6 @@
 		},
 		{
 			"name": "Githzerai Zerth",
-			"id": "githzerai-zerth",
 			"source": "MM",
 			"page": 161,
 			"otherSources": [
@@ -68726,7 +68437,6 @@
 		},
 		{
 			"name": "Glabrezu",
-			"id": "glabrezu",
 			"source": "MM",
 			"page": 58,
 			"srd": true,
@@ -68905,7 +68615,6 @@
 		},
 		{
 			"name": "Gladiator",
-			"id": "gladiator",
 			"source": "MM",
 			"page": 346,
 			"srd": true,
@@ -68958,7 +68667,7 @@
 				{
 					"ac": 16,
 					"from": [
-						"{{@items plate|plate armor}",
+						"{@items plate armor}",
 						"{@items shield}"
 					]
 				}
@@ -69064,7 +68773,6 @@
 		},
 		{
 			"name": "Gloamwing",
-			"id": "gloamwing",
 			"source": "GGR",
 			"page": 215,
 			"size": "L",
@@ -69190,7 +68898,6 @@
 		},
 		{
 			"name": "Gloom Weaver",
-			"id": "gloom-weaver",
 			"source": "MTF",
 			"page": 224,
 			"size": "M",
@@ -69384,7 +69091,6 @@
 		},
 		{
 			"name": "Gloomstalker",
-			"id": "gloomstalker",
 			"source": "EGW",
 			"page": 291,
 			"size": "L",
@@ -69514,7 +69220,6 @@
 		},
 		{
 			"name": "Gnoll",
-			"id": "gnoll",
 			"source": "MM",
 			"page": 163,
 			"srd": true,
@@ -69644,7 +69349,6 @@
 		},
 		{
 			"name": "Gnoll Fang of Yeenoghu",
-			"id": "gnoll-fang-of-yeenoghu",
 			"source": "MM",
 			"page": 163,
 			"otherSources": [
@@ -69997,7 +69701,6 @@
 		},
 		{
 			"name": "Gnoll Pack Lord",
-			"id": "gnoll-pack-lord",
 			"source": "MM",
 			"page": 163,
 			"otherSources": [
@@ -70691,7 +70394,6 @@
 		},
 		{
 			"name": "Goat",
-			"id": "goat",
 			"source": "MM",
 			"page": 330,
 			"srd": true,
@@ -70795,7 +70497,6 @@
 		},
 		{
 			"name": "Goblin",
-			"id": "goblin",
 			"source": "MM",
 			"page": 166,
 			"srd": true,
@@ -70948,7 +70649,6 @@
 		},
 		{
 			"name": "Goblin Boss",
-			"id": "goblin-boss",
 			"source": "MM",
 			"page": 166,
 			"otherSources": [
@@ -71090,7 +70790,6 @@
 		},
 		{
 			"name": "Gold Dragon Wyrmling",
-			"id": "gold-dragon-wyrmling",
 			"group": "Metallic Dragon",
 			"source": "MM",
 			"page": 115,
@@ -71212,7 +70911,6 @@
 		},
 		{
 			"name": "Gold-Forged Sentinel",
-			"id": "gold-forged-sentinel",
 			"source": "MOT",
 			"page": 211,
 			"size": "L",
@@ -71327,7 +71025,6 @@
 		},
 		{
 			"name": "Golgari Shaman",
-			"id": "golgari-shaman",
 			"source": "GGR",
 			"page": 236,
 			"size": "M",
@@ -71753,7 +71450,6 @@
 		},
 		{
 			"name": "Gorgon",
-			"id": "gorgon",
 			"source": "MM",
 			"page": 171,
 			"srd": true,
@@ -71870,7 +71566,6 @@
 		},
 		{
 			"name": "Goristro",
-			"id": "goristro",
 			"source": "MM",
 			"page": 59,
 			"size": "H",
@@ -72144,7 +71839,6 @@
 		},
 		{
 			"name": "Gray Ooze",
-			"id": "gray-ooze",
 			"source": "MM",
 			"page": 243,
 			"srd": true,
@@ -72467,7 +72161,6 @@
 		},
 		{
 			"name": "Gray Slaad",
-			"id": "gray-slaad",
 			"source": "MM",
 			"page": 277,
 			"otherSources": [
@@ -72883,7 +72576,6 @@
 		},
 		{
 			"name": "Greater Zombie",
-			"id": "greater-zombie",
 			"source": "TftYP",
 			"page": 237,
 			"otherSources": [
@@ -73182,7 +72874,6 @@
 		},
 		{
 			"name": "Green Dragon Wyrmling",
-			"id": "green-dragon-wyrmling",
 			"group": "Chromatic Dragon",
 			"source": "MM",
 			"page": 95,
@@ -73291,7 +72982,6 @@
 		},
 		{
 			"name": "Green Guard Drake",
-			"id": "green-guard-drake",
 			"source": "VGM",
 			"page": 158,
 			"size": "M",
@@ -73397,7 +73087,6 @@
 		},
 		{
 			"name": "Green Hag",
-			"id": "green-hag",
 			"source": "MM",
 			"page": 177,
 			"srd": true,
@@ -73624,7 +73313,6 @@
 		},
 		{
 			"name": "Green Slaad",
-			"id": "green-slaad",
 			"source": "MM",
 			"page": 277,
 			"otherSources": [
@@ -73818,7 +73506,6 @@
 		},
 		{
 			"name": "Grell",
-			"id": "grell",
 			"source": "MM",
 			"page": 172,
 			"otherSources": [
@@ -73943,7 +73630,6 @@
 		},
 		{
 			"name": "Grick",
-			"id": "grick",
 			"source": "MM",
 			"page": 173,
 			"srd": true,
@@ -74055,7 +73741,6 @@
 		},
 		{
 			"name": "Grick Alpha",
-			"id": "grick-alpha",
 			"source": "MM",
 			"page": 173,
 			"otherSources": [
@@ -74162,7 +73847,6 @@
 		},
 		{
 			"name": "Griffon",
-			"id": "griffon",
 			"source": "MM",
 			"page": 174,
 			"srd": true,
@@ -74286,7 +73970,6 @@
 		},
 		{
 			"name": "Grimlock",
-			"id": "grimlock",
 			"source": "MM",
 			"page": 175,
 			"srd": true,
@@ -75268,7 +74951,6 @@
 		},
 		{
 			"name": "Guard",
-			"id": "guard",
 			"source": "MM",
 			"page": 347,
 			"srd": true,
@@ -75626,7 +75308,6 @@
 		},
 		{
 			"name": "Guardian Giant",
-			"id": "guardian-giant",
 			"source": "GGR",
 			"page": 201,
 			"size": "H",
@@ -75639,7 +75320,7 @@
 				{
 					"ac": 19,
 					"from": [
-						"{@items half plate}",
+						"{@items half plate armor|half plate}",
 						"{@items shield}"
 					]
 				}
@@ -75722,7 +75403,6 @@
 		},
 		{
 			"name": "Guardian Naga",
-			"id": "guardian-naga",
 			"source": "MM",
 			"page": 234,
 			"srd": true,
@@ -75902,7 +75582,6 @@
 		},
 		{
 			"name": "Guardian Portrait",
-			"id": "guardian-portrait",
 			"source": "CoS",
 			"page": 227,
 			"size": "M",
@@ -76016,7 +75695,6 @@
 		},
 		{
 			"name": "Guardian Wolf",
-			"id": "guardian-wolf",
 			"source": "EGW",
 			"page": 272,
 			"size": "H",
@@ -76224,7 +75902,6 @@
 		},
 		{
 			"name": "Gynosphinx",
-			"id": "gynosphinx",
 			"source": "MM",
 			"page": 282,
 			"srd": true,
@@ -76816,7 +76493,6 @@
 		},
 		{
 			"name": "Half-Ogre (Ogrillon)",
-			"id": "half-ogre-ogrillon",
 			"source": "MM",
 			"page": 238,
 			"otherSources": [
@@ -76924,7 +76600,6 @@
 		},
 		{
 			"name": "Half-Red Dragon Veteran",
-			"id": "half-red-dragon-veteran",
 			"group": "Chromatic Dragon",
 			"source": "MM",
 			"page": 180,
@@ -76957,7 +76632,7 @@
 				{
 					"ac": 18,
 					"from": [
-						"{@items plate|plate armor}"
+						"{@items plate armor}"
 					]
 				}
 			],
@@ -77102,7 +76777,6 @@
 		},
 		{
 			"name": "Harpy",
-			"id": "harpy",
 			"source": "MM",
 			"page": 181,
 			"srd": true,
@@ -77221,7 +76895,6 @@
 		},
 		{
 			"name": "Harpy Matriarch",
-			"id": "harpy-matriarch",
 			"source": "GoS",
 			"page": 237,
 			"size": "M",
@@ -77342,7 +77015,6 @@
 		},
 		{
 			"name": "Hawk",
-			"id": "hawk",
 			"source": "MM",
 			"page": 330,
 			"srd": true,
@@ -77552,7 +77224,6 @@
 		},
 		{
 			"name": "Hell Hound",
-			"id": "hell-hound",
 			"source": "MM",
 			"page": 182,
 			"srd": true,
@@ -77865,7 +77536,6 @@
 		},
 		{
 			"name": "Helmed Horror",
-			"id": "helmed-horror",
 			"source": "MM",
 			"page": 183,
 			"otherSources": [
@@ -77906,7 +77576,7 @@
 				{
 					"ac": 20,
 					"from": [
-						"{@items plate|plate armor}",
+						"{@items plate armor}",
 						"{@items shield}"
 					]
 				}
@@ -78230,7 +77900,6 @@
 		},
 		{
 			"name": "Hezrou",
-			"id": "hezrou",
 			"source": "MM",
 			"page": 60,
 			"srd": true,
@@ -78387,7 +78056,6 @@
 		},
 		{
 			"name": "Hill Giant",
-			"id": "hill-giant",
 			"source": "MM",
 			"page": 155,
 			"srd": true,
@@ -78520,7 +78188,6 @@
 		},
 		{
 			"name": "Hippocamp",
-			"id": "hippocamp",
 			"source": "MOT",
 			"page": 227,
 			"size": "L",
@@ -78609,7 +78276,6 @@
 		},
 		{
 			"name": "Hippogriff",
-			"id": "hippogriff",
 			"source": "MM",
 			"page": 184,
 			"srd": true,
@@ -78713,7 +78379,6 @@
 		},
 		{
 			"name": "Hobgoblin",
-			"id": "hobgoblin",
 			"source": "MM",
 			"page": 186,
 			"srd": true,
@@ -78849,7 +78514,6 @@
 		},
 		{
 			"name": "Hobgoblin Captain",
-			"id": "hobgoblin-captain",
 			"source": "MM",
 			"page": 186,
 			"otherSources": [
@@ -78884,7 +78548,7 @@
 				{
 					"ac": 17,
 					"from": [
-						"{@items half plate}"
+						"{@items half plate armor|half plate}"
 					]
 				}
 			],
@@ -79279,7 +78943,6 @@
 		},
 		{
 			"name": "Hobgoblin Warlord",
-			"id": "hobgoblin-warlord",
 			"source": "MM",
 			"page": 187,
 			"otherSources": [
@@ -79308,7 +78971,7 @@
 				{
 					"ac": 20,
 					"from": [
-						"{@items plate|plate armor}",
+						"{@items plate armor}",
 						"{@items shield}"
 					]
 				}
@@ -79429,7 +79092,6 @@
 		},
 		{
 			"name": "Homunculus",
-			"id": "homunculus",
 			"source": "MM",
 			"page": 188,
 			"srd": true,
@@ -79534,7 +79196,6 @@
 		},
 		{
 			"name": "Homunculus Servant",
-			"id": "homunculus-servant",
 			"source": "TCE",
 			"cr": "N/A",
 			"page": 22,
@@ -79637,7 +79298,6 @@
 		},
 		{
 			"name": "Hook Horror",
-			"id": "hook-horror",
 			"source": "MM",
 			"page": 189,
 			"otherSources": [
@@ -79751,7 +79411,6 @@
 		},
 		{
 			"name": "Horizonback Tortoise",
-			"id": "horizonback-tortoise",
 			"source": "EGW",
 			"page": 292,
 			"size": "G",
@@ -79858,7 +79517,6 @@
 		},
 		{
 			"name": "Horncaller",
-			"id": "horncaller",
 			"source": "GGR",
 			"page": 253,
 			"size": "M",
@@ -79969,7 +79627,6 @@
 		},
 		{
 			"name": "Horned Devil",
-			"id": "horned-devil",
 			"source": "MM",
 			"page": 74,
 			"srd": true,
@@ -80238,7 +79895,6 @@
 		},
 		{
 			"name": "Hundred-Handed One",
-			"id": "hundred-handed-one",
 			"source": "MOT",
 			"page": 225,
 			"size": "H",
@@ -80469,7 +80125,6 @@
 		},
 		{
 			"name": "Hunter Shark",
-			"id": "hunter-shark",
 			"source": "MM",
 			"page": 330,
 			"srd": true,
@@ -80576,7 +80231,6 @@
 		},
 		{
 			"name": "Husk Zombie",
-			"id": "husk-zombie",
 			"source": "EGW",
 			"page": 293,
 			"size": "M",
@@ -80938,7 +80592,6 @@
 		},
 		{
 			"name": "Hybrid Brute",
-			"id": "hybrid-brute",
 			"source": "GGR",
 			"page": 217,
 			"size": "M",
@@ -81021,7 +80674,6 @@
 		},
 		{
 			"name": "Hybrid Flier",
-			"id": "hybrid-flier",
 			"source": "GGR",
 			"page": 217,
 			"size": "M",
@@ -81102,7 +80754,6 @@
 		},
 		{
 			"name": "Hybrid Poisoner",
-			"id": "hybrid-poisoner",
 			"source": "GGR",
 			"page": 217,
 			"size": "M",
@@ -81199,7 +80850,6 @@
 		},
 		{
 			"name": "Hybrid Shocker",
-			"id": "hybrid-shocker",
 			"source": "GGR",
 			"page": 218,
 			"size": "M",
@@ -81299,7 +80949,6 @@
 		},
 		{
 			"name": "Hybrid Spy",
-			"id": "hybrid-spy",
 			"source": "GGR",
 			"page": 218,
 			"size": "M",
@@ -81394,7 +81043,6 @@
 		},
 		{
 			"name": "Hydra",
-			"id": "hydra",
 			"source": "MM",
 			"page": 190,
 			"srd": true,
@@ -81732,7 +81380,6 @@
 		},
 		{
 			"name": "Hydroloth",
-			"id": "hydroloth",
 			"source": "MTF",
 			"page": 249,
 			"size": "M",
@@ -81921,7 +81568,6 @@
 		},
 		{
 			"name": "Hyena",
-			"id": "hyena",
 			"source": "MM",
 			"page": 331,
 			"srd": true,
@@ -82088,7 +81734,6 @@
 		},
 		{
 			"name": "Hythonia",
-			"id": "hythonia",
 			"isNamedCreature": true,
 			"source": "MOT",
 			"page": 252,
@@ -82285,7 +81930,6 @@
 		},
 		{
 			"name": "Ice Devil",
-			"id": "ice-devil",
 			"source": "MM",
 			"page": 75,
 			"srd": true,
@@ -82462,7 +82106,6 @@
 		},
 		{
 			"name": "Ice Mephit",
-			"id": "ice-mephit",
 			"source": "MM",
 			"page": 215,
 			"srd": true,
@@ -82703,7 +82346,6 @@
 		},
 		{
 			"name": "Ice Toad",
-			"id": "ice-toad",
 			"source": "RoT",
 			"page": 90,
 			"size": "M",
@@ -83110,7 +82752,6 @@
 		},
 		{
 			"name": "Illithilich",
-			"id": "illithilich",
 			"alias": [
 				"Mind Flayer Lich"
 			],
@@ -83419,7 +83060,6 @@
 		},
 		{
 			"name": "Illusionist",
-			"id": "illusionist",
 			"source": "VGM",
 			"page": 214,
 			"otherSources": [
@@ -83829,7 +83469,6 @@
 		},
 		{
 			"name": "Incubus",
-			"id": "incubus",
 			"source": "MM",
 			"page": 285,
 			"srd": true,
@@ -83990,7 +83629,6 @@
 		},
 		{
 			"name": "Indentured Spirit",
-			"id": "indentured-spirit",
 			"source": "GGR",
 			"page": 206,
 			"size": "M",
@@ -84219,7 +83857,6 @@
 		},
 		{
 			"name": "Intellect Devourer",
-			"id": "intellect-devourer",
 			"source": "MM",
 			"page": 191,
 			"otherSources": [
@@ -84343,7 +83980,6 @@
 		},
 		{
 			"name": "Invisible Stalker",
-			"id": "invisible-stalker",
 			"source": "MM",
 			"page": 192,
 			"srd": true,
@@ -84496,7 +84132,6 @@
 		},
 		{
 			"name": "Iron Cobra",
-			"id": "iron-cobra",
 			"source": "MTF",
 			"page": 125,
 			"otherSources": [
@@ -84602,7 +84237,6 @@
 		},
 		{
 			"name": "Iron Golem",
-			"id": "iron-golem",
 			"source": "MM",
 			"page": 170,
 			"srd": true,
@@ -84764,7 +84398,6 @@
 		},
 		{
 			"name": "Ironscale Hydra",
-			"id": "ironscale-hydra",
 			"source": "MOT",
 			"page": 231,
 			"size": "G",
@@ -85308,7 +84941,6 @@
 		},
 		{
 			"name": "Isperia",
-			"id": "isperia",
 			"isNamedCreature": true,
 			"source": "GGR",
 			"page": 227,
@@ -85558,7 +85190,6 @@
 		},
 		{
 			"name": "Jackal",
-			"id": "jackal",
 			"source": "MM",
 			"page": 331,
 			"srd": true,
@@ -85637,7 +85268,6 @@
 		},
 		{
 			"name": "Jackalwere",
-			"id": "jackalwere",
 			"source": "MM",
 			"page": 193,
 			"otherSources": [
@@ -85953,7 +85583,6 @@
 		},
 		{
 			"name": "Jarad Vod Savo",
-			"id": "jarad-vod-savo",
 			"isNamedCreature": true,
 			"source": "GGR",
 			"page": 235,
@@ -86547,7 +86176,6 @@
 		},
 		{
 			"name": "Juvenile Kraken",
-			"id": "juvenile-kraken",
 			"source": "GoS",
 			"page": 238,
 			"size": "H",
@@ -86722,7 +86350,6 @@
 		},
 		{
 			"name": "Juvenile Mimic",
-			"id": "juvenile-mimic",
 			"source": "TCE",
 			"page": 167,
 			"size": "T",
@@ -87076,7 +86703,6 @@
 		},
 		{
 			"name": "Kelpie",
-			"id": "kelpie",
 			"source": "TftYP",
 			"page": 238,
 			"size": "M",
@@ -87202,7 +86828,6 @@
 		},
 		{
 			"name": "Kenku",
-			"id": "kenku",
 			"source": "MM",
 			"page": 194,
 			"otherSources": [
@@ -87514,7 +87139,6 @@
 		},
 		{
 			"name": "Killer Whale",
-			"id": "killer-whale",
 			"source": "MM",
 			"page": 331,
 			"srd": true,
@@ -87898,7 +87522,6 @@
 		},
 		{
 			"name": "Knight",
-			"id": "knight",
 			"source": "MM",
 			"page": 347,
 			"srd": true,
@@ -87960,7 +87583,7 @@
 				{
 					"ac": 18,
 					"from": [
-						"{@items plate|plate armor}"
+						"{@items plate armor}"
 					]
 				}
 			],
@@ -88270,7 +87893,6 @@
 		},
 		{
 			"name": "Koalinth",
-			"id": "koalinth",
 			"source": "GoS",
 			"page": 239,
 			"size": "M",
@@ -88368,7 +87990,6 @@
 		},
 		{
 			"name": "Koalinth Sergeant",
-			"id": "koalinth-sergeant",
 			"source": "GoS",
 			"page": 239,
 			"size": "M",
@@ -88494,7 +88115,6 @@
 		},
 		{
 			"name": "Kobold",
-			"id": "kobold",
 			"source": "MM",
 			"page": 195,
 			"srd": true,
@@ -89096,7 +88716,6 @@
 		},
 		{
 			"name": "Kobold Underling",
-			"id": "kobold-underling",
 			"source": "EGW",
 			"page": 221,
 			"size": "S",
@@ -89471,7 +89090,6 @@
 		},
 		{
 			"name": "Kraken",
-			"id": "kraken",
 			"source": "MM",
 			"page": 197,
 			"srd": true,
@@ -89823,7 +89441,6 @@
 		},
 		{
 			"name": "Kraul Death Priest",
-			"id": "kraul-death-priest",
 			"source": "GGR",
 			"page": 214,
 			"size": "M",
@@ -89973,7 +89590,6 @@
 		},
 		{
 			"name": "Kraul Warrior",
-			"id": "kraul-warrior",
 			"source": "GGR",
 			"page": 213,
 			"size": "M",
@@ -90208,7 +89824,6 @@
 		},
 		{
 			"name": "Kuo-toa",
-			"id": "kuo-toa",
 			"source": "MM",
 			"page": 199,
 			"otherSources": [
@@ -90366,7 +89981,6 @@
 		},
 		{
 			"name": "Kuo-toa Archpriest",
-			"id": "kuo-toa-archpriest",
 			"source": "MM",
 			"page": 200,
 			"otherSources": [
@@ -90561,7 +90175,6 @@
 		},
 		{
 			"name": "Kuo-toa Monitor",
-			"id": "kuo-toa-monitor",
 			"source": "MM",
 			"page": 198,
 			"otherSources": [
@@ -90701,7 +90314,6 @@
 		},
 		{
 			"name": "Kuo-toa Whip",
-			"id": "kuo-toa-whip",
 			"source": "MM",
 			"page": 200,
 			"otherSources": [
@@ -90869,7 +90481,6 @@
 		},
 		{
 			"name": "Kysh",
-			"id": "kysh",
 			"isNpc": true,
 			"source": "GoS",
 			"page": 240,
@@ -90985,7 +90596,6 @@
 		},
 		{
 			"name": "Lamia",
-			"id": "lamia",
 			"source": "MM",
 			"page": 201,
 			"srd": true,
@@ -91121,7 +90731,6 @@
 		},
 		{
 			"name": "Lampad",
-			"id": "lampad",
 			"group": "Nymph",
 			"source": "MOT",
 			"page": 235,
@@ -91388,7 +90997,6 @@
 		},
 		{
 			"name": "Lawmage",
-			"id": "lawmage",
 			"source": "GGR",
 			"page": 228,
 			"size": "M",
@@ -91513,7 +91121,6 @@
 		},
 		{
 			"name": "Lazav",
-			"id": "lazav",
 			"isNamedCreature": true,
 			"source": "GGR",
 			"page": 232,
@@ -91700,7 +91307,6 @@
 		},
 		{
 			"name": "Lemure",
-			"id": "lemure",
 			"source": "MM",
 			"page": 76,
 			"srd": true,
@@ -91807,7 +91413,6 @@
 		},
 		{
 			"name": "Leonin Iconoclast",
-			"id": "leonin-iconoclast",
 			"source": "MOT",
 			"page": 232,
 			"size": "M",
@@ -92347,7 +91952,6 @@
 		},
 		{
 			"name": "Lich",
-			"id": "lich",
 			"source": "MM",
 			"page": 202,
 			"srd": true,
@@ -92708,7 +92312,6 @@
 		},
 		{
 			"name": "Lion",
-			"id": "lion",
 			"source": "MM",
 			"page": 331,
 			"srd": true,
@@ -93124,7 +92727,6 @@
 		},
 		{
 			"name": "Living Iron Statue",
-			"id": "living-iron-statue",
 			"source": "GoS",
 			"page": 241,
 			"size": "M",
@@ -93237,7 +92839,6 @@
 		},
 		{
 			"name": "Lizard",
-			"id": "lizard",
 			"source": "MM",
 			"page": 332,
 			"srd": true,
@@ -93299,7 +92900,6 @@
 		},
 		{
 			"name": "Lizard King",
-			"id": "lizard-king",
 			"source": "MM",
 			"page": 205,
 			"otherSources": [
@@ -93443,7 +93043,6 @@
 		},
 		{
 			"name": "Lizard Queen",
-			"id": "lizard-queen",
 			"source": "MM",
 			"page": 205,
 			"size": "M",
@@ -93576,7 +93175,6 @@
 		},
 		{
 			"name": "Lizardfolk",
-			"id": "lizardfolk",
 			"source": "MM",
 			"page": 204,
 			"srd": true,
@@ -93730,7 +93328,6 @@
 		},
 		{
 			"name": "Lizardfolk Commoner",
-			"id": "lizardfolk-commoner",
 			"source": "GoS",
 			"page": 241,
 			"size": "M",
@@ -93808,7 +93405,6 @@
 		},
 		{
 			"name": "Lizardfolk Render",
-			"id": "lizardfolk-render",
 			"source": "GoS",
 			"page": 241,
 			"otherSources": [
@@ -93926,7 +93522,6 @@
 		},
 		{
 			"name": "Lizardfolk Scaleshield",
-			"id": "lizardfolk-scaleshield",
 			"source": "GoS",
 			"page": 242,
 			"size": "M",
@@ -94034,7 +93629,6 @@
 		},
 		{
 			"name": "Lizardfolk Shaman",
-			"id": "lizardfolk-shaman",
 			"source": "MM",
 			"page": 205,
 			"otherSources": [
@@ -94210,7 +93804,6 @@
 		},
 		{
 			"name": "Lizardfolk Subchief",
-			"id": "lizardfolk-subchief",
 			"source": "GoS",
 			"page": 242,
 			"otherSources": [
@@ -94355,7 +93948,6 @@
 		},
 		{
 			"name": "Locathah",
-			"id": "locathah",
 			"source": "GoS",
 			"page": 243,
 			"otherSources": [
@@ -94457,7 +94049,6 @@
 		},
 		{
 			"name": "Locathah Hunter",
-			"id": "locathah-hunter",
 			"source": "GoS",
 			"page": 243,
 			"size": "M",
@@ -95045,7 +94636,6 @@
 		},
 		{
 			"name": "Madam Eva",
-			"id": "madam-eva",
 			"isNpc": true,
 			"source": "CoS",
 			"page": 233,
@@ -95222,7 +94812,6 @@
 		},
 		{
 			"name": "Mage",
-			"id": "mage",
 			"source": "MM",
 			"page": 347,
 			"srd": true,
@@ -95678,7 +95267,7 @@
 				{
 					"ac": 18,
 					"from": [
-						"{@items plate}"
+						"{@items plate armor|plate}"
 					]
 				}
 			],
@@ -95802,7 +95391,6 @@
 		},
 		{
 			"name": "Magma Mephit",
-			"id": "magma-mephit",
 			"source": "MM",
 			"page": 216,
 			"srd": true,
@@ -95958,7 +95546,6 @@
 		},
 		{
 			"name": "Magmin",
-			"id": "magmin",
 			"source": "MM",
 			"page": 212,
 			"srd": true,
@@ -96167,7 +95754,6 @@
 		},
 		{
 			"name": "Malformed Kraken",
-			"id": "malformed-kraken",
 			"source": "TftYP",
 			"page": 239,
 			"size": "H",
@@ -96305,7 +95891,6 @@
 		},
 		{
 			"name": "Mammoth",
-			"id": "mammoth",
 			"source": "MM",
 			"page": 332,
 			"srd": true,
@@ -96390,7 +95975,6 @@
 		},
 		{
 			"name": "Manes",
-			"id": "manes",
 			"source": "MM",
 			"page": 60,
 			"otherSources": [
@@ -96491,7 +96075,6 @@
 		},
 		{
 			"name": "Manticore",
-			"id": "manticore",
 			"source": "MM",
 			"page": 213,
 			"srd": true,
@@ -96710,7 +96293,6 @@
 		},
 		{
 			"name": "Marid",
-			"id": "marid",
 			"group": "Genies",
 			"source": "MM",
 			"page": 146,
@@ -96916,7 +96498,6 @@
 		},
 		{
 			"name": "Marilith",
-			"id": "marilith",
 			"source": "MM",
 			"page": 61,
 			"srd": true,
@@ -97521,7 +97102,6 @@
 		},
 		{
 			"name": "Master of Cruelties",
-			"id": "master-of-cruelties",
 			"source": "GGR",
 			"page": 196,
 			"size": "L",
@@ -97539,7 +97119,7 @@
 				{
 					"ac": 18,
 					"from": [
-						"{@items plate|plate armor}"
+						"{@items plate armor}"
 					]
 				}
 			],
@@ -97686,7 +97266,6 @@
 		},
 		{
 			"name": "Mastiff",
-			"id": "mastiff",
 			"source": "MM",
 			"page": 332,
 			"srd": true,
@@ -98040,7 +97619,6 @@
 		},
 		{
 			"name": "Maw of Sekolah",
-			"id": "maw-of-sekolah",
 			"isNpc": true,
 			"source": "GoS",
 			"page": 244,
@@ -98282,7 +97860,6 @@
 		},
 		{
 			"name": "Medusa",
-			"id": "medusa",
 			"source": "MM",
 			"page": 214,
 			"srd": true,
@@ -98637,7 +98214,6 @@
 		},
 		{
 			"name": "Meletian Hoplite",
-			"id": "meletian-hoplite",
 			"source": "MOT",
 			"page": 229,
 			"size": "M",
@@ -98902,7 +98478,6 @@
 		},
 		{
 			"name": "Merfolk",
-			"id": "merfolk",
 			"source": "MM",
 			"page": 218,
 			"srd": true,
@@ -98995,7 +98570,6 @@
 		},
 		{
 			"name": "Merfolk Salvager",
-			"id": "merfolk-salvager",
 			"source": "GoS",
 			"page": 244,
 			"size": "M",
@@ -99412,7 +98986,6 @@
 		},
 		{
 			"name": "Merrow",
-			"id": "merrow",
 			"source": "MM",
 			"page": 219,
 			"srd": true,
@@ -99545,7 +99118,6 @@
 		},
 		{
 			"name": "Merrow Shallowpriest",
-			"id": "merrow-shallowpriest",
 			"source": "EGW",
 			"page": 294,
 			"size": "L",
@@ -99676,7 +99248,6 @@
 		},
 		{
 			"name": "Mezzoloth",
-			"id": "mezzoloth",
 			"source": "MM",
 			"page": 313,
 			"otherSources": [
@@ -99870,7 +99441,6 @@
 		},
 		{
 			"name": "Mighty Servant of Leuk-o",
-			"id": "mighty-servant-of-leuk-o",
 			"source": "TCE",
 			"cr": "N/A",
 			"page": 131,
@@ -100013,7 +99583,6 @@
 		},
 		{
 			"name": "Mimic",
-			"id": "mimic",
 			"source": "MM",
 			"page": 220,
 			"srd": true,
@@ -100166,7 +99735,6 @@
 		},
 		{
 			"name": "Mind Drinker Vampire",
-			"id": "mind-drinker-vampire",
 			"source": "GGR",
 			"page": 224,
 			"size": "M",
@@ -100317,7 +99885,6 @@
 		},
 		{
 			"name": "Mind Flayer",
-			"id": "mind-flayer",
 			"alias": [
 				"Illithid"
 			],
@@ -100489,7 +100056,6 @@
 		},
 		{
 			"name": "Mind Flayer Arcanist",
-			"id": "mind-flayer-arcanist",
 			"alias": [
 				"Illithid Arcanist"
 			],
@@ -100703,7 +100269,6 @@
 		},
 		{
 			"name": "Mind Flayer Psion",
-			"id": "mind-flayer-psion",
 			"alias": [
 				"Illithid Psion"
 			],
@@ -100888,7 +100453,6 @@
 		},
 		{
 			"name": "Mind Mage",
-			"id": "mind-mage",
 			"source": "GGR",
 			"page": 233,
 			"size": "M",
@@ -101185,7 +100749,6 @@
 		},
 		{
 			"name": "Minotaur",
-			"id": "minotaur",
 			"source": "MM",
 			"page": 223,
 			"srd": true,
@@ -101320,7 +100883,6 @@
 		},
 		{
 			"name": "Minotaur Living Crystal Statue",
-			"id": "minotaur-living-crystal-statue",
 			"source": "GoS",
 			"page": 245,
 			"size": "L",
@@ -101432,7 +100994,6 @@
 		},
 		{
 			"name": "Minotaur Skeleton",
-			"id": "minotaur-skeleton",
 			"source": "MM",
 			"page": 273,
 			"srd": true,
@@ -102511,7 +102072,6 @@
 		},
 		{
 			"name": "Mongrelfolk",
-			"id": "mongrelfolk",
 			"source": "CoS",
 			"page": 234,
 			"size": "M",
@@ -102622,7 +102182,6 @@
 		},
 		{
 			"name": "Monodrone",
-			"id": "monodrone",
 			"group": "Modrons",
 			"source": "MM",
 			"page": 224,
@@ -102732,7 +102291,6 @@
 		},
 		{
 			"name": "Monstrous Peryton",
-			"id": "monstrous-peryton",
 			"source": "GoS",
 			"page": 245,
 			"size": "L",
@@ -102874,7 +102432,6 @@
 		},
 		{
 			"name": "Moorbounder",
-			"id": "moorbounder",
 			"source": "EGW",
 			"page": 295,
 			"size": "L",
@@ -103313,7 +102870,6 @@
 		},
 		{
 			"name": "Mr. Dory",
-			"id": "mr.-dory",
 			"isNpc": true,
 			"source": "GoS",
 			"page": 246,
@@ -103327,7 +102883,7 @@
 				{
 					"ac": 18,
 					"from": [
-						"{{@items plate|plate armor}",
+						"{@items plate armor}",
 						"{@items shield}"
 					]
 				}
@@ -103460,7 +103016,6 @@
 		},
 		{
 			"name": "Mud Mephit",
-			"id": "mud-mephit",
 			"source": "MM",
 			"page": 216,
 			"otherSources": [
@@ -103589,7 +103144,6 @@
 		},
 		{
 			"name": "Mule",
-			"id": "mule",
 			"source": "MM",
 			"page": 333,
 			"srd": true,
@@ -103668,7 +103222,6 @@
 		},
 		{
 			"name": "Mummy",
-			"id": "mummy",
 			"source": "MM",
 			"page": 228,
 			"srd": true,
@@ -103806,7 +103359,6 @@
 		},
 		{
 			"name": "Mummy Lord",
-			"id": "mummy-lord",
 			"source": "MM",
 			"page": 229,
 			"srd": true,
@@ -104302,7 +103854,6 @@
 		},
 		{
 			"name": "Myconid Adult",
-			"id": "myconid-adult",
 			"source": "MM",
 			"page": 232,
 			"otherSources": [
@@ -104443,7 +103994,6 @@
 		},
 		{
 			"name": "Myconid Sovereign",
-			"id": "myconid-sovereign",
 			"source": "MM",
 			"page": 232,
 			"otherSources": [
@@ -104612,7 +104162,6 @@
 		},
 		{
 			"name": "Myconid Sprout",
-			"id": "myconid-sprout",
 			"source": "MM",
 			"page": 230,
 			"otherSources": [
@@ -105076,7 +104625,6 @@
 		},
 		{
 			"name": "Naiad",
-			"id": "naiad",
 			"group": "Nymph",
 			"source": "MOT",
 			"page": 236,
@@ -105211,7 +104759,6 @@
 		},
 		{
 			"name": "Nalfeshnee",
-			"id": "nalfeshnee",
 			"source": "MM",
 			"page": 62,
 			"srd": true,
@@ -105401,7 +104948,7 @@
 				{
 					"ac": 20,
 					"from": [
-						"{@items plate|plate armor}",
+						"{@items plate armor}",
 						"{@items shield}"
 					]
 				}
@@ -105707,7 +105254,6 @@
 		},
 		{
 			"name": "Necromancer",
-			"id": "necromancer",
 			"source": "VGM",
 			"page": 217,
 			"otherSources": [
@@ -106015,7 +105561,6 @@
 		},
 		{
 			"name": "Needle Blight",
-			"id": "needle-blight",
 			"source": "MM",
 			"page": 32,
 			"otherSources": [
@@ -107223,7 +106768,6 @@
 		},
 		{
 			"name": "Nereid",
-			"id": "nereid",
 			"source": "TftYP",
 			"page": 240,
 			"size": "M",
@@ -107346,7 +106890,6 @@
 		},
 		{
 			"name": "Nergaliid",
-			"id": "nergaliid",
 			"source": "EGW",
 			"page": 296,
 			"size": "L",
@@ -107465,7 +107008,6 @@
 		},
 		{
 			"name": "Night Hag",
-			"id": "night-hag",
 			"source": "MM",
 			"page": 178,
 			"srd": true,
@@ -107793,7 +107335,6 @@
 		},
 		{
 			"name": "Nightmare",
-			"id": "nightmare",
 			"source": "MM",
 			"page": 235,
 			"srd": true,
@@ -107899,7 +107440,6 @@
 		},
 		{
 			"name": "Nightmare Shepherd",
-			"id": "nightmare-shepherd",
 			"source": "MOT",
 			"page": 221,
 			"size": "L",
@@ -108052,7 +107592,6 @@
 		},
 		{
 			"name": "Nightveil Specter",
-			"id": "nightveil-specter",
 			"source": "GGR",
 			"page": 215,
 			"size": "M",
@@ -108462,7 +108001,6 @@
 		},
 		{
 			"name": "Niv-Mizzet",
-			"id": "niv-mizzet",
 			"isNamedCreature": true,
 			"source": "GGR",
 			"page": 241,
@@ -108753,7 +108291,6 @@
 		},
 		{
 			"name": "Nivix Cyclops",
-			"id": "nivix-cyclops",
 			"source": "GGR",
 			"page": 216,
 			"size": "L",
@@ -108765,7 +108302,7 @@
 				{
 					"ac": 14,
 					"from": [
-						"{@items half plate}"
+						"{@items half plate armor|half plate}"
 					]
 				}
 			],
@@ -108863,7 +108400,6 @@
 		},
 		{
 			"name": "Noble",
-			"id": "noble",
 			"source": "MM",
 			"page": 348,
 			"srd": true,
@@ -109002,7 +108538,6 @@
 		},
 		{
 			"name": "Nothic",
-			"id": "nothic",
 			"source": "MM",
 			"page": 236,
 			"otherSources": [
@@ -109258,7 +108793,6 @@
 		},
 		{
 			"name": "Nycaloth",
-			"id": "nycaloth",
 			"source": "MM",
 			"page": 314,
 			"otherSources": [
@@ -109453,7 +108987,6 @@
 		},
 		{
 			"name": "Nyx-Fleece Ram",
-			"id": "nyx-fleece-ram",
 			"source": "MOT",
 			"page": 233,
 			"size": "M",
@@ -109532,7 +109065,6 @@
 		},
 		{
 			"name": "Oaken Bolter",
-			"id": "oaken-bolter",
 			"source": "MTF",
 			"page": 126,
 			"size": "M",
@@ -109757,7 +109289,6 @@
 		},
 		{
 			"name": "Obzedat Ghost",
-			"id": "obzedat-ghost",
 			"source": "GGR",
 			"page": 245,
 			"size": "M",
@@ -110315,7 +109846,6 @@
 		},
 		{
 			"name": "Oceanus",
-			"id": "oceanus",
 			"isNpc": true,
 			"source": "GoS",
 			"page": 246,
@@ -110420,7 +109950,6 @@
 		},
 		{
 			"name": "Ochre Jelly",
-			"id": "ochre-jelly",
 			"source": "MM",
 			"page": 243,
 			"srd": true,
@@ -110552,7 +110081,6 @@
 		},
 		{
 			"name": "Octopus",
-			"id": "octopus",
 			"source": "MM",
 			"page": 333,
 			"srd": true,
@@ -110664,7 +110192,6 @@
 		},
 		{
 			"name": "Ogre",
-			"id": "ogre",
 			"source": "MM",
 			"page": 237,
 			"srd": true,
@@ -111190,7 +110717,6 @@
 		},
 		{
 			"name": "Ogre Zombie",
-			"id": "ogre-zombie",
 			"source": "MM",
 			"page": 316,
 			"srd": true,
@@ -111613,7 +111139,6 @@
 		},
 		{
 			"name": "Oni",
-			"id": "oni",
 			"source": "MM",
 			"page": 239,
 			"srd": true,
@@ -111790,7 +111315,6 @@
 		},
 		{
 			"name": "Ooze Master",
-			"id": "ooze-master",
 			"source": "TftYP",
 			"page": 241,
 			"size": "H",
@@ -111985,7 +111509,6 @@
 		},
 		{
 			"name": "Oracle",
-			"id": "oracle",
 			"source": "MOT",
 			"page": 238,
 			"size": "M",
@@ -112098,7 +111621,6 @@
 		},
 		{
 			"name": "Orc",
-			"id": "orc",
 			"source": "MM",
 			"page": 246,
 			"srd": true,
@@ -112250,7 +111772,6 @@
 		},
 		{
 			"name": "Orc Blade of Ilneval",
-			"id": "orc-blade-of-ilneval",
 			"source": "VGM",
 			"page": 183,
 			"size": "M",
@@ -112381,7 +111902,6 @@
 		},
 		{
 			"name": "Orc Claw of Luthic",
-			"id": "orc-claw-of-luthic",
 			"source": "VGM",
 			"page": 183,
 			"size": "M",
@@ -112529,7 +112049,6 @@
 		},
 		{
 			"name": "Orc Eye of Gruumsh",
-			"id": "orc-eye-of-gruumsh",
 			"source": "MM",
 			"page": 247,
 			"otherSources": [
@@ -112689,7 +112208,6 @@
 		},
 		{
 			"name": "Orc Hand of Yurtrus",
-			"id": "orc-hand-of-yurtrus",
 			"source": "VGM",
 			"page": 184,
 			"size": "M",
@@ -112825,7 +112343,6 @@
 		},
 		{
 			"name": "Orc Nurtured One of Yurtrus",
-			"id": "orc-nurtured-one-of-yurtrus",
 			"source": "VGM",
 			"page": 184,
 			"size": "M",
@@ -112936,7 +112453,6 @@
 		},
 		{
 			"name": "Orc Red Fang of Shargaas",
-			"id": "orc-red-fang-of-shargaas",
 			"source": "VGM",
 			"page": 185,
 			"size": "M",
@@ -112954,7 +112470,7 @@
 				{
 					"ac": 15,
 					"from": [
-						"{{@items plate|plate armor}"
+						"{@items plate armor}"
 					]
 				}
 			],
@@ -113073,7 +112589,6 @@
 		},
 		{
 			"name": "Orc War Chief",
-			"id": "orc-war-chief",
 			"source": "MM",
 			"page": 246,
 			"otherSources": [
@@ -113466,7 +112981,6 @@
 		},
 		{
 			"name": "Oread",
-			"id": "oread",
 			"group": "Nymph",
 			"source": "MOT",
 			"page": 237,
@@ -113602,7 +113116,6 @@
 		},
 		{
 			"name": "Orog",
-			"id": "orog",
 			"source": "MM",
 			"page": 247,
 			"otherSources": [
@@ -113643,7 +113156,7 @@
 				{
 					"ac": 18,
 					"from": [
-						"{@items plate|plate armor}"
+						"{@items plate armor}"
 					]
 				}
 			],
@@ -113767,7 +113280,7 @@
 				{
 					"ac": 17,
 					"from": [
-						"{@items half plate}"
+						"{@items half plate armor|half plate}"
 					]
 				}
 			],
@@ -113940,7 +113453,6 @@
 		},
 		{
 			"name": "Orzhov Giant",
-			"id": "orzhov-giant",
 			"source": "GGR",
 			"page": 202,
 			"size": "L",
@@ -113953,7 +113465,7 @@
 				{
 					"ac": 18,
 					"from": [
-						"{@items plate|plate armor}"
+						"{@items plate armor}"
 					]
 				}
 			],
@@ -114037,7 +113549,6 @@
 		},
 		{
 			"name": "Otyugh",
-			"id": "otyugh",
 			"source": "MM",
 			"page": 248,
 			"srd": true,
@@ -114172,7 +113683,6 @@
 		},
 		{
 			"name": "Owl",
-			"id": "owl",
 			"source": "MM",
 			"page": 333,
 			"srd": true,
@@ -114266,7 +113776,6 @@
 		},
 		{
 			"name": "Owlbear",
-			"id": "owlbear",
 			"source": "MM",
 			"page": 249,
 			"srd": true,
@@ -114481,7 +113990,6 @@
 		},
 		{
 			"name": "Panther",
-			"id": "panther",
 			"source": "MM",
 			"page": 333,
 			"srd": true,
@@ -114579,7 +114087,6 @@
 		},
 		{
 			"name": "Pegasus",
-			"id": "pegasus",
 			"source": "MM",
 			"page": 250,
 			"srd": true,
@@ -114666,7 +114173,6 @@
 		},
 		{
 			"name": "Pentadrone",
-			"id": "pentadrone",
 			"group": "Modrons",
 			"source": "MM",
 			"page": 226,
@@ -114786,7 +114292,6 @@
 		},
 		{
 			"name": "Peryton",
-			"id": "peryton",
 			"source": "MM",
 			"page": 251,
 			"otherSources": [
@@ -114917,7 +114422,6 @@
 		},
 		{
 			"name": "Phantom Warrior",
-			"id": "phantom-warrior",
 			"source": "CoS",
 			"page": 235,
 			"size": "M",
@@ -115036,7 +114540,6 @@
 		},
 		{
 			"name": "Phase Spider",
-			"id": "phase-spider",
 			"source": "MM",
 			"page": 334,
 			"srd": true,
@@ -115333,7 +114836,6 @@
 		},
 		{
 			"name": "Phylaskia",
-			"id": "phylaskia",
 			"source": "MOT",
 			"page": 239,
 			"size": "L",
@@ -115346,7 +114848,7 @@
 				{
 					"ac": 18,
 					"from": [
-						"{@items plate|plate armor}"
+						"{@items plate armor}"
 					]
 				}
 			],
@@ -115457,7 +114959,6 @@
 		},
 		{
 			"name": "Piercer",
-			"id": "piercer",
 			"source": "MM",
 			"page": 252,
 			"otherSources": [
@@ -115562,7 +115063,6 @@
 		},
 		{
 			"name": "Pirate Bosun",
-			"id": "pirate-bosun",
 			"source": "GoS",
 			"page": 247,
 			"size": "M",
@@ -115579,7 +115079,7 @@
 				{
 					"ac": 12,
 					"from": [
-						"{{@items plate|plate armor}"
+						"{@items plate armor}"
 					]
 				}
 			],
@@ -115654,7 +115154,6 @@
 		},
 		{
 			"name": "Pirate Captain",
-			"id": "pirate-captain",
 			"source": "GoS",
 			"page": 247,
 			"size": "M",
@@ -115671,7 +115170,7 @@
 				{
 					"ac": 14,
 					"from": [
-						"{{@items plate|plate armor}"
+						"{@items plate armor}"
 					]
 				}
 			],
@@ -115760,7 +115259,6 @@
 		},
 		{
 			"name": "Pirate Deck Wizard",
-			"id": "pirate-deck-wizard",
 			"source": "GoS",
 			"page": 248,
 			"size": "M",
@@ -115873,7 +115371,6 @@
 		},
 		{
 			"name": "Pirate First Mate",
-			"id": "pirate-first-mate",
 			"source": "GoS",
 			"page": 248,
 			"size": "M",
@@ -115956,7 +115453,6 @@
 		},
 		{
 			"name": "Pit Fiend",
-			"id": "pit-fiend",
 			"source": "MM",
 			"page": 77,
 			"srd": true,
@@ -116148,7 +115644,6 @@
 		},
 		{
 			"name": "Pixie",
-			"id": "pixie",
 			"source": "MM",
 			"page": 253,
 			"otherSources": [
@@ -116265,7 +115760,6 @@
 		},
 		{
 			"name": "Planetar",
-			"id": "planetar",
 			"group": "Angels",
 			"source": "MM",
 			"page": 17,
@@ -116757,7 +116251,6 @@
 		},
 		{
 			"name": "Plesiosaurus",
-			"id": "plesiosaurus",
 			"group": "Dinosaurs",
 			"source": "MM",
 			"page": 80,
@@ -116846,7 +116339,6 @@
 		},
 		{
 			"name": "Poisonous Snake",
-			"id": "poisonous-snake",
 			"source": "MM",
 			"page": 334,
 			"srd": true,
@@ -116926,7 +116418,6 @@
 		},
 		{
 			"name": "Polar Bear",
-			"id": "polar-bear",
 			"source": "MM",
 			"page": 334,
 			"srd": true,
@@ -117035,7 +116526,6 @@
 		},
 		{
 			"name": "Poltergeist",
-			"id": "poltergeist",
 			"source": "MM",
 			"page": 279,
 			"otherSources": [
@@ -117170,7 +116660,6 @@
 		},
 		{
 			"name": "Polukranos",
-			"id": "polukranos",
 			"isNamedCreature": true,
 			"source": "MOT",
 			"page": 231,
@@ -117327,7 +116816,6 @@
 		},
 		{
 			"name": "Pony",
-			"id": "pony",
 			"source": "MM",
 			"page": 335,
 			"srd": true,
@@ -117384,7 +116872,6 @@
 		},
 		{
 			"name": "Precognitive Mage",
-			"id": "precognitive-mage",
 			"source": "GGR",
 			"page": 228,
 			"size": "M",
@@ -117498,7 +116985,6 @@
 		},
 		{
 			"name": "Priest",
-			"id": "priest",
 			"source": "MM",
 			"page": 348,
 			"srd": true,
@@ -117806,7 +117292,6 @@
 		},
 		{
 			"name": "Pseudodragon",
-			"id": "pseudodragon",
 			"source": "MM",
 			"page": 254,
 			"srd": true,
@@ -118460,7 +117945,6 @@
 		},
 		{
 			"name": "Pteranodon",
-			"id": "pteranodon",
 			"group": "Dinosaurs",
 			"source": "MM",
 			"page": 80,
@@ -118547,7 +118031,6 @@
 		},
 		{
 			"name": "Purple Worm",
-			"id": "purple-worm",
 			"source": "MM",
 			"page": 255,
 			"srd": true,
@@ -118657,7 +118140,6 @@
 		},
 		{
 			"name": "Quadrone",
-			"id": "quadrone",
 			"group": "Modrons",
 			"source": "MM",
 			"page": 226,
@@ -118780,7 +118262,6 @@
 		},
 		{
 			"name": "Quaggoth",
-			"id": "quaggoth",
 			"source": "MM",
 			"page": 256,
 			"otherSources": [
@@ -118891,7 +118372,6 @@
 		},
 		{
 			"name": "Quaggoth Spore Servant",
-			"id": "quaggoth-spore-servant",
 			"source": "MM",
 			"page": 230,
 			"otherSources": [
@@ -118982,7 +118462,6 @@
 		},
 		{
 			"name": "Quaggoth Thonot",
-			"id": "quaggoth-thonot",
 			"source": "MM",
 			"page": 256,
 			"otherSources": [
@@ -119446,7 +118925,6 @@
 		},
 		{
 			"name": "Quipper",
-			"id": "quipper",
 			"source": "MM",
 			"page": 335,
 			"srd": true,
@@ -119541,7 +119019,6 @@
 		},
 		{
 			"name": "Rahadin, Cursed Servant",
-			"id": "rahadin-cursed-servant",
 			"isNpc": true,
 			"source": "CoS",
 			"page": 237,
@@ -119687,7 +119164,6 @@
 		},
 		{
 			"name": "Rakdos",
-			"id": "rakdos",
 			"isNamedCreature": true,
 			"source": "GGR",
 			"page": 247,
@@ -119877,7 +119353,6 @@
 		},
 		{
 			"name": "Rakdos Lampooner",
-			"id": "rakdos-lampooner",
 			"source": "GGR",
 			"page": 248,
 			"size": "M",
@@ -119984,7 +119459,6 @@
 		},
 		{
 			"name": "Rakdos Performer, Blade Juggler",
-			"id": "rakdos-performer, blade-juggler",
 			"source": "GGR",
 			"page": 249,
 			"size": "M",
@@ -120071,7 +119545,6 @@
 		},
 		{
 			"name": "Rakdos Performer, Fire Eater",
-			"id": "rakdos-performer, fire-eater",
 			"source": "GGR",
 			"page": 249,
 			"size": "M",
@@ -120165,7 +119638,6 @@
 		},
 		{
 			"name": "Rakdos Performer, High-Wire Acrobat",
-			"id": "rakdos-performer, high-wire-acrobat",
 			"source": "GGR",
 			"page": 249,
 			"size": "M",
@@ -120250,7 +119722,6 @@
 		},
 		{
 			"name": "Rakshasa",
-			"id": "rakshasa",
 			"source": "MM",
 			"page": 257,
 			"srd": true,
@@ -120643,7 +120114,6 @@
 		},
 		{
 			"name": "Rat",
-			"id": "rat",
 			"source": "MM",
 			"page": 335,
 			"srd": true,
@@ -120738,7 +120208,6 @@
 		},
 		{
 			"name": "Raven",
-			"id": "raven",
 			"source": "MM",
 			"page": 335,
 			"srd": true,
@@ -120813,7 +120282,6 @@
 		},
 		{
 			"name": "Reckoner",
-			"id": "reckoner",
 			"source": "GGR",
 			"page": 231,
 			"size": "M",
@@ -120831,7 +120299,7 @@
 				{
 					"ac": 18,
 					"from": [
-						"{@items plate|plate armor}"
+						"{@items plate armor}"
 					]
 				}
 			],
@@ -121111,7 +120579,6 @@
 		},
 		{
 			"name": "Red Dragon Wyrmling",
-			"id": "red-dragon-wyrmling",
 			"group": "Chromatic Dragon",
 			"source": "MM",
 			"page": 98,
@@ -121217,7 +120684,6 @@
 		},
 		{
 			"name": "Red Guard Drake",
-			"id": "red-guard-drake",
 			"source": "VGM",
 			"page": 158,
 			"size": "M",
@@ -121313,7 +120779,6 @@
 		},
 		{
 			"name": "Red Slaad",
-			"id": "red-slaad",
 			"source": "MM",
 			"page": 276,
 			"otherSources": [
@@ -121572,7 +121037,6 @@
 		},
 		{
 			"name": "Reef Shark",
-			"id": "reef-shark",
 			"source": "MM",
 			"page": 336,
 			"srd": true,
@@ -122262,7 +121726,6 @@
 		},
 		{
 			"name": "Remorhaz",
-			"id": "remorhaz",
 			"source": "MM",
 			"page": 258,
 			"srd": true,
@@ -122554,7 +122017,6 @@
 		},
 		{
 			"name": "Returned Drifter",
-			"id": "returned-drifter",
 			"source": "MOT",
 			"page": 240,
 			"size": "M",
@@ -122647,7 +122109,6 @@
 		},
 		{
 			"name": "Returned Kakomantis",
-			"id": "returned-kakomantis",
 			"source": "MOT",
 			"page": 240,
 			"size": "M",
@@ -122749,7 +122210,6 @@
 		},
 		{
 			"name": "Returned Palamnite",
-			"id": "returned-palamnite",
 			"source": "MOT",
 			"page": 241,
 			"size": "M",
@@ -122853,7 +122313,6 @@
 		},
 		{
 			"name": "Returned Sentry",
-			"id": "returned-sentry",
 			"source": "MOT",
 			"page": 241,
 			"size": "M",
@@ -122955,7 +122414,6 @@
 		},
 		{
 			"name": "Revenant",
-			"id": "revenant",
 			"source": "MM",
 			"page": 259,
 			"otherSources": [
@@ -123133,7 +122591,6 @@
 		},
 		{
 			"name": "Rhinoceros",
-			"id": "rhinoceros",
 			"source": "MM",
 			"page": 336,
 			"srd": true,
@@ -123215,7 +122672,6 @@
 		},
 		{
 			"name": "Riding Horse",
-			"id": "riding-horse",
 			"source": "MM",
 			"page": 336,
 			"srd": true,
@@ -123292,7 +122748,6 @@
 		},
 		{
 			"name": "Rip Tide Priest",
-			"id": "rip-tide-priest",
 			"source": "GoS",
 			"page": 248,
 			"size": "M",
@@ -123405,7 +122860,6 @@
 		},
 		{
 			"name": "Roc",
-			"id": "roc",
 			"source": "MM",
 			"page": 260,
 			"srd": true,
@@ -123536,7 +122990,6 @@
 		},
 		{
 			"name": "Roper",
-			"id": "roper",
 			"source": "MM",
 			"page": 261,
 			"srd": true,
@@ -123788,7 +123241,6 @@
 		},
 		{
 			"name": "Rothé",
-			"id": "rothé",
 			"source": "VGM",
 			"page": 208,
 			"size": "L",
@@ -123857,7 +123309,6 @@
 		},
 		{
 			"name": "Rubblebelt Stalker",
-			"id": "rubblebelt-stalker",
 			"source": "GGR",
 			"page": 239,
 			"size": "M",
@@ -123962,7 +123413,6 @@
 		},
 		{
 			"name": "Rug of Smothering",
-			"id": "rug-of-smothering",
 			"group": "Animated Objects",
 			"source": "MM",
 			"page": 20,
@@ -124170,7 +123620,6 @@
 		},
 		{
 			"name": "Rust Monster",
-			"id": "rust-monster",
 			"source": "MM",
 			"page": 262,
 			"srd": true,
@@ -124383,7 +123832,6 @@
 		},
 		{
 			"name": "Saber-Toothed Tiger",
-			"id": "saber-toothed-tiger",
 			"source": "MM",
 			"page": 336,
 			"srd": true,
@@ -124624,7 +124072,6 @@
 		},
 		{
 			"name": "Sahuagin",
-			"id": "sahuagin",
 			"source": "MM",
 			"page": 263,
 			"srd": true,
@@ -124770,7 +124217,6 @@
 		},
 		{
 			"name": "Sahuagin Baron",
-			"id": "sahuagin-baron",
 			"source": "MM",
 			"page": 264,
 			"otherSources": [
@@ -124912,7 +124358,6 @@
 		},
 		{
 			"name": "Sahuagin Blademaster",
-			"id": "sahuagin-blademaster",
 			"source": "GoS",
 			"page": 249,
 			"otherSources": [
@@ -124938,7 +124383,7 @@
 				{
 					"ac": 20,
 					"from": [
-						"{@items plate|plate armor}",
+						"{@items plate armor}",
 						"{@items shield}"
 					]
 				}
@@ -125040,7 +124485,6 @@
 		},
 		{
 			"name": "Sahuagin Champion",
-			"id": "sahuagin-champion",
 			"source": "GoS",
 			"page": 249,
 			"size": "M",
@@ -125156,7 +124600,6 @@
 		},
 		{
 			"name": "Sahuagin Coral Smasher",
-			"id": "sahuagin-coral-smasher",
 			"source": "GoS",
 			"page": 249,
 			"size": "M",
@@ -125280,7 +124723,6 @@
 		},
 		{
 			"name": "Sahuagin Deep Diver",
-			"id": "sahuagin-deep-diver",
 			"source": "GoS",
 			"page": 250,
 			"otherSources": [
@@ -125427,7 +124869,6 @@
 		},
 		{
 			"name": "Sahuagin Hatchling Swarm",
-			"id": "sahuagin-hatchling-swarm",
 			"source": "GoS",
 			"page": 250,
 			"otherSources": [
@@ -125533,7 +124974,6 @@
 		},
 		{
 			"name": "Sahuagin High Priestess",
-			"id": "sahuagin-high-priestess",
 			"source": "GoS",
 			"page": 251,
 			"otherSources": [
@@ -125708,7 +125148,6 @@
 		},
 		{
 			"name": "Sahuagin Priestess",
-			"id": "sahuagin-priestess",
 			"source": "MM",
 			"page": 264,
 			"otherSources": [
@@ -125882,7 +125321,6 @@
 		},
 		{
 			"name": "Sahuagin Warlock of Uk'otoa",
-			"id": "sahuagin-warlock-of-ukotoa",
 			"source": "EGW",
 			"page": 297,
 			"size": "M",
@@ -126053,7 +125491,6 @@
 		},
 		{
 			"name": "Sahuagin Wave Shaper",
-			"id": "sahuagin-wave-shaper",
 			"source": "GoS",
 			"page": 251,
 			"size": "M",
@@ -126196,7 +125633,6 @@
 		},
 		{
 			"name": "Salamander",
-			"id": "salamander",
 			"source": "MM",
 			"page": 266,
 			"srd": true,
@@ -126332,7 +125768,6 @@
 		},
 		{
 			"name": "Sanbalet",
-			"id": "sanbalet",
 			"isNpc": true,
 			"source": "GoS",
 			"page": 252,
@@ -126432,7 +125867,6 @@
 		},
 		{
 			"name": "Satyr",
-			"id": "satyr",
 			"source": "MM",
 			"page": 267,
 			"srd": true,
@@ -126584,7 +126018,6 @@
 		},
 		{
 			"name": "Satyr Reveler",
-			"id": "satyr-reveler",
 			"source": "MOT",
 			"page": 242,
 			"size": "M",
@@ -126688,7 +126121,6 @@
 		},
 		{
 			"name": "Satyr Thornbearer",
-			"id": "satyr-thornbearer",
 			"source": "MOT",
 			"page": 243,
 			"size": "M",
@@ -126795,7 +126227,6 @@
 		},
 		{
 			"name": "Scarecrow",
-			"id": "scarecrow",
 			"source": "MM",
 			"page": 268,
 			"otherSources": [
@@ -127228,7 +126659,6 @@
 		},
 		{
 			"name": "Scorchbringer Guard",
-			"id": "scorchbringer-guard",
 			"source": "GGR",
 			"page": 243,
 			"size": "M",
@@ -127310,7 +126740,6 @@
 		},
 		{
 			"name": "Scorpion",
-			"id": "scorpion",
 			"source": "MM",
 			"page": 337,
 			"srd": true,
@@ -127379,7 +126808,6 @@
 		},
 		{
 			"name": "Scout",
-			"id": "scout",
 			"source": "MM",
 			"page": 349,
 			"srd": true,
@@ -127627,7 +127055,6 @@
 		},
 		{
 			"name": "Sea Fury",
-			"id": "sea-fury",
 			"group": "Hags",
 			"source": "EGW",
 			"page": 299,
@@ -127806,7 +127233,6 @@
 		},
 		{
 			"name": "Sea Hag",
-			"id": "sea-hag",
 			"source": "MM",
 			"page": 179,
 			"srd": true,
@@ -128027,7 +127453,6 @@
 		},
 		{
 			"name": "Sea Horse",
-			"id": "sea-horse",
 			"source": "MM",
 			"page": 337,
 			"srd": true,
@@ -128074,7 +127499,6 @@
 		},
 		{
 			"name": "Sea Lion",
-			"id": "sea-lion",
 			"source": "TftYP",
 			"page": 242,
 			"otherSources": [
@@ -128516,7 +127940,6 @@
 		},
 		{
 			"name": "Servitor Thrull",
-			"id": "servitor-thrull",
 			"source": "GGR",
 			"page": 221,
 			"size": "S",
@@ -128589,7 +128012,6 @@
 		},
 		{
 			"name": "Setessan Hoplite",
-			"id": "setessan-hoplite",
 			"source": "MOT",
 			"page": 229,
 			"size": "M",
@@ -129193,7 +128615,6 @@
 		},
 		{
 			"name": "Shadow",
-			"id": "shadow",
 			"source": "MM",
 			"page": 269,
 			"srd": true,
@@ -129342,7 +128763,6 @@
 		},
 		{
 			"name": "Shadow Demon",
-			"id": "shadow-demon",
 			"source": "MM",
 			"page": 64,
 			"otherSources": [
@@ -129501,7 +128921,6 @@
 		},
 		{
 			"name": "Shadow Horror",
-			"id": "shadow-horror",
 			"source": "GGR",
 			"page": 205,
 			"size": "L",
@@ -129831,7 +129250,6 @@
 		},
 		{
 			"name": "Shadow Spirit",
-			"id": "shadow-spirit",
 			"source": "TCE",
 			"cr": "N/A",
 			"page": 114,
@@ -129933,7 +129351,6 @@
 		},
 		{
 			"name": "Shadowghast",
-			"id": "shadowghast",
 			"source": "EGW",
 			"page": 299,
 			"size": "M",
@@ -130035,7 +129452,6 @@
 		},
 		{
 			"name": "Shambling Mound",
-			"id": "shambling-mound",
 			"source": "MM",
 			"page": 270,
 			"srd": true,
@@ -130174,7 +129590,6 @@
 		},
 		{
 			"name": "Shell Shark",
-			"id": "shell-shark",
 			"source": "GoS",
 			"page": 252,
 			"size": "M",
@@ -130270,7 +129685,6 @@
 		},
 		{
 			"name": "Shield Guardian",
-			"id": "shield-guardian",
 			"source": "MM",
 			"page": 271,
 			"srd": true,
@@ -130651,7 +130065,6 @@
 		},
 		{
 			"name": "Shrieker",
-			"id": "shrieker",
 			"source": "MM",
 			"page": 138,
 			"srd": true,
@@ -131049,7 +130462,6 @@
 		},
 		{
 			"name": "Silver Dragon Wyrmling",
-			"id": "silver-dragon-wyrmling",
 			"group": "Metallic Dragon",
 			"source": "MM",
 			"page": 118,
@@ -131170,7 +130582,6 @@
 		},
 		{
 			"name": "Sire of Insanity",
-			"id": "sire-of-insanity",
 			"source": "GGR",
 			"page": 197,
 			"size": "H",
@@ -131324,7 +130735,6 @@
 		},
 		{
 			"name": "Skeletal Alchemist",
-			"id": "skeletal-alchemist",
 			"source": "GoS",
 			"page": 253,
 			"size": "M",
@@ -131425,7 +130835,6 @@
 		},
 		{
 			"name": "Skeletal Juggernaut",
-			"id": "skeletal-juggernaut",
 			"source": "GoS",
 			"page": 253,
 			"otherSources": [
@@ -131528,7 +130937,6 @@
 		},
 		{
 			"name": "Skeletal Swarm",
-			"id": "skeletal-swarm",
 			"source": "GoS",
 			"page": 254,
 			"otherSources": [
@@ -131631,7 +131039,6 @@
 		},
 		{
 			"name": "Skeleton",
-			"id": "skeleton",
 			"source": "MM",
 			"page": 272,
 			"srd": true,
@@ -131772,7 +131179,6 @@
 		},
 		{
 			"name": "Sken Zabriss",
-			"id": "sken-zabriss",
 			"isNpc": true,
 			"source": "EGW",
 			"page": 221,
@@ -131861,7 +131267,6 @@
 		},
 		{
 			"name": "Skittering Horror",
-			"id": "skittering-horror",
 			"source": "GGR",
 			"page": 205,
 			"size": "H",
@@ -132133,7 +131538,7 @@
 				{
 					"ac": 18,
 					"from": [
-						"{@items plate}"
+						"{@items plate armor|plate}"
 					]
 				}
 			],
@@ -132318,7 +131723,6 @@
 		},
 		{
 			"name": "Skum",
-			"id": "skum",
 			"source": "GoS",
 			"page": 254,
 			"size": "M",
@@ -132439,7 +131843,6 @@
 		},
 		{
 			"name": "Skyjek Roc",
-			"id": "skyjek-roc",
 			"source": "GGR",
 			"page": 219,
 			"size": "L",
@@ -132525,7 +131928,6 @@
 		},
 		{
 			"name": "Skyswimmer",
-			"id": "skyswimmer",
 			"source": "GGR",
 			"page": 220,
 			"size": "G",
@@ -132617,7 +132019,6 @@
 		},
 		{
 			"name": "Slaad Tadpole",
-			"id": "slaad-tadpole",
 			"source": "MM",
 			"page": 276,
 			"otherSources": [
@@ -132971,7 +132372,6 @@
 		},
 		{
 			"name": "Smoke Mephit",
-			"id": "smoke-mephit",
 			"source": "MM",
 			"page": 217,
 			"otherSources": [
@@ -133320,7 +132720,6 @@
 		},
 		{
 			"name": "Solar",
-			"id": "solar",
 			"group": "Angels",
 			"source": "MM",
 			"page": 18,
@@ -133658,7 +133057,6 @@
 		},
 		{
 			"name": "Soldier",
-			"id": "soldier",
 			"source": "GGR",
 			"page": 226,
 			"otherSources": [
@@ -133820,7 +133218,6 @@
 		},
 		{
 			"name": "Soul Monger",
-			"id": "soul-monger",
 			"source": "MTF",
 			"page": 226,
 			"size": "M",
@@ -133837,7 +133234,7 @@
 				{
 					"ac": 15,
 					"from": [
-						"{{@items plate|plate armor}"
+						"{@items plate armor}"
 					]
 				}
 			],
@@ -134609,7 +134006,6 @@
 		},
 		{
 			"name": "Spectator",
-			"id": "spectator",
 			"group": "Beholders",
 			"source": "MM",
 			"page": 30,
@@ -134773,7 +134169,6 @@
 		},
 		{
 			"name": "Specter",
-			"id": "specter",
 			"source": "MM",
 			"page": 279,
 			"srd": true,
@@ -135180,7 +134575,6 @@
 		},
 		{
 			"name": "Spider",
-			"id": "spider",
 			"source": "MM",
 			"page": 337,
 			"srd": true,
@@ -135406,7 +134800,6 @@
 		},
 		{
 			"name": "Spined Devil",
-			"id": "spined-devil",
 			"source": "MM",
 			"page": 78,
 			"otherSources": [
@@ -135559,7 +134952,6 @@
 		},
 		{
 			"name": "Spirit Naga",
-			"id": "spirit-naga",
 			"source": "MM",
 			"page": 234,
 			"srd": true,
@@ -136177,7 +135569,6 @@
 		},
 		{
 			"name": "Sprite",
-			"id": "sprite",
 			"source": "MM",
 			"page": 283,
 			"srd": true,
@@ -136297,7 +135688,6 @@
 		},
 		{
 			"name": "Spy",
-			"id": "spy",
 			"source": "MM",
 			"page": 349,
 			"srd": true,
@@ -137519,7 +136909,6 @@
 		},
 		{
 			"name": "Steam Mephit",
-			"id": "steam-mephit",
 			"source": "MM",
 			"page": 217,
 			"srd": true,
@@ -137659,7 +137048,6 @@
 		},
 		{
 			"name": "Steel Defender",
-			"id": "steel-defender",
 			"source": "TCE",
 			"cr": "N/A",
 			"page": 19,
@@ -138096,7 +137484,6 @@
 		},
 		{
 			"name": "Stirge",
-			"id": "stirge",
 			"source": "MM",
 			"page": 284,
 			"srd": true,
@@ -138328,7 +137715,6 @@
 		},
 		{
 			"name": "Stone Giant",
-			"id": "stone-giant",
 			"source": "MM",
 			"page": 156,
 			"srd": true,
@@ -138622,7 +138008,6 @@
 		},
 		{
 			"name": "Stone Golem",
-			"id": "stone-golem",
 			"source": "MM",
 			"page": 170,
 			"srd": true,
@@ -138888,7 +138273,6 @@
 		},
 		{
 			"name": "Storm Giant",
-			"id": "storm-giant",
 			"source": "MM",
 			"page": 156,
 			"srd": true,
@@ -139233,7 +138617,6 @@
 		},
 		{
 			"name": "Strahd Zombie",
-			"id": "strahd-zombie",
 			"source": "CoS",
 			"page": 241,
 			"size": "M",
@@ -139332,7 +138715,6 @@
 		},
 		{
 			"name": "Strahd von Zarovich",
-			"id": "strahd-von-zarovich",
 			"isNpc": true,
 			"isNamedCreature": true,
 			"source": "CoS",
@@ -139599,7 +138981,6 @@
 		},
 		{
 			"name": "Strahd's Animated Armor",
-			"id": "strahd's animated armor",
 			"source": "CoS",
 			"page": 227,
 			"size": "M",
@@ -139805,7 +139186,6 @@
 		},
 		{
 			"name": "Succubus",
-			"id": "succubus",
 			"source": "MM",
 			"page": 285,
 			"srd": true,
@@ -140121,7 +139501,6 @@
 		},
 		{
 			"name": "Sunder Shaman",
-			"id": "sunder-shaman",
 			"source": "GGR",
 			"page": 202,
 			"size": "H",
@@ -140238,7 +139617,6 @@
 		},
 		{
 			"name": "Swarm of Bats",
-			"id": "swarm-of-bats",
 			"source": "MM",
 			"page": 337,
 			"srd": true,
@@ -140366,7 +139744,6 @@
 		},
 		{
 			"name": "Swarm of Beetles",
-			"id": "swarm-of-beetles",
 			"source": "MM",
 			"page": 338,
 			"srd": true,
@@ -140460,7 +139837,6 @@
 		},
 		{
 			"name": "Swarm of Centipedes",
-			"id": "swarm-of-centipedes",
 			"source": "MM",
 			"page": 338,
 			"srd": true,
@@ -140710,7 +140086,6 @@
 		},
 		{
 			"name": "Swarm of Insects",
-			"id": "swarm-of-insects",
 			"source": "MM",
 			"page": 338,
 			"srd": true,
@@ -140830,7 +140205,6 @@
 		},
 		{
 			"name": "Swarm of Poisonous Snakes",
-			"id": "swarm-of-poisonous-snakes",
 			"source": "MM",
 			"page": 338,
 			"srd": true,
@@ -140944,7 +140318,6 @@
 		},
 		{
 			"name": "Swarm of Quippers",
-			"id": "swarm-of-quippers",
 			"source": "MM",
 			"page": 338,
 			"srd": true,
@@ -141069,7 +140442,6 @@
 		},
 		{
 			"name": "Swarm of Rats",
-			"id": "swarm-of-rats",
 			"source": "MM",
 			"page": 339,
 			"srd": true,
@@ -141190,7 +140562,6 @@
 		},
 		{
 			"name": "Swarm of Ravens",
-			"id": "swarm-of-ravens",
 			"source": "MM",
 			"page": 339,
 			"srd": true,
@@ -141507,7 +140878,6 @@
 		},
 		{
 			"name": "Swarm of Spiders",
-			"id": "swarm-of-spiders",
 			"source": "MM",
 			"page": 338,
 			"srd": true,
@@ -141646,7 +141016,6 @@
 		},
 		{
 			"name": "Swarm of Wasps",
-			"id": "swarm-of-wasps",
 			"source": "MM",
 			"page": 338,
 			"srd": true,
@@ -141862,7 +141231,6 @@
 		},
 		{
 			"name": "Swavain Basilisk",
-			"id": "swavain-basilisk",
 			"source": "EGW",
 			"page": 300,
 			"size": "H",
@@ -142590,7 +141958,6 @@
 		},
 		{
 			"name": "Tarrasque",
-			"id": "tarrasque",
 			"source": "MM",
 			"page": 286,
 			"srd": true,
@@ -142898,7 +142265,6 @@
 		},
 		{
 			"name": "The Angry",
-			"id": "the-angry",
 			"source": "MTF",
 			"page": 231,
 			"size": "M",
@@ -143001,7 +142367,6 @@
 		},
 		{
 			"name": "The Hungry",
-			"id": "the-hungry",
 			"source": "MTF",
 			"page": 232,
 			"size": "M",
@@ -143107,7 +142472,6 @@
 		},
 		{
 			"name": "The Lonely",
-			"id": "the-lonely",
 			"source": "MTF",
 			"page": 232,
 			"size": "M",
@@ -143220,7 +142584,6 @@
 		},
 		{
 			"name": "The Lost",
-			"id": "the-lost",
 			"source": "MTF",
 			"page": 233,
 			"size": "M",
@@ -143331,7 +142694,6 @@
 		},
 		{
 			"name": "The Mad Mage of Mount Baratok",
-			"id": "the-mad-mage-of-mount-baratok",
 			"isNpc": true,
 			"source": "CoS",
 			"size": "M",
@@ -143527,7 +142889,6 @@
 		},
 		{
 			"name": "The Wretched",
-			"id": "the-wretched",
 			"source": "MTF",
 			"page": 233,
 			"size": "S",
@@ -143607,7 +142968,6 @@
 		},
 		{
 			"name": "Theran Chimera",
-			"id": "theran-chimera",
 			"source": "MOT",
 			"page": 216,
 			"size": "L",
@@ -143719,7 +143079,6 @@
 		},
 		{
 			"name": "Thorn Slinger",
-			"id": "thorn-slinger",
 			"source": "TftYP",
 			"page": 246,
 			"size": "L",
@@ -143901,7 +143260,6 @@
 		},
 		{
 			"name": "Thought Spy",
-			"id": "thought-spy",
 			"source": "GGR",
 			"page": 233,
 			"size": "M",
@@ -144028,7 +143386,6 @@
 		},
 		{
 			"name": "Thousand Teeth",
-			"id": "thousand-teeth",
 			"shortName": true,
 			"isNpc": true,
 			"isNamedCreature": true,
@@ -144150,7 +143507,6 @@
 		},
 		{
 			"name": "Thri-kreen",
-			"id": "thri-kreen",
 			"source": "MM",
 			"page": 288,
 			"size": "M",
@@ -144683,7 +144039,6 @@
 		},
 		{
 			"name": "Thug",
-			"id": "thug",
 			"source": "MM",
 			"page": 350,
 			"srd": true,
@@ -144831,7 +144186,6 @@
 		},
 		{
 			"name": "Tiamat",
-			"id": "tiamat",
 			"isNpc": true,
 			"isNamedCreature": true,
 			"source": "RoT",
@@ -145075,7 +144429,6 @@
 		},
 		{
 			"name": "Tiger",
-			"id": "tiger",
 			"source": "MM",
 			"page": 339,
 			"srd": true,
@@ -145183,7 +144536,6 @@
 		},
 		{
 			"name": "Tiny Servant",
-			"id": "tiny-servant",
 			"source": "XGE",
 			"cr": "N/A",
 			"page": 169,
@@ -146228,7 +145580,6 @@
 		},
 		{
 			"name": "Transmuter",
-			"id": "transmuter",
 			"source": "VGM",
 			"page": 218,
 			"otherSources": [
@@ -146646,7 +145997,6 @@
 		},
 		{
 			"name": "Treant",
-			"id": "treant",
 			"source": "MM",
 			"page": 289,
 			"srd": true,
@@ -146800,7 +146150,6 @@
 		},
 		{
 			"name": "Tree Blight",
-			"id": "tree-blight",
 			"source": "CoS",
 			"page": 230,
 			"size": "H",
@@ -147000,7 +146349,6 @@
 		},
 		{
 			"name": "Tribal Warrior",
-			"id": "tribal-warrior",
 			"source": "MM",
 			"page": 350,
 			"srd": true,
@@ -147173,7 +146521,6 @@
 		},
 		{
 			"name": "Triceratops",
-			"id": "triceratops",
 			"group": "Dinosaurs",
 			"source": "MM",
 			"page": 80,
@@ -147256,7 +146603,6 @@
 		},
 		{
 			"name": "Tridrone",
-			"id": "tridrone",
 			"group": "Modrons",
 			"source": "MM",
 			"page": 225,
@@ -147372,7 +146718,6 @@
 		},
 		{
 			"name": "Triton Master of Waves",
-			"id": "triton-master-of-waves",
 			"source": "MOT",
 			"page": 245,
 			"size": "M",
@@ -147519,7 +146864,6 @@
 		},
 		{
 			"name": "Triton Shorestalker",
-			"id": "triton-shorestalker",
 			"source": "MOT",
 			"page": 244,
 			"size": "M",
@@ -147646,7 +146990,6 @@
 		},
 		{
 			"name": "Troglodyte",
-			"id": "troglodyte",
 			"source": "MM",
 			"page": 290,
 			"otherSources": [
@@ -147794,7 +147137,6 @@
 		},
 		{
 			"name": "Troll",
-			"id": "troll",
 			"source": "MM",
 			"page": 291,
 			"srd": true,
@@ -147983,7 +147325,6 @@
 		},
 		{
 			"name": "Tromokratis",
-			"id": "tromokratis",
 			"isNamedCreature": true,
 			"source": "MOT",
 			"page": 254,
@@ -148189,7 +147530,6 @@
 		},
 		{
 			"name": "Trostani",
-			"id": "trostani",
 			"isNamedCreature": true,
 			"source": "GGR",
 			"page": 252,
@@ -148400,7 +147740,6 @@
 		},
 		{
 			"name": "Twig Blight",
-			"id": "twig-blight",
 			"source": "MM",
 			"page": 32,
 			"otherSources": [
@@ -148516,7 +147855,6 @@
 		},
 		{
 			"name": "Two-Headed Cerberus",
-			"id": "two-headed-cerberus",
 			"source": "MOT",
 			"page": 215,
 			"size": "M",
@@ -148629,7 +147967,6 @@
 		},
 		{
 			"name": "Typhon",
-			"id": "typhon",
 			"source": "MOT",
 			"page": 246,
 			"size": "H",
@@ -148746,7 +148083,6 @@
 		},
 		{
 			"name": "Tyrannosaurus Rex",
-			"id": "tyrannosaurus-rex",
 			"group": "Dinosaurs",
 			"source": "MM",
 			"page": 80,
@@ -148940,7 +148276,6 @@
 		},
 		{
 			"name": "Udaak",
-			"id": "udaak",
 			"source": "EGW",
 			"page": 301,
 			"size": "G",
@@ -149248,7 +148583,6 @@
 		},
 		{
 			"name": "Ultroloth",
-			"id": "ultroloth",
 			"source": "MM",
 			"page": 314,
 			"otherSources": [
@@ -149457,7 +148791,6 @@
 		},
 		{
 			"name": "Umber Hulk",
-			"id": "umber-hulk",
 			"source": "MM",
 			"page": 292,
 			"otherSources": [
@@ -149576,7 +148909,6 @@
 		},
 		{
 			"name": "Undead Spirit",
-			"id": "undead-spirit",
 			"source": "PHB'24",
 			"cr": "N/A",
 			"page": 114,
@@ -149691,7 +149023,6 @@
 		},
 		{
 			"name": "Undercity Medusa",
-			"id": "undercity-medusa",
 			"source": "GGR",
 			"page": 222,
 			"size": "M",
@@ -149814,7 +149145,6 @@
 		},
 		{
 			"name": "Underworld Cerberus",
-			"id": "underworld-cerberus",
 			"source": "MOT",
 			"page": 215,
 			"size": "L",
@@ -149940,7 +149270,6 @@
 		},
 		{
 			"name": "Unicorn",
-			"id": "unicorn",
 			"source": "MM",
 			"page": 294,
 			"srd": true,
@@ -150824,7 +150153,6 @@
 		},
 		{
 			"name": "Vampire",
-			"id": "vampire",
 			"source": "MM",
 			"page": 297,
 			"srd": true,
@@ -151055,7 +150383,6 @@
 		},
 		{
 			"name": "Vampire Spawn",
-			"id": "vampire-spawn",
 			"source": "MM",
 			"page": 298,
 			"srd": true,
@@ -151221,7 +150548,6 @@
 		},
 		{
 			"name": "Vampire Spellcaster",
-			"id": "vampire-spellcaster",
 			"source": "MM",
 			"page": 298,
 			"otherSources": [
@@ -151487,7 +150813,6 @@
 		},
 		{
 			"name": "Vampire Warrior",
-			"id": "vampire-warrior",
 			"source": "MM",
 			"page": 298,
 			"size": "M",
@@ -151505,7 +150830,7 @@
 				{
 					"ac": 18,
 					"from": [
-						"{@items plate|plate armor}"
+						"{@items plate armor}"
 					]
 				}
 			],
@@ -151698,7 +151023,6 @@
 		},
 		{
 			"name": "Vampiric Jade Statue",
-			"id": "vampiric-jade-statue",
 			"source": "GoS",
 			"page": 256,
 			"size": "L",
@@ -152799,7 +152123,7 @@
 				{
 					"ac": 17,
 					"from": [
-						"{@items half plate}"
+						"{@items half plate armor|half plate}"
 					]
 				}
 			],
@@ -152948,7 +152272,6 @@
 		},
 		{
 			"name": "Veteran",
-			"id": "veteran",
 			"source": "MM",
 			"page": 350,
 			"srd": true,
@@ -153099,7 +152422,6 @@
 		},
 		{
 			"name": "Vine Blight",
-			"id": "vine-blight",
 			"source": "MM",
 			"page": 32,
 			"otherSources": [
@@ -153217,7 +152539,6 @@
 		},
 		{
 			"name": "Violet Fungus",
-			"id": "violet-fungus",
 			"source": "MM",
 			"page": 138,
 			"srd": true,
@@ -153529,7 +152850,6 @@
 		},
 		{
 			"name": "Vox Seeker",
-			"id": "vox-seeker",
 			"source": "EGW",
 			"page": 270,
 			"size": "T",
@@ -153617,7 +152937,6 @@
 		},
 		{
 			"name": "Vrock",
-			"id": "vrock",
 			"source": "MM",
 			"page": 64,
 			"srd": true,
@@ -153790,7 +153109,6 @@
 		},
 		{
 			"name": "Vulture",
-			"id": "vulture",
 			"source": "MM",
 			"page": 339,
 			"srd": true,
@@ -153959,7 +153277,7 @@
 				{
 					"ac": 18,
 					"from": [
-						"{@items plate}"
+						"{@items plate armor|plate}"
 					]
 				}
 			],
@@ -154086,7 +153404,6 @@
 		},
 		{
 			"name": "Warhorse",
-			"id": "warhorse",
 			"source": "MM",
 			"page": 340,
 			"srd": true,
@@ -154172,7 +153489,6 @@
 		},
 		{
 			"name": "Warhorse Skeleton",
-			"id": "warhorse-skeleton",
 			"source": "MM",
 			"page": 273,
 			"srd": true,
@@ -154738,7 +154054,7 @@
 				{
 					"ac": 18,
 					"from": [
-						"{@items plate}"
+						"{@items plate armor|plate}"
 					]
 				}
 			],
@@ -155024,7 +154340,6 @@
 		},
 		{
 			"name": "Water Elemental",
-			"id": "water-elemental",
 			"source": "MM",
 			"page": 125,
 			"srd": true,
@@ -155201,7 +154516,7 @@
 				{
 					"ac": 18,
 					"from": [
-						"{@items plate}"
+						"{@items plate armor|plate}"
 					]
 				}
 			],
@@ -155289,7 +154604,6 @@
 		},
 		{
 			"name": "Water Weird",
-			"id": "water-weird",
 			"source": "MM",
 			"page": 299,
 			"otherSources": [
@@ -155411,7 +154725,6 @@
 		},
 		{
 			"name": "Weasel",
-			"id": "weasel",
 			"source": "MM",
 			"page": 340,
 			"srd": true,
@@ -155481,7 +154794,6 @@
 		},
 		{
 			"name": "Werebear",
-			"id": "werebear",
 			"group": "Lycanthropes",
 			"source": "MM",
 			"page": 208,
@@ -155628,7 +154940,6 @@
 		},
 		{
 			"name": "Wereboar",
-			"id": "wereboar",
 			"group": "Lycanthropes",
 			"source": "MM",
 			"page": 209,
@@ -155793,7 +155104,6 @@
 		},
 		{
 			"name": "Wererat",
-			"id": "wererat",
 			"group": "Lycanthropes",
 			"source": "MM",
 			"page": 209,
@@ -155952,7 +155262,6 @@
 		},
 		{
 			"name": "Wereraven",
-			"id": "wereraven",
 			"group": "Lycanthropes",
 			"source": "CoS",
 			"page": 242,
@@ -156062,7 +155371,6 @@
 		},
 		{
 			"name": "Weretiger",
-			"id": "weretiger",
 			"group": "Lycanthropes",
 			"source": "MM",
 			"page": 210,
@@ -156223,7 +155531,6 @@
 		},
 		{
 			"name": "Werewolf",
-			"id": "werewolf",
 			"group": "Lycanthropes",
 			"source": "MM",
 			"page": 211,
@@ -156556,7 +155863,6 @@
 		},
 		{
 			"name": "White Dragon Wyrmling",
-			"id": "white-dragon-wyrmling",
 			"group": "Chromatic Dragon",
 			"source": "MM",
 			"page": 102,
@@ -156663,7 +155969,6 @@
 		},
 		{
 			"name": "White Guard Drake",
-			"id": "white-guard-drake",
 			"source": "VGM",
 			"page": 158,
 			"size": "M",
@@ -156759,7 +156064,6 @@
 		},
 		{
 			"name": "Wight",
-			"id": "wight",
 			"source": "MM",
 			"page": 300,
 			"srd": true,
@@ -156814,7 +156118,7 @@
 				{
 					"ac": 14,
 					"from": [
-						"{{@items plate|plate armor}"
+						"{@items plate armor}"
 					]
 				}
 			],
@@ -156927,7 +156231,6 @@
 		},
 		{
 			"name": "Wildfire Spirit",
-			"id": "wildfire-spirit",
 			"source": "TCE",
 			"cr": "N/A",
 			"page": 40,
@@ -157004,7 +156307,6 @@
 		},
 		{
 			"name": "Will-o'-Wisp",
-			"id": "will-o'-wisp",
 			"source": "MM",
 			"page": 301,
 			"srd": true,
@@ -157166,7 +156468,6 @@
 		},
 		{
 			"name": "Winged Bull",
-			"id": "winged-bull",
 			"source": "MOT",
 			"page": 214,
 			"size": "L",
@@ -157230,7 +156531,6 @@
 		},
 		{
 			"name": "Winged Kobold",
-			"id": "winged-kobold",
 			"source": "MM",
 			"page": 195,
 			"otherSources": [
@@ -157349,7 +156649,6 @@
 		},
 		{
 			"name": "Winged Lion",
-			"id": "winged-lion",
 			"source": "MOT",
 			"page": 214,
 			"size": "L",
@@ -157423,7 +156722,6 @@
 		},
 		{
 			"name": "Winged Thrull",
-			"id": "winged-thrull",
 			"source": "GGR",
 			"page": 221,
 			"size": "S",
@@ -157678,7 +156976,6 @@
 		},
 		{
 			"name": "Winter Wolf",
-			"id": "winter-wolf",
 			"source": "MM",
 			"page": 340,
 			"srd": true,
@@ -157986,7 +157283,6 @@
 		},
 		{
 			"name": "Woe Strider",
-			"id": "woe-strider",
 			"source": "MOT",
 			"page": 247,
 			"size": "L",
@@ -158088,7 +157384,6 @@
 		},
 		{
 			"name": "Wolf",
-			"id": "wolf",
 			"source": "MM",
 			"page": 341,
 			"srd": true,
@@ -158334,7 +157629,6 @@
 		},
 		{
 			"name": "Worg",
-			"id": "worg",
 			"source": "MM",
 			"page": 341,
 			"srd": true,
@@ -158444,7 +157738,6 @@
 		},
 		{
 			"name": "Wraith",
-			"id": "wraith",
 			"source": "MM",
 			"page": 302,
 			"srd": true,
@@ -158697,7 +157990,6 @@
 		},
 		{
 			"name": "Wurm",
-			"id": "wurm",
 			"source": "GGR",
 			"page": 225,
 			"size": "H",
@@ -158795,7 +158087,6 @@
 		},
 		{
 			"name": "Wyvern",
-			"id": "wyvern",
 			"source": "MM",
 			"page": 303,
 			"srd": true,
@@ -159242,7 +158533,6 @@
 		},
 		{
 			"name": "Xorn",
-			"id": "xorn",
 			"source": "MM",
 			"page": 304,
 			"srd": true,
@@ -159474,7 +158764,6 @@
 		},
 		{
 			"name": "Xvart Speaker",
-			"id": "xvart-speaker",
 			"source": "VGM",
 			"page": 200,
 			"size": "S",
@@ -160445,7 +159734,6 @@
 		},
 		{
 			"name": "Yeti",
-			"id": "yeti",
 			"source": "MM",
 			"page": 305,
 			"otherSources": [
@@ -160668,7 +159956,6 @@
 		},
 		{
 			"name": "Yinra Emberwind",
-			"id": "yinra-emberwind",
 			"isNpc": true,
 			"source": "EGW",
 			"page": 223,
@@ -160769,7 +160056,6 @@
 		},
 		{
 			"name": "Yochlol",
-			"id": "yochlol",
 			"source": "MM",
 			"page": 65,
 			"otherSources": [
@@ -160969,7 +160255,6 @@
 		},
 		{
 			"name": "Young Black Dragon",
-			"id": "young-black-dragon",
 			"group": "Chromatic Dragon",
 			"source": "MM",
 			"page": 88,
@@ -161112,7 +160397,6 @@
 		},
 		{
 			"name": "Young Blue Dragon",
-			"id": "young-blue-dragon",
 			"group": "Chromatic Dragon",
 			"source": "MM",
 			"page": 91,
@@ -161248,7 +160532,6 @@
 		},
 		{
 			"name": "Young Brass Dragon",
-			"id": "young-brass-dragon",
 			"group": "Metallic Dragon",
 			"source": "MM",
 			"page": 105,
@@ -161391,7 +160674,6 @@
 		},
 		{
 			"name": "Young Bronze Dragon",
-			"id": "young-bronze-dragon",
 			"group": "Metallic Dragon",
 			"source": "MM",
 			"page": 108,
@@ -161545,7 +160827,6 @@
 		},
 		{
 			"name": "Young Copper Dragon",
-			"id": "young-copper-dragon",
 			"group": "Metallic Dragon",
 			"source": "MM",
 			"page": 112,
@@ -161685,7 +160966,6 @@
 		},
 		{
 			"name": "Young Gold Dragon",
-			"id": "young-gold-dragon",
 			"group": "Metallic Dragon",
 			"source": "MM",
 			"page": 115,
@@ -161833,7 +161113,6 @@
 		},
 		{
 			"name": "Young Green Dragon",
-			"id": "young-green-dragon",
 			"group": "Chromatic Dragon",
 			"source": "MM",
 			"page": 94,
@@ -162549,7 +161828,6 @@
 		},
 		{
 			"name": "Young Red Dragon",
-			"id": "young-red-dragon",
 			"group": "Chromatic Dragon",
 			"source": "MM",
 			"page": 98,
@@ -162682,7 +161960,6 @@
 		},
 		{
 			"name": "Young Red Shadow Dragon",
-			"id": "young-red-shadow-dragon",
 			"source": "MM",
 			"page": 85,
 			"size": "L",
@@ -162824,7 +162101,6 @@
 		},
 		{
 			"name": "Young Remorhaz",
-			"id": "young-remorhaz",
 			"source": "MM",
 			"page": 258,
 			"otherSources": [
@@ -162915,7 +162191,6 @@
 		},
 		{
 			"name": "Young Silver Dragon",
-			"id": "young-silver-dragon",
 			"group": "Metallic Dragon",
 			"source": "MM",
 			"page": 118,
@@ -163192,7 +162467,6 @@
 		},
 		{
 			"name": "Young White Dragon",
-			"id": "young-white-dragon",
 			"group": "Chromatic Dragon",
 			"source": "MM",
 			"page": 101,
@@ -163333,7 +162607,6 @@
 		},
 		{
 			"name": "Yuan-ti Abomination",
-			"id": "yuan-ti-abomination",
 			"source": "MM",
 			"page": 308,
 			"otherSources": [
@@ -163851,7 +163124,6 @@
 		},
 		{
 			"name": "Yuan-ti Malison (Type 1)",
-			"id": "yuan-ti-malison-type-1",
 			"source": "MM",
 			"page": 309,
 			"otherSources": [
@@ -164044,7 +163316,6 @@
 		},
 		{
 			"name": "Yuan-ti Malison (Type 2)",
-			"id": "yuan-ti-malison-type-2",
 			"source": "MM",
 			"page": 309,
 			"otherSources": [
@@ -164222,7 +163493,6 @@
 		},
 		{
 			"name": "Yuan-ti Malison (Type 3)",
-			"id": "yuan-ti-malison-type-3",
 			"source": "MM",
 			"page": 309,
 			"otherSources": [
@@ -164429,7 +163699,6 @@
 		},
 		{
 			"name": "Yuan-ti Malison (Type 4)",
-			"id": "yuan-ti-malison-type-4",
 			"source": "VGM",
 			"page": 96,
 			"otherSources": [
@@ -164608,7 +163877,6 @@
 		},
 		{
 			"name": "Yuan-ti Malison (Type 5)",
-			"id": "yuan-ti-malison-type-5",
 			"source": "VGM",
 			"page": 96,
 			"otherSources": [
@@ -165364,7 +164632,6 @@
 		},
 		{
 			"name": "Yuan-ti Pureblood",
-			"id": "yuan-ti-pureblood",
 			"source": "MM",
 			"page": 310,
 			"otherSources": [
@@ -165957,7 +165224,6 @@
 		},
 		{
 			"name": "Zegana",
-			"id": "zegana",
 			"isNamedCreature": true,
 			"source": "GGR",
 			"page": 255,
@@ -166537,7 +165803,6 @@
 		},
 		{
 			"name": "Zombie",
-			"id": "zombie",
 			"source": "MM",
 			"page": 316,
 			"srd": true,
