@@ -1,16 +1,14 @@
-import { Component, DestroyRef, OnInit, computed, inject, signal } from '@angular/core';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { Component, computed, inject } from '@angular/core';
 import { TitleCasePipe } from '@angular/common';
-import { Title } from '@angular/platform-browser';
-import { ActivatedRoute, Router } from '@angular/router';
 import { FaIconComponent } from '@fortawesome/angular-fontawesome';
 import { faFileLines, faSearch } from '@fortawesome/free-solid-svg-icons';
-import { combineLatest } from 'rxjs';
 
 import { Item, ItemCategory } from 'src/app/models/item';
 import { ItemComponent } from './item/item.component';
 import { SanitizeHtmlPipe } from 'src/app/pipes/sanitize-html.pipe';
 import { matchesPhrase, sourceColorClass } from 'src/app/shared/helpers/format.utils';
+import { createListDetail, pageTitle } from 'src/app/shared/list-page/list-detail';
+import { choiceParam, createQueryFilters, listParam, textParam } from 'src/app/shared/list-page/query-filters';
 import { DndDataService } from 'src/app/shared/services/dnd-data.service';
 import {
   ReferenceTableCellDirective,
@@ -31,41 +29,44 @@ const RARITY_SLUG_MAP: Record<string, string> = {
 
 type ItemCategoryFilter = 'all' | ItemCategory;
 
+const CATEGORY_FILTERS: readonly ItemCategoryFilter[] = ['all', 'magic', 'weapons', 'armor', 'normal', 'treasure'];
+
 @Component({
   imports: [FaIconComponent, ReferenceTableComponent, ReferenceTableCellDirective, SanitizeHtmlPipe, ItemComponent],
   selector: 'app-items',
   templateUrl: './items.component.html'
 })
-export class ItemsComponent implements OnInit {
+export class ItemsComponent {
   readonly faSearch = faSearch;
   readonly faFileLines = faFileLines;
 
-  readonly items = signal<Item[]>([]);
-  readonly currItem = signal<Item | undefined>(undefined);
-  readonly selectedCategory = signal<ItemCategoryFilter>('all');
-  readonly selectedRarities = signal<string[]>([]);
-  readonly nameQuery = signal<string>('');
-  readonly fullTextQuery = signal<string>('');
-
   readonly rarityOptions = RARITY_OPTIONS;
 
-  readonly hasQuickFilters = computed(
-    () =>
-      this.selectedCategory() !== 'all' ||
-      this.selectedRarities().length > 0 ||
-      this.nameQuery().trim().length > 0 ||
-      this.fullTextQuery().trim().length > 0
-  );
+  readonly items = createListDetail({
+    data: inject(DndDataService).getItems(),
+    param: 'itemName',
+    listTitle: pageTitle('Items'),
+    basePath: '/items',
+    detailPaneId: 'item-detail-pane',
+    titleOf: item => item.plainName
+  });
+
+  readonly filters = createQueryFilters({
+    cat: choiceParam(CATEGORY_FILTERS, 'all'),
+    rarity: listParam(rarity => rarity.toLowerCase()),
+    name: textParam(),
+    text: textParam()
+  });
 
   readonly filteredItems = computed(() => {
-    const all = this.items();
-    const cat = this.selectedCategory();
-    const rarities = this.selectedRarities();
-    const nameTerm = this.nameQuery().trim().toLowerCase();
-    const fullText = this.fullTextQuery();
+    const values = this.filters.values;
+    const category = values.cat();
+    const rarities = values.rarity();
+    const nameTerm = values.name().trim().toLowerCase();
+    const fullText = values.text();
 
-    return all.filter(item => {
-      if (cat !== 'all' && item.category !== cat) {
+    return this.items.all().filter(item => {
+      if (category !== 'all' && item.category !== category) {
         return false;
       }
       if (rarities.length > 0) {
@@ -74,13 +75,7 @@ export class ItemsComponent implements OnInit {
           return false;
         }
       }
-      if (nameTerm && !item.plainName.toLowerCase().includes(nameTerm)) {
-        return false;
-      }
-      if (!matchesPhrase(item.searchText, fullText)) {
-        return false;
-      }
-      return true;
+      return (!nameTerm || item.plainName.toLowerCase().includes(nameTerm)) && matchesPhrase(item.searchText, fullText);
     });
   });
 
@@ -132,112 +127,8 @@ export class ItemsComponent implements OnInit {
 
   readonly rowKey = (item: Item) => item.id;
 
-  private dataService = inject(DndDataService);
-  private route = inject(ActivatedRoute);
-  private router = inject(Router);
-  private title = inject(Title);
-  private destroyRef = inject(DestroyRef);
-
-  ngOnInit(): void {
-    this.route.queryParams.pipe(takeUntilDestroyed(this.destroyRef)).subscribe(queryParams => {
-      const cat = queryParams['cat'];
-      const nextCat: ItemCategoryFilter =
-        cat === 'magic' || cat === 'weapons' || cat === 'armor' || cat === 'normal' || cat === 'treasure'
-          ? cat
-          : 'all';
-      if (nextCat !== this.selectedCategory()) {
-        this.selectedCategory.set(nextCat);
-      }
-
-      const rawRarity = queryParams['rarity'];
-      const nextRarities =
-        typeof rawRarity === 'string' && rawRarity.trim()
-          ? [...new Set(rawRarity.split(',').map(r => r.trim().toLowerCase()).filter(Boolean))]
-          : [];
-      if (nextRarities.join(',') !== this.selectedRarities().join(',')) {
-        this.selectedRarities.set(nextRarities);
-      }
-
-      const nameParam = queryParams['name'];
-      const nextName = typeof nameParam === 'string' ? nameParam : '';
-      if (nextName.trim() !== this.nameQuery().trim()) {
-        this.nameQuery.set(nextName);
-      }
-
-      const textParam = queryParams['text'];
-      const nextText = typeof textParam === 'string' ? textParam : '';
-      if (nextText.trim() !== this.fullTextQuery().trim()) {
-        this.fullTextQuery.set(nextText);
-      }
-    });
-
-    combineLatest([this.dataService.getItems(), this.route.paramMap])
-      .pipe(takeUntilDestroyed(this.destroyRef))
-      .subscribe(([items, params]) => {
-        this.items.set(items);
-        const itemName = params.get('itemName');
-        const found = itemName ? items.find(f => f.id === itemName) : undefined;
-        this.currItem.set(found);
-        this.title.setTitle(found ? `${found.plainName} — EotCC 5e` : 'Items — EotCC 5e');
-      });
-  }
-
-  onNameInput(event: Event): void {
-    this.nameQuery.set((event.target as HTMLInputElement).value);
-    this.syncQuickFilterParams();
-  }
-
-  onFullTextInput(event: Event): void {
-    this.fullTextQuery.set((event.target as HTMLInputElement).value);
-    this.syncQuickFilterParams();
-  }
-
-  setCategory(choice: ItemCategoryFilter): void {
-    this.selectedCategory.set(choice);
-    this.syncQuickFilterParams();
-  }
-
-  toggleRarity(rarity: string): void {
-    const curr = this.selectedRarities();
-    const next = curr.includes(rarity) ? curr.filter(r => r !== rarity) : [...curr, rarity];
-    this.selectedRarities.set(next);
-    this.syncQuickFilterParams();
-  }
-
-  resetQuickFilters(): void {
-    this.selectedCategory.set('all');
-    this.selectedRarities.set([]);
-    this.nameQuery.set('');
-    this.fullTextQuery.set('');
-    this.syncQuickFilterParams();
-  }
-
-  private syncQuickFilterParams(): void {
-    const cat = this.selectedCategory();
-    const rarities = this.selectedRarities();
-    this.router.navigate([], {
-      relativeTo: this.route,
-      queryParams: {
-        cat: cat !== 'all' ? cat : null,
-        rarity: rarities.length ? rarities.join(',') : null,
-        name: this.nameQuery().trim() || null,
-        text: this.fullTextQuery().trim() || null
-      },
-      queryParamsHandling: 'merge',
-      replaceUrl: true
-    });
-  }
-
-  setCurrItem(clicked: Item): void {
-    this.currItem.set(clicked);
-    this.title.setTitle(`${clicked.plainName} — EotCC 5e`);
-    this.router.navigate(['/items', clicked.id], { queryParamsHandling: 'preserve' });
-
-    if (window.innerWidth < 1200) {
-      setTimeout(() => {
-        document.getElementById('item-detail-pane')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }, 0);
-    }
+  onInput(key: 'name' | 'text', event: Event): void {
+    this.filters.set(key, (event.target as HTMLInputElement).value);
   }
 
   formatRarityLabel(rarity: string): string {

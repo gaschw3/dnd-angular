@@ -9,24 +9,22 @@
           <button
             type="button"
             class="display-chip-btn"
-            [class.active]="selected() === 'all'"
-            [attr.aria-pressed]="selected() === 'all'"
-            (click)="setFilter('all')"
+            [class.active]="filters.values.type() === 'all'"
+            [attr.aria-pressed]="filters.values.type() === 'all'"
+            (click)="filters.set('type', 'all')"
           >
             All
           </button>
           @for (fType of featureType | keyvalue; track fType.key) {
-            @if (!fType.key.includes(':')) {
-              <button
-                type="button"
-                class="display-chip-btn"
-                [class.active]="selected() === fType.key"
-                [attr.aria-pressed]="selected() === fType.key"
-                (click)="setFilter(fType.key)"
-              >
-                {{ fType.value }}
-              </button>
-            }
+            <button
+              type="button"
+              class="display-chip-btn"
+              [class.active]="filters.values.type() === fType.key"
+              [attr.aria-pressed]="filters.values.type() === fType.key"
+              (click)="filters.set('type', fType.key)"
+            >
+              {{ fType.value }}
+            </button>
           }
         </div>
       </div>
@@ -35,17 +33,17 @@
         <button
           type="button"
           class="display-chip-btn"
-          [class.active]="onlyModified()"
-          [attr.aria-pressed]="onlyModified()"
-          (click)="toggleModified()"
+          [class.active]="filters.values.modified()"
+          [attr.aria-pressed]="filters.values.modified()"
+          (click)="filters.set('modified', !filters.values.modified())"
         >
           Modified
         </button>
-        @if (hasQuickFilters()) {
+        @if (filters.active()) {
           <button
             type="button"
             class="btn btn-sm btn-link display-clear-btn"
-            (click)="clearQuickFilters()"
+            (click)="filters.reset()"
           >
             Reset
           </button>
@@ -56,7 +54,7 @@
 </div>
 
 <div class="row g-3 align-items-start">
-  @if (otherFeatures().length) {
+  @if (features.all().length) {
     <div class="col-xl-6 otherFeatures-table">
       <div class="display-search-bar mb-2">
         <div class="input-group input-group-sm">
@@ -67,8 +65,8 @@
             class="form-control"
             placeholder="Filter by name..."
             aria-label="Filter features by name"
-            [value]="nameQuery()"
-            (input)="onNameInput($event)"
+            [value]="filters.values.name()"
+            (input)="onInput('name', $event)"
           />
         </div>
         <div class="input-group input-group-sm">
@@ -79,8 +77,8 @@
             class="form-control"
             placeholder="Full-text search (description, prerequisites, source...)"
             aria-label="Full-text search features"
-            [value]="fullTextQuery()"
-            (input)="onFullTextInput($event)"
+            [value]="filters.values.text()"
+            (input)="onInput('text', $event)"
           />
         </div>
       </div>
@@ -90,14 +88,14 @@
         [data]="shownFeatures()"
         [columns]="columns"
         [rowKey]="rowKey"
-        [selectedKey]="currFeature()?.id || null"
+        [selectedKey]="features.selected()?.id || null"
         [showFilterRow]="false"
         [pageSize]="15"
         [pageSizeOptions]="[15, 30, 60, -1]"
         itemLabel="features"
         defaultSortKey="name"
         [syncUrl]="true"
-        (rowClick)="setCurrFeature($event)"
+        (rowClick)="features.select($event)"
       >
         <ng-template appTableCell="name" let-feat>
           <span>{{ feat.name }}</span>
@@ -108,7 +106,7 @@
   }
 
   <div id="feature-detail-pane" class="col-xl-6 display-detail-pane">
-    @if (currFeature(); as feature) {
+    @if (features.selected(); as feature) {
       <app-feature [feature]="feature"></app-feature>
     } @else {
       <div class="display-empty-state">

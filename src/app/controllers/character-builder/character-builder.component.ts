@@ -7,10 +7,10 @@ import { FaIconComponent } from '@fortawesome/angular-fontawesome';
 import { faCopy, faCheck, faMinus, faPlus, faRotateLeft } from '@fortawesome/free-solid-svg-icons';
 
 import { Background } from '../../models/background';
+import { isEntryObject } from '../../models/entry';
 import { Feat } from '../../models/feat';
 import { DndDataService } from '../../shared/services/dnd-data.service';
-import { copyToClipboard } from '../../shared/helpers/format.utils';
-import { HelperService } from '../../shared/helpers/helper.service';
+import { copyToClipboard, formatAbilityModifier } from '../../shared/helpers/format.utils';
 import { BackgroundComponent } from '../backgrounds/background/background.component';
 import { FeatComponent } from '../feats/feat/feat.component';
 
@@ -103,7 +103,6 @@ export class CharacterBuilderComponent implements OnInit {
   private copyResetTimer?: ReturnType<typeof setTimeout>;
 
   private dataService = inject(DndDataService);
-  public helper = inject(HelperService);
   private destroyRef = inject(DestroyRef);
 
   readonly minScore = computed(() => (this.extendedRange() ? 6 : 8));
@@ -145,6 +144,7 @@ export class CharacterBuilderComponent implements OnInit {
   );
 
   readonly pointsRemaining = computed(() => this.totalPoints() - this.pointsSpent());
+  readonly pointsOverBudget = computed(() => Math.max(0, -this.pointsRemaining()));
 
   readonly bonusSpent = computed(() => this.stats().reduce((sum, stat) => sum + stat.bonus, 0));
 
@@ -321,7 +321,7 @@ export class CharacterBuilderComponent implements OnInit {
   }
 
   getMod(stat: AbilityStat): string {
-    return this.helper.getStatMod(String(this.getTotalScore(stat)));
+    return formatAbilityModifier(this.getTotalScore(stat));
   }
 
   getModNum(stat: AbilityStat): number {
@@ -385,11 +385,10 @@ export class CharacterBuilderComponent implements OnInit {
       return [];
     }
     for (const entry of entries) {
-      if (entry?.items && Array.isArray(entry.items)) {
-        const asiItem = entry.items.find(
-          (item: { name?: string; entry?: string }) =>
-            typeof item?.name === 'string' && /ability score/i.test(item.name)
-        );
+      if (isEntryObject(entry) && Array.isArray(entry.items)) {
+        const asiItem = entry.items
+          .filter(isEntryObject)
+          .find(item => typeof item.name === 'string' && /ability score/i.test(item.name));
         if (asiItem?.entry && typeof asiItem.entry === 'string') {
           const parsed = asiItem.entry
             .split(/[,/]/)

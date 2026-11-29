@@ -11,6 +11,7 @@ import { ArchetypesComponent } from './archetypes/archetypes.component';
 import { ClassComponent } from './class/class.component';
 import { LevelTableComponent } from './level-table/level-table.component';
 import { sourceColorClass } from 'src/app/shared/helpers/format.utils';
+import { pageTitle, showServerError } from 'src/app/shared/list-page/list-detail';
 import { DndDataService } from 'src/app/shared/services/dnd-data.service';
 import { DetailHeaderComponent } from 'src/app/shared/detail-header/detail-header.component';
 import { EntryRendererComponent } from 'src/app/shared/entry-renderer/entry-renderer.component';
@@ -42,7 +43,7 @@ export class ClassesComponent implements OnInit {
       filterColspan: 2,
       headerIcon: true,
       sortable: false,
-      value: c => c.name
+      value: dndClass => dndClass.name
     },
     {
       key: 'source',
@@ -51,8 +52,8 @@ export class ClassesComponent implements OnInit {
       sortable: false,
       filterable: false,
       filterSkipCell: true,
-      value: c => c.source || '',
-      cellClass: c => sourceColorClass(c.source)
+      value: dndClass => dndClass.source || '',
+      cellClass: dndClass => sourceColorClass(dndClass.source)
     }
   ];
 
@@ -77,32 +78,35 @@ export class ClassesComponent implements OnInit {
       this.route.queryParamMap
     ])
       .pipe(takeUntilDestroyed(this.destroyRef))
-      .subscribe(([classes, params, queryParams]) => {
-        this.classes.set(classes);
-        const className = params.get('className');
-        const found = className ? classes.find(f => f.id === className) : undefined;
-        this.currClass.set(found);
+      .subscribe({
+        next: ([classes, params, queryParams]) => {
+          this.classes.set(classes);
+          const className = params.get('className');
+          const found = className ? classes.find(dndClass => dndClass.id === className) : undefined;
+          this.currClass.set(found);
 
-        if (found) {
-          this.title.setTitle(`${found.name} — EotCC 5e`);
-          const rawSub = queryParams.get('subclass') || '';
-          const validSubs = new Set(found.subclass.map(s => s.shortName));
-          const parsedSubs = rawSub
-            .split(',')
-            .map(s => s.trim())
-            .filter(s => validSubs.has(s));
-          this.selectedArchetypes.set(parsedSubs);
-        } else {
-          this.title.setTitle('Classes — EotCC 5e');
-          this.selectedArchetypes.set([]);
-        }
+          if (found) {
+            this.title.setTitle(pageTitle(found.name));
+            const rawSub = queryParams.get('subclass') || '';
+            const validSubs = new Set(found.subclass.map(subclass => subclass.shortName));
+            const parsedSubs = rawSub
+              .split(',')
+              .map(shortName => shortName.trim())
+              .filter(shortName => validSubs.has(shortName));
+            this.selectedArchetypes.set(parsedSubs);
+          } else {
+            this.title.setTitle(pageTitle('Classes'));
+            this.selectedArchetypes.set([]);
+          }
+        },
+        error: () => showServerError(this.router)
       });
   }
 
   setCurrClass(clickedClass: DndClass): void {
     this.selectedArchetypes.set([]);
     this.currClass.set(clickedClass);
-    this.title.setTitle(`${clickedClass.name} — EotCC 5e`);
+    this.title.setTitle(pageTitle(clickedClass.name));
     this.router.navigate(['/classes', clickedClass.id], {
       queryParams: { subclass: null },
       queryParamsHandling: 'merge'

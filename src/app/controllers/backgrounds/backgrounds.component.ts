@@ -1,13 +1,10 @@
-import { Component, DestroyRef, OnInit, inject, signal } from '@angular/core';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { Title } from '@angular/platform-browser';
-import { ActivatedRoute, Router } from '@angular/router';
-import { combineLatest } from 'rxjs';
+import { Component, inject } from '@angular/core';
 
 import { BackgroundComponent } from './background/background.component';
 import { Background } from 'src/app/models/background';
 import { transformLinks } from 'src/app/pipes/linkmaker.pipe';
 import { sourceColorClass } from 'src/app/shared/helpers/format.utils';
+import { createListDetail, pageTitle } from 'src/app/shared/list-page/list-detail';
 import { DndDataService } from 'src/app/shared/services/dnd-data.service';
 import { ReferenceTableColumn, ReferenceTableComponent } from 'src/app/shared/reference-table/reference-table.component';
 
@@ -16,9 +13,13 @@ import { ReferenceTableColumn, ReferenceTableComponent } from 'src/app/shared/re
   selector: 'app-backgrounds',
   templateUrl: './backgrounds.component.html'
 })
-export class BackgroundsComponent implements OnInit {
-  readonly backgrounds = signal<Background[]>([]);
-  readonly currBackground = signal<Background | undefined>(undefined);
+export class BackgroundsComponent {
+  readonly backgrounds = createListDetail({
+    data: inject(DndDataService).getBackgrounds(),
+    param: 'backgroundName',
+    listTitle: pageTitle('Backgrounds'),
+    basePath: '/backgrounds'
+  });
 
   columns: ReferenceTableColumn<Background>[] = [
     {
@@ -71,28 +72,4 @@ export class BackgroundsComponent implements OnInit {
   ];
 
   readonly rowKey = (bg: Background) => bg.id;
-
-  private dataService = inject(DndDataService);
-  private route = inject(ActivatedRoute);
-  private router = inject(Router);
-  private title = inject(Title);
-  private destroyRef = inject(DestroyRef);
-
-  ngOnInit(): void {
-    combineLatest([this.dataService.getBackgrounds(), this.route.paramMap])
-      .pipe(takeUntilDestroyed(this.destroyRef))
-      .subscribe(([backgrounds, params]) => {
-        this.backgrounds.set(backgrounds);
-        const backgroundName = params.get('backgroundName');
-        const found = backgroundName ? backgrounds.find(f => f.id === backgroundName) : undefined;
-        this.currBackground.set(found);
-        this.title.setTitle(found ? `${found.name} — EotCC 5e` : 'Backgrounds — EotCC 5e');
-      });
-  }
-
-  setCurrBackground(clicked: Background): void {
-    this.currBackground.set(clicked);
-    this.title.setTitle(`${clicked.name} — EotCC 5e`);
-    this.router.navigate(['/backgrounds', clicked.id], { queryParamsHandling: 'preserve' });
-  }
 }

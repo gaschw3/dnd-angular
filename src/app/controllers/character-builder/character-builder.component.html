@@ -250,7 +250,7 @@
               <td class="text-center fw-semibold">+{{ bonusSpent() }} / +{{ maxBonusTotal }}</td>
               <td colspan="2" class="text-center">
                 @if (pointsRemaining() < 0) {
-                  <span class="text-danger fw-semibold">{{ helper.abs(pointsRemaining()) }} pts over budget</span>
+                  <span class="text-danger fw-semibold">{{ pointsOverBudget() }} pts over budget</span>
                 } @else {
                   <span class="opacity-75">{{ pointsRemaining() }} / {{ totalPoints() }} pts remaining</span>
                 }

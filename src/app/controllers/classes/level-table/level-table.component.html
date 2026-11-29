@@ -3,7 +3,11 @@
     <thead>
       <tr>
         @for (header of dndClass().levelTable[0]; track $index) {
-          <th [class.center]="header !== 'Features'" [class.features-col]="header === 'Features'">{{ header }}</th>
+          <th
+            [class.center]="header !== 'Features'"
+            [class.features-col]="header === 'Features'"
+            [innerHtml]="header | linkmaker | sanitizeHtml"
+          ></th>
         }
         @for (subCol of visibleSubclassCols(); track $index) {
           <th class="center subclass-col" [attr.title]="subCol.tooltip || null">{{ subCol.label }}</th>

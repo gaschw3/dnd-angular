@@ -25,7 +25,7 @@
             <p class="small fst-italic mb-2 opacity-75" [innerHtml]="feature.changeNote | linkmaker | sanitizeHtml"></p>
           }
           <div class="feature-text">
-            <app-entry-renderer [list]="feature.entries" parent=""></app-entry-renderer>
+            <app-entry-renderer [entries]="feature.entries" parent=""></app-entry-renderer>
           </div>
         </section>
       }

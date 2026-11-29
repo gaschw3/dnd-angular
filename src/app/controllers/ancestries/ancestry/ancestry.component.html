@@ -31,7 +31,7 @@
               <div class="card border-0">
                 <div class="card-body px-0 pt-0 pb-2">
                   <h4 class="display-section-heading">{{ entry.name }}</h4>
-                  <app-entry-renderer [list]="entry.entries" parent=""></app-entry-renderer>
+                  <app-entry-renderer [entries]="entry.entries" parent=""></app-entry-renderer>
                 </div>
               </div>
             }
@@ -42,7 +42,7 @@
               <div class="card border-0">
                 <div class="card-body px-0 pt-0 pb-2">
                   <h4 class="display-section-heading">{{ trait.name }}</h4>
-                  <app-entry-renderer [list]="trait.text" parent=""></app-entry-renderer>
+                  <app-entry-renderer [entries]="trait.text" parent=""></app-entry-renderer>
                 </div>
               </div>
             }

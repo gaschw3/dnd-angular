@@ -1,26 +1,26 @@
 <h1>D&D 5e Backgrounds</h1>
 
 <div class="row">
-  @if (backgrounds().length) {
+  @if (backgrounds.all().length) {
     <div class="col backgrounds-table">
       <app-reference-table
         tableId="tbl-backgrounds"
-        [data]="backgrounds()"
+        [data]="backgrounds.all()"
         [columns]="columns"
         [rowKey]="rowKey"
-        [selectedKey]="currBackground()?.id || null"
+        [selectedKey]="backgrounds.selected()?.id || null"
         [pageSize]="10"
         [pageSizeOptions]="[10, 15, 30, 60, -1]"
         itemLabel="backgrounds"
         defaultSortKey="name"
         [syncUrl]="true"
-        (rowClick)="setCurrBackground($event)"
+        (rowClick)="backgrounds.select($event)"
       ></app-reference-table>
     </div>
   }
 </div>
 
-@if (currBackground(); as background) {
+@if (backgrounds.selected(); as background) {
   <app-background [background]="background"></app-background>
 } @else {
   <div class="display-empty-state mt-3">

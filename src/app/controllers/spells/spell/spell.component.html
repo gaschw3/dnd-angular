@@ -34,12 +34,12 @@
         </app-detail-header>
 
         <div class="feature-text">
-          <app-entry-renderer [list]="s.entries" parent=""></app-entry-renderer>
+          <app-entry-renderer [entries]="s.entries" parent=""></app-entry-renderer>
 
           @if (s.higher) {
             <div class="spell-higher-levels mt-3">
               <p class="mb-1"><strong><em>{{ s.higher.name }}</em></strong></p>
-              <app-entry-renderer [list]="s.higher.entries" parent=""></app-entry-renderer>
+              <app-entry-renderer [entries]="s.higher.entries" parent=""></app-entry-renderer>
             </div>
           }
 

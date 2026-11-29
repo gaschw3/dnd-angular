@@ -9,65 +9,65 @@
           <button
             type="button"
             class="display-chip-btn"
-            [class.active]="selectedCategory() === 'all'"
-            [attr.aria-pressed]="selectedCategory() === 'all'"
-            (click)="setCategory('all')"
+            [class.active]="filters.values.cat() === 'all'"
+            [attr.aria-pressed]="filters.values.cat() === 'all'"
+            (click)="filters.set('cat', 'all')"
           >
             All
           </button>
           <button
             type="button"
             class="display-chip-btn"
-            [class.active]="selectedCategory() === 'magic'"
-            [attr.aria-pressed]="selectedCategory() === 'magic'"
-            (click)="setCategory('magic')"
+            [class.active]="filters.values.cat() === 'magic'"
+            [attr.aria-pressed]="filters.values.cat() === 'magic'"
+            (click)="filters.set('cat', 'magic')"
           >
             Magic Items
           </button>
           <button
             type="button"
             class="display-chip-btn"
-            [class.active]="selectedCategory() === 'weapons'"
-            [attr.aria-pressed]="selectedCategory() === 'weapons'"
-            (click)="setCategory('weapons')"
+            [class.active]="filters.values.cat() === 'weapons'"
+            [attr.aria-pressed]="filters.values.cat() === 'weapons'"
+            (click)="filters.set('cat', 'weapons')"
           >
             Weapons
           </button>
           <button
             type="button"
             class="display-chip-btn"
-            [class.active]="selectedCategory() === 'armor'"
-            [attr.aria-pressed]="selectedCategory() === 'armor'"
-            (click)="setCategory('armor')"
+            [class.active]="filters.values.cat() === 'armor'"
+            [attr.aria-pressed]="filters.values.cat() === 'armor'"
+            (click)="filters.set('cat', 'armor')"
           >
             Armor
           </button>
           <button
             type="button"
             class="display-chip-btn"
-            [class.active]="selectedCategory() === 'normal'"
-            [attr.aria-pressed]="selectedCategory() === 'normal'"
-            (click)="setCategory('normal')"
+            [class.active]="filters.values.cat() === 'normal'"
+            [attr.aria-pressed]="filters.values.cat() === 'normal'"
+            (click)="filters.set('cat', 'normal')"
           >
             Adventuring Supplies
           </button>
           <button
             type="button"
             class="display-chip-btn"
-            [class.active]="selectedCategory() === 'treasure'"
-            [attr.aria-pressed]="selectedCategory() === 'treasure'"
-            (click)="setCategory('treasure')"
+            [class.active]="filters.values.cat() === 'treasure'"
+            [attr.aria-pressed]="filters.values.cat() === 'treasure'"
+            (click)="filters.set('cat', 'treasure')"
           >
             Treasure
           </button>
         </div>
       </div>
 
-      @if (hasQuickFilters()) {
+      @if (filters.active()) {
         <button
           type="button"
           class="btn btn-sm btn-link display-clear-btn"
-          (click)="resetQuickFilters()"
+          (click)="filters.reset()"
         >
           Reset
         </button>
@@ -83,9 +83,9 @@
               type="button"
               class="display-chip-btn"
               [attr.data-rarity]="rarity !== 'none' ? getRaritySlug(rarity) : null"
-              [class.active]="selectedRarities().includes(rarity)"
-              [attr.aria-pressed]="selectedRarities().includes(rarity)"
-              (click)="toggleRarity(rarity)"
+              [class.active]="filters.values.rarity().includes(rarity)"
+              [attr.aria-pressed]="filters.values.rarity().includes(rarity)"
+              (click)="filters.toggle('rarity', rarity)"
             >
               {{ formatRarityLabel(rarity) }}
             </button>
@@ -97,7 +97,7 @@
 </div>
 
 <div class="row g-3 align-items-start">
-  @if (items().length) {
+  @if (items.all().length) {
     <div class="col-xl-7 item-table">
       <div class="display-search-bar mb-2">
         <div class="input-group input-group-sm">
@@ -108,8 +108,8 @@
             class="form-control"
             placeholder="Filter by name..."
             aria-label="Filter items by name"
-            [value]="nameQuery()"
-            (input)="onNameInput($event)"
+            [value]="filters.values.name()"
+            (input)="onInput('name', $event)"
           />
         </div>
         <div class="input-group input-group-sm">
@@ -120,8 +120,8 @@
             class="form-control"
             placeholder="Full-text search (description, properties, type, source...)"
             aria-label="Full-text search items"
-            [value]="fullTextQuery()"
-            (input)="onFullTextInput($event)"
+            [value]="filters.values.text()"
+            (input)="onInput('text', $event)"
           />
         </div>
       </div>
@@ -131,14 +131,14 @@
         [data]="filteredItems()"
         [columns]="columns"
         [rowKey]="rowKey"
-        [selectedKey]="currItem()?.id || null"
+        [selectedKey]="items.selected()?.id || null"
         [showFilterRow]="false"
         [pageSize]="15"
         [pageSizeOptions]="[15, 30, 60, -1]"
         itemLabel="items"
         defaultSortKey="name"
         [syncUrl]="true"
-        (rowClick)="setCurrItem($event)"
+        (rowClick)="items.select($event)"
       >
         <ng-template appTableCell="name" let-item>
           @if (item.hasHtmlName) {
@@ -164,7 +164,7 @@
   }
 
   <div id="item-detail-pane" class="col-xl-5 display-detail-pane">
-    @if (currItem(); as item) {
+    @if (items.selected(); as item) {
       <app-item [item]="item"></app-item>
     } @else {
       <div class="display-empty-state">

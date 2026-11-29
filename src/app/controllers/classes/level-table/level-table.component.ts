@@ -2,9 +2,11 @@ import { ViewportScroller } from '@angular/common';
 import { Component, computed, inject, input, output } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { ClassFeature, DndClass, SubclassTableColumn } from 'src/app/models';
+import { LinkmakerPipe } from 'src/app/pipes/linkmaker.pipe';
+import { SanitizeHtmlPipe } from 'src/app/pipes/sanitize-html.pipe';
 
 @Component({
-  imports: [RouterModule],
+  imports: [RouterModule, LinkmakerPipe, SanitizeHtmlPipe],
   selector: 'app-level-table',
   templateUrl: './level-table.component.html',
   styleUrls: ['./level-table.component.scss']

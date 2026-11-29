@@ -1,16 +1,16 @@
 import { CommonModule, TitleCasePipe } from '@angular/common';
 import { Component, computed, inject, input, signal } from '@angular/core';
-import { Monster } from 'src/app/models/monster';
-import { HelperService } from 'src/app/shared/helpers/helper.service';
+import { Monster, Spellcasting } from 'src/app/models/monster';
 import { MonsterHelperService } from 'src/app/shared/helpers/monster/monster-helper.service';
 import { DetailHeaderComponent } from 'src/app/shared/detail-header/detail-header.component';
 import { EntryRendererComponent } from 'src/app/shared/entry-renderer/entry-renderer.component';
 import { LinkmakerPipe } from 'src/app/pipes/linkmaker.pipe';
 import { titlecaseExcept } from 'src/app/pipes/titlecase-except.pipe';
+import { formatAbilityModifier } from 'src/app/shared/helpers/format.utils';
 
 export interface StatBlockAbility {
   label: string;
-  score: string;
+  score: number;
   mod: string;
 }
 
@@ -28,7 +28,6 @@ export interface SpellLevelRow {
 export class MonsterComponent {
   readonly monster = input.required<Monster>();
 
-  public helper = inject(HelperService);
   public monsterService = inject(MonsterHelperService);
   private titleCase = new TitleCasePipe();
 
@@ -74,16 +73,16 @@ export class MonsterComponent {
   readonly abilities = computed<StatBlockAbility[]>(() => {
     const m = this.monster();
     return [
-      { label: 'STR', score: m.str, mod: this.helper.getStatMod(m.str) },
-      { label: 'DEX', score: m.dex, mod: this.helper.getStatMod(m.dex) },
-      { label: 'CON', score: m.con, mod: this.helper.getStatMod(m.con) },
-      { label: 'INT', score: m.int, mod: this.helper.getStatMod(m.int) },
-      { label: 'WIS', score: m.wis, mod: this.helper.getStatMod(m.wis) },
-      { label: 'CHA', score: m.cha, mod: this.helper.getStatMod(m.cha) }
+      { label: 'STR', score: m.str, mod: formatAbilityModifier(m.str) },
+      { label: 'DEX', score: m.dex, mod: formatAbilityModifier(m.dex) },
+      { label: 'CON', score: m.con, mod: formatAbilityModifier(m.con) },
+      { label: 'INT', score: m.int, mod: formatAbilityModifier(m.int) },
+      { label: 'WIS', score: m.wis, mod: formatAbilityModifier(m.wis) },
+      { label: 'CHA', score: m.cha, mod: formatAbilityModifier(m.cha) }
     ];
   });
 
-  getSpellLevelRows(sc: any): SpellLevelRow[] {
+  getSpellLevelRows(sc: Spellcasting): SpellLevelRow[] {
     if (!sc?.spells) {
       return [];
     }
@@ -100,8 +99,9 @@ export class MonsterComponent {
       ['ninth', '9th level']
     ];
     const rows: SpellLevelRow[] = [];
-    for (const [key, title] of defs) {
-      const group = sc.spells[key];
+    for (const [level, [key, title]] of defs.entries()) {
+      // spell lists are keyed by name ("first") in most entries and by number ("1") in some
+      const group = sc.spells[key] ?? sc.spells[String(level)];
       if (group?.spells?.length) {
         const slotSuffix = key !== 'cantrip' && group.slots ? ` (${group.slots} slots)` : '';
         rows.push({

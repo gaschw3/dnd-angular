@@ -5,30 +5,14 @@
     <div class="display-filter-row">
       <div class="display-filter-group">
         <span class="display-filter-label">Class</span>
-        <div class="dropdown display-filter-dropdown spell-class-dropdown" [class.show]="classMenuOpen()">
-          <button
-            type="button"
-            class="form-select form-select-sm display-filter-trigger text-start"
-            [attr.aria-expanded]="classMenuOpen()"
-            aria-haspopup="true"
-            (click)="toggleClassMenu()"
-          >
-            {{ classDropdownLabel() }}
-          </button>
-          <div class="dropdown-menu display-filter-menu p-2" [class.show]="classMenuOpen()">
-            @for (cls of availableClasses(); track cls) {
-              <label class="display-filter-option">
-                <input
-                  type="checkbox"
-                  class="form-check-input m-0"
-                  [checked]="selectedClasses().includes(cls)"
-                  (change)="toggleClass(cls)"
-                />
-                <span>{{ cls }}</span>
-              </label>
-            }
-          </div>
-        </div>
+        <app-multi-select-dropdown
+          [options]="availableClasses()"
+          [selected]="filters.values.classes()"
+          emptyLabel="All Classes"
+          pluralLabel="Classes"
+          ariaLabel="Filter by class"
+          (toggled)="filters.toggle('classes', $event)"
+        />
       </div>
 
       <div class="display-filter-group">
@@ -38,9 +22,9 @@
             <button
               type="button"
               class="display-chip-btn spell-level-chip"
-              [class.active]="selectedLevels().includes(lvl)"
-              [attr.aria-pressed]="selectedLevels().includes(lvl)"
-              (click)="toggleLevel(lvl)"
+              [class.active]="filters.values.levels().includes(lvl)"
+              [attr.aria-pressed]="filters.values.levels().includes(lvl)"
+              (click)="filters.toggle('levels', lvl)"
             >
               {{ lvl }}
             </button>
@@ -52,35 +36,35 @@
         <button
           type="button"
           class="display-chip-btn"
-          [class.active]="onlyConcentration()"
-          [attr.aria-pressed]="onlyConcentration()"
-          (click)="toggleConcentration()"
+          [class.active]="filters.values.conc()"
+          [attr.aria-pressed]="filters.values.conc()"
+          (click)="filters.set('conc', !filters.values.conc())"
         >
           Concentration
         </button>
         <button
           type="button"
           class="display-chip-btn"
-          [class.active]="onlyRitual()"
-          [attr.aria-pressed]="onlyRitual()"
-          (click)="toggleRitual()"
+          [class.active]="filters.values.ritual()"
+          [attr.aria-pressed]="filters.values.ritual()"
+          (click)="filters.set('ritual', !filters.values.ritual())"
         >
           Ritual
         </button>
         <button
           type="button"
           class="display-chip-btn"
-          [class.active]="onlyModified()"
-          [attr.aria-pressed]="onlyModified()"
-          (click)="toggleModified()"
+          [class.active]="filters.values.modified()"
+          [attr.aria-pressed]="filters.values.modified()"
+          (click)="filters.set('modified', !filters.values.modified())"
         >
           Modified
         </button>
-        @if (hasQuickFilters()) {
+        @if (filters.active()) {
           <button
             type="button"
             class="btn btn-sm btn-link display-clear-btn"
-            (click)="clearQuickFilters()"
+            (click)="filters.reset()"
           >
             Reset
           </button>
@@ -90,11 +74,11 @@
       <button
         type="button"
         class="display-chip-btn spell-caius-chip ms-auto"
-        [class.active]="onlyCaiusNotes()"
-        [attr.aria-pressed]="onlyCaiusNotes()"
+        [class.active]="filters.values.caius()"
+        [attr.aria-pressed]="filters.values.caius()"
         aria-label="Filter spells with Caius' Notes"
         title="Caius' Notes"
-        (click)="toggleCaiusNotes()"
+        (click)="filters.set('caius', !filters.values.caius())"
       >
         <fa-icon [icon]="faFeatherPointed" aria-hidden="true" />
         <span class="spell-caius-label">Caius</span>
@@ -110,9 +94,9 @@
               type="button"
               class="display-chip-btn"
               [attr.data-school]="school.key"
-              [class.active]="selectedSchools().includes(school.key)"
-              [attr.aria-pressed]="selectedSchools().includes(school.key)"
-              (click)="toggleSchool(school.key)"
+              [class.active]="filters.values.schools().includes(school.key)"
+              [attr.aria-pressed]="filters.values.schools().includes(school.key)"
+              (click)="filters.toggle('schools', school.key)"
             >
               {{ school.name }}
             </button>
@@ -123,7 +107,7 @@
   </div>
 </div>
 
-@if (onlyCaiusNotes()) {
+@if (filters.values.caius()) {
   <figure class="spell-caius-banner mb-3">
     <blockquote class="blockquote mb-1">
       <fa-icon [icon]="faFeatherPointed" aria-hidden="true" class="me-2" />
@@ -136,7 +120,7 @@
 }
 
 <div class="row g-3 align-items-start">
-  @if (spells().length) {
+  @if (spells.all().length) {
     <div class="col-xl-6 spell-table">
       <div class="display-search-bar mb-2">
         <div class="input-group input-group-sm">
@@ -147,8 +131,8 @@
             class="form-control"
             placeholder="Filter by name..."
             aria-label="Filter spells by name"
-            [value]="nameQuery()"
-            (input)="onNameInput($event)"
+            [value]="filters.values.name()"
+            (input)="onInput('name', $event)"
           />
         </div>
         <div class="input-group input-group-sm">
@@ -159,8 +143,8 @@
             class="form-control"
             placeholder="Full-text search (description, damage, components...)"
             aria-label="Full-text search spells"
-            [value]="fullTextQuery()"
-            (input)="onFullTextInput($event)"
+            [value]="filters.values.text()"
+            (input)="onInput('text', $event)"
           />
         </div>
       </div>
@@ -170,14 +154,14 @@
         [data]="filteredSpells()"
         [columns]="columns"
         [rowKey]="rowKey"
-        [selectedKey]="currSpell()?.id || null"
+        [selectedKey]="spells.selected()?.id || null"
         [showFilterRow]="false"
         [pageSize]="15"
         [pageSizeOptions]="[15, 30, 60, -1]"
         itemLabel="spells"
         defaultSortKey="name"
         [syncUrl]="true"
-        (rowClick)="setCurrSpell($event)"
+        (rowClick)="spells.select($event)"
       >
         <ng-template appTableCell="name" let-spell>
           <span [class.strikethrough]="spell.replaced">{{ spell.name }}</span>
@@ -202,7 +186,7 @@
   }
 
   <div id="spell-detail-pane" class="col-xl-6 display-detail-pane">
-    @if (currSpell(); as spell) {
+    @if (spells.selected(); as spell) {
       <app-spell [spell]="spell"></app-spell>
     } @else {
       <div class="display-empty-state">

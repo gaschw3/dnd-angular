@@ -20,7 +20,7 @@
           [min]="0"
           [max]="crMaxLimit"
           step="1"
-          [value]="crMinIndex()"
+          [value]="filters.values.crMin()"
           aria-label="Minimum CR"
           (input)="onCrMinInput($event)"
         />
@@ -30,7 +30,7 @@
           [min]="0"
           [max]="crMaxLimit"
           step="1"
-          [value]="crMaxIndex()"
+          [value]="filters.values.crMax()"
           aria-label="Maximum CR"
           (input)="onCrMaxInput($event)"
         />
@@ -39,56 +39,40 @@
 
     <div class="display-filter-group">
       <span class="display-filter-label">Type</span>
-      <div class="dropdown display-filter-dropdown bestiary-type-dropdown" [class.show]="typeMenuOpen()">
-        <button
-          type="button"
-          class="form-select form-select-sm display-filter-trigger text-start"
-          [attr.aria-expanded]="typeMenuOpen()"
-          aria-haspopup="true"
-          (click)="toggleTypeMenu()"
-        >
-          {{ typeDropdownLabel() }}
-        </button>
-        <div class="dropdown-menu display-filter-menu p-2" [class.show]="typeMenuOpen()">
-          @for (typeName of availableTypes(); track typeName) {
-            <label class="display-filter-option">
-              <input
-                type="checkbox"
-                class="form-check-input m-0"
-                [checked]="selectedTypes().includes(typeName)"
-                (change)="toggleType(typeName)"
-              />
-              <span>{{ typeName }}</span>
-            </label>
-          }
-        </div>
-      </div>
+      <app-multi-select-dropdown
+        [options]="availableTypes()"
+        [selected]="filters.values.types()"
+        emptyLabel="All Types"
+        pluralLabel="Types"
+        ariaLabel="Filter by creature type"
+        (toggled)="filters.toggle('types', $event)"
+      />
     </div>
 
     <div class="display-filter-group">
       <button
         type="button"
         class="display-chip-btn"
-        [class.active]="onlyLegendary()"
-        [attr.aria-pressed]="onlyLegendary()"
-        (click)="toggleLegendary()"
+        [class.active]="filters.values.leg()"
+        [attr.aria-pressed]="filters.values.leg()"
+        (click)="filters.set('leg', !filters.values.leg())"
       >
         Legendary
       </button>
       <button
         type="button"
         class="display-chip-btn"
-        [class.active]="onlySpellcaster()"
-        [attr.aria-pressed]="onlySpellcaster()"
-        (click)="toggleSpellcaster()"
+        [class.active]="filters.values.spell()"
+        [attr.aria-pressed]="filters.values.spell()"
+        (click)="filters.set('spell', !filters.values.spell())"
       >
         Spellcaster
       </button>
-      @if (hasQuickFilters()) {
+      @if (filters.active()) {
         <button
           type="button"
           class="btn btn-sm btn-link display-clear-btn"
-          (click)="resetQuickFilters()"
+          (click)="filters.reset()"
         >
           Reset
         </button>
@@ -98,7 +82,7 @@
 </div>
 
 <div class="row g-3 align-items-start">
-  @if (monsters().length) {
+  @if (monsters.all().length) {
     <div class="col-xl-6 beastiary-table">
       <div class="display-search-bar mb-2">
         <div class="input-group input-group-sm">
@@ -109,8 +93,8 @@
             class="form-control"
             placeholder="Filter by name..."
             aria-label="Filter monsters by name"
-            [value]="nameQuery()"
-            (input)="onNameInput($event)"
+            [value]="filters.values.name()"
+            (input)="onInput('name', $event)"
           />
         </div>
         <div class="input-group input-group-sm">
@@ -121,8 +105,8 @@
             class="form-control"
             placeholder="Full-text search (traits, actions, spells, resistances...)"
             aria-label="Full-text search monsters"
-            [value]="fullTextQuery()"
-            (input)="onFullTextInput($event)"
+            [value]="filters.values.text()"
+            (input)="onInput('text', $event)"
           />
         </div>
       </div>
@@ -132,14 +116,14 @@
         [data]="filteredMonsters()"
         [columns]="columns"
         [rowKey]="rowKey"
-        [selectedKey]="currMonster()?.id || null"
+        [selectedKey]="monsters.selected()?.id || null"
         [showFilterRow]="false"
         [pageSize]="15"
         [pageSizeOptions]="[15, 30, 60, -1]"
         itemLabel="monsters"
         defaultSortKey="name"
         [syncUrl]="true"
-        (rowClick)="setCurrMonster($event)"
+        (rowClick)="monsters.select($event)"
       >
         <ng-template appTableCell="name" let-monster>
           {{ monster.name }}
@@ -165,7 +149,7 @@
   }
 
   <div id="monster-detail-pane" class="col-xl-6 display-detail-pane">
-    @if (currMonster(); as monster) {
+    @if (monsters.selected(); as monster) {
       <app-monster [monster]="monster"></app-monster>
     } @else {
       <div class="display-empty-state">

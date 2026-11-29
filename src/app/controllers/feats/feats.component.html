@@ -11,9 +11,9 @@
               <button
                 type="button"
                 class="display-chip-btn"
-                [class.active]="selectedCategories().includes(cat.key)"
-                [attr.aria-pressed]="selectedCategories().includes(cat.key)"
-                (click)="toggleCategory(cat.key)"
+                [class.active]="filters.values.categories().includes(cat.key)"
+                [attr.aria-pressed]="filters.values.categories().includes(cat.key)"
+                (click)="filters.toggle('categories', cat.key)"
               >
                 {{ cat.label }}
               </button>
@@ -29,9 +29,9 @@
             <button
               type="button"
               class="display-chip-btn feat-asi-chip"
-              [class.active]="selectedAsis().includes(asi.key)"
-              [attr.aria-pressed]="selectedAsis().includes(asi.key)"
-              (click)="toggleAsi(asi.key)"
+              [class.active]="filters.values.asi().includes(asi.key)"
+              [attr.aria-pressed]="filters.values.asi().includes(asi.key)"
+              (click)="filters.toggle('asi', asi.key)"
             >
               {{ asi.label }}
             </button>
@@ -43,17 +43,17 @@
         <button
           type="button"
           class="display-chip-btn"
-          [class.active]="onlyModified()"
-          [attr.aria-pressed]="onlyModified()"
-          (click)="toggleModified()"
+          [class.active]="filters.values.modified()"
+          [attr.aria-pressed]="filters.values.modified()"
+          (click)="filters.set('modified', !filters.values.modified())"
         >
           Modified
         </button>
-        @if (hasQuickFilters()) {
+        @if (filters.active()) {
           <button
             type="button"
             class="btn btn-sm btn-link display-clear-btn"
-            (click)="clearQuickFilters()"
+            (click)="filters.reset()"
           >
             Reset
           </button>
@@ -64,7 +64,7 @@
 </div>
 
 <div class="row g-3 align-items-start">
-  @if (feats().length) {
+  @if (feats.all().length) {
     <div class="col-xl-6 feats-table">
       <div class="display-search-bar mb-2">
         <div class="input-group input-group-sm">
@@ -75,8 +75,8 @@
             class="form-control"
             placeholder="Filter by name..."
             [attr.aria-label]="'Filter ' + itemLabel + ' by name'"
-            [value]="nameQuery()"
-            (input)="onNameInput($event)"
+            [value]="filters.values.name()"
+            (input)="onInput('name', $event)"
           />
         </div>
         <div class="input-group input-group-sm">
@@ -87,8 +87,8 @@
             class="form-control"
             placeholder="Full-text search (benefits, prerequisites, source...)"
             [attr.aria-label]="'Full-text search ' + itemLabel"
-            [value]="fullTextQuery()"
-            (input)="onFullTextInput($event)"
+            [value]="filters.values.text()"
+            (input)="onInput('text', $event)"
           />
         </div>
       </div>
@@ -98,14 +98,14 @@
         [data]="filteredFeats()"
         [columns]="columns"
         [rowKey]="rowKey"
-        [selectedKey]="currFeat()?.id || null"
+        [selectedKey]="feats.selected()?.id || null"
         [showFilterRow]="false"
         [pageSize]="15"
         [pageSizeOptions]="[15, 30, 60, -1]"
         [itemLabel]="itemLabel"
         defaultSortKey="name"
         [syncUrl]="true"
-        (rowClick)="setCurrFeat($event)"
+        (rowClick)="feats.select($event)"
       >
         <ng-template appTableCell="name" let-feat>
           <span>{{ feat.name }}</span>
@@ -116,7 +116,7 @@
   }
 
   <div id="feat-detail-pane" class="col-xl-6 display-detail-pane">
-    @if (currFeat(); as feat) {
+    @if (feats.selected(); as feat) {
       <app-feat [feat]="feat"></app-feat>
     } @else {
       <div class="display-empty-state">

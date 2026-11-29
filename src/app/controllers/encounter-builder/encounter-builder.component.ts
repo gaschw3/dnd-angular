@@ -2,6 +2,7 @@ import { Component, DestroyRef, OnInit, computed, inject, signal } from '@angula
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { DecimalPipe, TitleCasePipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { FaIconComponent } from '@fortawesome/angular-fontawesome';
 import {
   faAngleDown,
@@ -18,9 +19,9 @@ import {
 import { MonsterHelperService } from '../../shared/helpers/monster/monster-helper.service';
 import { Monster } from 'src/app/models';
 import { copyToClipboard, sourceColorClass } from '../../shared/helpers/format.utils';
-import { HelperService } from '../../shared/helpers/helper.service';
 import { crXpMap, levelXp, levelXp2024 } from 'src/app/shared/helpers/monster/experienceMaps';
 import { DndDataService } from 'src/app/shared/services/dnd-data.service';
+import { showServerError } from 'src/app/shared/list-page/list-detail';
 import {
   ReferenceTableCellDirective,
   ReferenceTableColumn,
@@ -175,9 +176,9 @@ export class EncounterBuilderComponent implements OnInit {
   readonly rowKey = (monster: Monster) => monster.id;
 
   private dataService = inject(DndDataService);
-  public helper = inject(HelperService);
   public monsterHelper = inject(MonsterHelperService);
   private destroyRef = inject(DestroyRef);
+  private router = inject(Router);
 
   readonly totalMonsterCount = computed(() =>
     this.currEncounter().reduce((sum, entry) => sum + entry.number, 0)
@@ -323,8 +324,9 @@ export class EncounterBuilderComponent implements OnInit {
     this.dataService
       .getMonsters()
       .pipe(takeUntilDestroyed(this.destroyRef))
-      .subscribe(monsters => {
-        this.monsters.set(monsters.filter(f => f.cr !== 'N/A'));
+      .subscribe({
+        next: monsters => this.monsters.set(monsters.filter(monster => monster.cr !== 'N/A')),
+        error: () => showServerError(this.router)
       });
   }
 
