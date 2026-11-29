@@ -1,4 +1,4 @@
-import { Component, HostListener, inject, viewChild } from '@angular/core';
+import { Component, HostListener, Injector, afterNextRender, inject, viewChild } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ViewportScroller } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -13,7 +13,13 @@ import { QuickSearchComponent } from './shared/quick-search/quick-search.compone
 import { BookmarksTrayComponent } from './shared/bookmarks-tray/bookmarks-tray.component';
 import { BookmarksService } from './shared/services/bookmarks.service';
 
-declare let gtag: any;
+// defined by the inline GA snippet in index.html
+declare const gtag: ((command: 'config', id: string, params: { page_path: string }) => void) | undefined;
+const GA_MEASUREMENT_ID = 'G-BKMXZP7BG0';
+
+const THEME_KEY = 'theme';
+const PARTICLES_KEY = 'particles';
+const DEFAULT_THEME = 'forest';
 
 @Component({
   imports: [
@@ -35,8 +41,6 @@ export class AppComponent {
   readonly faGear = faGear;
   readonly faSuperpowers = faSuperpowers;
 
-  title = 'EotCC 5e';
-  defaultTheme = 'forest';
   isNavbarCollapsed = true;
   openDropdown: string | null = null;
   particles = this.getStoredParticles();
@@ -47,6 +51,7 @@ export class AppComponent {
   private router = inject(Router);
   public bookmarks = inject(BookmarksService);
   private viewportScroller = inject(ViewportScroller);
+  private injector = inject(Injector);
   private lastSection = '';
 
   constructor() {
@@ -64,7 +69,7 @@ export class AppComponent {
       }
       this.lastSection = nextSection;
       if (typeof gtag !== 'undefined') {
-        gtag('config', 'G-BKMXZP7BG0', { page_path: e.urlAfterRedirects });
+        gtag('config', GA_MEASUREMENT_ID, { page_path: e.urlAfterRedirects });
       }
       this.syncPhyrexianHeadings();
     });
@@ -125,61 +130,54 @@ export class AppComponent {
   }
 
   private getStoredTheme(): string {
-    try {
-      return localStorage.getItem('theme') || this.getCookie('theme') || this.defaultTheme;
-    } catch {
-      return this.getCookie('theme') || this.defaultTheme;
-    }
+    return readSetting(THEME_KEY) || DEFAULT_THEME;
   }
 
   private getStoredParticles(): boolean {
-    try {
-      return localStorage.getItem('particles') === 'true';
-    } catch {
-      return false;
-    }
-  }
-
-  private getCookie(name: string): string {
-    const prefix = name + '=';
-    const cookie = document.cookie
-      .split(';')
-      .map(value => value.trim())
-      .find(value => value.startsWith(prefix));
-    return cookie ? decodeURIComponent(cookie.substring(prefix.length)) : '';
+    return readSetting(PARTICLES_KEY) === 'true';
   }
 
   changeTheme(): void {
-    try {
-      localStorage.setItem('theme', this.theme);
-    } catch {
-      // Cookies remain available for browsers that block local storage.
-    }
-    const expires = new Date();
-    expires.setTime(expires.getTime() + (4 * 24 * 60 * 60 * 1000));
-    document.cookie = `theme=${encodeURIComponent(this.theme)}; expires=${expires.toUTCString()}; path=/`;
+    writeSetting(THEME_KEY, this.theme);
     this.syncPhyrexianHeadings();
   }
 
+  // the Worldbreaker theme re-renders page headings from data-phy
   private syncPhyrexianHeadings(): void {
     if (this.theme !== 'end') {
       return;
     }
-    setTimeout(() => {
-      document.querySelectorAll<HTMLElement>('main#main-content h1').forEach(el => {
-        const text = el.textContent?.trim();
-        if (text) {
-          el.dataset['phy'] = text;
-        }
-      });
-    }, 0);
+    afterNextRender(
+      () => {
+        document.querySelectorAll<HTMLElement>('main#main-content h1').forEach(el => {
+          const text = el.textContent?.trim();
+          if (text) {
+            el.dataset['phy'] = text;
+          }
+        });
+      },
+      { injector: this.injector }
+    );
   }
 
   changeParticles(): void {
-    try {
-      localStorage.setItem('particles', String(this.particles));
-    } catch {
-      // The effect remains available for the current session.
-    }
+    writeSetting(PARTICLES_KEY, String(this.particles));
+  }
+}
+
+// localStorage can throw (privacy modes, blocked storage); settings then just last for the session.
+function readSetting(key: string): string | null {
+  try {
+    return localStorage.getItem(key);
+  } catch {
+    return null;
+  }
+}
+
+function writeSetting(key: string, value: string): void {
+  try {
+    localStorage.setItem(key, value);
+  } catch {
+    // ignore
   }
 }

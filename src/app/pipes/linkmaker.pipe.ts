@@ -1,5 +1,7 @@
 import { Pipe, PipeTransform } from '@angular/core';
 
+import { slugify } from '../shared/helpers/slug';
+
 // tags that get routed, some weird duplicates right now because of JSON errors
 const ROUTE_MAP: Record<string, string> = {
   creature: 'beastiary',
@@ -131,14 +133,7 @@ function renderTag(tag: string, rawBody: string): string {
   }
 
   const routeRoot = ROUTE_MAP[tag] ?? tag;
-  let slug = body
-    .replace(/[\s/]/g, '-')
-    .replace(/[^\w-/]/g, '')
-    .toLowerCase();
-
-  // Special case for Eldritch Invocation feature links
-  slug = slug.replace(/^ei-/, 'EI/');
-
+  const slug = slugify(body);
   const basePath = slug ? `/${routeRoot}/${slug}` : `/${routeRoot}`;
   const routePath = queryText ? `${basePath}?${queryText}` : basePath;
 

@@ -17,10 +17,11 @@ import {
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 import { ActivatedRoute, Params, Router } from '@angular/router';
 import { FaIconComponent } from '@fortawesome/angular-fontawesome';
 import { IconDefinition, faSearch } from '@fortawesome/free-solid-svg-icons';
+
+import { SanitizeHtmlPipe } from '../../pipes/sanitize-html.pipe';
 
 export interface ReferenceTableAction<T> {
   icon: IconDefinition;
@@ -57,15 +58,18 @@ export interface ReferenceTableColumn<T> {
 })
 export class ReferenceTableCellDirective {
   readonly columnKey = input.required<string>({ alias: 'appTableCell' });
+  // any: the directive is declared outside the generic table, so the row type is unknown here
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   readonly template = inject(TemplateRef<{ $implicit: any; col: ReferenceTableColumn<any> }>);
 }
 
 @Component({
   selector: 'app-reference-table',
-  imports: [CommonModule, FormsModule, FaIconComponent],
+  imports: [CommonModule, FormsModule, FaIconComponent, SanitizeHtmlPipe],
   templateUrl: './reference-table.component.html',
   styleUrls: ['./reference-table.component.scss']
 })
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
 export class ReferenceTableComponent<T = any> implements OnInit {
   readonly faSearch = faSearch;
 
@@ -103,7 +107,6 @@ export class ReferenceTableComponent<T = any> implements OnInit {
   readonly activePageSize = linkedSignal<number>(() => this.pageSize());
   readonly currentPage = signal(1);
 
-  private sanitizer = inject(DomSanitizer);
   private route = inject(ActivatedRoute, { optional: true });
   private router = inject(Router, { optional: true });
   private destroyRef = inject(DestroyRef);
@@ -539,10 +542,6 @@ export class ReferenceTableComponent<T = any> implements OnInit {
     }
     const v = col.value(row);
     return v === null || v === undefined ? '' : String(v);
-  }
-
-  getSafeHtml(col: ReferenceTableColumn<T>, row: T): SafeHtml {
-    return this.sanitizer.bypassSecurityTrustHtml(this.getCellValue(col, row));
   }
 
   getCellClasses(col: ReferenceTableColumn<T>, row: T): string {

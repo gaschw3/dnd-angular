@@ -1,6 +1,7 @@
 import { Routes } from '@angular/router';
 import { NotFoundComponent } from './error/not-found/not-found.component';
 import { ServerErrorComponent } from './error/server-error/server-error.component';
+import { pageTitle } from './shared/list-page/list-detail';
 
 const loadClasses = () =>
   import('./controllers/classes/classes.component').then(m => m.ClassesComponent);
@@ -16,51 +17,39 @@ const loadFeats = () =>
   import('./controllers/feats/feats.component').then(m => m.FeatsComponent);
 const loadItems = () =>
   import('./controllers/items/items.component').then(m => m.ItemsComponent);
-const loadCharacterBuilder = () =>
-  import('./controllers/character-builder/character-builder.component').then(
-    m => m.CharacterBuilderComponent
-  );
 const loadOtherFeatures = () =>
   import('./controllers/other-features/other-features.component').then(m => m.OtherFeaturesComponent);
+const loadCharacterBuilder = () =>
+  import('./controllers/character-builder/character-builder.component').then(m => m.CharacterBuilderComponent);
+const loadEncounterBuilder = () =>
+  import('./controllers/encounter-builder/encounter-builder.component').then(m => m.EncounterBuilderComponent);
+const loadHexmap = () =>
+  import('./controllers/hexmap/hexmap.component').then(m => m.HexmapComponent);
 
 export const routes: Routes = [
   { path: '', redirectTo: 'classes', pathMatch: 'full' },
-  { path: 'classes', title: 'Classes — EotCC 5e', loadComponent: loadClasses },
+  { path: 'classes', title: pageTitle('Classes'), loadComponent: loadClasses },
   { path: 'classes/:className', loadComponent: loadClasses },
-  { path: 'spells', title: 'Spells — EotCC 5e', loadComponent: loadSpells },
+  { path: 'spells', title: pageTitle('Spells'), loadComponent: loadSpells },
   { path: 'spells/:spellName', loadComponent: loadSpells },
-  { path: 'beastiary', title: 'Bestiary — EotCC 5e', loadComponent: loadBeastiary },
+  { path: 'beastiary', title: pageTitle('Bestiary'), loadComponent: loadBeastiary },
   { path: 'beastiary/:monsterName', loadComponent: loadBeastiary },
-  { path: 'backgrounds', title: 'Backgrounds — EotCC 5e', loadComponent: loadBackgrounds },
+  { path: 'backgrounds', title: pageTitle('Backgrounds'), loadComponent: loadBackgrounds },
   { path: 'backgrounds/:backgroundName', loadComponent: loadBackgrounds },
-  { path: 'ancestries', title: 'Ancestries — EotCC 5e', loadComponent: loadAncestries },
+  { path: 'ancestries', title: pageTitle('Ancestries'), loadComponent: loadAncestries },
   { path: 'ancestries/:ancestryName', loadComponent: loadAncestries },
-  { path: 'feats', title: 'Feats — EotCC 5e', loadComponent: loadFeats, data: { mode: 'feats' } },
+  { path: 'feats', title: pageTitle('Feats'), loadComponent: loadFeats, data: { mode: 'feats' } },
   { path: 'feats/:featName', loadComponent: loadFeats, data: { mode: 'feats' } },
-  { path: 'epic-boons', title: 'Epic Boons — EotCC 5e', loadComponent: loadFeats, data: { mode: 'epic-boons' } },
+  { path: 'epic-boons', title: pageTitle('Epic Boons'), loadComponent: loadFeats, data: { mode: 'epic-boons' } },
   { path: 'epic-boons/:featName', loadComponent: loadFeats, data: { mode: 'epic-boons' } },
-  { path: 'items', title: 'Items — EotCC 5e', loadComponent: loadItems },
+  { path: 'items', title: pageTitle('Items'), loadComponent: loadItems },
   { path: 'items/:itemName', loadComponent: loadItems },
-  { path: 'character-builder', title: 'Character Builder — EotCC 5e', loadComponent: loadCharacterBuilder },
-  { path: 'point-buy', redirectTo: 'character-builder', pathMatch: 'full' },
-  { path: 'other-features', title: 'Misc. Features — EotCC 5e', loadComponent: loadOtherFeatures },
+  { path: 'other-features', title: pageTitle('Misc. Features'), loadComponent: loadOtherFeatures },
   { path: 'other-features/:feature', loadComponent: loadOtherFeatures },
-  { path: 'other-features/:type/:feature', loadComponent: loadOtherFeatures },
-  {
-    path: 'encounter-builder',
-    title: 'Encounter Builder — EotCC 5e',
-    loadComponent: () =>
-      import('./controllers/encounter-builder/encounter-builder.component').then(
-        m => m.EncounterBuilderComponent
-      )
-  },
-  {
-    path: 'map',
-    title: 'Map — EotCC 5e',
-    loadComponent: () =>
-      import('./controllers/hexmap/hexmap.component').then(m => m.HexmapComponent)
-  },
-  { path: '404', title: 'Not Found — EotCC 5e', component: NotFoundComponent },
-  { path: '500', title: 'Server Error — EotCC 5e', component: ServerErrorComponent },
-  { path: '**', title: 'Not Found — EotCC 5e', component: NotFoundComponent }
+  { path: 'character-builder', title: pageTitle('Character Builder'), loadComponent: loadCharacterBuilder },
+  { path: 'encounter-builder', title: pageTitle('Encounter Builder'), loadComponent: loadEncounterBuilder },
+  { path: 'map', title: pageTitle('Map'), loadComponent: loadHexmap },
+  { path: '404', title: pageTitle('Not Found'), component: NotFoundComponent },
+  { path: '500', title: pageTitle('Server Error'), component: ServerErrorComponent },
+  { path: '**', title: pageTitle('Not Found'), component: NotFoundComponent }
 ];

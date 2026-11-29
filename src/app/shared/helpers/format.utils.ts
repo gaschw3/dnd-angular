@@ -104,3 +104,8 @@ export async function copyToClipboard(text: string): Promise<boolean> {
     document.body.removeChild(textarea);
   }
 }
+
+export function formatAbilityModifier(score: string | number): string {
+  const mod = Math.floor((Number(score) - 10) / 2);
+  return mod > 0 ? `+${mod}` : String(mod);
+}

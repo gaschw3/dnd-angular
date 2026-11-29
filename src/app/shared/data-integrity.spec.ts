@@ -94,7 +94,7 @@ describe('JSON data asset integrity', () => {
   it('validates items, ancestry, and 2026 feats, epic-boons, backgrounds, and otherFeatures', () => {
     const files = [
       '2024/items.json',
-      '2024/ancestry-small.json',
+      '2024/ancestry.json',
       '2026/feats.json',
       '2026/epic-boons.json',
       '2026/backgrounds.json',
