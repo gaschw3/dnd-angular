@@ -43,6 +43,17 @@ describe('MonsterHelperService', () => {
       expect(service.translateAlignment(['NX', 'E'])).toBe('any non-evil');
       expect(service.translateAlignment('U')).toBe('unaligned');
     });
+
+    it('translates weighted and special alignment objects', () => {
+      expect(
+        service.translateAlignment([
+          { alignment: ['C', 'E'], chance: 75 },
+          { alignment: ['N', 'E'], chance: 25 }
+        ])
+      ).toBe('chaotic evil (75%) or neutral evil (25%)');
+      expect(service.translateAlignment([{ special: 'as its creator' }])).toBe('as its creator');
+      expect(service.translateAlignment(undefined)).toBe('');
+    });
   });
 
   describe('translateSize and getType', () => {

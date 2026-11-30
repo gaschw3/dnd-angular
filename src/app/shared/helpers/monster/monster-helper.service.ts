@@ -2,6 +2,9 @@ import { Injectable } from '@angular/core';
 import { sizeMap } from 'src/app/shared/helpers/monster/sizeMap';
 import { alignmentMap } from 'src/app/shared/helpers/monster/alignmentMap';
 import { crXpMap } from './experienceMaps';
+import { MonsterAlignment, MonsterType } from 'src/app/models/monster';
+
+export const CR_NOT_APPLICABLE = 10000; // CR-less summons sort last
 
 @Injectable({
   providedIn: 'root'
@@ -12,22 +15,20 @@ export class MonsterHelperService {
   alignmentMap = alignmentMap;
   crXp = crXpMap;
 
-  //convert CR fractions into usable numbers for sorting
-  getSortCr(cr: string): number {
-    if (cr.match("/")) {
-      if (cr == "N/A") {
-        return 10000; //some summons don't have a CR, return arbitrary high val so they go to 'bottom'
-      } else if (cr.match(/\d\/\d/)) {
-        const split = cr.split('/');
-        return (parseInt(split[0]) / parseInt(split[1]));
-      } else {
-        //this is an error state and something bad has happened in the JSON
-        console.log("Found problem CR, returning -1: " + cr);
-        return -1;
-      }
-    } else {
-      return parseInt(cr); //non fractional, just use the normal one
+  // unparseable CRs return -1 so CR filters exclude them
+  getSortCr(cr: string | null | undefined): number {
+    if (!cr) {
+      return -1;
     }
+    if (cr === 'N/A') {
+      return CR_NOT_APPLICABLE;
+    }
+    const fraction = /^(\d+)\/(\d+)/.exec(cr);
+    if (fraction) {
+      return parseInt(fraction[1], 10) / parseInt(fraction[2], 10);
+    }
+    const whole = parseInt(cr, 10);
+    return Number.isNaN(whole) ? -1 : whole;
   }
 
   getXpByCr(passedCr: string): number {
@@ -35,9 +36,28 @@ export class MonsterHelperService {
     return this.crXp.find(i => i.cr === baseCr)?.xp ?? 0;
   }
 
-  //convert "alignment": { "L", "E" }  -> "lawful evil"
-  translateAlignment(alignment: string[] | string): string {
-    const codes = Array.isArray(alignment) ? alignment : [alignment];
+  //convert "alignment": ["L", "E"] -> "lawful evil"; [{alignment: ["C","E"], chance: 75}, ...] -> "chaotic evil (75%) or ..."
+  translateAlignment(alignment: MonsterAlignment[] | MonsterAlignment | undefined): string {
+    if (!alignment) {
+      return '';
+    }
+    const parts = Array.isArray(alignment) ? alignment : [alignment];
+    if (parts.some(part => typeof part === 'object')) {
+      return parts
+        .map(part => {
+          if (typeof part === 'string') {
+            return this.translateAlignment(part);
+          }
+          if (part.special) {
+            return part.special;
+          }
+          const text = this.translateAlignment(part.alignment);
+          return part.chance ? `${text} (${part.chance}%)` : text;
+        })
+        .filter(Boolean)
+        .join(' or ');
+    }
+    const codes = parts as string[];
     const alignString = codes.map(code => this.alignmentMap[code] ?? code).join(' ');
     return alignString.replace("- ", "-"); //hacky way to remove slashed in "any non-X" situations (
     // eg. alignment: ["NX", "E"] -> 'any non-evil' instead of 'any non- evil')
@@ -52,20 +72,21 @@ export class MonsterHelperService {
   // "type": { "type": "typeName", "tags": { "typeSubName"}}
   // "type": { "type": "typeName", "swarmSize": [ "size" ]}
   // this coverts them all to the appropriate string
-  getType(type: any): string {
+  getType(type: MonsterType | undefined): string {
     if (!type) {
       return '';
+    }
+    if (typeof type === 'string') {
+      return type;
+    }
+    if (typeof type.type === 'object') {
+      return type.type.choose.join(', ').replace(/, ([^,]*)$/, ' or $1');
     }
     if (type.tags) {
       return `${type.type} (${type.tags[0]})`;
     } else if (type.swarmSize) {
       return `swarm of ${sizeMap[type.swarmSize]} ${type.type}`;
-    } else if (type.type && type.type.choose) {
-      return type.type.choose.join(', ').replace(/, ([^,]*)$/, ' or $1');
-    } else if (type.type) {
-      return type.type;
-    } else {
-      return type;
     }
+    return type.type;
   }
 }
