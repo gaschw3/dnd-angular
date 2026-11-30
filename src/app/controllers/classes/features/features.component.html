@@ -1,7 +1,7 @@
 @if (features().length) {
   <div class="card feature-list">
     <div class="card-body">
-      @for (feature of features(); track feature.id + '-' + feature.level + '-' + $index) {
+      @for (feature of features(); track feature.id) {
         <section
           class="feature"
           [ngClass]="{

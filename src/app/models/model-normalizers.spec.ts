@@ -317,4 +317,39 @@ describe('Model normalizers', () => {
     expect(ancestry.searchText).toContain('resistance to necrotic damage');
     expect(ancestry.searchText).not.toContain('{@');
   });
+
+  it('assigns unique feature ids across repeated levels and subclasses', () => {
+    const cls = new DndClass(fixture<RawClassFile>({
+      class: [{ name: 'Paladin', source: "PHB'24", hd: { number: 1, faces: 10 } }],
+      classFeature: [
+        { name: 'Lay on Hands', level: 1, entries: [] },
+        { name: 'Channel Divinity', level: 3, entries: [] },
+        { name: 'Ability Score Improvement', level: 4, entries: [] },
+        { name: 'Ability Score Improvement', level: 8, entries: [] }
+      ],
+      subclass: [
+        { name: 'Oath of Conquest', shortName: 'Conquest', source: 'XGE' },
+        { name: 'Oath of Crown', shortName: 'Crown', source: 'SCAG' }
+      ],
+      subclassFeature: [
+        { name: 'Channel Divinity', subclassShortName: 'Conquest', level: 3, entries: [] },
+        { name: 'Channel Divinity', subclassShortName: 'Crown', level: 3, entries: [] },
+        { name: 'Aura Upgrade', subclassShortName: 'Conquest', level: 7, entries: [] },
+        { name: 'Aura Upgrade', subclassShortName: 'Conquest', level: 18, entries: [] }
+      ]
+    }));
+
+    expect(cls.classFeature.map(f => f.id)).toEqual([
+      'lay-on-hands',
+      'channel-divinity',
+      'ability-score-improvement-lv4',
+      'ability-score-improvement-lv8'
+    ]);
+    expect(cls.subclassFeature.map(f => f.id)).toEqual([
+      'conquest-channel-divinity',
+      'crown-channel-divinity',
+      'conquest-aura-upgrade-lv7',
+      'conquest-aura-upgrade-lv18'
+    ]);
+  });
 });

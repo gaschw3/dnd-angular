@@ -20,7 +20,7 @@
           @for (column of levels; track $index) {
             @if (column === 'features') {
               <td class="features-col">
-                @for (f of getFeatures(i + 1); track f.id + '-' + $index; let last = $last) {
+                @for (f of getFeatures(i + 1); track f.id; let last = $last) {
                   <a routerLink="./" [fragment]="f.id" queryParamsHandling="preserve" (click)="jumpToFeature(f.id)">{{ f.name }}</a>@if (!last) {<span>, </span>}
                 }
               </td>

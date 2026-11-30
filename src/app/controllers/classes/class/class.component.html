@@ -88,7 +88,7 @@
           <div class="card-body py-2 px-3">
             <h5 class="outline-heading mb-2">Outline</h5>
             <div class="list-group list-group-flush features-list">
-              @for (feature of outlineFeatures(); track feature.id + '-' + feature.level + '-' + $index) {
+              @for (feature of outlineFeatures(); track feature.id) {
                 <a
                   class="list-group-item list-group-item-action outline-item"
                   [class.active]="featuresCmp()?.currActive() === feature.id"
@@ -118,7 +118,7 @@
             (change)="onMobileJump($event)"
           >
             <option value="">Jump to feature...</option>
-            @for (feature of outlineFeatures(); track feature.id + '-' + feature.level + '-' + $index) {
+            @for (feature of outlineFeatures(); track feature.id) {
               <option [value]="feature.id">
                 Lv {{ feature.level }} — {{ feature.subclassShortName ? '[' + feature.subclassShortName + '] ' : '' }}{{ feature.name }}
               </option>

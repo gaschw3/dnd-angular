@@ -2,8 +2,10 @@ import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
+import { DndClass } from 'src/app/models/dnd-class';
 import { spellSchool } from 'src/app/models/spell';
 import { crXpMap } from './helpers/monster/experienceMaps';
+import { mergeBrewSubclasses } from './services/dnd-data.service';
 
 const readJson = (relativePath: string): any => {
   const fullPath = resolve(process.cwd(), 'src/assets/data', relativePath);
@@ -72,6 +74,13 @@ describe('JSON data asset integrity', () => {
 
     for (const key of brewKeys) {
       expect(featureCountBySub.get(key) ?? 0, `Brew subclass ${key} has no features`).toBeGreaterThan(0);
+    }
+
+    const rawClasses = index.map((meta: any) => readJson(`2026/classes/${meta.file}`));
+    for (const raw of mergeBrewSubclasses(rawClasses, brew)) {
+      const cls = new DndClass(raw);
+      const ids = [...cls.classFeature, ...cls.subclassFeature].map(f => f.id);
+      expect(new Set(ids).size, `Duplicate feature ids in ${cls.name}`).toBe(ids.length);
     }
   });
 

@@ -94,11 +94,12 @@ export class ClassFeature {
     this.entries = feat.entries;
     this.level = feat.level;
     this.name = feat.name;
-    this.id = slugify(this.name);
     this.source = feat.source;
 
     this.subclassShortName = feat.subclassShortName ? feat.subclassShortName : '';
     this.subclassSource = feat.subclassSource ? feat.subclassSource : '';
+    const baseId = slugify(this.name);
+    this.id = this.subclassShortName ? `${slugify(this.subclassShortName)}-${baseId}` : baseId;
     this.header = feat.header ? feat.header : 0;
     this.cost = feat.cost ? feat.cost : '';
     this.change = normalizeChangeType(feat.change);
@@ -226,6 +227,7 @@ export class DndClass {
     this.subclass = classJson.subclass || [];
     this.subclassesByName = [...this.subclass].sort((a, b) => a.name.localeCompare(b.name));
     (classJson.subclassFeature || []).forEach(inFeat => this.subclassFeature.push(new ClassFeature(inFeat)));
+    deduplicateFeatureIds([...this.classFeature, ...this.subclassFeature]);
 
     //create levelTable[][] from JSON.classTableGroups
     //all classes start with the same 3 columns
@@ -243,6 +245,28 @@ export class DndClass {
       ...extractSubclassTableColumns(this.subclassTableGroups),
       ...this.subclass.flatMap(sub => extractSubclassTableColumns(sub.subclassTableGroups, sub.shortName))
     ];
+  }
+}
+
+function deduplicateFeatureIds(features: ClassFeature[]): void {
+  const counts = new Map<string, number>();
+  for (const feat of features) {
+    counts.set(feat.id, (counts.get(feat.id) ?? 0) + 1);
+  }
+
+  // Append -lv<level> to repeated features (e.g. Ability Score Improvement) so DOM anchors stay unique
+  const seen = new Set<string>();
+  for (const feat of features) {
+    let candidate = (counts.get(feat.id) ?? 0) > 1 ? `${feat.id}-lv${feat.level}` : feat.id;
+    if (seen.has(candidate)) {
+      let suffix = 2;
+      while (seen.has(`${candidate}-${suffix}`)) {
+        suffix++;
+      }
+      candidate = `${candidate}-${suffix}`;
+    }
+    feat.id = candidate;
+    seen.add(candidate);
   }
 }
 
