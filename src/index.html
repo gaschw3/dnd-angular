@@ -6,17 +6,25 @@
     <base href="/">
 
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script>
+      // paint the saved theme background (or the default) so you don't get a white flash on first load.
+      (function () {
+        var bootColors = { royal: '#171612', light: '#fff', greek: '#fcdec2', dark: '#272b30', forest: '#0e120e', ice: '#0a0046', rainbow: '#272b30', end: '#302727' };
+        var theme = 'dark';
+        try { theme = localStorage.getItem('theme') || theme; } catch (e) {}
+        document.documentElement.style.setProperty('--boot-bg-color', bootColors[theme] || bootColors.forest);
+      })();
+    </script>
     <meta name="description" content="A personal reference site for Explorers of the Candle Cove (EotCC) D&D 5e games." />
     <link rel="manifest" href="manifest.json">
     <link rel="icon" type="image/x-icon" href="favicon.ico">
     <link rel="apple-touch-icon" href="icon_maskable_192.png">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mate+SC&family=Cinzel+Decorative&family=Monoton&family=Iceberg&family=UnifrakturCook:wght@700&display=swap">
+    <!-- theme-only fonts; loaded async so they never block first paint -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mate+SC&family=Cinzel+Decorative&family=Monoton&family=Iceberg&family=UnifrakturCook:wght@700&display=swap" media="print" onload="this.media='all'">
     <meta name="theme-color" content="#424a4f">
 
     <!-- Global site tag (gtag.js) - Google Analytics -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-BKMXZP7BG0"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag() { dataLayer.push(arguments); }
@@ -24,6 +32,21 @@
 
       // send_page_view: false stops a double send when the app first loads
       gtag('config', 'G-BKMXZP7BG0', { send_page_view: false });
+
+      // gtag.js is ~150 kB, so fetch it once the page is loaded and idle; calls before then queue in dataLayer
+      addEventListener('load', function () {
+        var loadGtag = function () {
+          var script = document.createElement('script');
+          script.async = true;
+          script.src = 'https://www.googletagmanager.com/gtag/js?id=G-BKMXZP7BG0';
+          document.head.appendChild(script);
+        };
+        if ('requestIdleCallback' in window) {
+          requestIdleCallback(loadGtag, { timeout: 5000 });
+        } else {
+          setTimeout(loadGtag, 2000);
+        }
+      });
     </script>
   </head>
   <body>
