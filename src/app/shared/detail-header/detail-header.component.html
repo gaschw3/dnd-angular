@@ -6,7 +6,7 @@
           class="h1 display-title detail-header-title mb-0"
           [attr.data-phy]="title()"
           [class.text-decoration-line-through]="strikethrough()"
-          [innerHtml]="titleHtml()! | sanitizeHtml"
+          [innerHtml]="titleHtml()"
         ></h2>
       } @else {
         <h2

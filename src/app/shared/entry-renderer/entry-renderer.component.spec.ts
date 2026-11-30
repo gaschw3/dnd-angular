@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
 import { TestBed } from '@angular/core/testing';
 
 import { Entry } from 'src/app/models/entry';
@@ -60,5 +60,22 @@ describe('EntryRendererComponent', () => {
     const el = render([{ type: 'variantSub', name: 'X', entries: ['inner text'] }]);
     expect(el.textContent).toContain('inner text');
     expect(el.textContent).not.toContain('variantSub');
+  });
+
+  it('keeps internal links and styled spans while letting Angular sanitize unsafe HTML', () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+    try {
+      const el = render([
+        'See {@other-features archery?type=FS|Archery} and <span class="text--op" onclick="alert(1)">Occultum</span><script>alert(1)</script>.'
+      ]);
+      const link = el.querySelector('a.internal-link');
+      expect(link?.getAttribute('href')).toBe('./other-features/archery?type=FS');
+      const span = el.querySelector('span.text--op');
+      expect(span?.textContent).toBe('Occultum');
+      expect(span?.getAttribute('onclick')).toBeNull();
+      expect(el.querySelector('script')).toBeNull();
+    } finally {
+      warn.mockRestore();
+    }
   });
 });

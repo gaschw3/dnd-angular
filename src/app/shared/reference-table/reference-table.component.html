@@ -46,7 +46,7 @@
                 } @else if (cellTemplates().get(col.key); as cellTpl) {
                   <ng-container *ngTemplateOutlet="cellTpl; context: { $implicit: row, col: col }"></ng-container>
                 } @else if (col.isHtml) {
-                  <span [innerHTML]="getCellValue(col, row) | sanitizeHtml"></span>
+                  <span [innerHTML]="getCellValue(col, row) | richText"></span>
                 } @else {
                   {{ getCellValue(col, row) }}
                 }

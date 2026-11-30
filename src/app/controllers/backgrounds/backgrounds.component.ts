@@ -2,8 +2,7 @@ import { Component, computed, inject } from '@angular/core';
 
 import { BackgroundComponent } from './background/background.component';
 import { Background } from 'src/app/models/background';
-import { matchesPhrase, sourceColorClass } from 'src/app/shared/helpers/format.utils';
-import { transformLinks } from 'src/app/shared/helpers/linkmaker';
+import { matchesPhrase, sourceColorClass, toPlainSearchText } from 'src/app/shared/helpers/format.utils';
 import { createListDetail, pageTitle } from 'src/app/shared/list-page/list-detail';
 import { createQueryFilters, textParam } from 'src/app/shared/list-page/query-filters';
 import { SearchBarComponent } from 'src/app/shared/search-bar/search-bar.component';
@@ -54,14 +53,16 @@ export class BackgroundsComponent {
       label: 'Tool',
       width: '22%',
       isHtml: true,
-      value: bg => transformLinks(bg.tool || '')
+      value: bg => bg.tool || '',
+      sortValue: bg => toPlainSearchText(bg.tool || '')
     },
     {
       key: 'feat',
       label: 'Feat',
       width: '22%',
       isHtml: true,
-      value: bg => transformLinks(bg.feat || '')
+      value: bg => bg.feat || '',
+      sortValue: bg => toPlainSearchText(bg.feat || '')
     },
     {
       key: 'source',

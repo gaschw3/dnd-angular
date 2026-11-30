@@ -124,7 +124,7 @@
       >
         <ng-template appTableCell="name" let-item>
           @if (item.hasHtmlName) {
-            <span [innerHTML]="item.name | sanitizeHtml"></span>
+            <span [innerHTML]="item.name"></span>
           } @else {
             {{ item.name }}
           }

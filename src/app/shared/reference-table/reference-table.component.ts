@@ -21,7 +21,7 @@ import { ActivatedRoute, Params, Router } from '@angular/router';
 import { FaIconComponent } from '@fortawesome/angular-fontawesome';
 import { IconDefinition } from '@fortawesome/free-solid-svg-icons';
 
-import { SanitizeHtmlPipe } from 'src/app/pipes/sanitize-html.pipe';
+import { RichTextPipe } from 'src/app/pipes/rich-text.pipe';
 
 export interface ReferenceTableAction<T> {
   icon: IconDefinition;
@@ -56,7 +56,7 @@ export class ReferenceTableCellDirective {
 
 @Component({
   selector: 'app-reference-table',
-  imports: [NgTemplateOutlet, FormsModule, FaIconComponent, SanitizeHtmlPipe],
+  imports: [NgTemplateOutlet, FormsModule, FaIconComponent, RichTextPipe],
   templateUrl: './reference-table.component.html',
   styleUrls: ['./reference-table.component.scss']
 })

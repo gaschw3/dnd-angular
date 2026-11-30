@@ -1,18 +1,13 @@
-import { Pipe, PipeTransform, inject } from '@angular/core';
-import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
+import { Pipe, PipeTransform } from '@angular/core';
 
 import { transformLinks } from 'src/app/shared/helpers/linkmaker';
 
-// turns {@tag} markup into HTML for [innerHtml]
-// The output is trusted because it only ever comes from the bundled JSON data;
-// escape the text in renderTag before feeding it anything a user typed.
+// turns {@tag} markup into HTML for [innerHtml]; Angular's built-in sanitizer handles the output
 @Pipe({
   name: 'richText'
 })
 export class RichTextPipe implements PipeTransform {
-  private sanitizer = inject(DomSanitizer);
-
-  transform(value: string | null | undefined): SafeHtml {
-    return this.sanitizer.bypassSecurityTrustHtml(transformLinks(value));
+  transform(value: string | null | undefined): string {
+    return transformLinks(value);
   }
 }

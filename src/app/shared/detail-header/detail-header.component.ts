@@ -1,11 +1,10 @@
 import { Component, computed, input } from '@angular/core';
 import { RichTextPipe } from 'src/app/pipes/rich-text.pipe';
-import { SanitizeHtmlPipe } from 'src/app/pipes/sanitize-html.pipe';
 import { ChangeBadgeComponent, ChangeType, normalizeChangeType } from 'src/app/shared/change-badge/change-badge.component';
 import { sourceColorClass } from 'src/app/shared/helpers/format.utils';
 
 @Component({
-  imports: [RichTextPipe, SanitizeHtmlPipe, ChangeBadgeComponent],
+  imports: [RichTextPipe, ChangeBadgeComponent],
   selector: 'app-detail-header',
   templateUrl: './detail-header.component.html',
   styleUrls: ['./detail-header.component.scss']

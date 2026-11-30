@@ -2,7 +2,6 @@ import { Component, computed, inject } from '@angular/core';
 
 import { ItemComponent } from './item/item.component';
 import { Item, ItemCategory } from 'src/app/models/item';
-import { SanitizeHtmlPipe } from 'src/app/pipes/sanitize-html.pipe';
 import { matchesPhrase, sourceColorClass, titleCase } from 'src/app/shared/helpers/format.utils';
 import { createListDetail, pageTitle } from 'src/app/shared/list-page/list-detail';
 import { choiceParam, createQueryFilters, listParam, textParam } from 'src/app/shared/list-page/query-filters';
@@ -30,7 +29,7 @@ type ItemCategoryFilter = 'all' | ItemCategory;
 const CATEGORY_FILTERS: readonly ItemCategoryFilter[] = ['all', 'magic', 'weapons', 'armor', 'normal', 'treasure'];
 
 @Component({
-  imports: [ReferenceTableComponent, ReferenceTableCellDirective, SearchBarComponent, SanitizeHtmlPipe, ItemComponent],
+  imports: [ReferenceTableComponent, ReferenceTableCellDirective, SearchBarComponent, ItemComponent],
   selector: 'app-items',
   templateUrl: './items.component.html'
 })
