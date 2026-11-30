@@ -5,7 +5,7 @@ import { NavigationEnd, Router } from '@angular/router';
 import { filter } from 'rxjs/operators';
 import { FaIconComponent } from '@fortawesome/angular-fontawesome';
 import { faPlus, faThumbtack } from '@fortawesome/free-solid-svg-icons';
-import { BookmarkCategory, BookmarksService } from '../services/bookmarks.service';
+import { BookmarkCategory, BookmarksService } from 'src/app/shared/services/bookmarks.service';
 
 @Component({
   selector: 'app-bookmarks-tray',
@@ -116,7 +116,7 @@ export class BookmarksTrayComponent {
     const categoryMap: Record<string, BookmarkCategory> = {
       spells: 'Spell',
       classes: 'Class',
-      beastiary: 'Monster',
+      bestiary: 'Monster',
       items: 'Item',
       feats: 'Feat',
       'epic-boons': 'Feat',

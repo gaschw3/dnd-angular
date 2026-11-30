@@ -122,32 +122,15 @@
 <div class="row g-3 align-items-start">
   @if (spells.all().length) {
     <div class="col-xl-6 spell-table">
-      <div class="display-search-bar mb-2">
-        <div class="input-group input-group-sm">
-          <span class="input-group-text"><fa-icon [icon]="faSearch" aria-hidden="true" /></span>
-          <input
-            id="spell-name-filter"
-            type="search"
-            class="form-control"
-            placeholder="Filter by name..."
-            aria-label="Filter spells by name"
-            [value]="filters.values.name()"
-            (input)="onInput('name', $event)"
-          />
-        </div>
-        <div class="input-group input-group-sm">
-          <span class="input-group-text"><fa-icon [icon]="faFileLines" aria-hidden="true" /></span>
-          <input
-            id="spell-fulltext-filter"
-            type="search"
-            class="form-control"
-            placeholder="Full-text search (description, damage, components...)"
-            aria-label="Full-text search spells"
-            [value]="filters.values.text()"
-            (input)="onInput('text', $event)"
-          />
-        </div>
-      </div>
+      <app-search-bar
+        idPrefix="spell"
+        itemLabel="spells"
+        [name]="filters.values.name()"
+        [text]="filters.values.text()"
+        textPlaceholder="Full-text search (description, damage, components...)"
+        (nameChange)="filters.set('name', $event)"
+        (textChange)="filters.set('text', $event)"
+      />
 
       <app-reference-table
         tableId="tbl-spells"
@@ -155,7 +138,6 @@
         [columns]="columns"
         [rowKey]="rowKey"
         [selectedKey]="spells.selected()?.id || null"
-        [showFilterRow]="false"
         [pageSize]="15"
         [pageSizeOptions]="[15, 30, 60, -1]"
         itemLabel="spells"

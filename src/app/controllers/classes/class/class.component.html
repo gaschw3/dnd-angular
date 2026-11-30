@@ -27,7 +27,7 @@
           </div>
 
           <h5 class="display-section-heading mt-3">Proficiencies</h5>
-          <div class="class-stat-line"><strong>Armor: </strong><span [innerHtml]="prof().armor | linkmaker"></span></div>
+          <div class="class-stat-line"><strong>Armor: </strong><span [innerHtml]="prof().armor | richText"></span></div>
           <div class="class-stat-line"><strong>Weapons:</strong> {{ prof().weapons }}</div>
           <div class="class-stat-line"><strong>Tools:</strong> {{ prof().tools }}</div>
           <div class="class-stat-line"><strong>Saves:</strong> {{ cls.saves }}</div>
@@ -37,19 +37,19 @@
             <h5 class="display-section-heading mt-3">Starting Equipment</h5>
             @if (cls.startingEquipmentEntries.length) {
               @for (entry of cls.startingEquipmentEntries; track $index) {
-                <p class="mb-2" [innerHtml]="entry | linkmaker"></p>
+                <p class="mb-2" [innerHtml]="entry | richText"></p>
               }
             } @else {
               <p class="mb-1">You start with the following items, plus anything provided by your background:</p>
               <ul class="mb-2 ps-3">
                 @for (item of cls.startingEquipment; track $index) {
-                  <li [innerHtml]="item | linkmaker"></li>
+                  <li [innerHtml]="item | richText"></li>
                 }
               </ul>
               @if (cls.startingGold) {
                 <p class="mb-0">
                   Alternatively, you may start with
-                  <span class="text--gp" [innerHtml]="cls.startingGold | linkmaker"></span>
+                  <span class="text--gp" [innerHtml]="cls.startingGold | richText"></span>
                   to buy your own equipment.
                 </p>
               }
@@ -61,7 +61,7 @@
             <p class="mb-1">{{ multi().requirements }}</p>
           }
           @if (multi().proficiencies.armor) {
-            <div class="class-stat-line"><strong>Armor: </strong><span [innerHtml]="multi().proficiencies.armor | linkmaker"></span></div>
+            <div class="class-stat-line"><strong>Armor: </strong><span [innerHtml]="multi().proficiencies.armor | richText"></span></div>
           }
           @if (multi().proficiencies.weapons) {
             <div class="class-stat-line"><strong>Weapons:</strong> {{ multi().proficiencies.weapons }}</div>
@@ -78,7 +78,7 @@
 
       <div class="class-sticky-sidebar sticky-top">
         <app-archetypes
-          [archetypes]="sortedArchetypes()"
+          [archetypes]="cls.subclassesByName"
           [selectedArchetypes]="selectedArchetypes()"
           [subclassTitle]="cls.subclassTitle"
           (selectionChange)="onArchetypesChange($event)"
@@ -91,7 +91,7 @@
               @for (feature of outlineFeatures(); track feature.id + '-' + feature.level + '-' + $index) {
                 <a
                   class="list-group-item list-group-item-action outline-item"
-                  [class.active]="featuresCmp?.currActive() === feature.id"
+                  [class.active]="featuresCmp()?.currActive() === feature.id"
                   [class.outline-subclass]="!!feature.subclassShortName"
                   routerLink="./"
                   [fragment]="feature.id"

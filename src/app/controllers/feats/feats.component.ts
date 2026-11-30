@@ -1,7 +1,5 @@
 import { Component, computed, inject } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { FaIconComponent } from '@fortawesome/angular-fontawesome';
-import { faFileLines, faSearch } from '@fortawesome/free-solid-svg-icons';
 
 import { FeatComponent } from './feat/feat.component';
 import { Feat, featCategory } from 'src/app/models/feat';
@@ -10,6 +8,7 @@ import { ChangeBadgeComponent } from 'src/app/shared/change-badge/change-badge.c
 import { matchesPhrase, sourceColorClass } from 'src/app/shared/helpers/format.utils';
 import { createListDetail, pageTitle } from 'src/app/shared/list-page/list-detail';
 import { createQueryFilters, flagParam, listParam, textParam } from 'src/app/shared/list-page/query-filters';
+import { SearchBarComponent } from 'src/app/shared/search-bar/search-bar.component';
 import { DndDataService } from 'src/app/shared/services/dnd-data.service';
 import {
   ReferenceTableCellDirective,
@@ -47,15 +46,12 @@ const parseAsi = (part: string) => {
 };
 
 @Component({
-  imports: [FaIconComponent, ReferenceTableComponent, ReferenceTableCellDirective, ChangeBadgeComponent, FeatComponent],
+  imports: [ReferenceTableComponent, ReferenceTableCellDirective, ChangeBadgeComponent, SearchBarComponent, FeatComponent],
   selector: 'app-feats',
   templateUrl: './feats.component.html',
   styleUrls: ['./feats.component.scss']
 })
 export class FeatsComponent {
-  readonly faSearch = faSearch;
-  readonly faFileLines = faFileLines;
-
   readonly isEpicBoons = inject(ActivatedRoute).snapshot.data['mode'] === 'epic-boons';
   readonly pageHeading = this.isEpicBoons ? 'D&D 5e Epic Boons' : 'D&D 5e Feats';
   readonly itemLabel = this.isEpicBoons ? 'boons' : 'feats';
@@ -103,20 +99,18 @@ export class FeatsComponent {
     );
   });
 
-  columns: ReferenceTableColumn<Feat>[] = this.isEpicBoons
+  readonly columns: ReferenceTableColumn<Feat>[] = this.isEpicBoons
     ? [
         {
           key: 'name',
           label: 'Name',
           width: '56%',
-          filterable: false,
           value: feat => feat.name
         },
         {
           key: 'asi',
           label: 'ASI',
           width: '30%',
-          filterable: false,
           value: feat => titlecaseExcept(feat.asi || '') || '—'
         },
         {
@@ -124,7 +118,6 @@ export class FeatsComponent {
           label: 'Src',
           width: '14%',
           align: 'right',
-          filterable: false,
           value: feat => feat.source || '',
           cellClass: feat => sourceColorClass(feat.source)
         }
@@ -134,7 +127,6 @@ export class FeatsComponent {
           key: 'name',
           label: 'Name',
           width: '44%',
-          filterable: false,
           value: feat => feat.name
         },
         {
@@ -142,14 +134,12 @@ export class FeatsComponent {
           label: 'Type',
           width: '14%',
           align: 'center',
-          filterable: false,
           value: feat => featCategory[feat.category] || feat.category || ''
         },
         {
           key: 'asi',
           label: 'ASI',
           width: '28%',
-          filterable: false,
           value: feat => titlecaseExcept(feat.asi || '') || '—'
         },
         {
@@ -157,15 +147,10 @@ export class FeatsComponent {
           label: 'Src',
           width: '14%',
           align: 'right',
-          filterable: false,
           value: feat => feat.source || '',
           cellClass: feat => sourceColorClass(feat.source)
         }
       ];
 
   readonly rowKey = (feat: Feat) => feat.id;
-
-  onInput(key: 'name' | 'text', event: Event): void {
-    this.filters.set(key, (event.target as HTMLInputElement).value);
-  }
 }

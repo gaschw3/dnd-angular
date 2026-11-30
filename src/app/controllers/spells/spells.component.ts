@@ -1,15 +1,15 @@
 import { Component, computed, inject } from '@angular/core';
-import { TitleCasePipe } from '@angular/common';
 import { FaIconComponent } from '@fortawesome/angular-fontawesome';
-import { faFeatherPointed, faFileLines, faSearch } from '@fortawesome/free-solid-svg-icons';
+import { faFeatherPointed } from '@fortawesome/free-solid-svg-icons';
 
 import { SpellComponent } from './spell/spell.component';
 import { Spell, spellSchool } from 'src/app/models/spell';
 import { ChangeBadgeComponent } from 'src/app/shared/change-badge/change-badge.component';
-import { matchesPhrase, sourceColorClass } from 'src/app/shared/helpers/format.utils';
+import { matchesPhrase, sourceColorClass, titleCase } from 'src/app/shared/helpers/format.utils';
 import { createListDetail, pageTitle } from 'src/app/shared/list-page/list-detail';
 import { createQueryFilters, flagParam, listParam, textParam } from 'src/app/shared/list-page/query-filters';
 import { MultiSelectDropdownComponent } from 'src/app/shared/multi-select-dropdown/multi-select-dropdown.component';
+import { SearchBarComponent } from 'src/app/shared/search-bar/search-bar.component';
 import { DndDataService } from 'src/app/shared/services/dnd-data.service';
 import {
   ReferenceTableCellDirective,
@@ -46,6 +46,7 @@ const parseSchool = (part: string) => {
     ReferenceTableCellDirective,
     ChangeBadgeComponent,
     MultiSelectDropdownComponent,
+    SearchBarComponent,
     SpellComponent
   ],
   selector: 'app-spells',
@@ -54,8 +55,6 @@ const parseSchool = (part: string) => {
 })
 export class SpellsComponent {
   readonly faFeatherPointed = faFeatherPointed;
-  readonly faSearch = faSearch;
-  readonly faFileLines = faFileLines;
 
   readonly spellLevels = SPELL_LEVELS;
   readonly schoolOptions = SPELL_SCHOOLS;
@@ -119,14 +118,11 @@ export class SpellsComponent {
     );
   });
 
-  private titleCase = new TitleCasePipe();
-
-  columns: ReferenceTableColumn<Spell>[] = [
+  readonly columns: ReferenceTableColumn<Spell>[] = [
     {
       key: 'name',
       label: 'Name',
       width: '46%',
-      filterable: false,
       value: spell => spell.name
     },
     {
@@ -134,7 +130,6 @@ export class SpellsComponent {
       label: 'Lvl',
       width: '9%',
       align: 'center',
-      filterable: false,
       value: spell => spell.level,
       sortValue: spell => Number(spell.level) || 0
     },
@@ -143,15 +138,13 @@ export class SpellsComponent {
       label: 'Time',
       width: '16%',
       align: 'center',
-      filterable: false,
-      value: spell => this.titleCase.transform(spell.tableTime || '')
+      value: spell => titleCase(spell.tableTime || '')
     },
     {
       key: 'school',
       label: 'School',
       width: '17%',
       align: 'center',
-      filterable: false,
       value: spell => spell.school?.abbrev || spell.school?.name || '',
       sortValue: spell => spell.school?.name || ''
     },
@@ -160,15 +153,10 @@ export class SpellsComponent {
       label: 'Src',
       width: '12%',
       align: 'right',
-      filterable: false,
       value: spell => spell.source || '',
       cellClass: spell => sourceColorClass(spell.source)
     }
   ];
 
   readonly rowKey = (spell: Spell) => spell.id;
-
-  onInput(key: 'name' | 'text', event: Event): void {
-    this.filters.set(key, (event.target as HTMLInputElement).value);
-  }
 }

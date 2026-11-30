@@ -2,56 +2,6 @@
   <div class="table-responsive">
     <table [id]="tableId()" class="table table-hover table-sm ref-table" [class.table-striped]="striped()">
       <thead>
-        @if (showFilterRow()) {
-          <tr class="ref-filter-row">
-            @for (col of columns(); track col.key) {
-              @if (!col.filterSkipCell) {
-                <th [style.width]="col.filterColspan ? null : (col.width || null)" [attr.colspan]="col.filterColspan || 1">
-                  @if (col.filterable !== false && col.filterType !== 'none' && !col.action) {
-                    @if (col.filterType === 'number-range') {
-                      <div class="input-group input-group-sm">
-                        <input
-                          [id]="(col.filterId || col.key) + '-min'"
-                          class="form-control"
-                          type="number"
-                          [attr.min]="col.min ?? 0"
-                          [attr.max]="col.max ?? 30"
-                          placeholder="Min"
-                          [ngModel]="rangeFilters()[col.key]?.min ?? null"
-                          (ngModelChange)="setRangeFilter(col.key, 'min', $event)"
-                        />
-                        <input
-                          [id]="(col.filterId || col.key) + '-max'"
-                          class="form-control"
-                          type="number"
-                          [attr.min]="col.min ?? 0"
-                          [attr.max]="col.max ?? 31"
-                          placeholder="Max"
-                          [ngModel]="rangeFilters()[col.key]?.max ?? null"
-                          (ngModelChange)="setRangeFilter(col.key, 'max', $event)"
-                        />
-                      </div>
-                    } @else {
-                      <div class="input-group input-group-sm">
-                        @if (col.headerIcon) {
-                          <span class="input-group-text"><fa-icon [icon]="faSearch" aria-hidden="true" /></span>
-                        }
-                        <input
-                          [id]="col.filterId || col.key"
-                          class="form-control"
-                          type="search"
-                          [placeholder]="col.placeholder || col.label"
-                          [ngModel]="filters()[col.key] ?? ''"
-                          (ngModelChange)="setFilter(col.key, $event)"
-                        />
-                      </div>
-                    }
-                  }
-                </th>
-              }
-            }
-          </tr>
-        }
         <tr class="ref-header-row">
           @for (col of columns(); track col.key) {
             <th
@@ -108,11 +58,6 @@
           <tr>
             <td [attr.colspan]="columns().length" class="text-center py-3 ref-empty">
               No matching {{ itemLabel() }} found.
-              @if (hasActiveFilters()) {
-                <button type="button" class="btn btn-sm btn-link p-0 ms-2" (click)="clearFilters()">
-                  Clear filters
-                </button>
-              }
             </td>
           </tr>
         }
@@ -139,17 +84,8 @@
           {{ itemLabel() }}
         </label>
         <span class="ref-table-count ms-2">
-          ({{ startIndex() }}–{{ endIndex() }} of {{ filteredRows().length }})
+          ({{ startIndex() }}–{{ endIndex() }} of {{ sortedRows().length }})
         </span>
-        @if (hasActiveFilters()) {
-          <button
-            type="button"
-            class="btn btn-sm btn-outline-secondary ms-2 py-0 px-2"
-            (click)="clearFilters()"
-          >
-            Clear filters
-          </button>
-        }
       </div>
       @if (totalPages() > 1) {
         <nav aria-label="Table pagination" class="ref-table-pagination mb-1">

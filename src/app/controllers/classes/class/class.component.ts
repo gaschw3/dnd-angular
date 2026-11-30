@@ -1,16 +1,16 @@
 import { ViewportScroller } from '@angular/common';
-import { Component, ViewChild, computed, inject, input, output, signal } from '@angular/core';
+import { Component, computed, inject, input, output, signal, viewChild } from '@angular/core';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { FaIconComponent } from '@fortawesome/angular-fontawesome';
 import { faChevronDown } from '@fortawesome/free-solid-svg-icons';
 
-import { ClassFeature, DndClass } from '../../../models';
-import { FeaturesComponent } from '../features/features.component';
-import { ArchetypesComponent } from '../archetypes/archetypes.component';
-import { LinkmakerPipe } from 'src/app/pipes/linkmaker.pipe';
+import { ArchetypesComponent } from 'src/app/controllers/classes/archetypes/archetypes.component';
+import { FeaturesComponent } from 'src/app/controllers/classes/features/features.component';
+import { ClassFeature, DndClass } from 'src/app/models/dnd-class';
+import { RichTextPipe } from 'src/app/pipes/rich-text.pipe';
 
 @Component({
-  imports: [RouterModule, FaIconComponent, ArchetypesComponent, FeaturesComponent, LinkmakerPipe],
+  imports: [RouterModule, FaIconComponent, ArchetypesComponent, FeaturesComponent, RichTextPipe],
   selector: 'app-class',
   templateUrl: './class.component.html',
   styleUrls: ['./class.component.scss']
@@ -23,7 +23,7 @@ export class ClassComponent {
   readonly overviewExpanded = signal(true);
   readonly faChevronDown = faChevronDown;
 
-  @ViewChild(FeaturesComponent) featuresCmp?: FeaturesComponent;
+  readonly featuresCmp = viewChild(FeaturesComponent);
 
   private viewport = inject(ViewportScroller);
   private router = inject(Router);
@@ -31,10 +31,6 @@ export class ClassComponent {
 
   readonly prof = computed(() => this.dndClass().startingProficiencies);
   readonly multi = computed(() => this.dndClass().multiclassing);
-
-  readonly sortedArchetypes = computed(() =>
-    [...this.dndClass().subclass].sort((a, b) => a.name.localeCompare(b.name))
-  );
 
   readonly filteredFeatures = computed<ClassFeature[]>(() => {
     const cls = this.dndClass();
@@ -69,7 +65,6 @@ export class ClassComponent {
     if (!id) {
       return;
     }
-    this.viewport.setOffset([0, 85]);
     this.viewport.scrollToAnchor(id);
     this.talk.emit(id);
   }

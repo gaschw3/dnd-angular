@@ -3,9 +3,19 @@
 <div class="row g-3 align-items-start">
   @if (ancestries.all().length) {
     <div class="col-lg-4 ancestries-table">
+      <app-search-bar
+        idPrefix="ancestry"
+        itemLabel="ancestries"
+        [name]="filters.values.name()"
+        [text]="filters.values.text()"
+        textPlaceholder="Full-text search (traits, resistances, darkvision...)"
+        (nameChange)="filters.set('name', $event)"
+        (textChange)="filters.set('text', $event)"
+      />
+
       <app-reference-table
         tableId="tbl-ancestries"
-        [data]="ancestries.all()"
+        [data]="filteredAncestries()"
         [columns]="columns"
         [rowKey]="rowKey"
         [selectedKey]="ancestries.selected()?.id || null"

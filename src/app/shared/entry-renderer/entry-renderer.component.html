@@ -4,27 +4,54 @@
     @case ('inset') {
       <div>
         <div class="alert alert-dark" role="alert">
-          <strong>{{block.name}} - </strong><app-entry-renderer [entries]="block.entries" [parent]="''"></app-entry-renderer>
+          <strong>{{ block.name }} - </strong><app-entry-renderer [entries]="block.entries"></app-entry-renderer>
         </div>
       </div>
     }
     @case ('list') {
       <div>
         <ul>
-          <app-entry-renderer [entries]="block.items" [parent]="'list'"></app-entry-renderer>
+          @for (item of block.items; track $index) {
+            @let li = asBlock(item);
+            @switch (getEntryType(item)) {
+              @case ('') {
+                <li [innerHtml]="asText(item) | richText"></li>
+              }
+              @case ('item') {
+                @if (li.entries?.length) {
+                  <li class="entry-title">
+                    @if (li.name) {
+                      <strong>{{ formatItemName(li.name) }} </strong>
+                    }<app-entry-renderer [entries]="li.entries" parent="entries"></app-entry-renderer>
+                  </li>
+                } @else {
+                  <li [innerHtml]="getListItemHtml(li) | richText"></li>
+                }
+              }
+              @case ('entries') {
+                <li>
+                  <strong>{{ li.name }}. </strong><app-entry-renderer [entries]="li.entries" parent="entries"></app-entry-renderer>
+                </li>
+              }
+              @default {
+                <!-- e.g. a nested list: keep it inside an <li> but without a bullet of its own -->
+                <li class="list-unstyled"><app-entry-renderer [entries]="[item]"></app-entry-renderer></li>
+              }
+            }
+          }
         </ul>
       </div>
     }
     @case ('table') {
       <div>
         @if (block.caption) {
-          <h4>{{block.caption}}</h4>
+          <h4>{{ block.caption }}</h4>
         }
         <table class="table table-bordered table-striped table-sm">
           <thead>
             <tr>
               @for (label of block.colLabels; track $index; let colIndex = $index) {
-                <th [class]="block.colStyles?.[colIndex] || ''">{{label}}</th>
+                <th [class]="block.colStyles?.[colIndex] || ''">{{ label }}</th>
               }
             </tr>
           </thead>
@@ -32,7 +59,7 @@
             @for (row of block.rows; track $index) {
               <tr>
                 @for (cell of row; track $index; let colIndex = $index) {
-                  <td [class]="block.colStyles?.[colIndex] || ''" [innerHtml]="cell | linkmaker | sanitizeHtml"></td>
+                  <td [class]="block.colStyles?.[colIndex] || ''" [innerHtml]="cellText(cell) | richText"></td>
                 }
               </tr>
             }
@@ -43,71 +70,44 @@
     @case ('column') {
       <div class="row">
         <div class="col-sm-6">
-          <app-entry-renderer [entries]="block.column" [parent]="''"></app-entry-renderer>
+          <app-entry-renderer [entries]="block.column"></app-entry-renderer>
         </div>
         <div class="col-sm-6">
-          <app-entry-renderer [entries]="block.column2" [parent]="''"></app-entry-renderer>
+          <app-entry-renderer [entries]="block.column2"></app-entry-renderer>
         </div>
       </div>
     }
     @case ('entries') {
       <div>
-        @if (parent() === '') {
-          <p class="pb-0 mb-2 entry-title">
-            @if (block.name) {
-              <strong>{{block.name}}. </strong>
-            }<app-entry-renderer [entries]="block.entries" [parent]="'entries'"></app-entry-renderer>
-          </p>
-        }
-        @if (parent() === 'entries') {
-          <p class="pb-0 mb-2 entry-title">
-            <strong>{{block.name}}. </strong><app-entry-renderer [entries]="block.entries" [parent]="'entries'"></app-entry-renderer>
-          </p>
-        }
-        @if (parent() === 'list') {
-          <li>
-            <strong>{{block.name}}. </strong><app-entry-renderer [entries]="block.entries" [parent]="'entries'"></app-entry-renderer>
-          </li>
-        }
+        <div class="pb-0 mb-2 entry-title">
+          @if (block.name) {
+            <strong>{{ block.name }}. </strong>
+          }<app-entry-renderer [entries]="block.entries" parent="entries"></app-entry-renderer>
+        </div>
       </div>
     }
     @case ('item') {
       @if (block.entries?.length) {
-        @if (parent() === 'list') {
-          <li class="entry-title">
-            @if (block.name) {
-              <strong>{{ formatItemName(block.name) }} </strong>
-            }<app-entry-renderer [entries]="block.entries" [parent]="'entries'"></app-entry-renderer>
-          </li>
-        } @else {
-          <div class="pb-0 mb-2 entry-title">
-            @if (block.name) {
-              <strong>{{ formatItemName(block.name) }} </strong>
-            }<app-entry-renderer [entries]="block.entries" [parent]="'entries'"></app-entry-renderer>
-          </div>
-        }
+        <div class="pb-0 mb-2 entry-title">
+          @if (block.name) {
+            <strong>{{ formatItemName(block.name) }} </strong>
+          }<app-entry-renderer [entries]="block.entries" parent="entries"></app-entry-renderer>
+        </div>
       } @else {
-        @if (parent() === 'list') {
-          <li [innerHtml]="getListItemHtml(block) | linkmaker | sanitizeHtml"></li>
-        } @else {
-          <p [innerHtml]="getListItemHtml(block) | linkmaker | sanitizeHtml"></p>
-        }
+        <p [innerHtml]="getListItemHtml(block) | richText"></p>
       }
     }
     @case ('undef') {
-      <div>
-        <p [innerHtml]="block.type"></p>
-      </div>
+      <!-- an entry type this renderer doesn't know: still show whatever text it holds -->
+      @if (block.entries?.length) {
+        <app-entry-renderer [entries]="block.entries" [parent]="parent()"></app-entry-renderer>
+      }
     }
     @default {
-      @if (parent() === '') {
-        <p [innerHtml]="asText(entry) | linkmaker | sanitizeHtml"></p>
-      }
       @if (parent() === 'entries') {
-        <p class="pb-0 mb-1" [innerHtml]="asText(entry) | linkmaker | sanitizeHtml"></p>
-      }
-      @if (parent() === 'list') {
-        <li [innerHtml]="asText(entry) | linkmaker | sanitizeHtml"></li>
+        <p class="pb-0 mb-1" [innerHtml]="asText(entry) | richText"></p>
+      } @else {
+        <p [innerHtml]="asText(entry) | richText"></p>
       }
     }
   }

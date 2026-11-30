@@ -1,5 +1,6 @@
-import { slugify } from '../shared/helpers/slug';
-import { ChangeType, normalizeChangeType } from '../shared/change-badge/change-badge.component';
+import { slugify } from 'src/app/shared/helpers/slug';
+import { buildSearchText, extractEntryText, toPlainSearchText } from 'src/app/shared/helpers/format.utils';
+import { ChangeType, normalizeChangeType } from 'src/app/shared/change-badge/change-badge.component';
 import { Entry } from './entry';
 
 // shape of 2026/backgrounds.json
@@ -28,6 +29,7 @@ export class Background {
   entries: Entry[];
   change?: ChangeType;
   changeNote?: string;
+  searchText: string;
 
   constructor(bgJson: RawBackground) {
     this.name = bgJson.name;
@@ -41,5 +43,13 @@ export class Background {
     this.entries = bgJson.entries ?? [];
     this.change = normalizeChangeType(bgJson.change);
     this.changeNote = bgJson.changeNote;
+    this.searchText = buildSearchText([
+      this.name,
+      this.source,
+      this.skill ?? '',
+      toPlainSearchText(this.tool ?? ''),
+      toPlainSearchText(this.feat ?? ''),
+      extractEntryText(this.entries)
+    ]);
   }
 }

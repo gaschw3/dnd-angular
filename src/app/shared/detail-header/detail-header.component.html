@@ -46,6 +46,6 @@
     class="detail-change-note"
     [class]="'detail-change-note detail-change-note-' + (normalizedChange() || 'change')"
   >
-    <strong>{{ changeLabel() }}: </strong><span [innerHtml]="changeNote()! | linkmaker | sanitizeHtml"></span>
+    <strong>{{ changeLabel() }}: </strong><span [innerHtml]="changeNote()! | richText"></span>
   </div>
 }

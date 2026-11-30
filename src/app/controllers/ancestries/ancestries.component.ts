@@ -1,14 +1,16 @@
-import { Component, inject } from '@angular/core';
+import { Component, computed, inject } from '@angular/core';
 
 import { AncestryComponent } from './ancestry/ancestry.component';
 import { Ancestry } from 'src/app/models/ancestry';
-import { sourceColorClass } from 'src/app/shared/helpers/format.utils';
+import { matchesPhrase, sourceColorClass } from 'src/app/shared/helpers/format.utils';
 import { createListDetail, pageTitle } from 'src/app/shared/list-page/list-detail';
+import { createQueryFilters, textParam } from 'src/app/shared/list-page/query-filters';
+import { SearchBarComponent } from 'src/app/shared/search-bar/search-bar.component';
 import { DndDataService } from 'src/app/shared/services/dnd-data.service';
 import { ReferenceTableColumn, ReferenceTableComponent } from 'src/app/shared/reference-table/reference-table.component';
 
 @Component({
-  imports: [ReferenceTableComponent, AncestryComponent],
+  imports: [ReferenceTableComponent, SearchBarComponent, AncestryComponent],
   selector: 'app-ancestries',
   templateUrl: './ancestries.component.html'
 })
@@ -20,21 +22,29 @@ export class AncestriesComponent {
     basePath: '/ancestries'
   });
 
-  columns: ReferenceTableColumn<Ancestry>[] = [
+  readonly filters = createQueryFilters({ name: textParam(), text: textParam() });
+
+  readonly filteredAncestries = computed(() => {
+    const nameTerm = this.filters.values.name().trim().toLowerCase();
+    const fullText = this.filters.values.text();
+    return this.ancestries
+      .all()
+      .filter(
+        ancestry =>
+          (!nameTerm || ancestry.name.toLowerCase().includes(nameTerm)) && matchesPhrase(ancestry.searchText, fullText)
+      );
+  });
+
+  readonly columns: ReferenceTableColumn<Ancestry>[] = [
     {
       key: 'name',
       label: 'Name',
-      placeholder: 'Filter Ancestry',
-      filterId: 'ancestry-name-filter',
       width: '70%',
-      headerIcon: true,
       value: ancestry => ancestry.name
     },
     {
       key: 'source',
-      label: 'Source',
-      placeholder: 'Source',
-      filterId: 'ancestry-source-filter',
+      label: 'Src',
       width: '30%',
       align: 'right',
       value: ancestry => ancestry.source || '',

@@ -6,7 +6,7 @@
           <th
             [class.center]="header !== 'Features'"
             [class.features-col]="header === 'Features'"
-            [innerHtml]="header | linkmaker | sanitizeHtml"
+            [innerHtml]="header | richText"
           ></th>
         }
         @for (subCol of visibleSubclassCols(); track $index) {

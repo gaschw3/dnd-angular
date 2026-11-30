@@ -99,32 +99,15 @@
 <div class="row g-3 align-items-start">
   @if (items.all().length) {
     <div class="col-xl-7 item-table">
-      <div class="display-search-bar mb-2">
-        <div class="input-group input-group-sm">
-          <span class="input-group-text"><fa-icon [icon]="faSearch" aria-hidden="true" /></span>
-          <input
-            id="item-name-filter"
-            type="search"
-            class="form-control"
-            placeholder="Filter by name..."
-            aria-label="Filter items by name"
-            [value]="filters.values.name()"
-            (input)="onInput('name', $event)"
-          />
-        </div>
-        <div class="input-group input-group-sm">
-          <span class="input-group-text"><fa-icon [icon]="faFileLines" aria-hidden="true" /></span>
-          <input
-            id="item-fulltext-filter"
-            type="search"
-            class="form-control"
-            placeholder="Full-text search (description, properties, type, source...)"
-            aria-label="Full-text search items"
-            [value]="filters.values.text()"
-            (input)="onInput('text', $event)"
-          />
-        </div>
-      </div>
+      <app-search-bar
+        idPrefix="item"
+        itemLabel="items"
+        [name]="filters.values.name()"
+        [text]="filters.values.text()"
+        textPlaceholder="Full-text search (description, properties, type, source...)"
+        (nameChange)="filters.set('name', $event)"
+        (textChange)="filters.set('text', $event)"
+      />
 
       <app-reference-table
         tableId="tbl-items"
@@ -132,7 +115,6 @@
         [columns]="columns"
         [rowKey]="rowKey"
         [selectedKey]="items.selected()?.id || null"
-        [showFilterRow]="false"
         [pageSize]="15"
         [pageSizeOptions]="[15, 30, 60, -1]"
         itemLabel="items"

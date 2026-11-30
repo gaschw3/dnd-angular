@@ -1,13 +1,12 @@
-import { ChangeDetectorRef, Component, ElementRef, HostListener, ViewChild, computed, inject, signal } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { Component, ElementRef, HostListener, afterRenderEffect, computed, inject, signal, viewChild } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { Observable, catchError, map, merge, of } from 'rxjs';
 import { FaIconComponent } from '@fortawesome/angular-fontawesome';
 import { faSearch, faThumbtack } from '@fortawesome/free-solid-svg-icons';
 
-import { DndDataService } from '../services/dnd-data.service';
-import { BookmarkCategory, BookmarksService } from '../services/bookmarks.service';
+import { DndDataService } from 'src/app/shared/services/dnd-data.service';
+import { BookmarkCategory, BookmarksService } from 'src/app/shared/services/bookmarks.service';
 
 interface SearchEntry {
   id: string;
@@ -21,14 +20,14 @@ interface SearchEntry {
 
 @Component({
   selector: 'app-quick-search',
-  imports: [CommonModule, FormsModule, FaIconComponent],
+  imports: [FormsModule, FaIconComponent],
   templateUrl: './quick-search.component.html',
   styleUrls: ['./quick-search.component.scss']
 })
 export class QuickSearchComponent {
   readonly faSearch = faSearch;
   readonly faThumbtack = faThumbtack;
-  @ViewChild('searchInput') searchInput?: ElementRef<HTMLInputElement>;
+  private readonly searchInput = viewChild<ElementRef<HTMLInputElement>>('searchInput');
 
   readonly isOpen = signal(false);
   readonly loading = signal(false);
@@ -85,7 +84,15 @@ export class QuickSearchComponent {
   private dataService = inject(DndDataService);
   public bookmarks = inject(BookmarksService);
   private router = inject(Router);
-  private cdr = inject(ChangeDetectorRef);
+
+  constructor() {
+    // focus the box each time the dialog opens (the input only exists while open)
+    afterRenderEffect(() => {
+      const input = this.searchInput()?.nativeElement;
+      input?.focus();
+      input?.select();
+    });
+  }
 
   @HostListener('document:keydown', ['$event'])
   onKeydown(event: KeyboardEvent): void {
@@ -136,9 +143,6 @@ export class QuickSearchComponent {
     this.isOpen.set(true);
     this.activeIndex.set(0);
     this.ensureIndexLoaded();
-    this.cdr.detectChanges();
-    this.searchInput?.nativeElement?.focus();
-    this.searchInput?.nativeElement?.select();
   }
 
   close(): void {
@@ -208,7 +212,6 @@ export class QuickSearchComponent {
     });
   }
 
-
   private indexSources(): { key: string; label: string; load: () => Observable<SearchEntry[]> }[] {
     const data = this.dataService;
     return [
@@ -260,7 +263,7 @@ export class QuickSearchComponent {
                   'Monster',
                   `monster:${monster.id}`,
                   monster.name,
-                  `/beastiary/${monster.id}`,
+                  `/bestiary/${monster.id}`,
                   `CR ${monster.cr} · ${monster.source || ''}`.trim(),
                   `cr ${monster.cr}`
                 )

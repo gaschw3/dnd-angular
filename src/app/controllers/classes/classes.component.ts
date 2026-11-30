@@ -1,20 +1,18 @@
-import { Component, DestroyRef, OnInit, computed, inject, signal } from '@angular/core';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { Title } from '@angular/platform-browser';
-import { ActivatedRoute, Router, RouterModule } from '@angular/router';
+import { Component, DestroyRef, computed, inject } from '@angular/core';
+import { RouterModule } from '@angular/router';
 import { FaIconComponent } from '@fortawesome/angular-fontawesome';
 import { faWandSparkles } from '@fortawesome/free-solid-svg-icons';
-import { combineLatest } from 'rxjs';
 
-import { DndClass } from '../../models';
 import { ArchetypesComponent } from './archetypes/archetypes.component';
 import { ClassComponent } from './class/class.component';
 import { LevelTableComponent } from './level-table/level-table.component';
-import { sourceColorClass } from 'src/app/shared/helpers/format.utils';
-import { pageTitle, showServerError } from 'src/app/shared/list-page/list-detail';
-import { DndDataService } from 'src/app/shared/services/dnd-data.service';
+import { DndClass } from 'src/app/models/dnd-class';
 import { DetailHeaderComponent } from 'src/app/shared/detail-header/detail-header.component';
 import { EntryRendererComponent } from 'src/app/shared/entry-renderer/entry-renderer.component';
+import { sourceColorClass } from 'src/app/shared/helpers/format.utils';
+import { createListDetail, pageTitle } from 'src/app/shared/list-page/list-detail';
+import { createQueryFilters, listParam } from 'src/app/shared/list-page/query-filters';
+import { DndDataService } from 'src/app/shared/services/dnd-data.service';
 import { ReferenceTableColumn, ReferenceTableComponent } from 'src/app/shared/reference-table/reference-table.component';
 
 @Component({
@@ -22,26 +20,29 @@ import { ReferenceTableColumn, ReferenceTableComponent } from 'src/app/shared/re
   selector: 'app-classes',
   templateUrl: './classes.component.html'
 })
-export class ClassesComponent implements OnInit {
-  readonly classes = signal<DndClass[]>([]);
-  readonly currClass = signal<DndClass | undefined>(undefined);
-  readonly selectedArchetypes = signal<string[]>([]);
-  readonly sortedArchetypes = computed(() => {
-    const cls = this.currClass();
-    return cls ? [...cls.subclass].sort((a, b) => a.name.localeCompare(b.name)) : [];
-  });
+export class ClassesComponent {
   readonly faWandSparkles = faWandSparkles;
 
-  private shakeTimer?: ReturnType<typeof setTimeout>;
+  readonly classes = createListDetail({
+    data: inject(DndDataService).getClasses(),
+    param: 'className',
+    listTitle: pageTitle('Classes'),
+    basePath: '/classes'
+  });
 
-  columns: ReferenceTableColumn<DndClass>[] = [
+  // ?subclass=Thief,Assassin
+  private readonly query = createQueryFilters({ subclass: listParam() });
+
+  // only subclasses that belong to the selected class
+  readonly selectedArchetypes = computed(() => {
+    const valid = new Set(this.classes.selected()?.subclass.map(subclass => subclass.shortName));
+    return this.query.values.subclass().filter(shortName => valid.has(shortName));
+  });
+
+  readonly columns: ReferenceTableColumn<DndClass>[] = [
     {
       key: 'name',
       label: 'Name',
-      placeholder: 'Filter Class',
-      filterId: 'class-name-filter',
-      filterColspan: 2,
-      headerIcon: true,
       sortable: false,
       value: dndClass => dndClass.name
     },
@@ -50,8 +51,6 @@ export class ClassesComponent implements OnInit {
       label: 'Src',
       align: 'right',
       sortable: false,
-      filterable: false,
-      filterSkipCell: true,
       value: dndClass => dndClass.source || '',
       cellClass: dndClass => sourceColorClass(dndClass.source)
     }
@@ -59,74 +58,24 @@ export class ClassesComponent implements OnInit {
 
   readonly rowKey = (cls: DndClass) => cls.id;
 
-  private dataService = inject(DndDataService);
-  private route = inject(ActivatedRoute);
-  private router = inject(Router);
-  private title = inject(Title);
-  private destroyRef = inject(DestroyRef);
+  private shakeTimer?: ReturnType<typeof setTimeout>;
 
-  ngOnInit(): void {
-    this.destroyRef.onDestroy(() => {
-      if (this.shakeTimer) {
-        clearTimeout(this.shakeTimer);
-      }
-    });
-
-    combineLatest([
-      this.dataService.getClasses(),
-      this.route.paramMap,
-      this.route.queryParamMap
-    ])
-      .pipe(takeUntilDestroyed(this.destroyRef))
-      .subscribe({
-        next: ([classes, params, queryParams]) => {
-          this.classes.set(classes);
-          const className = params.get('className');
-          const found = className ? classes.find(dndClass => dndClass.id === className) : undefined;
-          this.currClass.set(found);
-
-          if (found) {
-            this.title.setTitle(pageTitle(found.name));
-            const rawSub = queryParams.get('subclass') || '';
-            const validSubs = new Set(found.subclass.map(subclass => subclass.shortName));
-            const parsedSubs = rawSub
-              .split(',')
-              .map(shortName => shortName.trim())
-              .filter(shortName => validSubs.has(shortName));
-            this.selectedArchetypes.set(parsedSubs);
-          } else {
-            this.title.setTitle(pageTitle('Classes'));
-            this.selectedArchetypes.set([]);
-          }
-        },
-        error: () => showServerError(this.router)
-      });
+  constructor() {
+    inject(DestroyRef).onDestroy(() => clearTimeout(this.shakeTimer));
   }
 
-  setCurrClass(clickedClass: DndClass): void {
-    this.selectedArchetypes.set([]);
-    this.currClass.set(clickedClass);
-    this.title.setTitle(pageTitle(clickedClass.name));
-    this.router.navigate(['/classes', clickedClass.id], {
-      queryParams: { subclass: null },
-      queryParamsHandling: 'merge'
-    });
+  selectClass(clicked: DndClass): void {
+    // a new class starts with no subclasses picked
+    this.classes.select(clicked, undefined, { queryParams: { subclass: null }, queryParamsHandling: 'merge' });
   }
 
   onArchetypesChange(next: string[]): void {
-    this.selectedArchetypes.set(next);
-    this.router.navigate([], {
-      relativeTo: this.route,
-      queryParams: { subclass: next.length ? next.join(',') : null },
-      queryParamsHandling: 'merge',
-      replaceUrl: true
-    });
+    this.query.set('subclass', next);
   }
 
+  // nudges the feature the level table / outline just jumped to
   shake(id: string): void {
-    if (this.shakeTimer) {
-      clearTimeout(this.shakeTimer);
-    }
+    clearTimeout(this.shakeTimer);
     this.shakeTimer = setTimeout(() => {
       const el = document.getElementById(id);
       if (el && typeof el.animate === 'function') {

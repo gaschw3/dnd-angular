@@ -1,7 +1,7 @@
-import { slugify } from '../shared/helpers/slug';
-import { buildSearchText, extractEntryText } from '../shared/helpers/format.utils';
-import { ChangeType, normalizeChangeType } from '../shared/change-badge/change-badge.component';
-import { typeTable } from '../shared/itemTypes';
+import { slugify } from 'src/app/shared/helpers/slug';
+import { buildSearchText, extractEntryText } from 'src/app/shared/helpers/format.utils';
+import { ChangeType, normalizeChangeType } from 'src/app/shared/change-badge/change-badge.component';
+import { typeTable } from 'src/app/shared/itemTypes';
 import { Entry } from './entry';
 
 export type ItemCategory = 'magic' | 'weapons' | 'armor' | 'normal' | 'treasure';

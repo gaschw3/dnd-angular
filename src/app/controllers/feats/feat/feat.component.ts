@@ -2,11 +2,11 @@ import { Component, computed, input } from '@angular/core';
 import { Feat, featCategory } from 'src/app/models/feat';
 import { EntryRendererComponent } from 'src/app/shared/entry-renderer/entry-renderer.component';
 import { DetailHeaderComponent } from 'src/app/shared/detail-header/detail-header.component';
-import { LinkmakerPipe } from 'src/app/pipes/linkmaker.pipe';
+import { RichTextPipe } from 'src/app/pipes/rich-text.pipe';
 import { TitlecaseExceptPipe } from 'src/app/pipes/titlecase-except.pipe';
 
 @Component({
-  imports: [DetailHeaderComponent, EntryRendererComponent, LinkmakerPipe, TitlecaseExceptPipe],
+  imports: [DetailHeaderComponent, EntryRendererComponent, RichTextPipe, TitlecaseExceptPipe],
   selector: 'app-feat',
   templateUrl: './feat.component.html'
 })

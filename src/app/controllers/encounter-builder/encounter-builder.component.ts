@@ -16,21 +16,28 @@ import {
   faXmark
 } from '@fortawesome/free-solid-svg-icons';
 
-import { MonsterHelperService } from '../../shared/helpers/monster/monster-helper.service';
-import { Monster } from 'src/app/models';
-import { copyToClipboard, sourceColorClass } from '../../shared/helpers/format.utils';
-import { crXpMap, levelXp, levelXp2024 } from 'src/app/shared/helpers/monster/experienceMaps';
-import { DndDataService } from 'src/app/shared/services/dnd-data.service';
+import { MonsterComponent } from 'src/app/controllers/bestiary/monster/monster.component';
+import { createMonsterFilters } from 'src/app/controllers/bestiary/monster-filter-bar/monster-filters';
+import { MonsterFilterBarComponent } from 'src/app/controllers/bestiary/monster-filter-bar/monster-filter-bar.component';
+import { Monster } from 'src/app/models/monster';
+import { createCopyFeedback } from 'src/app/shared/helpers/clipboard';
+import { sourceColorClass } from 'src/app/shared/helpers/format.utils';
+import { levelXp, levelXp2024 } from 'src/app/shared/helpers/monster/experienceMaps';
+import { MonsterHelperService } from 'src/app/shared/helpers/monster/monster-helper.service';
+import { readJson, writeJson } from 'src/app/shared/helpers/storage';
 import { showServerError } from 'src/app/shared/list-page/list-detail';
+import { SearchBarComponent } from 'src/app/shared/search-bar/search-bar.component';
+import { DndDataService } from 'src/app/shared/services/dnd-data.service';
 import {
   ReferenceTableCellDirective,
   ReferenceTableColumn,
   ReferenceTableComponent
 } from 'src/app/shared/reference-table/reference-table.component';
-import { MonsterComponent } from '../beastiary/monster/monster.component';
 
 const ENCOUNTERS_STORAGE_KEY = 'eotcc_encounters_v1';
 const PARTY_STORAGE_KEY = 'eotcc_encounter_party_v1';
+
+type Ruleset = '2024' | '2014';
 
 interface EncounterMonster {
   monster: Monster;
@@ -40,21 +47,21 @@ interface EncounterMonster {
 interface SavedEncounter {
   id: string;
   name: string;
-  ruleset: '2024' | '2014';
+  ruleset: Ruleset;
   partySize: number;
   partyLevel: number;
   entries: { monsterId: string; monsterName: string; number: number }[];
 }
 
-interface PartyDifficulty {
-  deadly: number;
-  hard: number;
-  medium: number;
-  easy: number;
-  pair: number;
-  group: number;
-  trivial: number;
+interface StoredPartySettings {
+  partySize?: number;
+  partyLevel?: number;
+  ruleset?: Ruleset;
 }
+
+// CR pill colour for a single monster: the first tier whose XP threshold it exceeds, else 'trivial'
+type MonsterTier = 'deadly' | 'hard' | 'medium' | 'easy' | 'pair' | 'group' | 'trivial';
+type TierThresholds = [MonsterTier, number][];
 
 @Component({
   imports: [
@@ -64,6 +71,8 @@ interface PartyDifficulty {
     FaIconComponent,
     ReferenceTableComponent,
     ReferenceTableCellDirective,
+    MonsterFilterBarComponent,
+    SearchBarComponent,
     MonsterComponent
   ],
   selector: 'app-encounter-builder',
@@ -83,9 +92,8 @@ export class EncounterBuilderComponent implements OnInit {
 
   readonly levelXp = levelXp;
   readonly levelXp2024 = levelXp2024;
-  readonly crXp = crXpMap;
 
-  readonly ruleset = signal<'2024' | '2014'>('2024');
+  readonly ruleset = signal<Ruleset>('2024');
   readonly partySize = signal(5);
   readonly partyLevel = signal(9);
 
@@ -93,22 +101,30 @@ export class EncounterBuilderComponent implements OnInit {
   readonly showLegend = signal(true);
 
   readonly currMonster = signal<Monster | undefined>(undefined);
-  readonly monsters = signal<Monster[]>([]);
+  readonly monsters = signal<Monster[]>([]); // everything with a CR
   readonly currEncounter = signal<EncounterMonster[]>([]);
 
   readonly encounterName = signal('');
   readonly savedEncounters = signal<SavedEncounter[]>([]);
-  readonly copied = signal(false);
 
-  private copyResetTimer?: ReturnType<typeof setTimeout>;
+  private readonly clipboard = createCopyFeedback();
+  readonly copied = this.clipboard.copied;
 
-  columns: ReferenceTableColumn<Monster>[] = [
+  private dataService = inject(DndDataService);
+  public monsterHelper = inject(MonsterHelperService);
+  private destroyRef = inject(DestroyRef);
+  private router = inject(Router);
+
+  private readonly monsterFilters = createMonsterFilters();
+  readonly filters = this.monsterFilters.filters;
+  readonly filteredMonsters = computed(() => this.monsterFilters.apply(this.monsters()));
+
+  readonly columns: ReferenceTableColumn<Monster>[] = [
     {
       key: 'add',
       label: '',
       width: '5%',
       sortable: false,
-      filterable: false,
       action: {
         icon: faPlus,
         btnClass: 'btn btn-sm btn-success',
@@ -119,53 +135,38 @@ export class EncounterBuilderComponent implements OnInit {
     {
       key: 'name',
       label: 'Name',
-      placeholder: 'Name',
-      filterId: 'beastiary-name-filter',
       width: '28%',
-      headerIcon: true,
       value: m => m.name
     },
     {
       key: 'cr',
       label: 'CR',
-      filterId: 'beastiary-cr-filter',
       width: '17%',
       align: 'center',
-      filterType: 'number-range',
-      min: 0,
-      max: 30,
       value: m => m.cr,
       sortValue: m => this.monsterHelper.getSortCr(m.cr)
     },
     {
       key: 'size',
       label: 'Size',
-      placeholder: 'Size',
-      filterId: 'beastiary-size-filter',
       width: '12%',
       value: m => this.monsterHelper.translateSize(m.size)
     },
     {
       key: 'type',
       label: 'Type',
-      placeholder: 'Type',
-      filterId: 'beastiary-type-filter',
       width: '18%',
       value: m => this.monsterHelper.getType(m.type)
     },
     {
       key: 'alignment',
       label: 'Alignment',
-      placeholder: 'Alignment',
-      filterId: 'beastiary-alignment-filter',
       width: '14%',
       value: m => this.monsterHelper.translateAlignment(m.alignment)
     },
     {
       key: 'source',
-      label: 'Source',
-      placeholder: 'Source',
-      filterId: 'beastiary-source-filter',
+      label: 'Src',
       width: '6%',
       align: 'right',
       value: m => m.source || '',
@@ -175,72 +176,56 @@ export class EncounterBuilderComponent implements OnInit {
 
   readonly rowKey = (monster: Monster) => monster.id;
 
-  private dataService = inject(DndDataService);
-  public monsterHelper = inject(MonsterHelperService);
-  private destroyRef = inject(DestroyRef);
-  private router = inject(Router);
-
   readonly totalMonsterCount = computed(() =>
     this.currEncounter().reduce((sum, entry) => sum + entry.number, 0)
   );
 
-  readonly currPartyDifficulty = computed<PartyDifficulty>(() => {
-    const mode = this.ruleset();
+  // XP a single monster must exceed to earn each colour, highest first
+  private readonly tierThresholds = computed<TierThresholds>(() => {
     const size = this.partySize();
     const level = this.partyLevel();
 
-    if (mode === '2024') {
+    if (this.ruleset() === '2024') {
+      // 2024 has no Hard band: High / Moderate / Low
       const budget = levelXp2024[level];
-      const low = budget.low * size;
       const moderate = budget.moderate * size;
-      const high = budget.high * size;
-      return {
-        deadly: high,
-        hard: high,
-        medium: moderate,
-        easy: low,
-        pair: moderate / 2,
-        group: moderate / 4,
-        trivial: moderate / 8
-      };
+      return [
+        ['deadly', budget.high * size],
+        ['medium', moderate],
+        ['easy', budget.low * size],
+        ['pair', moderate / 2],
+        ['group', moderate / 4]
+      ];
     }
 
-    const mediumXp = levelXp[level].medium * size;
-    let singleMultiplier = 1;
-    let pairMultiplier = 1.5;
-    let groupMultiplier = 2;
-    let hordeMultiplier = 2.5;
-
+    // 2014 divides by the encounter multiplier a lone monster / pair / group / horde would get
+    const budget = levelXp[level];
+    const mediumXp = budget.medium * size;
+    let single = 1;
+    let pair = 1.5;
+    let group = 2;
     if (size < 3) {
-      singleMultiplier = 1.5;
-      pairMultiplier = 2;
-      groupMultiplier = 2.5;
-      hordeMultiplier = 3;
+      single = 1.5;
+      pair = 2;
+      group = 2.5;
     } else if (size > 5) {
-      singleMultiplier = 0.5;
-      pairMultiplier = 1;
-      groupMultiplier = 1.5;
-      hordeMultiplier = 2;
+      single = 0.5;
+      pair = 1;
+      group = 1.5;
     }
-
-    return {
-      deadly: (levelXp[level].deadly * size) / singleMultiplier,
-      hard: (levelXp[level].hard * size) / singleMultiplier,
-      medium: mediumXp / singleMultiplier,
-      easy: (levelXp[level].easy * size) / singleMultiplier,
-      pair: mediumXp / (2 * pairMultiplier),
-      group: mediumXp / (4 * groupMultiplier),
-      trivial: mediumXp / (8 * hordeMultiplier)
-    };
+    return [
+      ['deadly', (budget.deadly * size) / single],
+      ['hard', (budget.hard * size) / single],
+      ['medium', mediumXp / single],
+      ['easy', (budget.easy * size) / single],
+      ['pair', mediumXp / (2 * pair)],
+      ['group', mediumXp / (4 * group)]
+    ];
   });
 
-  readonly encounterXp = computed(() => {
-    let totalXp = 0;
-    for (const m of this.currEncounter()) {
-      totalXp += this.monsterHelper.getXpByCr(m.monster.cr) * m.number;
-    }
-    return totalXp;
-  });
+  readonly encounterXp = computed(() =>
+    this.currEncounter().reduce((total, m) => total + this.monsterHelper.getXpByCr(m.monster.cr) * m.number, 0)
+  );
 
   readonly adjustedXp = computed(() => {
     const totalXp = this.encounterXp();
@@ -280,10 +265,7 @@ export class EncounterBuilderComponent implements OnInit {
   readonly maxBudgetXp = computed(() => {
     const size = this.partySize();
     const level = this.partyLevel();
-    if (this.ruleset() === '2024') {
-      return levelXp2024[level].high * size;
-    }
-    return levelXp[level].deadly * size;
+    return this.ruleset() === '2024' ? levelXp2024[level].high * size : levelXp[level].deadly * size;
   });
 
   readonly budgetFillPercent = computed(() => {
@@ -313,12 +295,6 @@ export class EncounterBuilderComponent implements OnInit {
   });
 
   ngOnInit(): void {
-    this.destroyRef.onDestroy(() => {
-      if (this.copyResetTimer) {
-        clearTimeout(this.copyResetTimer);
-      }
-    });
-
     this.restorePartySettings();
     this.savedEncounters.set(this.loadSavedEncounters());
     this.dataService
@@ -356,27 +332,12 @@ export class EncounterBuilderComponent implements OnInit {
   }
 
   copyEncounterSummary(): void {
-    if (this.currEncounter().length === 0) {
-      return;
+    if (this.currEncounter().length > 0) {
+      this.clipboard.copy(this.buildEncounterSummary());
     }
-    copyToClipboard(this.buildEncounterSummary()).then(ok => {
-      if (ok) {
-        this.flashCopied();
-      }
-    });
   }
 
-  private flashCopied(): void {
-    this.copied.set(true);
-    if (this.copyResetTimer) {
-      clearTimeout(this.copyResetTimer);
-    }
-    this.copyResetTimer = setTimeout(() => {
-      this.copied.set(false);
-    }, 1800);
-  }
-
-  setRuleset(mode: '2024' | '2014'): void {
+  setRuleset(mode: Ruleset): void {
     this.ruleset.set(mode);
     this.persistPartySettings();
   }
@@ -497,6 +458,7 @@ export class EncounterBuilderComponent implements OnInit {
     this.persistSavedEncounters();
   }
 
+  // 2014 DMG encounter multiplier, shifted one step for small (<3) or large (6+) parties
   getMultiplier(monsterCount: number): number {
     const partySize = this.partySize();
     const multipliers = [0.5, 1, 1.5, 2, 2.5, 3, 4, 5];
@@ -527,7 +489,7 @@ export class EncounterBuilderComponent implements OnInit {
     return multipliers[multiplierCategory];
   }
 
-  getMonsterDifficulty(cr: string): string {
+  getMonsterDifficulty(cr: string): MonsterTier {
     if (!cr || cr === 'N/A') {
       return 'trivial';
     }
@@ -535,77 +497,40 @@ export class EncounterBuilderComponent implements OnInit {
     if (!monsterXp) {
       return 'trivial';
     }
-    const difficulty = this.currPartyDifficulty();
-    if (monsterXp > difficulty.deadly) {
-      return 'deadly';
-    } else if (monsterXp > difficulty.hard) {
-      return 'hard';
-    } else if (monsterXp > difficulty.medium) {
-      return 'medium';
-    } else if (monsterXp > difficulty.easy) {
-      return 'easy';
-    } else if (monsterXp > difficulty.pair) {
-      return 'pair';
-    } else if (monsterXp > difficulty.group) {
-      return 'group';
-    }
-    return 'trivial';
+    return this.tierThresholds().find(([, threshold]) => monsterXp > threshold)?.[0] ?? 'trivial';
   }
 
   private loadSavedEncounters(): SavedEncounter[] {
-    try {
-      const raw = localStorage.getItem(ENCOUNTERS_STORAGE_KEY);
-      if (!raw) {
-        return [];
-      }
-      const parsed = JSON.parse(raw);
-      return Array.isArray(parsed) ? parsed : [];
-    } catch {
-      return [];
-    }
+    const parsed = readJson(ENCOUNTERS_STORAGE_KEY);
+    return Array.isArray(parsed) ? (parsed as SavedEncounter[]) : [];
   }
 
   private persistSavedEncounters(): void {
-    try {
-      localStorage.setItem(ENCOUNTERS_STORAGE_KEY, JSON.stringify(this.savedEncounters()));
-    } catch {
-      // Ignore storage errors.
-    }
+    writeJson(ENCOUNTERS_STORAGE_KEY, this.savedEncounters());
   }
 
   private restorePartySettings(): void {
-    try {
-      const raw = localStorage.getItem(PARTY_STORAGE_KEY);
-      if (!raw) {
-        return;
-      }
-      const parsed = JSON.parse(raw) as { partySize?: number; partyLevel?: number; ruleset?: '2024' | '2014' };
-      if (typeof parsed.partySize === 'number' && parsed.partySize >= 1 && parsed.partySize <= 10) {
-        this.partySize.set(Math.round(parsed.partySize));
-      }
-      if (typeof parsed.partyLevel === 'number' && parsed.partyLevel >= 1 && parsed.partyLevel <= 20) {
-        this.partyLevel.set(Math.round(parsed.partyLevel));
-      }
-      if (parsed.ruleset === '2024' || parsed.ruleset === '2014') {
-        this.ruleset.set(parsed.ruleset);
-      }
-    } catch {
-      // Ignore storage errors.
+    const parsed = readJson(PARTY_STORAGE_KEY) as StoredPartySettings | undefined;
+    if (!parsed || typeof parsed !== 'object') {
+      return;
+    }
+    if (typeof parsed.partySize === 'number' && parsed.partySize >= 1 && parsed.partySize <= 10) {
+      this.partySize.set(Math.round(parsed.partySize));
+    }
+    if (typeof parsed.partyLevel === 'number' && parsed.partyLevel >= 1 && parsed.partyLevel <= 20) {
+      this.partyLevel.set(Math.round(parsed.partyLevel));
+    }
+    if (parsed.ruleset === '2024' || parsed.ruleset === '2014') {
+      this.ruleset.set(parsed.ruleset);
     }
   }
 
   private persistPartySettings(): void {
-    try {
-      localStorage.setItem(
-        PARTY_STORAGE_KEY,
-        JSON.stringify({
-          partySize: this.partySize(),
-          partyLevel: this.partyLevel(),
-          ruleset: this.ruleset()
-        })
-      );
-    } catch {
-      // Ignore storage errors.
-    }
+    const settings: StoredPartySettings = {
+      partySize: this.partySize(),
+      partyLevel: this.partyLevel(),
+      ruleset: this.ruleset()
+    };
+    writeJson(PARTY_STORAGE_KEY, settings);
   }
 }

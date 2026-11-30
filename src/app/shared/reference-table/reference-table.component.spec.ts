@@ -46,11 +46,10 @@ describe('ReferenceTableComponent', () => {
   ];
 
   const columns: ReferenceTableColumn<TestRow>[] = [
-    { key: 'name', label: 'Name', filterId: 'name-filter', filterType: 'regex', value: r => r.name },
+    { key: 'name', label: 'Name', value: r => r.name },
     {
       key: 'level',
       label: 'Level',
-      filterType: 'number-range',
       value: r => r.level,
       sortValue: r => r.level
     },
@@ -73,7 +72,7 @@ describe('ReferenceTableComponent', () => {
   });
 
   it('sorts by defaultSortKey and paginates rows', () => {
-    expect(component.filteredRows().map(r => r.id)).toEqual(['acid-splash', 'fireball', 'shield', 'wish']);
+    expect(component.sortedRows().map(r => r.id)).toEqual(['acid-splash', 'fireball', 'shield', 'wish']);
     expect(component.totalPages()).toBe(2);
     expect(component.pagedRows().map(r => r.id)).toEqual(['acid-splash', 'fireball']);
 
@@ -81,37 +80,16 @@ describe('ReferenceTableComponent', () => {
     expect(component.pagedRows().map(r => r.id)).toEqual(['shield', 'wish']);
   });
 
-  it('filters by text, regex (with graceful invalid-regex fallback), and number range', () => {
-    component.setFilter('name', '^f|w');
-    expect(component.filteredRows().map(r => r.id)).toEqual(['fireball', 'wish']);
-
-    // Invalid regex falls back to case-insensitive substring match
-    component.setFilter('name', '[invalid');
-    expect(component.filteredRows().length).toBe(0);
-
-    component.clearFilters();
-    expect(component.hasActiveFilters()).toBe(false);
-
-    component.setRangeFilter('level', 'min', 1);
-    component.setRangeFilter('level', 'max', 3);
-    expect(component.hasActiveFilters()).toBe(true);
-    expect(component.filteredRows().map(r => r.id)).toEqual(['fireball', 'shield']);
-  });
-
   it('toggles numeric column sorting ascending and descending', () => {
     const levelCol = columns[1];
     component.toggleSort(levelCol);
-    expect(component.filteredRows().map(r => r.level)).toEqual([0, 1, 3, 9]);
+    expect(component.sortedRows().map(r => r.level)).toEqual([0, 1, 3, 9]);
 
     component.toggleSort(levelCol);
-    expect(component.filteredRows().map(r => r.level)).toEqual([9, 3, 1, 0]);
+    expect(component.sortedRows().map(r => r.level)).toEqual([9, 3, 1, 0]);
   });
 
-  it('applies initialFilters by filterId and tracks active row key', () => {
-    fixture.componentRef.setInput('initialFilters', { 'name-filter': 'shield' });
-    fixture.detectChanges();
-    expect(component.filteredRows().map(r => r.id)).toEqual(['shield']);
-
+  it('tracks the active row key', () => {
     fixture.componentRef.setInput('selectedKey', 'shield');
     fixture.detectChanges();
     expect(component.isRowActive(rows[1])).toBe(true);
@@ -156,13 +134,13 @@ describe('ReferenceTableComponent URL sync', () => {
   ];
 
   const columns: ReferenceTableColumn<TestRow>[] = [
-    { key: 'name', label: 'Name', filterId: 'name-filter', value: r => r.name },
-    { key: 'level', label: 'Level', filterable: false, value: r => r.level, sortValue: r => r.level },
+    { key: 'name', label: 'Name', value: r => r.name },
+    { key: 'level', label: 'Level', value: r => r.level, sortValue: r => r.level },
     { key: 'school', label: 'School', value: r => r.school }
   ];
 
   beforeEach(async () => {
-    queryParams$ = new BehaviorSubject<Params>({ sort: 'level', dir: 'desc', school: 'evoc' });
+    queryParams$ = new BehaviorSubject<Params>({ sort: 'level', dir: 'desc' });
     navigate = vi.fn().mockResolvedValue(true);
 
     await TestBed.configureTestingModule({
@@ -183,13 +161,13 @@ describe('ReferenceTableComponent URL sync', () => {
     fixture.detectChanges();
   });
 
-  it('restores sort and inline filters from URL query params', () => {
+  it('restores sort from URL query params', () => {
     expect(component.sortKey()).toBe('level');
     expect(component.sortDir()).toBe('desc');
-    expect(component.filteredRows().map(r => r.id)).toEqual(['fireball']);
+    expect(component.sortedRows().map(r => r.id)).toEqual(['wish', 'fireball', 'shield']);
 
-    queryParams$.next({ sort: 'level', dir: 'desc' });
-    expect(component.filteredRows().map(r => r.id)).toEqual(['wish', 'fireball', 'shield']);
+    queryParams$.next({});
+    expect(component.sortedRows().map(r => r.id)).toEqual(['fireball', 'shield', 'wish']);
   });
 
   it('writes sort changes to URL and clears them when returning to default sort', () => {
@@ -203,22 +181,6 @@ describe('ReferenceTableComponent URL sync', () => {
     component.toggleSort(columns[0]); // name desc
     expect(navigate).toHaveBeenLastCalledWith([], expect.objectContaining({
       queryParams: { sort: 'name', dir: 'desc' },
-      queryParamsHandling: 'merge',
-      replaceUrl: true
-    }));
-  });
-
-  it('writes inline filter changes to URL and clears them on clearFilters', () => {
-    component.setFilter('name', 'wish');
-    expect(navigate).toHaveBeenLastCalledWith([], expect.objectContaining({
-      queryParams: expect.objectContaining({ name: 'wish', 'name-filter': null }),
-      queryParamsHandling: 'merge',
-      replaceUrl: true
-    }));
-
-    component.clearFilters();
-    expect(navigate).toHaveBeenLastCalledWith([], expect.objectContaining({
-      queryParams: expect.objectContaining({ name: null, school: null }),
       queryParamsHandling: 'merge',
       replaceUrl: true
     }));

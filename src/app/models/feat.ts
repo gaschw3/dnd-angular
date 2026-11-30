@@ -1,4 +1,4 @@
-import { slugify } from '../shared/helpers/slug';
+import { slugify } from 'src/app/shared/helpers/slug';
 import { buildSearchText, extractEntryText, toPlainSearchText } from "../shared/helpers/format.utils";
 import { ChangeType, normalizeChangeType } from "../shared/change-badge/change-badge.component";
 import { Entry } from './entry';

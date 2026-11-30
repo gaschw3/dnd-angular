@@ -372,12 +372,24 @@
       }
 
       @if (monsters().length && showMonsterTable()) {
+        <app-monster-filter-bar [filters]="filters" [monsters]="monsters()" />
+
         <div id="monsterCollapse" class="mb-3">
           <div class="card">
             <div class="card-body">
+              <app-search-bar
+                idPrefix="encounter-monster"
+                itemLabel="monsters"
+                [name]="filters.values.name()"
+                [text]="filters.values.text()"
+                textPlaceholder="Full-text search (traits, actions, spells, resistances...)"
+                (nameChange)="filters.set('name', $event)"
+                (textChange)="filters.set('text', $event)"
+              />
+
               <app-reference-table
-                tableId="tbl-beastiary"
-                [data]="monsters()"
+                tableId="tbl-bestiary"
+                [data]="filteredMonsters()"
                 [columns]="columns"
                 [rowKey]="rowKey"
                 [selectedKey]="currMonster()?.id || null"

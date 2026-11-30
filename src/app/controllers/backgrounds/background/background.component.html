@@ -15,13 +15,13 @@
           @if (bg.tool) {
             <span detail-meta class="display-meta-pill">
               <span class="display-meta-label">Tool</span>
-              <span class="display-meta-value" [innerHtml]="bg.tool | linkmaker"></span>
+              <span class="display-meta-value" [innerHtml]="bg.tool | richText"></span>
             </span>
           }
           @if (bg.feat) {
             <span detail-meta class="display-meta-pill">
               <span class="display-meta-label">Feat</span>
-              <span class="display-meta-value" [innerHtml]="bg.feat | linkmaker"></span>
+              <span class="display-meta-value" [innerHtml]="bg.feat | richText"></span>
             </span>
           }
         </app-detail-header>

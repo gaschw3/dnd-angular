@@ -1,5 +1,5 @@
-import { slugify } from '../shared/helpers/slug';
-import { buildSearchText, extractEntryText } from '../shared/helpers/format.utils';
+import { slugify } from 'src/app/shared/helpers/slug';
+import { buildSearchText, extractEntryText } from 'src/app/shared/helpers/format.utils';
 import { Entry, EntryObject, isEntryObject } from './entry';
 
 export interface SpellSchool {
@@ -22,7 +22,6 @@ export interface RawSpell {
     concentration?: boolean;
     duration?: { type: string; amount: number };
     ends?: string[];
-    amount?: number;
   }[];
   entries: Entry[];
   entriesHigherLevel?: EntryObject[];
@@ -69,7 +68,8 @@ export class Spell {
     this.school = spellSchool[spellJson.school];
     const time = spellJson.time[0];
 
-    this.time = `${time.number} ${time.unit == 'bonus' ? 'bonus action' : time.unit} ${time.condition ? ', ' + time.condition : ''}`;
+    const unitLabel = time.unit === 'bonus' ? 'bonus action' : time.unit;
+    this.time = `${time.number} ${unitLabel}${time.condition ? `, ${time.condition}` : ''}`;
     if (time.unit !== 'bonus' && time.unit !== 'action' && time.unit !== 'reaction') {
       this.tableTime = `${time.number} ${time.unit}`;
     } else {
@@ -107,9 +107,6 @@ export class Spell {
       this.duration += `${duration.ends?.[1] == 'trigger' ? ' or triggered' : ''}`;
     } else {
       this.duration += duration.type;
-    }
-    if (duration.amount) {
-      this.duration += `${duration.amount} `;
     }
     this.duration = this.duration.charAt(0).toUpperCase() + this.duration.slice(1);
 

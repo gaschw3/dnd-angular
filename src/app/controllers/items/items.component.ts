@@ -1,14 +1,12 @@
 import { Component, computed, inject } from '@angular/core';
-import { TitleCasePipe } from '@angular/common';
-import { FaIconComponent } from '@fortawesome/angular-fontawesome';
-import { faFileLines, faSearch } from '@fortawesome/free-solid-svg-icons';
 
-import { Item, ItemCategory } from 'src/app/models/item';
 import { ItemComponent } from './item/item.component';
+import { Item, ItemCategory } from 'src/app/models/item';
 import { SanitizeHtmlPipe } from 'src/app/pipes/sanitize-html.pipe';
-import { matchesPhrase, sourceColorClass } from 'src/app/shared/helpers/format.utils';
+import { matchesPhrase, sourceColorClass, titleCase } from 'src/app/shared/helpers/format.utils';
 import { createListDetail, pageTitle } from 'src/app/shared/list-page/list-detail';
 import { choiceParam, createQueryFilters, listParam, textParam } from 'src/app/shared/list-page/query-filters';
+import { SearchBarComponent } from 'src/app/shared/search-bar/search-bar.component';
 import { DndDataService } from 'src/app/shared/services/dnd-data.service';
 import {
   ReferenceTableCellDirective,
@@ -32,14 +30,11 @@ type ItemCategoryFilter = 'all' | ItemCategory;
 const CATEGORY_FILTERS: readonly ItemCategoryFilter[] = ['all', 'magic', 'weapons', 'armor', 'normal', 'treasure'];
 
 @Component({
-  imports: [FaIconComponent, ReferenceTableComponent, ReferenceTableCellDirective, SanitizeHtmlPipe, ItemComponent],
+  imports: [ReferenceTableComponent, ReferenceTableCellDirective, SearchBarComponent, SanitizeHtmlPipe, ItemComponent],
   selector: 'app-items',
   templateUrl: './items.component.html'
 })
 export class ItemsComponent {
-  readonly faSearch = faSearch;
-  readonly faFileLines = faFileLines;
-
   readonly rarityOptions = RARITY_OPTIONS;
 
   readonly items = createListDetail({
@@ -79,28 +74,23 @@ export class ItemsComponent {
     });
   });
 
-  private titleCase = new TitleCasePipe();
-
-  columns: ReferenceTableColumn<Item>[] = [
+  readonly columns: ReferenceTableColumn<Item>[] = [
     {
       key: 'name',
       label: 'Name',
       width: '38%',
-      filterable: false,
       value: item => item.plainName
     },
     {
       key: 'type',
       label: 'Type',
       width: '24%',
-      filterable: false,
-      value: item => this.titleCase.transform(item.typeLabel)
+      value: item => titleCase(item.typeLabel)
     },
     {
       key: 'value',
       label: 'Value',
       width: '12%',
-      filterable: false,
       value: item => item.valueFormatted,
       sortValue: item => item.value || 0,
       cellClass: item => (item.valueUnit ? `text--${item.valueUnit}` : '')
@@ -110,7 +100,6 @@ export class ItemsComponent {
       label: 'Rarity',
       width: '16%',
       align: 'center',
-      filterable: false,
       value: item => item.rarity,
       sortValue: item => item.raritySort
     },
@@ -119,7 +108,6 @@ export class ItemsComponent {
       label: 'Src',
       width: '10%',
       align: 'right',
-      filterable: false,
       value: item => item.source || '',
       cellClass: item => sourceColorClass(item.source)
     }
@@ -127,12 +115,8 @@ export class ItemsComponent {
 
   readonly rowKey = (item: Item) => item.id;
 
-  onInput(key: 'name' | 'text', event: Event): void {
-    this.filters.set(key, (event.target as HTMLInputElement).value);
-  }
-
   formatRarityLabel(rarity: string): string {
-    return this.titleCase.transform(rarity);
+    return titleCase(rarity);
   }
 
   getRaritySlug(rarity: string): string {

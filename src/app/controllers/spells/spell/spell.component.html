@@ -7,7 +7,7 @@
             @if (s.replaced) {
               <h4 class="mb-1">
                 <strong>Replaced — See: </strong>
-                <span [innerHtml]="'{@spell ' + s.replaced + '}' | linkmaker"></span>
+                <span [innerHtml]="'{@spell ' + s.replaced + '}' | richText"></span>
               </h4>
             }
             <h4 class="mb-0">
@@ -46,10 +46,10 @@
           @if (s.classes.length || s.subclasses.length) {
             <div class="spell-classes-footer mt-3 pt-2">
               @if (s.classes.length) {
-                <p class="mb-1"><strong>Classes: </strong><span [innerHtml]="s.classes.join(', ') | linkmaker"></span></p>
+                <p class="mb-1"><strong>Classes: </strong><span [innerHtml]="s.classes.join(', ') | richText"></span></p>
               }
               @if (s.subclasses.length) {
-                <p class="mb-0"><strong>Subclasses: </strong><span [innerHtml]="s.subclasses.join(', ') | linkmaker"></span></p>
+                <p class="mb-0"><strong>Subclasses: </strong><span [innerHtml]="s.subclasses.join(', ') | richText"></span></p>
               }
             </div>
           }

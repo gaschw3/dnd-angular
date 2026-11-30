@@ -3,9 +3,9 @@ import { TestBed } from '@angular/core/testing';
 import { of } from 'rxjs';
 
 import { CharacterBuilderComponent } from './character-builder.component';
-import { DndDataService } from '../../shared/services/dnd-data.service';
-import { Background } from '../../models/background';
-import { Feat } from '../../models/feat';
+import { DndDataService } from 'src/app/shared/services/dnd-data.service';
+import { Background } from 'src/app/models/background';
+import { Feat } from 'src/app/models/feat';
 
 const mockFeats: Feat[] = [
   new Feat({ name: 'Magic Initiate', source: "PHB'24", category: 'O', entries: ['Learn cantrips.'] }),

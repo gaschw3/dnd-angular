@@ -1,7 +1,7 @@
 import { commonFeatures } from './consts';
-import { slugify } from '../shared/helpers/slug';
-import { toPlainSearchText } from '../shared/helpers/format.utils';
-import { ChangeType, normalizeChangeType } from '../shared/change-badge/change-badge.component';
+import { slugify } from 'src/app/shared/helpers/slug';
+import { toPlainSearchText } from 'src/app/shared/helpers/format.utils';
+import { ChangeType, normalizeChangeType } from 'src/app/shared/change-badge/change-badge.component';
 import { Entry } from './entry';
 
 // One class file from 2026/classes/...
@@ -192,7 +192,8 @@ export class DndClass {
   subclassTitle: string;
 
   classFeature: ClassFeature[] = [];
-  subclass: Subclass[];
+  subclass: Subclass[]; // data order; drives the level table's subclass columns
+  subclassesByName: Subclass[]; // for pickers
   subclassFeature: ClassFeature[] = [];
 
   constructor(classJson: RawClassFile) {
@@ -223,6 +224,7 @@ export class DndClass {
 
     (classJson.classFeature || []).forEach(inFeat => this.classFeature.push(new ClassFeature(inFeat)));
     this.subclass = classJson.subclass || [];
+    this.subclassesByName = [...this.subclass].sort((a, b) => a.name.localeCompare(b.name));
     (classJson.subclassFeature || []).forEach(inFeat => this.subclassFeature.push(new ClassFeature(inFeat)));
 
     //create levelTable[][] from JSON.classTableGroups

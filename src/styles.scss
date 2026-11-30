@@ -163,7 +163,8 @@
   display: inline;
 }
 
-.entry-title p:last-child {
+.entry-title p:last-child,
+.entry-title .entry-title:last-child {
   padding-bottom: 0.5rem !important;
 }
 

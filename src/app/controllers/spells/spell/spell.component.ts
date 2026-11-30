@@ -2,10 +2,10 @@ import { Component, computed, input } from '@angular/core';
 import { Spell } from 'src/app/models/spell';
 import { DetailHeaderComponent } from 'src/app/shared/detail-header/detail-header.component';
 import { EntryRendererComponent } from 'src/app/shared/entry-renderer/entry-renderer.component';
-import { LinkmakerPipe } from 'src/app/pipes/linkmaker.pipe';
+import { RichTextPipe } from 'src/app/pipes/rich-text.pipe';
 
 @Component({
-  imports: [DetailHeaderComponent, EntryRendererComponent, LinkmakerPipe],
+  imports: [DetailHeaderComponent, EntryRendererComponent, RichTextPipe],
   selector: 'app-spell',
   templateUrl: './spell.component.html',
   styleUrls: ['./spell.component.scss']

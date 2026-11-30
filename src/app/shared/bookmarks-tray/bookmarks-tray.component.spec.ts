@@ -5,7 +5,7 @@ import { Router } from '@angular/router';
 import { Subject } from 'rxjs';
 
 import { BookmarksTrayComponent } from './bookmarks-tray.component';
-import { BookmarksService } from '../services/bookmarks.service';
+import { BookmarksService } from 'src/app/shared/services/bookmarks.service';
 
 describe('BookmarksTrayComponent', () => {
   let component: BookmarksTrayComponent;
@@ -75,7 +75,7 @@ describe('BookmarksTrayComponent', () => {
   });
 
   it('navigates with full query string when selecting a pinned page', () => {
-    const route = '/beastiary?crMin=5&crMax=10&leg=1&sort=cr&dir=desc';
+    const route = '/bestiary?crMin=5&crMax=10&leg=1&sort=cr&dir=desc';
     component.navigateTo(route);
     expect(navigateByUrl).toHaveBeenCalledWith(route);
   });

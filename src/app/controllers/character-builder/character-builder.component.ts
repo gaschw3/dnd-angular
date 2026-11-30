@@ -6,13 +6,15 @@ import { forkJoin } from 'rxjs';
 import { FaIconComponent } from '@fortawesome/angular-fontawesome';
 import { faCopy, faCheck, faMinus, faPlus, faRotateLeft } from '@fortawesome/free-solid-svg-icons';
 
-import { Background } from '../../models/background';
-import { isEntryObject } from '../../models/entry';
-import { Feat } from '../../models/feat';
-import { DndDataService } from '../../shared/services/dnd-data.service';
-import { copyToClipboard, formatAbilityModifier } from '../../shared/helpers/format.utils';
-import { BackgroundComponent } from '../backgrounds/background/background.component';
-import { FeatComponent } from '../feats/feat/feat.component';
+import { BackgroundComponent } from 'src/app/controllers/backgrounds/background/background.component';
+import { FeatComponent } from 'src/app/controllers/feats/feat/feat.component';
+import { Background } from 'src/app/models/background';
+import { isEntryObject } from 'src/app/models/entry';
+import { Feat } from 'src/app/models/feat';
+import { createCopyFeedback } from 'src/app/shared/helpers/clipboard';
+import { formatAbilityModifier } from 'src/app/shared/helpers/format.utils';
+import { readJson, writeJson } from 'src/app/shared/helpers/storage';
+import { DndDataService } from 'src/app/shared/services/dnd-data.service';
 
 export type StatKey = 'str' | 'dex' | 'con' | 'int' | 'wis' | 'cha';
 
@@ -97,10 +99,10 @@ export class CharacterBuilderComponent implements OnInit {
   readonly freeformAsi = signal(false);
   readonly extendedRange = signal(false);
   readonly totalPoints = signal(27);
-  readonly copied = signal(false);
   readonly stats = signal<AbilityStat[]>(DEFAULT_STATS.map(s => ({ ...s })));
 
-  private copyResetTimer?: ReturnType<typeof setTimeout>;
+  private readonly clipboard = createCopyFeedback();
+  readonly copied = this.clipboard.copied;
 
   private dataService = inject(DndDataService);
   private destroyRef = inject(DestroyRef);
@@ -174,12 +176,6 @@ export class CharacterBuilderComponent implements OnInit {
   readonly hasChanges = computed(() => this.stats().some(stat => stat.base !== 8 || stat.bonus !== 0));
 
   ngOnInit(): void {
-    this.destroyRef.onDestroy(() => {
-      if (this.copyResetTimer) {
-        clearTimeout(this.copyResetTimer);
-      }
-    });
-
     this.restoreState();
     forkJoin({
       backgrounds: this.dataService.getBackgrounds(),
@@ -352,21 +348,7 @@ export class CharacterBuilderComponent implements OnInit {
   }
 
   copySummary(): void {
-    copyToClipboard(this.buildSummaryText()).then(ok => {
-      if (ok) {
-        this.flashCopied();
-      }
-    });
-  }
-
-  private flashCopied(): void {
-    this.copied.set(true);
-    if (this.copyResetTimer) {
-      clearTimeout(this.copyResetTimer);
-    }
-    this.copyResetTimer = setTimeout(() => {
-      this.copied.set(false);
-    }, 1800);
+    this.clipboard.copy(this.buildSummaryText());
   }
 
   private clampScore(score: number): number {
@@ -413,56 +395,47 @@ export class CharacterBuilderComponent implements OnInit {
       originFeatId: this.selectedOriginFeatId(),
       stats: this.stats().map(s => ({ key: s.key, base: s.base, bonus: s.bonus }))
     };
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
-    } catch {
-      // Ignore storage quota or private-browsing errors.
-    }
+    writeJson(STORAGE_KEY, payload);
   }
 
   private restoreState(): void {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (!raw) {
-        return;
-      }
-      const parsed = JSON.parse(raw) as Partial<StoredCharacterBuilderState>;
-      if (typeof parsed.totalPoints === 'number' && parsed.totalPoints >= 0) {
-        this.totalPoints.set(Math.round(parsed.totalPoints));
-      }
-      if (typeof parsed.extendedRange === 'boolean') {
-        this.extendedRange.set(parsed.extendedRange);
-      }
-      if (typeof parsed.freeformAsi === 'boolean') {
-        this.freeformAsi.set(parsed.freeformAsi);
-      }
-      if (typeof parsed.backgroundId === 'string' || parsed.backgroundId === null) {
-        this.selectedBackgroundId.set(parsed.backgroundId);
-      }
-      if (typeof parsed.customOriginFeat === 'boolean') {
-        this.customOriginFeat.set(parsed.customOriginFeat);
-      }
-      if (typeof parsed.originFeatId === 'string' || parsed.originFeatId === null) {
-        this.selectedOriginFeatId.set(parsed.originFeatId);
-      }
-      if (Array.isArray(parsed.stats)) {
-        const savedByKey = new Map(parsed.stats.map(s => [s.key, s]));
-        this.stats.update(list =>
-          list.map(stat => {
-            const saved = savedByKey.get(stat.key);
-            if (!saved) {
-              return stat;
-            }
-            return {
-              ...stat,
-              base: this.clampScore(Number(saved.base) || 8),
-              bonus: Math.max(0, Math.min(MAX_BONUS_PER_STAT, Number(saved.bonus) || 0))
-            };
-          })
-        );
-      }
-    } catch {
-      // Ignore malformed stored state.
+    const parsed = readJson(STORAGE_KEY) as Partial<StoredCharacterBuilderState> | undefined;
+    if (!parsed || typeof parsed !== 'object') {
+      return;
+    }
+    if (typeof parsed.totalPoints === 'number' && parsed.totalPoints >= 0) {
+      this.totalPoints.set(Math.round(parsed.totalPoints));
+    }
+    if (typeof parsed.extendedRange === 'boolean') {
+      this.extendedRange.set(parsed.extendedRange);
+    }
+    if (typeof parsed.freeformAsi === 'boolean') {
+      this.freeformAsi.set(parsed.freeformAsi);
+    }
+    if (typeof parsed.backgroundId === 'string' || parsed.backgroundId === null) {
+      this.selectedBackgroundId.set(parsed.backgroundId);
+    }
+    if (typeof parsed.customOriginFeat === 'boolean') {
+      this.customOriginFeat.set(parsed.customOriginFeat);
+    }
+    if (typeof parsed.originFeatId === 'string' || parsed.originFeatId === null) {
+      this.selectedOriginFeatId.set(parsed.originFeatId);
+    }
+    if (Array.isArray(parsed.stats)) {
+      const savedByKey = new Map(parsed.stats.filter(s => s && typeof s === 'object').map(s => [s.key, s]));
+      this.stats.update(list =>
+        list.map(stat => {
+          const saved = savedByKey.get(stat.key);
+          if (!saved) {
+            return stat;
+          }
+          return {
+            ...stat,
+            base: this.clampScore(Number(saved.base) || 8),
+            bonus: Math.max(0, Math.min(MAX_BONUS_PER_STAT, Number(saved.bonus) || 0))
+          };
+        })
+      );
     }
   }
 }

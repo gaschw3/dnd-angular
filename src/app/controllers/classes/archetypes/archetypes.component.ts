@@ -1,5 +1,5 @@
 import { Component, computed, input, output } from '@angular/core';
-import { Subclass, SubclassEdition } from 'src/app/models';
+import { Subclass, SubclassEdition } from 'src/app/models/dnd-class';
 
 const SOURCES_2024 = new Set(["PHB'24", 'XPHB', 'FRHoF', 'AU', 'EFA', 'RHW', 'WoW']);
 

@@ -66,32 +66,15 @@
 <div class="row g-3 align-items-start">
   @if (feats.all().length) {
     <div class="col-xl-6 feats-table">
-      <div class="display-search-bar mb-2">
-        <div class="input-group input-group-sm">
-          <span class="input-group-text"><fa-icon [icon]="faSearch" aria-hidden="true" /></span>
-          <input
-            id="feat-name-filter"
-            type="search"
-            class="form-control"
-            placeholder="Filter by name..."
-            [attr.aria-label]="'Filter ' + itemLabel + ' by name'"
-            [value]="filters.values.name()"
-            (input)="onInput('name', $event)"
-          />
-        </div>
-        <div class="input-group input-group-sm">
-          <span class="input-group-text"><fa-icon [icon]="faFileLines" aria-hidden="true" /></span>
-          <input
-            id="feat-fulltext-filter"
-            type="search"
-            class="form-control"
-            placeholder="Full-text search (benefits, prerequisites, source...)"
-            [attr.aria-label]="'Full-text search ' + itemLabel"
-            [value]="filters.values.text()"
-            (input)="onInput('text', $event)"
-          />
-        </div>
-      </div>
+      <app-search-bar
+        idPrefix="feat"
+        [itemLabel]="itemLabel"
+        [name]="filters.values.name()"
+        [text]="filters.values.text()"
+        textPlaceholder="Full-text search (benefits, prerequisites, source...)"
+        (nameChange)="filters.set('name', $event)"
+        (textChange)="filters.set('text', $event)"
+      />
 
       <app-reference-table
         tableId="tbl-feats"
@@ -99,7 +82,6 @@
         [columns]="columns"
         [rowKey]="rowKey"
         [selectedKey]="feats.selected()?.id || null"
-        [showFilterRow]="false"
         [pageSize]="15"
         [pageSizeOptions]="[15, 30, 60, -1]"
         [itemLabel]="itemLabel"

@@ -1,6 +1,6 @@
-import { slugify } from '../shared/helpers/slug';
-import { buildSearchText, extractEntryText, toPlainSearchText } from '../shared/helpers/format.utils';
-import { ChangeType, normalizeChangeType } from '../shared/change-badge/change-badge.component';
+import { slugify } from 'src/app/shared/helpers/slug';
+import { buildSearchText, extractEntryText, toPlainSearchText } from 'src/app/shared/helpers/format.utils';
+import { ChangeType, normalizeChangeType } from 'src/app/shared/change-badge/change-badge.component';
 import { Entry } from './entry';
 
 // shape of 2026/otherFeatures.json

@@ -3,9 +3,19 @@
 <div class="row">
   @if (backgrounds.all().length) {
     <div class="col backgrounds-table">
+      <app-search-bar
+        idPrefix="bg"
+        itemLabel="backgrounds"
+        [name]="filters.values.name()"
+        [text]="filters.values.text()"
+        textPlaceholder="Full-text search (skills, tools, feat, equipment...)"
+        (nameChange)="filters.set('name', $event)"
+        (textChange)="filters.set('text', $event)"
+      />
+
       <app-reference-table
         tableId="tbl-backgrounds"
-        [data]="backgrounds.all()"
+        [data]="filteredBackgrounds()"
         [columns]="columns"
         [rowKey]="rowKey"
         [selectedKey]="backgrounds.selected()?.id || null"

@@ -4,7 +4,7 @@ import { Router } from '@angular/router';
 import { Subject, of, throwError } from 'rxjs';
 
 import { QuickSearchComponent } from './quick-search.component';
-import { DndDataService } from '../services/dnd-data.service';
+import { DndDataService } from 'src/app/shared/services/dnd-data.service';
 import { DndClass } from 'src/app/models/dnd-class';
 import { Monster } from 'src/app/models/monster';
 

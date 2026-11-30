@@ -56,32 +56,15 @@
 <div class="row g-3 align-items-start">
   @if (features.all().length) {
     <div class="col-xl-6 otherFeatures-table">
-      <div class="display-search-bar mb-2">
-        <div class="input-group input-group-sm">
-          <span class="input-group-text"><fa-icon [icon]="faSearch" aria-hidden="true" /></span>
-          <input
-            id="feature-name-filter"
-            type="search"
-            class="form-control"
-            placeholder="Filter by name..."
-            aria-label="Filter features by name"
-            [value]="filters.values.name()"
-            (input)="onInput('name', $event)"
-          />
-        </div>
-        <div class="input-group input-group-sm">
-          <span class="input-group-text"><fa-icon [icon]="faFileLines" aria-hidden="true" /></span>
-          <input
-            id="feature-fulltext-filter"
-            type="search"
-            class="form-control"
-            placeholder="Full-text search (description, prerequisites, source...)"
-            aria-label="Full-text search features"
-            [value]="filters.values.text()"
-            (input)="onInput('text', $event)"
-          />
-        </div>
-      </div>
+      <app-search-bar
+        idPrefix="feature"
+        itemLabel="features"
+        [name]="filters.values.name()"
+        [text]="filters.values.text()"
+        textPlaceholder="Full-text search (description, prerequisites, source...)"
+        (nameChange)="filters.set('name', $event)"
+        (textChange)="filters.set('text', $event)"
+      />
 
       <app-reference-table
         tableId="tbl-otherFeatures"
@@ -89,7 +72,6 @@
         [columns]="columns"
         [rowKey]="rowKey"
         [selectedKey]="features.selected()?.id || null"
-        [showFilterRow]="false"
         [pageSize]="15"
         [pageSizeOptions]="[15, 30, 60, -1]"
         itemLabel="features"

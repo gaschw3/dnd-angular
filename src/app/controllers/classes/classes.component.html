@@ -1,23 +1,23 @@
 <h1>D&D 5e Classes</h1>
 
 <div class="row g-3 align-items-start">
-  @if (classes().length) {
+  @if (classes.all().length) {
     <div class="col-lg-3 col-xl-2 class-table">
       <app-reference-table
         tableId="tbl-classes"
-        [data]="classes()"
+        [data]="classes.all()"
         [columns]="columns"
         [rowKey]="rowKey"
-        [selectedKey]="currClass()?.id || null"
+        [selectedKey]="classes.selected()?.id || null"
         [paging]="false"
         itemLabel="classes"
-        (rowClick)="setCurrClass($event)"
+        (rowClick)="selectClass($event)"
       ></app-reference-table>
     </div>
   }
 
   <div class="col-lg-9 col-xl-10">
-    @if (currClass(); as cls) {
+    @if (classes.selected(); as cls) {
       <div class="card mb-3">
         <div class="card-body">
           <app-detail-header [title]="cls.name" [source]="cls.source">
@@ -62,7 +62,7 @@
           </app-detail-header>
 
           <app-archetypes
-            [archetypes]="sortedArchetypes()"
+            [archetypes]="cls.subclassesByName"
             [selectedArchetypes]="selectedArchetypes()"
             [subclassTitle]="cls.subclassTitle"
             [inline]="true"
@@ -85,7 +85,7 @@
   </div>
 </div>
 
-@if (currClass(); as cls) {
+@if (classes.selected(); as cls) {
   <app-class
     [dndClass]="cls"
     [selectedArchetypes]="selectedArchetypes()"

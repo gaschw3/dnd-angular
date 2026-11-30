@@ -6,8 +6,9 @@ import { hasKnownFeatureType, normalizeOtherFeature } from './otherFeature';
 import { Spell } from './spell';
 import { DndClass, RawClassFile } from './dnd-class';
 import { Feat } from './feat';
-import { matchesPhrase } from '../shared/helpers/format.utils';
-import { BrewSubclassesFile, mergeBrewSubclasses } from '../shared/services/dnd-data.service';
+import { RawAncestry, normalizeAncestry } from './ancestry';
+import { matchesPhrase } from 'src/app/shared/helpers/format.utils';
+import { BrewSubclassesFile, mergeBrewSubclasses } from 'src/app/shared/services/dnd-data.service';
 
 // fixtures only fill in the fields under test
 const fixture = <T>(value: unknown): T => value as T;
@@ -300,5 +301,20 @@ describe('Model normalizers', () => {
     const bardModel = new DndClass(merged[0]);
     expect(bardModel.subclass.find(s => s.shortName === 'Spheres')?.edition).toBe('brew');
     expect(bardModel.subclassFeature.some(f => f.subclassShortName === 'Spheres')).toBe(true);
+  });
+
+  it('builds ancestry search text from traits and entries', () => {
+    const ancestry = normalizeAncestry({
+      name: 'Aasimar',
+      source: "PHB'24",
+      size: 'S/M',
+      speed: '30',
+      traits: [{ name: 'Age', text: ['Most Aasimar {@b pause} aging for decades.'] }],
+      entries: [{ type: 'entries', name: 'Celestial Resistance', entries: ['You have {@rule Resistance} to Necrotic damage.'] }]
+    } as unknown as RawAncestry);
+    expect(ancestry.searchText).toContain('pause aging');
+    expect(ancestry.searchText).toContain('celestial resistance');
+    expect(ancestry.searchText).toContain('resistance to necrotic damage');
+    expect(ancestry.searchText).not.toContain('{@');
   });
 });

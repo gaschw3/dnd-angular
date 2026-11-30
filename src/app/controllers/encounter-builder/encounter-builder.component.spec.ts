@@ -1,10 +1,11 @@
 import { describe, it, expect, beforeEach, afterEach } from 'vitest';
 import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 import { of } from 'rxjs';
 
 import { EncounterBuilderComponent } from './encounter-builder.component';
 import { DndDataService } from 'src/app/shared/services/dnd-data.service';
-import { Monster } from 'src/app/models';
+import { Monster } from 'src/app/models/monster';
 
 const makeMonster = (id: string, name: string, cr: string): Monster =>
   ({
@@ -32,6 +33,7 @@ describe('EncounterBuilderComponent', () => {
     await TestBed.configureTestingModule({
       imports: [EncounterBuilderComponent],
       providers: [
+        provideRouter([]),
         {
           provide: DndDataService,
           useValue: { getMonsters: () => of(mockMonsters) }
