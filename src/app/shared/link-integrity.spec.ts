@@ -2,15 +2,15 @@ import { describe, expect, it } from 'vitest';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
-import { normalizeAncestry } from '../models/ancestry';
-import { Background } from '../models/background';
-import { DndClass } from '../models/dnd-class';
-import { Feat } from '../models/feat';
-import { normalizeItem } from '../models/item';
-import { normalizeMonster } from '../models/monster';
-import { hasKnownFeatureType, normalizeOtherFeature } from '../models/otherFeature';
-import { Spell } from '../models/spell';
-import { transformLinks } from '../pipes/linkmaker.pipe';
+import { normalizeAncestry } from 'src/app/models/ancestry';
+import { Background } from 'src/app/models/background';
+import { DndClass } from 'src/app/models/dnd-class';
+import { Feat } from 'src/app/models/feat';
+import { normalizeItem } from 'src/app/models/item';
+import { normalizeMonster } from 'src/app/models/monster';
+import { hasKnownFeatureType, normalizeOtherFeature } from 'src/app/models/otherFeature';
+import { Spell } from 'src/app/models/spell';
+import { isRenderedTag, transformLinks } from './helpers/linkmaker';
 
 // Every {@tag} link should resolve to a real link
 // Known messed up targets are in 'known-broken-links.json'
@@ -30,7 +30,7 @@ function buildIdIndex(): Record<string, Set<string>> {
   return {
     spells: ids(readJson('2024/spells.json').spell.map((s: any) => new Spell(s, spellSource[s.name.toLowerCase()]))),
     classes: ids(classIndex.map(entry => new DndClass(readJson(`2026/classes/${entry.file}`)))),
-    beastiary: ids(readJson('2023/beastiary.json').monsters.map(normalizeMonster)),
+    bestiary: ids(readJson('2023/bestiary.json').monsters.map(normalizeMonster)),
     items: ids(readJson('2024/items.json').map(normalizeItem)),
     feats: ids(readJson('2026/feats.json').map((f: any) => new Feat(f))),
     'epic-boons': ids(readJson('2026/epic-boons.json').map((f: any) => new Feat(f))),
@@ -44,7 +44,7 @@ function dataFiles(): string[] {
   const classIndex: { file: string }[] = readJson('2026/classes/index.json');
   return [
     '2024/spells.json',
-    '2023/beastiary.json',
+    '2023/bestiary.json',
     '2024/items.json',
     '2024/ancestry.json',
     '2026/feats.json',
@@ -91,6 +91,49 @@ function findBrokenLinks(): string[] {
   }
   return [...broken].sort();
 }
+
+// tags that intentionally render as plain text (no page to link to yet)
+const TEXT_ONLY_TAGS = new Set([
+  'action',
+  'book',
+  'chance',
+  'classFeature',
+  'condition',
+  'damage',
+  'dice',
+  'disease',
+  'filter',
+  'hitYourSpellAttack',
+  'itemMastery',
+  'language',
+  'note',
+  'optfeature',
+  'quickref',
+  'rule',
+  'scaledamage',
+  'scaledice',
+  'sense',
+  'skill',
+  'status',
+  'subclassFeature',
+  'tip',
+  'variantrule'
+]);
+
+describe('tag coverage', () => {
+  // catches typos (eg @spel) or 'unknown' tags that would render as text
+  it('every {@tag} in the data is a link, a formatting tag, or a known text-only tag', () => {
+    const unknown = new Set<string>();
+    for (const file of dataFiles()) {
+      for (const [, tag] of readText(file).matchAll(/{@([\w-]+)/g)) {
+        if (!isRenderedTag(tag) && !TEXT_ONLY_TAGS.has(tag)) {
+          unknown.add(`${tag} (${file})`);
+        }
+      }
+    }
+    expect([...unknown]).toEqual([]);
+  });
+});
 
 describe('internal link integrity', () => {
   it('every {@tag} link resolves to an existing entry (or is a known missing target)', () => {

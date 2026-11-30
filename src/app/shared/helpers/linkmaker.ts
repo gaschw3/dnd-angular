@@ -41,7 +41,7 @@ const ATTACK_TYPES: Readonly<Record<string, string>> = {
 };
 
 // any tag that isn't routed or formatted renders as its label (e.g. {@condition Prone}, {@damage 2d6})
-export function isKnownTag(tag: string): boolean {
+export function isRenderedTag(tag: string): boolean {
   return tag in ROUTED_TAGS || FORMATTED_TAGS.has(tag);
 }
 
