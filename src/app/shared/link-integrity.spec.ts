@@ -1,0 +1,111 @@
+import { describe, expect, it } from 'vitest';
+import { readFileSync, writeFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+
+import { normalizeAncestry } from '../models/ancestry';
+import { Background } from '../models/background';
+import { DndClass } from '../models/dnd-class';
+import { Feat } from '../models/feat';
+import { normalizeItem } from '../models/item';
+import { normalizeMonster } from '../models/monster';
+import { hasKnownFeatureType, normalizeOtherFeature } from '../models/otherFeature';
+import { Spell } from '../models/spell';
+import { transformLinks } from '../pipes/linkmaker.pipe';
+
+// Every {@tag} link should resolve to a real link
+// Known messed up targets are in 'known-broken-links.json'
+// See README for regenerating the broken-links.json if they are cleaned/new data is added
+
+const DATA_DIR = resolve(process.cwd(), 'src/assets/data');
+const KNOWN_BROKEN_FILE = resolve(process.cwd(), 'src/app/shared/known-broken-links.json');
+
+const readText = (file: string): string => readFileSync(resolve(DATA_DIR, file), 'utf8');
+const readJson = (file: string): any => JSON.parse(readText(file));
+
+function buildIdIndex(): Record<string, Set<string>> {
+  const classIndex: { file: string }[] = readJson('2026/classes/index.json');
+  const spellSource = readJson('2024/spellSource.json');
+  const ids = (list: { id: string }[]) => new Set(list.map(entry => entry.id));
+
+  return {
+    spells: ids(readJson('2024/spells.json').spell.map((s: any) => new Spell(s, spellSource[s.name.toLowerCase()]))),
+    classes: ids(classIndex.map(entry => new DndClass(readJson(`2026/classes/${entry.file}`)))),
+    beastiary: ids(readJson('2023/beastiary.json').monsters.map(normalizeMonster)),
+    items: ids(readJson('2024/items.json').map(normalizeItem)),
+    feats: ids(readJson('2026/feats.json').map((f: any) => new Feat(f))),
+    'epic-boons': ids(readJson('2026/epic-boons.json').map((f: any) => new Feat(f))),
+    backgrounds: ids(readJson('2026/backgrounds.json').map((b: any) => new Background(b))),
+    ancestries: ids(readJson('2024/ancestry.json').map(normalizeAncestry)),
+    'other-features': ids(readJson('2026/otherFeatures.json').filter(hasKnownFeatureType).map(normalizeOtherFeature))
+  };
+}
+
+function dataFiles(): string[] {
+  const classIndex: { file: string }[] = readJson('2026/classes/index.json');
+  return [
+    '2024/spells.json',
+    '2023/beastiary.json',
+    '2024/items.json',
+    '2024/ancestry.json',
+    '2026/feats.json',
+    '2026/epic-boons.json',
+    '2026/backgrounds.json',
+    '2026/otherFeatures.json',
+    '2026/classes/brew.json',
+    ...classIndex.map(entry => `2026/classes/${entry.file}`)
+  ];
+}
+
+function findBrokenLinks(): string[] {
+  const index = buildIdIndex();
+  const broken = new Set<string>();
+
+  const checkHref = (href: string) => {
+    const path = href.split('?')[0];
+    const segments = path.split('/').filter(Boolean);
+    const [route] = segments;
+    if (!index[route]) {
+      return; // route without an id index
+    }
+    if (segments.length > 2) {
+      broken.add(path);
+      return;
+    }
+    const id = segments[1] ?? '';
+    if (id && !index[route].has(id)) {
+      broken.add(`/${route}/${id}`);
+    }
+  };
+
+  for (const file of dataFiles()) {
+    const text = readText(file);
+    for (const [tagText] of text.matchAll(/{@[\w-]+(?:\s[^}]+)?}/g)) {
+      const href = /href="\.([^"]+)"/.exec(transformLinks(tagText))?.[1];
+      if (href) {
+        checkHref(href);
+      }
+    }
+    for (const match of text.matchAll(/href=['"]\.([^'"]+)['"]/g)) {
+      checkHref(match[1]);
+    }
+  }
+  return [...broken].sort();
+}
+
+describe('internal link integrity', () => {
+  it('every {@tag} link resolves to an existing entry (or is a known missing target)', () => {
+    const broken = findBrokenLinks();
+
+    if (process.env['UPDATE_KNOWN_LINKS']) {
+      writeFileSync(KNOWN_BROKEN_FILE, JSON.stringify(broken, null, 2) + '\n');
+      return;
+    }
+
+    const known = new Set<string>(JSON.parse(readFileSync(KNOWN_BROKEN_FILE, 'utf8')));
+    const newlyBroken = broken.filter(link => !known.has(link));
+    const nowFixed = [...known].filter(link => !broken.includes(link));
+
+    expect(newlyBroken, 'Links whose target does not exist').toEqual([]);
+    expect(nowFixed, 'Entries in known-broken-links.json that now resolve; remove them').toEqual([]);
+  });
+});
