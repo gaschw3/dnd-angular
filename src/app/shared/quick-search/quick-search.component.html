@@ -32,7 +32,10 @@
       </div>
 
       <div class="qs-results">
-        @if (loading()) {
+        @if (failedSources().length) {
+          <div class="qs-status">Couldn't load {{ failedSources().join(', ') }}. Close and reopen search to retry.</div>
+        }
+        @if (loading() && results().length === 0) {
           <div class="qs-status">Loading compendium index...</div>
         } @else if (results().length === 0) {
           <div class="qs-status">No results matching "{{ query() }}".</div>
@@ -63,6 +66,9 @@
                 <fa-icon [icon]="faThumbtack" aria-hidden="true" />
               </button>
             </div>
+          }
+          @if (loading()) {
+            <div class="qs-status">Still loading the rest of the compendium...</div>
           }
         }
       </div>

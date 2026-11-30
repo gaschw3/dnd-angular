@@ -2,7 +2,7 @@ import { ChangeDetectorRef, Component, ElementRef, HostListener, ViewChild, comp
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
-import { forkJoin } from 'rxjs';
+import { Observable, catchError, map, merge, of } from 'rxjs';
 import { FaIconComponent } from '@fortawesome/angular-fontawesome';
 import { faSearch, faThumbtack } from '@fortawesome/free-solid-svg-icons';
 
@@ -32,6 +32,7 @@ export class QuickSearchComponent {
 
   readonly isOpen = signal(false);
   readonly loading = signal(false);
+  readonly failedSources = signal<string[]>([]); // retried the next time search opens
   readonly query = signal('');
   readonly activeCategory = signal<BookmarkCategory | 'All'>('All');
   readonly activeIndex = signal(0);
@@ -57,7 +58,7 @@ export class QuickSearchComponent {
     const cat = this.activeCategory();
     const all = this.entries();
 
-    const filtered = cat === 'All' ? all : all.filter(e => e.category === cat);
+    const filtered = cat === 'All' ? all : all.filter(entry => entry.category === cat);
     if (!q) {
       return filtered.slice(0, 25);
     }
@@ -172,155 +173,197 @@ export class QuickSearchComponent {
     });
   }
 
+  // Build index one file at a time so search works without waiting on huge bestiary file.
+  // Failures get skipped and added to retry signal rather than breaking search or causing 500s
   private ensureIndexLoaded(): void {
     if (this.indexLoaded || this.loading()) {
       return;
     }
     this.loading.set(true);
-    forkJoin({
-      spells: this.dataService.getSpells(),
-      classes: this.dataService.getClasses(),
-      monsters: this.dataService.getMonsters(),
-      items: this.dataService.getItems(),
-      feats: this.dataService.getFeats(),
-      epicBoons: this.dataService.getEpicBoons(),
-      ancestries: this.dataService.getAncestries(),
-      backgrounds: this.dataService.getBackgrounds(),
-      features: this.dataService.getOtherFeatures()
-    }).subscribe({
-      next: data => {
-        const idx: SearchEntry[] = [];
+    this.failedSources.set([]);
+    const sources = this.indexSources();
+    const loaded = new Map<string, SearchEntry[]>();
+    const failed: string[] = [];
 
-        for (const s of data.spells) {
-          const levelText = Number(s.level) === 0 ? 'Cantrip' : `Level ${s.level}`;
-          const subtitle = `${levelText} ${s.school?.name || ''} · ${s.source || ''}`.trim();
-          idx.push({
-            id: `spell:${s.id}`,
-            name: s.name,
-            category: 'Spell',
-            route: `/spells/${s.id}`,
-            subtitle,
-            searchText: `${s.name} ${subtitle} ${(s.classes || []).join(' ')}`.toLowerCase()
-          });
-        }
+    const loads = sources.map(source =>
+      source.load().pipe(
+        map(entries => ({ key: source.key, entries })),
+        catchError(() => {
+          failed.push(source.label);
+          return of({ key: source.key, entries: [] as SearchEntry[] });
+        })
+      )
+    );
 
-        for (const c of data.classes) {
-          const subtitle = `Class · ${c.source || ''}`.trim();
-          idx.push({
-            id: `class:${c.id}`,
-            name: c.name,
-            category: 'Class',
-            route: `/classes/${c.id}`,
-            subtitle,
-            searchText: `${c.name} ${subtitle}`.toLowerCase()
-          });
-
-          for (const sub of c.subclass || []) {
-            const displayName = sub.name || sub.shortName;
-            const subSubtitle = sub.source ? `${c.name} · ${sub.source}` : c.name;
-            idx.push({
-              id: `subclass:${c.id}:${sub.shortName}`,
-              name: displayName,
-              shortName: sub.shortName,
-              category: 'Subclass',
-              route: `/classes/${c.id}?subclass=${encodeURIComponent(sub.shortName)}`,
-              subtitle: subSubtitle,
-              searchText: `${displayName} ${sub.shortName} ${c.name} ${c.subclassTitle || ''} ${sub.source || ''}`.toLowerCase()
-            });
-          }
-        }
-
-        for (const m of data.monsters) {
-          const subtitle = `CR ${m.cr} · ${m.source || ''}`.trim();
-          idx.push({
-            id: `monster:${m.id}`,
-            name: m.name,
-            category: 'Monster',
-            route: `/beastiary/${m.id}`,
-            subtitle,
-            searchText: `${m.name} cr ${m.cr} ${m.source || ''}`.toLowerCase()
-          });
-        }
-
-        for (const item of data.items) {
-          const subtitle = `${item.rarity || 'item'} · ${item.source || ''}`.trim();
-          idx.push({
-            id: `item:${item.id}`,
-            name: item.plainName,
-            category: 'Item',
-            route: `/items/${item.id}`,
-            subtitle,
-            searchText: `${item.plainName} ${subtitle}`.toLowerCase()
-          });
-        }
-
-        for (const f of data.feats) {
-          const subtitle = `${f.category || 'Feat'} · ${f.source || ''}`.trim();
-          idx.push({
-            id: `feat:${f.id}`,
-            name: f.name,
-            category: 'Feat',
-            route: `/feats/${f.id}`,
-            subtitle,
-            searchText: `${f.name} ${subtitle}`.toLowerCase()
-          });
-        }
-
-        for (const b of data.epicBoons) {
-          const subtitle = `Epic Boon · ${b.source || ''}`.trim();
-          idx.push({
-            id: `epic-boon:${b.id}`,
-            name: b.name,
-            category: 'Feat',
-            route: `/epic-boons/${b.id}`,
-            subtitle,
-            searchText: `${b.name} ${subtitle}`.toLowerCase()
-          });
-        }
-
-        for (const a of data.ancestries) {
-          const subtitle = `Ancestry · ${a.source || ''}`.trim();
-          idx.push({
-            id: `ancestry:${a.id}`,
-            name: a.name,
-            category: 'Ancestry',
-            route: `/ancestries/${a.id}`,
-            subtitle,
-            searchText: `${a.name} ${subtitle}`.toLowerCase()
-          });
-        }
-
-        for (const b of data.backgrounds) {
-          const subtitle = `${b.skill || 'Background'} · ${b.source || ''}`.trim();
-          idx.push({
-            id: `bg:${b.id}`,
-            name: b.name,
-            category: 'Background',
-            route: `/backgrounds/${b.id}`,
-            subtitle,
-            searchText: `${b.name} ${subtitle}`.toLowerCase()
-          });
-        }
-
-        for (const feat of data.features) {
-          const subtitle = `Feature · ${feat.source || ''}`.trim();
-          idx.push({
-            id: `feature:${feat.id}`,
-            name: feat.name,
-            category: 'Feature',
-            route: `/other-features/${feat.id}`,
-            subtitle,
-            searchText: `${feat.name} ${subtitle}`.toLowerCase()
-          });
-        }
-
-        this.entries.set(idx);
-        this.indexLoaded = true;
-        this.loading.set(false);
+    merge(...loads).subscribe({
+      next: ({ key, entries }) => {
+        loaded.set(key, entries);
+        this.entries.set(sources.flatMap(source => loaded.get(source.key) ?? []));
       },
-      error: () => {
+      complete: () => {
+        this.failedSources.set(sources.filter(source => failed.includes(source.label)).map(source => source.label));
+        this.indexLoaded = failed.length === 0;
         this.loading.set(false);
       }
     });
   }
+
+
+  private indexSources(): { key: string; label: string; load: () => Observable<SearchEntry[]> }[] {
+    const data = this.dataService;
+    return [
+      {
+        key: 'spells',
+        label: 'Spells',
+        load: () =>
+          data.getSpells().pipe(
+            map(spells =>
+              spells.map(spell => {
+                const levelText = Number(spell.level) === 0 ? 'Cantrip' : `Level ${spell.level}`;
+                const subtitle = `${levelText} ${spell.school?.name || ''} · ${spell.source || ''}`.trim();
+                return searchEntry('Spell', `spell:${spell.id}`, spell.name, `/spells/${spell.id}`, subtitle, spell.classes.join(' '));
+              })
+            )
+          )
+      },
+      {
+        key: 'classes',
+        label: 'Classes',
+        load: () =>
+          data.getClasses().pipe(
+            map(classes =>
+              classes.flatMap(dndClass => [
+                searchEntry('Class', `class:${dndClass.id}`, dndClass.name, `/classes/${dndClass.id}`, `Class · ${dndClass.source || ''}`.trim()),
+                ...(dndClass.subclass || []).map(subclass => ({
+                  ...searchEntry(
+                    'Subclass',
+                    `subclass:${dndClass.id}:${subclass.shortName}`,
+                    subclass.name || subclass.shortName,
+                    `/classes/${dndClass.id}?subclass=${encodeURIComponent(subclass.shortName)}`,
+                    subclass.source ? `${dndClass.name} · ${subclass.source}` : dndClass.name,
+                    `${subclass.shortName} ${dndClass.subclassTitle || ''}`
+                  ),
+                  shortName: subclass.shortName
+                }))
+              ])
+            )
+          )
+      },
+      {
+        key: 'monsters',
+        label: 'Monsters',
+        load: () =>
+          data.getMonsters().pipe(
+            map(monsters =>
+              monsters.map(monster =>
+                searchEntry(
+                  'Monster',
+                  `monster:${monster.id}`,
+                  monster.name,
+                  `/beastiary/${monster.id}`,
+                  `CR ${monster.cr} · ${monster.source || ''}`.trim(),
+                  `cr ${monster.cr}`
+                )
+              )
+            )
+          )
+      },
+      {
+        key: 'items',
+        label: 'Items',
+        load: () =>
+          data.getItems().pipe(
+            map(items =>
+              items.map(item =>
+                searchEntry('Item', `item:${item.id}`, item.plainName, `/items/${item.id}`, `${item.rarity || 'item'} · ${item.source || ''}`.trim())
+              )
+            )
+          )
+      },
+      {
+        key: 'feats',
+        label: 'Feats',
+        load: () =>
+          data.getFeats().pipe(
+            map(feats =>
+              feats.map(feat =>
+                searchEntry('Feat', `feat:${feat.id}`, feat.name, `/feats/${feat.id}`, `${feat.category || 'Feat'} · ${feat.source || ''}`.trim())
+              )
+            )
+          )
+      },
+      {
+        key: 'epic-boons',
+        label: 'Epic Boons',
+        load: () =>
+          data.getEpicBoons().pipe(
+            map(boons =>
+              boons.map(boon =>
+                searchEntry('Feat', `epic-boon:${boon.id}`, boon.name, `/epic-boons/${boon.id}`, `Epic Boon · ${boon.source || ''}`.trim())
+              )
+            )
+          )
+      },
+      {
+        key: 'ancestries',
+        label: 'Ancestries',
+        load: () =>
+          data.getAncestries().pipe(
+            map(ancestries =>
+              ancestries.map(ancestry =>
+                searchEntry('Ancestry', `ancestry:${ancestry.id}`, ancestry.name, `/ancestries/${ancestry.id}`, `Ancestry · ${ancestry.source || ''}`.trim())
+              )
+            )
+          )
+      },
+      {
+        key: 'backgrounds',
+        label: 'Backgrounds',
+        load: () =>
+          data.getBackgrounds().pipe(
+            map(backgrounds =>
+              backgrounds.map(background =>
+                searchEntry(
+                  'Background',
+                  `bg:${background.id}`,
+                  background.name,
+                  `/backgrounds/${background.id}`,
+                  `${background.skill || 'Background'} · ${background.source || ''}`.trim()
+                )
+              )
+            )
+          )
+      },
+      {
+        key: 'features',
+        label: 'Misc. Features',
+        load: () =>
+          data.getOtherFeatures().pipe(
+            map(features =>
+              features.map(feature =>
+                searchEntry('Feature', `feature:${feature.id}`, feature.name, `/other-features/${feature.id}`, `Feature · ${feature.source || ''}`.trim())
+              )
+            )
+          )
+      }
+    ];
+  }
+}
+
+function searchEntry(
+  category: BookmarkCategory,
+  id: string,
+  name: string,
+  route: string,
+  subtitle: string,
+  extraSearchText = ''
+): SearchEntry {
+  return {
+    id,
+    name,
+    category,
+    route,
+    subtitle,
+    searchText: `${name} ${subtitle} ${extraSearchText}`.toLowerCase()
+  };
 }
