@@ -128,9 +128,20 @@
   <main id="main-content" class="container-fluid" [class.bookmarks-open]="bookmarks.isOpen()" tabindex="-1">
     <router-outlet></router-outlet>
   </main>
-  <app-quick-search></app-quick-search>
-  <app-bookmarks-tray></app-bookmarks-tray>
-  <app-hover-card></app-hover-card>
-  <app-dice-tray></app-dice-tray>
-  <app-scroll-top></app-scroll-top>
+  <!-- keep these guys out of the first load until page idle or first use -->
+  @defer (on idle; when quickSearch.isOpen()) {
+    <app-quick-search></app-quick-search>
+  }
+  @defer (on idle; when bookmarks.isOpen()) {
+    <app-bookmarks-tray></app-bookmarks-tray>
+  }
+  @if (canHover) {
+    @defer (on idle) {
+      <app-hover-card></app-hover-card>
+    }
+  }
+  @defer (on idle) {
+    <app-dice-tray></app-dice-tray>
+    <app-scroll-top></app-scroll-top>
+  }
 </div></div>

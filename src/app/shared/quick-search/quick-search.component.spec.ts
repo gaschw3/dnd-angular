@@ -4,6 +4,7 @@ import { Router } from '@angular/router';
 import { Subject, of, throwError } from 'rxjs';
 
 import { QuickSearchComponent } from './quick-search.component';
+import { QuickSearchService } from './quick-search.service';
 import { DndDataService } from 'src/app/shared/services/dnd-data.service';
 import { DndClass } from 'src/app/models/dnd-class';
 import { Monster } from 'src/app/models/monster';
@@ -199,5 +200,44 @@ describe('QuickSearchComponent failed datasets', () => {
 
     expect(component.failedSources()).toEqual([]);
     expect(component.results().map(r => r.name)).toEqual(['Fireball', 'Goblin']);
+  });
+});
+
+describe('QuickSearchComponent opened through QuickSearchService', () => {
+  it('builds its index when created already open, and closes through the service', async () => {
+    await TestBed.configureTestingModule({
+      imports: [QuickSearchComponent],
+      providers: [
+        {
+          provide: DndDataService,
+          useValue: {
+            getSpells: () => of([{ id: 'fireball', name: 'Fireball', level: '3', school: { name: 'Evocation' }, source: 'XPHB', classes: [] }]),
+            getClasses: () => of([]),
+            getMonsters: () => of([]),
+            getItems: () => of([]),
+            getFeats: () => of([]),
+            getEpicBoons: () => of([]),
+            getAncestries: () => of([]),
+            getBackgrounds: () => of([]),
+            getOtherFeatures: () => of([])
+          }
+        },
+        { provide: Router, useValue: { navigateByUrl: vi.fn() } }
+      ]
+    }).compileComponents();
+
+    const search = TestBed.inject(QuickSearchService);
+    search.open();
+
+    const fixture = TestBed.createComponent(QuickSearchComponent);
+    fixture.detectChanges();
+    const component = fixture.componentInstance;
+
+    expect(component.isOpen()).toBe(true);
+    expect(component.results().map(r => r.name)).toEqual(['Fireball']);
+    expect(document.querySelector('.qs-input')).toBeTruthy();
+
+    component.close();
+    expect(search.isOpen()).toBe(false);
   });
 });

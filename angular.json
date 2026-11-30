@@ -34,7 +34,14 @@
               "src/icon_x512.png",
               "src/icon_maskable_192.png",
               "src/icon_maskable_512.png",
-              "src/royal-seal.png"
+              "src/royal-seal.png",
+              "src/robots.txt",
+              "src/llms.txt",
+              {
+                "glob": "**/*",
+                "input": "src/.well-known",
+                "output": ".well-known"
+              }
             ],
             "styles": [
               "src/styles.scss",

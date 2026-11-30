@@ -6,7 +6,7 @@
   [class.open]="isOpen()"
   [class.dragging]="isDragging()"
   [style.transform]="isDragging() ? 'translateY(' + dragOffset() + 'px)' : null"
-  [attr.aria-hidden]="!isOpen()"
+  [inert]="!isOpen()"
   aria-label="Session pinned pages"
 >
   <div
@@ -18,9 +18,9 @@
   >
     <div class="bm-sheet-handle" aria-hidden="true"></div>
     <div class="bm-header">
-      <h5 class="mb-0">
+      <h2 class="mb-0">
         <fa-icon [icon]="faThumbtack" class="me-2" aria-hidden="true" />Pinned Pages
-      </h5>
+      </h2>
       <button type="button" class="bm-close" (click)="close()" aria-label="Close pinned pages">&times;</button>
     </div>
   </div>

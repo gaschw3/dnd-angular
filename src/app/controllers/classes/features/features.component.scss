@@ -11,7 +11,8 @@
     margin-bottom: 0;
   }
 
-  h4 {
+  h3 {
+    font-size: 1.4rem;
     border-bottom: 1px solid var(--theme-input-border, currentColor);
     padding-bottom: 0.25rem;
     margin-bottom: 0.5rem;
@@ -26,7 +27,7 @@
   padding-left: 1rem;
   border-left: 3px solid var(--theme-secondary, var(--theme-primary));
 
-  h4 {
+  h3 {
     border-bottom: none;
   }
 }
@@ -36,7 +37,7 @@
   padding-left: 0.75rem;
   border-left: 2px solid var(--theme-input-border, rgba(255, 255, 255, 0.2));
 
-  h4 {
+  h3 {
     border-bottom: none;
     font-size: 1rem;
   }

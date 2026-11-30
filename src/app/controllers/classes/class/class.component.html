@@ -19,14 +19,14 @@
         </button>
         @if (overviewExpanded()) {
           <div id="class-overview-body" class="card-body class-overview-card pt-2">
-            <h5 class="display-section-heading">Hit Points</h5>
+            <h3 class="display-section-heading">Hit Points</h3>
           <div class="class-stat-line"><strong>Hit Dice:</strong> {{ cls.hd }}</div>
           <div class="class-stat-line"><strong>HP at 1st Level:</strong> {{ cls.hpAtFirstLevel }}</div>
           <div class="class-stat-line">
             <strong>HP at Higher Levels:</strong> {{ cls.hpAtHigherLevels }} per {{ cls.name }} level after 1st
           </div>
 
-          <h5 class="display-section-heading mt-3">Proficiencies</h5>
+          <h3 class="display-section-heading mt-3">Proficiencies</h3>
           <div class="class-stat-line"><strong>Armor: </strong><span [innerHtml]="prof().armor | richText"></span></div>
           <div class="class-stat-line"><strong>Weapons:</strong> {{ prof().weapons }}</div>
           <div class="class-stat-line"><strong>Tools:</strong> {{ prof().tools }}</div>
@@ -34,7 +34,7 @@
           <div class="class-stat-line"><strong>Skills:</strong> {{ prof().skills }}</div>
 
           @if (cls.startingEquipmentEntries.length || cls.startingEquipment.length || cls.startingGold) {
-            <h5 class="display-section-heading mt-3">Starting Equipment</h5>
+            <h3 class="display-section-heading mt-3">Starting Equipment</h3>
             @if (cls.startingEquipmentEntries.length) {
               @for (entry of cls.startingEquipmentEntries; track $index) {
                 <p class="mb-2" [innerHtml]="entry | richText"></p>
@@ -56,7 +56,7 @@
             }
           }
 
-          <h5 class="display-section-heading mt-3">Multiclassing</h5>
+          <h3 class="display-section-heading mt-3">Multiclassing</h3>
           @if (multi().requirements) {
             <p class="mb-1">{{ multi().requirements }}</p>
           }
@@ -88,7 +88,7 @@
 
         <div class="card features-outline d-none d-lg-block">
           <div class="card-body py-2 px-3">
-            <h5 class="outline-heading mb-2">Outline</h5>
+            <h3 class="outline-heading mb-2">Outline</h3>
             <div class="list-group list-group-flush features-list">
               @for (feature of outlineFeatures(); track feature.id) {
                 <a

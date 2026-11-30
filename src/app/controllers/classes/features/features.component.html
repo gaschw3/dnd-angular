@@ -11,7 +11,7 @@
           }"
           [id]="feature.id"
         >
-          <h4 [class.color-primary]="!feature.subclassShortName" [class.color-secondary]="!!feature.subclassShortName">
+          <h3 [class.color-primary]="!feature.subclassShortName" [class.color-secondary]="!!feature.subclassShortName">
             @if (!feature.subclassShortName && feature.level) {
               <span class="feature-level-tag">Level {{ feature.level }}:</span>
             }
@@ -20,7 +20,7 @@
             }
             {{ feature.name }}{{ feature.cost ? ' (Cost: ' + feature.cost + ')' : '' }}
             <app-change-badge [change]="feature.change" [note]="feature.changeNote" />
-          </h4>
+          </h3>
           @if (feature.changeNote) {
             <p class="small fst-italic mb-2 opacity-75" [innerHtml]="feature.changeNote | richText"></p>
           }

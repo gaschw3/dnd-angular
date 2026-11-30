@@ -30,7 +30,7 @@
             @for (entry of a.entries; track entry.name || $index) {
               <div class="card border-0">
                 <div class="card-body px-0 pt-0 pb-2">
-                  <h4 class="display-section-heading">{{ entry.name }}</h4>
+                  <h3 class="display-section-heading">{{ entry.name }}</h3>
                   <app-entry-renderer [entries]="entry.entries" parent=""></app-entry-renderer>
                 </div>
               </div>
@@ -41,7 +41,7 @@
             @for (trait of remainingTraits(); track trait.name || $index) {
               <div class="card border-0">
                 <div class="card-body px-0 pt-0 pb-2">
-                  <h4 class="display-section-heading">{{ trait.name }}</h4>
+                  <h3 class="display-section-heading">{{ trait.name }}</h3>
                   <app-entry-renderer [entries]="trait.text" parent=""></app-entry-renderer>
                 </div>
               </div>

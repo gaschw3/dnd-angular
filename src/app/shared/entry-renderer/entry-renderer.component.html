@@ -45,7 +45,7 @@
     @case ('table') {
       <div>
         @if (block.caption) {
-          <h4 [innerHtml]="block.caption | richText"></h4>
+          <p class="fw-semibold mb-1" [innerHtml]="block.caption | richText"></p>
         }
         <table class="table table-bordered table-striped table-sm">
           <thead>

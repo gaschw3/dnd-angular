@@ -51,12 +51,21 @@ app-root {
 
   a {
     color: var(--theme-link-color);
-    text-decoration: none;
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+    text-decoration-thickness: 1px;
+    text-decoration-color: color-mix(in srgb, currentColor 65%, transparent);
 
-    &:hover {
+    &:hover,
+    &:focus-visible {
       color: var(--theme-link-hover);
-      text-decoration: underline;
+      text-decoration-color: currentColor;
     }
+  }
+
+  // nav, button, and outline links have their own chrome and don't need underlines
+  a:is(.btn, .nav-link, .navbar-brand, .dropdown-item, .list-group-item, .skip-link) {
+    text-decoration: none;
   }
 
   .dropdown-menu {

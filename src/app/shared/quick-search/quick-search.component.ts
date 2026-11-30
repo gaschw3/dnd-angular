@@ -1,4 +1,4 @@
-import { Component, ElementRef, HostListener, afterRenderEffect, computed, inject, signal, viewChild } from '@angular/core';
+import { Component, ElementRef, HostListener, afterRenderEffect, computed, effect, inject, signal, untracked, viewChild } from '@angular/core';
 import { Router } from '@angular/router';
 import { Observable, catchError, map, merge, of } from 'rxjs';
 import { IconComponent } from 'src/app/shared/icon/icon.component';
@@ -6,6 +6,7 @@ import { faSearch, faThumbtack } from '@fortawesome/free-solid-svg-icons';
 
 import { DndDataService } from 'src/app/shared/services/dnd-data.service';
 import { BookmarkCategory, BookmarksService } from 'src/app/shared/services/bookmarks.service';
+import { QuickSearchService } from './quick-search.service';
 
 interface SearchEntry {
   id: string;
@@ -28,7 +29,8 @@ export class QuickSearchComponent {
   readonly faThumbtack = faThumbtack;
   private readonly searchInput = viewChild<ElementRef<HTMLInputElement>>('searchInput');
 
-  readonly isOpen = signal(false);
+  private readonly search = inject(QuickSearchService);
+  readonly isOpen = this.search.isOpen;
   readonly loading = signal(false);
   readonly failedSources = signal<string[]>([]); // retried the next time search opens
   readonly query = signal('');
@@ -85,6 +87,13 @@ export class QuickSearchComponent {
   private router = inject(Router);
 
   constructor() {
+    // also covers opens from the navbar or Ctrl+G, including the one that caused this component to load
+    effect(() => {
+      if (this.isOpen()) {
+        untracked(() => this.onOpened());
+      }
+    });
+
     // focus the box each time the dialog opens (the input only exists while open)
     afterRenderEffect(() => {
       const input = this.searchInput()?.nativeElement;
@@ -93,18 +102,9 @@ export class QuickSearchComponent {
     });
   }
 
+  // Ctrl+G is handled by AppComponent, since this component isn't loaded until idle or first use
   @HostListener('document:keydown', ['$event'])
   onKeydown(event: KeyboardEvent): void {
-    if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'g') {
-      event.preventDefault();
-      if (this.isOpen()) {
-        this.close();
-      } else {
-        this.open();
-      }
-      return;
-    }
-
     if (!this.isOpen()) {
       return;
     }
@@ -139,13 +139,12 @@ export class QuickSearchComponent {
   }
 
   open(): void {
-    this.isOpen.set(true);
-    this.activeIndex.set(0);
-    this.ensureIndexLoaded();
+    this.search.open();
+    this.onOpened();
   }
 
   close(): void {
-    this.isOpen.set(false);
+    this.search.close();
   }
 
   onQueryChange(value: string): void {
@@ -174,6 +173,11 @@ export class QuickSearchComponent {
       route: entry.route,
       subtitle: entry.subtitle
     });
+  }
+
+  private onOpened(): void {
+    this.activeIndex.set(0);
+    this.ensureIndexLoaded();
   }
 
   // Build index one file at a time so search works without waiting on huge bestiary file.

@@ -1,4 +1,4 @@
-import { Component, HostListener, Injector, afterNextRender, inject, signal, viewChild } from '@angular/core';
+import { Component, HostListener, Injector, afterNextRender, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ViewportScroller } from '@angular/common';
 import { NavigationEnd, Router, RouterModule } from '@angular/router';
@@ -13,6 +13,7 @@ import { DiceTrayComponent } from './shared/dice/dice-tray.component';
 import { readString, writeString } from './shared/helpers/storage';
 import { HoverCardComponent } from './shared/hover-card/hover-card.component';
 import { QuickSearchComponent } from './shared/quick-search/quick-search.component';
+import { QuickSearchService } from './shared/quick-search/quick-search.service';
 import { ScrollTopComponent } from './shared/scroll-top/scroll-top.component';
 import { BookmarksService } from './shared/services/bookmarks.service';
 
@@ -52,8 +53,10 @@ export class AppComponent {
   readonly particles = signal(readString(PARTICLES_KEY) === 'true');
   readonly theme = signal(readString(THEME_KEY) || DEFAULT_THEME);
 
-  readonly quickSearch = viewChild(QuickSearchComponent);
+  // hover previews are useless on touch screens, so tdon't load them
+  readonly canHover = typeof window.matchMedia === 'function' && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
+  public quickSearch = inject(QuickSearchService);
   private router = inject(Router);
   public bookmarks = inject(BookmarksService);
   private viewportScroller = inject(ViewportScroller);
@@ -88,7 +91,7 @@ export class AppComponent {
 
   openQuickSearch(): void {
     this.closeMenus();
-    this.quickSearch()?.open();
+    this.quickSearch.open();
   }
 
   toggleBookmarks(): void {
@@ -122,6 +125,16 @@ export class AppComponent {
     if (href?.startsWith('./')) {
       event.preventDefault();
       this.router.navigateByUrl(href.slice(1));
+    }
+  }
+
+  // lives here rather than in the search dialog, which isn't loaded until idle or first use
+  @HostListener('document:keydown', ['$event'])
+  onShortcut(event: KeyboardEvent): void {
+    if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'g') {
+      event.preventDefault();
+      this.closeMenus();
+      this.quickSearch.toggle();
     }
   }
 
