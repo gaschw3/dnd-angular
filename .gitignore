@@ -4,9 +4,11 @@
 /dist
 /tmp
 /out-tsc
-#css files compiled by VSCode extension aren't wanted in github
+# css files compiled by VSCode extension aren't wanted in github
 *.css
 *.css.map
+# one special case css file for Phyrexian fonts
+!/src/assets/fonts/fonts.css
 
 # dependencies
 /node_modules
@@ -43,6 +45,6 @@ testem.log
 .DS_Store
 Thumbs.db
 
-# archives tuff I don't need in github
+# archives stuff I don't need in github
 /src/archive
 /scripts/raw-input
