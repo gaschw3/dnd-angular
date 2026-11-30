@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
-import { spellSchool } from '../models/spell';
+import { spellSchool } from 'src/app/models/spell';
 import { crXpMap } from './helpers/monster/experienceMaps';
 
 const readJson = (relativePath: string): any => {
@@ -75,8 +75,8 @@ describe('JSON data asset integrity', () => {
     }
   });
 
-  it('validates 2023/beastiary.json monsters and CR values', () => {
-    const data = readJson('2023/beastiary.json');
+  it('validates 2023/bestiary.json monsters and CR values', () => {
+    const data = readJson('2023/bestiary.json');
     expect(Array.isArray(data.monsters)).toBe(true);
     expect(data.monsters.length).toBeGreaterThan(0);
 
