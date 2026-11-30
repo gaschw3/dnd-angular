@@ -78,7 +78,7 @@
             <h4 class="display-section-heading">Special Traits</h4>
             @for (trait of m.trait; track trait.name + '-' + $index) {
               <div class="monster-entry mb-2">
-                <strong [innerHtml]="trait.name | linkmaker"></strong>
+                <strong [innerHtml]="trait.name | richText"></strong>
                 <app-entry-renderer [entries]="trait.entries" parent=""></app-entry-renderer>
               </div>
             }
@@ -90,40 +90,40 @@
             <section class="monster-section mb-3">
               <h4 class="display-section-heading">{{ sc.name }}</h4>
               @for (line of sc.headerEntries; track $index) {
-                <p class="mb-1" [innerHtml]="line | linkmaker"></p>
+                <p class="mb-1" [innerHtml]="line | richText"></p>
               }
               @for (row of getSpellLevelRows(sc); track row.label) {
                 <p class="mb-1 ps-2">
                   <strong>{{ row.label }}: </strong>
-                  <span [innerHtml]="row.spells | linkmaker"></span>
+                  <span [innerHtml]="row.spells | richText"></span>
                 </p>
               }
               @if (sc.will?.length) {
                 <p class="mb-1 ps-2">
                   <strong>At will: </strong>
-                  <span [innerHtml]="sc.will.join(', ') | linkmaker"></span>
+                  <span [innerHtml]="sc.will.join(', ') | richText"></span>
                 </p>
               }
               @if (sc.daily?.once?.length) {
                 <p class="mb-1 ps-2">
                   <strong>1/day each: </strong>
-                  <span [innerHtml]="sc.daily.once.join(', ') | linkmaker"></span>
+                  <span [innerHtml]="sc.daily.once.join(', ') | richText"></span>
                 </p>
               }
               @if (sc.daily?.twice?.length) {
                 <p class="mb-1 ps-2">
                   <strong>2/day each: </strong>
-                  <span [innerHtml]="sc.daily.twice.join(', ') | linkmaker"></span>
+                  <span [innerHtml]="sc.daily.twice.join(', ') | richText"></span>
                 </p>
               }
               @if (sc.daily?.thrice?.length) {
                 <p class="mb-1 ps-2">
                   <strong>3/day each: </strong>
-                  <span [innerHtml]="sc.daily.thrice.join(', ') | linkmaker"></span>
+                  <span [innerHtml]="sc.daily.thrice.join(', ') | richText"></span>
                 </p>
               }
               @for (line of sc.footerEntries; track $index) {
-                <p class="mb-1" [innerHtml]="line | linkmaker"></p>
+                <p class="mb-1" [innerHtml]="line | richText"></p>
               }
             </section>
           }
@@ -134,7 +134,7 @@
             <h4 class="display-section-heading">Actions</h4>
             @for (action of m.action; track action.name + '-' + $index) {
               <div class="monster-entry mb-2">
-                <strong [innerHtml]="action.name | linkmaker"></strong>
+                <strong [innerHtml]="action.name | richText"></strong>
                 <app-entry-renderer [entries]="action.entries" parent=""></app-entry-renderer>
               </div>
             }
@@ -146,7 +146,7 @@
             <h4 class="display-section-heading">Bonus Actions</h4>
             @for (action of m.bonus; track action.name + '-' + $index) {
               <div class="monster-entry mb-2">
-                <strong [innerHtml]="action.name | linkmaker"></strong>
+                <strong [innerHtml]="action.name | richText"></strong>
                 <app-entry-renderer [entries]="action.entries" parent=""></app-entry-renderer>
               </div>
             }
@@ -158,7 +158,7 @@
             <h4 class="display-section-heading">Reactions</h4>
             @for (action of m.reaction; track action.name + '-' + $index) {
               <div class="monster-entry mb-2">
-                <strong [innerHtml]="action.name | linkmaker"></strong>
+                <strong [innerHtml]="action.name | richText"></strong>
                 <app-entry-renderer [entries]="action.entries" parent=""></app-entry-renderer>
               </div>
             }
@@ -170,7 +170,7 @@
             <h4 class="display-section-heading">Legendary Actions</h4>
             @for (action of m.legendary; track action.name + '-' + $index) {
               <div class="monster-entry mb-2">
-                <strong [innerHtml]="action.name | linkmaker"></strong>
+                <strong [innerHtml]="action.name | richText"></strong>
                 <app-entry-renderer [entries]="action.entries" parent=""></app-entry-renderer>
               </div>
             }

@@ -4,7 +4,7 @@ import { Monster, Spellcasting } from 'src/app/models/monster';
 import { MonsterHelperService } from 'src/app/shared/helpers/monster/monster-helper.service';
 import { DetailHeaderComponent } from 'src/app/shared/detail-header/detail-header.component';
 import { EntryRendererComponent } from 'src/app/shared/entry-renderer/entry-renderer.component';
-import { LinkmakerPipe } from 'src/app/pipes/linkmaker.pipe';
+import { RichTextPipe } from 'src/app/pipes/rich-text.pipe';
 import { titlecaseExcept } from 'src/app/pipes/titlecase-except.pipe';
 import { formatAbilityModifier } from 'src/app/shared/helpers/format.utils';
 
@@ -20,7 +20,7 @@ export interface SpellLevelRow {
 }
 
 @Component({
-  imports: [CommonModule, DetailHeaderComponent, EntryRendererComponent, LinkmakerPipe],
+  imports: [CommonModule, DetailHeaderComponent, EntryRendererComponent, RichTextPipe],
   selector: 'app-monster',
   templateUrl: './monster.component.html',
   styleUrls: ['./monster.component.scss']

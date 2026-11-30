@@ -1,55 +1,49 @@
-import { Pipe, PipeTransform } from '@angular/core';
+import { slugify } from './slug';
 
-import { slugify } from '../shared/helpers/slug';
-
-// tags that get routed, some weird duplicates right now because of JSON errors
-const ROUTE_MAP: Record<string, string> = {
-  creature: 'beastiary',
-  beastiary: 'beastiary',
+// tags that become route links
+export const ROUTED_TAGS: Readonly<Record<string, string>> = {
+  creature: 'bestiary',
   spell: 'spells',
-  spells: 'spells',
   item: 'items',
-  items: 'items',
   feat: 'feats',
-  feats: 'feats',
   'epic-boon': 'epic-boons',
-  'epic-boons': 'epic-boons',
   class: 'classes',
-  classes: 'classes',
   background: 'backgrounds',
-  backgrounds: 'backgrounds',
   ancestry: 'ancestries',
-  ancestries: 'ancestries',
   'other-features': 'other-features'
 };
 
-// tags in JSON that I'm not currently handling - just render as werid text mostly
-const PLAIN_TEXT_TAGS = new Set([
-  'damage',
-  'scaledamage',
-  'dice',
-  'scaledice',
-  'condition',
-  'conditions',
-  'skill',
-  'sense',
-  'chance',
-  'filter',
-  'rule',
-  'variantrule',
-  'action',
-  'quickref',
-  'status',
-  'itemMastery',
-  'disease',
-  'language',
-  'book',
-  'note',
-  'optfeature',
-  'hitYourSpellAttack',
-  'classFeature',
-  'subclassFeature'
+// tags with their own formatting in renderTag
+const FORMATTED_TAGS = new Set([
+  'h',
+  'hit',
+  'actSave',
+  'actSaveFail',
+  'actSaveSuccess',
+  'actTrigger',
+  'actResponse',
+  'dc',
+  'recharge',
+  'atk',
+  'atkr',
+  'b',
+  'i'
 ]);
+
+// {@atk mw,rw} codes
+const ATTACK_TYPES: Readonly<Record<string, string>> = {
+  m: 'Melee',
+  r: 'Ranged',
+  mw: 'Melee Weapon',
+  rw: 'Ranged Weapon',
+  ms: 'Melee Spell',
+  rs: 'Ranged Spell'
+};
+
+// any tag that isn't routed or formatted renders as its label (e.g. {@condition Prone}, {@damage 2d6})
+export function isKnownTag(tag: string): boolean {
+  return tag in ROUTED_TAGS || FORMATTED_TAGS.has(tag);
+}
 
 export function transformLinks(value: string | null | undefined): string {
   if (!value) {
@@ -60,7 +54,6 @@ export function transformLinks(value: string | null | undefined): string {
   }
 
   return value
-    .toString()
     .replace(/{@h}/g, '<em>Hit: </em>')
     .replace(/{@([\w-]+)(?:\s([^}]+))?}/g, (_match, tag: string, rawBody = '') =>
       renderTag(tag, rawBody.trim())
@@ -73,8 +66,8 @@ function renderTag(tag: string, rawBody: string): string {
   let queryText = '';
 
   // Handle pipe syntax:
-  // - {@place thing name|display text}
-  // - {@classFeature Name|Class|Source|Level} -> show first segment if >2 parts
+  // - {@page Name|display text}
+  // - {@page Name|Class|Source|Level} -> show first segment if >2 parts
   if (body.includes('|')) {
     const parts = body.split('|');
     body = parts[0];
@@ -113,38 +106,23 @@ function renderTag(tag: string, rawBody: string): string {
     case 'recharge':
       return body ? `(Recharge ${body}–6)` : '(Recharge 6)';
     case 'atk':
-    case 'atkr':
-      return `<em>${body
-        .replace('m', 'Melee')
-        .replace('r', 'Ranged')
-        .replaceAll('s', ' Spell')
-        .replaceAll('w', ' Weapon')
-        .replace(',', ' or ')} Attack:</em>`;
+    case 'atkr': {
+      const kinds = body.split(',').map(code => ATTACK_TYPES[code.trim()] ?? code.trim());
+      return `<em>${kinds.join(' or ')} Attack:</em>`;
+    }
     case 'b':
       return `<strong>${label}</strong>`;
     case 'i':
       return `<em>${label}</em>`;
-    default:
-      break;
   }
 
-  if (PLAIN_TEXT_TAGS.has(tag)) {
+  const routeRoot = ROUTED_TAGS[tag];
+  if (!routeRoot) {
     return label;
   }
-
-  const routeRoot = ROUTE_MAP[tag] ?? tag;
   const slug = slugify(body);
   const basePath = slug ? `/${routeRoot}/${slug}` : `/${routeRoot}`;
   const routePath = queryText ? `${basePath}?${queryText}` : basePath;
 
   return `<a class="internal-link" href=".${routePath}">${label}</a>`;
-}
-
-@Pipe({
-  name: 'linkmaker'
-})
-export class LinkmakerPipe implements PipeTransform {
-  transform(value: string | null | undefined): string {
-    return transformLinks(value);
-  }
 }
