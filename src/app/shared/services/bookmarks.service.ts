@@ -1,5 +1,7 @@
 import { Injectable, computed, signal } from '@angular/core';
 
+import { readJson, writeJson } from 'src/app/shared/helpers/storage';
+
 export type BookmarkCategory =
   | 'Spell'
   | 'Class'
@@ -130,23 +132,11 @@ export class BookmarksService {
   }
 
   private load(): BookmarkItem[] {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (!raw) {
-        return [];
-      }
-      const parsed = JSON.parse(raw);
-      return Array.isArray(parsed) ? parsed : [];
-    } catch {
-      return [];
-    }
+    const parsed = readJson(STORAGE_KEY);
+    return Array.isArray(parsed) ? (parsed as BookmarkItem[]) : [];
   }
 
   private save(items: BookmarkItem[]): void {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
-    } catch {
-      // Ignore storage quota / privacy mode errors.
-    }
+    writeJson(STORAGE_KEY, items);
   }
 }

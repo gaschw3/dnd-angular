@@ -1,10 +1,35 @@
-import { AfterViewInit, ChangeDetectorRef, Component, DestroyRef, inject } from '@angular/core';
+import { AfterViewInit, Component, DestroyRef, computed, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
 import * as L from 'leaflet';
 import { FaIconComponent } from '@fortawesome/angular-fontawesome';
 import { faLocationDot } from '@fortawesome/free-solid-svg-icons';
-import { DndDataService, MapLocationsData } from '../../shared/services/dnd-data.service';
+import { Observable, forkJoin } from 'rxjs';
+
+import { DndDataService, MapLocationsData } from 'src/app/shared/services/dnd-data.service';
+
+// built as its own unhashed file (angular.json: inject false) so only the map page downloads it
+const LEAFLET_CSS = 'leaflet.css';
+
+// resolves once the stylesheet has loaded (or failed: the map still works, just unstyled)
+function loadStylesheet(href: string): Observable<void> {
+  return new Observable<void>(subscriber => {
+    const existing = document.querySelector<HTMLLinkElement>(`link[rel="stylesheet"][href="${href}"]`);
+    if (existing?.dataset['loaded']) {
+      subscriber.next();
+      subscriber.complete();
+      return;
+    }
+    const link = existing ?? document.head.appendChild(Object.assign(document.createElement('link'), { rel: 'stylesheet', href }));
+    const done = () => {
+      link.dataset['loaded'] = 'true';
+      subscriber.next();
+      subscriber.complete();
+    };
+    link.addEventListener('load', done, { once: true });
+    link.addEventListener('error', done, { once: true });
+  });
+}
 
 interface SearchableLocation {
   name: string;
@@ -24,22 +49,21 @@ export class HexmapComponent implements AfterViewInit {
   readonly faLocationDot = faLocationDot;
   private map?: L.Map;
 
-  searchQuery = '';
-  allLocations: SearchableLocation[] = [];
+  readonly searchQuery = signal('');
+  private readonly allLocations = signal<SearchableLocation[]>([]);
 
   private dataService = inject(DndDataService);
-  private cdr = inject(ChangeDetectorRef);
   private destroyRef = inject(DestroyRef);
 
-  get filteredLocations(): SearchableLocation[] {
-    const q = this.searchQuery.trim().toLowerCase();
+  readonly filteredLocations = computed(() => {
+    const q = this.searchQuery().trim().toLowerCase();
     if (!q) {
       return [];
     }
-    return this.allLocations
+    return this.allLocations()
       .filter(loc => loc.name.toLowerCase().includes(q) || loc.category.toLowerCase().includes(q))
       .slice(0, 12);
-  }
+  });
 
   ngAfterViewInit(): void {
     this.destroyRef.onDestroy(() => {
@@ -48,11 +72,12 @@ export class HexmapComponent implements AfterViewInit {
       }
     });
 
-    this.dataService.getMapLocations().pipe(takeUntilDestroyed(this.destroyRef)).subscribe(data => {
-      this.buildSearchIndex(data);
-      this.initMap(data);
-      this.cdr.markForCheck();
-    });
+    forkJoin([this.dataService.getMapLocations(), loadStylesheet(LEAFLET_CSS)])
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe(([data]) => {
+        this.buildSearchIndex(data);
+        this.initMap(data);
+      });
   }
 
   flyToLocation(loc: SearchableLocation): void {
@@ -60,7 +85,7 @@ export class HexmapComponent implements AfterViewInit {
       return;
     }
     this.map.flyTo([loc.lat, loc.lng], loc.zoom, { duration: 1.1 });
-    this.searchQuery = '';
+    this.searchQuery.set('');
   }
 
   private buildSearchIndex(data: MapLocationsData): void {
@@ -76,7 +101,7 @@ export class HexmapComponent implements AfterViewInit {
     pushAll(data.cities, 'City', 6.5);
     pushAll(data.towns, 'Town', 7.25);
     pushAll(data.shizomi, 'Shizomi', 6.5);
-    this.allLocations = index;
+    this.allLocations.set(index);
   }
 
   private initMap(data: MapLocationsData): void {

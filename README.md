@@ -10,11 +10,30 @@ More or less a test/personal site that I use to play/run D&D 5e except this time
 ## Running Locally
 Ostensibly you could run this locally if you have npm and node installed. Just pull from this repo and then in the same directory as package.json run:
 
-`npm update`
+`npm ci`
 
 `npm start`
 
 Pages should be served up at `http://localhost:4200/
+
+## Data Link Checking
+`src/app/shared/link-integrity.spec.ts` runs as part of `npm test`. It checks that every `{@tag ...}` in the JSON (e.g. `{@spell Fireball}`) points to another entry with a matching id.
+
+There are a collection of known broken links.
+- old spells that haven't migrated to the new spells JSON
+- new monsters that don't exist in the *old* bestiary JSON
+- generic magic items with no entry in the items JSON (eg.'+1 Longsword')
+
+They're listed in `src/app/shared/known-broken-links.json` so they don't fail the tests. The test fails when:
+- a JONS tag points to a nonexistant page (eg. typo'd page names, bad rename, removal of a previously used entry from sibling JSONs)
+- an JSON tag is unrecognized (eg. typo {@spel ..} or new tag {@diety ..})
+- an entry in the broken list is fixed
+
+You can regen the broken-links list to accept a new state:
+
+`$env:UPDATE_KNOWN_LINKS=1; npm test -- --watch=false; Remove-Item Env:UPDATE_KNOWN_LINKS` (PowerShell)
+
+New tags that should just show text need to be added to 'TEXT_ONLY_TAGS' in link-integrity spec.
 
 ## Deploying to gh-pages
 Just because I'll probably forget:
