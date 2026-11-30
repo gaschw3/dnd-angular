@@ -1,0 +1,1 @@
+import{t as K}from"./chunk-CRH7j9WR.js";import"./main-DWFPWSJV.js";import"./chunk-CGH2BqDB.js";export{K as FeatComponent};
