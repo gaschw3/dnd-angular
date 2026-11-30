@@ -1,10 +1,13 @@
+import { NgTemplateOutlet } from '@angular/common';
 import { Component, computed, input, output } from '@angular/core';
 import { Subclass, SubclassEdition } from 'src/app/models/dnd-class';
+import { sourceColorClass } from 'src/app/shared/helpers/format.utils';
 
 const SOURCES_2024 = new Set(["PHB'24", 'XPHB', 'FRHoF', 'AU', 'EFA', 'RHW', 'WoW']);
 
 @Component({
   selector: 'app-archetypes',
+  imports: [NgTemplateOutlet],
   templateUrl: './archetypes.component.html',
   styleUrls: ['./archetypes.component.scss']
 })
@@ -14,6 +17,11 @@ export class ArchetypesComponent {
   readonly subclassTitle = input<string>('Subclasses');
   readonly inline = input<boolean>(false);
   readonly selectionChange = output<string[]>();
+  readonly subclassOnly = input(false);
+  readonly subclassOnlyChange = output<boolean>();
+
+  // the header and sidebar copies are on the page together
+  readonly switchId = computed(() => (this.inline() ? 'subclass-only-header' : 'subclass-only-sidebar'));
 
   readonly allSelected = computed(() => {
     const list = this.archetypes();
@@ -22,14 +30,6 @@ export class ArchetypesComponent {
   });
 
   readonly hasSelection = computed(() => this.selectedArchetypes().length > 0);
-
-  readonly has2024 = computed(() => this.archetypes().some(sub => this.is2024(sub)));
-  readonly hasLegacy = computed(() => this.archetypes().some(sub => this.isLegacy(sub)));
-  readonly hasBrew = computed(() => this.archetypes().some(sub => this.isBrew(sub)));
-
-  readonly hasMixedEditions = computed(
-    () => [this.has2024(), this.hasLegacy(), this.hasBrew()].filter(Boolean).length > 1
-  );
 
   getCategory(sub: Subclass): SubclassEdition {
     if (sub.edition === 'brew' || sub.source?.toUpperCase() === 'BREW') {
@@ -41,16 +41,13 @@ export class ArchetypesComponent {
     return SOURCES_2024.has(sub.source) ? '2024' : '2014';
   }
 
-  is2024(sub: Subclass): boolean {
-    return this.getCategory(sub) === '2024';
+  // homebrew counts as new
+  isNew(sub: Subclass): boolean {
+    return this.getCategory(sub) !== '2014';
   }
 
-  isLegacy(sub: Subclass): boolean {
-    return this.getCategory(sub) === '2014';
-  }
-
-  isBrew(sub: Subclass): boolean {
-    return this.getCategory(sub) === 'brew';
+  sourceClass(sub: Subclass): string {
+    return sourceColorClass(sub.source);
   }
 
   getTooltip(sub: Subclass): string {

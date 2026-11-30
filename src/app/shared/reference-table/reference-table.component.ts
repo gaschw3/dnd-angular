@@ -16,9 +16,8 @@ import {
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NgTemplateOutlet } from '@angular/common';
-import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Params, Router } from '@angular/router';
-import { FaIconComponent } from '@fortawesome/angular-fontawesome';
+import { IconComponent } from 'src/app/shared/icon/icon.component';
 import { IconDefinition } from '@fortawesome/free-solid-svg-icons';
 
 import { RichTextPipe } from 'src/app/pipes/rich-text.pipe';
@@ -56,7 +55,7 @@ export class ReferenceTableCellDirective {
 
 @Component({
   selector: 'app-reference-table',
-  imports: [NgTemplateOutlet, FormsModule, FaIconComponent, RichTextPipe],
+  imports: [NgTemplateOutlet, IconComponent, RichTextPipe],
   templateUrl: './reference-table.component.html',
   styleUrls: ['./reference-table.component.scss']
 })

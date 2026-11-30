@@ -81,7 +81,9 @@
           [archetypes]="cls.subclassesByName"
           [selectedArchetypes]="selectedArchetypes()"
           [subclassTitle]="cls.subclassTitle"
+          [subclassOnly]="subclassOnly()"
           (selectionChange)="onArchetypesChange($event)"
+          (subclassOnlyChange)="subclassOnlyChange.emit($event)"
         ></app-archetypes>
 
         <div class="card features-outline d-none d-lg-block">

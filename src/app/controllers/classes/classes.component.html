@@ -16,8 +16,8 @@
     </div>
   }
 
-  <div class="col-lg-9 col-xl-10">
-    @if (classes.selected(); as cls) {
+  <div class="col-lg-9 col-xl-10" [class.class-loading]="classLoading()" [attr.aria-busy]="classLoading() || null">
+    @if (selectedClass(); as cls) {
       <div class="card mb-3">
         <div class="card-body">
           <app-detail-header [title]="cls.name" [source]="cls.source">
@@ -66,7 +66,9 @@
             [selectedArchetypes]="selectedArchetypes()"
             [subclassTitle]="cls.subclassTitle"
             [inline]="true"
+            [subclassOnly]="subclassOnly()"
             (selectionChange)="onArchetypesChange($event)"
+            (subclassOnlyChange)="onSubclassOnlyChange($event)"
           ></app-archetypes>
 
           <app-level-table
@@ -76,7 +78,7 @@
           ></app-level-table>
         </div>
       </div>
-    } @else {
+    } @else if (!classes.selected()) {
       <div class="display-empty-state">
         <div class="display-empty-title">Select a Class</div>
         <p>Choose a class from the list to view its progression table, proficiencies, subclasses, and features.</p>
@@ -85,11 +87,14 @@
   </div>
 </div>
 
-@if (classes.selected(); as cls) {
+@if (selectedClass(); as cls) {
   <app-class
+    [class.class-loading]="classLoading()"
     [dndClass]="cls"
     [selectedArchetypes]="selectedArchetypes()"
+    [subclassOnly]="subclassOnly()"
     (selectedArchetypesChange)="onArchetypesChange($event)"
+    (subclassOnlyChange)="onSubclassOnlyChange($event)"
     (talk)="shake($event)"
   ></app-class>
 }

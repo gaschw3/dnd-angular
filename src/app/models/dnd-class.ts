@@ -87,6 +87,8 @@ export class ClassFeature {
   cost: string;
   change?: ChangeType;
   changeNote?: string;
+  // used for the subclass only checkbox
+  grantsSubclassFeature: boolean;
 
   constructor(feat: RawClassFeature) {
     this.className = feat.className;
@@ -104,6 +106,7 @@ export class ClassFeature {
     this.cost = feat.cost ? feat.cost : '';
     this.change = normalizeChangeType(feat.change);
     this.changeNote = feat.changeNote;
+    this.grantsSubclassFeature = !this.subclassShortName && /\bsubclass( feature)?$/i.test(this.name);
   }
 }
 

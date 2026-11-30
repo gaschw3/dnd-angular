@@ -11,6 +11,7 @@ import { Ancestry, RawAncestry, normalizeAncestry } from 'src/app/models/ancestr
 import { Background, RawBackground } from 'src/app/models/background';
 import { Feat, RawFeat } from 'src/app/models/feat';
 import { OtherFeature, RawOtherFeature, hasKnownFeatureType, normalizeOtherFeature } from 'src/app/models/otherFeature';
+import { slugify } from 'src/app/shared/helpers/slug';
 
 const DATA_ROOT = 'assets/data';
 
@@ -34,22 +35,47 @@ export class DndDataService {
     );
   }
 
+  // just names/sources, enough for the class list without pulling every class file
+  getClassIndex(): Observable<ClassSummary[]> {
+    return this.cached('class-index', () =>
+      this.getJson<ClassIndexEntry[]>('2026/classes/index.json').pipe(
+        map(entries => entries.map(entry => ({ ...entry, id: slugify(entry.name) })))
+      )
+    );
+  }
+
+  // undefined when the id isn't in the index
+  getClass(id: string): Observable<DndClass | undefined> {
+    return this.cached(`class:${id}`, () =>
+      this.getClassIndex().pipe(
+        switchMap(entries => {
+          const entry = entries.find(candidate => candidate.id === id);
+          if (!entry) {
+            return of(undefined);
+          }
+          return forkJoin({
+            file: this.getJson<RawClassFile>(`2026/classes/${entry.file}`),
+            brew: this.getClassBrew()
+          }).pipe(map(({ file, brew }) => new DndClass(mergeBrewSubclasses([file], brew)[0])));
+        })
+      )
+    );
+  }
+
   getClasses(): Observable<DndClass[]> {
     return this.cached('classes', () =>
-      forkJoin({
-        entries: this.getJson<ClassIndexEntry[]>('2026/classes/index.json'),
-        brew: this.getJson<BrewSubclassesFile>('2026/classes/brew.json').pipe(
-          catchError(() => of<BrewSubclassesFile>({ subclass: [], subclassFeature: [] }))
-        )
-      }).pipe(
-        switchMap(({ entries, brew }) =>
-          entries.length
-            ? forkJoin(entries.map(entry => this.getJson<RawClassFile>(`2026/classes/${entry.file}`))).pipe(
-                map(inputClasses => mergeBrewSubclasses(inputClasses, brew))
-              )
-            : of([])
-        ),
-        map(inputClasses => inputClasses.map(inClass => new DndClass(inClass)))
+      this.getClassIndex().pipe(
+        switchMap(entries => (entries.length ? forkJoin(entries.map(entry => this.getClass(entry.id))) : of([]))),
+        map(classes => classes.filter((dndClass): dndClass is DndClass => !!dndClass))
+      )
+    );
+  }
+
+  // optional; a missing brew file just means no extra subclasses
+  private getClassBrew(): Observable<BrewSubclassesFile> {
+    return this.cached('class-brew', () =>
+      this.getJson<BrewSubclassesFile>('2026/classes/brew.json').pipe(
+        catchError(() => of<BrewSubclassesFile>({ subclass: [], subclassFeature: [] }))
       )
     );
   }
@@ -135,6 +161,10 @@ export interface ClassIndexEntry {
   name: string;
   source: string;
   file: string;
+}
+
+export interface ClassSummary extends ClassIndexEntry {
+  id: string; // matches DndClass.id
 }
 
 export interface BrewSubclassesFile {

@@ -1,8 +1,7 @@
 import { Component, ElementRef, HostListener, afterRenderEffect, computed, inject, signal, viewChild } from '@angular/core';
-import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { Observable, catchError, map, merge, of } from 'rxjs';
-import { FaIconComponent } from '@fortawesome/angular-fontawesome';
+import { IconComponent } from 'src/app/shared/icon/icon.component';
 import { faSearch, faThumbtack } from '@fortawesome/free-solid-svg-icons';
 
 import { DndDataService } from 'src/app/shared/services/dnd-data.service';
@@ -20,7 +19,7 @@ interface SearchEntry {
 
 @Component({
   selector: 'app-quick-search',
-  imports: [FormsModule, FaIconComponent],
+  imports: [IconComponent],
   templateUrl: './quick-search.component.html',
   styleUrls: ['./quick-search.component.scss']
 })

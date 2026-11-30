@@ -48,39 +48,48 @@
   gap: 0.35rem;
 }
 
-.archetype-dot {
-  display: inline-block;
-  width: 0.45rem;
-  height: 0.45rem;
-  border-radius: 50%;
-  flex-shrink: 0;
+// source book after the subclass name, e.g. "XGE" or "PHB'24"
+.archetype-source {
+  font-size: 0.7em;
+  font-weight: 600;
+  letter-spacing: 0.03em;
 }
 
-.archetype-dot--2024 {
-  background-color: #38bdf8;
-  box-shadow: 0 0 4px rgba(56, 189, 248, 0.55);
+// border tint: 2024 rules use blue vs 2014 stuff is yellow
+.display-chip-btn.archetype-new {
+  --edition-color: #38bdf8;
 }
 
-.archetype-dot--legacy {
-  background-color: transparent;
-  border: 1.5px solid #e5a93c;
+.display-chip-btn.archetype-old {
+  --edition-color: #e5a93c;
 }
 
-.archetype-dot--brew {
-  background-color: #eb7de5;
-  box-shadow: 0 0 4px rgba(235, 125, 229, 0.55);
+.display-chip-btn.archetype-new,
+.display-chip-btn.archetype-old {
+  border-color: color-mix(in srgb, var(--edition-color) 65%, transparent);
+
+  &:hover,
+  &:focus-visible,
+  &.active {
+    border-color: var(--edition-color);
+  }
 }
 
-.archetypes-legend {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.65rem;
-  font-size: 0.78rem;
-  opacity: 0.8;
+.archetypes-subclass-only-row {
+  margin: 0.6rem 0 0.1rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--theme-input-border, rgba(127, 127, 127, 0.3));
 }
 
-.archetypes-legend-item {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.3rem;
+.archetypes-subclass-only {
+  margin: 0;
+  font-size: 0.9rem;
+
+  .form-check-input:disabled {
+    pointer-events: none;
+  }
+
+  .form-check-input:disabled ~ .form-check-label {
+    opacity: 0.5;
+  }
 }

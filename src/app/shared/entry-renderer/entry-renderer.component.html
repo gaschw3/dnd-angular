@@ -45,13 +45,13 @@
     @case ('table') {
       <div>
         @if (block.caption) {
-          <h4>{{ block.caption }}</h4>
+          <h4 [innerHtml]="block.caption | richText"></h4>
         }
         <table class="table table-bordered table-striped table-sm">
           <thead>
             <tr>
               @for (label of block.colLabels; track $index; let colIndex = $index) {
-                <th [class]="block.colStyles?.[colIndex] || ''">{{ label }}</th>
+                <th [class]="block.colStyles?.[colIndex] || ''" [innerHtml]="label | richText"></th>
               }
             </tr>
           </thead>

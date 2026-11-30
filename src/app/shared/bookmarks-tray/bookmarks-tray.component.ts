@@ -3,13 +3,13 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { CommonModule, Location } from '@angular/common';
 import { NavigationEnd, Router } from '@angular/router';
 import { filter } from 'rxjs/operators';
-import { FaIconComponent } from '@fortawesome/angular-fontawesome';
+import { IconComponent } from 'src/app/shared/icon/icon.component';
 import { faPlus, faThumbtack } from '@fortawesome/free-solid-svg-icons';
 import { BookmarkCategory, BookmarksService } from 'src/app/shared/services/bookmarks.service';
 
 @Component({
   selector: 'app-bookmarks-tray',
-  imports: [CommonModule, FaIconComponent],
+  imports: [CommonModule, IconComponent],
   templateUrl: './bookmarks-tray.component.html',
   styleUrls: ['./bookmarks-tray.component.scss']
 })

@@ -1,11 +1,11 @@
 import { Component, input, output } from '@angular/core';
-import { FaIconComponent } from '@fortawesome/angular-fontawesome';
+import { IconComponent } from 'src/app/shared/icon/icon.component';
 import { faFileLines, faSearch } from '@fortawesome/free-solid-svg-icons';
 
 // the name + full-text search boxes above compendium tables
 @Component({
   selector: 'app-search-bar',
-  imports: [FaIconComponent],
+  imports: [IconComponent],
   template: `
     <div class="display-search-bar mb-2">
       <div class="input-group input-group-sm">

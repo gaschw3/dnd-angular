@@ -3,7 +3,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { DecimalPipe, TitleCasePipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
-import { FaIconComponent } from '@fortawesome/angular-fontawesome';
+import { IconComponent } from 'src/app/shared/icon/icon.component';
 import {
   faAngleDown,
   faAngleUp,
@@ -68,7 +68,7 @@ type TierThresholds = [MonsterTier, number][];
     DecimalPipe,
     TitleCasePipe,
     FormsModule,
-    FaIconComponent,
+    IconComponent,
     ReferenceTableComponent,
     ReferenceTableCellDirective,
     MonsterFilterBarComponent,

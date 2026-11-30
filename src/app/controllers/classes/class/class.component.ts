@@ -1,7 +1,7 @@
 import { ViewportScroller } from '@angular/common';
 import { Component, computed, inject, input, output, signal, viewChild } from '@angular/core';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
-import { FaIconComponent } from '@fortawesome/angular-fontawesome';
+import { IconComponent } from 'src/app/shared/icon/icon.component';
 import { faChevronDown } from '@fortawesome/free-solid-svg-icons';
 
 import { ArchetypesComponent } from 'src/app/controllers/classes/archetypes/archetypes.component';
@@ -10,7 +10,7 @@ import { ClassFeature, DndClass } from 'src/app/models/dnd-class';
 import { RichTextPipe } from 'src/app/pipes/rich-text.pipe';
 
 @Component({
-  imports: [RouterModule, FaIconComponent, ArchetypesComponent, FeaturesComponent, RichTextPipe],
+  imports: [RouterModule, IconComponent, ArchetypesComponent, FeaturesComponent, RichTextPipe],
   selector: 'app-class',
   templateUrl: './class.component.html',
   styleUrls: ['./class.component.scss']
@@ -19,6 +19,8 @@ export class ClassComponent {
   readonly dndClass = input.required<DndClass>();
   readonly selectedArchetypes = input<string[]>([]);
   readonly selectedArchetypesChange = output<string[]>();
+  readonly subclassOnly = input(false);
+  readonly subclassOnlyChange = output<boolean>();
   readonly talk = output<string>();
   readonly overviewExpanded = signal(true);
   readonly faChevronDown = faChevronDown;
@@ -39,7 +41,9 @@ export class ClassComponent {
       ? cls.subclassFeature.filter(f => selected.includes(f.subclassShortName))
       : [];
 
-    return [...cls.classFeature, ...subFeatures].sort((a, b) => {
+    const classFeatures = this.subclassOnly() ? cls.classFeature.filter(f => f.grantsSubclassFeature) : cls.classFeature;
+
+    return [...classFeatures, ...subFeatures].sort((a, b) => {
       if (a.level !== b.level) {
         return a.level - b.level;
       }

@@ -52,4 +52,51 @@ describe('DndDataService', () => {
 
     expect(classCount).toBe(1);
   });
+
+  it('lists classes from the index alone', () => {
+    let ids: string[] = [];
+    service.getClassIndex().subscribe(entries => (ids = entries.map(entry => entry.id)));
+
+    http.expectOne('assets/data/2026/classes/index.json').flush([
+      { name: 'Bard', source: 'XPHB', file: 'bard.json' },
+      { name: 'Blood Hunter', source: 'BREW', file: 'blood-hunter.json' }
+    ]);
+    http.verify();
+    expect(ids).toEqual(['bard', 'blood-hunter']);
+  });
+
+  it('loads only the picked class file, with brew subclasses merged in', () => {
+    let subclasses: string[] = [];
+    service.getClass('bard').subscribe(bard => (subclasses = bard?.subclass.map(sub => sub.shortName) ?? []));
+
+    http.expectOne('assets/data/2026/classes/index.json').flush([
+      { name: 'Bard', source: 'XPHB', file: 'bard.json' },
+      { name: 'Wizard', source: 'XPHB', file: 'wizard.json' }
+    ]);
+    http.expectOne('assets/data/2026/classes/bard.json').flush({ class: [{ name: 'Bard', source: 'XPHB' }], subclass: [{ name: 'College of Lore', shortName: 'Lore' }] });
+    http.expectOne('assets/data/2026/classes/brew.json').flush({ subclass: [{ name: 'College of Jest', shortName: 'Jest', className: 'Bard' }] });
+    http.verify();
+    expect(subclasses).toEqual(['Lore', 'Jest']);
+  });
+
+  it('resolves an unknown class id to undefined without fetching class files', () => {
+    let result: unknown = 'pending';
+    service.getClass('nope').subscribe(found => (result = found));
+
+    http.expectOne('assets/data/2026/classes/index.json').flush([{ name: 'Bard', source: 'XPHB', file: 'bard.json' }]);
+    http.verify();
+    expect(result).toBeUndefined();
+  });
+
+  it('shares loaded classes between getClass and getClasses', () => {
+    service.getClass('bard').subscribe();
+    http.expectOne('assets/data/2026/classes/index.json').flush([{ name: 'Bard', source: 'XPHB', file: 'bard.json' }]);
+    http.expectOne('assets/data/2026/classes/bard.json').flush({ class: [{ name: 'Bard', source: 'XPHB' }] });
+    http.expectOne('assets/data/2026/classes/brew.json').flush({});
+
+    let names: string[] = [];
+    service.getClasses().subscribe(classes => (names = classes.map(cls => cls.name)));
+    http.verify();
+    expect(names).toEqual(['Bard']);
+  });
 });

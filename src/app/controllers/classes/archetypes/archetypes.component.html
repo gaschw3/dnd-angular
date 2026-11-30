@@ -7,20 +7,16 @@
           <button
             type="button"
             class="display-chip-btn btn-archetype"
+            [class.archetype-new]="isNew(archetype)"
+            [class.archetype-old]="!isNew(archetype)"
             [class.active]="isSelected(archetype.shortName)"
             [attr.aria-pressed]="isSelected(archetype.shortName)"
             [attr.data-name]="archetype.shortName"
             [attr.title]="getTooltip(archetype)"
             (click)="toggleArchetype(archetype.shortName)"
           >
-            <span
-              class="archetype-dot"
-              [class.archetype-dot--2024]="is2024(archetype)"
-              [class.archetype-dot--legacy]="isLegacy(archetype)"
-              [class.archetype-dot--brew]="isBrew(archetype)"
-              aria-hidden="true"
-            ></span>
             <span>{{ archetype.shortName }}</span>
+            <span class="archetype-source" [class]="sourceClass(archetype)">{{ archetype.source }}</span>
           </button>
         }
       </div>
@@ -42,28 +38,8 @@
         >
           Clear
         </button>
-        @if (hasMixedEditions()) {
-          <span class="archetypes-legend ms-2" aria-label="Subclass ruleset legend">
-            @if (has2024()) {
-              <span class="archetypes-legend-item">
-                <span class="archetype-dot archetype-dot--2024" aria-hidden="true"></span>
-                <span>2024</span>
-              </span>
-            }
-            @if (hasLegacy()) {
-              <span class="archetypes-legend-item">
-                <span class="archetype-dot archetype-dot--legacy" aria-hidden="true"></span>
-                <span>2014</span>
-              </span>
-            }
-            @if (hasBrew()) {
-              <span class="archetypes-legend-item">
-                <span class="archetype-dot archetype-dot--brew" aria-hidden="true"></span>
-                <span>Brew</span>
-              </span>
-            }
-          </span>
-        }
+        <span class="archetypes-sep" aria-hidden="true">·</span>
+        <ng-container [ngTemplateOutlet]="subclassOnlySwitch" />
       </div>
     </div>
   } @else {
@@ -96,46 +72,41 @@
             <button
               type="button"
               class="display-chip-btn btn-archetype"
+              [class.archetype-new]="isNew(archetype)"
+              [class.archetype-old]="!isNew(archetype)"
               [class.active]="isSelected(archetype.shortName)"
               [attr.aria-pressed]="isSelected(archetype.shortName)"
               [attr.data-name]="archetype.shortName"
               [attr.title]="getTooltip(archetype)"
               (click)="toggleArchetype(archetype.shortName)"
             >
-              <span
-                class="archetype-dot"
-                [class.archetype-dot--2024]="is2024(archetype)"
-                [class.archetype-dot--legacy]="isLegacy(archetype)"
-                [class.archetype-dot--brew]="isBrew(archetype)"
-                aria-hidden="true"
-              ></span>
               <span>{{ archetype.shortName }}</span>
+              <span class="archetype-source" [class]="sourceClass(archetype)">{{ archetype.source }}</span>
             </button>
           }
         </div>
-        @if (hasMixedEditions()) {
-          <div class="archetypes-legend mt-2" aria-label="Subclass ruleset legend">
-            @if (has2024()) {
-              <span class="archetypes-legend-item">
-                <span class="archetype-dot archetype-dot--2024" aria-hidden="true"></span>
-                <span>2024 rules</span>
-              </span>
-            }
-            @if (hasLegacy()) {
-              <span class="archetypes-legend-item">
-                <span class="archetype-dot archetype-dot--legacy" aria-hidden="true"></span>
-                <span>2014 legacy</span>
-              </span>
-            }
-            @if (hasBrew()) {
-              <span class="archetypes-legend-item">
-                <span class="archetype-dot archetype-dot--brew" aria-hidden="true"></span>
-                <span>Homebrew</span>
-              </span>
-            }
-          </div>
-        }
+        <div class="archetypes-subclass-only-row">
+          <ng-container [ngTemplateOutlet]="subclassOnlySwitch" />
+        </div>
       </div>
     </div>
   }
 }
+
+<!-- shared by the header and sidebar copies-->
+<ng-template #subclassOnlySwitch>
+  <div
+    class="form-check form-switch archetypes-subclass-only"
+    [attr.title]="hasSelection() ? null : 'Select a subclass first'"
+  >
+    <input
+      [id]="switchId()"
+      type="checkbox"
+      class="form-check-input"
+      [checked]="subclassOnly()"
+      [disabled]="!hasSelection()"
+      (change)="subclassOnlyChange.emit($any($event.target).checked)"
+    />
+    <label class="form-check-label" [for]="switchId()">Subclass features only</label>
+  </div>
+</ng-template>

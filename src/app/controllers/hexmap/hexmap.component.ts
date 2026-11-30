@@ -2,7 +2,7 @@ import { AfterViewInit, Component, DestroyRef, computed, inject, signal } from '
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
 import * as L from 'leaflet';
-import { FaIconComponent } from '@fortawesome/angular-fontawesome';
+import { IconComponent } from 'src/app/shared/icon/icon.component';
 import { faLocationDot } from '@fortawesome/free-solid-svg-icons';
 import { Observable, forkJoin } from 'rxjs';
 
@@ -40,7 +40,7 @@ interface SearchableLocation {
 }
 
 @Component({
-  imports: [FormsModule, FaIconComponent],
+  imports: [FormsModule, IconComponent],
   selector: 'app-hexmap',
   templateUrl: './hexmap.component.html',
   styleUrls: ['./hexmap.component.scss']

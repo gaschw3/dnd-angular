@@ -72,11 +72,11 @@
           Show
           <select
             class="form-control form-control-sm d-inline-block w-auto mx-1"
-            [ngModel]="activePageSize()"
-            (ngModelChange)="onPageSizeChange($event)"
+            #pageSizeSelect
+            (change)="onPageSizeChange(+pageSizeSelect.value)"
           >
             @for (opt of pageSizeOptions(); track opt) {
-              <option [ngValue]="opt">
+              <option [value]="opt" [selected]="opt === activePageSize()">
                 {{ opt === -1 ? 'All' : opt }}
               </option>
             }

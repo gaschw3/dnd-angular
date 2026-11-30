@@ -1,5 +1,5 @@
 import { slugify } from 'src/app/shared/helpers/slug';
-import { buildSearchText, extractEntryText } from 'src/app/shared/helpers/format.utils';
+import { buildSearchText, extractEntryText, toPlainSearchText } from 'src/app/shared/helpers/format.utils';
 import { Entry } from './entry';
 import { Trait } from './trait';
 
@@ -147,15 +147,16 @@ export function normalizeMonster(raw: RawMonster): Monster {
       baseType,
       typeTags,
       raw.other || '',
-      acText,
+      // these can hold {@tag}s, e.g. AC from '{@item plate armor|plate}'
+      toPlainSearchText(acText),
       hpText,
       speedText,
       savesText,
       skillsText,
-      resistText,
-      immuneText,
-      vulnerableText,
-      Array.isArray(raw.languages) ? raw.languages.join(' ') : '',
+      toPlainSearchText(resistText),
+      toPlainSearchText(immuneText),
+      toPlainSearchText(vulnerableText),
+      Array.isArray(raw.languages) ? toPlainSearchText(raw.languages.join(' ')) : '',
       Array.isArray(raw.senses) ? raw.senses.join(' ') : '',
       Array.isArray(raw.conditionImmune) ? raw.conditionImmune.join(' ') : '',
       extractEntryText(raw.trait),

@@ -8,8 +8,8 @@
           type="text"
           class="qs-input"
           placeholder="Search spells, classes, subclasses, monsters, items, feats..."
-          [ngModel]="query()"
-          (ngModelChange)="onQueryChange($event)"
+          [value]="query()"
+          (input)="onQueryChange(searchInput.value)"
           aria-label="Search all D&D content"
         />
         @if (query()) {

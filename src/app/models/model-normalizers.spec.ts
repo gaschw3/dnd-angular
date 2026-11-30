@@ -51,6 +51,22 @@ describe('Model normalizers', () => {
     expect(monster.searchText).not.toContain('{@atk');
   });
 
+  it('keeps Monster AC tags for display but indexes their plain text', () => {
+    const monster = normalizeMonster(fixture<RawMonster>({
+      name: 'Champion',
+      source: 'MPMM',
+      size: 'M',
+      type: 'humanoid',
+      ac: [{ ac: 20, from: ['{@item plate armor|plate}', '{@item shield}'] }]
+    }));
+
+    expect(monster.acText).toBe('20 ({@item plate armor|plate}, {@item shield})'); // rendered with richText
+    expect(monster.searchText).toContain('plate');
+    expect(monster.searchText).toContain('shield');
+    expect(monster.searchText).not.toContain('{@item');
+    expect(monster.searchText).not.toContain('plate armor|plate');
+  });
+
   it('normalizes Item HTML names, capitalized rarities, categories, and currency', () => {
     const occultum = normalizeItem({
       name: "<span class='text--op'>Occultum (op)</span>",
@@ -142,6 +158,21 @@ describe('Model normalizers', () => {
     expect(matchesPhrase(spell.searchText, 'fire damage')).toBe(true);
     expect(matchesPhrase(spell.searchText, 'fire   damage')).toBe(true);
     expect(matchesPhrase(spell.searchText, 'fire saving')).toBe(false);
+  });
+
+  it('flags the class features that hand out subclass features', () => {
+    const dndClass = new DndClass(fixture<RawClassFile>({
+      class: [{ name: 'Artificer', source: 'EFA', hd: { number: 1, faces: 8 } }],
+      classFeature: [
+        { name: 'Artificer Subclass', level: 3, entries: ['You gain an Artificer subclass.'] },
+        { name: 'Subclass feature', level: 5, entries: ['You gain a feature from your subclass.'] },
+        { name: 'Blessed Strikes', level: 7, entries: ['Unlike your subclass, this is not a placeholder.'] }
+      ],
+      subclassFeature: [{ name: 'Alchemist Subclass', subclassShortName: 'Alchemist', level: 3, entries: [] }]
+    }));
+
+    expect(dndClass.classFeature.map(f => f.grantsSubclassFeature)).toEqual([true, true, false]);
+    expect(dndClass.subclassFeature[0].grantsSubclassFeature).toBe(false);
   });
 
   it('extracts subclassTableGroups from both class-level and subclass-level definitions', () => {

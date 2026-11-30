@@ -1,5 +1,5 @@
 import { Component, computed, inject } from '@angular/core';
-import { FaIconComponent } from '@fortawesome/angular-fontawesome';
+import { IconComponent } from 'src/app/shared/icon/icon.component';
 import { faFeatherPointed } from '@fortawesome/free-solid-svg-icons';
 
 import { SpellComponent } from './spell/spell.component';
@@ -39,7 +39,7 @@ const parseSchool = (part: string) => {
 
 @Component({
   imports: [
-    FaIconComponent,
+    IconComponent,
     ReferenceTableComponent,
     ReferenceTableCellDirective,
     ChangeBadgeComponent,
