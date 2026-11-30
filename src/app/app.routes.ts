@@ -7,8 +7,8 @@ const loadClasses = () =>
   import('./controllers/classes/classes.component').then(m => m.ClassesComponent);
 const loadSpells = () =>
   import('./controllers/spells/spells.component').then(m => m.SpellsComponent);
-const loadBeastiary = () =>
-  import('./controllers/beastiary/beastiary.component').then(m => m.BeastiaryComponent);
+const loadBestiary = () =>
+  import('./controllers/bestiary/bestiary.component').then(m => m.BestiaryComponent);
 const loadBackgrounds = () =>
   import('./controllers/backgrounds/backgrounds.component').then(m => m.BackgroundsComponent);
 const loadAncestries = () =>
@@ -32,8 +32,8 @@ export const routes: Routes = [
   { path: 'classes/:className', loadComponent: loadClasses },
   { path: 'spells', title: pageTitle('Spells'), loadComponent: loadSpells },
   { path: 'spells/:spellName', loadComponent: loadSpells },
-  { path: 'beastiary', title: pageTitle('Bestiary'), loadComponent: loadBeastiary },
-  { path: 'beastiary/:monsterName', loadComponent: loadBeastiary },
+  { path: 'bestiary', title: pageTitle('Bestiary'), loadComponent: loadBestiary },
+  { path: 'bestiary/:monsterName', loadComponent: loadBestiary },
   { path: 'backgrounds', title: pageTitle('Backgrounds'), loadComponent: loadBackgrounds },
   { path: 'backgrounds/:backgroundName', loadComponent: loadBackgrounds },
   { path: 'ancestries', title: pageTitle('Ancestries'), loadComponent: loadAncestries },

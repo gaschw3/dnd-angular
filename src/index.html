@@ -22,7 +22,8 @@
       function gtag() { dataLayer.push(arguments); }
       gtag('js', new Date());
 
-      gtag('config', 'G-BKMXZP7BG0');
+      // send_page_view: false stops a double send when the app first loads
+      gtag('config', 'G-BKMXZP7BG0', { send_page_view: false });
     </script>
   </head>
   <body>

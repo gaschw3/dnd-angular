@@ -1,4 +1,4 @@
-import { transformLinks } from '../../pipes/linkmaker.pipe';
+import { transformLinks } from './linkmaker';
 
 const ENTRY_TEXT_KEYS = [
   'name',
@@ -8,6 +8,7 @@ const ENTRY_TEXT_KEYS = [
   'items',
   'colLabels',
   'rows',
+  'roll',
   'column',
   'column2',
   'headerEntries',
@@ -29,6 +30,11 @@ const ENTRY_TEXT_KEYS = [
   'eighth',
   'ninth'
 ] as const;
+
+// like Angular's TitleCasePipe, but keeps apostrophes inside a word ("artisan's" -> "Artisan's")
+export function titleCase(value: string | null | undefined): string {
+  return (value ?? '').replace(/[\p{L}\p{N}']+/gu, word => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase());
+}
 
 export function sourceColorClass(source?: string | null): string {
   return source ? `color-${source.replace(/[+-]/g, '').toLowerCase()}` : '';
@@ -80,29 +86,6 @@ export function buildSearchText(parts: string[]): string {
 export function matchesPhrase(searchText: string, query: string): boolean {
   const normalized = query.trim().toLowerCase().replace(/\s+/g, ' ');
   return !normalized || searchText.includes(normalized);
-}
-
-export async function copyToClipboard(text: string): Promise<boolean> {
-  if (navigator.clipboard?.writeText) {
-    try {
-      await navigator.clipboard.writeText(text);
-      return true;
-    } catch {
-      // Fall through to legacy textarea copy when clipboard API is blocked.
-    }
-  }
-
-  const textarea = document.createElement('textarea');
-  textarea.value = text;
-  textarea.style.position = 'fixed';
-  textarea.style.opacity = '0';
-  document.body.appendChild(textarea);
-  textarea.select();
-  try {
-    return document.execCommand('copy');
-  } finally {
-    document.body.removeChild(textarea);
-  }
 }
 
 export function formatAbilityModifier(score: string | number): string {
