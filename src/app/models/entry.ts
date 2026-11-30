@@ -12,7 +12,14 @@ export interface EntryObject {
   column2?: Entry[];
   colLabels?: string[];
   colStyles?: string[];
-  rows?: string[][];
+  rows?: (string | TableCell)[][];
+}
+
+// non-string table cell, e.g. a roll table row ({ type: 'cell', roll: { exact: 1, entry: 'Ace of hearts' } })
+export interface TableCell {
+  type: 'cell';
+  entry?: string;
+  roll?: { exact?: number; min?: number; max?: number; entry?: string };
 }
 
 export function isEntryObject(entry: unknown): entry is EntryObject {
