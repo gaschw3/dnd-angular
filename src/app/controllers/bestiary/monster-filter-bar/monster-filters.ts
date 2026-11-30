@@ -1,8 +1,6 @@
-import { inject } from '@angular/core';
-
 import { Monster } from 'src/app/models/monster';
 import { matchesPhrase, titleCase } from 'src/app/shared/helpers/format.utils';
-import { CR_NOT_APPLICABLE, MonsterHelperService } from 'src/app/shared/helpers/monster/monster-helper.service';
+import { CR_NOT_APPLICABLE, getSortCr } from 'src/app/shared/helpers/monster/monster.utils';
 import { QueryFilters, createQueryFilters, flagParam, listParam, stepParam, textParam } from 'src/app/shared/list-page/query-filters';
 
 export const CR_STEPS = [
@@ -36,7 +34,6 @@ export interface MonsterFilterSet {
 
 // CR range, creature type, legendary/spellcaster and text filters, kept in the URL; call in an injection context
 export function createMonsterFilters(): MonsterFilterSet {
-  const monsterHelper = inject(MonsterHelperService);
   const filters = createQueryFilters(monsterFilterDefinitions(), {
     normalize: values => ({ ...values, crMax: Math.max(values.crMax, values.crMin) })
   });
@@ -48,8 +45,8 @@ export function createMonsterFilters(): MonsterFilterSet {
       const minIndex = values.crMin();
       const maxIndex = values.crMax();
       const crFiltered = minIndex > 0 || maxIndex < CR_MAX_INDEX;
-      const minCr = monsterHelper.getSortCr(CR_STEPS[minIndex]);
-      const maxCr = monsterHelper.getSortCr(CR_STEPS[maxIndex]);
+      const minCr = getSortCr(CR_STEPS[minIndex]);
+      const maxCr = getSortCr(CR_STEPS[maxIndex]);
       const types = values.types().map(typeName => typeName.toLowerCase());
       const onlyLegendary = values.leg();
       const onlySpellcasters = values.spell();
@@ -58,7 +55,7 @@ export function createMonsterFilters(): MonsterFilterSet {
 
       return monsters.filter(monster => {
         if (crFiltered) {
-          const cr = monsterHelper.getSortCr(monster.cr || 'N/A');
+          const cr = getSortCr(monster.cr || 'N/A');
           if (cr < 0 || cr >= CR_NOT_APPLICABLE || cr < minCr || cr > maxCr) {
             return false;
           }

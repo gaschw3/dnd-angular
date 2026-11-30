@@ -5,7 +5,7 @@ import { createMonsterFilters } from './monster-filter-bar/monster-filters';
 import { MonsterFilterBarComponent } from './monster-filter-bar/monster-filter-bar.component';
 import { Monster } from 'src/app/models/monster';
 import { sourceColorClass, titleCase } from 'src/app/shared/helpers/format.utils';
-import { MonsterHelperService } from 'src/app/shared/helpers/monster/monster-helper.service';
+import { getMonsterType, getSortCr } from 'src/app/shared/helpers/monster/monster.utils';
 import { createListDetail, pageTitle } from 'src/app/shared/list-page/list-detail';
 import { SearchBarComponent } from 'src/app/shared/search-bar/search-bar.component';
 import { DndDataService } from 'src/app/shared/services/dnd-data.service';
@@ -27,8 +27,6 @@ import {
   templateUrl: './bestiary.component.html'
 })
 export class BestiaryComponent {
-  private monsterHelper = inject(MonsterHelperService);
-
   readonly monsters = createListDetail({
     data: inject(DndDataService).getMonsters(),
     param: 'monsterName',
@@ -55,13 +53,13 @@ export class BestiaryComponent {
       width: '13%',
       align: 'center',
       value: monster => monster.cr || '',
-      sortValue: monster => this.monsterHelper.getSortCr(monster.cr)
+      sortValue: monster => getSortCr(monster.cr)
     },
     {
       key: 'type',
       label: 'Type',
       width: '25%',
-      value: monster => titleCase(this.monsterHelper.getType(monster.type))
+      value: monster => titleCase(getMonsterType(monster.type))
     },
     {
       key: 'other',
@@ -88,7 +86,7 @@ export class BestiaryComponent {
 
   // colour bands by absolute CR (no party here; the encounter builder colours relative to the party)
   getCrTier(cr: string): string {
-    const crValue = this.monsterHelper.getSortCr(this.getBaseCr(cr));
+    const crValue = getSortCr(this.getBaseCr(cr));
     if (crValue >= 23) {
       return 'extreme';
     }

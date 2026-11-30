@@ -1,7 +1,7 @@
 import { CommonModule } from '@angular/common';
-import { Component, computed, inject, input, signal } from '@angular/core';
+import { Component, computed, input, signal } from '@angular/core';
 import { Monster, Spellcasting } from 'src/app/models/monster';
-import { MonsterHelperService } from 'src/app/shared/helpers/monster/monster-helper.service';
+import { getMonsterType, getXpByCr, translateAlignment, translateSize } from 'src/app/shared/helpers/monster/monster.utils';
 import { DetailHeaderComponent } from 'src/app/shared/detail-header/detail-header.component';
 import { EntryRendererComponent } from 'src/app/shared/entry-renderer/entry-renderer.component';
 import { RichTextPipe } from 'src/app/pipes/rich-text.pipe';
@@ -27,8 +27,6 @@ export interface SpellLevelRow {
 export class MonsterComponent {
   readonly monster = input.required<Monster>();
 
-  public monsterService = inject(MonsterHelperService);
-
   private failedTokenUrl = signal('');
 
   readonly tokenUrl = computed(() => {
@@ -53,9 +51,9 @@ export class MonsterComponent {
 
   readonly subtitleText = computed(() => {
     const m = this.monster();
-    const size = titleCase(this.monsterService.translateSize(m.size) || m.size);
-    const type = titlecaseExcept(this.monsterService.getType(m.type) || '');
-    const alignment = titlecaseExcept(this.monsterService.translateAlignment(m.alignment) || '');
+    const size = titleCase(translateSize(m.size) || m.size);
+    const type = titlecaseExcept(getMonsterType(m.type) || '');
+    const alignment = titlecaseExcept(translateAlignment(m.alignment) || '');
     return `${size} ${type}${alignment ? ', ' + alignment : ''}`.trim();
   });
 
@@ -64,7 +62,7 @@ export class MonsterComponent {
     if (!cr) {
       return '';
     }
-    const xp = this.monsterService.getXpByCr(cr);
+    const xp = getXpByCr(cr);
     return xp > 0 ? `${cr} (${xp.toLocaleString('en-US')} XP)` : cr;
   });
 

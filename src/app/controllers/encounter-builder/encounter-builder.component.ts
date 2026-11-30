@@ -23,7 +23,7 @@ import { Monster } from 'src/app/models/monster';
 import { createCopyFeedback } from 'src/app/shared/helpers/clipboard';
 import { sourceColorClass } from 'src/app/shared/helpers/format.utils';
 import { levelXp, levelXp2024 } from 'src/app/shared/helpers/monster/experienceMaps';
-import { MonsterHelperService } from 'src/app/shared/helpers/monster/monster-helper.service';
+import { getMonsterType, getSortCr, getXpByCr, translateAlignment, translateSize } from 'src/app/shared/helpers/monster/monster.utils';
 import { readJson, writeJson } from 'src/app/shared/helpers/storage';
 import { showServerError } from 'src/app/shared/list-page/list-detail';
 import { SearchBarComponent } from 'src/app/shared/search-bar/search-bar.component';
@@ -110,8 +110,9 @@ export class EncounterBuilderComponent implements OnInit {
   private readonly clipboard = createCopyFeedback();
   readonly copied = this.clipboard.copied;
 
+  readonly getXpByCr = getXpByCr;
+
   private dataService = inject(DndDataService);
-  public monsterHelper = inject(MonsterHelperService);
   private destroyRef = inject(DestroyRef);
   private router = inject(Router);
 
@@ -144,25 +145,25 @@ export class EncounterBuilderComponent implements OnInit {
       width: '17%',
       align: 'center',
       value: m => m.cr,
-      sortValue: m => this.monsterHelper.getSortCr(m.cr)
+      sortValue: m => getSortCr(m.cr)
     },
     {
       key: 'size',
       label: 'Size',
       width: '12%',
-      value: m => this.monsterHelper.translateSize(m.size)
+      value: m => translateSize(m.size)
     },
     {
       key: 'type',
       label: 'Type',
       width: '18%',
-      value: m => this.monsterHelper.getType(m.type)
+      value: m => getMonsterType(m.type)
     },
     {
       key: 'alignment',
       label: 'Alignment',
       width: '14%',
-      value: m => this.monsterHelper.translateAlignment(m.alignment)
+      value: m => translateAlignment(m.alignment)
     },
     {
       key: 'source',
@@ -224,7 +225,7 @@ export class EncounterBuilderComponent implements OnInit {
   });
 
   readonly encounterXp = computed(() =>
-    this.currEncounter().reduce((total, m) => total + this.monsterHelper.getXpByCr(m.monster.cr) * m.number, 0)
+    this.currEncounter().reduce((total, m) => total + getXpByCr(m.monster.cr) * m.number, 0)
   );
 
   readonly adjustedXp = computed(() => {
@@ -318,7 +319,7 @@ export class EncounterBuilderComponent implements OnInit {
     const header = `${title} (${mode} DMG) — ${size}× Level ${level}`;
     const lines = this.currEncounter().map(
       e =>
-        `- ${e.number}× ${e.monster.name} (CR ${e.monster.cr}, ${this.monsterHelper.getXpByCr(e.monster.cr).toLocaleString('en-US')} XP)`
+        `- ${e.number}× ${e.monster.name} (CR ${e.monster.cr}, ${getXpByCr(e.monster.cr).toLocaleString('en-US')} XP)`
     );
     const totalXp = this.encounterXp();
     const adjXp = this.adjustedXp();
@@ -493,7 +494,7 @@ export class EncounterBuilderComponent implements OnInit {
     if (!cr || cr === 'N/A') {
       return 'trivial';
     }
-    const monsterXp = this.monsterHelper.getXpByCr(cr);
+    const monsterXp = getXpByCr(cr);
     if (!monsterXp) {
       return 'trivial';
     }
