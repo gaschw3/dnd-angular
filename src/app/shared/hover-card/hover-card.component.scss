@@ -1,0 +1,18 @@
+// the card's contents are really other components
+// in-card changes are in styles.scss under .hover-card
+.hover-card {
+  position: fixed;
+  z-index: 1050;
+  overflow-y: auto;
+  border-radius: 0.5rem;
+  border: 1px solid var(--theme-input-border, rgba(127, 127, 127, 0.4));
+  background-color: var(--theme-card-color);
+  color: var(--theme-text-color);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+  overscroll-behavior: contain;
+}
+
+.hover-card-loading {
+  padding: 0.75rem 1rem;
+  opacity: 0.8;
+}

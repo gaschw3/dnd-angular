@@ -1,4 +1,5 @@
 import { slugify } from './slug';
+import { RollCheck, RollKind, encodeRollSpec, isD20Roll, parseRoll } from 'src/app/shared/dice/dice';
 
 // tags that become route links
 export const ROUTED_TAGS: Readonly<Record<string, string>> = {
@@ -24,6 +25,9 @@ const FORMATTED_TAGS = new Set([
   'actResponse',
   'dc',
   'recharge',
+  'damage',
+  'dice',
+  'chance',
   'atk',
   'atkr',
   'b',
@@ -40,7 +44,7 @@ const ATTACK_TYPES: Readonly<Record<string, string>> = {
   rs: 'Ranged Spell'
 };
 
-// any tag that isn't routed or formatted renders as its label (e.g. {@condition Prone}, {@damage 2d6})
+// any tag that isn't routed or formatted renders as its label (e.g. {@condition Prone}, {@skill Stealth})
 export function isRenderedTag(tag: string): boolean {
   return tag in ROUTED_TAGS || FORMATTED_TAGS.has(tag);
 }
@@ -89,8 +93,21 @@ function renderTag(tag: string, rawBody: string): string {
   const label = displayText || body;
 
   switch (tag) {
-    case 'hit':
-      return `+${label}`;
+    case 'hit': {
+      const bonus = Number(body.replace(/^\+/, ''));
+      if (!Number.isFinite(bonus)) {
+        return `+${label}`;
+      }
+      const signed = bonus < 0 ? String(bonus) : `+${bonus}`;
+      return rollButton('attack', `1d20${signed}`, displayText || signed);
+    }
+    case 'damage':
+    case 'dice':
+      return rollButton(tag, body, label);
+    case 'chance': {
+      const percent = Number(body);
+      return rollButton('chance', '1d100', displayText || `${body} percent`, Number.isFinite(percent) ? { atMost: percent } : undefined);
+    }
     case 'actSave':
       return `<em>${body} Saving Throw:</em>`;
     case 'actSaveFail':
@@ -103,8 +120,10 @@ function renderTag(tag: string, rawBody: string): string {
       return '<em>Response: </em>';
     case 'dc':
       return `DC ${body}`;
-    case 'recharge':
-      return body ? `(Recharge ${body}–6)` : '(Recharge 6)';
+    case 'recharge': {
+      const min = Number(body) || 6;
+      return rollButton('recharge', '1d6', body ? `(Recharge ${body}–6)` : '(Recharge 6)', { atLeast: min });
+    }
     case 'atk':
     case 'atkr': {
       const kinds = body.split(',').map(code => ATTACK_TYPES[code.trim()] ?? code.trim());
@@ -125,4 +144,31 @@ function renderTag(tag: string, rawBody: string): string {
   const routePath = queryText ? `${basePath}?${queryText}` : basePath;
 
   return `<a class="internal-link" href=".${routePath}">${label}</a>`;
+}
+
+const ROLL_HINTS: Readonly<Record<RollKind, string>> = {
+  attack: 'Shift: advantage, Alt: disadvantage',
+  damage: 'Shift: critical hit',
+  dice: '',
+  recharge: '',
+  chance: ''
+};
+
+// An inline roll the dice tray picks up; plain text if the formula can't be rolled.
+// Only markup Angular's sanitizer keeps: a span acting as a button, with the kind in its
+// class and the roll in its value attribute (see encodeRollSpec).
+function rollButton(kind: RollKind, formula: string, label: string, check?: RollCheck): string {
+  const parsed = parseRoll(formula);
+  if (!parsed) {
+    return label;
+  }
+  // a plain {@dice d20} gets advantage too
+  const hint = kind === 'dice' && isD20Roll(parsed) ? ROLL_HINTS.attack : ROLL_HINTS[kind];
+  const title = `Roll ${formula}${hint ? ` (${hint})` : ''}`;
+  const value = encodeRollSpec(formula, check);
+  return `<span class="dice-roll dice-roll-${kind}" role="button" tabindex="0" title="${escapeAttr(title)}" value="${escapeAttr(value)}">${label}</span>`;
+}
+
+function escapeAttr(value: string): string {
+  return value.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 }

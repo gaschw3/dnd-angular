@@ -1,0 +1,38 @@
+@if (card(); as c) {
+  <aside
+    class="hover-card"
+    aria-label="Preview"
+    [style.top.px]="c.top"
+    [style.bottom.px]="c.bottom"
+    [style.left.px]="c.left"
+    [style.width.px]="c.width"
+    [style.max-height.px]="c.maxHeight"
+    (mouseenter)="cancelHide()"
+    (mouseleave)="scheduleHide()"
+  >
+    @if (c.content; as content) {
+      <!-- the detail components load on first use, keeping them out of the main bundle -->
+      @defer (on immediate) {
+        @if (content.spell; as spell) {
+          <app-spell [spell]="spell" />
+        } @else if (content.monster; as monster) {
+          <app-monster [monster]="monster" />
+        } @else if (content.item; as item) {
+          <app-item [item]="item" />
+        } @else if (content.feat; as feat) {
+          <app-feat [feat]="feat" />
+        } @else if (content.background; as background) {
+          <app-background [background]="background" />
+        } @else if (content.ancestry; as ancestry) {
+          <app-ancestry [ancestry]="ancestry" />
+        } @else if (content.feature; as feature) {
+          <app-feature [feature]="feature" />
+        }
+      } @placeholder {
+        <div class="hover-card-loading">Loading…</div>
+      }
+    } @else {
+      <div class="hover-card-loading">Loading…</div>
+    }
+  </aside>
+}

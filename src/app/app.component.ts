@@ -1,16 +1,17 @@
 import { Component, HostListener, Injector, afterNextRender, inject, signal, viewChild } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ViewportScroller } from '@angular/common';
-import { FormsModule } from '@angular/forms';
 import { NavigationEnd, Router, RouterModule } from '@angular/router';
 import { filter } from 'rxjs/operators';
-import { FaIconComponent } from '@fortawesome/angular-fontawesome';
+import { IconComponent } from 'src/app/shared/icon/icon.component';
 import { faGear, faSearch, faThumbtack } from '@fortawesome/free-solid-svg-icons';
 import { faSuperpowers } from '@fortawesome/free-brands-svg-icons';
 
 import { ParticlesComponent } from './controllers/particles/particles.component';
 import { BookmarksTrayComponent } from './shared/bookmarks-tray/bookmarks-tray.component';
+import { DiceTrayComponent } from './shared/dice/dice-tray.component';
 import { readString, writeString } from './shared/helpers/storage';
+import { HoverCardComponent } from './shared/hover-card/hover-card.component';
 import { QuickSearchComponent } from './shared/quick-search/quick-search.component';
 import { ScrollTopComponent } from './shared/scroll-top/scroll-top.component';
 import { BookmarksService } from './shared/services/bookmarks.service';
@@ -20,20 +21,21 @@ declare const gtag: ((command: 'event', name: 'page_view', params: { page_path: 
 
 const THEME_KEY = 'theme';
 const PARTICLES_KEY = 'particles';
-const DEFAULT_THEME = 'forest';
+const DEFAULT_THEME = 'dark';
 
 // keeps anchor targets clear of the sticky navbar
 const SCROLL_OFFSET_PX = 80;
 
 @Component({
   imports: [
-    FormsModule,
     RouterModule,
-    FaIconComponent,
+    IconComponent,
     ParticlesComponent,
     ScrollTopComponent,
     QuickSearchComponent,
-    BookmarksTrayComponent
+    BookmarksTrayComponent,
+    DiceTrayComponent,
+    HoverCardComponent
   ],
   selector: 'app-root',
   templateUrl: './app.component.html',

@@ -1,0 +1,67 @@
+<span class="visually-hidden" aria-live="polite">{{ announcement() }}</span>
+
+@if (latest(); as roll) {
+  @if (!dismissed()) {
+    <section class="dice-tray" aria-label="Dice roller">
+      <header class="dice-tray-head">
+        <fa-icon [icon]="faDiceD20" aria-hidden="true" class="dice-tray-icon" />
+        <span class="dice-tray-title" [title]="titleOf(roll)">{{ titleOf(roll) }}</span>
+        <button type="button" class="dice-tray-icon-btn" aria-label="Close dice roller" (click)="dismiss()">
+          <fa-icon [icon]="faXmark" aria-hidden="true" />
+        </button>
+      </header>
+
+      <div class="dice-tray-result">
+        <span
+          class="dice-tray-total"
+          [class.dice-tray-good]="roll.natural === 20 || roll.success === true"
+          [class.dice-tray-bad]="roll.natural === 1 || roll.success === false"
+        >{{ roll.total }}</span>
+        @if (outcomeOf(roll)) {
+          <span class="dice-tray-outcome">{{ outcomeOf(roll) }}</span>
+        }
+      </div>
+
+      <div class="dice-tray-breakdown">
+        <span class="dice-tray-formula">{{ roll.formula }}</span>
+        @if (modeLabel(roll)) {
+          <span class="dice-tray-mode">{{ modeLabel(roll) }}</span>
+        }
+        <span>
+          [@for (die of roll.dice; track $index) {<span
+              class="dice-tray-die"
+              [class.dice-tray-die-dropped]="die.dropped"
+              [class.dice-tray-die-max]="!die.dropped && die.value === die.sides"
+            >{{ die.sign < 0 ? '−' : '' }}{{ die.value }}</span>@if (!$last) {<span>, </span>}}]
+          {{ extrasText(roll) }}
+        </span>
+      </div>
+      @if (roll.unrolled.length) {
+        <div class="dice-tray-note">Not included: {{ roll.unrolled.join(' ') }}</div>
+      }
+
+      <div class="dice-tray-actions">
+        <button type="button" class="btn btn-sm btn-primary" (click)="reroll(roll)">
+          <fa-icon [icon]="faRotateRight" aria-hidden="true" /> Roll again
+        </button>
+        @if (history().length > 1) {
+          <button type="button" class="btn btn-sm btn-outline-secondary" [attr.aria-expanded]="showHistory()" (click)="toggleHistory()">
+            <fa-icon [icon]="faClockRotateLeft" aria-hidden="true" /> History
+          </button>
+        }
+        <button type="button" class="btn btn-sm btn-outline-secondary ms-auto" (click)="clear()">Clear</button>
+      </div>
+
+      @if (showHistory() && history().length > 1) {
+        <ol class="dice-tray-history">
+          @for (past of history().slice(1); track past.id) {
+            <li>
+              <span class="dice-tray-history-title" [title]="titleOf(past)">{{ titleOf(past) }}</span>
+              <span class="dice-tray-history-total">{{ past.total }}</span>
+            </li>
+          }
+        </ol>
+      }
+    </section>
+  }
+}

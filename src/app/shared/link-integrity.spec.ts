@@ -96,11 +96,8 @@ function findBrokenLinks(): string[] {
 const TEXT_ONLY_TAGS = new Set([
   'action',
   'book',
-  'chance',
   'classFeature',
   'condition',
-  'damage',
-  'dice',
   'disease',
   'filter',
   'hitYourSpellAttack',

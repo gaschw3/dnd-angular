@@ -40,9 +40,34 @@ describe('transformLinks', () => {
   it('render non-routed tags as plain text or formatted labels', () => {
     expect(transformLinks('{@condition prone}')).toBe('prone');
     expect(transformLinks('{@rule Bonus Action}')).toBe('Bonus Action');
-    expect(transformLinks('{@damage 2d6|two dice}')).toBe('two dice');
-    expect(transformLinks('{@recharge 5}')).toBe('(Recharge 5–6)');
-    expect(transformLinks('{@recharge}')).toBe('(Recharge 6)');
+  });
+
+  it('render dice tags as roll spans', () => {
+    expect(transformLinks('{@damage 2d6}')).toBe(
+      '<span class="dice-roll dice-roll-damage" role="button" tabindex="0" title="Roll 2d6 (Shift: critical hit)" value="2d6">2d6</span>'
+    );
+    expect(transformLinks('{@damage 2d6|two dice}')).toContain('value="2d6">two dice</span>');
+    expect(transformLinks('{@dice 1d4 × 10}')).toContain('value="1d4 × 10"');
+    expect(transformLinks('{@dice d20}')).toContain('Shift: advantage');
+  });
+
+  it('render {@hit} as a d20 attack roll', () => {
+    expect(transformLinks('{@hit 5}')).toContain('class="dice-roll dice-roll-attack"');
+    expect(transformLinks('{@hit 5}')).toContain('value="1d20+5">+5</span>');
+    expect(transformLinks('{@hit +13}')).toContain('>+13</span>');
+    expect(transformLinks('{@hit -1}')).toContain('value="1d20-1"');
+  });
+
+  it('render recharge and chance as checks', () => {
+    expect(transformLinks('{@recharge 5}')).toContain('class="dice-roll dice-roll-recharge"');
+    expect(transformLinks('{@recharge 5}')).toContain('value="1d6|>=5">(Recharge 5–6)</span>');
+    expect(transformLinks('{@recharge}')).toContain('value="1d6|>=6">(Recharge 6)</span>');
+    expect(transformLinks('{@chance 25}')).toContain('value="1d100|&lt;=25">25 percent</span>'); // '<' escaped in the attribute
+    expect(transformLinks('{@chance 50|even odds}')).toContain('>even odds</span>');
+  });
+
+  it('fall back to text when a dice formula cannot be rolled', () => {
+    expect(transformLinks('{@dice summonSpellLevel}')).toBe('summonSpellLevel');
   });
 
   it('render unrecognised tags as text instead of a dead link', () => {
@@ -52,8 +77,8 @@ describe('transformLinks', () => {
   });
 
   it('replace {@h} with Hit text', () => {
-    const input = 'This deals {@h} {@hit 5}';
-    const expected = 'This deals <em>Hit: </em> +5';
+    const input = 'This deals {@h} damage';
+    const expected = 'This deals <em>Hit: </em> damage';
     expect(transformLinks(input)).toBe(expected);
   });
 

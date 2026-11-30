@@ -1,76 +1,130 @@
-import { Component, DestroyRef, computed, inject } from '@angular/core';
-import { RouterModule } from '@angular/router';
-import { FaIconComponent } from '@fortawesome/angular-fontawesome';
+import { Component, DestroyRef, computed, effect, inject } from '@angular/core';
+import { toObservable, toSignal } from '@angular/core/rxjs-interop';
+import { Router, RouterModule } from '@angular/router';
+import { catchError, of, switchMap } from 'rxjs';
+import { IconComponent } from 'src/app/shared/icon/icon.component';
 import { faWandSparkles } from '@fortawesome/free-solid-svg-icons';
 
 import { ArchetypesComponent } from './archetypes/archetypes.component';
 import { ClassComponent } from './class/class.component';
 import { LevelTableComponent } from './level-table/level-table.component';
-import { DndClass } from 'src/app/models/dnd-class';
 import { DetailHeaderComponent } from 'src/app/shared/detail-header/detail-header.component';
 import { EntryRendererComponent } from 'src/app/shared/entry-renderer/entry-renderer.component';
 import { sourceColorClass } from 'src/app/shared/helpers/format.utils';
-import { createListDetail, pageTitle } from 'src/app/shared/list-page/list-detail';
-import { createQueryFilters, listParam } from 'src/app/shared/list-page/query-filters';
-import { DndDataService } from 'src/app/shared/services/dnd-data.service';
+import { whenIdle } from 'src/app/shared/helpers/idle';
+import { createListDetail, pageTitle, showServerError } from 'src/app/shared/list-page/list-detail';
+import { createQueryFilters, flagParam, listParam } from 'src/app/shared/list-page/query-filters';
+import { ClassSummary, DndDataService } from 'src/app/shared/services/dnd-data.service';
 import { ReferenceTableColumn, ReferenceTableComponent } from 'src/app/shared/reference-table/reference-table.component';
 
 @Component({
-  imports: [RouterModule, FaIconComponent, ReferenceTableComponent, DetailHeaderComponent, EntryRendererComponent, ArchetypesComponent, LevelTableComponent, ClassComponent],
+  imports: [RouterModule, IconComponent, ReferenceTableComponent, DetailHeaderComponent, EntryRendererComponent, ArchetypesComponent, LevelTableComponent, ClassComponent],
   selector: 'app-classes',
-  templateUrl: './classes.component.html'
+  templateUrl: './classes.component.html',
+  styleUrls: ['./classes.component.scss']
 })
 export class ClassesComponent {
   readonly faWandSparkles = faWandSparkles;
 
+  private readonly data = inject(DndDataService);
+  private readonly router = inject(Router);
+
+  // the list only needs the index; the full class file loads once one is picked
   readonly classes = createListDetail({
-    data: inject(DndDataService).getClasses(),
+    data: this.data.getClassIndex(),
     param: 'className',
     listTitle: pageTitle('Classes'),
     basePath: '/classes'
   });
 
-  // ?subclass=Thief,Assassin
-  private readonly query = createQueryFilters({ subclass: listParam() });
+  // the previous class stays up while the next one loads, so the page doesn't flash
+  readonly selectedClass = toSignal(
+    toObservable(computed(() => this.classes.selected()?.id)).pipe(
+      switchMap(id =>
+        id
+          ? this.data.getClass(id).pipe(
+              catchError(() => {
+                showServerError(this.router);
+                return of(undefined);
+              })
+            )
+          : of(undefined)
+      )
+    ),
+    { initialValue: undefined }
+  );
+
+  // a new class is picked but the old one is still showing
+  readonly classLoading = computed(() => {
+    const picked = this.classes.selected();
+    const shown = this.selectedClass();
+    return !!picked && !!shown && picked.id !== shown.id;
+  });
+
+  // the list and whichever class is picked are on screen
+  private readonly settled = computed(
+    () => this.classes.all().length > 0 && this.classes.selected()?.id === this.selectedClass()?.id
+  );
+
+  // ?subclass=Thief,Assassin&subclassOnly=1
+  private readonly query = createQueryFilters({ subclass: listParam(), subclassOnly: flagParam() });
 
   // only subclasses that belong to the selected class
   readonly selectedArchetypes = computed(() => {
-    const valid = new Set(this.classes.selected()?.subclass.map(subclass => subclass.shortName));
+    const valid = new Set(this.selectedClass()?.subclass.map(subclass => subclass.shortName));
     return this.query.values.subclass().filter(shortName => valid.has(shortName));
   });
 
-  readonly columns: ReferenceTableColumn<DndClass>[] = [
+  // hides class features that aren't subclass placeholders; only means something with a subclass picked
+  readonly subclassOnly = computed(() => this.query.values.subclassOnly() && this.selectedArchetypes().length > 0);
+
+  readonly columns: ReferenceTableColumn<ClassSummary>[] = [
     {
       key: 'name',
       label: 'Name',
       sortable: false,
-      value: dndClass => dndClass.name
+      value: entry => entry.name
     },
     {
       key: 'source',
       label: 'Src',
       align: 'right',
       sortable: false,
-      value: dndClass => dndClass.source || '',
-      cellClass: dndClass => sourceColorClass(dndClass.source)
+      value: entry => entry.source || '',
+      cellClass: entry => sourceColorClass(entry.source)
     }
   ];
 
-  readonly rowKey = (cls: DndClass) => cls.id;
+  readonly rowKey = (entry: ClassSummary) => entry.id;
 
   private shakeTimer?: ReturnType<typeof setTimeout>;
 
   constructor() {
-    inject(DestroyRef).onDestroy(() => clearTimeout(this.shakeTimer));
+    const destroyRef = inject(DestroyRef);
+    destroyRef.onDestroy(() => clearTimeout(this.shakeTimer));
+
+    // once the page loads, load the other jsons during idle time so switching doesn't cause a content flash
+    const prefetch = effect(() => {
+      if (!this.settled()) {
+        return;
+      }
+      prefetch.destroy();
+      const cancel = whenIdle(() => this.data.getClasses().subscribe({ error: () => undefined }));
+      destroyRef.onDestroy(cancel);
+    });
   }
 
-  selectClass(clicked: DndClass): void {
+  selectClass(clicked: ClassSummary): void {
     // a new class starts with no subclasses picked
-    this.classes.select(clicked, undefined, { queryParams: { subclass: null }, queryParamsHandling: 'merge' });
+    this.classes.select(clicked, undefined, { queryParams: { subclass: null, subclassOnly: null }, queryParamsHandling: 'merge' });
   }
 
   onArchetypesChange(next: string[]): void {
     this.query.set('subclass', next);
+  }
+
+  onSubclassOnlyChange(next: boolean): void {
+    this.query.set('subclassOnly', next);
   }
 
   // nudges the feature the level table / outline just jumped to

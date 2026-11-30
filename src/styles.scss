@@ -172,6 +172,42 @@ div:has(.entry-title p:only-child) {
   padding-bottom: 0.25rem !important;
 }
 
+// inline roll buttons from {@dice}, {@damage}, {@hit}, {@recharge} and {@chance} (see linkmaker.ts)
+.dice-roll {
+  padding: 0 0.15em;
+  border-bottom: 1px dashed currentColor;
+  border-radius: 0.2em;
+  cursor: pointer;
+
+  &:hover {
+    background: var(--theme-table-hover, rgba(127, 127, 127, 0.2));
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--theme-primary);
+    outline-offset: 1px;
+  }
+}
+
+// detail components shown inside a link preview (HoverCardComponent)
+.hover-card {
+  .pb-4 {
+    margin: 0 !important;
+    padding-bottom: 0 !important;
+  }
+
+  .card {
+    margin: 0;
+    border: 0;
+    box-shadow: none;
+    background: transparent;
+  }
+
+  .detail-header-title {
+    font-size: 1.7rem;
+  }
+}
+
 /* Labels for Leaflet map */
 .continent-label,
 .country-label,

@@ -1,0 +1,126 @@
+.dice-tray {
+  position: fixed;
+  left: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 1030;
+  width: 19rem;
+  max-width: calc(100vw - 2.5rem);
+  padding: 0.75rem;
+  border-radius: 0.5rem;
+  border: 1px solid var(--theme-input-border, rgba(127, 127, 127, 0.4));
+  background-color: var(--theme-card-color);
+  color: var(--theme-text-color);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+}
+
+.dice-tray-head {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.dice-tray-icon {
+  color: var(--theme-primary);
+}
+
+.dice-tray-title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 600;
+}
+
+.dice-tray-icon-btn {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  padding: 0 0.25rem;
+}
+
+.dice-tray-result {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  margin: 0.25rem 0;
+}
+
+.dice-tray-total {
+  font-size: 2.25rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.dice-tray-good {
+  color: var(--bs-success, #3fb950);
+}
+
+.dice-tray-bad {
+  color: var(--bs-danger, #f85149);
+}
+
+.dice-tray-outcome {
+  font-weight: 600;
+}
+
+.dice-tray-breakdown,
+.dice-tray-note {
+  font-size: 0.85rem;
+  opacity: 0.85;
+}
+
+.dice-tray-formula {
+  font-weight: 600;
+  margin-right: 0.35rem;
+}
+
+.dice-tray-mode {
+  margin-right: 0.35rem;
+  padding: 0 0.35rem;
+  border-radius: 0.25rem;
+  background: var(--theme-table-hover, rgba(127, 127, 127, 0.2));
+}
+
+.dice-tray-die-dropped {
+  text-decoration: line-through;
+  opacity: 0.6;
+}
+
+.dice-tray-die-max {
+  font-weight: 700;
+}
+
+.dice-tray-actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.6rem;
+}
+
+.dice-tray-history {
+  list-style: none;
+  margin: 0.6rem 0 0;
+  padding: 0.5rem 0 0;
+  max-height: 10rem;
+  overflow-y: auto;
+  border-top: 1px solid var(--theme-input-border, rgba(127, 127, 127, 0.4));
+  font-size: 0.85rem;
+
+  li {
+    display: flex;
+    gap: 0.5rem;
+    padding: 0.1rem 0;
+  }
+}
+
+.dice-tray-history-title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dice-tray-history-total {
+  font-weight: 700;
+}

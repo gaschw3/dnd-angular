@@ -3,7 +3,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { UpperCasePipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { forkJoin } from 'rxjs';
-import { FaIconComponent } from '@fortawesome/angular-fontawesome';
+import { IconComponent } from 'src/app/shared/icon/icon.component';
 import { faCopy, faCheck, faMinus, faPlus, faRotateLeft } from '@fortawesome/free-solid-svg-icons';
 
 import { BackgroundComponent } from 'src/app/controllers/backgrounds/background/background.component';
@@ -75,7 +75,7 @@ const DEFAULT_STATS: AbilityStat[] = [
 ];
 
 @Component({
-  imports: [UpperCasePipe, FormsModule, FaIconComponent, BackgroundComponent, FeatComponent],
+  imports: [UpperCasePipe, FormsModule, IconComponent, BackgroundComponent, FeatComponent],
   selector: 'app-character-builder',
   templateUrl: './character-builder.component.html',
   styleUrls: ['./character-builder.component.scss']

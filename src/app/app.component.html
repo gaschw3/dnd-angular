@@ -100,7 +100,7 @@
               <form class="form-sm m-3">
                 <div class="mb-3">
                   <label for="theme-select"><fa-icon [icon]="faSuperpowers" animation="spin" aria-hidden="true" /> Destination</label>
-                  <select class="form-select form-select-sm mt-1" id="theme-select" [ngModel]="theme()" (ngModelChange)="setTheme($event)" name="theme">
+                  <select class="form-select form-select-sm mt-1" id="theme-select" #themeSelect [value]="theme()" (change)="setTheme(themeSelect.value)" name="theme">
                     <option value="dark">Material Realm</option>
                     <option value="greek">Arkhos</option>
                     <option value="ice">Seven Cities</option>
@@ -113,7 +113,7 @@
                 @if (theme() !== 'dark') {
                   <div class="mb-3">
                     <div class="form-check form-switch">
-                      <input type="checkbox" class="form-check-input" [ngModel]="particles()" (ngModelChange)="setParticles($event)" id="particles" name="particles">
+                      <input type="checkbox" class="form-check-input" #particlesToggle [checked]="particles()" (change)="setParticles(particlesToggle.checked)" id="particles" name="particles">
                       <label class="form-check-label" for="particles">Use Occultum<sup><a class="text--op" routerLink="/items/occultum-op" (click)="closeMenus()">?</a></sup></label>
                     </div>
                   </div>
@@ -130,5 +130,7 @@
   </main>
   <app-quick-search></app-quick-search>
   <app-bookmarks-tray></app-bookmarks-tray>
+  <app-hover-card></app-hover-card>
+  <app-dice-tray></app-dice-tray>
   <app-scroll-top></app-scroll-top>
 </div></div>
