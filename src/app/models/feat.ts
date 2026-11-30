@@ -1,6 +1,29 @@
-import { HelperService } from "../shared/helpers/helper.service";
+import { slugify } from '../shared/helpers/slug';
 import { buildSearchText, extractEntryText, toPlainSearchText } from "../shared/helpers/format.utils";
 import { ChangeType, normalizeChangeType } from "../shared/change-badge/change-badge.component";
+import { Entry } from './entry';
+
+type AbilityKey = 'str' | 'dex' | 'con' | 'int' | 'wis' | 'cha';
+
+// A feat or epic boon as stored in 2026/feats.json OR epic-boons.json.
+export interface RawFeat {
+  name: string;
+  source: string;
+  category?: string;
+  entries?: Entry[];
+  change?: string;
+  changeNote?: string;
+  ability?: (Partial<Record<AbilityKey, number>> & { choose?: { from: string[]; amount?: number } })[];
+  prerequisite?: {
+    level?: number;
+    spellcasting?: boolean;
+    race?: { name: string }[];
+    class?: string | { name?: string } | (string | { name?: string })[];
+    ability?: Partial<Record<AbilityKey, number>>[];
+    feat?: string[];
+    feature?: string[];
+  }[];
+}
 
 const ABILITY_KEYS = new Set(['str', 'dex', 'con', 'int', 'wis', 'cha']);
 
@@ -11,45 +34,47 @@ export class Feat {
   category:      string;
   asi?:          string;
   asiAbilities:  string[] = [];
-  text:          any[];
+  text:          Entry[];
   prerequisite?: string;
   change?:       ChangeType;
   changeNote?:   string;
   searchText:    string;
 
-  constructor(feat: any) {
+  constructor(feat: RawFeat) {
     this.name = feat.name;
-    this.id = HelperService.createIdFromName(feat.name);
+    this.id = slugify(feat.name);
     this.category = feat.category ? feat.category : 'G';
     this.source = feat.source;
-    this.text = feat.entries;
+    this.text = feat.entries ?? [];
     this.change = normalizeChangeType(feat.change);
     this.changeNote = feat.changeNote;
 
-    if (feat.ability) {
-      if (feat.ability[0].choose) {
-        const from: string[] = Array.isArray(feat.ability[0].choose.from)
-          ? feat.ability[0].choose.from.map((a: string) => String(a).toLowerCase())
+    const ability = feat.ability?.[0];
+    if (ability) {
+      const choose = ability.choose;
+      if (choose) {
+        const from: string[] = Array.isArray(choose.from)
+          ? choose.from.map(a => String(a).toLowerCase())
           : [];
         if (from.length == 6) {
           this.asiAbilities = ['any'];
-          if (feat.ability[0].choose.amount == 2)
+          if (choose.amount == 2)
             this.asi = `Any +1, Any +1`;
           else 
             this.asi = `Any +1`;
         } else {
           this.asiAbilities = from.filter(a => ABILITY_KEYS.has(a));
-          this.asi = `${feat.ability[0].choose.from.join("/").replace(/, ([^,]*)$/, ' or $1')} +${feat.ability[0].choose.amount ?? 1}`;
+          this.asi = `${choose.from.join("/").replace(/, ([^,]*)$/, ' or $1')} +${choose.amount ?? 1}`;
         }
       } else {
-        const keys = Object.keys(feat.ability[0]).map(k => k.toLowerCase()).filter(k => ABILITY_KEYS.has(k));
+        const keys = Object.keys(ability).map(k => k.toLowerCase()).filter(k => ABILITY_KEYS.has(k));
         this.asiAbilities = keys;
-        this.asi = `${Object.keys(feat.ability[0])[0]} +${Object.values(feat.ability[0])[0]}`;
+        this.asi = `${Object.keys(ability)[0]} +${Object.values(ability)[0]}`;
       }
     }
 
-    if (feat.prerequisite) {
-      const jsonPrereq = feat.prerequisite[0];
+    const jsonPrereq = feat.prerequisite?.[0];
+    if (jsonPrereq) {
       const prereqArr = [];
       if (jsonPrereq.level) {
         prereqArr.push(`${getOrdinal(jsonPrereq.level)} level`);
@@ -68,7 +93,7 @@ export class Feat {
       if (jsonPrereq.class) {
         const rawClasses = Array.isArray(jsonPrereq.class) ? jsonPrereq.class : [jsonPrereq.class];
         const classArr = rawClasses
-          .map((clazz: any) => (typeof clazz === 'string' ? clazz.trim() : clazz?.name?.trim()))
+          .map(clazz => (typeof clazz === 'string' ? clazz.trim() : clazz?.name?.trim()))
           .filter((name: string | undefined): name is string => Boolean(name))
           .map((name: string) => `{@class ${capitalize(name)}}`);
         //kind of yucky regex, but basically parse into a comma-seperated list in this format: 'x', 'x or y', 'x, y, or z', etc.

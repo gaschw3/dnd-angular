@@ -1,31 +1,39 @@
-import { slugifyName } from '../pipes/id-to-name.pipe';
+import { slugify } from '../shared/helpers/slug';
 import { buildSearchText, extractEntryText } from '../shared/helpers/format.utils';
 import { ChangeType, normalizeChangeType } from '../shared/change-badge/change-badge.component';
 import { typeTable } from '../shared/itemTypes';
+import { Entry } from './entry';
 
 export type ItemCategory = 'magic' | 'weapons' | 'armor' | 'normal' | 'treasure';
 
-export interface Item {
+// shape of 2024/items.json
+export interface RawItem {
   name: string;
-  id: string;
-  type: string;
-  entries: any;
+  id?: string;
+  type?: string;
+  entries?: Entry[];
   source: string;
-  value: number;
-  weight: number;
-  reqAttune: string;
-  dmg1: string;
-  dmgType: string;
-  dmg2: string;
-  ac: string;
-  rarity: string;
+  value?: number;
+  weight?: number;
+  reqAttune?: boolean | string;
+  dmg1?: string;
+  dmgType?: string;
+  dmg2?: string;
+  ac?: string | number;
+  rarity?: string;
   wondrous?: boolean;
   weaponCategory?: string;
   baseItem?: string;
   property?: string[];
   range?: string;
-  change?: ChangeType;
+  change?: string;
   changeNote?: string;
+}
+
+export interface Item extends Omit<RawItem, 'change'> {
+  id: string;
+  rarity: string;
+  change?: ChangeType;
 
   // Normalized display fields populated by normalizeItem()
   plainName: string;
@@ -63,7 +71,7 @@ const ITEM_PROPS: Record<string, string> = {
   V: 'versatile'
 };
 
-export function normalizeItem(raw: any): Item {
+export function normalizeItem(raw: RawItem): Item {
   const plainName = String(raw.name || '').replace(/<[^>]+>/g, '').trim();
   const rarity = String(raw.rarity || 'none').toLowerCase().trim() || 'none';
   const typeLabel = formatItemType(raw);
@@ -75,7 +83,7 @@ export function normalizeItem(raw: any): Item {
 
   return {
     ...raw,
-    id: raw.id || slugifyName(String(raw.name || '')),
+    id: raw.id || slugify(raw.name),
     change: normalizeChangeType(raw.change),
     changeNote: raw.changeNote,
     plainName,
@@ -120,7 +128,7 @@ function classifyItemCategory(type: string | undefined, rarity: string): ItemCat
   return 'normal';
 }
 
-function formatItemType(item: any): string {
+function formatItemType(item: RawItem): string {
   let info = '';
   if (item.wondrous && item.type) {
     info += 'Wondrous item, ';
@@ -156,7 +164,7 @@ function formatItemType(item: any): string {
       break;
     }
     default: {
-      info += typeTable[item.type] || '';
+      info += (item.type && typeTable[item.type]) || '';
       break;
     }
   }
@@ -164,7 +172,7 @@ function formatItemType(item: any): string {
   return info ? info.charAt(0).toUpperCase() + info.slice(1) : '';
 }
 
-function formatItemRarity(rarity: string, reqAttune: any): string {
+function formatItemRarity(rarity: string, reqAttune: RawItem['reqAttune']): string {
   let text = rarity && rarity !== 'none' ? rarity : '';
   if (reqAttune) {
     if (reqAttune === true || reqAttune === 'true') {
@@ -176,14 +184,14 @@ function formatItemRarity(rarity: string, reqAttune: any): string {
   return text.trim();
 }
 
-function formatItemDamage(item: any): string {
+function formatItemDamage(item: RawItem): string {
   if (!item.dmg1) {
     return '';
   }
-  let dmgString = `${item.dmg1} ${DAMAGE_TYPE[item.dmgType] || item.dmgType || ''}`.trim();
+  let dmgString = `${item.dmg1} ${(item.dmgType && DAMAGE_TYPE[item.dmgType]) || item.dmgType || ''}`.trim();
   if (Array.isArray(item.property) && item.property.length) {
     const properties: string[] = item.property
-      .map((element: string) => {
+      .map(element => {
         switch (element) {
           case 'A':
             return `ammunition (${item.range})`;

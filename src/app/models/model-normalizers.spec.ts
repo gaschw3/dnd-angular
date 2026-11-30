@@ -1,17 +1,20 @@
 import { describe, it, expect } from 'vitest';
 
-import { normalizeMonster } from './monster';
-import { normalizeItem } from './item';
+import { RawMonster, normalizeMonster } from './monster';
+import { RawItem, normalizeItem } from './item';
 import { hasKnownFeatureType, normalizeOtherFeature } from './otherFeature';
 import { Spell } from './spell';
-import { DndClass } from './dnd-class';
+import { DndClass, RawClassFile } from './dnd-class';
 import { Feat } from './feat';
 import { matchesPhrase } from '../shared/helpers/format.utils';
-import { mergeBrewSubclasses } from '../shared/services/dnd-data.service';
+import { BrewSubclassesFile, mergeBrewSubclasses } from '../shared/services/dnd-data.service';
+
+// fixtures only fill in the fields under test
+const fixture = <T>(value: unknown): T => value as T;
 
 describe('Model normalizers', () => {
   it('normalizes Monster array sizes, structured resistances, AC, and HP', () => {
-    const monster = normalizeMonster({
+    const monster = normalizeMonster(fixture<RawMonster>({
       name: 'Aartuk Elder',
       source: 'BAM',
       size: ['L'],
@@ -28,7 +31,7 @@ describe('Model normalizers', () => {
         { name: 'Breath Weapon {@recharge 5}', entries: ['{@atk mw} {@hit 6} to hit, {@h} {@damage 2d6} cold damage.'] }
       ],
       legendary: []
-    });
+    }));
 
     expect(monster.id).toBe('aartuk-elder');
     expect(monster.size).toBe('L');
@@ -62,7 +65,7 @@ describe('Model normalizers', () => {
     expect(occultum.category).toBe('treasure');
     expect(occultum.valueFormatted).toBe('1,000 gp');
 
-    const longsword = normalizeItem({
+    const longsword = normalizeItem(fixture<RawItem>({
       name: 'Longsword',
       type: 'M',
       weaponCategory: 'martial',
@@ -73,14 +76,14 @@ describe('Model normalizers', () => {
       property: ['V'],
       value: 1500,
       entries: ['Can cast {@spells fly} once per day.']
-    });
+    }));
     expect(longsword.category).toBe('weapons');
     expect(longsword.damageText).toBe('1d8 slashing — versatile (1d10)');
     expect(longsword.searchText).toContain('versatile');
     expect(longsword.searchText).toContain('fly');
     expect(longsword.searchText).not.toContain('{@spells');
 
-    const shield = normalizeItem({ name: 'Shield', type: 'S', rarity: 'none', ac: '2' });
+    const shield = normalizeItem({ name: 'Shield', source: 'XPHB', type: 'S', rarity: 'none', ac: '2' });
     expect(shield.category).toBe('armor');
   });
 
@@ -141,7 +144,7 @@ describe('Model normalizers', () => {
   });
 
   it('extracts subclassTableGroups from both class-level and subclass-level definitions', () => {
-    const dndClass = new DndClass({
+    const dndClass = new DndClass(fixture<RawClassFile>({
       class: [
         {
           name: 'Fighter',
@@ -178,7 +181,7 @@ describe('Model normalizers', () => {
           ]
         }
       ]
-    });
+    }));
 
     expect(dndClass.subclassTableColumns).toEqual([
       {
@@ -288,9 +291,9 @@ describe('Model normalizers', () => {
       subclassFeature: [{ name: 'College of Spheres', className: 'Bard', subclassShortName: 'Spheres', level: 3, entries: ['Spheres intro'] }]
     };
 
-    const merged = mergeBrewSubclasses([baseBard, baseWizard], brew);
-    expect(merged[0].subclass.map((s: any) => s.shortName)).toEqual(['Lore', 'Spheres']);
-    expect(merged[0].subclassFeature.map((f: any) => f.subclassShortName)).toEqual(['Lore', 'Spheres']);
+    const merged = mergeBrewSubclasses(fixture<RawClassFile[]>([baseBard, baseWizard]), fixture<BrewSubclassesFile>(brew));
+    expect(merged[0].subclass?.map(s => s.shortName)).toEqual(['Lore', 'Spheres']);
+    expect(merged[0].subclassFeature?.map(f => f.subclassShortName)).toEqual(['Lore', 'Spheres']);
     expect(merged[1]).toBe(baseWizard);
     expect(baseBard.subclass.length).toBe(1);
 

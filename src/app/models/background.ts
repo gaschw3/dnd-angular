@@ -1,43 +1,44 @@
-import { HelperService } from "../shared/helpers/helper.service";
-import { ChangeType, normalizeChangeType } from "../shared/change-badge/change-badge.component";
+import { slugify } from '../shared/helpers/slug';
+import { ChangeType, normalizeChangeType } from '../shared/change-badge/change-badge.component';
+import { Entry } from './entry';
 
-export interface IBackground {
+// shape of 2026/backgrounds.json
+export interface RawBackground {
   name: string;
-  id: string;
   source: string;
-  image: string;
-  skill: string;
-  tool: string;
-  feat: string;
-  info: string;
-  entries: any[];
-  change?: ChangeType;
+  image?: string;
+  skill?: string;
+  tool?: string;
+  feat?: string;
+  info?: string;
+  entries?: Entry[];
+  change?: string;
   changeNote?: string;
 }
 
-export class Background implements IBackground {
+export class Background {
   name: string;
   id: string;
   source: string;
-  image: string;
-  skill: string;
-  tool: string;
-  feat: string;
-  info: string;
-  entries: any[];
+  image?: string;
+  skill?: string;
+  tool?: string;
+  feat?: string;
+  info?: string;
+  entries: Entry[];
   change?: ChangeType;
   changeNote?: string;
 
-  constructor (bgJson: any) {
+  constructor(bgJson: RawBackground) {
     this.name = bgJson.name;
-    this.id = HelperService.createIdFromName(bgJson.name);
+    this.id = slugify(bgJson.name);
     this.source = bgJson.source;
     this.image = bgJson.image;
     this.skill = bgJson.skill;
     this.tool = bgJson.tool;
     this.feat = bgJson.feat;
     this.info = bgJson.info;
-    this.entries = bgJson.entries;
+    this.entries = bgJson.entries ?? [];
     this.change = normalizeChangeType(bgJson.change);
     this.changeNote = bgJson.changeNote;
   }

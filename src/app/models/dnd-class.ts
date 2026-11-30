@@ -1,8 +1,69 @@
-import { Spell } from './spell';
 import { commonFeatures } from './consts';
-import { HelperService } from '../shared/helpers/helper.service';
+import { slugify } from '../shared/helpers/slug';
 import { toPlainSearchText } from '../shared/helpers/format.utils';
 import { ChangeType, normalizeChangeType } from '../shared/change-badge/change-badge.component';
+import { Entry } from './entry';
+
+// One class file from 2026/classes/...
+export interface RawClassFile {
+  class: RawClass[];
+  classFeature?: RawClassFeature[];
+  subclass?: Subclass[];
+  subclassFeature?: RawClassFeature[];
+}
+
+export interface RawClass {
+  name: string;
+  source: string;
+  hd?: { number: number; faces: number };
+  primaryAbility?: Record<string, boolean>[];
+  proficiency?: string[];
+  spellcastingAbility?: string;
+  casterProgression?: string;
+  cantripProgression?: number[];
+  startingProficiencies?: RawProficiencies;
+  startingEquipment?: { default?: string[]; entries?: string[]; goldAlternative?: string };
+  multiclassing?: { requirements?: Record<string, number>; proficienciesGained?: RawProficiencies };
+  classTableGroups?: ClassTableGroup[];
+  subclassTableGroups?: ClassTableGroup[];
+  subclassTitle?: string;
+  fluff?: ClassFluff[];
+}
+
+export interface RawClassFeature {
+  name: string;
+  source: string;
+  className: string;
+  classSource: string;
+  level: number;
+  entries: Entry[];
+  subclassShortName?: string;
+  subclassSource?: string;
+  header?: number;
+  cost?: string;
+  change?: string;
+  changeNote?: string;
+}
+
+export interface RawProficiencies {
+  armor?: string[];
+  weapons?: string[];
+  tools?: string[];
+  skills?: { any?: { count: number }; choose?: { count: number; from: string[] } }[];
+}
+
+export interface ClassTableGroup {
+  title?: string;
+  colLabels?: string[];
+  rows?: (string | number)[][];
+  rowsSpellProgression?: (string | number)[][];
+}
+
+export interface ClassFluff {
+  name?: string;
+  type?: string;
+  entries?: Entry[];
+}
 
 export interface SubclassTableColumn {
   subclassKey: string;
@@ -11,33 +72,10 @@ export interface SubclassTableColumn {
   rows: string[];
 }
 
-export interface IDndClass {
-  cantripProgression?: number[];
-  casterProgression?: string;
-  classFeatureList: any[];
-  levelTable: string[][];
-  classTableGroups: any[];
-  fluff: any[];
-  hd: string; // {face: 8, number: 1}
-  multiclassing: ClassMulticlass;
-  name: string;
-  saves: string; // ['wis', 'cha']
-  source: string;
-  spellcastingAbility?: string;
-  startingEquipment: string[];
-  startingGold: string;
-  startingProficiencies?: any;
-  subclassTitle: string;
-
-  classFeature: ClassFeature[];
-  subclass: Subclass[];
-  subclassFeature: ClassFeature[];
-}
-
 export class ClassFeature {
   className: string;
   classSource: string;
-  entries: any[];
+  entries: Entry[];
   level: number;
   name: string;
   id: string;
@@ -50,13 +88,13 @@ export class ClassFeature {
   change?: ChangeType;
   changeNote?: string;
 
-  constructor(feat: any) {
+  constructor(feat: RawClassFeature) {
     this.className = feat.className;
     this.classSource = feat.classSource;
     this.entries = feat.entries;
     this.level = feat.level;
     this.name = feat.name;
-    this.id = HelperService.createIdFromName(this.name);
+    this.id = slugify(this.name);
     this.source = feat.source;
 
     this.subclassShortName = feat.subclassShortName ? feat.subclassShortName : '';
@@ -71,14 +109,13 @@ export class ClassFeature {
 export type SubclassEdition = '2024' | '2014' | 'brew';
 
 export interface Subclass {
-  additionalSpells: Spell[];
+  additionalSpells?: unknown[];
   className: string;
   classSource: string;
   edition?: SubclassEdition;
   name: string;
   shortName: string;
-  subclassFeature: ClassFeature[];
-  subclassTableGroups: any[];
+  subclassTableGroups?: ClassTableGroup[];
   source: string;
 }
 
@@ -86,7 +123,7 @@ export class ClassMulticlass {
   requirements: string;
   proficiencies: Proficiencies;
 
-  constructor(mc: any) {
+  constructor(mc: NonNullable<RawClass['multiclassing']>) {
     const reqArr = [];
     if (mc.requirements) {
       for (const [key, value] of Object.entries(mc.requirements)) {
@@ -112,13 +149,14 @@ export class Proficiencies {
   weapons?: string;
   tools?: string;
 
-  constructor(prof: any, fallback: string) {
+  constructor(prof: RawProficiencies, fallback: string) {
     this.armor = prof.armor ? prof.armor.join(', ') : fallback;
-    if (prof.skills && prof.skills[0].any) {
-      this.skills = `Choose any ${prof.skills[0].any.count}`;
+    const skills = prof.skills?.[0];
+    if (skills?.any) {
+      this.skills = `Choose any ${skills.any.count}`;
     } else {
-      this.skills = prof.skills
-        ? `Choose ${prof.skills[0].choose.count} from ${prof.skills[0].choose.from.join(', ')}`
+      this.skills = skills?.choose
+        ? `Choose ${skills.choose.count} from ${skills.choose.from.join(', ')}`
         : fallback;
     }
     this.weapons = prof.weapons ? prof.weapons.join(', ') : fallback;
@@ -126,15 +164,14 @@ export class Proficiencies {
   }
 }
 
-export class DndClass implements IDndClass {
+export class DndClass {
   cantripProgression?: number[];
   casterProgression?: string;
-  classFeatureList: ClassFeature[];
   levelTable: string[][];
   subclassTableColumns: SubclassTableColumn[];
-  classTableGroups: any[];
-  subclassTableGroups: any[];
-  fluff: any;
+  classTableGroups: ClassTableGroup[];
+  subclassTableGroups: ClassTableGroup[];
+  fluff?: ClassFluff;
   hd: string; // {face: 8, number: 1}
   hdNumber: number;
   hdFaces: number;
@@ -158,13 +195,12 @@ export class DndClass implements IDndClass {
   subclass: Subclass[];
   subclassFeature: ClassFeature[] = [];
 
-  constructor(classJson: any) {
+  constructor(classJson: RawClassFile) {
     const currClass = classJson.class[0];
     this.name = currClass.name;
-    this.id = HelperService.createIdFromName(currClass.name);
+    this.id = slugify(currClass.name);
     this.cantripProgression = currClass.cantripProgression;
     this.casterProgression = currClass.casterProgression;
-    this.classFeatureList = currClass.classFeatures;
     this.fluff = currClass.fluff?.[0];
     this.hdNumber = currClass.hd?.number ?? 1;
     this.hdFaces = currClass.hd?.faces ?? 8;
@@ -185,19 +221,19 @@ export class DndClass implements IDndClass {
     this.startingProficiencies = new Proficiencies(currClass.startingProficiencies || {}, 'none');
     this.subclassTitle = currClass.subclassTitle || 'Subclasses';
 
-    (classJson.classFeature || []).forEach((inFeat: any) => this.classFeature.push(new ClassFeature(inFeat)));
+    (classJson.classFeature || []).forEach(inFeat => this.classFeature.push(new ClassFeature(inFeat)));
     this.subclass = classJson.subclass || [];
-    (classJson.subclassFeature || []).forEach((inFeat: any) => this.subclassFeature.push(new ClassFeature(inFeat)));
+    (classJson.subclassFeature || []).forEach(inFeat => this.subclassFeature.push(new ClassFeature(inFeat)));
 
     //create levelTable[][] from JSON.classTableGroups
     //all classes start with the same 3 columns
     this.levelTable = JSON.parse(JSON.stringify(commonFeatures)); //this is some goofy javascript witchcraft, 2D arrays get shallow copied in 95% of the normal scenarios I would use, this makes a deep copy to reset it for each new class.
     this.classTableGroups = currClass.classTableGroups || [];
     for (const group of this.classTableGroups) {
-      this.levelTable[0] = this.levelTable[0].concat(group.colLabels);
-      for (let j = 0; j < group.rows.length; j++) {
-        this.levelTable[j + 1] = this.levelTable[j + 1].concat(group.rows[j]);
-      }
+      this.levelTable[0] = this.levelTable[0].concat(group.colLabels ?? []);
+      (group.rows ?? []).forEach((row, j) => {
+        this.levelTable[j + 1] = this.levelTable[j + 1].concat(row.map(String));
+      });
     }
 
     this.subclassTableGroups = currClass.subclassTableGroups || [];
@@ -208,7 +244,7 @@ export class DndClass implements IDndClass {
   }
 }
 
-function extractSubclassTableColumns(groups: any[] | undefined, subclassShortName?: string): SubclassTableColumn[] {
+function extractSubclassTableColumns(groups: ClassTableGroup[] | undefined, subclassShortName?: string): SubclassTableColumn[] {
   if (!Array.isArray(groups) || groups.length === 0) {
     return [];
   }
@@ -216,7 +252,7 @@ function extractSubclassTableColumns(groups: any[] | undefined, subclassShortNam
   const columns: SubclassTableColumn[] = [];
   for (const group of groups) {
     const labels: string[] = Array.isArray(group.colLabels) ? group.colLabels : [];
-    const rawRows: any[][] = Array.isArray(group.rows)
+    const rawRows: (string | number)[][] = Array.isArray(group.rows)
       ? group.rows
       : Array.isArray(group.rowsSpellProgression)
         ? group.rowsSpellProgression

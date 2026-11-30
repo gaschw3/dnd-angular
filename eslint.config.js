@@ -30,7 +30,13 @@ module.exports = defineConfig([
           prefix: "app",
           style: "kebab-case",
         },
-      ],
+      ]
+    },
+  },
+  {
+    // test fixtures build partial objects; leaflet.d.ts is a stand-in for @types/leaflet
+    files: ["**/*.spec.ts", "src/leaflet.d.ts"],
+    rules: {
       "@typescript-eslint/no-explicit-any": "off",
     },
   },

@@ -1,18 +1,25 @@
-import { slugifyName } from '../pipes/id-to-name.pipe';
+import { slugify } from '../shared/helpers/slug';
 import { buildSearchText, extractEntryText, toPlainSearchText } from '../shared/helpers/format.utils';
 import { ChangeType, normalizeChangeType } from '../shared/change-badge/change-badge.component';
+import { Entry } from './entry';
 
-export interface OtherFeature {
-  id: string;
+// shape of 2026/otherFeatures.json
+export interface RawOtherFeature {
+  id?: string;
   name: string;
   source: string;
-  page: number;
-  featureType: string[];
-  entries: string[];
+  page?: number;
+  featureType?: string[];
+  entries?: Entry[];
   prerequisite?: Prerequisite[];
   isClassFeatureVariant?: boolean;
-  change?: ChangeType;
+  change?: string;
   changeNote?: string;
+}
+
+export interface OtherFeature extends Omit<RawOtherFeature, 'change'> {
+  id: string;
+  change?: ChangeType;
 
   // Normalized display fields populated by normalizeOtherFeature()
   typeLabel: string;
@@ -25,7 +32,7 @@ export interface OtherFeature {
 export interface Prerequisite {
   spell?: string;
   pact?: string;
-  ability?: any[];
+  ability?: Record<string, number>[];
   level?: Level;
   item?: string[];
   feature?: string[];
@@ -62,8 +69,8 @@ export function hasKnownFeatureType(feature: { featureType?: string[] }): boolea
   );
 }
 
-export function normalizeOtherFeature(raw: any): OtherFeature {
-  const matchedType = raw.featureType?.find((type: string) =>
+export function normalizeOtherFeature(raw: RawOtherFeature): OtherFeature {
+  const matchedType = raw.featureType?.find(type =>
     Object.prototype.hasOwnProperty.call(featureType, type)
   );
   const typeLabel = matchedType ? featureType[matchedType] : '';
@@ -73,7 +80,7 @@ export function normalizeOtherFeature(raw: any): OtherFeature {
   const change = normalizeChangeType(raw.change);
   return {
     ...raw,
-    id: raw.id || slugifyName(String(raw.name || '')),
+    id: raw.id || slugify(raw.name),
     change,
     changeNote: raw.changeNote,
     typeLabel,

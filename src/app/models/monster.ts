@@ -1,40 +1,57 @@
-import { HelperService } from '../shared/helpers/helper.service';
+import { slugify } from '../shared/helpers/slug';
 import { buildSearchText, extractEntryText } from '../shared/helpers/format.utils';
+import { Entry } from './entry';
 import { Trait } from './trait';
 
-export interface Monster {
+export type MonsterType = string | { type: string | { choose: string[] }; tags?: string[]; swarmSize?: string };
+export type MonsterAlignment = string | { alignment?: string[]; chance?: number; special?: string };
+export type MonsterAc = number | AC;
+export type MonsterSpeed = Record<string, number | boolean | { number: number; condition?: string }>;
+export type DamageEntry =
+  | string
+  | { resist?: string[]; immune?: string[]; vulnerable?: string[]; note?: string; special?: string };
+
+// shape of 2023/beastiary.json (fields the app reads)
+export interface RawMonster {
   name: string;
+  id?: string;
+  source: string;
+  cr: string;
+  size: string | string[];
+  type: MonsterType;
+  alignment?: MonsterAlignment[];
+  ac?: MonsterAc[];
+  hp?: HP;
+  speed?: MonsterSpeed;
+  str: number;
+  dex: number;
+  con: number;
+  int: number;
+  wis: number;
+  cha: number;
+  save?: Record<string, string>;
+  skill?: Record<string, string>;
+  senses?: string[];
+  languages?: string[];
+  conditionImmune?: unknown[];
+  immune?: DamageEntry[];
+  resist?: DamageEntry[];
+  vulnerable?: DamageEntry[];
+  trait?: Trait[];
+  spellcasting?: Spellcasting[];
+  action?: Action[];
+  bonus?: Action[];
+  reaction?: Action[];
+  legendary?: Action[];
+  other?: string;
+  hasToken?: boolean;
+  token?: { name: string; source: string };
+}
+
+export interface Monster extends Omit<RawMonster, 'size'> {
   id: string;
   size: string;
-  type: any;
   baseType: string;
-  other: string;
-  alignment: any;
-  ac: (any | AC)[];
-  hp: HP;
-  speed: any;
-  save: any;
-  str: string;
-  dex: string;
-  con: string;
-  int: string;
-  wis: string;
-  cha: string;
-  skill: any;
-  languages: string[];
-  immune: any[];
-  resist: any[];
-  vulnerable: any[];
-  cr: string;
-  trait: Trait[];
-  spellcasting: Spellcasting[];
-  action: Action[];
-  bonus?: Action[];
-  reaction: Action[];
-  legendary: Action[];
-  source: string;
-  hasToken: boolean;
-  token: any;
 
   // Normalized display fields populated by normalizeMonster()
   hpText: string;
@@ -52,14 +69,13 @@ export interface Monster {
 
 interface Action {
   name: string;
-  entries: string[];
-  attack: string[];
+  entries: Entry[];
 }
 
 interface HP {
-  average: string;
-  formula: string[];
-  special: string; // specific hack to work with TCE summons
+  average?: number;
+  formula?: string;
+  special?: string; // specific hack to work with TCE summons
 }
 
 interface AC {
@@ -70,41 +86,27 @@ interface AC {
   special?: string;
 }
 
-interface Spellcasting {
+export interface Spellcasting {
   name: string;
-  headerEntries: string[];
-  footerEntries: string[];
-  spells: Spells;
-  will: string[];
-  daily: Daily;
-  from: string[];
-}
-
-interface Spells {
-  cantrip: sLevel;
-  first: sLevel;
-  second: sLevel;
-  third: sLevel;
-  fourth: sLevel;
-  fifth: sLevel;
-  sixth: sLevel;
-  seventh: sLevel;
-  eighth: sLevel;
-  ninth: sLevel;
+  headerEntries?: string[];
+  footerEntries?: string[];
+  spells?: Record<string, SpellLevelGroup>; // keyed by name ("first") or number ("1")
+  will?: string[];
+  daily?: Daily;
 }
 
 interface Daily {
-  once: string[];
-  twice: string[];
-  thrice: string[];
+  once?: string[];
+  twice?: string[];
+  thrice?: string[];
 }
 
-interface sLevel {
+export interface SpellLevelGroup {
   spells: string[];
-  slots: string;
+  slots?: number;
 }
 
-export function normalizeMonster(raw: any): Monster {
+export function normalizeMonster(raw: RawMonster): Monster {
   const size = Array.isArray(raw.size) ? raw.size.join(',') : String(raw.size || 'M');
   const baseType = extractMonsterBaseType(raw.type);
   const hpText = formatMonsterHp(raw.hp);
@@ -115,15 +117,17 @@ export function normalizeMonster(raw: any): Monster {
   const resistText = formatMonsterDamageList(raw.resist);
   const immuneText = formatMonsterDamageList(raw.immune);
   const vulnerableText = formatMonsterDamageList(raw.vulnerable);
-  const typeTags = Array.isArray(raw.type?.tags)
-    ? raw.type.tags.join(' ')
-    : Array.isArray(raw.type?.type?.choose)
-      ? raw.type.type.choose.join(' ')
-      : '';
+  const typeTags = typeof raw.type !== 'object'
+    ? ''
+    : Array.isArray(raw.type.tags)
+      ? raw.type.tags.join(' ')
+      : typeof raw.type.type === 'object' && Array.isArray(raw.type.type.choose)
+        ? raw.type.type.choose.join(' ')
+        : '';
 
   return {
     ...raw,
-    id: raw.id || HelperService.createIdFromName(raw.name),
+    id: raw.id || slugify(raw.name),
     size,
     baseType,
     hpText,
@@ -164,7 +168,7 @@ export function normalizeMonster(raw: any): Monster {
   };
 }
 
-function extractMonsterBaseType(type: any): string {
+function extractMonsterBaseType(type: MonsterType | undefined): string {
   if (!type) {
     return '';
   }
@@ -177,7 +181,7 @@ function extractMonsterBaseType(type: any): string {
   return '';
 }
 
-function formatMonsterHp(hp: any): string {
+function formatMonsterHp(hp: HP | undefined): string {
   if (!hp) {
     return '';
   }
@@ -187,7 +191,7 @@ function formatMonsterHp(hp: any): string {
   return hp.special || '';
 }
 
-function formatMonsterAc(acList: any): string {
+function formatMonsterAc(acList: MonsterAc[] | undefined): string {
   if (!Array.isArray(acList) || acList.length === 0) {
     return '';
   }
@@ -212,12 +216,12 @@ function formatMonsterAc(acList: any): string {
     .join(', ');
 }
 
-function formatMonsterSpeed(speed: any): string {
+function formatMonsterSpeed(speed: MonsterSpeed | undefined): string {
   if (!speed || typeof speed !== 'object') {
     return '';
   }
   return Object.entries(speed)
-    .map(([key, val]: [string, any]) => {
+    .map(([key, val]) => {
       if (typeof val === 'object' && val !== null) {
         return `${key} ${val.number} ft.${val.condition ? ' ' + val.condition : ''}`;
       }
@@ -226,7 +230,7 @@ function formatMonsterSpeed(speed: any): string {
     .join(', ');
 }
 
-function formatKeyValueMap(map: any): string {
+function formatKeyValueMap(map: Record<string, string> | undefined): string {
   if (!map || typeof map !== 'object' || Array.isArray(map)) {
     return '';
   }
@@ -235,7 +239,7 @@ function formatKeyValueMap(map: any): string {
     .join(', ');
 }
 
-function formatMonsterDamageList(list?: any[]): string {
+function formatMonsterDamageList(list?: DamageEntry[]): string {
   if (!Array.isArray(list) || list.length === 0) {
     return '';
   }
@@ -245,11 +249,10 @@ function formatMonsterDamageList(list?: any[]): string {
         return entry;
       }
       if (entry && typeof entry === 'object') {
-        const vals = Array.isArray(entry.resist)
-          ? entry.resist.join(', ')
-          : Array.isArray(entry.immune)
-            ? entry.immune.join(', ')
-            : '';
+        if (entry.special) {
+          return entry.special;
+        }
+        const vals = (entry.resist ?? entry.immune ?? entry.vulnerable ?? []).join(', ');
         return entry.note ? `${vals} ${entry.note}`.trim() : vals;
       }
       return '';

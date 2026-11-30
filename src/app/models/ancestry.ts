@@ -1,8 +1,11 @@
-import { Trait } from "./trait";
+import { slugify } from '../shared/helpers/slug';
+import { EntryObject } from './entry';
+import { Trait } from './trait';
 
-export interface Ancestry {
+// shape of 2024/ancestry.json
+export interface RawAncestry {
   name: string;
-  id: string;
+  id?: string;
   speed: string;
   extraspeed?: string;
   size: string;
@@ -10,5 +13,16 @@ export interface Ancestry {
   source: string;
   proficiency: string;
   traits: Trait[];
-  entries: any[];
+  entries: EntryObject[];
+}
+
+export interface Ancestry extends RawAncestry {
+  id: string;
+}
+
+export function normalizeAncestry(raw: RawAncestry): Ancestry {
+  return {
+    ...raw,
+    id: raw.id || slugify(raw.name)
+  };
 }

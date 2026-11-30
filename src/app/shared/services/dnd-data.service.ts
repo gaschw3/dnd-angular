@@ -1,194 +1,156 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { forkJoin, Observable, of } from 'rxjs';
+import { forkJoin, Observable, of, throwError } from 'rxjs';
 import { catchError, map, shareReplay, switchMap } from 'rxjs/operators';
 
-import { Spell } from '../../models/spell';
-import { DndClass } from '../../models/dnd-class';
-import { Monster, normalizeMonster } from '../../models/monster';
-import { Item, normalizeItem } from '../../models/item';
-import { Ancestry } from '../../models/ancestry';
-import { Background } from '../../models/background';
-import { Feat } from '../../models/feat';
-import { OtherFeature, hasKnownFeatureType, normalizeOtherFeature } from '../../models/otherFeature';
+import { RawSpell, RawSpellSource, Spell } from '../../models/spell';
+import { DndClass, RawClassFeature, RawClassFile, Subclass } from '../../models/dnd-class';
+import { Monster, RawMonster, normalizeMonster } from '../../models/monster';
+import { Item, RawItem, normalizeItem } from '../../models/item';
+import { Ancestry, RawAncestry, normalizeAncestry } from '../../models/ancestry';
+import { Background, RawBackground } from '../../models/background';
+import { Feat, RawFeat } from '../../models/feat';
+import { OtherFeature, RawOtherFeature, hasKnownFeatureType, normalizeOtherFeature } from '../../models/otherFeature';
+
+const DATA_ROOT = 'assets/data';
 
 @Injectable({
   providedIn: 'root'
 })
 export class DndDataService {
-  private spells$?: Observable<Spell[]>;
-  private classes$?: Observable<DndClass[]>;
-  private monsters$?: Observable<Monster[]>;
-  private items$?: Observable<Item[]>;
-  private ancestries$?: Observable<Ancestry[]>;
-  private backgrounds$?: Observable<Background[]>;
-  private feats$?: Observable<Feat[]>;
-  private epicBoons$?: Observable<Feat[]>;
-  private otherFeatures$?: Observable<OtherFeature[]>;
-  private mapLocations$?: Observable<MapLocationsData>;
-
   private http = inject(HttpClient);
+  private cache = new Map<string, Observable<unknown>>();
 
   getSpells(): Observable<Spell[]> {
-    if (!this.spells$) {
-      this.spells$ = forkJoin([
-        this.http.get<{ spell: any[] }>('assets/data/2024/spells.json'),
-        this.http.get<Record<string, any>>('assets/data/2024/spellSource.json')
+    return this.cached('spells', () =>
+      forkJoin([
+        this.getJson<{ spell: RawSpell[] }>('2024/spells.json'),
+        this.getJson<Record<string, RawSpellSource>>('2024/spellSource.json')
       ]).pipe(
         map(([spellsData, spellSource]) =>
           spellsData.spell.map(spell => new Spell(spell, spellSource[spell.name.toLowerCase()]))
-        ),
-        shareReplay(1)
-      );
-    }
-    return this.spells$;
+        )
+      )
+    );
   }
 
   getClasses(): Observable<DndClass[]> {
-    if (!this.classes$) {
-      this.classes$ = forkJoin({
-        entries: this.http.get<ClassIndexEntry[]>('assets/data/2026/classes/index.json'),
-        brew: this.http
-          .get<BrewSubclassesFile>('assets/data/2026/classes/brew.json')
-          .pipe(catchError(() => of<BrewSubclassesFile>({ subclass: [], subclassFeature: [] })))
+    return this.cached('classes', () =>
+      forkJoin({
+        entries: this.getJson<ClassIndexEntry[]>('2026/classes/index.json'),
+        brew: this.getJson<BrewSubclassesFile>('2026/classes/brew.json').pipe(
+          catchError(() => of<BrewSubclassesFile>({ subclass: [], subclassFeature: [] }))
+        )
       }).pipe(
         switchMap(({ entries, brew }) =>
           entries.length
-            ? forkJoin(entries.map(entry => this.http.get<any>(`assets/data/2026/classes/${entry.file}`))).pipe(
+            ? forkJoin(entries.map(entry => this.getJson<RawClassFile>(`2026/classes/${entry.file}`))).pipe(
                 map(inputClasses => mergeBrewSubclasses(inputClasses, brew))
               )
             : of([])
         ),
-        map(inputClasses => inputClasses.map(inClass => new DndClass(inClass))),
-        shareReplay(1)
-      );
-    }
-    return this.classes$;
+        map(inputClasses => inputClasses.map(inClass => new DndClass(inClass)))
+      )
+    );
   }
 
   getMonsters(): Observable<Monster[]> {
-    if (!this.monsters$) {
-      this.monsters$ = this.http.get<{ monsters: any[] }>('assets/data/2023/beastiary.json').pipe(
-        map(beastiary => beastiary.monsters.map(normalizeMonster)),
-        shareReplay(1)
-      );
-    }
-    return this.monsters$;
+    return this.cached('monsters', () =>
+      this.getJson<{ monsters: RawMonster[] }>('2023/beastiary.json').pipe(
+        map(beastiary => beastiary.monsters.map(normalizeMonster))
+      )
+    );
   }
 
   getItems(): Observable<Item[]> {
-    if (!this.items$) {
-      this.items$ = this.http.get<any[]>('assets/data/2024/items.json').pipe(
-        map(items => items.map(normalizeItem).sort((a, b) => a.plainName.localeCompare(b.plainName))),
-        shareReplay(1)
-      );
-    }
-    return this.items$;
+    return this.cached('items', () =>
+      this.getJson<RawItem[]>('2024/items.json').pipe(
+        map(items => items.map(normalizeItem).sort((a, b) => a.plainName.localeCompare(b.plainName)))
+      )
+    );
   }
 
   getAncestries(): Observable<Ancestry[]> {
-    if (!this.ancestries$) {
-      this.ancestries$ = this.http.get<Ancestry[]>('assets/data/2024/ancestry.json').pipe(
-        shareReplay(1)
-      );
-    }
-    return this.ancestries$;
+    return this.cached('ancestries', () =>
+      this.getJson<RawAncestry[]>('2024/ancestry.json').pipe(map(ancestries => ancestries.map(normalizeAncestry)))
+    );
   }
 
   getBackgrounds(): Observable<Background[]> {
-    if (!this.backgrounds$) {
-      this.backgrounds$ = this.http.get<any[]>('assets/data/2026/backgrounds.json').pipe(
-        map(inputBackgrounds => inputBackgrounds.map(inBg => new Background(inBg))),
-        shareReplay(1)
-      );
-    }
-    return this.backgrounds$;
+    return this.cached('backgrounds', () =>
+      this.getJson<RawBackground[]>('2026/backgrounds.json').pipe(
+        map(backgrounds => backgrounds.map(bg => new Background(bg)))
+      )
+    );
   }
 
   getFeats(): Observable<Feat[]> {
-    if (!this.feats$) {
-      this.feats$ = this.http.get<any[]>('assets/data/2026/feats.json').pipe(
-        map(feats =>
-          feats.map(feat => new Feat(feat)).sort((a, b) => a.name.localeCompare(b.name))
-        ),
-        shareReplay(1)
-      );
-    }
-    return this.feats$;
+    return this.cached('feats', () => this.loadFeats('2026/feats.json'));
   }
 
   getEpicBoons(): Observable<Feat[]> {
-    if (!this.epicBoons$) {
-      this.epicBoons$ = this.http.get<any[]>('assets/data/2026/epic-boons.json').pipe(
-        map(feats =>
-          feats.map(feat => new Feat(feat)).sort((a, b) => a.name.localeCompare(b.name))
-        ),
-        shareReplay(1)
-      );
-    }
-    return this.epicBoons$;
+    return this.cached('epic-boons', () => this.loadFeats('2026/epic-boons.json'));
   }
 
   getOtherFeatures(): Observable<OtherFeature[]> {
-    if (!this.otherFeatures$) {
-      this.otherFeatures$ = this.http.get<any[]>('assets/data/2026/otherFeatures.json').pipe(
-        map(features => features.filter(hasKnownFeatureType).map(normalizeOtherFeature)),
-        shareReplay(1)
-      );
-    }
-    return this.otherFeatures$;
+    return this.cached('other-features', () =>
+      this.getJson<RawOtherFeature[]>('2026/otherFeatures.json').pipe(
+        map(features => features.filter(hasKnownFeatureType).map(normalizeOtherFeature))
+      )
+    );
   }
 
   getMapLocations(): Observable<MapLocationsData> {
-    if (!this.mapLocations$) {
-      this.mapLocations$ = this.http.get<MapLocationsData>('assets/data/brew/mapLocations.json').pipe(
+    return this.cached('map-locations', () => this.getJson<MapLocationsData>('brew/mapLocations.json'));
+  }
+
+  private loadFeats(file: string): Observable<Feat[]> {
+    return this.getJson<RawFeat[]>(file).pipe(
+      map(feats => feats.map(feat => new Feat(feat)).sort((a, b) => a.name.localeCompare(b.name)))
+    );
+  }
+
+  private getJson<T>(file: string): Observable<T> {
+    return this.http.get<T>(`${DATA_ROOT}/${file}`);
+  }
+
+  // a failed load is evicted so the next request retries; callers decide how to handle the error
+  private cached<T>(key: string, load: () => Observable<T>): Observable<T> {
+    let entry = this.cache.get(key) as Observable<T> | undefined;
+    if (!entry) {
+      entry = load().pipe(
+        catchError(err => {
+          this.cache.delete(key);
+          return throwError(() => err);
+        }),
         shareReplay(1)
       );
+      this.cache.set(key, entry);
     }
-    return this.mapLocations$;
+    return entry;
   }
 }
 
 export interface ClassIndexEntry {
-  id: string;
   name: string;
   source: string;
   file: string;
 }
 
 export interface BrewSubclassesFile {
-  subclass?: any[];
-  subclassFeature?: any[];
+  subclass?: (Subclass & { className?: string })[];
+  subclassFeature?: RawClassFeature[];
 }
 
-export function mergeBrewSubclasses(inputClasses: any[], brew?: BrewSubclassesFile | null): any[] {
+export function mergeBrewSubclasses(inputClasses: RawClassFile[], brew?: BrewSubclassesFile | null): RawClassFile[] {
   const brewSubclasses = brew?.subclass ?? [];
   const brewFeatures = brew?.subclassFeature ?? [];
   if (!brewSubclasses.length && !brewFeatures.length) {
     return inputClasses;
   }
 
-  const subclassesByClass = new Map<string, any[]>();
-  for (const sub of brewSubclasses) {
-    const key = String(sub.className || '').trim().toLowerCase();
-    if (!key) {
-      continue;
-    }
-    const list = subclassesByClass.get(key) ?? [];
-    list.push(sub);
-    subclassesByClass.set(key, list);
-  }
-
-  const featuresByClass = new Map<string, any[]>();
-  for (const feat of brewFeatures) {
-    const key = String(feat.className || '').trim().toLowerCase();
-    if (!key) {
-      continue;
-    }
-    const list = featuresByClass.get(key) ?? [];
-    list.push(feat);
-    featuresByClass.set(key, list);
-  }
+  const subclassesByClass = groupByClassName(brewSubclasses);
+  const featuresByClass = groupByClassName(brewFeatures);
 
   return inputClasses.map(inClass => {
     const className = String(inClass?.class?.[0]?.name || '').trim().toLowerCase();
@@ -203,6 +165,20 @@ export function mergeBrewSubclasses(inputClasses: any[], brew?: BrewSubclassesFi
       subclassFeature: [...(inClass.subclassFeature || []), ...(extraFeats || [])]
     };
   });
+}
+
+function groupByClassName<T extends { className?: string }>(entries: T[]): Map<string, T[]> {
+  const grouped = new Map<string, T[]>();
+  for (const entry of entries) {
+    const key = String(entry.className || '').trim().toLowerCase();
+    if (!key) {
+      continue;
+    }
+    const list = grouped.get(key) ?? [];
+    list.push(entry);
+    grouped.set(key, list);
+  }
+  return grouped;
 }
 
 export type MapCoordEntry = [string, number, number];
