@@ -31,9 +31,36 @@ const ENTRY_TEXT_KEYS = [
   'ninth'
 ] as const;
 
+const WORD_RE = /[\p{L}\p{N}']+/gu;
+const TITLE_CASE_EXCEPTIONS = new Set(['a', 'and', 'an', 'of', 'or', 'the', 'but', 'not', 'for']);
+
+export function capitalize(value: string | null | undefined): string {
+  return value ? value.charAt(0).toUpperCase() + value.slice(1) : '';
+}
+
 // like Angular's TitleCasePipe, but keeps apostrophes inside a word ("artisan's" -> "Artisan's")
-export function titleCase(value: string | null | undefined): string {
-  return (value ?? '').replace(/[\p{L}\p{N}']+/gu, word => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase());
+export function titleCase(value: string | null | undefined, keepMinorWordsLower = false): string {
+  let index = 0;
+  return (value ?? '').replace(WORD_RE, word => {
+    const lower = word.toLowerCase();
+    const isFirst = index++ === 0;
+    if (keepMinorWordsLower && !isFirst && TITLE_CASE_EXCEPTIONS.has(lower)) {
+      return lower;
+    }
+    return capitalize(lower);
+  });
+}
+
+export function titlecaseExcept(value: string | null | undefined): string {
+  return titleCase(value, true);
+}
+
+// formats a list as "a", "a or b", or "a, b or c"
+export function joinWithOr(items: readonly string[]): string {
+  if (items.length <= 1) {
+    return items[0] ?? '';
+  }
+  return `${items.slice(0, -1).join(', ')} or ${items[items.length - 1]}`;
 }
 
 export function sourceColorClass(source?: string | null): string {

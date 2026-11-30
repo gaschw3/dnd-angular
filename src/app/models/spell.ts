@@ -1,5 +1,5 @@
 import { slugify } from 'src/app/shared/helpers/slug';
-import { buildSearchText, extractEntryText } from 'src/app/shared/helpers/format.utils';
+import { buildSearchText, capitalize, extractEntryText } from 'src/app/shared/helpers/format.utils';
 import { Entry, EntryObject, isEntryObject } from './entry';
 
 export interface SpellSchool {
@@ -81,7 +81,7 @@ export class Spell {
     } else if (spellJson.range.distance.amount) {
       this.range = `${spellJson.range.distance.amount} ${spellJson.range.distance.type}`;
     } else {
-      this.range = spellJson.range.distance.type.charAt(0).toUpperCase() + spellJson.range.distance.type.slice(1);
+      this.range = capitalize(spellJson.range.distance.type);
     }
 
     this.components = Object.keys(spellJson.components).join(', ').toUpperCase();
@@ -108,7 +108,7 @@ export class Spell {
     } else {
       this.duration += duration.type;
     }
-    this.duration = this.duration.charAt(0).toUpperCase() + this.duration.slice(1);
+    this.duration = capitalize(this.duration);
 
     const classList = spellSource?.class?.['XPHB'];
     if (classList) {
@@ -118,7 +118,7 @@ export class Spell {
         const key = trimmed.toLowerCase();
         if (trimmed && !seen.has(key)) {
           seen.add(key);
-          this.classes.push(trimmed.charAt(0).toUpperCase() + trimmed.slice(1));
+          this.classes.push(capitalize(trimmed));
         }
       }
     }

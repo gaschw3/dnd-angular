@@ -1,5 +1,5 @@
 import { slugify } from 'src/app/shared/helpers/slug';
-import { buildSearchText, extractEntryText, toPlainSearchText } from "../shared/helpers/format.utils";
+import { buildSearchText, capitalize, extractEntryText, joinWithOr, toPlainSearchText } from '../shared/helpers/format.utils';
 import { ChangeType, normalizeChangeType } from "../shared/change-badge/change-badge.component";
 import { Entry } from './entry';
 
@@ -64,7 +64,7 @@ export class Feat {
             this.asi = `Any +1`;
         } else {
           this.asiAbilities = from.filter(a => ABILITY_KEYS.has(a));
-          this.asi = `${choose.from.join("/").replace(/, ([^,]*)$/, ' or $1')} +${choose.amount ?? 1}`;
+          this.asi = `${choose.from.join('/')} +${choose.amount ?? 1}`;
         }
       } else {
         const keys = Object.keys(ability).map(k => k.toLowerCase()).filter(k => ABILITY_KEYS.has(k));
@@ -83,12 +83,7 @@ export class Feat {
         prereqArr.push("Spellcasting or pact magic feature");
       }
       if (jsonPrereq.race) {
-        const ancestryArr = [];
-        for (const ancestry of jsonPrereq.race) {
-          ancestryArr.push(ancestry.name);
-        }
-        //kind of yucky regex, but basically parse into a comma-seperated list in this format: 'x', 'x or y', 'x, y, or z', etc.
-        prereqArr.push(ancestryArr.join(', ').replace(/, ([^,]*)$/, ' or $1'));
+        prereqArr.push(joinWithOr(jsonPrereq.race.map(ancestry => ancestry.name)));
       }
       if (jsonPrereq.class) {
         const rawClasses = Array.isArray(jsonPrereq.class) ? jsonPrereq.class : [jsonPrereq.class];
@@ -96,17 +91,15 @@ export class Feat {
           .map(clazz => (typeof clazz === 'string' ? clazz.trim() : clazz?.name?.trim()))
           .filter((name: string | undefined): name is string => Boolean(name))
           .map((name: string) => `{@class ${capitalize(name)}}`);
-        //kind of yucky regex, but basically parse into a comma-seperated list in this format: 'x', 'x or y', 'x, y, or z', etc.
         if (classArr.length > 0) {
-          prereqArr.push(classArr.join(', ').replace(/, ([^,]*)$/, ' or $1'));
+          prereqArr.push(joinWithOr(classArr));
         }
       }
       if (jsonPrereq.ability) {
-        const abilityArr = [];
-        for (const ability of jsonPrereq.ability) {
-          abilityArr.push(`${Object.keys(ability)[0].toUpperCase()} ${Object.values(ability)[0]}+`);
-        }
-        prereqArr.push(abilityArr.join(', ').replace(/, ([^,]*)$/, ' or $1'));
+        const abilityArr = jsonPrereq.ability.map(
+          ability => `${Object.keys(ability)[0].toUpperCase()} ${Object.values(ability)[0]}+`
+        );
+        prereqArr.push(joinWithOr(abilityArr));
       }
       if (jsonPrereq.feat) {
         prereqArr.push(`{@feat ${capitalize(jsonPrereq.feat[0])}} feat`);
@@ -142,10 +135,6 @@ const getOrdinal = (number: number): string => {
       return `${number}th`;
   }
 };
-
-const capitalize = (s: string): string => {
-    return s && s[0].toUpperCase() + s.slice(1);
-}
 
 export const featCategory: Record<string, string> = {
   "O": "Origin",

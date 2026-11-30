@@ -3,9 +3,8 @@ import { ActivatedRoute } from '@angular/router';
 
 import { FeatComponent } from './feat/feat.component';
 import { Feat, featCategory } from 'src/app/models/feat';
-import { titlecaseExcept } from 'src/app/pipes/titlecase-except.pipe';
 import { ChangeBadgeComponent } from 'src/app/shared/change-badge/change-badge.component';
-import { matchesPhrase, sourceColorClass } from 'src/app/shared/helpers/format.utils';
+import { matchesPhrase, sourceColorClass, titlecaseExcept } from 'src/app/shared/helpers/format.utils';
 import { createListDetail, pageTitle } from 'src/app/shared/list-page/list-detail';
 import { createQueryFilters, flagParam, listParam, textParam } from 'src/app/shared/list-page/query-filters';
 import { SearchBarComponent } from 'src/app/shared/search-bar/search-bar.component';

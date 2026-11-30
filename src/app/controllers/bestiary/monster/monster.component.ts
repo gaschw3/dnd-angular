@@ -1,12 +1,11 @@
-import { CommonModule, TitleCasePipe } from '@angular/common';
+import { CommonModule } from '@angular/common';
 import { Component, computed, inject, input, signal } from '@angular/core';
 import { Monster, Spellcasting } from 'src/app/models/monster';
 import { MonsterHelperService } from 'src/app/shared/helpers/monster/monster-helper.service';
 import { DetailHeaderComponent } from 'src/app/shared/detail-header/detail-header.component';
 import { EntryRendererComponent } from 'src/app/shared/entry-renderer/entry-renderer.component';
 import { RichTextPipe } from 'src/app/pipes/rich-text.pipe';
-import { titlecaseExcept } from 'src/app/pipes/titlecase-except.pipe';
-import { formatAbilityModifier } from 'src/app/shared/helpers/format.utils';
+import { formatAbilityModifier, titleCase, titlecaseExcept } from 'src/app/shared/helpers/format.utils';
 
 export interface StatBlockAbility {
   label: string;
@@ -29,7 +28,6 @@ export class MonsterComponent {
   readonly monster = input.required<Monster>();
 
   public monsterService = inject(MonsterHelperService);
-  private titleCase = new TitleCasePipe();
 
   private failedTokenUrl = signal('');
 
@@ -55,7 +53,7 @@ export class MonsterComponent {
 
   readonly subtitleText = computed(() => {
     const m = this.monster();
-    const size = this.titleCase.transform(this.monsterService.translateSize(m.size) || m.size);
+    const size = titleCase(this.monsterService.translateSize(m.size) || m.size);
     const type = titlecaseExcept(this.monsterService.getType(m.type) || '');
     const alignment = titlecaseExcept(this.monsterService.translateAlignment(m.alignment) || '');
     return `${size} ${type}${alignment ? ', ' + alignment : ''}`.trim();

@@ -1,6 +1,6 @@
 import { commonFeatures } from './consts';
 import { slugify } from 'src/app/shared/helpers/slug';
-import { toPlainSearchText } from 'src/app/shared/helpers/format.utils';
+import { joinWithOr, toPlainSearchText } from 'src/app/shared/helpers/format.utils';
 import { ChangeType, normalizeChangeType } from 'src/app/shared/change-badge/change-badge.component';
 import { Entry } from './entry';
 
@@ -334,13 +334,14 @@ function formatPrimaryAbility(primaryAbility?: Record<string, boolean>[]): strin
   if (!Array.isArray(primaryAbility) || primaryAbility.length === 0) {
     return '';
   }
-  return primaryAbility
-    .map(group =>
-      Object.entries(group)
-        .filter(([, enabled]) => Boolean(enabled))
-        .map(([ability]) => ability.toUpperCase())
-        .join(' & ')
-    )
-    .filter(Boolean)
-    .join(' or ');
+  return joinWithOr(
+    primaryAbility
+      .map(group =>
+        Object.entries(group)
+          .filter(([, enabled]) => Boolean(enabled))
+          .map(([ability]) => ability.toUpperCase())
+          .join(' & ')
+      )
+      .filter(Boolean)
+  );
 }

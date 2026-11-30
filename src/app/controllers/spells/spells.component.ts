@@ -5,7 +5,7 @@ import { faFeatherPointed } from '@fortawesome/free-solid-svg-icons';
 import { SpellComponent } from './spell/spell.component';
 import { Spell, spellSchool } from 'src/app/models/spell';
 import { ChangeBadgeComponent } from 'src/app/shared/change-badge/change-badge.component';
-import { matchesPhrase, sourceColorClass, titleCase } from 'src/app/shared/helpers/format.utils';
+import { capitalize, matchesPhrase, sourceColorClass, titleCase } from 'src/app/shared/helpers/format.utils';
 import { createListDetail, pageTitle } from 'src/app/shared/list-page/list-detail';
 import { createQueryFilters, flagParam, listParam, textParam } from 'src/app/shared/list-page/query-filters';
 import { MultiSelectDropdownComponent } from 'src/app/shared/multi-select-dropdown/multi-select-dropdown.component';
@@ -26,8 +26,6 @@ const SPELL_SCHOOLS = Object.values(spellSchool).map(school => ({
 }));
 
 const VALID_SCHOOL_KEYS = new Set(SPELL_SCHOOLS.map(school => school.key));
-
-const capitalize = (value: string) => value.charAt(0).toUpperCase() + value.slice(1);
 
 const parseLevel = (part: string) => {
   const level = Number(part);

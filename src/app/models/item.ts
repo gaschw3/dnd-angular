@@ -1,5 +1,5 @@
 import { slugify } from 'src/app/shared/helpers/slug';
-import { buildSearchText, extractEntryText } from 'src/app/shared/helpers/format.utils';
+import { buildSearchText, capitalize, extractEntryText } from 'src/app/shared/helpers/format.utils';
 import { ChangeType, normalizeChangeType } from 'src/app/shared/change-badge/change-badge.component';
 import { typeTable } from 'src/app/shared/itemTypes';
 import { Entry } from './entry';
@@ -169,7 +169,7 @@ function formatItemType(item: RawItem): string {
     }
   }
 
-  return info ? info.charAt(0).toUpperCase() + info.slice(1) : '';
+  return capitalize(info);
 }
 
 function formatItemRarity(rarity: string, reqAttune: RawItem['reqAttune']): string {

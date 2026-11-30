@@ -3,6 +3,7 @@ import { sizeMap } from 'src/app/shared/helpers/monster/sizeMap';
 import { alignmentMap } from 'src/app/shared/helpers/monster/alignmentMap';
 import { crXpMap } from './experienceMaps';
 import { MonsterAlignment, MonsterType } from 'src/app/models/monster';
+import { joinWithOr } from 'src/app/shared/helpers/format.utils';
 
 export const CR_NOT_APPLICABLE = 10000; // CR-less summons sort last
 
@@ -43,19 +44,20 @@ export class MonsterHelperService {
     }
     const parts = Array.isArray(alignment) ? alignment : [alignment];
     if (parts.some(part => typeof part === 'object')) {
-      return parts
-        .map(part => {
-          if (typeof part === 'string') {
-            return this.translateAlignment(part);
-          }
-          if (part.special) {
-            return part.special;
-          }
-          const text = this.translateAlignment(part.alignment);
-          return part.chance ? `${text} (${part.chance}%)` : text;
-        })
-        .filter(Boolean)
-        .join(' or ');
+      return joinWithOr(
+        parts
+          .map(part => {
+            if (typeof part === 'string') {
+              return this.translateAlignment(part);
+            }
+            if (part.special) {
+              return part.special;
+            }
+            const text = this.translateAlignment(part.alignment);
+            return part.chance ? `${text} (${part.chance}%)` : text;
+          })
+          .filter(Boolean)
+      );
     }
     const codes = parts as string[];
     const alignString = codes.map(code => this.alignmentMap[code] ?? code).join(' ');
@@ -80,7 +82,7 @@ export class MonsterHelperService {
       return type;
     }
     if (typeof type.type === 'object') {
-      return type.type.choose.join(', ').replace(/, ([^,]*)$/, ' or $1');
+      return joinWithOr(type.type.choose);
     }
     if (type.tags) {
       return `${type.type} (${type.tags[0]})`;
