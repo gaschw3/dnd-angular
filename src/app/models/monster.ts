@@ -1,5 +1,5 @@
-import { slugify } from '../shared/helpers/slug';
-import { buildSearchText, extractEntryText } from '../shared/helpers/format.utils';
+import { slugify } from 'src/app/shared/helpers/slug';
+import { buildSearchText, extractEntryText } from 'src/app/shared/helpers/format.utils';
 import { Entry } from './entry';
 import { Trait } from './trait';
 
@@ -11,7 +11,7 @@ export type DamageEntry =
   | string
   | { resist?: string[]; immune?: string[]; vulnerable?: string[]; note?: string; special?: string };
 
-// shape of 2023/beastiary.json (fields the app reads)
+// shape of 2023/bestiary.json (fields the app reads)
 export interface RawMonster {
   name: string;
   id?: string;

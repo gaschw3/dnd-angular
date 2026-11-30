@@ -3,14 +3,14 @@ import { HttpClient } from '@angular/common/http';
 import { forkJoin, Observable, of, throwError } from 'rxjs';
 import { catchError, map, shareReplay, switchMap } from 'rxjs/operators';
 
-import { RawSpell, RawSpellSource, Spell } from '../../models/spell';
-import { DndClass, RawClassFeature, RawClassFile, Subclass } from '../../models/dnd-class';
-import { Monster, RawMonster, normalizeMonster } from '../../models/monster';
-import { Item, RawItem, normalizeItem } from '../../models/item';
-import { Ancestry, RawAncestry, normalizeAncestry } from '../../models/ancestry';
-import { Background, RawBackground } from '../../models/background';
-import { Feat, RawFeat } from '../../models/feat';
-import { OtherFeature, RawOtherFeature, hasKnownFeatureType, normalizeOtherFeature } from '../../models/otherFeature';
+import { RawSpell, RawSpellSource, Spell } from 'src/app/models/spell';
+import { DndClass, RawClassFeature, RawClassFile, Subclass } from 'src/app/models/dnd-class';
+import { Monster, RawMonster, normalizeMonster } from 'src/app/models/monster';
+import { Item, RawItem, normalizeItem } from 'src/app/models/item';
+import { Ancestry, RawAncestry, normalizeAncestry } from 'src/app/models/ancestry';
+import { Background, RawBackground } from 'src/app/models/background';
+import { Feat, RawFeat } from 'src/app/models/feat';
+import { OtherFeature, RawOtherFeature, hasKnownFeatureType, normalizeOtherFeature } from 'src/app/models/otherFeature';
 
 const DATA_ROOT = 'assets/data';
 
@@ -56,8 +56,8 @@ export class DndDataService {
 
   getMonsters(): Observable<Monster[]> {
     return this.cached('monsters', () =>
-      this.getJson<{ monsters: RawMonster[] }>('2023/beastiary.json').pipe(
-        map(beastiary => beastiary.monsters.map(normalizeMonster))
+      this.getJson<{ monsters: RawMonster[] }>('2023/bestiary.json').pipe(
+        map(bestiary => bestiary.monsters.map(normalizeMonster))
       )
     );
   }
