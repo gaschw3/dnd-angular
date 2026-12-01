@@ -84,7 +84,7 @@
     &:hover,
     &:focus-visible {
       text-decoration: none;
-      color: var(--theme-primary) !important;
+      color: var(--theme-nav-hover) !important;
     }
   }
 
@@ -108,6 +108,108 @@
   background-repeat: no-repeat !important;
   background-size: cover !important;
   background-attachment: fixed;
+}
+
+@media (hover: none) {
+  .theme-ice .theme-container,
+  .theme-rainbow .theme-container {
+    background-attachment: scroll;
+  }
+}
+
+// Shizomi: unapologetic cyberpunk maximalism (neon magenta, electric yellow, hot crimson, cyan)
+.theme-rainbow .theme-container {
+  > main {
+    position: relative;
+    z-index: 1;
+  }
+
+  .navbar {
+    border-bottom: 2px solid transparent;
+    border-image: linear-gradient(90deg, #ff2a6d 0%, #ffe600 28%, #00f7ff 58%, #ff00dd 84%, #ffe600 100%) 1;
+    box-shadow: 0 2px 16px rgba(255, 0, 221, 0.35);
+  }
+
+  .navbar-brand {
+    text-shadow: 0 0 10px rgba(0, 247, 255, 0.45), 1px 1px 0 rgba(255, 0, 221, 0.7);
+  }
+
+  .card {
+    border-color: rgba(255, 0, 221, 0.42);
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.45), 0 0 14px rgba(0, 247, 255, 0.14);
+  }
+
+  .display-section-heading {
+    border-bottom-color: rgba(255, 0, 221, 0.45);
+  }
+
+  .detail-header {
+    border-bottom: 2px solid transparent;
+    border-image: linear-gradient(90deg, #ff2a6d, #ffe600, #00f7ff, #ff00dd) 1;
+  }
+
+  .ref-page-btn.current {
+    border-color: #ffe600;
+    box-shadow: 0 0 10px rgba(255, 42, 109, 0.6), 0 0 4px rgba(255, 230, 0, 0.5);
+  }
+}
+
+// Worldbreaker: creeping iridescent glistening-oil sickness (dark slick sheen + arterial crimson + toxic green)
+.theme-end .theme-container {
+  background-image:
+    var(--theme-bg-image),
+    radial-gradient(ellipse at 12% 88%, rgba(57, 194, 91, 0.12) 0%, transparent 48%),
+    radial-gradient(ellipse at 88% 82%, rgba(248, 80, 91, 0.13) 0%, transparent 48%),
+    radial-gradient(ellipse at 50% 100%, rgba(145, 55, 215, 0.14) 0%, transparent 55%);
+  background-repeat: repeat-y, no-repeat, no-repeat, no-repeat;
+  background-size: 20px, cover, cover, cover;
+  background-position: left top, center, center, center;
+
+  @media (min-width: 576px) {
+    background-size: 26px, cover, cover, cover;
+  }
+
+  @media (min-width: 768px) {
+    background-image:
+      var(--theme-bg-image),
+      var(--theme-bg-image),
+      radial-gradient(ellipse at 12% 88%, rgba(57, 194, 91, 0.12) 0%, transparent 48%),
+      radial-gradient(ellipse at 88% 82%, rgba(248, 80, 91, 0.13) 0%, transparent 48%),
+      radial-gradient(ellipse at 50% 100%, rgba(145, 55, 215, 0.14) 0%, transparent 55%);
+    background-repeat: repeat-y, repeat-y, no-repeat, no-repeat, no-repeat;
+    background-size: 38px, 38px, cover, cover, cover;
+    background-position: left top, right top, center, center, center;
+  }
+
+  @media (min-width: 992px) {
+    background-size: 50px, 50px, cover, cover, cover;
+  }
+
+  .navbar {
+    border-bottom: 2px solid transparent;
+    border-image: linear-gradient(90deg, rgba(248, 80, 91, 0.7), rgba(57, 194, 91, 0.6), rgba(40, 160, 210, 0.55), rgba(145, 55, 215, 0.65), rgba(248, 80, 91, 0.7)) 1;
+    box-shadow: 0 3px 16px rgba(0, 0, 0, 0.65);
+  }
+
+  .card {
+    background-image: linear-gradient(160deg, rgba(57, 194, 91, 0.04) 0%, transparent 38%, rgba(145, 55, 215, 0.05) 75%, rgba(248, 80, 91, 0.05) 100%);
+    border-color: rgba(126, 224, 114, 0.22);
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(126, 224, 114, 0.15);
+  }
+
+  .detail-header {
+    border-bottom: 2px solid transparent;
+    border-image: linear-gradient(90deg, rgba(248, 80, 91, 0.8), rgba(57, 194, 91, 0.7), rgba(145, 55, 215, 0.7)) 1;
+  }
+
+  .display-section-heading {
+    border-bottom-color: rgba(126, 224, 114, 0.3);
+  }
+
+  .display-chip-btn.active {
+    background-image: linear-gradient(135deg, rgba(248, 80, 91, 0.26) 0%, rgba(57, 194, 91, 0.24) 55%, rgba(145, 55, 215, 0.26) 100%);
+    box-shadow: 0 0 10px rgba(57, 194, 91, 0.22), 0 0 0 1px rgba(248, 80, 91, 0.6);
+  }
 }
 
 // Phyrexian script overlay for Worldbreaker theme (navbar + page/detail headings)

@@ -129,8 +129,8 @@
   opacity: 0.8;
 
   kbd {
-    background: var(--theme-nav-color, #3a3f44);
-    color: var(--theme-nav-text, #fff);
+    background: var(--theme-surface-subtle, #3a3f44);
+    color: var(--theme-surface-subtle-text, #fff);
     padding: 0.1rem 0.35rem;
     border-radius: 0.2rem;
     font-size: 0.75rem;
@@ -144,7 +144,7 @@
   padding: 0.55rem 1rem;
   cursor: pointer;
   border-left: 3px solid transparent;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  border-bottom: 1px solid color-mix(in srgb, var(--theme-text-color) 10%, transparent);
 
   &:hover {
     background: var(--theme-table-hover, rgba(255, 255, 255, 0.08));
@@ -167,8 +167,8 @@
   letter-spacing: 0.04em;
   padding: 0.08rem 0.4rem;
   border-radius: 0.2rem;
-  background: var(--theme-nav-color, #3a3f44);
-  color: var(--theme-nav-text, #fff);
+  background: var(--theme-surface-subtle, #3a3f44);
+  color: var(--theme-surface-subtle-text, #fff);
   font-weight: 600;
   margin-bottom: 0.15rem;
 }

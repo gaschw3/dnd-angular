@@ -6,4 +6,8 @@
   pointer-events: none;
   z-index: 900;
   display: block;
+
+  &.behind-content {
+    z-index: 0;
+  }
 }

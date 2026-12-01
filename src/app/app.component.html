@@ -101,7 +101,8 @@
                 <div class="mb-3">
                   <label for="theme-select"><fa-icon [icon]="faSuperpowers" animation="spin" aria-hidden="true" /> Destination</label>
                   <select class="form-select form-select-sm mt-1" id="theme-select" #themeSelect [value]="theme()" (change)="setTheme(themeSelect.value)" name="theme">
-                    <option value="dark">Material Realm</option>
+                    <option value="dark">Aerth (Night)</option>
+                    <option value="light">Aerth (Day)</option>
                     <option value="greek">Arkhos</option>
                     <option value="ice">Seven Cities</option>
                     <option value="rainbow">Shizomi</option>
@@ -110,7 +111,7 @@
                     <option value="forest">Hidden Vale</option>
                   </select>
                 </div>
-                @if (theme() !== 'dark') {
+                @if (theme() !== 'dark' && theme() !== 'light') {
                   <div class="mb-3">
                     <div class="form-check form-switch">
                       <input type="checkbox" class="form-check-input" #particlesToggle [checked]="particles()" (change)="setParticles(particlesToggle.checked)" id="particles" name="particles">

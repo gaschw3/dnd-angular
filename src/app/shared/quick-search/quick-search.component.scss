@@ -75,8 +75,8 @@
 }
 
 .qs-close {
-  background: var(--theme-nav-color, #3a3f44);
-  color: var(--theme-nav-text, #fff);
+  background: var(--theme-surface-subtle, #3a3f44);
+  color: var(--theme-surface-subtle-text, #fff);
   font-weight: 600;
 
   &:hover {
@@ -104,7 +104,7 @@
   &.active {
     background: var(--theme-primary, #62c462);
     border-color: var(--theme-primary, #62c462);
-    color: #111;
+    color: var(--theme-on-primary, #111);
     font-weight: 600;
   }
 }
@@ -149,8 +149,8 @@
   letter-spacing: 0.04em;
   padding: 0.1rem 0.45rem;
   border-radius: 0.25rem;
-  background: var(--theme-nav-color, #3a3f44);
-  color: var(--theme-nav-text, #fff);
+  background: var(--theme-surface-subtle, #3a3f44);
+  color: var(--theme-surface-subtle-text, #fff);
   font-weight: 600;
 }
 
@@ -204,8 +204,8 @@
   border-top: 1px solid var(--theme-input-border, rgba(255, 255, 255, 0.12));
 
   kbd {
-    background: var(--theme-nav-color, #3a3f44);
-    color: var(--theme-nav-text, #fff);
+    background: var(--theme-surface-subtle, #3a3f44);
+    color: var(--theme-surface-subtle-text, #fff);
     padding: 0.1rem 0.35rem;
     border-radius: 0.2rem;
     font-size: 0.72rem;

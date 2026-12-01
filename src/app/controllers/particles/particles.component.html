@@ -1,1 +1,4 @@
-<canvas #canvas class="particle-canvas" aria-hidden="true"></canvas>
+<canvas #canvas class="particle-canvas" [class.behind-content]="theme() === 'rainbow'" aria-hidden="true"></canvas>
+@if (theme() === 'rainbow') {
+  <canvas #frontCanvas class="particle-canvas" aria-hidden="true"></canvas>
+}

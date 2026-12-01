@@ -5,12 +5,12 @@
         <app-detail-header [title]="s.name" [source]="s.source" [change]="s.change" [changeNote]="s.changeNote" [strikethrough]="!!s.replaced">
           <div detail-description>
             @if (s.replaced) {
-              <p class="mb-1">
+              <p class="display-subtitle mb-1">
                 <strong>Replaced — See: </strong>
                 <span [innerHtml]="'{@spell ' + s.replaced + '}' | richText"></span>
               </p>
             }
-            <p class="mb-0">
+            <p class="display-subtitle mb-0">
               <em [class]="'color-' + schoolKey()">{{ levelSchoolLabel() }}</em>
             </p>
           </div>

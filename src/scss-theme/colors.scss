@@ -72,43 +72,43 @@ h1 .text--op,
 
 // sourcebook colors
 .color-phb {
-  color: rgb(0, 119, 230) !important;
+  color: rgb(96, 178, 255) !important;
 }
 .color-phb\'24 {
-  color: rgb(0, 141, 201) !important;
+  color: rgb(68, 186, 238) !important;
 }
 .color-frhof {
   color: rgb(72, 179, 224) !important;
 }
 .color-au {
-  color: rgb(156, 124, 240) !important;
+  color: rgb(168, 140, 245) !important;
 }
 .color-wow {
   color: rgb(235, 125, 229) !important;
 }
 .color-efa {
-  color: rgb(186, 138, 72) !important;
+  color: rgb(212, 162, 92) !important;
 }
 .color-rhw {
-  color: rgb(168, 92, 198) !important;
+  color: rgb(192, 126, 218) !important;
 }
 .color-dsotdq {
-  color: rgb(221, 14, 14) !important;
+  color: rgb(238, 102, 102) !important;
 }
 .color-vamp {
-  color: rgb(161, 0, 35) !important;
+  color: rgb(232, 92, 122) !important;
 }
 .color-bmt {
-  color: rgb(214, 152, 74) !important;
+  color: rgb(224, 164, 88) !important;
 }
 .color-lfl {
   color: rgb(118, 198, 134) !important;
 }
 .color-pl {
-  color: rgb(176, 134, 212) !important;
+  color: rgb(186, 146, 222) !important;
 }
 .color-scc {
-  color: rgb(219, 132, 184) !important;
+  color: rgb(224, 140, 192) !important;
 }
 .color-sato {
   color: rgb(124, 178, 214) !important;
@@ -117,7 +117,7 @@ h1 .text--op,
   color: rgb(0, 230, 142) !important;
 }
 .color-ai {
-  color: rgb(0, 139, 7) !important;
+  color: rgb(88, 204, 96) !important;
 }
 .color-scag {
   color: rgb(255, 251, 34) !important;
@@ -129,59 +129,59 @@ h1 .text--op,
   color: rgb(241, 137, 137) !important;
 }
 .color-toa {
-  color: rgb(255, 127, 52) !important;
+  color: rgb(255, 144, 77) !important;
 }
 .color-dmg {
-  color: rgb(190, 14, 14) !important;
+  color: rgb(235, 100, 100) !important;
 }
 .color-ftd {
-  color: rgb(190, 14, 14) !important;
+  color: rgb(235, 100, 100) !important;
 }
 .color-sotdq {
-  color: rgb(190, 14, 14) !important;
+  color: rgb(235, 100, 100) !important;
 }
 .color-tce {
-  color: rgb(197, 103, 25) !important;
+  color: rgb(235, 148, 76) !important;
 }
 .color-erlw {
-  color: rgb(144, 24, 24) !important;
+  color: rgb(224, 104, 104) !important;
 }
 .color-vrgr {
-  color: rgb(119, 0, 0) !important;
+  color: rgb(220, 96, 96) !important;
 }
 .color-ggr {
   color: rgb(119, 223, 255) !important;
 }
 .color-skt {
-  color: rgb(11, 192, 183) !important;
+  color: rgb(56, 206, 198) !important;
 }
 .color-bgg {
-  color: rgb(11, 192, 183) !important;
+  color: rgb(56, 206, 198) !important;
 }
 .color-gos {
-  color: rgb(0, 255, 200) !important;
+  color: rgb(0, 240, 192) !important;
 }
 .color-pota {
-  color: rgb(0, 255, 200) !important;
+  color: rgb(0, 240, 192) !important;
 }
 .color-mot {
-  color: rgb(83, 175, 140) !important;
+  color: rgb(104, 196, 160) !important;
 }
 .color-mpmm {
-  color: rgb(92, 117, 141) !important;
+  color: rgb(146, 176, 204) !important;
 }
 .color-brew {
   color: rgb(235, 125, 229) !important;
 }
 .color-egw {
-  color: rgb(141, 115, 141) !important;
+  color: rgb(180, 152, 180) !important;
 }
 .color-other {
-  color: rgb(141, 115, 141) !important;
+  color: rgb(172, 154, 172) !important;
 }
 /* bestiary sources, mostly */
 .color-mm {
-  color: rgb(0, 119, 230) !important;
+  color: rgb(96, 178, 255) !important;
 }
 .color-vgm {
   color: rgb(0, 230, 142) !important;
@@ -190,26 +190,59 @@ h1 .text--op,
   color: rgb(255, 253, 119) !important;
 }
 .color-tftyp {
-  color: rgb(190, 14, 14) !important;
+  color: rgb(235, 100, 100) !important;
 }
 .color-hotdq {
-  color: rgb(190, 108, 14) !important;
+  color: rgb(232, 154, 68) !important;
 }
 .color-rot {
-  color: rgb(190, 108, 14) !important;
+  color: rgb(232, 154, 68) !important;
 }
 .color-oota {
-  color: rgb(137, 133, 172) !important;
+  color: rgb(166, 162, 204) !important;
 }
 .color-cos {
-  color: rgb(162, 0, 154) !important;
+  color: rgb(216, 112, 210) !important;
 }
 .color-bam {
-  color: rgb(182, 130, 183) !important;
+  color: rgb(196, 146, 198) !important;
 }
 .color-crcotn {
-  color: rgb(133, 57, 133) !important;
+  color: rgb(196, 132, 196) !important;
 }
 .color-idrotf {
   color: rgb(125, 187, 221) !important;
+}
+
+// Deeper semantic text colors on light themes (Aerth Day & Arkhos) so pale hues stay legible
+.theme-light,
+.theme-greek {
+  --change-buff: #1e7a34;
+  --change-nerf: #b82828;
+  --change-modified: #8c6200;
+
+  .text--pp { color: #196b6b !important; }
+  .text--gp { color: #826900 !important; }
+  .text--sp { color: #365780 !important; }
+  .text--cp { color: #7d4708 !important; }
+
+  .color-abjuration { color: #7a5c00 !important; }
+  .color-transmutation { color: #9c4a08 !important; }
+  .color-illusion { color: #0e5aa6 !important; }
+  .color-necromancy { color: #24212b !important; text-shadow: none; }
+  .color-enchantment { color: #8f1d89 !important; }
+  .color-evocation { color: #b51f1f !important; }
+  .color-conjuration { color: #197312 !important; }
+  .color-divination { color: #46505c !important; }
+
+  .color-phb, .color-mm { color: #0b57a4 !important; }
+  .color-phb\'24, .color-frhof, .color-sato, .color-idrotf { color: #0b648f !important; }
+  .color-ggr, .color-skt, .color-bgg, .color-gos, .color-pota { color: #0a6e66 !important; }
+  .color-xge, .color-vgm, .color-lfl, .color-ai, .color-mot { color: #146e3c !important; }
+  .color-scag, .color-wdh, .color-mtf { color: #7d6400 !important; }
+  .color-efa, .color-bmt, .color-toa, .color-tce, .color-hotdq, .color-rot { color: #8f470c !important; }
+  .color-ua, .color-dmg, .color-ftd, .color-sotdq, .color-dsotdq, .color-tftyp, .color-erlw, .color-vrgr, .color-vamp { color: #a61e28 !important; }
+  .color-wow, .color-brew, .color-scc, .color-cos { color: #8c227e !important; }
+  .color-au, .color-rhw, .color-pl, .color-bam, .color-crcotn, .color-oota { color: #5b3896 !important; }
+  .color-mpmm, .color-egw, .color-other { color: #4a5568 !important; }
 }

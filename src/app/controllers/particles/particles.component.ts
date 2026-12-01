@@ -21,6 +21,7 @@ interface Particle {
   phase: number;
   speed: number;
   color: string;
+  front?: boolean;
 }
 
 @Component({
@@ -31,9 +32,11 @@ interface Particle {
 export class ParticlesComponent implements AfterViewInit {
   readonly theme = input('ice');
   readonly canvasRef = viewChild<ElementRef<HTMLCanvasElement>>('canvas');
+  readonly frontCanvasRef = viewChild<ElementRef<HTMLCanvasElement>>('frontCanvas');
 
   private destroyRef = inject(DestroyRef);
   private ctx: CanvasRenderingContext2D | null = null;
+  private frontCtx: CanvasRenderingContext2D | null = null;
   private rafId: number | null = null;
   private particles: Particle[] = [];
   private width = 0;
@@ -44,7 +47,10 @@ export class ParticlesComponent implements AfterViewInit {
   constructor() {
     effect(() => {
       const currentTheme = this.theme();
+      const frontCanvas = this.frontCanvasRef()?.nativeElement;
+      this.frontCtx = frontCanvas ? frontCanvas.getContext('2d') : null;
       if (this.ctx) {
+        this.resize();
         this.initParticles(currentTheme);
       }
     });
@@ -63,6 +69,8 @@ export class ParticlesComponent implements AfterViewInit {
       return;
     }
     this.ctx = canvas.getContext('2d');
+    const frontCanvas = this.frontCanvasRef()?.nativeElement;
+    this.frontCtx = frontCanvas ? frontCanvas.getContext('2d') : null;
     this.resize();
     this.initParticles(this.theme());
     this.startLoop();
@@ -85,6 +93,13 @@ export class ParticlesComponent implements AfterViewInit {
     canvas.width = Math.floor(this.width * dpr);
     canvas.height = Math.floor(this.height * dpr);
     this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    const frontCanvas = this.frontCanvasRef()?.nativeElement;
+    if (frontCanvas && this.frontCtx) {
+      frontCanvas.width = canvas.width;
+      frontCanvas.height = canvas.height;
+      this.frontCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
   }
 
   private initParticles(theme: string): void {
@@ -130,19 +145,24 @@ export class ParticlesComponent implements AfterViewInit {
       }
     } else if (theme === 'rainbow') {
       const neonCount = isMobile ? 55 : 110;
+      // mostly cyan/magenta/violet with occasional green and yellow accents
+      const neonPalette = ['#00f7ff', '#00f7ff', '#ff00dd', '#ff00dd', '#bb00ff', '#bb00ff', '#7dff9e', '#ffe600'];
       for (let i = 0; i < neonCount; i++) {
-        const hue = 175 + Math.random() * 145; // cyan -> violet -> magenta
+        const down = Math.random() > 0.5;
+        const length = 90 + Math.random() * 200;
         list.push({
           x: Math.random() * w,
           y: Math.random() * h,
           vx: 0,
-          vy: (Math.random() > 0.5 ? 1 : -1) * (35 + Math.random() * 65),
-          size: 1.5 + Math.random() * 1.2,
-          length: 28 + Math.random() * 90,
-          alpha: 0.35 + Math.random() * 0.5,
-          phase: Math.random() * Math.PI * 2,
+          vy: (down ? 1 : -1) * (180 + Math.random() * 280),
+          size: 1.5 + Math.random() * 1.4,
+          length,
+          alpha: 0.4 + Math.random() * 0.5,
+          // cutoff y where this stream fades out (some stop mid-screen like data packets)
+          phase: down ? h * (0.35 + Math.random() * 0.75) : h * (-0.1 + Math.random() * 0.75),
           speed: 0.8 + Math.random(),
-          color: `hsl(${Math.floor(hue)}, 90%, 62%)`
+          color: neonPalette[Math.floor(Math.random() * neonPalette.length)],
+          front: Math.random() < 0.15
         });
       }
     } else if (theme === 'end') {
@@ -369,35 +389,56 @@ export class ParticlesComponent implements AfterViewInit {
   }
 
   private drawRainbow(ctx: CanvasRenderingContext2D, w: number, h: number, dt: number): void {
+    const front = this.frontCtx;
+    if (front) {
+      front.clearRect(0, 0, w, h);
+      front.save();
+      front.lineCap = 'round';
+    }
     ctx.save();
     ctx.lineCap = 'round';
 
     for (const p of this.particles) {
       p.y += p.vy * dt;
-      if (p.vy > 0 && p.y - p.length > h) {
-        p.y = -p.length;
+      const down = p.vy > 0;
+      const head = down ? p.y + p.length : p.y;
+      const tail = down ? p.y : p.y + p.length;
+      const remaining = down ? p.phase - head : head - p.phase;
+
+      // fade out smoothly as the streak reaches its mid-screen (or off-screen) cutoff, then respawn
+      if (remaining < -p.length * 0.35 || (down && p.y > h) || (!down && p.y + p.length < 0)) {
+        const nextDown = Math.random() > 0.5;
+        p.vy = (nextDown ? 1 : -1) * Math.abs(p.vy);
         p.x = Math.random() * w;
-      } else if (p.vy < 0 && p.y + p.length < 0) {
-        p.y = h + p.length;
-        p.x = Math.random() * w;
+        p.y = nextDown ? -p.length : h;
+        p.phase = nextDown ? h * (0.35 + Math.random() * 0.75) : h * (-0.1 + Math.random() * 0.75);
+        p.front = Math.random() < 0.15;
+        continue;
       }
 
-      const grad = ctx.createLinearGradient(p.x, p.y, p.x, p.y + p.length);
-      grad.addColorStop(0, 'rgba(0, 0, 0, 0)');
-      grad.addColorStop(0.5, p.color);
-      grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+      const fade = remaining < p.length ? Math.max(0, (remaining + p.length * 0.35) / (p.length * 1.35)) : 1;
+      const target = p.front && front ? front : ctx;
 
-      ctx.globalAlpha = p.alpha;
-      ctx.strokeStyle = grad;
-      ctx.lineWidth = p.size;
-      ctx.shadowColor = p.color;
-      ctx.shadowBlur = 10;
-      ctx.beginPath();
-      ctx.moveTo(p.x, p.y);
-      ctx.lineTo(p.x, p.y + p.length);
-      ctx.stroke();
+      // trailing fade from tail toward a bright hot-white leading tip in the direction of travel
+      const grad = target.createLinearGradient(p.x, tail, p.x, head);
+      grad.addColorStop(0, 'rgba(0, 0, 0, 0)');
+      grad.addColorStop(0.75, p.color);
+      grad.addColorStop(0.95, p.color);
+      grad.addColorStop(1, '#ffffff');
+
+      // keep the few foreground streaks slightly translucent so card text stays easy to read
+      target.globalAlpha = p.alpha * fade * (p.front ? 0.65 : 1);
+      target.strokeStyle = grad;
+      target.lineWidth = p.size;
+      target.shadowColor = p.color;
+      target.shadowBlur = 10;
+      target.beginPath();
+      target.moveTo(p.x, tail);
+      target.lineTo(p.x, head);
+      target.stroke();
     }
     ctx.restore();
+    front?.restore();
   }
 
   private drawEnd(ctx: CanvasRenderingContext2D, w: number, h: number, dt: number): void {
