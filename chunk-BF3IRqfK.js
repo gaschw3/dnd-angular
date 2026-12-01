@@ -1,0 +1,1 @@
+import{t as P}from"./chunk-B4B9-BCk.js";import"./chunk-B6onz3_9.js";import"./chunk-BXqtxV4B.js";import"./main-ZJMFZQKO.js";export{P as AncestryComponent};

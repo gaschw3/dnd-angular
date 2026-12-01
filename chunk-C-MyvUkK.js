@@ -1,0 +1,1 @@
+import{t as z}from"./chunk-DfSQD8XM.js";import"./chunk-B6onz3_9.js";import"./chunk-BXqtxV4B.js";import"./main-ZJMFZQKO.js";export{z as SpellComponent};

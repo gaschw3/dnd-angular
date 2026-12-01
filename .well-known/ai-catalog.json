@@ -1,0 +1,39 @@
+{
+  "specVersion": "1.0",
+  "host": {
+    "displayName": "EotCC 5e — Explorers of the Candle Cove",
+    "identifier": "did:web:gaschw3.github.io:dnd-angular"
+  },
+  "entries": [
+    {
+      "identifier": "urn:air:gaschw3.github.io:eotcc:llms-guide",
+      "displayName": "EotCC 5e Reference Guide (llms.txt)",
+      "type": "text/markdown",
+      "url": "https://gaschw3.github.io/dnd-angular/llms.txt",
+      "representativeQueries": [
+        "What D&D 5e reference pages are available on EotCC 5e?",
+        "Where can I find spells, classes, items, and bestiary data for Explorers of the Candle Cove?"
+      ]
+    },
+    {
+      "identifier": "urn:air:gaschw3.github.io:eotcc:classes-index",
+      "displayName": "D&D 5e Classes Index",
+      "type": "application/json",
+      "url": "https://gaschw3.github.io/dnd-angular/assets/data/2026/classes/index.json",
+      "representativeQueries": [
+        "List all playable D&D 5e classes in EotCC 5e",
+        "Find the JSON data file for a specific D&D class"
+      ]
+    },
+    {
+      "identifier": "urn:air:gaschw3.github.io:eotcc:spells-data",
+      "displayName": "D&D 5e Spells Compendium JSON",
+      "type": "application/json",
+      "url": "https://gaschw3.github.io/dnd-angular/assets/data/2024/spells.json",
+      "representativeQueries": [
+        "Look up a D&D 5e spell descriptions, level, and components",
+        "Check EotCC campaign spell modifications"
+      ]
+    }
+  ]
+}
