@@ -1,22 +1,19 @@
-// Axiom, the plane of Law. Everything keeps to one strict tick a second: brass gears step forward only
-// on the tick and hold, a pendulum keeps time, and motes advance one cell per tick at right angles. Over
-// every four ticks, a ring of light pulses through a grid, then a rest, then the screen edges beat a cold
-// blue heartbeat, then a rest. The cursor is replaced by a brass reticle that snaps to the grid.
+// Brass gears and a grid with a ticking pendulum.
+// Cursor is replaced by a reticle that snaps to the grid.
 
-const TAU = Math.PI * 2;
-const rand = (a: number, b: number): number => a + Math.random() * (b - a);
+import { TAU, rand } from './effect-utils';
+import { EffectFrame, EffectLayout, ThemeEffect } from './theme-effect';
 
 // seconds between ticks
 const BEAT = 1;
 // how long each escapement step takes to ease forward and settle
 const STEP_TIME = 0.32;
-// background grid spacing, and the cursor's snap (half the grid)
+// background grid spacing
 const CELL = 30;
-const SNAP = 15;
-// gear tooth size: a gear's radius is teeth * MOD / 2, so meshing gears share a tooth size
+const SNAP = CELL / 2;
+
+// element size modifiers; gear size, pendulum bob size, pendulum widest swing in rads, pendulum length
 const MOD = 4.3;
-// size of the pendulum bob, its widest swing (radians), and its length as a share of the screen height.
-// it hangs from the very top of the screen, so the navbar hides where the rod starts
 const BOB = 21;
 const SWING = 0.32;
 const PENDULUM_LENGTH = 0.58;
@@ -33,7 +30,6 @@ interface Gear {
   teeth: number;
   r: number;
   dir: number;
-  // turns per step relative to the first gear of its train
   ratio: number;
   phase: number;
 }
@@ -47,7 +43,7 @@ interface Mote {
   dy: number;
 }
 
-export class AxiomEffect {
+export class AxiomEffect implements ThemeEffect {
   private w = 0;
   private h = 0;
   private top = 0;
@@ -61,15 +57,13 @@ export class AxiomEffect {
   private pointer: { x: number; y: number } | null = null;
   private reticle = { x: 0, y: 0, gx: NaN, gy: NaN, click: 9 };
 
-  // top is where the grid starts (just under the navbar), so it lines up with the page
-  reset(w: number, h: number, top: number): void {
+  reset({ width: w, height: h, navBottom }: EffectLayout): void {
     this.w = w;
     this.h = h;
-    this.top = Math.ceil(top / CELL) * CELL;
+    // the grid starts on the first row below the navbar, so it lines up with the page
+    this.top = Math.ceil(Math.max(0, navBottom) / CELL) * CELL;
     const below = h - this.top;
 
-    // hang the pendulum far enough in from the left that its whole swing stays on screen (but never
-    // past a third of the way across), and set the upper gears just to the left of its pivot
     const reach = Math.sin(SWING) * h * PENDULUM_LENGTH + BOB + 8;
     this.pivotX = Math.min(w * 0.33, Math.max(w * 0.18, reach));
 
@@ -95,7 +89,7 @@ export class AxiomEffect {
     this.pointer = null;
   }
 
-  draw(ctx: CanvasRenderingContext2D, dt: number): void {
+  draw({ ctx, cursor, dt }: EffectFrame): void {
     this.time += dt;
     const steps = Math.floor(this.time / BEAT);
     const since = this.time - steps * BEAT;
@@ -103,9 +97,8 @@ export class AxiomEffect {
       this.lastStep = steps;
       this.stepMotes();
     }
-    // a four-tick cycle: the grid pulse on the first tick, a rest, the heartbeat on the third, a rest.
-    // gears, hand, motes and pendulum still keep every tick.
-    // the heartbeat is timed from its own tick, so its slow ebb carries on through the rest that follows
+    // four beat cycle: grid pulse, a rest, heartbeat, rest.
+    // gears, hand, motes and pendulum move every beat
     const cycle = this.time % (BEAT * 4);
     const kick = cycle >= BEAT * 2 ? this.swell(cycle - BEAT * 2) : 0;
 
@@ -116,11 +109,14 @@ export class AxiomEffect {
     this.drawMotes(ctx, since);
     this.drawHeartbeat(ctx, kick);
     ctx.restore();
+
+    if (cursor) {
+      this.drawCursor(cursor, dt);
+    }
   }
 
-  // the cursor of Law: snaps to a lattice at half the grid spacing (so it also lands on every grid dot),
-  // slides there in a blink, and clicks with a small blue ring whenever it lands on a dot
-  drawCursor(ctx: CanvasRenderingContext2D, dt: number): void {
+  // the cursor of Law: snaps to the grid and pings it if it touches a dot
+  private drawCursor(ctx: CanvasRenderingContext2D, dt: number): void {
     ctx.clearRect(0, 0, this.w, this.h);
     const p = this.pointer;
     if (!p) {
@@ -176,8 +172,7 @@ export class AxiomEffect {
     ctx.restore();
   }
 
-  // the grid of Law: on the first tick of every four, a ring of light ripples out from the center through
-  // the dots, fading out over two ticks so it's gone before the heartbeat strikes
+  // grid of canvas2D dots, overlays the existing css one
   private drawGrid(ctx: CanvasRenderingContext2D): void {
     const { w, h, top } = this;
     const ox = w * 0.5;
@@ -212,7 +207,6 @@ export class AxiomEffect {
     ctx.stroke();
   }
 
-  // the one thing that never stops: a smooth swing, once per beat
   private drawPendulum(ctx: CanvasRenderingContext2D): void {
     const swing = Math.sin((this.time * Math.PI) / BEAT) * SWING;
     const px = this.pivotX;
@@ -272,7 +266,7 @@ export class AxiomEffect {
       ctx.stroke();
     }
 
-    // a clock face around the great gear, its hand stepping one mark per beat
+    // a 'clock' wheel around the biggest gear
     const big = this.gears[0];
     if (big) {
       const dialR = big.r + MOD * 5;
@@ -296,7 +290,7 @@ export class AxiomEffect {
       ctx.stroke();
     }
 
-    // the large gears glow warmly with the heartbeat
+    // some gears glow with the heartbeat
     if (kick > 0.02) {
       ctx.globalCompositeOperation = 'lighter';
       ctx.globalAlpha = kick * 0.3;
@@ -309,7 +303,7 @@ export class AxiomEffect {
     }
   }
 
-  // motes glide one cell per beat, turning only at right angles and reversing at the edges
+  // motes move around once per beat (right angles only, obviously)
   private drawMotes(ctx: CanvasRenderingContext2D, since: number): void {
     const e = Math.min(1, since / STEP_TIME);
     const ease = 1 - Math.pow(1 - e, 3);
@@ -344,7 +338,6 @@ export class AxiomEffect {
     }
   }
 
-  // the heartbeat of Law: the screen edges strike cold blue on the third tick of every four
   private drawHeartbeat(ctx: CanvasRenderingContext2D, kick: number): void {
     const { w, h } = this;
     const grad = ctx.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.36, w / 2, h / 2, Math.hypot(w, h) * 0.56);
@@ -355,21 +348,17 @@ export class AxiomEffect {
     ctx.fillRect(0, 0, w, h);
   }
 
-  // the heartbeat's shape: a calm swell that peaks about half a second in, then ebbs away slowly
   private swell(since: number): number {
     const PEAK = 0.45;
     const x = since / PEAK;
     return x * Math.exp(1 - x);
   }
 
-  // an escapement: each beat the position eases forward one step with a small overshoot, then holds
   private escapement(steps: number, since: number): number {
     const e = Math.min(1, since / STEP_TIME);
     return steps + 1 + 2.2 * Math.pow(e - 1, 3) + 1.2 * Math.pow(e - 1, 2);
   }
 
-  // a train of meshing gears: each sits against the last at the given angle, turning the other way at
-  // the speed its tooth count dictates, offset half a tooth so the teeth interlock
   private gearTrain(x: number, y: number, specs: [number, number][]): Gear[] {
     const train: Gear[] = [];
     let prev: Gear | null = null;

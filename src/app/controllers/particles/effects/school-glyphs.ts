@@ -1,10 +1,10 @@
-// Spell school glyphs for the Sea of Stars sigils, as filled SVG paths.
+// Spell school glyphs for the Sea of Stars sigils, as SVG paths.
 // The paths come from one shared sheet, so each glyph is measured and re-centered once before drawing.
 
 export interface SchoolGlyph {
   name: string;
   color: string;
-  // schools drawn dark (necromancy) get a light glow instead of glowing in their own color
+  // Necromancy (black) get a glow instead of using its own color
   glow?: string;
   d: string;
 }
@@ -14,7 +14,6 @@ export interface PreparedGlyph {
   path: Path2D;
   cx: number;
   cy: number;
-  // scales the glyph so its longest side spans 2 units (-1..1)
   unit: number;
 }
 
@@ -62,7 +61,7 @@ export const SCHOOL_GLYPHS: SchoolGlyph[] = [
   }
 ];
 
-// measures each path in a throwaway SVG so glyphs from anywhere on the source sheet draw centered
+// build a throwaway SVG with all the glyphs and center them
 export function prepareSchoolGlyphs(): PreparedGlyph[] {
   const ns = 'http://www.w3.org/2000/svg';
   const svg = document.createElementNS(ns, 'svg');
