@@ -9,7 +9,7 @@
     <script>
       // paint the saved theme background (or the default) so you don't get a white flash on first load.
       (function () {
-        var bootColors = { royal: '#16111c', light: '#eef1f5', greek: '#f7dfc7', dark: '#272b30', forest: '#0e120e', ice: '#0a0046', rainbow: '#1b1424', end: '#110d12' };
+        var bootColors = { royal: '#16111c', light: '#eef1f5', greek: '#f7dfc7', dark: '#272b30', forest: '#0e120e', ice: '#0a0046', rainbow: '#1b1424', end: '#110d12', stars: '#0b0d24', axiom: '#0b141d' };
         var theme = 'dark';
         try { theme = localStorage.getItem('theme') || theme; } catch (e) {}
         document.documentElement.style.setProperty('--boot-bg-color', bootColors[theme] || bootColors.dark);
@@ -22,7 +22,7 @@
     <link rel="apple-touch-icon" href="icon_maskable_192.png">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <!-- theme-only fonts; loaded async so they never block first paint -->
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mate+SC&family=Monoton&family=Iceberg&family=UnifrakturCook:wght@700&display=swap" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400..700&family=Mate+SC&family=Monoton&family=Iceberg&family=Share+Tech+Mono&family=UnifrakturCook:wght@700&display=swap" media="print" onload="this.media='all'">
     <meta name="theme-color" content="#424a4f">
 
     <!-- Global site tag (gtag.js) - Google Analytics -->

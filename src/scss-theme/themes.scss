@@ -182,6 +182,79 @@
   --theme-input-border: rgba(255, 255, 255, 0.18);
 }
 
+:root:has(> body > app-root > .theme-axiom),
+.theme-axiom {
+  color-scheme: dark;
+  --theme-bg-color: #0b141d;
+  --theme-header-font: "Share Tech Mono", monospace;
+  --theme-nav-color: #101c28;
+  --theme-nav-text: #d5dde6;
+  --theme-nav-hover: #d9b56a;
+  --theme-brand-text: #c9a25a;
+  --theme-brand-text-hover: #e6c98a;
+  --theme-card-color: #101c28;
+  --theme-card-hover: #0d1822;
+  --theme-surface-subtle: #172636;
+  --theme-surface-subtle-text: #dde4ec;
+  --theme-alert-bg: #1b2c3e;
+  --theme-text-color: #d5dde6;
+  --theme-text-link-color: #ffffff;
+  --theme-dropdown-active-color: #f1dca8;
+  --theme-dropdown-active-bg: #1b2c3e;
+  --theme-link-color: #7fc4ff;
+  --theme-link-hover: #b9e0ff;
+  --theme-primary: #d9b56a;
+  --theme-on-primary: #14100a;
+  --theme-secondary: #7fc4ff;
+  --theme-tertiary: #c9733e;
+  --theme-header-color: #d9b56a;
+  --theme-btn-gradient: linear-gradient(#24384d, #1c2d3f 60%, #172535);
+  --theme-btn-gradient-active: linear-gradient(#0c151e, #101b26 40%, #14202d);
+  --theme-paginate-selected: #d9b56a;
+  --theme-paginate-selected-text: #14100a;
+  --theme-table-active: #1b2c3e;
+  --theme-table-hover: rgba(127, 196, 255, 0.08);
+  --theme-input-bg: #0e1923;
+  --theme-input-border: rgba(201, 162, 90, 0.32);
+}
+
+:root:has(> body > app-root > .theme-stars),
+.theme-stars {
+  color-scheme: dark;
+  --theme-bg-color: #0b0d24;
+  --theme-bg: radial-gradient(ellipse at top, #1d1a52 0%, #0b0d24 65%);
+  --theme-header-font: "Cinzel", serif;
+  --theme-nav-color: #12153a;
+  --theme-nav-text: #e8e6ff;
+  --theme-nav-hover: #f1d58f;
+  --theme-brand-text: #e9c46a;
+  --theme-brand-text-hover: #f6e2a8;
+  --theme-card-color: #181b3d;
+  --theme-card-hover: #141734;
+  --theme-surface-subtle: #222653;
+  --theme-surface-subtle-text: #e3e5fa;
+  --theme-alert-bg: #262a5a;
+  --theme-text-color: #d9dbf2;
+  --theme-text-link-color: #ffffff;
+  --theme-dropdown-active-color: #f1d58f;
+  --theme-dropdown-active-bg: #262a5a;
+  --theme-link-color: #9fb4ff;
+  --theme-link-hover: #d2dcff;
+  --theme-primary: #e9c46a;
+  --theme-on-primary: #14102a;
+  --theme-secondary: #8fa8ff;
+  --theme-tertiary: #c9a7ff;
+  --theme-header-color: #f1d58f;
+  --theme-btn-gradient: linear-gradient(#2c3170, #23285e 60%, #1c204e);
+  --theme-btn-gradient-active: linear-gradient(#11132e, #161939 40%, #1b1e46);
+  --theme-paginate-selected: #e9c46a;
+  --theme-paginate-selected-text: #14102a;
+  --theme-table-active: #262a5a;
+  --theme-table-hover: rgba(143, 168, 255, 0.1);
+  --theme-input-bg: #12153a;
+  --theme-input-border: rgba(233, 196, 106, 0.3);
+}
+
 :root:has(> body > app-root > .theme-ice),
 .theme-ice {
   color-scheme: dark;

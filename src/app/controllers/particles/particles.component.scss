@@ -6,8 +6,63 @@
   pointer-events: none;
   z-index: 900;
   display: block;
+  opacity: 1;
+  // fades in/out when themes chage or occultum is turned on/off
+  transition: opacity 0.6s ease-out;
 
   &.behind-content {
     z-index: 0;
+  }
+
+  // Axiom's reticle sits above the navbar, menus and popups
+  &.cursor-canvas {
+    z-index: 2147483000;
+  }
+
+  &.fading {
+    opacity: 0;
+    transition-duration: 0.35s;
+    transition-timing-function: ease-in;
+  }
+}
+
+// Worldbreaker page mirage: a click-through strip over the bottom of the screen that bends the page
+// behind it, strongest at the bottom and fading out upward
+.mirage-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+.mirage {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 32vh;
+  pointer-events: none;
+  z-index: 899;
+  backdrop-filter: url(#occultum-mirage);
+  mask-image: linear-gradient(to top, #000 0%, #000 50%, transparent 100%);
+  opacity: 1;
+  transition: opacity 0.6s ease-out;
+
+  &.fading {
+    opacity: 0;
+    transition-duration: 0.35s;
+    transition-timing-function: ease-in;
+  }
+}
+
+@starting-style {
+  .particle-canvas,
+  .mirage {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .particle-canvas {
+    transition: none;
   }
 }

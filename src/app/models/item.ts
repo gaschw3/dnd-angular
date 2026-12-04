@@ -43,7 +43,7 @@ export interface Item extends Omit<RawItem, 'change'> {
   subtitleText: string;
   damageText: string;
   valueAmount: number;
-  valueUnit: 'gp' | 'sp' | 'cp' | '';
+  valueUnit: 'op' | 'gp' | 'sp' | 'cp' | '';
   valueFormatted: string;
   raritySort: number;
   searchText: string;
@@ -213,11 +213,15 @@ function formatItemDamage(item: RawItem): string {
 
 function formatItemValue(value?: number): {
   valueAmount: number;
-  valueUnit: 'gp' | 'sp' | 'cp' | '';
+  valueUnit: 'op' | 'gp' | 'sp' | 'cp' | '';
   valueFormatted: string;
 } {
   if (!value) {
     return { valueAmount: 0, valueUnit: '', valueFormatted: '' };
+  }
+  if (value / 1000000000 >= 1) {
+    const amt = value / 100;
+    return { valueAmount: amt, valueUnit: 'op', valueFormatted: `1 op` };
   }
   if (value / 100 >= 1) {
     const amt = value / 100;

@@ -1,0 +1,221 @@
+@use 'sass:list';
+
+// Occultum effects: the four occultum colors, the ever-shifting chromatic "forms" its text takes,
+// and the phosphene Occultum switch in the Planar Portal menu.
+$op-green: rgb(0, 255, 0);
+$op-magenta: rgb(255, 0, 255);
+$op-cyan: rgb(0, 255, 255);
+$op-yellow: rgb(255, 255, 0);
+
+// each form is a list of shadows as (x y blur color), in small-text pixels
+$op-forms: (
+  ((-1 0 1 $op-green), (0 1 1 $op-cyan)),
+  ((-2 0 0 $op-green), (2 0 0 $op-magenta)),
+  ((1 -1 1 $op-yellow), (-1 1 1 $op-cyan)),
+  ((2 0 0 $op-green), (-2 0 0 $op-magenta), (0 1 3 $op-cyan)),
+  ((0 -1 0 $op-magenta), (0 1 0 $op-green), (1 0 2 $op-yellow)),
+  ((-3 0 0 $op-cyan), (3 0 0 $op-yellow)),
+  ((-1 1 1 $op-magenta), (1 -1 1 $op-green), (0 0 3 $op-cyan)),
+  ((2 1 0 $op-yellow), (-2 -1 0 $op-cyan)),
+  ((-1 0 0 $op-green), (1 0 0 $op-magenta), (0 0 4 $op-yellow)),
+  ((3 0 0 $op-magenta), (-3 0 0 $op-green), (0 -1 3 $op-cyan)),
+  ((0 1 1 $op-cyan), (-1 -1 1 $op-yellow)),
+  ((-2 0 0 $op-magenta), (2 0 0 $op-cyan)),
+  ((1 1 1 $op-green), (-1 -1 1 $op-magenta), (2 0 2 $op-yellow)),
+  ((-2 1 0 $op-yellow), (2 -1 0 $op-green), (0 0 2 $op-magenta))
+);
+// when each form cuts in (% of the loop); uneven so it never feels like a beat
+$op-stops: 0, 7, 11, 19, 26, 29, 38, 47, 52, 61, 70, 74, 83, 91;
+
+@function op-shadow($form, $scale, $blur) {
+  $out: ();
+  @each $s in $form {
+    $shadow: (list.nth($s, 1) * $scale * 1px) (list.nth($s, 2) * $scale * 1px) ((list.nth($s, 3) * $scale + $blur) * 1px) list.nth($s, 4);
+    $out: list.append($out, $shadow, $separator: comma);
+  }
+  @return $out;
+}
+
+@mixin op-forms-keyframes($name, $scale, $blur) {
+  @keyframes #{$name} {
+    @for $i from 1 through list.length($op-stops) {
+      #{list.nth($op-stops, $i) * 1%} {
+        text-shadow: op-shadow(list.nth($op-forms, $i), $scale, $blur);
+      }
+    }
+    100% {
+      text-shadow: op-shadow(list.nth($op-forms, 1), $scale, $blur);
+    }
+  }
+}
+
+@include op-forms-keyframes(op-forms, 1, 0);
+// the title's splits are wider and softer, to match its big glow
+@include op-forms-keyframes(op-forms-title, 2, 2);
+
+// Occultum text on item cards (the Items page and hover previews) and in the Items table never
+// settles into one form
+app-item .text--op,
+app-items .text--op {
+  animation: op-forms 6.1s steps(1, end) infinite;
+}
+
+// in the table, an occultum price sits beside the name, so give it its own clock
+app-items td.text--op {
+  animation-duration: 5.3s;
+  animation-delay: -3.1s;
+}
+
+// offset so the title and the body text don't change forms in lockstep
+app-item .display-title .text--op {
+  animation-name: op-forms-title;
+  animation-delay: -2.3s;
+}
+
+// Each Occultum mention in the description keeps its own clock. Its position in its paragraph sets the
+// loop length (so neighbors drift apart) and a start offset, and the paragraph's position adds another
+// offset, so mentions in different paragraphs don't line up either.
+$op-span-durations: 6.1s, 5.3s, 7.3s, 6.7s;
+$op-span-delays: 0s, -1.9s, -3.4s;
+$op-block-delays: 0s, -2.7s, -0.8s, -4.4s;
+
+app-item .feature-text {
+  .text--op {
+    animation-delay: calc(var(--op-span-delay, 0s) + var(--op-block-delay, 0s));
+  }
+
+  @for $i from 1 through list.length($op-span-durations) {
+    .text--op:nth-of-type(4n + #{$i}) {
+      animation-duration: list.nth($op-span-durations, $i);
+    }
+  }
+
+  @for $i from 1 through list.length($op-span-delays) {
+    .text--op:nth-of-type(3n + #{$i}) {
+      --op-span-delay: #{list.nth($op-span-delays, $i)};
+    }
+  }
+
+  @for $i from 1 through list.length($op-block-delays) {
+    :is(p, li, td):nth-child(4n + #{$i}) {
+      --op-block-delay: #{list.nth($op-block-delays, $i)};
+    }
+  }
+}
+
+// The Occultum switch: phosphenes, the colors behind pressed eyelids, blooming over near-black and
+// glitching with a chromatic split every few seconds. Selected by id so it outranks every theme's switch.
+$op-split: -1px 0 3px rgba($op-green, 0.75), 1px 0 3px rgba($op-magenta, 0.75), 0 0 8px rgba($op-cyan, 0.3);
+$op-split-wide: -3px 0 1px rgba($op-green, 0.9), 3px 0 1px rgba($op-magenta, 0.9), 0 0 10px rgba($op-yellow, 0.5);
+
+.form-switch #particles:checked {
+  border-color: transparent;
+  background-color: #150c1c;
+  background-image:
+    var(--bs-form-switch-bg),
+    radial-gradient(circle, rgba($op-magenta, 0.95) 0, rgba($op-magenta, 0) 45%),
+    radial-gradient(circle, rgba($op-green, 0.9) 0, rgba($op-green, 0) 45%),
+    radial-gradient(circle, rgba($op-cyan, 0.9) 0, rgba($op-cyan, 0) 45%);
+  background-size: auto, 160% 260%, 150% 240%, 170% 250%;
+  background-position: right center, 10% 40%, 60% 70%, 90% 30%;
+  box-shadow: $op-split;
+  animation: occultum-phosphene 4.7s ease-in-out infinite, occultum-flicker 0.9s steps(1, end);
+
+  // the turn-on flicker, then the same ever-shifting forms as Occultum text on item cards
+  + .form-check-label {
+    animation: occultum-label-flicker 0.9s steps(1, end), op-forms 6.1s steps(1, end) 0.9s infinite;
+  }
+}
+
+@keyframes occultum-phosphene {
+  0%,
+  100% {
+    background-position: right center, 10% 40%, 60% 70%, 90% 30%;
+    box-shadow: $op-split;
+  }
+  36% {
+    background-position: right center, 30% 60%, 40% 30%, 70% 60%;
+    box-shadow: $op-split;
+  }
+  // glitch: the blooms jump and the edges split, then snap back
+  37% {
+    background-position: right center, 85% 20%, 10% 85%, 40% 10%;
+    box-shadow: $op-split-wide;
+  }
+  39% {
+    background-position: right center, 35% 55%, 45% 35%, 65% 55%;
+    box-shadow: $op-split;
+  }
+  70% {
+    background-position: right center, 70% 50%, 20% 40%, 10% 70%;
+    box-shadow: $op-split;
+  }
+  71% {
+    background-position: right center, 20% 90%, 90% 15%, 60% 85%;
+    box-shadow: 3px 0 1px rgba($op-green, 0.9), -3px 0 1px rgba($op-magenta, 0.9), 0 0 10px rgba($op-cyan, 0.5);
+  }
+  72% {
+    background-position: right center, 65% 50%, 25% 45%, 15% 65%;
+    box-shadow: $op-split;
+  }
+}
+
+// switching on: a stuttering flash that holds each frame rather than fading between them
+@keyframes occultum-flicker {
+  0% {
+    filter: brightness(2.2) saturate(1.8);
+    box-shadow: -4px 0 2px $op-green, 4px 0 2px $op-magenta, 0 0 16px $op-cyan;
+  }
+  12% {
+    filter: brightness(0.4);
+    box-shadow: none;
+  }
+  22% {
+    filter: brightness(1.9) saturate(1.6);
+    box-shadow: 4px 0 2px $op-green, -4px 0 2px $op-magenta, 0 0 12px $op-yellow;
+  }
+  34% {
+    filter: brightness(0.7);
+    box-shadow: $op-split;
+  }
+  48% {
+    filter: brightness(1.4);
+    box-shadow: $op-split-wide;
+  }
+  62%,
+  100% {
+    filter: none;
+    box-shadow: $op-split;
+  }
+}
+
+@keyframes occultum-label-flicker {
+  0% {
+    text-shadow: -2px 0 0 $op-green, 2px 0 0 $op-magenta, 0 1px 3px $op-cyan;
+  }
+  12% {
+    text-shadow: none;
+  }
+  22% {
+    text-shadow: 2px 0 0 $op-green, -2px 0 0 $op-magenta, 0 -1px 2px $op-yellow;
+  }
+  34% {
+    text-shadow: none;
+  }
+  48% {
+    text-shadow: -1px 0 0 rgba($op-green, 0.8), 1px 0 0 rgba($op-magenta, 0.8);
+  }
+  62%,
+  100% {
+    text-shadow: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  app-item .text--op,
+  app-items .text--op,
+  .form-switch #particles:checked,
+  .form-switch #particles:checked + .form-check-label {
+    animation: none;
+  }
+}

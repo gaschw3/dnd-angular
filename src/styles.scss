@@ -1,6 +1,7 @@
 /* General styles used on multiple pages */
 @use './scss-theme/themes';
 @use './scss-theme/colors';
+@use './scss-theme/occultum';
 @use './scss-theme/display';
 
 // Responsive multi-column cards
@@ -98,9 +99,66 @@
 }
 
 // Themes using full-page gradient or whole-page image instead of side border tiles
-.theme-ice .theme-container {
+.theme-ice .theme-container,
+.theme-stars .theme-container {
   background: var(--theme-bg) no-repeat center center fixed;
   background-size: cover;
+}
+
+// Sea of Stars and Axiom draw their effects behind the page, so content sits above the particle canvas
+.theme-stars .theme-container > main,
+.theme-axiom .theme-container > main {
+  position: relative;
+  z-index: 1;
+}
+
+// Axiom is the plane of Law: every corner is square. Radio buttons and the character builder's progress
+// ring stay round, since they only make sense as circles.
+.theme-axiom {
+  --bs-border-radius: 0;
+  --bs-border-radius-sm: 0;
+  --bs-border-radius-lg: 0;
+  --bs-border-radius-xl: 0;
+  --bs-border-radius-xxl: 0;
+  --bs-border-radius-pill: 0;
+
+  *:not([type='radio'], .progress-circle, .progress-circle *),
+  *:not(.progress-circle)::before,
+  *:not(.progress-circle)::after {
+    border-radius: 0 !important;
+  }
+}
+
+// Axiom's fixed dot grid. It sits exactly under the Occultum effect's dots (30px apart, starting 15px in
+// from the left and on multiples of 30px down), so turning the effect on lights the same grid.
+.theme-axiom .theme-container {
+  background-color: var(--theme-bg-color);
+  background-image: radial-gradient(circle, rgba(93, 111, 130, 0.5) 1px, transparent 1.6px);
+  background-size: 30px 30px;
+  background-position: 0 15px;
+  background-repeat: repeat;
+  background-attachment: fixed;
+}
+
+// Axiom cards: a brass border with a second fine rule inset inside it, like a ruled ledger or
+// technical drawing. They also let the clockwork show faintly through; only the background is translucent.
+.theme-axiom .theme-container .card {
+  background-color: color-mix(in srgb, var(--theme-card-color) 88%, transparent);
+  border-color: color-mix(in srgb, var(--theme-primary) 60%, transparent);
+  outline: 1px solid color-mix(in srgb, var(--theme-primary) 30%, transparent);
+  outline-offset: -5px;
+}
+
+// while Axiom's snapping reticle is on screen it replaces the real pointer everywhere
+html.law-cursor,
+html.law-cursor * {
+  cursor: none !important;
+}
+
+// Sea of Stars cards let the sky show through; only the background is translucent, so text stays solid.
+// Floating panels (hover cards, trays, search) keep the opaque card color.
+.theme-stars .theme-container .card {
+  background-color: color-mix(in srgb, var(--theme-card-color) 75%, transparent);
 }
 
 .theme-rainbow .theme-container {
@@ -112,6 +170,7 @@
 
 @media (hover: none) {
   .theme-ice .theme-container,
+  .theme-stars .theme-container,
   .theme-rainbow .theme-container {
     background-attachment: scroll;
   }
