@@ -25,26 +25,22 @@
           </div>
         }
 
-        @if (a.entries?.length) {
-          <div class="card-columns">
+        @if (a.entries.length) {
+          <div class="ancestry-columns">
             @for (entry of a.entries; track entry.name || $index) {
-              <div class="card border-0">
-                <div class="card-body px-0 pt-0 pb-2">
-                  <h3 class="display-section-heading">{{ entry.name }}</h3>
-                  <app-entry-renderer [entries]="entry.entries" parent=""></app-entry-renderer>
-                </div>
-              </div>
+              <section class="ancestry-section">
+                <h3 class="display-section-heading">{{ entry.name }}</h3>
+                <app-entry-renderer [entries]="entry.entries" parent=""></app-entry-renderer>
+              </section>
             }
           </div>
         } @else if (remainingTraits().length) {
-          <div class="card-columns">
+          <div class="ancestry-columns">
             @for (trait of remainingTraits(); track trait.name || $index) {
-              <div class="card border-0">
-                <div class="card-body px-0 pt-0 pb-2">
-                  <h3 class="display-section-heading">{{ trait.name }}</h3>
-                  <app-entry-renderer [entries]="trait.text" parent=""></app-entry-renderer>
-                </div>
-              </div>
+              <section class="ancestry-section">
+                <h3 class="display-section-heading">{{ trait.name }}</h3>
+                <app-entry-renderer [entries]="trait.text" parent=""></app-entry-renderer>
+              </section>
             }
           </div>
         }

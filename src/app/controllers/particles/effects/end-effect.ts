@@ -3,11 +3,9 @@
 import { TAU, drawGlow, glowSprite, pick, prefersReducedMotion, rand } from './effect-utils';
 import { EffectFrame, EffectLayout, ThemeEffect } from './theme-effect';
 
-// heat shimmer: the pool and vapor are redrawn in thin horizontal strips, each nudged sideways;
-// PAD is drawn past both screen edges so a nudged strip never shows a gap
+// modifiers for gas vapor mirage effect, probably don't change them
 const SHIMMER_STRIP = 2;
 const SHIMMER_PAD = 8;
-// height of one repeat of the page-mirage noise, which scrolls upward forever (matches the svg)
 const MIRAGE_TILE = 240;
 const MIRAGE_RISE_SPEED = 50;
 // oil-sheen colors, used for vapor, drip glints and splash rings

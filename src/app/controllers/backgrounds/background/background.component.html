@@ -28,7 +28,7 @@
 
         <div class="row g-3 align-items-start">
           <div [class]="bg.image ? 'col-lg-8' : 'col-12'">
-            @if (bg.entries?.length) {
+            @if (bg.entries.length) {
               <app-entry-renderer [entries]="bg.entries" parent=""></app-entry-renderer>
             }
           </div>

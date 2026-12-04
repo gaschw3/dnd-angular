@@ -1,3 +1,24 @@
 .ancestry-intro-traits {
   border-bottom: 1px solid var(--theme-input-border, rgba(255, 255, 255, 0.15));
 }
+
+// put traits into columns but don't break in the middle of a trait
+.ancestry-columns {
+  column-count: 1;
+  column-gap: 1.25rem;
+
+  @media (min-width: 768px) {
+    column-count: 2;
+  }
+
+  @media (min-width: 2000px) {
+    column-count: 3;
+  }
+}
+
+.ancestry-section {
+  display: inline-block;
+  width: 100%;
+  break-inside: avoid;
+  margin-bottom: 1.5rem;
+}
