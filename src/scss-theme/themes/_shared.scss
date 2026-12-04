@@ -1,0 +1,29 @@
+// Pieces several themes share; each theme's file includes the ones it uses.
+
+// a sky fixed to the window, so the page scrolls over it (touch screens scroll it with the page instead)
+@mixin fixed-sky {
+  background-attachment: fixed;
+
+  @media (hover: none) {
+    background-attachment: scroll;
+  }
+}
+
+// themes whose cccultum effect draws behind the page lift the page content above the effect's canvas
+@mixin content-above-effects {
+  > main {
+    position: relative;
+    z-index: 1;
+  }
+}
+
+// page and detail titles filled with the theme's --theme-header-gradient
+@mixin gradient-headings {
+  h1,
+  .display-title {
+    background: var(--theme-header-gradient);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+  }
+}

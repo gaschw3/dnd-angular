@@ -6,9 +6,11 @@ import { EffectFrame, EffectLayout, ThemeEffect } from './theme-effect';
 
 const STAR_COLOR = '#dfe4ff';
 const CONSTELLATION_COLOR = '#e9c46a';
-const STAR_LINK_DISTANCE = 90;
+const STAR_LINK_DISTANCE = 110;
 // only stars nearer than this depth can join constellations
-const BRIGHT_DEPTH = 0.55;
+const BRIGHT_DEPTH = 0.45;
+// screen area (px²) per star, so big screens get as full a sky as small ones
+const AREA_PER_STAR = 10000;
 
 // sigil pacing (seconds) and side modifiers
 const MAX_SIGILS = 3;
@@ -54,14 +56,15 @@ export class StarsEffect implements ThemeEffect {
   reset({ width: w, height: h }: EffectLayout): void {
     this.w = w;
     this.h = h;
-    this.stars = Array.from({ length: w < 768 ? 45 : 90 }, () => {
+    const count = Math.round(Math.min(180, Math.max(45, (w * h) / AREA_PER_STAR)));
+    this.stars = Array.from({ length: count }, () => {
       const depth = rand(0.3, 1);
       return {
         x: rand(0, w),
         y: rand(0, h),
         vx: 3 * depth,
-        size: 0.5 + 0.8 * depth,
-        alpha: 0.25 + 0.6 * depth,
+        size: 0.6 + 0.9 * depth,
+        alpha: 0.35 + 0.65 * depth,
         phase: rand(0, TAU),
         speed: rand(0.5, 2),
         depth
@@ -87,13 +90,13 @@ export class StarsEffect implements ThemeEffect {
       p.x += p.vx * dt;
       if (p.x > w + 4) p.x = -4;
       s.x = p.x;
-      const twinkle = 0.6 + 0.4 * Math.sin(t * p.speed + p.phase);
+      const twinkle = 0.7 + 0.3 * Math.sin(t * p.speed + p.phase);
       drawGlow(ctx, s.x, s.y, p.size, STAR_COLOR, p.alpha * twinkle);
     }
 
     // constellations: nearby bright stars link and unlicnk sometimes
     ctx.strokeStyle = CONSTELLATION_COLOR;
-    ctx.lineWidth = 0.7;
+    ctx.lineWidth = 0.9;
     const bright = shown.filter(s => s.p.depth > BRIGHT_DEPTH);
     for (let i = 0; i < bright.length; i++) {
       const a = bright[i];
@@ -102,7 +105,8 @@ export class StarsEffect implements ThemeEffect {
         const dist = Math.hypot(a.x - b.x, a.y - b.y);
         if (dist > STAR_LINK_DISTANCE) continue;
         const wave = Math.sin(t * 0.25 + (a.x + b.x) * 0.006 + (a.y + b.y) * 0.004);
-        const alpha = (1 - dist / STAR_LINK_DISTANCE) * 0.5 * Math.max(0, wave);
+        // each wave holds at full strength for a while, so more of the sky has a constellation showing
+        const alpha = (1 - dist / STAR_LINK_DISTANCE) * 0.75 * Math.min(1, Math.max(0, wave + 0.35));
         if (alpha < 0.02) continue;
         ctx.globalAlpha = alpha;
         ctx.beginPath();

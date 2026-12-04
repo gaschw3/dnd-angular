@@ -1,0 +1,157 @@
+// The Machine Apocalypse - iridescent oil sick with machine script over the navbar and headings
+
+:root:has(> body > app-root > .theme-end),
+.theme-end {
+  color-scheme: dark;
+  --theme-bg-color: #110d12;
+  --theme-bg-image: url(../../phyrexian-border.png);
+  --theme-header-font: "Iceberg", sans-serif;
+  --theme-nav-color: #19141b;
+  --theme-nav-text: #e6dfe6;
+  --theme-nav-hover: #7ee072;
+  --theme-brand-text: #f0e6ec;
+  --theme-brand-text-hover: #ff7580;
+  --theme-card-color: #1c1820;
+  --theme-card-hover: #16121a;
+  --theme-surface-subtle: #28202c;
+  --theme-surface-subtle-text: #dfd9e3;
+  --theme-alert-bg: #232028;
+  --theme-text-color: #cfc9d2;
+  --theme-text-link-color: #f3f7f1;
+  --theme-dropdown-active-color: #c5ff9e;
+  --theme-dropdown-active-bg: #261b26;
+  --theme-link-color: #84e077;
+  --theme-link-hover: #ff808b;
+  --theme-primary: #ff707c;
+  --theme-on-primary: #1a0b0e;
+  --theme-secondary: #7ee072;
+  --theme-tertiary: #c2a0ff;
+  --theme-header-color: #ebe2e6;
+  --theme-btn-gradient: linear-gradient(135deg, #341d26 0%, #1d2b22 52%, #261d33 100%);
+  --theme-btn-gradient-active: linear-gradient(135deg, #4a1e2a 0%, #1d3a27 52%, #331e47 100%);
+  --theme-paginate-selected: #8f2230;
+  --theme-paginate-selected-text: #ffffff;
+  --theme-table-active: #2e1d26;
+  --theme-table-hover: rgba(126, 224, 114, 0.09);
+  --theme-input-bg: #141017;
+  --theme-input-border: rgba(126, 224, 114, 0.28);
+}
+
+// The page sinks into darkness toward the bottom, where the slick pools: faint, low embers of sick green,
+// arterial red and bruised purple under a dark wash, rather than a bright glow.
+$end-depths:
+  linear-gradient(to bottom, transparent 50%, rgba(0, 0, 0, 0.5) 100%),
+  radial-gradient(ellipse at 12% 92%, rgba(40, 130, 62, 0.07) 0%, transparent 38%),
+  radial-gradient(ellipse at 88% 88%, rgba(160, 28, 44, 0.09) 0%, transparent 38%),
+  radial-gradient(ellipse at 50% 100%, rgba(84, 30, 125, 0.08) 0%, transparent 45%);
+
+// An oil film for the rules under the navbar and detail headers: dark slick drifting from arterial red into
+// sick green, with uneven, irregular sheens so it reads as a spill rather than a pattern.
+$oil-film: linear-gradient(90deg,
+  rgba(44, 35, 54, 0.9) 0%,
+  rgba(150, 34, 52, 0.55) 9%,
+  rgba(170, 40, 58, 0.8) 17%,
+  rgba(96, 30, 46, 0.6) 31%,
+  rgba(44, 35, 54, 0.9) 44%,
+  rgba(62, 58, 52, 0.55) 52%,
+  rgba(44, 35, 54, 0.9) 58%,
+  rgba(36, 104, 66, 0.5) 71%,
+  rgba(46, 132, 80, 0.7) 79%,
+  rgba(44, 35, 54, 0.9) 96%);
+
+.theme-end .theme-container {
+  background-image: var(--theme-bg-image), $end-depths;
+  background-repeat: repeat-y, no-repeat, no-repeat, no-repeat, no-repeat;
+  background-size: 20px, cover, cover, cover, cover;
+  background-position: left top, center, center, center, center;
+
+  @media (min-width: 576px) {
+    background-size: 26px, cover, cover, cover, cover;
+  }
+
+  @media (min-width: 768px) {
+    background-image: var(--theme-bg-image), var(--theme-bg-image), $end-depths;
+    background-repeat: repeat-y, repeat-y, no-repeat, no-repeat, no-repeat, no-repeat;
+    background-size: 38px, 38px, cover, cover, cover, cover;
+    background-position: left top, right top, center, center, center, center;
+  }
+
+  @media (min-width: 992px) {
+    background-size: 50px, 50px, cover, cover, cover, cover;
+  }
+
+  .navbar {
+    border-bottom: 2px solid transparent;
+    border-image: $oil-film 1;
+    box-shadow: 0 3px 16px rgba(0, 0, 0, 0.65);
+  }
+
+  .card {
+    background-image: linear-gradient(160deg, rgba(57, 194, 91, 0.04) 0%, transparent 38%, rgba(145, 55, 215, 0.05) 75%, rgba(248, 80, 91, 0.05) 100%);
+    border-color: rgba(126, 224, 114, 0.22);
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(126, 224, 114, 0.15);
+  }
+
+  .detail-header {
+    border-bottom: 2px solid transparent;
+    border-image: $oil-film 1;
+  }
+
+  .display-section-heading {
+    border-bottom-color: rgba(126, 224, 114, 0.3);
+  }
+
+  .display-chip-btn.active {
+    background-image: linear-gradient(135deg, rgba(248, 80, 91, 0.26) 0%, rgba(57, 194, 91, 0.24) 55%, rgba(145, 55, 215, 0.26) 100%);
+    box-shadow: 0 0 10px rgba(57, 194, 91, 0.22), 0 0 0 1px rgba(248, 80, 91, 0.6);
+  }
+}
+
+// Phyrexian script overlay for Worldbreaker theme (navbar + page/detail headings)
+.theme-end .theme-container {
+  nav a[data-phy]::before,
+  main#main-content h1[data-phy]::before,
+  main#main-content .display-title[data-phy]::before {
+    content: attr(data-phy);
+    position: absolute;
+    font-family: 'Phyrexian';
+    font-weight: 900;
+    text-transform: lowercase;
+    white-space: nowrap;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  nav a[data-phy] {
+    position: relative;
+
+    &::before {
+      left: 0.65rem;
+      right: 0.65rem;
+      top: 50%;
+      transform: translateY(-35%);
+      color: rgba(248, 80, 91, 0.78);
+    }
+
+    &.navbar-brand::before {
+      left: 0.35rem;
+      right: 0;
+    }
+  }
+
+  main#main-content h1[data-phy],
+  main#main-content .display-title[data-phy] {
+    position: relative;
+    display: inline-block;
+    max-width: 100%;
+
+    &::before {
+      left: 0;
+      right: 0;
+      top: 55%;
+      transform: translateY(-50%);
+      color: rgba(248, 80, 91, 0.42);
+    }
+  }
+}

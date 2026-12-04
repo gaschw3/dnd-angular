@@ -1,9 +1,6 @@
 /* App-wide Bootstrap 5 overrides */
+@use './scss-theme/form-icons' as *;
 
-$switch-thumb-off: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='3' fill='rgba%28185, 193, 200, 0.9%29'/%3e%3c/svg%3e");
-$switch-thumb-off-light: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='3' fill='rgba%2870, 56, 44, 0.72%29'/%3e%3c/svg%3e");
-$select-chevron-dark: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23d4d8dc' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e");
-$select-chevron-light: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%232f251d' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e");
 
 html,
 body {
@@ -266,72 +263,4 @@ app-root {
       --bs-form-switch-bg: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='3' fill='%23fff'/%3e%3c/svg%3e");
     }
   }
-}
-
-// Aldovia has a light gold navbar over a dark royal-plum body; match its navbar controls to the gold bar
-.theme-royal .theme-container .navbar {
-  .nav-search-group .input-group-text {
-    background-color: #f3d259;
-    color: #3b1a5e;
-    border-color: rgba(76, 29, 122, 0.35);
-  }
-
-  .nav-search-trigger {
-    background-color: #fff9e2;
-    color: #28163b;
-    border-color: rgba(76, 29, 122, 0.35);
-
-    &:hover,
-    &:focus-visible {
-      border-color: #531f82;
-    }
-  }
-
-  .nav-kbd {
-    background-color: #f3df9b;
-    border-color: rgba(76, 29, 122, 0.3);
-    color: #3b1a5e;
-  }
-
-  .dropdown-menu {
-    border-color: rgba(76, 29, 122, 0.3);
-
-    .form-select {
-      background-color: #fff9e2;
-      color: #28163b;
-      border-color: rgba(76, 29, 122, 0.35);
-      --bs-form-select-bg-img: #{$select-chevron-light};
-
-      &:focus {
-        background-color: #fff9e2;
-        color: #1a0d29;
-        border-color: #531f82;
-        box-shadow: 0 0 0 0.2rem rgba(83, 31, 130, 0.22);
-      }
-    }
-
-    .form-switch .form-check-input {
-      background-color: #fff9e2;
-      border-color: rgba(76, 29, 122, 0.45);
-      --bs-form-switch-bg: #{$switch-thumb-off-light};
-
-      &:checked,
-      &:checked:focus {
-        background-color: #531f82;
-        border-color: #531f82;
-        --bs-form-switch-bg: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='3' fill='%23fff8dc'/%3e%3c/svg%3e");
-      }
-    }
-  }
-}
-
-// Gradient H1 text for Ice and Rainbow themes
-.theme-ice .theme-container h1,
-.theme-ice .theme-container .display-title,
-.theme-rainbow .theme-container h1,
-.theme-rainbow .theme-container .display-title {
-  background: var(--theme-header-gradient);
-  background-clip: text;
-  -webkit-background-clip: text;
-  color: transparent;
 }

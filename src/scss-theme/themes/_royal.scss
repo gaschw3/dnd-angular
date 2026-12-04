@@ -1,0 +1,97 @@
+// Aldovian Court - royal purple and gold
+
+@use '../form-icons' as *;
+
+:root:has(> body > app-root > .theme-royal),
+.theme-royal {
+  color-scheme: dark;
+  --theme-bg-color: #16111c;
+  --theme-bg-image: url(../../royal.png);
+  --theme-header-font: "UnifrakturCook", serif;
+  --theme-nav-color: #fde37b;
+  --theme-nav-text: #28163b;
+  --theme-nav-hover: #531f82;
+  --theme-brand-text: #28163b;
+  --theme-brand-text-hover: #531f82;
+  --theme-card-color: #251d30;
+  --theme-card-hover: #1e1728;
+  --theme-surface-subtle: #322642;
+  --theme-surface-subtle-text: #ebe3f5;
+  --theme-alert-bg: #352847;
+  --theme-text-color: #d6cfe0;
+  --theme-text-link-color: #fff;
+  --theme-dropdown-active-color: #fff8dc;
+  --theme-dropdown-active-bg: #4c1d7a;
+  --theme-link-color: #ecd16b;
+  --theme-link-hover: #f9ecaf;
+  --theme-primary: #e0c55e;
+  --theme-on-primary: #1a1026;
+  --theme-secondary: #cb94ff;
+  --theme-tertiary: #e8d9f8;
+  --theme-header-color: #fff8dc;
+  --theme-btn-gradient: linear-gradient(#5c3b82, #462b66 60%, #372052);
+  --theme-btn-gradient-active: linear-gradient(#26143b, #311b4a 40%, #3d225c);
+  --theme-paginate-selected: #6c38a8;
+  --theme-paginate-selected-text: #fff8dc;
+  --theme-table-active: #3c2c52;
+  --theme-table-hover: rgba(203, 148, 255, 0.13);
+  --theme-input-bg: #1c1526;
+  --theme-input-border: rgba(236, 209, 107, 0.28);
+}
+
+// Aldovia has a light gold navbar over a dark royal-plum body; match its navbar controls to the gold bar
+.theme-royal .theme-container .navbar {
+  .nav-search-group .input-group-text {
+    background-color: #f3d259;
+    color: #3b1a5e;
+    border-color: rgba(76, 29, 122, 0.35);
+  }
+
+  .nav-search-trigger {
+    background-color: #fff9e2;
+    color: #28163b;
+    border-color: rgba(76, 29, 122, 0.35);
+
+    &:hover,
+    &:focus-visible {
+      border-color: #531f82;
+    }
+  }
+
+  .nav-kbd {
+    background-color: #f3df9b;
+    border-color: rgba(76, 29, 122, 0.3);
+    color: #3b1a5e;
+  }
+
+  .dropdown-menu {
+    border-color: rgba(76, 29, 122, 0.3);
+
+    .form-select {
+      background-color: #fff9e2;
+      color: #28163b;
+      border-color: rgba(76, 29, 122, 0.35);
+      --bs-form-select-bg-img: #{$select-chevron-light};
+
+      &:focus {
+        background-color: #fff9e2;
+        color: #1a0d29;
+        border-color: #531f82;
+        box-shadow: 0 0 0 0.2rem rgba(83, 31, 130, 0.22);
+      }
+    }
+
+    .form-switch .form-check-input {
+      background-color: #fff9e2;
+      border-color: rgba(76, 29, 122, 0.45);
+      --bs-form-switch-bg: #{$switch-thumb-off-light};
+
+      &:checked,
+      &:checked:focus {
+        background-color: #531f82;
+        border-color: #531f82;
+        --bs-form-switch-bg: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='3' fill='%23fff8dc'/%3e%3c/svg%3e");
+      }
+    }
+  }
+}

@@ -1,0 +1,80 @@
+// Sea of Stars - a starfield and nebula blobs in the corners
+
+@use 'shared';
+
+:root:has(> body > app-root > .theme-stars),
+.theme-stars {
+  color-scheme: dark;
+  --theme-bg-color: #0b0d24;
+  --theme-bg: radial-gradient(ellipse at top, #1d1a52 0%, #0b0d24 65%);
+  --theme-header-font: "Cinzel", serif;
+  --theme-nav-color: #12153a;
+  --theme-nav-text: #e8e6ff;
+  --theme-nav-hover: #f1d58f;
+  --theme-brand-text: #e9c46a;
+  --theme-brand-text-hover: #f6e2a8;
+  --theme-card-color: #181b3d;
+  --theme-card-hover: #141734;
+  --theme-surface-subtle: #222653;
+  --theme-surface-subtle-text: #e3e5fa;
+  --theme-alert-bg: #262a5a;
+  --theme-text-color: #d9dbf2;
+  --theme-text-link-color: #ffffff;
+  --theme-dropdown-active-color: #f1d58f;
+  --theme-dropdown-active-bg: #262a5a;
+  --theme-link-color: #9fb4ff;
+  --theme-link-hover: #d2dcff;
+  --theme-primary: #e9c46a;
+  --theme-on-primary: #14102a;
+  --theme-secondary: #8fa8ff;
+  --theme-tertiary: #c9a7ff;
+  --theme-header-color: #f1d58f;
+  --theme-btn-gradient: linear-gradient(#2c3170, #23285e 60%, #1c204e);
+  --theme-btn-gradient-active: linear-gradient(#11132e, #161939 40%, #1b1e46);
+  --theme-paginate-selected: #e9c46a;
+  --theme-paginate-selected-text: #14102a;
+  --theme-table-active: #262a5a;
+  --theme-table-hover: rgba(143, 168, 255, 0.1);
+  --theme-input-bg: #12153a;
+  --theme-input-border: rgba(233, 196, 106, 0.3);
+}
+
+// A painted starfield (one scattered tile drawn twice at different sizes and offsets, so the pattern never
+// visibly repeats) and two faint nebulae sit over the night gradient, fixed to the window so the page
+// scrolls over the sky. Occultum's live stars drift in front of it.
+.theme-stars .theme-container {
+  background-color: var(--theme-bg-color);
+  background-image:
+    url(../../starfield.svg),
+    url(../../starfield.svg),
+    radial-gradient(ellipse 65% 45% at 88% 12%, rgba(150, 95, 230, 0.2), transparent 70%),
+    radial-gradient(ellipse 55% 40% at 8% 88%, rgba(80, 185, 205, 0.12), transparent 70%),
+    var(--theme-bg);
+  background-size: 1200px 900px, 1031px 773px, cover, cover, cover;
+  background-position: 0 0, 517px 389px, center, center, center;
+  background-repeat: repeat, repeat, no-repeat, no-repeat, no-repeat;
+  @include shared.fixed-sky;
+  @include shared.content-above-effects;
+
+  // a silver cord under the navbar, gold at its heart and fading out at both ends
+  .navbar {
+    border-bottom: 1px solid transparent;
+    border-image: linear-gradient(90deg, transparent, rgba(225, 222, 255, 0.7) 25%, #f1d58f 50%, rgba(225, 222, 255, 0.7) 75%, transparent) 1;
+  }
+
+  // starlit headings
+  h1,
+  .display-title,
+  .display-section-heading {
+    text-shadow: 0 0 12px rgba(241, 213, 143, 0.45);
+  }
+}
+
+// Sea of Stars cards float over the sky: translucent, with a soft shadow beneath and starlight along the
+// top edge. Only the background is translucent, so text stays solid. Floating panels (hover cards, trays,
+// search) keep the opaque card color.
+.theme-stars .theme-container .card {
+  background-color: color-mix(in srgb, var(--theme-card-color) 65%, transparent);
+  border-color: rgba(200, 205, 255, 0.14);
+  box-shadow: 0 18px 36px -14px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(241, 213, 143, 0.3);
+}

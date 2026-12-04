@@ -1,0 +1,38 @@
+// Standard dark theme
+
+:root:has(> body > app-root > .theme-dark),
+.theme-dark {
+  color-scheme: dark;
+  --theme-bg-color: #272b30;
+  --theme-header-font: "Segoe UI", system-ui, sans-serif;
+  --theme-nav-color: #3a3f44;
+  --theme-nav-text: #fff;
+  --theme-nav-hover: #62c462;
+  --theme-brand-text: #d6dce2;
+  --theme-brand-text-hover: #fff;
+  --theme-card-color: #32383e;
+  --theme-card-hover: #292e33;
+  --theme-surface-subtle: #3a3f44;
+  --theme-surface-subtle-text: #e4e8ec;
+  --theme-alert-bg: #49525a;
+  --theme-text-color: #c2c7cc;
+  --theme-text-link-color: #fff;
+  --theme-dropdown-active-color: #fff;
+  --theme-dropdown-active-bg: #272b30;
+  --theme-link-color: #5bc0de;
+  --theme-link-hover: #a6ddf0;
+  --theme-primary: #62c462;
+  --theme-on-primary: #111;
+  --theme-secondary: #5bc0de;
+  --theme-tertiary: #ccc;
+  --theme-header-color: #d4d8dc;
+  --theme-btn-gradient: linear-gradient(#484e55, #3a3f44 60%, #313539);
+  --theme-btn-gradient-active: linear-gradient(#101112, #17191b 40%, #1b1e20);
+  --theme-paginate-selected: #285d87;
+  --theme-paginate-selected-text: #fff;
+  --theme-table-active: #3a3f44;
+  --theme-table-hover: rgba(255, 255, 255, 0.075);
+  --theme-input-bg: #23272b;
+  --theme-input-border: rgba(255, 255, 255, 0.18);
+}
+

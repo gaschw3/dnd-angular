@@ -1,0 +1,85 @@
+// Seven Cities - the frozen north under eternal
+
+@use 'shared';
+
+:root:has(> body > app-root > .theme-ice),
+.theme-ice {
+  color-scheme: dark;
+  --theme-bg-color: #05080f;
+  --theme-bg: linear-gradient(180deg, #0a1424 0%, #05080f 70%, #0b1018 100%);
+  --theme-header-font: "Iceberg", cursive;
+  --theme-nav-color: #0a111c;
+  --theme-nav-text: #d6e3ee;
+  --theme-nav-hover: #9fe3f2;
+  --theme-brand-text: #ffb866;
+  --theme-brand-text-hover: #ffd29e;
+  --theme-card-color: #121b29;
+  --theme-card-hover: #0f1723;
+  --theme-surface-subtle: #172334;
+  --theme-surface-subtle-text: #d6e3ee;
+  --theme-alert-bg: #1b2a3d;
+  --theme-text-color: #cfdbe6;
+  --theme-text-link-color: #d9f3fb;
+  --theme-dropdown-active-color: #d9f3fb;
+  --theme-dropdown-active-bg: #12303b;
+  --theme-link-color: #7fd3e6;
+  --theme-link-hover: #b5e8f3;
+  --theme-primary: #9cc9e3;
+  --theme-on-primary: #05080f;
+  --theme-secondary: #74d9b0;
+  --theme-tertiary: #f0c088;
+  --theme-header-gradient: linear-gradient(180deg, #f4fbff 0%, #a9d6ee 55%, #5f8fb5 100%);
+  --theme-header-color: #a9d6ee;
+  --theme-btn-gradient: linear-gradient(180deg, #1a2a3e 0%, #132031 100%);
+  --theme-btn-gradient-active: linear-gradient(180deg, #0e1824 0%, #16263a 100%);
+  --theme-paginate-selected: #7fd3e6;
+  --theme-paginate-selected-text: #05080f;
+  --theme-table-active: #18283b;
+  --theme-table-hover: rgba(160, 210, 235, 0.07);
+  --theme-input-bg: #0d1520;
+  --theme-input-border: rgba(170, 210, 235, 0.22);
+}
+
+// A faint aurora across the top of the page
+.theme-ice .theme-container {
+  background-color: var(--theme-bg-color);
+  background-image:
+    radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, 0.6) 100%),
+    radial-gradient(ellipse 75% 14% at 28% 12%, rgba(60, 220, 170, 0.16), transparent 70%),
+    radial-gradient(ellipse 55% 11% at 74% 9%, rgba(90, 140, 255, 0.14), transparent 70%),
+    radial-gradient(ellipse 130% 28% at 50% 108%, rgba(170, 200, 225, 0.12), transparent 70%),
+    var(--theme-bg);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  @include shared.fixed-sky;
+
+  @include shared.gradient-headings;
+
+  // a hard line of ice along the bottom of the navbar
+  .navbar {
+    border-bottom-color: rgba(190, 225, 245, 0.35);
+    box-shadow: 0 3px 14px rgba(0, 0, 0, 0.6);
+  }
+
+  // cards rimed with frost
+  .card {
+    border-color: rgba(170, 210, 235, 0.18);
+    box-shadow:
+      inset 0 1px 0 rgba(220, 240, 255, 0.28),
+      inset 0 0 18px rgba(150, 200, 230, 0.06),
+      0 10px 24px -10px rgba(0, 0, 0, 0.8);
+  }
+}
+
+// the ice headings give off a faint cold glow
+.theme-ice .theme-container h1,
+.theme-ice .theme-container .display-title {
+  filter: drop-shadow(0 0 8px rgba(150, 210, 255, 0.3));
+}
+
+// selected filter chips frost over (school and rarity chips keep their own colors)
+.theme-ice .display-chip-btn.active:not([data-school], [data-rarity]) {
+  background-image: linear-gradient(135deg, rgba(95, 143, 181, 0.36) 0%, rgba(127, 211, 230, 0.28) 100%);
+  box-shadow: 0 0 10px rgba(127, 211, 230, 0.22), 0 0 0 1px var(--theme-primary);
+}

@@ -1,0 +1,39 @@
+// Arkhos - marble and terracotta, with a meander border
+
+:root:has(> body > app-root > .theme-greek),
+.theme-greek {
+  color-scheme: light;
+  --theme-bg-color: #f7dfc7;
+  --theme-bg-image: url(../../meander.svg);
+  --theme-header-font: "Mate SC", serif;
+  --theme-nav-color: #7d5432;
+  --theme-nav-text: #fffaf3;
+  --theme-nav-hover: #ffe1a8;
+  --theme-brand-text: #ffe7bd;
+  --theme-brand-text-hover: #ffffff;
+  --theme-card-color: #ecd6c0;
+  --theme-card-hover: #e2c5a9;
+  --theme-surface-subtle: #e3c8ae;
+  --theme-surface-subtle-text: #3d2817;
+  --theme-alert-bg: #f4e4d3;
+  --theme-text-color: #2f251d;
+  --theme-text-link-color: #1a120b;
+  --theme-dropdown-active-color: #fff6e8;
+  --theme-dropdown-active-bg: #58381d;
+  --theme-link-color: #6d3f18;
+  --theme-link-hover: #4d2a0d;
+  --theme-primary: #824312;
+  --theme-on-primary: #fffaf3;
+  --theme-secondary: #a12f2f;
+  --theme-tertiary: #1f648a;
+  --theme-header-color: #783b0e;
+  --theme-btn-gradient: linear-gradient(#8e5f39, #774e2d 60%, #613e22);
+  --theme-btn-gradient-active: linear-gradient(#56351c, #492c17 40%, #3d2412);
+  --theme-paginate-selected: #824312;
+  --theme-paginate-selected-text: #fffaf3;
+  --theme-table-active: #dbba9a;
+  --theme-table-hover: rgba(125, 84, 50, 0.13);
+  --theme-input-bg: #f6e8d8;
+  --theme-input-border: rgba(109, 63, 24, 0.34);
+}
+

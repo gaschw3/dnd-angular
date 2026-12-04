@@ -1,0 +1,39 @@
+// The Vale - a cozy flower garden in a deep wood
+
+:root:has(> body > app-root > .theme-forest),
+.theme-forest {
+  color-scheme: dark;
+  --theme-bg-color: #0e120e;
+  --theme-bg-image: url(../../flower.png);
+  --theme-header-font: "Segoe UI", system-ui, sans-serif;
+  --theme-nav-color: #43443a;
+  --theme-nav-text: #fff;
+  --theme-nav-hover: #78dc7d;
+  --theme-brand-text: #ff91ca;
+  --theme-brand-text-hover: #ffc7e4;
+  --theme-card-color: #2c352a;
+  --theme-card-hover: #232b21;
+  --theme-surface-subtle: #374035;
+  --theme-surface-subtle-text: #dde3dc;
+  --theme-alert-bg: #3e4a3b;
+  --theme-text-color: #c8cec7;
+  --theme-text-link-color: #fff;
+  --theme-dropdown-active-color: #fff;
+  --theme-dropdown-active-bg: #212e18;
+  --theme-link-color: #c997cf;
+  --theme-link-hover: #e5c9e8;
+  --theme-primary: #78dc7d;
+  --theme-on-primary: #0e1a0f;
+  --theme-secondary: #e1e389;
+  --theme-tertiary: #ec92e1;
+  --theme-header-color: #d4dcd3;
+  --theme-btn-gradient: linear-gradient(#4b5548, #3a443f 60%, #313739);
+  --theme-btn-gradient-active: linear-gradient(#1f231f, #212724 40%, #22272a);
+  --theme-paginate-selected: #78dc7d;
+  --theme-paginate-selected-text: #0e1a0f;
+  --theme-table-active: #3f443a;
+  --theme-table-hover: rgba(255, 255, 255, 0.075);
+  --theme-input-bg: #1e251d;
+  --theme-input-border: rgba(255, 255, 255, 0.18);
+}
+

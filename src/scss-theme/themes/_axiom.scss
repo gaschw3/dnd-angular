@@ -1,0 +1,83 @@
+// Axiom - slate and brass, squared corners and a ruled grid
+
+@use 'shared';
+
+:root:has(> body > app-root > .theme-axiom),
+.theme-axiom {
+  color-scheme: dark;
+  --theme-bg-color: #0b141d;
+  --theme-header-font: "Share Tech Mono", monospace;
+  --theme-nav-color: #101c28;
+  --theme-nav-text: #d5dde6;
+  --theme-nav-hover: #d9b56a;
+  --theme-brand-text: #c9a25a;
+  --theme-brand-text-hover: #e6c98a;
+  --theme-card-color: #101c28;
+  --theme-card-hover: #0d1822;
+  --theme-surface-subtle: #172636;
+  --theme-surface-subtle-text: #dde4ec;
+  --theme-alert-bg: #1b2c3e;
+  --theme-text-color: #d5dde6;
+  --theme-text-link-color: #ffffff;
+  --theme-dropdown-active-color: #f1dca8;
+  --theme-dropdown-active-bg: #1b2c3e;
+  --theme-link-color: #7fc4ff;
+  --theme-link-hover: #b9e0ff;
+  --theme-primary: #d9b56a;
+  --theme-on-primary: #14100a;
+  --theme-secondary: #7fc4ff;
+  --theme-tertiary: #c9733e;
+  --theme-header-color: #d9b56a;
+  --theme-btn-gradient: linear-gradient(#24384d, #1c2d3f 60%, #172535);
+  --theme-btn-gradient-active: linear-gradient(#0c151e, #101b26 40%, #14202d);
+  --theme-paginate-selected: #d9b56a;
+  --theme-paginate-selected-text: #14100a;
+  --theme-table-active: #1b2c3e;
+  --theme-table-hover: rgba(127, 196, 255, 0.08);
+  --theme-input-bg: #0e1923;
+  --theme-input-border: rgba(201, 162, 90, 0.32);
+}
+
+// Axiom is the plane of Law: every corner is square. Radio buttons and the character builder's progress
+// ring stay round, since they only make sense as circles.
+.theme-axiom {
+  --bs-border-radius: 0;
+  --bs-border-radius-sm: 0;
+  --bs-border-radius-lg: 0;
+  --bs-border-radius-xl: 0;
+  --bs-border-radius-xxl: 0;
+  --bs-border-radius-pill: 0;
+
+  *:not([type='radio'], .progress-circle, .progress-circle *),
+  *:not(.progress-circle)::before,
+  *:not(.progress-circle)::after {
+    border-radius: 0 !important;
+  }
+}
+
+// Axiom's fixed dot grid. It sits exactly under the Occultum effect's dots (30px apart, starting 15px in
+// from the left and on multiples of 30px down), so turning the effect on lights the same grid.
+.theme-axiom .theme-container {
+  background-color: var(--theme-bg-color);
+  background-image: radial-gradient(circle, rgba(93, 111, 130, 0.5) 1px, transparent 1.6px);
+  background-size: 30px 30px;
+  background-position: 0 15px;
+  background-repeat: repeat;
+  background-attachment: fixed;
+  @include shared.content-above-effects;
+}
+
+// Axiom cards: a brass border with a second fine rule inset inside it, like a ruled ledger or
+// technical drawing. They also let the clockwork show faintly through; only the background is translucent.
+.theme-axiom .theme-container .card {
+  background-color: color-mix(in srgb, var(--theme-card-color) 88%, transparent);
+  border-color: color-mix(in srgb, var(--theme-primary) 60%, transparent);
+  outline: 1px solid color-mix(in srgb, var(--theme-primary) 30%, transparent);
+  outline-offset: -5px;
+}
+
+// while Axiom's snapping reticle is on screen it replaces the real pointer everywhere
+html.law-cursor,
+html.law-cursor * {
+  cursor: none !important;
+}
