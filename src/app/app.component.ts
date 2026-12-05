@@ -140,6 +140,13 @@ export class AppComponent {
     this.openDropdown.update(open => (open === name ? null : name));
   }
 
+  // only the hamburger menu folds up on a portal pick; desktop keeps the dropdown open to try themes in a row
+  private closeMobileMenu(): void {
+    if (!this.isNavbarCollapsed()) {
+      this.closeMenus();
+    }
+  }
+
   closeMenus(): void {
     this.openDropdown.set(null);
     this.isNavbarCollapsed.set(true);
@@ -173,9 +180,13 @@ export class AppComponent {
     }
   }
 
-  @HostListener('document:click')
-  onDocumentClick(): void {
+  // a click anywhere outside the navbar also folds up the mobile hamburger menu
+  @HostListener('document:click', ['$event'])
+  onDocumentClick(event: MouseEvent): void {
     this.openDropdown.set(null);
+    if (!(event.target as HTMLElement | null)?.closest('nav.navbar')) {
+      this.isNavbarCollapsed.set(true);
+    }
   }
 
   @HostListener('document:keydown.escape')
@@ -186,12 +197,14 @@ export class AppComponent {
   setTheme(theme: string): void {
     this.theme.set(theme);
     writeString(THEME_KEY, theme);
+    this.closeMobileMenu();
     this.syncPhyrexianHeadings();
   }
 
   setParticles(enabled: boolean): void {
     this.particles.set(enabled);
     this.paintPages.set(false);
+    this.closeMobileMenu();
     writeString(PARTICLES_KEY, String(enabled));
   }
 
