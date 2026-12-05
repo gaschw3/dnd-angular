@@ -12,7 +12,7 @@ export interface EffectLayout {
 export interface EffectFrame {
   // the main canvas
   ctx: CanvasRenderingContext2D;
-  // the extra canvas in front of the page (just Shizomi)
+  // the extra canvas in front of the page (Shizomi and Seven Cities)
   front: CanvasRenderingContext2D | null;
   // the cursor canvas above everything (just Axiom)
   cursor: CanvasRenderingContext2D | null;

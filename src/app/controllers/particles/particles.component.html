@@ -1,5 +1,5 @@
-<canvas #canvas class="particle-canvas" [class.behind-content]="activeTheme() === 'rainbow' || activeTheme() === 'stars' || activeTheme() === 'axiom'" [class.fading]="fading()" aria-hidden="true"></canvas>
-@if (activeTheme() === 'rainbow') {
+<canvas #canvas class="particle-canvas" [class.behind-content]="behindContent()" [class.fading]="fading()" aria-hidden="true"></canvas>
+@if (frontCanvas()) {
   <canvas #frontCanvas class="particle-canvas" [class.fading]="fading()" aria-hidden="true"></canvas>
 }
 @if (activeTheme() === 'axiom' && lawCursor) {

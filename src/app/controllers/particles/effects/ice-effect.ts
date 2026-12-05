@@ -1,10 +1,39 @@
-// Snowflakes drifting down
-
-import { drawGlow, parallaxY, rand } from './effect-utils';
+// Aurora along the top while snow falls. Occasional gusts whip up a 'blizzard'
+import { TAU, drawGlow, parallaxY, rand } from './effect-utils';
 import { EffectFrame, EffectLayout, ThemeEffect } from './theme-effect';
 
 const SNOW_GLOW = '#c8f0ff';
+const CRYSTAL = '#e6f8ff';
 
+// how long a gust takes to start, hold, and fade in seconds
+const GUST_RISE = 3.5;
+const GUST_HOLD = 8.5;
+const GUST_FALL = 7;
+// gust speed (px/s)
+const GUST_PUSH = 430;
+
+const CURTAIN_BANDS: readonly (readonly [number, number, 'upper' | 'lower'])[] = [
+  [1, 0.12, 'upper'],
+  [0.7, 0.15, 'lower'],
+  [0.45, 0.22, 'lower'],
+  [0.22, 0.3, 'lower']
+];
+// the curtains are drawn at this and stretched up, to blurs them
+const AURORA_SCALE = 1 / 4;
+const AURORA_STEP = 12;
+
+interface Curtain {
+  // where the curtain's lower edge hangs, as a share of the height below the navbar
+  y: number;
+  amp: number;
+  // how far it reaches up, as a share of the height
+  len: number;
+  alpha: number;
+  phase: number;
+  speed: number;
+  lower: string;
+  upper: string;
+}
 interface Flake {
   x: number;
   y: number;
@@ -14,53 +43,244 @@ interface Flake {
   alpha: number;
   phase: number;
   speed: number;
-  // [0..1]:[far..near]; nearer flakes move more with parallax
+  rot: number;
+  // [0..1]:[far..near]; nearer flakes fall faster, are pushed harder and move more with parallax
   depth: number;
+  // near flakes are drawn as six-armed crystals in front of the page
+  crystal: boolean;
+}
+
+interface Blizzard {
+  x: number;
+  y: number;
+  vy: number;
+  size: number;
+  alpha: number;
+  depth: number;
+  // how strong a gust has to be before this one shows, so more appear as it builds
+  threshold: number;
 }
 
 export class IceEffect implements ThemeEffect {
   private w = 0;
   private h = 0;
+  private top = 0;
   private time = 0;
+  private curtains: Curtain[] = [];
   private flakes: Flake[] = [];
+  private blizzard: Blizzard[] = [];
+  private scratch: HTMLCanvasElement | null = null;
+  // seconds into the current gust, or -1 between gusts
+  private gustTime = -1;
+  private nextGust = 0;
 
-  reset({ width: w, height: h }: EffectLayout): void {
+  reset({ width: w, height: h, navBottom }: EffectLayout): void {
     this.w = w;
     this.h = h;
-    const count = w < 768 ? 65 : 130;
-    this.flakes = Array.from({ length: count }, () => {
+    this.top = navBottom;
+    this.gustTime = -1;
+    this.nextGust = rand(4, 7);
+    this.curtains = [
+      { y: 0.13, amp: 0.03, len: 0.2, alpha: 0.9, phase: 0, speed: 0.16, lower: 'rgb(60, 240, 170)', upper: 'rgb(130, 90, 255)' },
+      { y: 0.21, amp: 0.025, len: 0.14, alpha: 0.65, phase: 2.3, speed: 0.12, lower: 'rgb(45, 215, 200)', upper: 'rgb(80, 140, 255)' }
+    ];
+    const small = w < 768;
+    this.flakes = Array.from({ length: small ? 65 : 130 }, () => {
       const depth = rand(0.35, 1);
       return {
         x: rand(0, w),
         y: rand(0, h),
         vx: rand(-8, 8),
-        vy: rand(26, 70) * depth,
-        size: rand(1.2, 4) * depth,
-        alpha: rand(0.3, 0.95),
-        phase: rand(0, Math.PI * 2),
+        vy: rand(24, 62) * depth,
+        size: rand(1.2, 3.6) * depth,
+        alpha: rand(0.35, 0.95),
+        phase: rand(0, TAU),
         speed: rand(0.6, 1.7),
-        depth
+        rot: rand(0, TAU),
+        depth,
+        crystal: depth > 0.8
+      };
+    });
+    this.blizzard = Array.from({ length: small ? 260 : 600 }, () => {
+      const depth = rand(0.35, 0.85);
+      return {
+        x: rand(0, w),
+        y: rand(0, h),
+        vy: rand(30, 70) * depth,
+        size: rand(1, 2.6) * depth,
+        alpha: rand(0.3, 0.8),
+        depth,
+        threshold: rand(0, 0.85)
       };
     });
   }
 
-  draw({ ctx, dt, scrollY }: EffectFrame): void {
-    this.time += dt;
+  draw({ ctx, front, dt, scrollY }: EffectFrame): void {
+    const t = (this.time += dt);
     const { w, h } = this;
-    ctx.save();
-    for (const p of this.flakes) {
-      p.y += p.vy * dt;
-      p.x += (p.vx + Math.sin(this.time * p.speed + p.phase) * 18) * dt;
+    const g = this.gust(dt);
 
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    this.drawCurtains(ctx, t);
+
+    // the soft distant snow, and the blizzard a gust whips up, both behind the page
+    for (const p of this.flakes) {
+      this.move(p, dt, t, g);
+      if (!p.crystal) {
+        drawGlow(ctx, p.x, parallaxY(p.y, p.depth, h, scrollY), p.size * 1.2, SNOW_GLOW, p.alpha * (1 - g * 0.3));
+      }
+    }
+    for (const p of this.blizzard) {
+      p.y += p.vy * (1 + g) * dt;
+      p.x += (GUST_PUSH * 1.3 * g * p.depth + 6) * dt;
       if (p.y > h + 10) {
         p.y = -10;
-        p.x = Math.random() * w;
+        p.x = rand(0, w);
       }
-      if (p.x < -10) p.x = w + 10;
-      if (p.x > w + 10) p.x = -10;
-
-      drawGlow(ctx, p.x, parallaxY(p.y, p.depth, h, scrollY), p.size * 1.2, SNOW_GLOW, p.alpha);
+      if (p.x > w + 12) {
+        p.x = -12;
+        p.y = rand(0, h);
+      }
+      // each one shows once the gust is past its threshold, fading in as it builds and out as it dies
+      const show = Math.min(1, (g - p.threshold) / 0.15);
+      if (show > 0) {
+        drawGlow(ctx, p.x, parallaxY(p.y, p.depth, h, scrollY), p.size * 1.2, SNOW_GLOW, p.alpha * show);
+      }
     }
+    ctx.restore();
+
+    // the near crystals, in front of the page (behind it too if there's no front canvas)
+    const target = front ?? ctx;
+    if (front) {
+      front.clearRect(0, 0, w, h);
+    }
+    target.save();
+    target.globalCompositeOperation = 'lighter';
+    for (const p of this.flakes) {
+      if (p.crystal) {
+        this.drawCrystal(target, p, parallaxY(p.y, p.depth, h, scrollY));
+      }
+    }
+    target.restore();
+  }
+
+  // the gust's strength [0..1] this frame, starting a new one when it's due
+  private gust(dt: number): number {
+    if (this.gustTime < 0) {
+      if ((this.nextGust -= dt) <= 0) {
+        this.gustTime = 0;
+      }
+      return 0;
+    }
+    const gt = (this.gustTime += dt);
+    if (gt > GUST_HOLD + GUST_FALL) {
+      this.gustTime = -1;
+      this.nextGust = rand(15, 25);
+      return 0;
+    }
+    if (gt < GUST_RISE) {
+      return Math.sin(((gt / GUST_RISE) * Math.PI) / 2) ** 2;
+    }
+    return gt < GUST_HOLD ? 1 : Math.max(0, 1 - (gt - GUST_HOLD) / GUST_FALL);
+  }
+
+  private move(p: Flake, dt: number, t: number, g: number): void {
+    p.y += p.vy * (1 + g * 0.4) * dt;
+    p.x += (p.vx + Math.sin(t * p.speed + p.phase) * 16 + g * GUST_PUSH * p.depth) * dt;
+    p.rot += (0.4 + g * 3) * dt * (p.phase > Math.PI ? 1 : -1);
+    if (p.y > this.h + 10) {
+      p.y = -10;
+      p.x = Math.random() * this.w;
+    }
+    if (p.x < -12) p.x = this.w + 12;
+    if (p.x > this.w + 12) p.x = -12;
+  }
+
+  // each curtain is drawn into a small scratch canvas as a few nested wavy bands, then dimmed and brightened along
+  // its length by one horizontal gradient (the folds, and the bright bands sweeping along it), then stretched back
+  // up over the sky, which blurs it into a soft glow
+  private drawCurtains(ctx: CanvasRenderingContext2D, t: number): void {
+    const { w, h } = this;
+    const scratch = (this.scratch ??= document.createElement('canvas'));
+    const sw = Math.ceil(w * AURORA_SCALE);
+    const sh = Math.ceil(h * AURORA_SCALE);
+    if (scratch.width !== sw || scratch.height !== sh) {
+      scratch.width = sw;
+      scratch.height = sh;
+    }
+    const g = scratch.getContext('2d');
+    if (!g) {
+      return;
+    }
+    const n = Math.ceil(w / AURORA_STEP) + 2;
+    const xs = Array.from({ length: n }, (_, i) => (i - 1) * AURORA_STEP);
+    for (const c of this.curtains) {
+      g.setTransform(1, 0, 0, 1, 0, 0);
+      g.globalCompositeOperation = 'source-over';
+      g.clearRect(0, 0, sw, sh);
+      g.setTransform(AURORA_SCALE, 0, 0, AURORA_SCALE, 0, 0);
+      const bases = xs.map(x => (c.y + Math.sin(x * 0.0042 + t * c.speed + c.phase) * c.amp + Math.sin(x * 0.011 - t * c.speed * 1.7) * c.amp * 0.4) * h + this.top);
+      const sweeps = xs.map(x => 0.5 + 0.5 * Math.sin(x * 0.0045 - t * 0.22 + c.phase * 2));
+      const lens = sweeps.map(s => c.len * h * (0.55 + 0.7 * s));
+
+      // the bands, each from just below the lower edge up to its share of the curtain's length
+      g.globalCompositeOperation = 'lighter';
+      g.filter = 'blur(2px)';
+      for (const [reach, alpha, color] of CURTAIN_BANDS) {
+        g.globalAlpha = alpha;
+        g.fillStyle = c[color];
+        g.beginPath();
+        xs.forEach((x, i) => g.lineTo(x, bases[i] - lens[i] * reach));
+        for (let i = n - 1; i >= 0; i--) {
+          g.lineTo(xs[i], bases[i] + lens[i] * 0.06);
+        }
+        g.fill();
+      }
+      g.filter = 'none';
+      g.globalAlpha = 1;
+
+      // brightness along the curtain: folds, sweeping bands, fine shimmering rays, and a fade at each end of the screen
+      const shade = g.createLinearGradient(0, 0, w, 0);
+      xs.forEach((x, i) => {
+        if (x < 0 || x > w) {
+          return;
+        }
+        const fold = 0.5 + 0.5 * Math.sin(x * 0.021 + t * 0.55 + c.phase);
+        // broad and gentle: the gradient only has a stop every AURORA_STEP px, so anything finer turns into hard lines
+        const ray = 0.85 + 0.15 * Math.sin(x * 0.045 + c.phase * 3 + Math.sin(t * 0.3 + x * 0.008) * 1.5);
+        const edge = Math.max(0, Math.min(1, x / 80, (w - x) / 80));
+        shade.addColorStop(x / w, `rgba(0, 0, 0, ${c.alpha * (0.12 + 0.88 * fold * sweeps[i]) * ray * edge})`);
+      });
+      g.globalCompositeOperation = 'destination-in';
+      g.fillStyle = shade;
+      g.fillRect(0, 0, w, h);
+
+      ctx.drawImage(scratch, 0, 0, w, h);
+    }
+  }
+  // a six-armed crystal with a faint glow behind it
+  private drawCrystal(ctx: CanvasRenderingContext2D, p: Flake, y: number): void {
+    const s = p.size * 2.3;
+    drawGlow(ctx, p.x, y, s * 0.6, SNOW_GLOW, p.alpha * 0.35);
+    ctx.save();
+    ctx.translate(p.x, y);
+    ctx.rotate(p.rot);
+    ctx.globalAlpha = p.alpha;
+    ctx.strokeStyle = CRYSTAL;
+    ctx.lineWidth = 0.9;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    for (let i = 0; i < 6; i++) {
+      ctx.rotate(TAU / 6);
+      ctx.moveTo(0, 0);
+      ctx.lineTo(0, -s);
+      ctx.moveTo(0, -s * 0.55);
+      ctx.lineTo(-s * 0.28, -s * 0.8);
+      ctx.moveTo(0, -s * 0.55);
+      ctx.lineTo(s * 0.28, -s * 0.8);
+    }
+    ctx.stroke();
     ctx.restore();
   }
 }

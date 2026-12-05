@@ -2,6 +2,7 @@ import {
   AfterViewInit,
   Component,
   DestroyRef,
+  computed,
   ElementRef,
   HostListener,
   effect,
@@ -47,6 +48,9 @@ export class ParticlesComponent implements AfterViewInit {
   // the theme whose effect is on screen; lags the input while the old effect fades out
   readonly activeTheme = signal('');
   readonly fading = signal(false);
+  // effects drawn behind the page, and the ones that also draw some of their figures in front of it
+  readonly behindContent = computed(() => ['rainbow', 'ice', 'stars', 'axiom'].includes(this.activeTheme()));
+  readonly frontCanvas = computed(() => ['rainbow', 'ice'].includes(this.activeTheme()));
 
   // which effect each theme shows
   private readonly effectFactories: Record<string, () => ThemeEffect> = {

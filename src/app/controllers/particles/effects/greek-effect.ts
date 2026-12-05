@@ -1,7 +1,5 @@
-// Arkhos: a red-figure vase frieze along the bottom of the screen. A band of black waves curls across the clay
-// and scrolls slowly right, pods of dolphins leap out of it, now and then a trireme rows along its top, and olive
-// leaves drift down over the glaze. Figures are clay over the page; inside the band they take the band's colors
-// swapped, so they show black over the clay sea and clay over the black waves.
+// A red-figure vase frieze with dolphins and a trireme. Navigations are 'painted' onto the vase
+// Also a few floaty olive leaves that I don't love that much.
 
 import dolphinSvg from '../../../../scss-theme/images/arkhos/dolphin.svg';
 import oarsSvg from '../../../../scss-theme/images/arkhos/oars.svg';

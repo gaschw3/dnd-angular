@@ -7,7 +7,7 @@
   color-scheme: dark;
   --theme-bg-color: #05080f;
   --theme-bg: linear-gradient(180deg, #0a1424 0%, #05080f 70%, #0b1018 100%);
-  --theme-header-font: "Iceberg", cursive;
+  --theme-header-font: "Metamorphous", serif;
   --theme-nav-color: #0a111c;
   --theme-nav-text: #d6e3ee;
   --theme-nav-hover: #9fe3f2;
@@ -53,7 +53,8 @@
   background-position: center;
   background-repeat: no-repeat;
   @include shared.fixed-sky;
-
+  // Occultum's aurora and distant snow fall behind the page
+  @include shared.content-above-effects;
   @include shared.gradient-headings;
 
   // a hard line of ice along the bottom of the navbar
