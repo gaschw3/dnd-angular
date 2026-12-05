@@ -2,7 +2,6 @@
 
 @use 'shared';
 
-:root:has(> body > app-root > .theme-axiom),
 .theme-axiom {
   color-scheme: dark;
   --theme-bg-color: #0b141d;
@@ -48,10 +47,16 @@
   --bs-border-radius-xxl: 0;
   --bs-border-radius-pill: 0;
 
-  *:not([type='radio'], .progress-circle, .progress-circle *),
-  *:not(.progress-circle)::before,
-  *:not(.progress-circle)::after {
+  *,
+  *::before,
+  *::after {
     border-radius: 0 !important;
+  }
+
+  [type='radio'],
+  .progress-circle,
+  .progress-circle::after {
+    border-radius: 50% !important;
   }
 }
 
@@ -63,7 +68,7 @@
   background-size: 30px 30px;
   background-position: 0 15px;
   background-repeat: repeat;
-  background-attachment: fixed;
+  @include shared.fixed-sky;
   @include shared.content-above-effects;
 }
 

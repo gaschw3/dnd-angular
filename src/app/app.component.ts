@@ -1,4 +1,4 @@
-import { Component, HostListener, Injector, afterNextRender, computed, inject, signal } from '@angular/core';
+import { Component, HostListener, Injector, afterNextRender, computed, effect, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ViewportScroller } from '@angular/common';
 import { NavigationEnd, Router, RouterModule } from '@angular/router';
@@ -55,12 +55,13 @@ export class AppComponent {
   readonly theme = signal(readString(THEME_KEY) || DEFAULT_THEME);
   // Aldovia's gold navbar and Arkhos's clay one take dark text and a dark menu icon
   readonly lightNavbar = computed(() => this.theme() === 'royal' || this.theme() === 'greek');
+  readonly hasParticles = computed(() => this.theme() !== 'dark' && this.theme() !== 'light');
   // whether pages paint themselves in as they open (Arkhos's Occultum); set by the first navigation with Occultum on
   readonly paintPages = signal(false);
   // which sworn house hangs its banner beside the royal one in Aldovia (1-8); a different one after every navigation
   readonly swornHouse = signal(1 + Math.floor(Math.random() * SWORN_HOUSES));
 
-  // hover previews are useless on touch screens, so tdon't load them
+  // hover previews are useless on touch screens, so don't load them
   readonly canHover = typeof window.matchMedia === 'function' && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
   public quickSearch = inject(QuickSearchService);
@@ -69,8 +70,26 @@ export class AppComponent {
   private viewportScroller = inject(ViewportScroller);
   private injector = inject(Injector);
   private lastSection = '';
+  private appliedThemeClass = '';
 
   constructor() {
+    // keep the active theme class on <html> so :root variables, body background, and overlays inherit it directly
+    effect(() => {
+      const nextClass = `theme-${this.theme()}`;
+      const root = document.documentElement.classList;
+      if (this.appliedThemeClass && this.appliedThemeClass !== nextClass) {
+        root.remove(this.appliedThemeClass);
+      }
+      // clear any class added by index.html's boot script if the initial theme differed
+      for (const cls of Array.from(root)) {
+        if (cls.startsWith('theme-') && cls !== nextClass) {
+          root.remove(cls);
+        }
+      }
+      root.add(nextClass);
+      this.appliedThemeClass = nextClass;
+    });
+
     this.viewportScroller.setOffset([0, SCROLL_OFFSET_PX]);
     this.router.events
       .pipe(

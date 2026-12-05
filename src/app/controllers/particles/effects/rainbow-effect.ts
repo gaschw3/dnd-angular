@@ -8,6 +8,46 @@ const NEON = ['#00f7ff', '#00f7ff', '#ff00dd', '#ff00dd', '#bb00ff', '#bb00ff', 
 // share of streaks drawn in front of the page
 const FRONT_SHARE = 0.15;
 
+// pre-rendered vertical streak sprites (halo + bright core + white tip) per color and direction
+const streakSprites = new Map<string, HTMLCanvasElement>();
+
+function streakSprite(color: string, down: boolean): HTMLCanvasElement {
+  const key = `${color}:${down ? 'd' : 'u'}`;
+  let sprite = streakSprites.get(key);
+  if (!sprite) {
+    const w = 32;
+    const h = 160;
+    const pad = 8;
+    sprite = document.createElement('canvas');
+    sprite.width = w;
+    sprite.height = h;
+    const g = sprite.getContext('2d');
+    if (g) {
+      const yTail = down ? pad : h - pad;
+      const yHead = down ? h - pad : pad;
+      const grad = g.createLinearGradient(0, yTail, 0, yHead);
+      grad.addColorStop(0, 'rgba(0, 0, 0, 0)');
+      grad.addColorStop(0.75, color);
+      grad.addColorStop(0.95, color);
+      grad.addColorStop(1, '#ffffff');
+      g.lineCap = 'round';
+      g.globalCompositeOperation = 'lighter';
+      g.strokeStyle = grad;
+      g.beginPath();
+      g.moveTo(w / 2, yTail);
+      g.lineTo(w / 2, yHead);
+      g.globalAlpha = 0.22;
+      g.lineWidth = 16;
+      g.stroke();
+      g.globalAlpha = 1;
+      g.lineWidth = 4;
+      g.stroke();
+    }
+    streakSprites.set(key, sprite);
+  }
+  return sprite;
+}
+
 interface Streak {
   x: number;
   y: number;
@@ -54,11 +94,9 @@ export class RainbowEffect implements ThemeEffect {
     if (front) {
       front.clearRect(0, 0, w, h);
       front.save();
-      front.lineCap = 'round';
       front.globalCompositeOperation = 'lighter';
     }
     ctx.save();
-    ctx.lineCap = 'round';
     // neon adds up where streaks cross
     ctx.globalCompositeOperation = 'lighter';
 
@@ -66,7 +104,6 @@ export class RainbowEffect implements ThemeEffect {
       p.y += p.vy * dt;
       const down = p.vy > 0;
       const head = down ? p.y + p.length : p.y;
-      const tail = down ? p.y : p.y + p.length;
       const remaining = down ? p.cutoff - head : head - p.cutoff;
 
       // fade out as the streak reaches its cutoff (or leaves the screen), then respawn
@@ -82,29 +119,12 @@ export class RainbowEffect implements ThemeEffect {
 
       const fade = remaining < p.length ? Math.max(0, (remaining + p.length * 0.35) / (p.length * 1.35)) : 1;
       const target = p.front && front ? front : ctx;
-      const shift = parallaxY(p.y, p.depth, h, scrollY, p.length + 20) - p.y;
-      const drawTail = tail + shift;
-      const drawHead = head + shift;
-
-      // fades in from the tail to a white tip
-      const grad = target.createLinearGradient(p.x, drawTail, p.x, drawHead);
-      grad.addColorStop(0, 'rgba(0, 0, 0, 0)');
-      grad.addColorStop(0.75, p.color);
-      grad.addColorStop(0.95, p.color);
-      grad.addColorStop(1, '#ffffff');
-      target.strokeStyle = grad;
-      target.beginPath();
-      target.moveTo(p.x, drawTail);
-      target.lineTo(p.x, drawHead);
-
+      const drawY = parallaxY(p.y, p.depth, h, scrollY, p.length + 20);
       // keep a few foreground streaks translucent so text is easier to read
       const alpha = p.alpha * fade * (p.front ? 0.65 : 1);
-      target.globalAlpha = alpha * 0.22;
-      target.lineWidth = p.size * 4;
-      target.stroke();
+      const drawW = p.size * 8;
       target.globalAlpha = alpha;
-      target.lineWidth = p.size;
-      target.stroke();
+      target.drawImage(streakSprite(p.color, down), p.x - drawW * 0.5, drawY, drawW, p.length);
     }
     ctx.restore();
     front?.restore();

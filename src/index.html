@@ -13,6 +13,7 @@
         var theme = 'dark';
         try { theme = localStorage.getItem('theme') || theme; } catch (e) {}
         document.documentElement.style.setProperty('--boot-bg-color', bootColors[theme] || bootColors.dark);
+        if (bootColors[theme]) document.documentElement.classList.add('theme-' + theme);
       })();
     </script>
     <meta name="description" content="A personal reference site for Explorers of the Candle Cove (EotCC) D&D 5e games." />

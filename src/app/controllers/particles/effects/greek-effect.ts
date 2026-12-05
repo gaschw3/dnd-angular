@@ -56,6 +56,7 @@ interface WaveTile {
   w: number;
   h: number;
   dpr: number;
+  patterns: WeakMap<CanvasRenderingContext2D, CanvasPattern | null>;
 }
 
 const waveTiles = new Map<string, WaveTile>();
@@ -78,7 +79,7 @@ function waveTile(height: number, color: string, dpr: number): WaveTile {
       g.fillStyle = color;
       g.fill(wave.path);
     }
-    tile = { canvas, w, h: canvas.height / dpr, dpr };
+    tile = { canvas, w, h: canvas.height / dpr, dpr, patterns: new WeakMap() };
     waveTiles.set(key, tile);
   }
   return tile;
@@ -144,10 +145,15 @@ export class GreekEffect implements ThemeEffect {
   private nextPod = 0;
   private ship: { x: number } | null = null;
   private nextShip = 0;
-  // the figures inside the band are drawn here first, then recolored
+  // the figures inside the band are drawn here first (sized to the band only), then recolored
   private layer: HTMLCanvasElement | null = null;
   private bandHeight = 0;
   private waveOffset = 0;
+  private waveMatrix = new DOMMatrix();
+
+  dispose(): void {
+    this.layer = null;
+  }
 
   reset({ width: w, height: h, dpr, navBottom }: EffectLayout): void {
     this.w = w;
@@ -231,44 +237,47 @@ export class GreekEffect implements ThemeEffect {
       this.nextPod = rand(3.5, 7);
     }
     this.pod = this.pod.filter(d => t - d.t0 < LEAP);
-    for (const d of this.pod) {
-      const u = (t - d.t0) / LEAP;
-      if (u < 0) {
-        continue;
-      }
-      const x = d.x0 + d.span * u + (t - d.t0) * DRIFT;
-      const y = top + bandH * 0.7 - Math.sin(Math.PI * u) * d.lift;
-      const angle = Math.atan2(-Math.cos(Math.PI * u) * Math.PI * d.lift, d.span);
-      this.figure(ctx, top, (c, color) => {
-        c.save();
-        c.translate(x, y);
-        c.rotate(angle);
-        c.fillStyle = color;
-        drawDolphin(c, d.len);
-        c.restore();
-      });
-    }
 
     // now and then a trireme rows along the band, its keel on the top rail and its oars in the waves
     if (!this.ship && (this.nextShip -= dt) <= 0) {
       this.ship = { x: -120 };
     }
     const ship = this.ship;
+    let shipY = 0;
     if (ship) {
       ship.x += 26 * dt;
-      const y = top + bandH * 0.12 + Math.sin(t * 0.9 + ship.x * 0.004) * 1.5;
-      this.figure(ctx, top, (c, color) => {
-        c.save();
-        c.translate(ship.x, y);
-        c.rotate(Math.sin(t * 1.1) * 0.02);
+      shipY = top + bandH * 0.12 + Math.sin(t * 0.9 + ship.x * 0.004) * 1.5;
+    }
+
+    const activeDolphins = this.pod.filter(d => t >= d.t0);
+    if (activeDolphins.length > 0 || ship) {
+      const drawFigures = (c: CanvasRenderingContext2D, color: string) => {
         c.fillStyle = color;
-        drawTrireme(c, 200, t);
-        c.restore();
-      });
-      if (ship.x > w + 140) {
-        this.ship = null;
-        this.nextShip = rand(16, 26);
-      }
+        for (const d of activeDolphins) {
+          const u = (t - d.t0) / LEAP;
+          const x = d.x0 + d.span * u + (t - d.t0) * DRIFT;
+          const y = top + bandH * 0.7 - Math.sin(Math.PI * u) * d.lift;
+          const angle = Math.atan2(-Math.cos(Math.PI * u) * Math.PI * d.lift, d.span);
+          c.save();
+          c.translate(x, y);
+          c.rotate(angle);
+          drawDolphin(c, d.len);
+          c.restore();
+        }
+        if (ship) {
+          c.save();
+          c.translate(ship.x, shipY);
+          c.rotate(Math.sin(t * 1.1) * 0.02);
+          drawTrireme(c, 200, t);
+          c.restore();
+        }
+      };
+      this.drawBandFigures(ctx, top, bandH, drawFigures);
+    }
+
+    if (ship && ship.x > w + 140) {
+      this.ship = null;
+      this.nextShip = rand(16, 26);
     }
 
     ctx.restore();
@@ -276,46 +285,50 @@ export class GreekEffect implements ThemeEffect {
 
   // the band's waves, color as baked into the tile, scrolled to the current offset
   private fillWaves(ctx: CanvasRenderingContext2D, tile: WaveTile, top: number): void {
-    const pattern = ctx.createPattern(tile.canvas, 'repeat-x');
+    let pattern = tile.patterns.get(ctx);
+    if (pattern === undefined) {
+      pattern = ctx.createPattern(tile.canvas, 'repeat-x');
+      tile.patterns.set(ctx, pattern);
+    }
     if (!pattern) {
       return;
     }
-    pattern.setTransform(new DOMMatrix().translate(this.waveOffset, top).scale(1 / tile.dpr));
+    const inv = 1 / tile.dpr;
+    this.waveMatrix.a = inv;
+    this.waveMatrix.b = 0;
+    this.waveMatrix.c = 0;
+    this.waveMatrix.d = inv;
+    this.waveMatrix.e = this.waveOffset;
+    this.waveMatrix.f = top;
+    pattern.setTransform(this.waveMatrix);
     ctx.fillStyle = pattern;
     ctx.fillRect(0, top, this.w, tile.h);
   }
 
-  // draws a figure in clay above the band, and inside the band as the band's own colors swapped
-  private figure(ctx: CanvasRenderingContext2D, top: number, draw: (c: CanvasRenderingContext2D, color: string) => void): void {
-    const target = ctx.canvas;
+  // draws all figures in clay above the band, and batches them inside the band with the band's colors swapped
+  private drawBandFigures(ctx: CanvasRenderingContext2D, top: number, bandH: number, draw: (c: CanvasRenderingContext2D, color: string) => void): void {
+    const lw = Math.ceil(this.w * this.dpr);
+    const lh = Math.ceil(bandH * this.dpr);
     const layer = (this.layer ??= document.createElement('canvas'));
-    if (layer.width !== target.width || layer.height !== target.height) {
-      layer.width = target.width;
-      layer.height = target.height;
+    if (layer.width !== lw || layer.height !== lh) {
+      layer.width = lw;
+      layer.height = lh;
     }
     const g = layer.getContext('2d');
     if (g) {
       g.setTransform(1, 0, 0, 1, 0, 0);
       g.globalCompositeOperation = 'source-over';
-      g.clearRect(0, 0, layer.width, layer.height);
-      g.setTransform(ctx.getTransform());
-      // the figure's shape inside the band...
-      g.save();
-      g.beginPath();
-      g.rect(0, top, this.w, this.h - top);
-      g.clip();
+      g.clearRect(0, 0, lw, lh);
+      // map world y=top to y=0 on the band-sized scratch layer
+      g.setTransform(this.dpr, 0, 0, this.dpr, 0, -top * this.dpr);
       draw(g, GLAZE);
-      g.restore();
-      // ...filled with the band inverted: a glaze ground with clay waves
+      // fill the figures' silhouettes inside the band with a glaze ground and clay waves
       g.globalCompositeOperation = 'source-in';
       g.fillStyle = GLAZE;
-      g.fillRect(0, top, this.w, this.h - top);
+      g.fillRect(0, top, this.w, bandH);
       g.globalCompositeOperation = 'source-atop';
       this.fillWaves(g, waveTile(this.bandHeight, CLAY, this.dpr), top);
-      ctx.save();
-      ctx.setTransform(1, 0, 0, 1, 0, 0);
-      ctx.drawImage(layer, 0, 0);
-      ctx.restore();
+      ctx.drawImage(layer, 0, top, lw / this.dpr, lh / this.dpr);
     }
     ctx.save();
     ctx.beginPath();

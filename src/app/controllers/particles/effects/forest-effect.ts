@@ -35,8 +35,10 @@ interface Firefly {
   // seconds between flashes, and where in that cycle this one starts
   period: number;
   flash: number;
-  // recent screen positions, oldest first
+  // fixed-size ring buffer of recent screen positions
   trail: TrailPoint[];
+  trailHead: number;
+  trailCount: number;
   sinceTrail: number;
 }
 interface Petal {
@@ -90,7 +92,9 @@ export class ForestEffect implements ThemeEffect {
         speed: rand(0.6, 1.9),
         color: pick(FIREFLY_COLORS),
         depth: rand(0.3, 1),
-        trail: [],
+        trail: Array.from({ length: TRAIL_POINTS }, () => ({ x: 0, y: 0, brightness: 0 })),
+        trailHead: 0,
+        trailCount: 0,
         sinceTrail: 0
       };
     });
@@ -136,17 +140,28 @@ export class ForestEffect implements ThemeEffect {
 
       if ((p.sinceTrail += dt) >= TRAIL_STEP) {
         p.sinceTrail = 0;
-        p.trail.push({ x: p.x, y, brightness });
-        if (p.trail.length > TRAIL_POINTS) {
-          p.trail.shift();
+        const slot = p.trail[p.trailHead];
+        slot.x = p.x;
+        slot.y = y;
+        // only leave glowing trails while flashing so dim resting embers don't spam faint overdraw
+        slot.brightness = flash > 0 ? brightness : 0;
+        p.trailHead = (p.trailHead + 1) % TRAIL_POINTS;
+        if (p.trailCount < TRAIL_POINTS) {
+          p.trailCount++;
         }
       }
-      p.trail.forEach((q, i) => {
-        const alpha = p.alpha * q.brightness * (i / p.trail.length) * 0.35;
-        if (alpha > 0.01) {
+      const count = p.trailCount;
+      const start = (p.trailHead - count + TRAIL_POINTS) % TRAIL_POINTS;
+      for (let i = 0; i < count; i++) {
+        const q = p.trail[(start + i) % TRAIL_POINTS];
+        if (q.brightness <= 0) {
+          continue;
+        }
+        const alpha = p.alpha * q.brightness * (i / count) * 0.35;
+        if (alpha > 0.02) {
           drawGlow(ctx, q.x, q.y, p.size * 0.55, p.color, alpha);
         }
-      });
+      }
       drawGlow(ctx, p.x, y, p.size * (1.1 + 0.45 * flash), p.color, p.alpha * brightness);
     }
 

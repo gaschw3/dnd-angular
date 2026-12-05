@@ -18,9 +18,31 @@ const CURTAIN_BANDS: readonly (readonly [number, number, 'upper' | 'lower'])[] =
   [0.45, 0.22, 'lower'],
   [0.22, 0.3, 'lower']
 ];
-// the curtains are drawn at this and stretched up, to blurs them
+// the curtains are drawn at this scale and stretched up, which blurs them
 const AURORA_SCALE = 1 / 4;
 const AURORA_STEP = 12;
+
+// unit-radius six-armed snowflake path, scaled per crystal
+const CRYSTAL_PATH = (() => {
+  const path = new Path2D();
+  for (let i = 0; i < 6; i++) {
+    const a = (i * TAU) / 6;
+    const c = Math.cos(a);
+    const s = Math.sin(a);
+    const rot = (x: number, y: number): [number, number] => [x * c - y * s, x * s + y * c];
+    const [tipX, tipY] = rot(0, -1);
+    const [midX, midY] = rot(0, -0.55);
+    const [lX, lY] = rot(-0.28, -0.8);
+    const [rX, rY] = rot(0.28, -0.8);
+    path.moveTo(0, 0);
+    path.lineTo(tipX, tipY);
+    path.moveTo(midX, midY);
+    path.lineTo(lX, lY);
+    path.moveTo(midX, midY);
+    path.lineTo(rX, rY);
+  }
+  return path;
+})();
 
 interface Curtain {
   // where the curtain's lower edge hangs, as a share of the height below the navbar
@@ -70,9 +92,17 @@ export class IceEffect implements ThemeEffect {
   private flakes: Flake[] = [];
   private blizzard: Blizzard[] = [];
   private scratch: HTMLCanvasElement | null = null;
+  private xs = new Float32Array(0);
+  private bases = new Float32Array(0);
+  private sweeps = new Float32Array(0);
+  private lens = new Float32Array(0);
   // seconds into the current gust, or -1 between gusts
   private gustTime = -1;
   private nextGust = 0;
+
+  dispose(): void {
+    this.scratch = null;
+  }
 
   reset({ width: w, height: h, navBottom }: EffectLayout): void {
     this.w = w;
@@ -131,21 +161,23 @@ export class IceEffect implements ThemeEffect {
         drawGlow(ctx, p.x, parallaxY(p.y, p.depth, h, scrollY), p.size * 1.2, SNOW_GLOW, p.alpha * (1 - g * 0.3));
       }
     }
-    for (const p of this.blizzard) {
-      p.y += p.vy * (1 + g) * dt;
-      p.x += (GUST_PUSH * 1.3 * g * p.depth + 6) * dt;
-      if (p.y > h + 10) {
-        p.y = -10;
-        p.x = rand(0, w);
-      }
-      if (p.x > w + 12) {
-        p.x = -12;
-        p.y = rand(0, h);
-      }
-      // each one shows once the gust is past its threshold, fading in as it builds and out as it dies
-      const show = Math.min(1, (g - p.threshold) / 0.15);
-      if (show > 0) {
-        drawGlow(ctx, p.x, parallaxY(p.y, p.depth, h, scrollY), p.size * 1.2, SNOW_GLOW, p.alpha * show);
+    if (g > 0) {
+      for (const p of this.blizzard) {
+        p.y += p.vy * (1 + g) * dt;
+        p.x += (GUST_PUSH * 1.3 * g * p.depth + 6) * dt;
+        if (p.y > h + 10) {
+          p.y = -10;
+          p.x = rand(0, w);
+        }
+        if (p.x > w + 12) {
+          p.x = -12;
+          p.y = rand(0, h);
+        }
+        // each one shows once the gust is past its threshold, fading in as it builds and out as it dies
+        const show = Math.min(1, (g - p.threshold) / 0.15);
+        if (show > 0) {
+          drawGlow(ctx, p.x, parallaxY(p.y, p.depth, h, scrollY), p.size * 1.2, SNOW_GLOW, p.alpha * show);
+        }
       }
     }
     ctx.restore();
@@ -202,9 +234,11 @@ export class IceEffect implements ThemeEffect {
   // up over the sky, which blurs it into a soft glow
   private drawCurtains(ctx: CanvasRenderingContext2D, t: number): void {
     const { w, h } = this;
+    // curtains only live in the upper band of the sky, so only allocate/blur that slice
+    const bandH = Math.min(h, Math.ceil(this.top + h * 0.38));
     const scratch = (this.scratch ??= document.createElement('canvas'));
     const sw = Math.ceil(w * AURORA_SCALE);
-    const sh = Math.ceil(h * AURORA_SCALE);
+    const sh = Math.ceil(bandH * AURORA_SCALE);
     if (scratch.width !== sw || scratch.height !== sh) {
       scratch.width = sw;
       scratch.height = sh;
@@ -214,15 +248,28 @@ export class IceEffect implements ThemeEffect {
       return;
     }
     const n = Math.ceil(w / AURORA_STEP) + 2;
-    const xs = Array.from({ length: n }, (_, i) => (i - 1) * AURORA_STEP);
+    if (this.xs.length !== n) {
+      this.xs = new Float32Array(n);
+      this.bases = new Float32Array(n);
+      this.sweeps = new Float32Array(n);
+      this.lens = new Float32Array(n);
+      for (let i = 0; i < n; i++) {
+        this.xs[i] = (i - 1) * AURORA_STEP;
+      }
+    }
+    const { xs, bases, sweeps, lens } = this;
     for (const c of this.curtains) {
       g.setTransform(1, 0, 0, 1, 0, 0);
       g.globalCompositeOperation = 'source-over';
       g.clearRect(0, 0, sw, sh);
       g.setTransform(AURORA_SCALE, 0, 0, AURORA_SCALE, 0, 0);
-      const bases = xs.map(x => (c.y + Math.sin(x * 0.0042 + t * c.speed + c.phase) * c.amp + Math.sin(x * 0.011 - t * c.speed * 1.7) * c.amp * 0.4) * h + this.top);
-      const sweeps = xs.map(x => 0.5 + 0.5 * Math.sin(x * 0.0045 - t * 0.22 + c.phase * 2));
-      const lens = sweeps.map(s => c.len * h * (0.55 + 0.7 * s));
+      for (let i = 0; i < n; i++) {
+        const x = xs[i];
+        bases[i] = (c.y + Math.sin(x * 0.0042 + t * c.speed + c.phase) * c.amp + Math.sin(x * 0.011 - t * c.speed * 1.7) * c.amp * 0.4) * h + this.top;
+        const s = 0.5 + 0.5 * Math.sin(x * 0.0045 - t * 0.22 + c.phase * 2);
+        sweeps[i] = s;
+        lens[i] = c.len * h * (0.55 + 0.7 * s);
+      }
 
       // the bands, each from just below the lower edge up to its share of the curtain's length
       g.globalCompositeOperation = 'lighter';
@@ -231,7 +278,12 @@ export class IceEffect implements ThemeEffect {
         g.globalAlpha = alpha;
         g.fillStyle = c[color];
         g.beginPath();
-        xs.forEach((x, i) => g.lineTo(x, bases[i] - lens[i] * reach));
+        for (let i = 0; i < n; i++) {
+          const x = xs[i];
+          const y = bases[i] - lens[i] * reach;
+          if (i === 0) g.moveTo(x, y);
+          else g.lineTo(x, y);
+        }
         for (let i = n - 1; i >= 0; i--) {
           g.lineTo(xs[i], bases[i] + lens[i] * 0.06);
         }
@@ -242,21 +294,22 @@ export class IceEffect implements ThemeEffect {
 
       // brightness along the curtain: folds, sweeping bands, fine shimmering rays, and a fade at each end of the screen
       const shade = g.createLinearGradient(0, 0, w, 0);
-      xs.forEach((x, i) => {
+      for (let i = 0; i < n; i++) {
+        const x = xs[i];
         if (x < 0 || x > w) {
-          return;
+          continue;
         }
         const fold = 0.5 + 0.5 * Math.sin(x * 0.021 + t * 0.55 + c.phase);
         // broad and gentle: the gradient only has a stop every AURORA_STEP px, so anything finer turns into hard lines
         const ray = 0.85 + 0.15 * Math.sin(x * 0.045 + c.phase * 3 + Math.sin(t * 0.3 + x * 0.008) * 1.5);
         const edge = Math.max(0, Math.min(1, x / 80, (w - x) / 80));
         shade.addColorStop(x / w, `rgba(0, 0, 0, ${c.alpha * (0.12 + 0.88 * fold * sweeps[i]) * ray * edge})`);
-      });
+      }
       g.globalCompositeOperation = 'destination-in';
       g.fillStyle = shade;
-      g.fillRect(0, 0, w, h);
+      g.fillRect(0, 0, w, bandH);
 
-      ctx.drawImage(scratch, 0, 0, w, h);
+      ctx.drawImage(scratch, 0, 0, w, bandH);
     }
   }
   // a six-armed crystal with a faint glow behind it
@@ -266,21 +319,12 @@ export class IceEffect implements ThemeEffect {
     ctx.save();
     ctx.translate(p.x, y);
     ctx.rotate(p.rot);
+    ctx.scale(s, s);
     ctx.globalAlpha = p.alpha;
     ctx.strokeStyle = CRYSTAL;
-    ctx.lineWidth = 0.9;
+    ctx.lineWidth = 0.9 / s;
     ctx.lineCap = 'round';
-    ctx.beginPath();
-    for (let i = 0; i < 6; i++) {
-      ctx.rotate(TAU / 6);
-      ctx.moveTo(0, 0);
-      ctx.lineTo(0, -s);
-      ctx.moveTo(0, -s * 0.55);
-      ctx.lineTo(-s * 0.28, -s * 0.8);
-      ctx.moveTo(0, -s * 0.55);
-      ctx.lineTo(s * 0.28, -s * 0.8);
-    }
-    ctx.stroke();
+    ctx.stroke(CRYSTAL_PATH);
     ctx.restore();
   }
 }

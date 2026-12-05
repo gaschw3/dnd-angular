@@ -1,10 +1,10 @@
-@if (particles()) {
+@if (particles() && hasParticles()) {
   <!-- defer big theme css until someone turns it on. -->
   @defer {
     <app-particles [theme]="theme()"></app-particles>
   }
 }
-<div [class]="'theme-' + theme()"><div class="theme-container" [class.occultum]="particles()" [class.paint-pages]="paintPages()" [attr.data-house]="theme() === 'royal' ? swornHouse() : null">
+<div class="theme-container" [class.occultum]="particles()" [class.paint-pages]="paintPages()" [attr.data-house]="theme() === 'royal' ? swornHouse() : null">
   <a class="skip-link" href="#main-content">Skip to main content</a>
   <nav class="navbar sticky-top navbar-expand-lg bg-primary" [class.navbar-light]="lightNavbar()" [class.navbar-dark]="!lightNavbar()">
     <div class="container-fluid">
@@ -113,7 +113,7 @@
                     <option value="axiom">Axiom</option>
                   </select>
                 </div>
-                @if (theme() !== 'dark' && theme() !== 'light') {
+                @if (hasParticles()) {
                   <div class="mb-3">
                     <div class="form-check form-switch">
                       <input type="checkbox" class="form-check-input" #particlesToggle [checked]="particles()" (change)="setParticles(particlesToggle.checked)" id="particles" name="particles">
@@ -147,4 +147,4 @@
     <app-dice-tray></app-dice-tray>
     <app-scroll-top></app-scroll-top>
   }
-</div></div>
+</div>

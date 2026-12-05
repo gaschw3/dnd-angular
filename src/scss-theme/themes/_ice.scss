@@ -2,7 +2,6 @@
 
 @use 'shared';
 
-:root:has(> body > app-root > .theme-ice),
 .theme-ice {
   color-scheme: dark;
   --theme-bg-color: #05080f;

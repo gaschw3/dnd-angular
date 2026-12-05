@@ -7,6 +7,7 @@ import { EffectFrame, EffectLayout, ThemeEffect } from './theme-effect';
 const STAR_COLOR = '#dfe4ff';
 const CONSTELLATION_COLOR = '#e9c46a';
 const STAR_LINK_DISTANCE = 110;
+const STAR_LINK_DISTANCE_SQ = STAR_LINK_DISTANCE * STAR_LINK_DISTANCE;
 // only stars nearer than this depth can join constellations
 const BRIGHT_DEPTH = 0.45;
 // screen area (px²) per star, so big screens get as full a sky as small ones
@@ -23,6 +24,8 @@ const SIGIL_FADE = 2;
 interface Star {
   x: number;
   y: number;
+  // cached parallax screen y updated each frame
+  sy: number;
   vx: number;
   size: number;
   alpha: number;
@@ -49,6 +52,7 @@ export class StarsEffect implements ThemeEffect {
   private time = 0;
   private scrollY = 0;
   private stars: Star[] = [];
+  private brightStars: Star[] = [];
   private sigils: Sigil[] = [];
   private nextSigilAt = 0;
   private glyphs: PreparedGlyph[] | null = null;
@@ -59,9 +63,11 @@ export class StarsEffect implements ThemeEffect {
     const count = Math.round(Math.min(180, Math.max(45, (w * h) / AREA_PER_STAR)));
     this.stars = Array.from({ length: count }, () => {
       const depth = rand(0.3, 1);
+      const y = rand(0, h);
       return {
         x: rand(0, w),
-        y: rand(0, h),
+        y,
+        sy: y,
         vx: 3 * depth,
         size: 0.6 + 0.9 * depth,
         alpha: 0.35 + 0.65 * depth,
@@ -70,6 +76,7 @@ export class StarsEffect implements ThemeEffect {
         depth
       };
     });
+    this.brightStars = this.stars.filter(s => s.depth > BRIGHT_DEPTH);
     this.glyphs ??= prepareSchoolGlyphs();
     this.sigils = [];
     this.nextSigilAt = this.time + 1.5;
@@ -84,34 +91,35 @@ export class StarsEffect implements ThemeEffect {
     ctx.globalCompositeOperation = 'lighter';
 
     // stars drawn where parallax puts them; constellations link those on-screen positions
-    const shown = this.stars.map(p => ({ p, x: p.x, y: parallaxY(p.y, p.depth, h, scrollY) }));
-    for (const s of shown) {
-      const p = s.p;
+    for (const p of this.stars) {
       p.x += p.vx * dt;
       if (p.x > w + 4) p.x = -4;
-      s.x = p.x;
+      p.sy = parallaxY(p.y, p.depth, h, scrollY);
       const twinkle = 0.7 + 0.3 * Math.sin(t * p.speed + p.phase);
-      drawGlow(ctx, s.x, s.y, p.size, STAR_COLOR, p.alpha * twinkle);
+      drawGlow(ctx, p.x, p.sy, p.size, STAR_COLOR, p.alpha * twinkle);
     }
 
-    // constellations: nearby bright stars link and unlicnk sometimes
+    // constellations: nearby bright stars link and unlink sometimes
     ctx.strokeStyle = CONSTELLATION_COLOR;
     ctx.lineWidth = 0.9;
-    const bright = shown.filter(s => s.p.depth > BRIGHT_DEPTH);
+    const bright = this.brightStars;
     for (let i = 0; i < bright.length; i++) {
       const a = bright[i];
       for (let j = i + 1; j < bright.length; j++) {
         const b = bright[j];
-        const dist = Math.hypot(a.x - b.x, a.y - b.y);
-        if (dist > STAR_LINK_DISTANCE) continue;
-        const wave = Math.sin(t * 0.25 + (a.x + b.x) * 0.006 + (a.y + b.y) * 0.004);
+        const dx = a.x - b.x;
+        const dy = a.sy - b.sy;
+        const d2 = dx * dx + dy * dy;
+        if (d2 > STAR_LINK_DISTANCE_SQ) continue;
+        const dist = Math.sqrt(d2);
+        const wave = Math.sin(t * 0.25 + (a.x + b.x) * 0.006 + (a.sy + b.sy) * 0.004);
         // each wave holds at full strength for a while, so more of the sky has a constellation showing
         const alpha = (1 - dist / STAR_LINK_DISTANCE) * 0.75 * Math.min(1, Math.max(0, wave + 0.35));
         if (alpha < 0.02) continue;
         ctx.globalAlpha = alpha;
         ctx.beginPath();
-        ctx.moveTo(a.x, a.y);
-        ctx.lineTo(b.x, b.y);
+        ctx.moveTo(a.x, a.sy);
+        ctx.lineTo(b.x, b.sy);
         ctx.stroke();
       }
     }

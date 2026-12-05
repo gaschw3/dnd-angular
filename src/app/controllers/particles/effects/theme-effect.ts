@@ -27,4 +27,6 @@ export interface ThemeEffect {
   draw(frame: EffectFrame): void;
   pointerMove?(x: number, y: number): void;
   pointerLeave?(): void;
+  // called when switching away from and effect or destroying a host, to release large offscreen canvases / observers
+  dispose?(): void;
 }

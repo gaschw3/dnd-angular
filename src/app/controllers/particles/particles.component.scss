@@ -7,7 +7,7 @@
   z-index: 900;
   display: block;
   opacity: 1;
-  // fades in/out when themes chage or occultum is turned on/off
+  // fades in/out when themes change or occultum is turned on/off
   transition: opacity 0.6s ease-out;
 
   &.behind-content {

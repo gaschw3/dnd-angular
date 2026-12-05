@@ -1,6 +1,7 @@
-// The Machine Apocalypse - iridescent oil sick with machine script over the navbar and headings
+// The Machine Apocalypse - iridescent oil slick with machine script over the navbar and headings
 
-:root:has(> body > app-root > .theme-end),
+@use 'shared';
+
 .theme-end {
   color-scheme: dark;
   --theme-bg-color: #110d12;
@@ -60,25 +61,7 @@ $oil-film: linear-gradient(90deg,
   rgba(44, 35, 54, 0.9) 96%);
 
 .theme-end .theme-container {
-  background-image: var(--theme-bg-image), $end-depths;
-  background-repeat: repeat-y, no-repeat, no-repeat, no-repeat, no-repeat;
-  background-size: 20px, cover, cover, cover, cover;
-  background-position: left top, center, center, center, center;
-
-  @media (min-width: 576px) {
-    background-size: 26px, cover, cover, cover, cover;
-  }
-
-  @media (min-width: 768px) {
-    background-image: var(--theme-bg-image), var(--theme-bg-image), $end-depths;
-    background-repeat: repeat-y, repeat-y, no-repeat, no-repeat, no-repeat, no-repeat;
-    background-size: 38px, 38px, cover, cover, cover, cover;
-    background-position: left top, right top, center, center, center, center;
-  }
-
-  @media (min-width: 992px) {
-    background-size: 50px, 50px, cover, cover, cover, cover;
-  }
+  @include shared.side-borders($end-depths);
 
   .navbar {
     border-bottom: 2px solid transparent;

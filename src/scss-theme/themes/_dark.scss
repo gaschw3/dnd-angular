@@ -1,6 +1,5 @@
 // Standard dark theme
 
-:root:has(> body > app-root > .theme-dark),
 .theme-dark {
   color-scheme: dark;
   --theme-bg-color: #272b30;

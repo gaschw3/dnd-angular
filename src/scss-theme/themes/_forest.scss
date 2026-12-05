@@ -1,6 +1,7 @@
 // The Vale - a cozy garden at dusk in a deep wood, lit by lanterns
 
-:root:has(> body > app-root > .theme-forest),
+@use 'shared';
+
 .theme-forest {
   color-scheme: dark;
   --theme-bg-color: #0e120e;
@@ -42,27 +43,7 @@ $glow: radial-gradient(ellipse 70% 50% at 50% 30%, rgba(190, 215, 120, 0.08), tr
 
 .theme-forest .theme-container {
   // a faint green-gold glow behind the content, fixed to the window, under the flower borders
-  background-image: var(--theme-bg-image), $glow;
-  background-repeat: repeat-y, no-repeat;
-  background-size: 20px, cover;
-  background-position: left top, center;
-  background-attachment: scroll, fixed;
-
-  @media (min-width: 576px) {
-    background-size: 26px, cover;
-  }
-
-  @media (min-width: 768px) {
-    background-image: var(--theme-bg-image), var(--theme-bg-image), $glow;
-    background-repeat: repeat-y, repeat-y, no-repeat;
-    background-size: 38px, 38px, cover;
-    background-position: left top, right top, center;
-    background-attachment: scroll, scroll, fixed;
-  }
-
-  @media (min-width: 992px) {
-    background-size: 50px, 50px, cover;
-  }
+  @include shared.side-borders($glow, $fixed: true);
 
   // a soft green glow along the bottom of the moss navbar
   .navbar {

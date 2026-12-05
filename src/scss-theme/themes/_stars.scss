@@ -2,7 +2,6 @@
 
 @use 'shared';
 
-:root:has(> body > app-root > .theme-stars),
 .theme-stars {
   color-scheme: dark;
   --theme-bg-color: #0b0d24;

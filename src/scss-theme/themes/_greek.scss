@@ -1,6 +1,5 @@
 // Arkhos - a red-figure vase
 
-:root:has(> body > app-root > .theme-greek),
 .theme-greek {
   color-scheme: dark;
   --theme-bg-color: #1a120d;
@@ -145,7 +144,7 @@ $meander-rule: url(../images/arkhos/meander-rule.svg);
     }
   }
 
-  // page titles get a short meander underlne
+  // page titles get a short meander underline
   main#main-content h1 {
     width: fit-content;
     max-width: 100%;
@@ -215,7 +214,7 @@ $slip-edge: linear-gradient(90deg, #000 45%, transparent 55%);
     h1,
     .card,
     .card-body > *,
-    .ref-table tr {
+    .ref-table tr:nth-child(-n + 25) {
       animation: slip-paint 0.55s ease-out backwards;
       animation-delay: var(--slip-delay, 0s);
     }
@@ -233,7 +232,7 @@ $slip-edge: linear-gradient(90deg, #000 45%, transparent 55%);
       --slip-delay: calc(0.6s + min(sibling-index() - 1, 8) * 0.1s);
     }
 
-    .ref-table tr {
+    .ref-table tr:nth-child(-n + 25) {
       --slip-delay: calc(0.25s + min(sibling-index() - 1, 20) * 0.045s);
     }
 

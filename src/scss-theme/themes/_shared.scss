@@ -1,4 +1,13 @@
 // Pieces several themes share; each theme's file includes the ones it uses.
+@use 'sass:list';
+
+@function _repeat($value, $count) {
+  $out: ();
+  @for $i from 1 through $count {
+    $out: list.append($out, $value, $separator: comma);
+  }
+  @return $out;
+}
 
 // a sky fixed to the window, so the page scrolls over it (touch screens scroll it with the page instead)
 @mixin fixed-sky {
@@ -9,7 +18,49 @@
   }
 }
 
-// themes whose cccultum effect draws behind the page lift the page content above the effect's canvas
+// repeating side borders (--theme-bg-image) layered over extra background gradients
+@mixin side-borders($layers, $fixed: false) {
+  $n: list.length($layers);
+  $no-repeat: _repeat(no-repeat, $n);
+  $cover: _repeat(cover, $n);
+  $center: _repeat(center, $n);
+
+  background-image: var(--theme-bg-image), $layers;
+  background-repeat: repeat-y, $no-repeat;
+  background-size: 20px, $cover;
+  background-position: left top, $center;
+  @if $fixed {
+    background-attachment: scroll, _repeat(fixed, $n);
+
+    @media (hover: none) {
+      background-attachment: scroll, _repeat(scroll, $n);
+    }
+  }
+
+  @media (min-width: 576px) {
+    background-size: 26px, $cover;
+  }
+
+  @media (min-width: 768px) {
+    background-image: var(--theme-bg-image), var(--theme-bg-image), $layers;
+    background-repeat: repeat-y, repeat-y, $no-repeat;
+    background-size: 38px, 38px, $cover;
+    background-position: left top, right top, $center;
+    @if $fixed {
+      background-attachment: scroll, scroll, _repeat(fixed, $n);
+
+      @media (hover: none) {
+        background-attachment: scroll, scroll, _repeat(scroll, $n);
+      }
+    }
+  }
+
+  @media (min-width: 992px) {
+    background-size: 50px, 50px, $cover;
+  }
+}
+
+// themes whose occultum effect draws behind the page lift the page content above the effect's canvas
 @mixin content-above-effects {
   > main {
     position: relative;

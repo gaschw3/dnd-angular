@@ -4,7 +4,6 @@
 @use 'shared';
 @use '../form-icons' as *;
 
-:root:has(> body > app-root > .theme-royal),
 .theme-royal {
   color-scheme: dark;
   --theme-bg-color: #120e15;
@@ -216,6 +215,10 @@ $houses: (
         var(--stud) right 4px top 4px / 9px 9px no-repeat,
         var(--stud) left 4px bottom 4px / 9px 9px no-repeat,
         var(--stud) right 4px bottom 4px / 9px 9px no-repeat;
+    }
+
+    &.border-0::before {
+      content: none;
     }
   }
 }

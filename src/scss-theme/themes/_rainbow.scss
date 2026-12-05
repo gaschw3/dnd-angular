@@ -2,7 +2,6 @@
 
 @use 'shared';
 
-:root:has(> body > app-root > .theme-rainbow),
 .theme-rainbow {
   color-scheme: dark;
   --theme-bg-color: #1b1424;
@@ -41,9 +40,9 @@
 }
 
 .theme-rainbow .theme-container {
-  background-image: var(--theme-whole-bg-image) !important;
-  background-repeat: no-repeat !important;
-  background-size: cover !important;
+  background-image: var(--theme-whole-bg-image);
+  background-repeat: no-repeat;
+  background-size: cover;
   @include shared.fixed-sky;
   @include shared.content-above-effects;
   @include shared.gradient-headings;

@@ -11,12 +11,11 @@ const SMOKE = '70, 62, 60';
 
 // how far below its banner a torch hangs (px), closer on short screens; matches $torch-y in _royal.scss
 const torchDrop = (h: number): number => Math.min(150, h * 0.18);
-// the banners can move (resizing, the pinned pages panel), so the torches look for them again this often (s)
-const REMEASURE = 0.5;
 // the light beam: where it enters, its tilt, and its width, as parts of 1
 const SHAFT_X = 0.3;
 const SHAFT_ANGLE = 0.5;
 const SHAFT_HALF = 0.07;
+const ASH_WARM_DIST_SQ = 100 * 100;
 
 interface Torch {
   x: number;
@@ -69,23 +68,31 @@ export class RoyalEffect implements ThemeEffect {
   private h = 0;
   private top = 0;
   private time = 0;
-  private sinceMeasure = 0;
   // how bright the shaft is this frame [0..1]
   private daylight = 1;
   private shaft: HTMLCanvasElement | null = null;
+  private smokeTex: HTMLCanvasElement | null = null;
+  private mainObserver: MutationObserver | null = null;
   private torches: Torch[] = [];
   private sparks: Spark[] = [];
   private ash: Ash[] = [];
   private dust: Dust[] = [];
   private smoke: Smoke[] = [];
 
+  dispose(): void {
+    this.mainObserver?.disconnect();
+    this.mainObserver = null;
+  }
+
   reset({ width: w, height: h, navBottom }: EffectLayout): void {
     this.w = w;
     this.h = h;
     this.top = navBottom;
     this.shaft ??= shaftSprite();
+    this.smokeTex ??= smokeSprite();
     this.torches = [];
     this.placeTorches();
+    this.watchLayout();
     this.sparks = [];
     const small = w < 768;
     this.ash = Array.from({ length: small ? 26 : 48 }, () => this.newAsh(true));
@@ -103,10 +110,6 @@ export class RoyalEffect implements ThemeEffect {
   draw({ ctx, dt }: EffectFrame): void {
     const t = (this.time += dt);
     const { h } = this;
-    if ((this.sinceMeasure += dt) > REMEASURE) {
-      this.sinceMeasure = 0;
-      this.placeTorches();
-    }
     ctx.save();
     this.drawSmoke(ctx, t, dt);
     ctx.globalCompositeOperation = 'lighter';
@@ -147,7 +150,11 @@ export class RoyalEffect implements ThemeEffect {
         Object.assign(p, this.newAsh(false));
       }
       const face = 0.3 + 0.7 * Math.abs(Math.cos(p.spin));
-      const near = this.torches.some(o => Math.hypot(p.x - o.x, p.y - o.y) < 100);
+      const near = this.torches.some(o => {
+        const dx = p.x - o.x;
+        const dy = p.y - o.y;
+        return dx * dx + dy * dy < ASH_WARM_DIST_SQ;
+      });
       ctx.save();
       ctx.translate(p.x, p.y);
       ctx.rotate(p.phase);
@@ -158,16 +165,27 @@ export class RoyalEffect implements ThemeEffect {
     ctx.restore();
   }
 
+  // watch main#main-content for the pinned pages panel toggling (.bookmarks-open hides the banners)
+  private watchLayout(): void {
+    this.mainObserver?.disconnect();
+    const main = document.getElementById('main-content');
+    if (!main || typeof MutationObserver === 'undefined') {
+      return;
+    }
+    this.mainObserver = new MutationObserver(() => this.placeTorches());
+    this.mainObserver.observe(main, { attributes: true, attributeFilter: ['class'] });
+  }
+
   // a torch hangs below each banner that's showing (narrow screens only have the left one), keeping its flicker
   private placeTorches(): void {
+    const container = document.querySelector('.theme-royal .theme-container');
     const flames = new Map(this.torches.map(o => [o.side, o.flame]));
-    this.torches = [this.torch(1, 0), this.torch(-1, 3.7)]
+    this.torches = [this.torch(container, 1, 0), this.torch(container, -1, 3.7)]
       .filter((o): o is Torch => o !== null)
       .map(o => ({ ...o, flame: flames.get(o.side) ?? 1 }));
   }
 
-  private torch(side: number, phase: number): Torch | null {
-    const container = document.querySelector('.theme-royal .theme-container');
+  private torch(container: Element | null, side: number, phase: number): Torch | null {
     const banner = container ? getComputedStyle(container, side === 1 ? '::before' : '::after') : null;
     if (!banner || banner.display === 'none') {
       return null;
@@ -214,8 +232,10 @@ export class RoyalEffect implements ThemeEffect {
 
   // smoke darkens rather than glows, drifting slowly along under the rafters
   private drawSmoke(ctx: CanvasRenderingContext2D, t: number, dt: number): void {
-    const { w, top } = this;
-    ctx.globalAlpha = 1;
+    const { w, top, smokeTex } = this;
+    if (!smokeTex) {
+      return;
+    }
     for (const p of this.smoke) {
       p.x += p.vx * dt;
       if (p.x < -p.r * 2) {
@@ -224,13 +244,10 @@ export class RoyalEffect implements ThemeEffect {
         p.x = -p.r * 2;
       }
       const y = top + p.y;
-      const alpha = p.alpha * (0.75 + 0.25 * Math.sin(t * 0.2 + p.phase));
-      const puff = ctx.createRadialGradient(p.x, y, 0, p.x, y, p.r);
-      puff.addColorStop(0, `rgba(${SMOKE}, ${alpha})`);
-      puff.addColorStop(1, `rgba(${SMOKE}, 0)`);
-      ctx.fillStyle = puff;
-      ctx.fillRect(p.x - p.r, y - p.r, p.r * 2, p.r * 2);
+      ctx.globalAlpha = p.alpha * (0.75 + 0.25 * Math.sin(t * 0.2 + p.phase));
+      ctx.drawImage(smokeTex, p.x - p.r, y - p.r, p.r * 2, p.r * 2);
     }
+    ctx.globalAlpha = 1;
   }
 
   private drawDaylight(ctx: CanvasRenderingContext2D, t: number, dt: number): void {
@@ -315,6 +332,22 @@ export class RoyalEffect implements ThemeEffect {
 function drawSoftGlow(ctx: CanvasRenderingContext2D, x: number, y: number, r: number, color: string, alpha: number): void {
   ctx.globalAlpha = Math.max(0, Math.min(1, alpha));
   ctx.drawImage(glowSprite(color, true), x - r, y - r, r * 2, r * 2);
+}
+
+function smokeSprite(): HTMLCanvasElement {
+  const size = 64;
+  const half = size / 2;
+  const canvas = document.createElement('canvas');
+  canvas.width = canvas.height = size;
+  const g = canvas.getContext('2d');
+  if (g) {
+    const grad = g.createRadialGradient(half, half, 0, half, half, half);
+    grad.addColorStop(0, `rgba(${SMOKE}, 1)`);
+    grad.addColorStop(1, `rgba(${SMOKE}, 0)`);
+    g.fillStyle = grad;
+    g.fillRect(0, 0, size, size);
+  }
+  return canvas;
 }
 
 function shaftSprite(): HTMLCanvasElement {

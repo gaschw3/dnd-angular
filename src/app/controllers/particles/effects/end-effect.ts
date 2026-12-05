@@ -4,10 +4,11 @@ import { TAU, drawGlow, glowSprite, pick, prefersReducedMotion, rand } from './e
 import { EffectFrame, EffectLayout, ThemeEffect } from './theme-effect';
 
 // modifiers for gas vapor mirage effect, probably don't change them
-const SHIMMER_STRIP = 2;
+const SHIMMER_STRIP = 4;
 const SHIMMER_PAD = 8;
 const MIRAGE_TILE = 240;
 const MIRAGE_RISE_SPEED = 50;
+const WAVE_STEP = 24;
 // oil-sheen colors, used for vapor, drip glints and splash rings
 //oil-sheen[0]&[1] are used for occasional embers
 const OIL_SHEEN = ['#de3c50', '#23b95f', '#28a0d2', '#9137d7'];
@@ -79,14 +80,29 @@ export class EndEffect implements ThemeEffect {
   private dripTop = 0;
   private oilLayer: HTMLCanvasElement | null = null;
   private slickTexture: HTMLCanvasElement | null = null;
+  private oilGrads: CanvasGradient[] | null = null;
+  private oilGradCtx: CanvasRenderingContext2D | null = null;
+  private filmGrad: CanvasGradient | null = null;
+  private filmGradCtx: CanvasRenderingContext2D | null = null;
+  private waveYs: Float32Array[] = [new Float32Array(0), new Float32Array(0), new Float32Array(0)];
 
   // the svg offset node that slides the page-mirage noise (lives in the particles template)
   constructor(private readonly mirageOffset: () => SVGElement | null) {}
+
+  dispose(): void {
+    this.oilLayer = null;
+    this.oilGrads = null;
+    this.oilGradCtx = null;
+    this.filmGrad = null;
+    this.filmGradCtx = null;
+  }
 
   reset({ width: w, height: h, dpr, navBottom }: EffectLayout): void {
     this.w = w;
     this.h = h;
     this.dpr = dpr;
+    this.oilGrads = null;
+    this.filmGrad = null;
     const mobile = w < 768;
 
     // vapor wisps rising off the oil like a gasoline mirage
@@ -128,11 +144,12 @@ export class EndEffect implements ThemeEffect {
     ctx.save();
     this.animateMirage();
 
-    // the pool and its vapor are drawn to a side layer, then copied back in wavering strips
-    const shimmerTop = Math.max(0, h - h * 0.3 - 110);
-    const shimmerLayer = prefersReducedMotion ? null : this.oilLayerContext();
+    // the pool and its vapor are drawn to a side layer (sized to the shimmer band), then copied back in wavering strips
+    const shimmerTop = Math.floor(Math.max(0, h - h * 0.3 - 110));
+    const regionH = h - shimmerTop;
+    const shimmerLayer = prefersReducedMotion ? null : this.oilLayerContext(shimmerTop, regionH);
     if (shimmerLayer) {
-      shimmerLayer.clearRect(-SHIMMER_PAD, shimmerTop, w + SHIMMER_PAD * 2, h - shimmerTop);
+      shimmerLayer.clearRect(-SHIMMER_PAD, shimmerTop, w + SHIMMER_PAD * 2, regionH);
     }
     const pool = shimmerLayer ?? ctx;
     const left = shimmerLayer ? -SHIMMER_PAD : 0;
@@ -147,35 +164,30 @@ export class EndEffect implements ThemeEffect {
       );
     };
 
-    const surfacePath = (layer: number): void => {
+    // sample each wave once per frame and reuse for fill, clip, and highlight stroke
+    const sampleCount = Math.floor((right + WAVE_STEP - left) / WAVE_STEP) + 1;
+    const grads = this.getOilGrads(pool);
+    for (let layer = 2; layer >= 0; layer--) {
+      let ys = this.waveYs[layer];
+      if (ys.length < sampleCount) {
+        ys = new Float32Array(sampleCount);
+        this.waveYs[layer] = ys;
+      }
       pool.beginPath();
       pool.moveTo(left, h);
-      for (let x = left; x <= right + 24; x += 24) {
-        pool.lineTo(x, slickY(x, layer));
+      for (let i = 0, x = left; i < sampleCount; i++, x += WAVE_STEP) {
+        const y = slickY(x, layer);
+        ys[i] = y;
+        pool.lineTo(x, y);
       }
       pool.lineTo(right, h);
       pool.closePath();
-    };
 
-    // dark oil pooling along the bottom, nearly black
-    for (let layer = 2; layer >= 0; layer--) {
-      surfacePath(layer);
-      const oilGrad = pool.createLinearGradient(0, h - 105, 0, h);
-      if (layer === 2) {
-        oilGrad.addColorStop(0, 'rgba(12, 10, 14, 0.35)');
-        oilGrad.addColorStop(1, 'rgba(5, 4, 7, 0.72)');
-      } else if (layer === 1) {
-        oilGrad.addColorStop(0, 'rgba(16, 12, 18, 0.55)');
-        oilGrad.addColorStop(1, 'rgba(6, 5, 8, 0.85)');
-      } else {
-        oilGrad.addColorStop(0, 'rgba(10, 8, 12, 0.75)');
-        oilGrad.addColorStop(1, 'rgba(4, 3, 5, 0.92)');
-      }
-      pool.fillStyle = oilGrad;
+      pool.fillStyle = grads[layer];
       pool.fill();
 
+      // fill() keeps the current path intact, so clip directly without recomputing the wave
       pool.save();
-      surfacePath(layer);
       pool.clip();
       this.drawSheen(pool, layer);
       pool.restore();
@@ -184,11 +196,11 @@ export class EndEffect implements ThemeEffect {
     // a faint highlight on oil edges
     pool.lineWidth = 1;
     for (let layer = 2; layer >= 0; layer--) {
+      const ys = this.waveYs[layer];
       pool.beginPath();
-      for (let x = left; x <= right + 24; x += 24) {
-        const y = slickY(x, layer);
-        if (x === left) pool.moveTo(x, y);
-        else pool.lineTo(x, y);
+      for (let i = 0, x = left; i < sampleCount; i++, x += WAVE_STEP) {
+        if (i === 0) pool.moveTo(x, ys[i]);
+        else pool.lineTo(x, ys[i]);
       }
       pool.strokeStyle = `rgba(225, 215, 240, ${0.03 + layer * 0.03})`;
       pool.stroke();
@@ -310,23 +322,44 @@ export class EndEffect implements ThemeEffect {
       // rising about 25 and 35 px/s
       const offset = Math.sin(sy * 0.06 + t * 1.5) * amp + Math.sin(sy * 0.023 + t * 0.8) * amp * 0.6;
       const strip = Math.min(SHIMMER_STRIP, regionH - y);
-      ctx.drawImage(src, 0, sy * dpr, src.width, strip * dpr, offset - SHIMMER_PAD, sy, w + SHIMMER_PAD * 2, strip);
+      ctx.drawImage(src, 0, y * dpr, src.width, strip * dpr, offset - SHIMMER_PAD, sy, w + SHIMMER_PAD * 2, strip);
     }
     ctx.restore();
   }
 
-  // a side canvas the size of the screen (plus padding left and right) for the shimmering pool
-  private oilLayerContext(): CanvasRenderingContext2D | null {
+  // a side canvas sized to just the shimmer band (plus padding left and right) for the shimmering pool
+  private oilLayerContext(shimmerTop: number, regionH: number): CanvasRenderingContext2D | null {
     const width = Math.floor((this.w + SHIMMER_PAD * 2) * this.dpr);
-    const height = Math.floor(this.h * this.dpr);
+    const height = Math.ceil(regionH * this.dpr);
     this.oilLayer ??= document.createElement('canvas');
     if (this.oilLayer.width !== width || this.oilLayer.height !== height) {
       this.oilLayer.width = width;
       this.oilLayer.height = height;
+      this.oilGrads = null;
     }
     const ctx = this.oilLayer.getContext('2d');
-    ctx?.setTransform(this.dpr, 0, 0, this.dpr, SHIMMER_PAD * this.dpr, 0);
+    ctx?.setTransform(this.dpr, 0, 0, this.dpr, SHIMMER_PAD * this.dpr, -shimmerTop * this.dpr);
     return ctx;
+  }
+
+  private getOilGrads(pool: CanvasRenderingContext2D): CanvasGradient[] {
+    if (this.oilGrads && this.oilGradCtx === pool) {
+      return this.oilGrads;
+    }
+    const { h } = this;
+    const stops: [string, string][] = [
+      ['rgba(10, 8, 12, 0.75)', 'rgba(4, 3, 5, 0.92)'],
+      ['rgba(16, 12, 18, 0.55)', 'rgba(6, 5, 8, 0.85)'],
+      ['rgba(12, 10, 14, 0.35)', 'rgba(5, 4, 7, 0.72)']
+    ];
+    this.oilGrads = stops.map(([a, b]) => {
+      const grad = pool.createLinearGradient(0, h - 105, 0, h);
+      grad.addColorStop(0, a);
+      grad.addColorStop(1, b);
+      return grad;
+    });
+    this.oilGradCtx = pool;
+    return this.oilGrads;
   }
 
   // scrolls the page-mirage noise steadily upward
@@ -385,10 +418,14 @@ export class EndEffect implements ThemeEffect {
     ctx.globalAlpha = 0.95;
     ctx.fillStyle = DROP_OIL;
     ctx.fillRect(0, top, w, FILM_DEPTH);
-    const film = ctx.createLinearGradient(0, 0, w, 0);
-    OIL_SHEEN.forEach((c, i) => film.addColorStop(i / (OIL_SHEEN.length - 1), c));
+    if (!this.filmGrad || this.filmGradCtx !== ctx) {
+      const film = ctx.createLinearGradient(0, 0, w, 0);
+      OIL_SHEEN.forEach((c, i) => film.addColorStop(i / (OIL_SHEEN.length - 1), c));
+      this.filmGrad = film;
+      this.filmGradCtx = ctx;
+    }
     ctx.globalAlpha = 0.35 + 0.1 * Math.sin(this.time * 0.7);
-    ctx.fillStyle = film;
+    ctx.fillStyle = this.filmGrad;
     ctx.fillRect(0, top + FILM_DEPTH - 1, w, 1);
 
     // splashdowns: small, faint rings that spread across the pool surface

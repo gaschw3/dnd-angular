@@ -1,5 +1,4 @@
 import {
-  AfterViewInit,
   Component,
   DestroyRef,
   computed,
@@ -25,6 +24,9 @@ import { ThemeEffect } from './effects/theme-effect';
 
 // how long the old effect takes to fade out before a new theme's effect starts (matches the scss)
 const THEME_FADE_MS = 350;
+const RESIZE_DEBOUNCE_MS = 120;
+// matches MIRAGE_TILE in end-effect.ts and the 32vh mirage strip in particles.component.scss
+const MIRAGE_TILE_PX = 240;
 
 // The Occultum effects. This component owns the canvases, sizing, the frame loop and the fade between
 // themes; each theme's effect lives in its own file under ./effects and is created the first time its
@@ -34,7 +36,7 @@ const THEME_FADE_MS = 350;
   templateUrl: './particles.component.html',
   styleUrls: ['./particles.component.scss']
 })
-export class ParticlesComponent implements AfterViewInit {
+export class ParticlesComponent {
   readonly theme = input('ice');
   readonly canvasRef = viewChild<ElementRef<HTMLCanvasElement>>('canvas');
   readonly frontCanvasRef = viewChild<ElementRef<HTMLCanvasElement>>('frontCanvas');
@@ -48,6 +50,9 @@ export class ParticlesComponent implements AfterViewInit {
   // the theme whose effect is on screen; lags the input while the old effect fades out
   readonly activeTheme = signal('');
   readonly fading = signal(false);
+  // viewport-matched bounds for Worldbreaker's SVG mirage filter so it doesn't allocate a huge static region
+  readonly mirageWidth = signal(Math.ceil(window.innerWidth));
+  readonly mirageHeight = signal(Math.ceil(window.innerHeight * 0.32) + MIRAGE_TILE_PX);
   // effects drawn behind the page, and the ones that also draw some of their figures in front of it
   readonly behindContent = computed(() => ['rainbow', 'ice', 'stars', 'axiom'].includes(this.activeTheme()));
   readonly frontCanvas = computed(() => ['rainbow', 'ice'].includes(this.activeTheme()));
@@ -72,6 +77,7 @@ export class ParticlesComponent implements AfterViewInit {
   private current: ThemeEffect | null = null;
   private rafId: number | null = null;
   private themeTimer: ReturnType<typeof setTimeout> | null = null;
+  private resizeTimer: ReturnType<typeof setTimeout> | null = null;
   private width = 0;
   private height = 0;
   private dpr = 1;
@@ -85,47 +91,59 @@ export class ParticlesComponent implements AfterViewInit {
 
     effect(() => {
       const current = this.activeTheme();
+      const canvas = this.canvasRef()?.nativeElement;
       const frontCanvas = this.frontCanvasRef()?.nativeElement;
-      this.frontCtx = frontCanvas ? frontCanvas.getContext('2d') : null;
       const cursorCanvas = this.cursorCanvasRef()?.nativeElement;
-      this.cursorCtx = cursorCanvas ? cursorCanvas.getContext('2d') : null;
-      // hide the real pointer while Axiom's reticle stands in for it
-      document.documentElement.classList.toggle('law-cursor', !!this.cursorCtx);
-      if (this.ctx) {
+      untracked(() => {
+        if (!canvas) {
+          return;
+        }
+        this.ctx ??= canvas.getContext('2d');
+        this.frontCtx = frontCanvas ? frontCanvas.getContext('2d') : null;
+        this.cursorCtx = cursorCanvas ? cursorCanvas.getContext('2d') : null;
+        // hide the real pointer while Axiom's reticle stands in for it
+        document.documentElement.classList.toggle('law-cursor', !!this.cursorCtx);
         this.resize();
         this.startEffect(current);
-      }
+      });
     });
 
     this.destroyRef.onDestroy(() => {
       document.documentElement.classList.remove('law-cursor');
-      if (this.rafId !== null) {
-        cancelAnimationFrame(this.rafId);
-        this.rafId = null;
-      }
+      this.stopLoop();
       if (this.themeTimer !== null) {
         clearTimeout(this.themeTimer);
       }
+      if (this.resizeTimer !== null) {
+        clearTimeout(this.resizeTimer);
+      }
+      for (const fx of this.effects.values()) {
+        fx.dispose?.();
+      }
+      this.effects.clear();
+      this.current = null;
     });
-  }
-
-  ngAfterViewInit(): void {
-    const canvas = this.canvasRef()?.nativeElement;
-    if (!canvas) {
-      return;
-    }
-    this.ctx = canvas.getContext('2d');
-    const frontCanvas = this.frontCanvasRef()?.nativeElement;
-    this.frontCtx = frontCanvas ? frontCanvas.getContext('2d') : null;
-    this.resize();
-    this.startEffect(this.activeTheme());
-    this.startLoop();
   }
 
   @HostListener('window:resize')
   onResize(): void {
-    this.resize();
-    this.startEffect(this.activeTheme());
+    if (this.resizeTimer !== null) {
+      clearTimeout(this.resizeTimer);
+    }
+    this.resizeTimer = setTimeout(() => {
+      this.resizeTimer = null;
+      this.resize();
+      this.startEffect(this.activeTheme());
+    }, RESIZE_DEBOUNCE_MS);
+  }
+
+  @HostListener('document:visibilitychange')
+  onVisibilityChange(): void {
+    if (document.hidden) {
+      this.stopLoop();
+    } else if (this.current) {
+      this.startLoop();
+    }
   }
 
   // effects that follow the pointer (Axiom's reticle) only follow a real mouse
@@ -171,13 +189,24 @@ export class ParticlesComponent implements AfterViewInit {
         this.effects.set(theme, fx);
       }
     }
+    if (this.current && this.current !== fx) {
+      this.current.dispose?.();
+    }
     this.current = fx ?? null;
-    this.current?.reset({
+    if (!this.current) {
+      this.stopLoop();
+      this.ctx?.clearRect(0, 0, this.width, this.height);
+      return;
+    }
+    this.current.reset({
       width: this.width || window.innerWidth,
       height: this.height || window.innerHeight,
       dpr: this.dpr,
       navBottom: document.querySelector('.navbar')?.getBoundingClientRect().bottom ?? 0
     });
+    if (!document.hidden) {
+      this.startLoop();
+    }
   }
 
   private resize(): void {
@@ -189,43 +218,58 @@ export class ParticlesComponent implements AfterViewInit {
     this.dpr = dpr;
     this.width = window.innerWidth;
     this.height = window.innerHeight;
-    canvas.width = Math.floor(this.width * dpr);
-    canvas.height = Math.floor(this.height * dpr);
-    this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    this.mirageWidth.set(Math.ceil(this.width));
+    this.mirageHeight.set(Math.ceil(this.height * 0.32) + MIRAGE_TILE_PX);
 
+    const pw = Math.floor(this.width * dpr);
+    const ph = Math.floor(this.height * dpr);
     for (const [el, ctx] of [
+      [canvas, this.ctx],
       [this.frontCanvasRef()?.nativeElement, this.frontCtx],
       [this.cursorCanvasRef()?.nativeElement, this.cursorCtx]
     ] as const) {
       if (el && ctx) {
-        el.width = canvas.width;
-        el.height = canvas.height;
+        if (el.width !== pw || el.height !== ph) {
+          el.width = pw;
+          el.height = ph;
+        }
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       }
     }
   }
 
   private startLoop(): void {
+    if (this.rafId !== null) {
+      return;
+    }
     this.lastTime = performance.now();
     const tick = (now: number) => {
       const dt = Math.min((now - this.lastTime) / 1000, 0.05);
       this.lastTime = now;
-      if (!document.hidden) {
-        // reduced motion runs everything at a fifth of the speed
-        this.renderFrame(this.reducedMotion ? dt * 0.2 : dt);
+      this.renderFrame(this.reducedMotion ? dt * 0.2 : dt);
+      if (this.current && !document.hidden) {
+        this.rafId = requestAnimationFrame(tick);
+      } else {
+        this.rafId = null;
       }
-      this.rafId = requestAnimationFrame(tick);
     };
     this.rafId = requestAnimationFrame(tick);
   }
 
+  private stopLoop(): void {
+    if (this.rafId !== null) {
+      cancelAnimationFrame(this.rafId);
+      this.rafId = null;
+    }
+  }
+
   private renderFrame(dt: number): void {
     const ctx = this.ctx;
-    if (!ctx) {
+    if (!ctx || !this.current) {
       return;
     }
     ctx.clearRect(0, 0, this.width, this.height);
-    this.current?.draw({
+    this.current.draw({
       ctx,
       front: this.frontCtx,
       cursor: this.cursorCtx,
