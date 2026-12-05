@@ -4,6 +4,22 @@
   }
 }
 
+// matches the unclicked school filter chip styling in _display.scss
+.spell-meta-school {
+  background-color: color-mix(in srgb, var(--detail-header-accent) 16%, var(--theme-input-bg, rgba(0, 0, 0, 0.18)));
+  border-color: color-mix(in srgb, var(--detail-header-accent) 60%, var(--theme-input-border, rgba(255, 255, 255, 0.2)));
+}
+
+.spell-school-necromancy .spell-meta-school {
+  background-color: color-mix(in srgb, #000 90%, var(--theme-input-bg, rgba(0, 0, 0, 0.18)));
+  border-color: color-mix(in srgb, var(--school-necromancy-rim) 85%, var(--theme-input-border, rgba(255, 255, 255, 0.2)));
+}
+
+:host-context(.theme-light) .spell-school-necromancy .spell-meta-school {
+  background-color: color-mix(in srgb, var(--school-necromancy) 28%, var(--theme-input-bg));
+  border-color: color-mix(in srgb, var(--school-necromancy) 75%, var(--theme-input-border));
+}
+
 .spell-higher-levels {
   padding-left: 0.65rem;
   border-left: 2px solid var(--detail-header-accent, var(--theme-primary));

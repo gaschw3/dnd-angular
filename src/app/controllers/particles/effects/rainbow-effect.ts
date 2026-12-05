@@ -63,14 +63,37 @@ interface Streak {
   depth: number;
 }
 
+interface GlitchBar {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  color: string;
+  shift: number;
+  alpha: number;
+}
+
+interface Glitch {
+  age: number;
+  life: number;
+  stepTimer: number;
+  bandY: number;
+  bandH: number;
+  bars: GlitchBar[];
+}
+
 export class RainbowEffect implements ThemeEffect {
   private w = 0;
   private h = 0;
   private streaks: Streak[] = [];
+  private glitch: Glitch | null = null;
+  private nextGlitch = 0;
 
   reset({ width: w, height: h }: EffectLayout): void {
     this.w = w;
     this.h = h;
+    this.glitch = null;
+    this.nextGlitch = rand(3, 6);
     const count = w < 768 ? 55 : 110;
     this.streaks = Array.from({ length: count }, () => {
       const down = Math.random() > 0.5;
@@ -126,8 +149,76 @@ export class RainbowEffect implements ThemeEffect {
       target.globalAlpha = alpha;
       target.drawImage(streakSprite(p.color, down), p.x - drawW * 0.5, drawY, drawW, p.length);
     }
+
+    this.drawGlitch(front ?? ctx, dt);
+
     ctx.restore();
     front?.restore();
+  }
+
+  // rare, brief horizontal neon signal tear across the display
+  private drawGlitch(target: CanvasRenderingContext2D, dt: number): void {
+    if (!this.glitch) {
+      if ((this.nextGlitch -= dt) <= 0) {
+        this.glitch = this.newGlitch();
+      }
+      return;
+    }
+    const gl = this.glitch;
+    gl.age += dt;
+    if (gl.age >= gl.life) {
+      this.glitch = null;
+      this.nextGlitch = rand(8, 15);
+      return;
+    }
+    // chop the bars onto new positions every ~55ms so it stutters like signal interference
+    if ((gl.stepTimer -= dt) <= 0) {
+      gl.stepTimer = rand(0.04, 0.075);
+      gl.bars = this.glitchBars(gl.bandY, gl.bandH);
+    }
+
+    target.fillStyle = '#00f7ff';
+    target.globalAlpha = 0.045;
+    target.fillRect(0, gl.bandY, this.w, gl.bandH);
+
+    for (const b of gl.bars) {
+      // chromatic split: main bar plus a fainter complementary offset slice
+      target.fillStyle = b.color === '#00f7ff' ? '#ff00dd' : '#00f7ff';
+      target.globalAlpha = b.alpha * 0.55;
+      target.fillRect(b.x + b.shift, b.y, b.w, b.h);
+      target.fillStyle = b.color;
+      target.globalAlpha = b.alpha;
+      target.fillRect(b.x, b.y, b.w, b.h);
+    }
+  }
+
+  private newGlitch(): Glitch {
+    const bandH = rand(24, 68);
+    const bandY = rand(this.h * 0.12, Math.max(this.h * 0.15, this.h * 0.85 - bandH));
+    return {
+      age: 0,
+      life: rand(0.16, 0.28),
+      stepTimer: 0.055,
+      bandY,
+      bandH,
+      bars: this.glitchBars(bandY, bandH)
+    };
+  }
+
+  private glitchBars(bandY: number, bandH: number): GlitchBar[] {
+    const count = 2 + Math.floor(Math.random() * 3);
+    return Array.from({ length: count }, () => {
+      const bw = rand(this.w * 0.18, this.w * 0.72);
+      return {
+        x: rand(-20, Math.max(10, this.w - bw + 20)),
+        y: bandY + rand(0, bandH),
+        w: bw,
+        h: rand(1, 3.2),
+        color: pick(['#00f7ff', '#ff00dd', '#ffe600']),
+        shift: rand(5, 14) * (Math.random() < 0.5 ? -1 : 1),
+        alpha: rand(0.24, 0.48)
+      };
+    });
   }
 
   private newCutoff(down: boolean): number {

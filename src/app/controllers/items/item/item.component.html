@@ -7,10 +7,27 @@
           [titleHtml]="it.hasHtmlName ? it.name : undefined"
           [source]="it.source"
         >
-          @if (it.subtitleText) {
-            <p detail-description class="display-subtitle mb-0">
-              <em>{{ it.subtitleText }}</em>
-            </p>
+          @if (it.typeLabel || rarityLabel() || attunementLabel()) {
+            <div detail-description class="display-header-pills">
+              @if (it.typeLabel) {
+                <span class="display-meta-pill">
+                  <span class="display-meta-label">Type</span>
+                  <span class="display-meta-value">{{ it.typeLabel }}</span>
+                </span>
+              }
+              @if (rarityLabel(); as rarity) {
+                <span class="display-meta-pill item-meta-rarity">
+                  <span class="display-meta-label">Rarity</span>
+                  <span class="display-meta-value">{{ rarity }}</span>
+                </span>
+              }
+              @if (attunementLabel(); as attune) {
+                <span class="display-meta-pill">
+                  <span class="display-meta-label">Attunement</span>
+                  <span class="display-meta-value">{{ attune }}</span>
+                </span>
+              }
+            </div>
           }
 
           @if (it.valueUnit) {

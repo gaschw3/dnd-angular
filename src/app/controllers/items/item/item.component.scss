@@ -3,3 +3,9 @@
     --detail-header-accent: var(--rarity-#{$rarity});
   }
 }
+
+// matches the unclicked rarity filter chip styling in _display.scss
+.item-meta-rarity {
+  background-color: color-mix(in srgb, var(--detail-header-accent, var(--rarity-other)) 16%, var(--theme-input-bg, rgba(0, 0, 0, 0.18)));
+  border-color: color-mix(in srgb, var(--detail-header-accent, var(--rarity-other)) 60%, var(--theme-input-border, rgba(255, 255, 255, 0.2)));
+}

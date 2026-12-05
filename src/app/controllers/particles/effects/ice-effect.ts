@@ -1,14 +1,14 @@
 // Aurora along the top while snow falls. Occasional gusts whip up a 'blizzard'
-import { TAU, drawGlow, parallaxY, rand } from './effect-utils';
+import { TAU, drawGlow, glowSprite, parallaxY, rand } from './effect-utils';
 import { EffectFrame, EffectLayout, ThemeEffect } from './theme-effect';
 
 const SNOW_GLOW = '#c8f0ff';
 const CRYSTAL = '#e6f8ff';
 
 // how long a gust takes to start, hold, and fade in seconds
-const GUST_RISE = 3.5;
-const GUST_HOLD = 8.5;
-const GUST_FALL = 7;
+const GUST_RISE = 15;
+const GUST_HOLD = 15;
+const GUST_FALL = 15;
 // gust speed (px/s)
 const GUST_PUSH = 430;
 
@@ -83,6 +83,16 @@ interface Blizzard {
   threshold: number;
 }
 
+interface FrostCrystal {
+  x: number;
+  y: number;
+  size: number;
+  rot: number;
+  phase: number;
+  // how frosted the screen must be [0..0.8] before this crystal blooms
+  threshold: number;
+}
+
 export class IceEffect implements ThemeEffect {
   private w = 0;
   private h = 0;
@@ -91,6 +101,11 @@ export class IceEffect implements ThemeEffect {
   private curtains: Curtain[] = [];
   private flakes: Flake[] = [];
   private blizzard: Blizzard[] = [];
+  private frostCrystals: FrostCrystal[] = [];
+  // corner/edge frost creep [0..1], builds with a blizzard gust and melts back slowly after
+  private frost = 0;
+  private frostGrad: CanvasGradient | null = null;
+  private frostGradCtx: CanvasRenderingContext2D | null = null;
   private scratch: HTMLCanvasElement | null = null;
   private xs = new Float32Array(0);
   private bases = new Float32Array(0);
@@ -102,6 +117,8 @@ export class IceEffect implements ThemeEffect {
 
   dispose(): void {
     this.scratch = null;
+    this.frostGrad = null;
+    this.frostGradCtx = null;
   }
 
   reset({ width: w, height: h, navBottom }: EffectLayout): void {
@@ -110,6 +127,9 @@ export class IceEffect implements ThemeEffect {
     this.top = navBottom;
     this.gustTime = -1;
     this.nextGust = rand(4, 7);
+    this.frost = 0;
+    this.frostGrad = null;
+    this.frostCrystals = buildFrostCrystals(w, h, navBottom);
     this.curtains = [
       { y: 0.13, amp: 0.03, len: 0.2, alpha: 0.9, phase: 0, speed: 0.16, lower: 'rgb(60, 240, 170)', upper: 'rgb(130, 90, 255)' },
       { y: 0.21, amp: 0.025, len: 0.14, alpha: 0.65, phase: 2.3, speed: 0.12, lower: 'rgb(45, 215, 200)', upper: 'rgb(80, 140, 255)' }
@@ -194,7 +214,66 @@ export class IceEffect implements ThemeEffect {
         this.drawCrystal(target, p, parallaxY(p.y, p.depth, h, scrollY));
       }
     }
+    this.drawCornerFrost(target, g, dt);
     target.restore();
+  }
+
+  // icy windowpane frost vignette and glistening edge micro-crystals during a blizzard
+  private drawCornerFrost(ctx: CanvasRenderingContext2D, g: number, dt: number): void {
+    if (g > this.frost) {
+      this.frost = Math.min(1, this.frost + (g - this.frost) * Math.min(1, dt * 0.75));
+    } else if (this.frost > 0) {
+      this.frost = Math.max(0, this.frost - dt * 0.13);
+    }
+    const level = this.frost;
+    if (level <= 0.01) {
+      return;
+    }
+
+    const { w, h, top, time: t } = this;
+    // rich screen-wide frosted-glass vignette creeping inward from all edges
+    if (!this.frostGrad || this.frostGradCtx !== ctx) {
+      const cy = top + (h - top) * 0.5;
+      const grad = ctx.createRadialGradient(w * 0.5, cy, Math.min(w, h - top) * 0.28, w * 0.5, cy, Math.hypot(w, h - top) * 0.55);
+      grad.addColorStop(0, 'rgba(175, 226, 255, 0)');
+      grad.addColorStop(0.62, 'rgba(175, 226, 255, 0.22)');
+      grad.addColorStop(0.86, 'rgba(205, 238, 255, 0.58)');
+      grad.addColorStop(1, 'rgba(232, 248, 255, 1)');
+      this.frostGrad = grad;
+      this.frostGradCtx = ctx;
+    }
+    ctx.globalAlpha = 0.44 * level;
+    ctx.fillStyle = this.frostGrad;
+    ctx.fillRect(0, top, w, h - top);
+
+    // deeper frosted pools tucked into the four corners
+    const haze = glowSprite(SNOW_GLOW, true);
+    const hr = Math.min(w, h) * 0.34 * (0.55 + 0.45 * level);
+    ctx.globalAlpha = 0.34 * level;
+    for (const [cx, cy] of [[0, top], [w, top], [0, h], [w, h]]) {
+      ctx.drawImage(haze, cx - hr, cy - hr, hr * 2, hr * 2);
+    }
+
+    // glistening micro-crystals crusting the frosted edges and corners
+    ctx.strokeStyle = CRYSTAL;
+    ctx.lineCap = 'round';
+    for (const c of this.frostCrystals) {
+      const show = Math.min(1, (level - c.threshold) / 0.25);
+      if (show <= 0) {
+        continue;
+      }
+      const glint = 0.65 + 0.35 * Math.sin(t * 2.2 + c.phase);
+      const s = c.size * (0.55 + 0.45 * show);
+      drawGlow(ctx, c.x, c.y, s * 0.65, SNOW_GLOW, show * 0.24 * glint);
+      ctx.save();
+      ctx.translate(c.x, c.y);
+      ctx.rotate(c.rot);
+      ctx.scale(s, s);
+      ctx.globalAlpha = show * 0.5 * glint;
+      ctx.lineWidth = 0.75 / s;
+      ctx.stroke(CRYSTAL_PATH);
+      ctx.restore();
+    }
   }
 
   // the gust's strength [0..1] this frame, starting a new one when it's due
@@ -327,4 +406,49 @@ export class IceEffect implements ThemeEffect {
     ctx.stroke(CRYSTAL_PATH);
     ctx.restore();
   }
+}
+
+// scattered rime micro-crystals hugging the viewport edges, densest in the corners
+function buildFrostCrystals(w: number, h: number, top: number): FrostCrystal[] {
+  const crystals: FrostCrystal[] = [];
+  const band = Math.min(95, Math.max(46, Math.min(w, h) * 0.095));
+  const corners: [number, number, number, number][] = [
+    [0, top, 1, 1],
+    [w, top, -1, 1],
+    [0, h, 1, -1],
+    [w, h, -1, -1]
+  ];
+  // corner clusters (appear first as the blizzard begins)
+  const perCorner = w < 768 ? 5 : 8;
+  for (const [cx, cy, sx, sy] of corners) {
+    for (let i = 0; i < perCorner; i++) {
+      const dist = Math.pow(Math.random(), 1.4);
+      const a = rand(0.08, Math.PI * 0.42);
+      crystals.push({
+        x: cx + sx * Math.cos(a) * dist * band * 1.45,
+        y: cy + sy * Math.sin(a) * dist * band * 1.45,
+        size: rand(4, 10) * (1.1 - dist * 0.45),
+        rot: rand(0, TAU),
+        phase: rand(0, TAU),
+        threshold: dist * 0.55
+      });
+    }
+  }
+  // sparse crystals along the straight edges (appear once the blizzard peaks)
+  const edgeCount = w < 768 ? 10 : 20;
+  for (let i = 0; i < edgeCount; i++) {
+    const side = i % 4;
+    const inset = Math.pow(Math.random(), 1.8) * band * 0.7;
+    const x = side === 0 ? inset : side === 1 ? w - inset : rand(band, Math.max(band + 1, w - band));
+    const y = side === 2 ? top + inset : side === 3 ? h - inset : rand(top + band, Math.max(top + band + 1, h - band));
+    crystals.push({
+      x,
+      y,
+      size: rand(3.5, 7.5),
+      rot: rand(0, TAU),
+      phase: rand(0, TAU),
+      threshold: rand(0.3, 0.72)
+    });
+  }
+  return crystals;
 }

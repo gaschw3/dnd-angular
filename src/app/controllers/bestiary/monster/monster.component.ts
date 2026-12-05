@@ -49,13 +49,14 @@ export class MonsterComponent {
     return `monster-token-${valid.has(primary) ? primary.toLowerCase() : 'm'}`;
   });
 
-  readonly subtitleText = computed(() => {
-    const m = this.monster();
-    const size = titleCase(translateSize(m.size) || m.size);
-    const type = titlecaseExcept(getMonsterType(m.type) || '');
-    const alignment = titlecaseExcept(translateAlignment(m.alignment) || '');
-    return `${size} ${type}${alignment ? ', ' + alignment : ''}`.trim();
+  readonly sizeLabel = computed(() => {
+    const size = this.monster().size;
+    return titleCase(translateSize(size) || size || '');
   });
+
+  readonly typeLabel = computed(() => titlecaseExcept(getMonsterType(this.monster().type) || ''));
+
+  readonly alignmentLabel = computed(() => titlecaseExcept(translateAlignment(this.monster().alignment) || ''));
 
   readonly crText = computed(() => {
     const cr = this.monster().cr;

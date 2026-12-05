@@ -10,9 +10,18 @@
                 <span [innerHtml]="'{@spell ' + s.replaced + '}' | richText"></span>
               </p>
             }
-            <p class="display-subtitle mb-0">
-              <em [class]="'color-' + schoolKey()">{{ levelSchoolLabel() }}</em>
-            </p>
+            <div class="display-header-pills">
+              <span class="display-meta-pill">
+                <span class="display-meta-label">Level</span>
+                <span class="display-meta-value">{{ levelLabel() }}</span>
+              </span>
+              @if (s.school?.name; as schoolName) {
+                <span class="display-meta-pill spell-meta-school">
+                  <span class="display-meta-label">School</span>
+                  <span class="display-meta-value">{{ schoolName }}</span>
+                </span>
+              }
+            </div>
           </div>
 
           <span detail-meta class="display-meta-pill">

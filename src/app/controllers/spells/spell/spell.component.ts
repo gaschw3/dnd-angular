@@ -15,21 +15,20 @@ export class SpellComponent {
 
   readonly schoolKey = computed(() => (this.spell().school?.name || '').toLowerCase());
 
-  readonly levelSchoolLabel = computed(() => {
+  readonly levelLabel = computed(() => {
     const s = this.spell();
     const level = Number(s.level);
-    const school = s.school?.name || '';
     let base: string;
     if (level === 0) {
-      base = `${school} Cantrip`;
+      base = 'Cantrip';
     } else if (level === 1) {
-      base = `1st-level ${school}`;
+      base = '1st';
     } else if (level === 2) {
-      base = `2nd-level ${school}`;
+      base = '2nd';
     } else if (level === 3) {
-      base = `3rd-level ${school}`;
+      base = '3rd';
     } else {
-      base = `${level}th-level ${school}`;
+      base = `${level}th`;
     }
     return s.ritual ? `${base} (Ritual)` : base;
   });

@@ -13,10 +13,27 @@
             />
           }
 
-          @if (subtitleText()) {
-            <p detail-description class="display-subtitle mb-0">
-              <em>{{ subtitleText() }}</em>
-            </p>
+          @if (sizeLabel() || typeLabel() || alignmentLabel()) {
+            <div detail-description class="display-header-pills">
+              @if (sizeLabel(); as size) {
+                <span class="display-meta-pill">
+                  <span class="display-meta-label">Size</span>
+                  <span class="display-meta-value">{{ size }}</span>
+                </span>
+              }
+              @if (typeLabel(); as type) {
+                <span class="display-meta-pill">
+                  <span class="display-meta-label">Type</span>
+                  <span class="display-meta-value">{{ type }}</span>
+                </span>
+              }
+              @if (alignmentLabel(); as alignment) {
+                <span class="display-meta-pill">
+                  <span class="display-meta-label">Alignment</span>
+                  <span class="display-meta-value">{{ alignment }}</span>
+                </span>
+              }
+            </div>
           }
 
           @if (crText()) {

@@ -62,6 +62,27 @@ interface Mist {
   vx: number;
   alpha: number;
 }
+interface MothSpark {
+  x: number;
+  y: number;
+  vy: number;
+  age: number;
+  life: number;
+}
+interface LunaMoth {
+  x: number;
+  y: number;
+  baseY: number;
+  dir: number;
+  speed: number;
+  amp: number;
+  freq: number;
+  phase: number;
+  wingPhase: number;
+  size: number;
+  sinceSpark: number;
+  sparks: MothSpark[];
+}
 
 export class ForestEffect implements ThemeEffect {
   private w = 0;
@@ -70,10 +91,14 @@ export class ForestEffect implements ThemeEffect {
   private fireflies: Firefly[] = [];
   private petals: Petal[] = [];
   private mist: Mist[] = [];
+  private moth: LunaMoth | null = null;
+  private nextMoth = 0;
 
   reset({ width: w, height: h }: EffectLayout): void {
     this.w = w;
     this.h = h;
+    this.moth = null;
+    this.nextMoth = rand(5, 9);
     const mobile = w < 768;
 
     this.fireflies = Array.from({ length: mobile ? 22 : 42 }, (_, i) => {
@@ -176,7 +201,126 @@ export class ForestEffect implements ThemeEffect {
       this.drawPetal(ctx, p, parallaxY(p.y, p.depth, h, scrollY), t);
     }
 
+    this.drawLunaMoth(ctx, dt, t);
+
     ctx.restore();
+  }
+
+  // rare luminous luna moth fluttering lazily across the dusk garden
+  private drawLunaMoth(ctx: CanvasRenderingContext2D, dt: number, t: number): void {
+    if (!this.moth) {
+      if ((this.nextMoth -= dt) <= 0) {
+        const dir = Math.random() < 0.5 ? 1 : -1;
+        const baseY = rand(this.h * 0.18, this.h * 0.72);
+        this.moth = {
+          x: dir === 1 ? -40 : this.w + 40,
+          y: baseY,
+          baseY,
+          dir,
+          speed: rand(42, 58),
+          amp: rand(26, 52),
+          freq: rand(0.9, 1.4),
+          phase: rand(0, TAU),
+          wingPhase: rand(0, TAU),
+          size: rand(15, 19),
+          sinceSpark: 0,
+          sparks: []
+        };
+      }
+      return;
+    }
+
+    const m = this.moth;
+    const prevX = m.x;
+    const prevY = m.y;
+    m.x += m.dir * m.speed * dt;
+    m.y = m.baseY + Math.sin(t * m.freq + m.phase) * m.amp + Math.sin(t * m.freq * 2.1 + m.phase) * (m.amp * 0.28);
+
+    if ((m.sinceSpark += dt) >= 0.14) {
+      m.sinceSpark = 0;
+      m.sparks.push({ x: m.x + rand(-4, 4), y: m.y + rand(-4, 4), vy: rand(6, 14), age: 0, life: rand(0.9, 1.5) });
+    }
+    m.sparks = m.sparks.filter(s => (s.age += dt) < s.life);
+
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    for (const s of m.sparks) {
+      s.y += s.vy * dt;
+      drawGlow(ctx, s.x, s.y, 1.3, '#b8f5c8', (1 - s.age / s.life) * 0.55);
+    }
+
+    // soft pale-green glow halo around the moth
+    const halo = glowSprite('#b8f5c8', true);
+    const hr = m.size * 2.6;
+    ctx.globalAlpha = 0.28;
+    ctx.drawImage(halo, m.x - hr, m.y - hr, hr * 2, hr * 2);
+    ctx.restore();
+
+    // draw the moth tilted along its flight tangent, wings opening and folding on a smooth beat
+    const heading = Math.atan2(m.y - prevY, m.x - prevX);
+    const flap = 0.28 + 0.72 * Math.abs(Math.sin(t * 7.2 + m.wingPhase));
+    const s = m.size;
+    ctx.save();
+    ctx.translate(m.x, m.y);
+    ctx.rotate(heading + Math.PI * 0.5);
+
+    for (const side of [-1, 1]) {
+      ctx.save();
+      ctx.scale(side * flap, 1);
+
+      // forewing + long swallowtail hindwing in luminous pale celadon
+      ctx.globalAlpha = 0.88;
+      ctx.fillStyle = '#c4f7c8';
+      ctx.beginPath();
+      ctx.moveTo(0, -s * 0.22);
+      ctx.bezierCurveTo(s * 0.55, -s * 0.85, s * 1.28, -s * 0.55, s * 1.15, -s * 0.02);
+      ctx.bezierCurveTo(s * 1.0, s * 0.22, s * 0.45, s * 0.24, 0, s * 0.12);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.moveTo(0, s * 0.06);
+      ctx.bezierCurveTo(s * 0.65, s * 0.08, s * 0.82, s * 0.55, s * 0.48, s * 0.86);
+      // delicate curved luna-moth tail
+      ctx.bezierCurveTo(s * 0.35, s * 1.08, s * 0.44, s * 1.32, s * 0.28, s * 1.44);
+      ctx.bezierCurveTo(s * 0.18, s * 1.24, s * 0.18, s * 0.96, s * 0.22, s * 0.78);
+      ctx.bezierCurveTo(s * 0.06, s * 0.62, 0, s * 0.42, 0, s * 0.06);
+      ctx.closePath();
+      ctx.fill();
+
+      // dusty-rose leading costa edge tying into the Vale's pink blossoms
+      ctx.strokeStyle = '#d891be';
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.moveTo(0, -s * 0.22);
+      ctx.bezierCurveTo(s * 0.55, -s * 0.82, s * 1.2, -s * 0.52, s * 1.14, -s * 0.04);
+      ctx.stroke();
+
+      // faint warm eyespot on each forewing
+      ctx.fillStyle = '#ffe999';
+      ctx.globalAlpha = 0.85;
+      ctx.beginPath();
+      ctx.arc(s * 0.58, -s * 0.16, s * 0.11, 0, TAU);
+      ctx.fill();
+      ctx.fillStyle = '#5a3248';
+      ctx.beginPath();
+      ctx.arc(s * 0.58, -s * 0.16, s * 0.05, 0, TAU);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    // soft cream body
+    ctx.globalAlpha = 0.92;
+    ctx.fillStyle = '#f5f2dc';
+    ctx.beginPath();
+    ctx.ellipse(0, s * 0.06, s * 0.1, s * 0.34, 0, 0, TAU);
+    ctx.fill();
+    ctx.restore();
+
+    if ((m.dir === 1 && m.x > this.w + 60) || (m.dir === -1 && m.x < -60)) {
+      this.moth = null;
+      this.nextMoth = rand(18, 28);
+    }
   }
 
   // anywhere at the start, then from just above the top
