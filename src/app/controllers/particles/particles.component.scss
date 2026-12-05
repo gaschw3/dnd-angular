@@ -26,8 +26,8 @@
   }
 }
 
-// Worldbreaker page mirage: a click-through strip over the bottom of the screen that bends the page
-// behind it, strongest at the bottom and fading out upward
+// Worldbreaker page mirage (Chromium): click-through strip above the oil line that refracts
+// the page behind it; distortion tapers to 0px inside the SVG filter so no mask-image is needed
 .mirage-defs {
   position: absolute;
   width: 0;
@@ -38,12 +38,11 @@
   position: fixed;
   left: 0;
   right: 0;
-  bottom: 0;
-  height: 32vh;
+  bottom: 32px;
+  height: 28vh;
   pointer-events: none;
   z-index: 899;
   backdrop-filter: url(#occultum-mirage);
-  mask-image: linear-gradient(to top, #000 0%, #000 50%, transparent 100%);
   opacity: 1;
   transition: opacity 0.6s ease-out;
 
@@ -54,9 +53,95 @@
   }
 }
 
+// Worldbreaker fallback (Firefox/Safari): pure-CSS rising optical haze plumes
+.mirage-plumes {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 36vh;
+  pointer-events: none;
+  z-index: 899;
+  overflow: hidden;
+  opacity: 1;
+  transition: opacity 0.6s ease-out;
+
+  &.fading {
+    opacity: 0;
+    transition-duration: 0.35s;
+    transition-timing-function: ease-in;
+  }
+}
+
+// steady low-lying heat haze hugging right above the oil pool
+.mirage-base {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 32px;
+  height: 15vh;
+  backdrop-filter: blur(1.4px) contrast(1.06) saturate(1.3);
+  mask-image: linear-gradient(to top, #000 0%, rgba(0, 0, 0, 0.6) 45%, transparent 100%);
+  animation: mirage-breathe 5.5s ease-in-out infinite alternate;
+}
+
+.mirage-plume {
+  position: absolute;
+  bottom: 0;
+  width: var(--w, 34vw);
+  height: var(--h, 24vh);
+  left: var(--x, 0);
+  background: linear-gradient(
+    95deg,
+    rgba(222, 60, 80, 0.055) 18%,
+    rgba(35, 185, 95, 0.05) 45%,
+    rgba(40, 160, 210, 0.055) 70%,
+    rgba(145, 55, 215, 0.055) 88%
+  );
+  backdrop-filter: blur(2.4px) contrast(1.1) saturate(1.75) hue-rotate(var(--hue, 48deg));
+  mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 0%, rgba(0, 0, 0, 0.55) 45%, transparent 72%);
+  will-change: transform, opacity;
+  animation: plume-rise var(--dur, 9s) ease-in-out var(--delay, 0s) infinite;
+}
+
+.plume-1 { --x: -6vw; --w: 36vw; --h: 25vh; --hue: 48deg; --dx-a: -1.5vw; --dx-b: 2.5vw; --dx-c: -1vw; --dur: 8.6s; --delay: -1.2s; }
+.plume-2 { --x: 18vw; --w: 32vw; --h: 23vh; --hue: -54deg; --dx-a: 1.5vw; --dx-b: -2vw; --dx-c: 2vw; --dur: 10.4s; --delay: -5.8s; }
+.plume-3 { --x: 40vw; --w: 38vw; --h: 26vh; --hue: 64deg; --dx-a: -2vw; --dx-b: 2vw; --dx-c: -1.5vw; --dur: 9.3s; --delay: -3.4s; }
+.plume-4 { --x: 64vw; --w: 34vw; --h: 24vh; --hue: -44deg; --dx-a: 2vw; --dx-b: -2.5vw; --dx-c: 1.5vw; --dur: 11.1s; --delay: -7.9s; }
+.plume-5 { --x: 78vw; --w: 32vw; --h: 22vh; --hue: 38deg; --dx-a: -1vw; --dx-b: 1.5vw; --dx-c: -2vw; --dur: 7.9s; --delay: -2.5s; }
+
+@keyframes mirage-breathe {
+  from {
+    opacity: 0.65;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes plume-rise {
+  0% {
+    transform: translate3d(var(--dx-a), 42%, 0) scale(0.85, 0.72);
+    opacity: 0;
+  }
+  28% {
+    transform: translate3d(var(--dx-b), 6%, 0) scale(1.06, 0.98);
+    opacity: 0.95;
+  }
+  65% {
+    transform: translate3d(var(--dx-c), -38%, 0) scale(1.18, 1.14);
+    opacity: 0.75;
+  }
+  100% {
+    transform: translate3d(var(--dx-b), -82%, 0) scale(1.3, 1.28);
+    opacity: 0;
+  }
+}
+
 @starting-style {
   .particle-canvas,
-  .mirage {
+  .mirage,
+  .mirage-plumes {
     opacity: 0;
   }
 }

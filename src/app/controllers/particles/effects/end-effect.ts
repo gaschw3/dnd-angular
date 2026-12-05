@@ -6,9 +6,17 @@ import { EffectFrame, EffectLayout, ThemeEffect } from './theme-effect';
 // modifiers for gas vapor mirage effect, probably don't change them
 const SHIMMER_STRIP = 4;
 const SHIMMER_PAD = 8;
-const MIRAGE_TILE = 240;
-const MIRAGE_RISE_SPEED = 50;
+const MIRAGE_TILE = 256;
+// throttle SVG backdrop-filter DOM updates so Chromium doesn't re-rasterize at 120-144Hz
+const MIRAGE_STEP = 1 / 24;
 const WAVE_STEP = 24;
+
+export interface MirageNodes {
+  tile: SVGElement;
+  fade: SVGElement;
+  offsetA: SVGElement;
+  offsetB: SVGElement;
+}
 // oil-sheen colors, used for vapor, drip glints and splash rings
 //oil-sheen[0]&[1] are used for occasional embers
 const OIL_SHEEN = ['#de3c50', '#23b95f', '#28a0d2', '#9137d7'];
@@ -85,9 +93,12 @@ export class EndEffect implements ThemeEffect {
   private filmGrad: CanvasGradient | null = null;
   private filmGradCtx: CanvasRenderingContext2D | null = null;
   private waveYs: Float32Array[] = [new Float32Array(0), new Float32Array(0), new Float32Array(0)];
+  private mirageTileUrl: string | null = null;
+  private mirageFadeUrl: string | null = null;
+  private sinceMirage = MIRAGE_STEP;
 
-  // the svg offset node that slides the page-mirage noise (lives in the particles template)
-  constructor(private readonly mirageOffset: () => SVGElement | null) {}
+  // the svg filter nodes that drive the page-mirage refraction (live in the particles template)
+  constructor(private readonly mirageNodes: () => MirageNodes | null) {}
 
   dispose(): void {
     this.oilLayer = null;
@@ -142,7 +153,7 @@ export class EndEffect implements ThemeEffect {
     const { w, h } = this;
     const t = this.time;
     ctx.save();
-    this.animateMirage();
+    this.animateMirage(dt);
 
     // the pool and its vapor are drawn to a side layer (sized to the shimmer band), then copied back in wavering strips
     const shimmerTop = Math.floor(Math.max(0, h - h * 0.3 - 110));
@@ -362,16 +373,36 @@ export class EndEffect implements ThemeEffect {
     return this.oilGrads;
   }
 
-  // scrolls the page-mirage noise steadily upward
-  private animateMirage(): void {
-    const offset = this.mirageOffset();
-    if (!offset) {
+  // cross-drifts two copies of the pre-baked wave tile at ~24fps so the refraction boils organically as it rises
+  private animateMirage(dt: number): void {
+    const nodes = this.mirageNodes();
+    if (!nodes) {
       return;
     }
-    offset.setAttribute('dy', (-((this.time * MIRAGE_RISE_SPEED) % MIRAGE_TILE)).toFixed(2));
+    if (!nodes.tile.getAttribute('href')) {
+      nodes.tile.setAttribute('href', (this.mirageTileUrl ??= buildMirageTileUrl()));
+    }
+    if (!nodes.fade.getAttribute('href')) {
+      nodes.fade.setAttribute('href', (this.mirageFadeUrl ??= buildMirageFadeUrl()));
+    }
+    if ((this.sinceMirage += dt) < MIRAGE_STEP) {
+      return;
+    }
+    this.sinceMirage = 0;
+    const t = this.time;
+    const S = MIRAGE_TILE;
+    // keep all offsets in [-S, 0] so feOffset always samples inside the padded feTile region
+    const dxA = -((S - ((t * 14) % S)) % S);
+    const dyA = -((t * 44) % S);
+    const dxB = -(((t * 18 + S * 0.5) % S));
+    const dyB = -(((t * 29 + S * 0.5) % S));
+    nodes.offsetA.setAttribute('dx', dxA.toFixed(1));
+    nodes.offsetA.setAttribute('dy', dyA.toFixed(1));
+    nodes.offsetB.setAttribute('dx', dxB.toFixed(1));
+    nodes.offsetB.setAttribute('dy', dyB.toFixed(1));
   }
 
-  // thin vapor wave lines coming off the oil
+  // vapor wisps rising off the oil
   private drawVapor(ctx: CanvasRenderingContext2D, dt: number): void {
     const { w, h, time: t } = this;
     const surface = h - 40;
@@ -393,20 +424,6 @@ export class EndEffect implements ThemeEffect {
       ctx.drawImage(glowSprite(p.color, true), p.x - size / 2, p.y - size * 0.9, size, size * 1.8);
     }
 
-    ctx.lineWidth = 1.5;
-    for (let k = 0; k < 3; k++) {
-      const cycle = (t * 0.15 + k / 3) % 1;
-      const y = surface - 10 - cycle * h * 0.18;
-      ctx.globalAlpha = 0.06 * Math.sin(cycle * Math.PI);
-      ctx.strokeStyle = '#dcd2ff';
-      ctx.beginPath();
-      for (let x = 0; x <= w + 16; x += 16) {
-        const wy = y + Math.sin(x * 0.03 + t * 2 + k) * 2;
-        if (x === 0) ctx.moveTo(x, wy);
-        else ctx.lineTo(x, wy);
-      }
-      ctx.stroke();
-    }
     ctx.restore();
   }
 
@@ -547,4 +564,62 @@ export class EndEffect implements ThemeEffect {
       glint: pick(OIL_SHEEN)
     };
   }
+}
+
+// seamless 256x256 refraction tile: R = smooth horizontal bend, G = subtle vertical bend (128 = neutral)
+function buildMirageTileUrl(): string {
+  const S = MIRAGE_TILE;
+  const canvas = document.createElement('canvas');
+  canvas.width = canvas.height = S;
+  const g = canvas.getContext('2d');
+  if (!g) {
+    return '';
+  }
+  const img = g.createImageData(S, S);
+  const d = img.data;
+  for (let y = 0; y < S; y++) {
+    const Y = (y / S) * TAU;
+    for (let x = 0; x < S; x++) {
+      const X = (x / S) * TAU;
+      const warp = Math.sin(X + Y * 2) * 0.7 + Math.cos(X * 2 - Y * 3 + 1.1) * 0.45;
+      const rx =
+        Math.sin(Y * 3 + warp * 1.1 + X) * 0.55 +
+        Math.sin(Y * 5 - X * 2 + warp * 0.7 + 2.1) * 0.3 +
+        Math.cos(Y * 2 + X * 3 + 0.6) * 0.15;
+      const ry = Math.cos(Y * 2 + X * 2 + warp * 0.9 + 0.8) * 0.6 + Math.sin(Y * 4 - X + 1.7) * 0.4;
+      const o = (y * S + x) * 4;
+      d[o] = Math.round(128 + rx * 124);
+      d[o + 1] = Math.round(128 + ry * 42);
+      d[o + 2] = 128;
+      d[o + 3] = 255;
+    }
+  }
+  g.putImageData(img, 0, 0);
+  return canvas.toDataURL();
+}
+
+// 1x64 vertical taper filled with neutral gray (128): opaque at top (0px shift), transparent near oil (full shift)
+function buildMirageFadeUrl(): string {
+  const H = 64;
+  const canvas = document.createElement('canvas');
+  canvas.width = 1;
+  canvas.height = H;
+  const g = canvas.getContext('2d');
+  if (!g) {
+    return '';
+  }
+  const img = g.createImageData(1, H);
+  const d = img.data;
+  for (let y = 0; y < H; y++) {
+    const u = y / (H - 1);
+    const k = Math.max(0, Math.min(1, 1 - u / 0.78));
+    const alpha = k * k * (3 - 2 * k);
+    const o = y * 4;
+    d[o] = 128;
+    d[o + 1] = 128;
+    d[o + 2] = 128;
+    d[o + 3] = Math.round(alpha * 255);
+  }
+  g.putImageData(img, 0, 0);
+  return canvas.toDataURL();
 }

@@ -25,12 +25,12 @@ import { ThemeEffect } from './effects/theme-effect';
 // how long the old effect takes to fade out before a new theme's effect starts (matches the scss)
 const THEME_FADE_MS = 350;
 const RESIZE_DEBOUNCE_MS = 120;
-// matches MIRAGE_TILE in end-effect.ts and the 32vh mirage strip in particles.component.scss
-const MIRAGE_TILE_PX = 240;
+// matches MIRAGE_TILE in end-effect.ts and the 28vh mirage strip in particles.component.scss
+const MIRAGE_TILE_PX = 256;
+const MIRAGE_STRIP_VH = 0.28;
 
-// The Occultum effects. This component owns the canvases, sizing, the frame loop and the fade between
-// themes; each theme's effect lives in its own file under ./effects and is created the first time its
-// theme is shown.
+// Occultum effects. This component owns canvases, sizing, frames, and fading between themes
+// Every theme has it's own file under ./effects and is created the first time it's selected.
 @Component({
   selector: 'app-particles',
   templateUrl: './particles.component.html',
@@ -41,18 +41,29 @@ export class ParticlesComponent {
   readonly canvasRef = viewChild<ElementRef<HTMLCanvasElement>>('canvas');
   readonly frontCanvasRef = viewChild<ElementRef<HTMLCanvasElement>>('frontCanvas');
   readonly cursorCanvasRef = viewChild<ElementRef<HTMLCanvasElement>>('cursorCanvas');
-  readonly mirageOffsetRef = viewChild<ElementRef<SVGElement>>('mirageOffset');
+  readonly mirageTileRef = viewChild<ElementRef<SVGElement>>('mirageTile');
+  readonly mirageFadeRef = viewChild<ElementRef<SVGElement>>('mirageFade');
+  readonly mirageOffsetARef = viewChild<ElementRef<SVGElement>>('mirageOffsetA');
+  readonly mirageOffsetBRef = viewChild<ElementRef<SVGElement>>('mirageOffsetB');
 
   protected readonly reducedMotion = prefersReducedMotion;
   // Axiom swaps the mouse pointer for a snapping reticle; only with a real mouse, and not for reduced motion
   protected readonly lawCursor = !this.reducedMotion && (window.matchMedia?.('(pointer: fine)').matches ?? false);
+  // SVG backdrop-filter refraction only renders in Chromium; Firefox & Safari get CSS haze instead
+  protected readonly svgMirage =
+    typeof CSS !== 'undefined' &&
+    CSS.supports('backdrop-filter', 'url(#a)') &&
+    !/Firefox|FxiOS/.test(navigator.userAgent) &&
+    !/^((?!chrome|android).)*safari/i.test(navigator.userAgent);
 
   // the theme whose effect is on screen; lags the input while the old effect fades out
   readonly activeTheme = signal('');
   readonly fading = signal(false);
-  // viewport-matched bounds for Worldbreaker's SVG mirage filter so it doesn't allocate a huge static region
+  // viewport-matched bounds for Worldbreaker's SVG mirage filter (padded by one tile for seamless scrolling)
   readonly mirageWidth = signal(Math.ceil(window.innerWidth));
-  readonly mirageHeight = signal(Math.ceil(window.innerHeight * 0.32) + MIRAGE_TILE_PX);
+  readonly mirageStripHeight = signal(Math.ceil(window.innerHeight * MIRAGE_STRIP_VH));
+  readonly mirageFilterWidth = computed(() => this.mirageWidth() + MIRAGE_TILE_PX);
+  readonly mirageFilterHeight = computed(() => this.mirageStripHeight() + MIRAGE_TILE_PX);
   // effects drawn behind the page, and the ones that also draw some of their figures in front of it
   readonly behindContent = computed(() => ['rainbow', 'ice', 'stars', 'axiom'].includes(this.activeTheme()));
   readonly frontCanvas = computed(() => ['rainbow', 'ice'].includes(this.activeTheme()));
@@ -62,7 +73,14 @@ export class ParticlesComponent {
     ice: () => new IceEffect(),
     greek: () => new GreekEffect(),
     rainbow: () => new RainbowEffect(),
-    end: () => new EndEffect(() => this.mirageOffsetRef()?.nativeElement ?? null),
+    end: () =>
+      new EndEffect(() => {
+        const tile = this.mirageTileRef()?.nativeElement;
+        const fade = this.mirageFadeRef()?.nativeElement;
+        const offsetA = this.mirageOffsetARef()?.nativeElement;
+        const offsetB = this.mirageOffsetBRef()?.nativeElement;
+        return tile && fade && offsetA && offsetB ? { tile, fade, offsetA, offsetB } : null;
+      }),
     forest: () => new ForestEffect(),
     royal: () => new RoyalEffect(),
     stars: () => new StarsEffect(),
@@ -96,9 +114,10 @@ export class ParticlesComponent {
       const cursorCanvas = this.cursorCanvasRef()?.nativeElement;
       untracked(() => {
         if (!canvas) {
+          this.ctx = null;
           return;
         }
-        this.ctx ??= canvas.getContext('2d');
+        this.ctx = canvas.getContext('2d');
         this.frontCtx = frontCanvas ? frontCanvas.getContext('2d') : null;
         this.cursorCtx = cursorCanvas ? cursorCanvas.getContext('2d') : null;
         // hide the real pointer while Axiom's reticle stands in for it
@@ -219,7 +238,7 @@ export class ParticlesComponent {
     this.width = window.innerWidth;
     this.height = window.innerHeight;
     this.mirageWidth.set(Math.ceil(this.width));
-    this.mirageHeight.set(Math.ceil(this.height * 0.32) + MIRAGE_TILE_PX);
+    this.mirageStripHeight.set(Math.ceil(this.height * MIRAGE_STRIP_VH));
 
     const pw = Math.floor(this.width * dpr);
     const ph = Math.floor(this.height * dpr);
