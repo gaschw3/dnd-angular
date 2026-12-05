@@ -1,96 +1,277 @@
-// Aldovian Court - royal purple and gold
+// Aldovian Court - a torch-lit stone hall in the royal colors: gold, purple, and black
 
+@use 'sass:list';
+@use 'shared';
 @use '../form-icons' as *;
 
 :root:has(> body > app-root > .theme-royal),
 .theme-royal {
   color-scheme: dark;
-  --theme-bg-color: #16111c;
-  --theme-bg-image: url(../images/royal.png);
+  --theme-bg-color: #120e15;
   --theme-header-font: "UnifrakturCook", serif;
-  --theme-nav-color: #fde37b;
-  --theme-nav-text: #28163b;
-  --theme-nav-hover: #531f82;
-  --theme-brand-text: #28163b;
-  --theme-brand-text-hover: #531f82;
-  --theme-card-color: #251d30;
-  --theme-card-hover: #1e1728;
-  --theme-surface-subtle: #322642;
-  --theme-surface-subtle-text: #ebe3f5;
-  --theme-alert-bg: #352847;
-  --theme-text-color: #d6cfe0;
-  --theme-text-link-color: #fff;
-  --theme-dropdown-active-color: #fff8dc;
-  --theme-dropdown-active-bg: #4c1d7a;
-  --theme-link-color: #ecd16b;
-  --theme-link-hover: #f9ecaf;
-  --theme-primary: #e0c55e;
-  --theme-on-primary: #1a1026;
-  --theme-secondary: #cb94ff;
-  --theme-tertiary: #e8d9f8;
-  --theme-header-color: #fff8dc;
-  --theme-btn-gradient: linear-gradient(#5c3b82, #462b66 60%, #372052);
-  --theme-btn-gradient-active: linear-gradient(#26143b, #311b4a 40%, #3d225c);
-  --theme-paginate-selected: #6c38a8;
-  --theme-paginate-selected-text: #fff8dc;
-  --theme-table-active: #3c2c52;
-  --theme-table-hover: rgba(203, 148, 255, 0.13);
-  --theme-input-bg: #1c1526;
-  --theme-input-border: rgba(236, 209, 107, 0.28);
+  --theme-nav-color: #c4a35a;
+  --theme-nav-text: #1f1426;
+  --theme-nav-hover: #4b2470;
+  --theme-brand-text: #1f1426;
+  --theme-brand-text-hover: #4b2470;
+  --theme-card-color: #1d1722;
+  --theme-card-hover: #18131c;
+  --theme-surface-subtle: #2a2133;
+  --theme-surface-subtle-text: #e6dcef;
+  --theme-alert-bg: #2c2236;
+  --theme-text-color: #d6cfdc;
+  --theme-text-link-color: #f3ead6;
+  --theme-dropdown-active-color: #f3e6c2;
+  --theme-dropdown-active-bg: #3b1f57;
+  --theme-link-color: #d4b469;
+  --theme-link-hover: #ecd9a0;
+  --theme-primary: #c9a85a;
+  --theme-on-primary: #1a1020;
+  --theme-secondary: #b897dc;
+  --theme-tertiary: #e2d6ee;
+  --theme-header-color: #cfae62;
+  --theme-btn-gradient: linear-gradient(#4a3462, #3b284f 60%, #2d1e3d);
+  --theme-btn-gradient-active: linear-gradient(#22152f, #2b1c3b 40%, #36254a);
+  --theme-paginate-selected: #5a3584;
+  --theme-paginate-selected-text: #f3e6c2;
+  --theme-table-active: #33264a;
+  --theme-table-hover: rgba(184, 151, 220, 0.1);
+  --theme-input-bg: #17121c;
+  --theme-input-border: rgba(201, 168, 90, 0.22);
 }
 
-// Aldovia has a light gold navbar over a dark royal-plum body; match its navbar controls to the gold bar
+// a banner hangs on each side of the hall: the royal eagle on the left, and on the right a sworn house that changes
+// with each page (AppComponent sets data-house), in that house's colors
+$banner-height: min(76vh, 640px);
+// where the torches hang below the banners, a little closer on short screens so they stay in view (matches
+// torchDrop in royal-effect.ts, which reads the banners' size)
+$torch-y: calc(#{$banner-height} + min(150px, 18vh));
+$nav-height: 3.5rem;
+$cloth-gold: #8d7438;
+$cloth-black: #0d0a10;
+$royal-purple: #3a1e52;
+// [house, stripe color, center color, edge trim]
+$houses: (
+  1: (#1f4d31, #121012, $cloth-gold),
+  2: (#6e1f29, #121012, $cloth-gold),
+  3: (#6b5626, #121012, $cloth-gold),
+  4: (#121012, #4f3f1e, $cloth-gold),
+  5: (#2a4a78, #121012, #9a9ea6),
+  6: (#5c1a20, #121012, $cloth-gold),
+  7: (#121012, #2a4a78, #9a9ea6),
+  8: (#1f4d31, #4f3f1e, $cloth-gold)
+);
+
+.theme-royal .theme-container {
+  // the corners of the hall fall into shadow, with warm light on the wall below each banner
+  --vignette: radial-gradient(ellipse at center, transparent 45%, rgba(0, 0, 0, 0.55) 100%);
+  --left-torchlight: radial-gradient(ellipse 30% 40% at 0% #{$torch-y}, rgba(255, 140, 60, 0.09), transparent 70%);
+  background-image: var(--vignette), var(--left-torchlight);
+  background-size: cover;
+  background-repeat: no-repeat;
+  @include shared.fixed-sky;
+
+  --arms: url(../images/aldovia/royal.webp);
+  --stripe: #{$royal-purple};
+  --field: #{$cloth-black};
+  --trim: #{$cloth-gold};
+
+  // the banners hang from behind the navbar; black cloth with colored stripes down each side, a gold edge, the
+  // house's arms, soft folds, and soot darkening toward a swallowtail hem
+  &::before,
+  &::after {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 3px;
+    width: 24px;
+    height: $banner-height;
+    pointer-events: none;
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 16px), 0 100%);
+    background:
+      var(--arms) center calc(#{$nav-height} + 16px) / 86% auto no-repeat,
+      linear-gradient(90deg, var(--trim) 0 2px, transparent 2px calc(100% - 2px), var(--trim) calc(100% - 2px)),
+      linear-gradient(transparent 45%, rgba(0, 0, 0, 0.55)),
+      repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.24) 0, rgba(255, 255, 255, 0.035) 22%, rgba(0, 0, 0, 0.24) 44%),
+      linear-gradient(90deg, var(--stripe) 0 22%, var(--field) 22% 78%, var(--stripe) 78%);
+  }
+
+  // narrow screens only have a banner on the left, so the page moves over to make room for it
+  @media (max-width: 575.98px) {
+    > main#main-content {
+      padding-left: 36px;
+    }
+  }
+
+  @media (min-width: 576px) and (max-width: 767.98px) {
+    > main#main-content {
+      padding-left: 40px;
+    }
+  }
+
+  &::after {
+    display: none;
+    left: auto;
+    right: 3px;
+  }
+
+  @media (min-width: 576px) {
+    &::before {
+      width: 28px;
+    }
+  }
+
+  // wide enough for a banner on each side
+  @media (min-width: 768px) {
+    &::before,
+    &::after {
+      width: 32px;
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 20px), 0 100%);
+    }
+
+    &::after {
+      display: block;
+    }
+
+    // the right banner, and its torch, only hang from here up
+    background-image:
+      var(--vignette),
+      var(--left-torchlight),
+      radial-gradient(ellipse 30% 40% at 100% #{$torch-y}, rgba(255, 140, 60, 0.09), transparent 70%);
+  }
+
+  // the page is 90% of the window from here, so each banner sits centered in the gutter beside it
+  @media (min-width: 992px) {
+    &::before,
+    &::after {
+      width: clamp(32px, 5vw - 14px, 90px);
+      left: calc((5vw - clamp(32px, 5vw - 14px, 90px)) / 2);
+    }
+
+    &::after {
+      left: auto;
+      right: calc((5vw - clamp(32px, 5vw - 14px, 90px)) / 2);
+    }
+
+    // the pinned pages panel takes the right side and pushes the page left over the banners
+    &:has(> main.bookmarks-open)::before,
+    &:has(> main.bookmarks-open)::after {
+      display: none;
+    }
+  }
+
+  @each $house, $colors in $houses {
+    &[data-house="#{$house}"]::after {
+      --arms: url(../images/aldovia/house-#{$house}.webp);
+      --stripe: #{list.nth($colors, 1)};
+      --field: #{list.nth($colors, 2)};
+      --trim: #{list.nth($colors, 3)};
+
+      // the new banner drops into place; a distinct animation per house, so it replays whenever the house changes
+      @media (prefers-reduced-motion: no-preference) {
+        animation: banner-hung-#{$house} 0.7s cubic-bezier(0.3, 1.4, 0.5, 1);
+      }
+    }
+
+    @keyframes banner-hung-#{$house} {
+      from {
+        opacity: 0;
+        transform: translateY(-18px);
+      }
+    }
+  }
+
+  // a deep purple rule and a heavy shadow under the tarnished gold navbar
+  .navbar {
+    border-bottom: 3px solid #2e1842;
+    box-shadow:
+      0 1px 0 #0a080c,
+      0 6px 14px rgba(0, 0, 0, 0.55);
+  }
+
+  // titles in flat antique gold with a hard dark shadow, like paint on carved wood
+  h1,
+  .display-title {
+    text-shadow:
+      0 2px 0 #0b080c,
+      0 0 1px #0b080c;
+  }
+
+  // dark panels with a worn gold trim inside a near-black frame, pinned with an iron stud in each corner
+  .card {
+    --stud: radial-gradient(circle at 40% 40%, #8a817a 0 1px, #3a322f 2.5px, transparent 3px);
+    border-color: #0a080c;
+    box-shadow:
+      inset 0 0 0 1px rgba(201, 168, 90, 0.14),
+      inset 0 0 40px rgba(0, 0, 0, 0.45),
+      0 14px 26px -14px #000;
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        var(--stud) left 4px top 4px / 9px 9px no-repeat,
+        var(--stud) right 4px top 4px / 9px 9px no-repeat,
+        var(--stud) left 4px bottom 4px / 9px 9px no-repeat,
+        var(--stud) right 4px bottom 4px / 9px 9px no-repeat;
+    }
+  }
+}
+
+// Aldovia has a light gold navbar over a dark body; match its navbar controls to the gold bar
 .theme-royal .theme-container .navbar {
   .nav-search-group .input-group-text {
-    background-color: #f3d259;
-    color: #3b1a5e;
-    border-color: rgba(76, 29, 122, 0.35);
+    background-color: #d4b56a;
+    color: #2e1842;
+    border-color: rgba(46, 24, 66, 0.35);
   }
 
   .nav-search-trigger {
-    background-color: #fff9e2;
-    color: #28163b;
-    border-color: rgba(76, 29, 122, 0.35);
+    background-color: #ece0c2;
+    color: #1f1426;
+    border-color: rgba(46, 24, 66, 0.35);
 
     &:hover,
     &:focus-visible {
-      border-color: #531f82;
+      border-color: #4b2470;
     }
   }
 
   .nav-kbd {
-    background-color: #f3df9b;
-    border-color: rgba(76, 29, 122, 0.3);
-    color: #3b1a5e;
+    background-color: #dcc68c;
+    border-color: rgba(46, 24, 66, 0.3);
+    color: #2e1842;
   }
 
   .dropdown-menu {
-    border-color: rgba(76, 29, 122, 0.3);
+    border-color: rgba(46, 24, 66, 0.3);
 
     .form-select {
-      background-color: #fff9e2;
-      color: #28163b;
-      border-color: rgba(76, 29, 122, 0.35);
+      background-color: #ece0c2;
+      color: #1f1426;
+      border-color: rgba(46, 24, 66, 0.35);
       --bs-form-select-bg-img: #{$select-chevron-light};
 
       &:focus {
-        background-color: #fff9e2;
-        color: #1a0d29;
-        border-color: #531f82;
-        box-shadow: 0 0 0 0.2rem rgba(83, 31, 130, 0.22);
+        background-color: #ece0c2;
+        color: #160e1c;
+        border-color: #4b2470;
+        box-shadow: 0 0 0 0.2rem rgba(75, 36, 112, 0.22);
       }
     }
 
     .form-switch .form-check-input {
-      background-color: #fff9e2;
-      border-color: rgba(76, 29, 122, 0.45);
+      background-color: #ece0c2;
+      border-color: rgba(46, 24, 66, 0.45);
       --bs-form-switch-bg: #{$switch-thumb-off-light};
 
       &:checked,
       &:checked:focus {
-        background-color: #531f82;
-        border-color: #531f82;
-        --bs-form-switch-bg: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='3' fill='%23fff8dc'/%3e%3c/svg%3e");
+        background-color: #4b2470;
+        border-color: #4b2470;
+        --bs-form-switch-bg: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='3' fill='%23f3e6c2'/%3e%3c/svg%3e");
       }
     }
   }

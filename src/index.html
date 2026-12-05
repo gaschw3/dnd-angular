@@ -9,7 +9,7 @@
     <script>
       // paint the saved theme background (or the default) so you don't get a white flash on first load.
       (function () {
-        var bootColors = { royal: '#16111c', light: '#f4f6f9', greek: '#1a120d', dark: '#272b30', forest: '#0e120e', ice: '#05080f', rainbow: '#1b1424', end: '#110d12', stars: '#0b0d24', axiom: '#0b141d' };
+        var bootColors = { royal: '#120e15', light: '#f4f6f9', greek: '#1a120d', dark: '#272b30', forest: '#0e120e', ice: '#05080f', rainbow: '#1b1424', end: '#110d12', stars: '#0b0d24', axiom: '#0b141d' };
         var theme = 'dark';
         try { theme = localStorage.getItem('theme') || theme; } catch (e) {}
         document.documentElement.style.setProperty('--boot-bg-color', bootColors[theme] || bootColors.dark);

@@ -22,6 +22,7 @@ declare const gtag: ((command: 'event', name: 'page_view', params: { page_path: 
 
 const THEME_KEY = 'theme';
 const PARTICLES_KEY = 'particles';
+const SWORN_HOUSES = 8;
 const DEFAULT_THEME = 'dark';
 
 // keeps anchor targets clear of the sticky navbar
@@ -56,6 +57,8 @@ export class AppComponent {
   readonly lightNavbar = computed(() => this.theme() === 'royal' || this.theme() === 'greek');
   // whether pages paint themselves in as they open (Arkhos's Occultum); set by the first navigation with Occultum on
   readonly paintPages = signal(false);
+  // which sworn house hangs its banner beside the royal one in Aldovia (1-8); a different one after every navigation
+  readonly swornHouse = signal(1 + Math.floor(Math.random() * SWORN_HOUSES));
 
   // hover previews are useless on touch screens, so tdon't load them
   readonly canHover = typeof window.matchMedia === 'function' && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
@@ -79,6 +82,10 @@ export class AppComponent {
         const nextSection = e.urlAfterRedirects.split('?')[0].split('#')[0].split('/')[1] || '';
         if (nextSection !== this.lastSection && !e.urlAfterRedirects.includes('#')) {
           window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        // the first page keeps the house it started with, so it isn't fetched and then swapped straight away
+        if (this.theme() === 'royal' && e.id > 1) {
+          this.swornHouse.update(h => 1 + ((h + Math.floor(Math.random() * (SWORN_HOUSES - 1))) % SWORN_HOUSES));
         }
         this.lastSection = nextSection;
         // Arkhos paints each page in as it opens (the first load included), but only once Occultum is on for a
