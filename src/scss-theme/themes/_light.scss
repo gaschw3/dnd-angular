@@ -3,40 +3,41 @@
 :root:has(> body > app-root > .theme-light),
 .theme-light {
   color-scheme: light;
-  --theme-bg-color: #f4f6f9;
+  --theme-bg-color: #e9ecef;
   --theme-header-font: "Segoe UI", system-ui, sans-serif;
-  --theme-nav-color: #dce3ec;
-  --theme-nav-text: #1c2430;
-  --theme-nav-hover: #145c2a;
-  --theme-brand-text: #162231;
-  --theme-brand-text-hover: #145c2a;
+  --theme-nav-color: #3a3f44;
+  --theme-nav-text: #ffffff;
+  --theme-nav-hover: #7fd07f;
+  --theme-brand-text: #d6dce2;
+  --theme-brand-text-hover: #ffffff;
   --theme-card-color: #ffffff;
-  --theme-card-hover: #f3f6fa;
-  --theme-surface-subtle: #e7ecf2;
-  --theme-surface-subtle-text: #2a3441;
-  --theme-alert-bg: #e8eef5;
-  --theme-text-color: #262e38;
-  --theme-text-link-color: #111820;
+  --theme-card-hover: #f4f6f8;
+  --theme-surface-subtle: #e4e8ec;
+  --theme-surface-subtle-text: #2b3036;
+  --theme-alert-bg: #f4f6f8;
+  --theme-text-color: #2b3036;
+  --theme-text-link-color: #16191c;
   --theme-dropdown-active-color: #ffffff;
-  --theme-dropdown-active-bg: #2f435a;
-  --theme-link-color: #156091;
-  --theme-link-hover: #0d456b;
-  --theme-primary: #1f7a38;
+  --theme-dropdown-active-bg: #272b30;
+  --theme-link-color: #16709c;
+  --theme-link-hover: #0e5070;
+  --theme-primary: #2a7d3a;
   --theme-on-primary: #ffffff;
-  --theme-secondary: #1b6b99;
-  --theme-tertiary: #4a5565;
-  --theme-header-color: #1a2430;
-  --theme-btn-gradient: linear-gradient(#2c6e9b, #235b82 60%, #1c4c6e);
-  --theme-btn-gradient-active: linear-gradient(#173f5c, #1c4b6e 40%, #21577f);
-  --theme-paginate-selected: #1f7a38;
+  --theme-secondary: #16709c;
+  --theme-tertiary: #4a5058;
+  --theme-header-color: #16191c;
+  --theme-btn-gradient: linear-gradient(#4a5057, #3a3f44 60%, #313539);
+  --theme-btn-gradient-active: linear-gradient(#101112, #17191b 40%, #1b1e20);
+  --theme-paginate-selected: #285d87;
   --theme-paginate-selected-text: #ffffff;
-  --theme-table-active: #dce7f2;
-  --theme-table-hover: rgba(31, 80, 122, 0.08);
-  --theme-input-bg: #f8fafc;
-  --theme-input-border: rgba(38, 46, 56, 0.24);
+  --theme-table-active: #e4e8ec;
+  --theme-table-hover: rgba(0, 0, 0, 0.04);
+  --theme-input-bg: #ffffff;
+  --theme-input-border: rgba(43, 48, 54, 0.28);
 }
 
-// turn down the default card border a bit
+// cards get a hairline border so they stand off the grey page
 .theme-light .theme-container .card {
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+  border: 1px solid #d3d8de;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
 }

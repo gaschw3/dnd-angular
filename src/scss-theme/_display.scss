@@ -357,8 +357,7 @@ $change-variants: (
   }
 }
 
-.theme-light,
-.theme-greek {
+.theme-light {
   .display-chip-btn[data-school='necromancy'] {
     background-color: color-mix(in srgb, var(--school-necromancy) 12%, var(--theme-input-bg));
     border-color: color-mix(in srgb, var(--school-necromancy) 45%, var(--theme-input-border));

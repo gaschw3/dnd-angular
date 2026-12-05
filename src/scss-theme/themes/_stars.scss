@@ -45,8 +45,8 @@
 .theme-stars .theme-container {
   background-color: var(--theme-bg-color);
   background-image:
-    url(../../starfield.svg),
-    url(../../starfield.svg),
+    url(../images/starfield.svg),
+    url(../images/starfield.svg),
     radial-gradient(ellipse 65% 45% at 88% 12%, rgba(150, 95, 230, 0.2), transparent 70%),
     radial-gradient(ellipse 55% 40% at 8% 88%, rgba(80, 185, 205, 0.12), transparent 70%),
     var(--theme-bg);

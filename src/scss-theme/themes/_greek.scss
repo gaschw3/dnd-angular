@@ -1,39 +1,246 @@
-// Arkhos - marble and terracotta, with a meander border
+// Arkhos - a red-figure vase
 
 :root:has(> body > app-root > .theme-greek),
 .theme-greek {
-  color-scheme: light;
-  --theme-bg-color: #f7dfc7;
-  --theme-bg-image: url(../../meander.svg);
+  color-scheme: dark;
+  --theme-bg-color: #1a120d;
   --theme-header-font: "Mate SC", serif;
-  --theme-nav-color: #7d5432;
-  --theme-nav-text: #fffaf3;
-  --theme-nav-hover: #ffe1a8;
-  --theme-brand-text: #ffe7bd;
-  --theme-brand-text-hover: #ffffff;
-  --theme-card-color: #ecd6c0;
-  --theme-card-hover: #e2c5a9;
-  --theme-surface-subtle: #e3c8ae;
-  --theme-surface-subtle-text: #3d2817;
-  --theme-alert-bg: #f4e4d3;
-  --theme-text-color: #2f251d;
-  --theme-text-link-color: #1a120b;
-  --theme-dropdown-active-color: #fff6e8;
-  --theme-dropdown-active-bg: #58381d;
-  --theme-link-color: #6d3f18;
-  --theme-link-hover: #4d2a0d;
-  --theme-primary: #824312;
-  --theme-on-primary: #fffaf3;
-  --theme-secondary: #a12f2f;
-  --theme-tertiary: #1f648a;
-  --theme-header-color: #783b0e;
-  --theme-btn-gradient: linear-gradient(#8e5f39, #774e2d 60%, #613e22);
-  --theme-btn-gradient-active: linear-gradient(#56351c, #492c17 40%, #3d2412);
-  --theme-paginate-selected: #824312;
-  --theme-paginate-selected-text: #fffaf3;
-  --theme-table-active: #dbba9a;
-  --theme-table-hover: rgba(125, 84, 50, 0.13);
-  --theme-input-bg: #f6e8d8;
-  --theme-input-border: rgba(109, 63, 24, 0.34);
+  --theme-nav-color: #c8642b;
+  --theme-nav-text: #1a120d;
+  --theme-nav-hover: #fff1e0;
+  --theme-brand-text: #1a120d;
+  --theme-brand-text-hover: #fff1e0;
+  --theme-card-color: #241812;
+  --theme-card-hover: #2c1e16;
+  --theme-surface-subtle: #2e2018;
+  --theme-surface-subtle-text: #ead6c0;
+  --theme-alert-bg: #2a1c14;
+  --theme-text-color: #ead6c0;
+  --theme-text-link-color: #fff1e0;
+  --theme-dropdown-active-color: #f2a26c;
+  --theme-dropdown-active-bg: #1a120d;
+  --theme-link-color: #f2a26c;
+  --theme-link-hover: #ffc69a;
+  --theme-primary: #e07b45;
+  --theme-on-primary: #1a120d;
+  --theme-secondary: #e07b45;
+  --theme-tertiary: #8a9a4e;
+  --theme-header-color: #e8854c;
+  --theme-btn-gradient: linear-gradient(#d4743d, #bb5e2a 60%, #a04e22);
+  --theme-btn-gradient-active: linear-gradient(#8f431c, #a04e22 40%, #bb5e2a);
+  --theme-paginate-selected: #e07b45;
+  --theme-paginate-selected-text: #1a120d;
+  --theme-table-active: rgba(224, 123, 69, 0.2);
+  --theme-table-hover: rgba(224, 123, 69, 0.1);
+  --theme-input-bg: #22170f;
+  --theme-input-border: rgba(224, 123, 69, 0.32);
 }
 
+$clay: #c8642b;
+
+// a faint sheen at the upper left, as if the glaze were lit across a curved pot
+$glaze-sheen: radial-gradient(ellipse 55% 40% at 22% 0%, rgba(255, 214, 170, 0.08), transparent 70%);
+
+// the page is framed like a vase panel
+$frame-band: 6px;
+$frame-band-inset: 8px;
+$frame-line: 2px;
+$frame-line-inset: 18px;
+$clay-fill: linear-gradient($clay, $clay);
+
+// the clay rim band under the navbar, and the rule under page titles
+$rim-height: 18px;
+$meander-rim: url(../images/arkhos/meander-rim.svg);
+$meander-rule: url(../images/arkhos/meander-rule.svg);
+
+.theme-greek .theme-container {
+  // left and bottom clay band
+  background-image: $clay-fill, $clay-fill, $clay-fill, $clay-fill, $glaze-sheen;
+  background-repeat: no-repeat;
+  background-size:
+    $frame-band calc(100% - #{$frame-band-inset}),
+    $frame-line calc(100% - #{$frame-line-inset}),
+    calc(100% - #{$frame-band-inset}) $frame-band,
+    calc(100% - #{$frame-line-inset}) $frame-line,
+    cover;
+  background-position:
+    left $frame-band-inset top 0,
+    left $frame-line-inset top 0,
+    left $frame-band-inset bottom $frame-band-inset,
+    left $frame-line-inset bottom $frame-line-inset,
+    center;
+
+  // wider screens also have a right band
+  @media (min-width: 768px) {
+    background-image: $clay-fill, $clay-fill, $clay-fill, $clay-fill, $clay-fill, $clay-fill, $glaze-sheen;
+    background-size:
+      $frame-band calc(100% - #{$frame-band-inset}),
+      $frame-line calc(100% - #{$frame-line-inset}),
+      $frame-band calc(100% - #{$frame-band-inset}),
+      $frame-line calc(100% - #{$frame-line-inset}),
+      calc(100% - #{2 * $frame-band-inset}) $frame-band,
+      calc(100% - #{2 * $frame-line-inset}) $frame-line,
+      cover;
+    background-position:
+      left $frame-band-inset top 0,
+      left $frame-line-inset top 0,
+      right $frame-band-inset top 0,
+      right $frame-line-inset top 0,
+      center bottom $frame-band-inset,
+      center bottom $frame-line-inset,
+      center;
+  }
+
+  main#main-content {
+    padding-top: $rim-height;
+    padding-bottom: 2.5rem;
+  }
+
+  // with Occultum on, a wave band so content isn't blocked
+  &.occultum main#main-content {
+    padding-bottom: 80px;
+  }
+
+  .navbar {
+    border-bottom: 0;
+    box-shadow: none;
+
+    &::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -$rim-height;
+      height: $rim-height;
+      background: var(--theme-nav-color) $meander-rim repeat-x;
+      background-size: $rim-height $rim-height;
+      pointer-events: none;
+    }
+
+    .nav-item.active-section > .nav-link {
+      background-color: rgba(26, 18, 13, 0.16);
+    }
+
+    .nav-search-group .input-group-text {
+      background-color: #e8b48c;
+      color: #1a120d;
+      border-color: rgba(26, 18, 13, 0.4);
+    }
+
+    .nav-search-trigger {
+      background-color: #f3dcc4;
+      color: #1a120d;
+      border-color: rgba(26, 18, 13, 0.4);
+
+      &:hover,
+      &:focus-visible {
+        border-color: #1a120d;
+      }
+    }
+
+    .nav-kbd {
+      background-color: #e8c4a2;
+      border-color: rgba(26, 18, 13, 0.3);
+      color: #1a120d;
+    }
+  }
+
+  // page titles get a short meander underlne
+  main#main-content h1 {
+    width: fit-content;
+    max-width: 100%;
+    padding-bottom: 20px;
+    background: $meander-rule left bottom / 14px 14px repeat-x;
+  }
+
+  // cards are glaze panels with a row of clay tongues along the top
+  .card {
+    padding-top: 6px;
+    border-color: rgba(224, 123, 69, 0.55);
+    box-shadow: 0 10px 24px -12px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 214, 170, 0.06);
+
+    &::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      height: 8px;
+      background: radial-gradient(circle at 50% 0, #e07b45 4.5px, transparent 5px) 0 0 / 12px 8px repeat-x;
+      border-radius: inherit;
+      border-bottom-left-radius: 0;
+      border-bottom-right-radius: 0;
+      pointer-events: none;
+    }
+
+    &.border-0 {
+      padding-top: 0;
+
+      &::before {
+        content: none;
+      }
+    }
+  }
+
+  .btn-primary {
+    color: #1a120d;
+    font-weight: 600;
+  }
+}
+
+// Occultum slip painting - pages brushed on in strokes as it opens
+// A stroke starts after its --slip-delay
+// Only masks while painting, so nothing is clipped or layered afterward.
+$slip-edge: linear-gradient(90deg, #000 45%, transparent 55%);
+
+@keyframes slip-paint {
+  from {
+    mask-image: $slip-edge;
+    mask-size: 300% 100%;
+    mask-repeat: no-repeat;
+    mask-position: 100% 0;
+  }
+
+  to {
+    mask-image: $slip-edge;
+    mask-size: 300% 100%;
+    mask-repeat: no-repeat;
+    mask-position: 0 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  // only the page itself; popups like hover previews and the dice tray appear without painting
+  .theme-greek .theme-container.occultum.paint-pages main#main-content {
+    h1,
+    .card,
+    .card-body > *,
+    .ref-table tr {
+      animation: slip-paint 0.55s ease-out backwards;
+      animation-delay: var(--slip-delay, 0s);
+    }
+
+    h1 {
+      --slip-delay: 0.15s;
+    }
+
+    .card {
+      --slip-delay: 0.25s;
+    }
+
+    // browsers without sibling-index() paint these all at once
+    .card-body > * {
+      --slip-delay: calc(0.6s + min(sibling-index() - 1, 8) * 0.1s);
+    }
+
+    .ref-table tr {
+      --slip-delay: calc(0.25s + min(sibling-index() - 1, 20) * 0.045s);
+    }
+
+    // collapsed table borders are painted by the table, not the row, so they'd show before their row is painted
+    .ref-table {
+      border-collapse: separate;
+      border-spacing: 0;
+    }
+  }
+}

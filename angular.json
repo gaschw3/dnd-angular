@@ -26,6 +26,9 @@
             "polyfills": [],
             "tsConfig": "src/tsconfig.app.json",
             "inlineStyleLanguage": "scss",
+            "loader": {
+              ".svg": "text"
+            },
             "assets": [
               "src/favicon.ico",
               "src/assets",
@@ -34,7 +37,11 @@
               "src/icon_x512.png",
               "src/icon_maskable_192.png",
               "src/icon_maskable_512.png",
-              "src/royal-seal.png",
+              {
+                "glob": "royal-seal.png",
+                "input": "src/scss-theme/images",
+                "output": "."
+              },
               "src/robots.txt",
               "src/llms.txt",
               {

@@ -245,8 +245,7 @@ app-root {
 }
 
 // Light-theme form control indicators (dark chevron and darker off-switch thumb)
-.theme-light .theme-container,
-.theme-greek .theme-container {
+.theme-light .theme-container {
   .form-select {
     --bs-form-select-bg-img: #{$select-chevron-light};
   }

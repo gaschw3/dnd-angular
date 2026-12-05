@@ -1,4 +1,4 @@
-import { Component, HostListener, Injector, afterNextRender, inject, signal } from '@angular/core';
+import { Component, HostListener, Injector, afterNextRender, computed, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ViewportScroller } from '@angular/common';
 import { NavigationEnd, Router, RouterModule } from '@angular/router';
@@ -52,6 +52,10 @@ export class AppComponent {
   readonly openDropdown = signal<string | null>(null);
   readonly particles = signal(readString(PARTICLES_KEY) === 'true');
   readonly theme = signal(readString(THEME_KEY) || DEFAULT_THEME);
+  // Aldovia's gold navbar and Arkhos's clay one take dark text and a dark menu icon
+  readonly lightNavbar = computed(() => this.theme() === 'royal' || this.theme() === 'greek');
+  // whether pages paint themselves in as they open (Arkhos's Occultum); set by the first navigation with Occultum on
+  readonly paintPages = signal(false);
 
   // hover previews are useless on touch screens, so tdon't load them
   readonly canHover = typeof window.matchMedia === 'function' && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
@@ -77,6 +81,11 @@ export class AppComponent {
           window.scrollTo({ top: 0, behavior: 'smooth' });
         }
         this.lastSection = nextSection;
+        // Arkhos paints each page in as it opens (the first load included), but only once Occultum is on for a
+        // navigation, so turning Occultum on doesn't wipe the page that's already showing
+        if (this.particles()) {
+          this.paintPages.set(true);
+        }
         if (typeof gtag !== 'undefined') {
           //track pageviews after the first load
           gtag('event', 'page_view', { page_path: e.urlAfterRedirects, page_location: location.href });
@@ -156,6 +165,7 @@ export class AppComponent {
 
   setParticles(enabled: boolean): void {
     this.particles.set(enabled);
+    this.paintPages.set(false);
     writeString(PARTICLES_KEY, String(enabled));
   }
 

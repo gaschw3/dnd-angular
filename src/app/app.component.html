@@ -4,9 +4,9 @@
     <app-particles [theme]="theme()"></app-particles>
   }
 }
-<div [class]="'theme-' + theme()"><div class="theme-container">
+<div [class]="'theme-' + theme()"><div class="theme-container" [class.occultum]="particles()" [class.paint-pages]="paintPages()">
   <a class="skip-link" href="#main-content">Skip to main content</a>
-  <nav class="navbar sticky-top navbar-expand-lg bg-primary" [class.navbar-light]="theme() === 'royal' || theme() === 'light'" [class.navbar-dark]="theme() !== 'royal' && theme() !== 'light'">
+  <nav class="navbar sticky-top navbar-expand-lg bg-primary" [class.navbar-light]="lightNavbar()" [class.navbar-dark]="!lightNavbar()">
     <div class="container-fluid">
       @if (theme() !== 'royal') {
         <div class="me-2 d-flex align-items-center">

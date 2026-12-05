@@ -215,9 +215,8 @@ h1 .text--op,
   color: rgb(125, 187, 221) !important;
 }
 
-// Deeper semantic text colors on light themes (Aerth Day & Arkhos) so pale hues stay legible
-.theme-light,
-.theme-greek {
+// Deeper semantic text colors on the light theme (Aerth Day) so pale hues stay legible
+.theme-light {
   --change-buff: #1e7a34;
   --change-nerf: #b82828;
   --change-modified: #8c6200;
