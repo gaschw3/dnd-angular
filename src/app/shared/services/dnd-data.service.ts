@@ -145,7 +145,9 @@ export class DndDataService {
   }
 
   getMapLocations(): Observable<MapLocationsData> {
-    return this.cached('map-locations', () => this.getJson<MapLocationsData>('brew/mapLocations.json'));
+    return this.cached('map-locations', () =>
+      this.getJson<MapLocationsFile>('brew/mapLocations.json').pipe(map(flattenMapLocations))
+    );
   }
 
   private loadFeats(file: string): Observable<Feat[]> {
@@ -229,13 +231,39 @@ function groupByClassName<T extends { className?: string }>(entries: T[]): Map<s
   return grouped;
 }
 
+// [name, x, y] in world-image pixels
 export type MapCoordEntry = [string, number, number];
 
+export const MAP_LABEL_KINDS = ['continent', 'country', 'region', 'water', 'mountains', 'forest'] as const;
+export type MapLabelKind = (typeof MAP_LABEL_KINDS)[number];
+
+// a name drawn onto the map itself that scales (vs. a city/town which doesn't)
+export interface MapLabel {
+  name: string;
+  kind: MapLabelKind;
+  // letter height in world-image pixels
+  size: number;
+  // one point centers the label there; multiple points make a line or curve for the word to follow
+  path: [number, number][];
+}
+
 export interface MapLocationsData {
-  continents: MapCoordEntry[];
-  countries: MapCoordEntry[];
-  seas: MapCoordEntry[];
+  labels: MapLabel[];
   cities: MapCoordEntry[];
   towns: MapCoordEntry[];
   shizomi: MapCoordEntry[];
+}
+
+// brew/mapLocations.json groups everything by campaign region for easier editing
+// eso this smashes them back into a flat list to draw
+export type MapLocationsFile = Record<string, Partial<MapLocationsData>>;
+
+export function flattenMapLocations(file: MapLocationsFile): MapLocationsData {
+  const groups = Object.values(file);
+  return {
+    labels: groups.flatMap(group => group.labels ?? []),
+    cities: groups.flatMap(group => group.cities ?? []),
+    towns: groups.flatMap(group => group.towns ?? []),
+    shizomi: groups.flatMap(group => group.shizomi ?? [])
+  };
 }

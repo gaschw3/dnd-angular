@@ -2,15 +2,20 @@ import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
+import { WORLD_HEIGHT, WORLD_WIDTH } from 'src/app/controllers/hexmap/map-config';
 import { DndClass } from 'src/app/models/dnd-class';
 import { spellSchool } from 'src/app/models/spell';
 import { crXpMap } from './helpers/monster/experienceMaps';
-import { mergeBrewSubclasses } from './services/dnd-data.service';
+import { MAP_LABEL_KINDS, MapLocationsFile, flattenMapLocations, mergeBrewSubclasses } from './services/dnd-data.service';
 
 const readJson = (relativePath: string): any => {
   const fullPath = resolve(process.cwd(), 'src/assets/data', relativePath);
   return JSON.parse(readFileSync(fullPath, 'utf8'));
 };
+
+// map positions are world-image pixels
+const isOnWorld = (x: unknown, y: unknown) =>
+  typeof x === 'number' && typeof y === 'number' && x >= 0 && x <= WORLD_WIDTH && y >= 0 && y <= WORLD_HEIGHT;
 
 describe('JSON data asset integrity', () => {
   it('validates 2024/spells.json entries and school codes', () => {
@@ -122,15 +127,28 @@ describe('JSON data asset integrity', () => {
     }
   });
 
-  it('validates brew/mapLocations.json coordinate tuples', () => {
-    const mapData = readJson('brew/mapLocations.json');
-    for (const key of ['continents', 'countries', 'seas', 'cities', 'towns', 'shizomi']) {
-      expect(Array.isArray(mapData[key])).toBe(true);
-      for (const entry of mapData[key]) {
-        expect(entry.length).toBe(3);
-        expect(typeof entry[0]).toBe('string');
-        expect(typeof entry[1]).toBe('number');
-        expect(typeof entry[2]).toBe('number');
+  it('validates brew/mapLocations.json places sit on the world image', () => {
+    const file: MapLocationsFile = readJson('brew/mapLocations.json');
+    for (const [group, lists] of Object.entries(file)) {
+      for (const key of Object.keys(lists)) {
+        expect(['labels', 'cities', 'towns', 'shizomi'], `${group}.${key}`).toContain(key);
+      }
+    }
+    const mapData = flattenMapLocations(file);
+    expect(mapData.labels.length).toBeGreaterThan(0);
+    for (const { name, kind, size, path } of mapData.labels) {
+      expect(typeof name).toBe('string');
+      expect(MAP_LABEL_KINDS, name).toContain(kind);
+      expect(size, name).toBeGreaterThan(0);
+      expect(path.length, name).toBeGreaterThan(0);
+      for (const [x, y] of path) {
+        expect(isOnWorld(x, y), `${name} at [${x}, ${y}]`).toBe(true);
+      }
+    }
+    for (const key of ['cities', 'towns', 'shizomi'] as const) {
+      for (const [name, x, y] of mapData[key]) {
+        expect(typeof name).toBe('string');
+        expect(isOnWorld(x, y), `${name} at [${x}, ${y}]`).toBe(true);
       }
     }
   });
