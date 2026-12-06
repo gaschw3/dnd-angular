@@ -2608,6 +2608,7 @@
     },
     {
       "name": "Blink",
+      "replaced": "Ethereal Stutter",
       "source": "PHB'24",
       "page": 248,
       "level": 3,
@@ -4191,6 +4192,7 @@
     },
     {
       "name": "Confusion",
+      "replaced": "Bewilder",
       "source": "PHB'24",
       "page": 253,
       "level": 4,
@@ -10716,6 +10718,7 @@
     },
     {
       "name": "Geas",
+      "replaced": "Injunction",
       "source": "PHB'24",
       "page": 278,
       "level": 5,
@@ -26613,7 +26616,7 @@
           "type": "entries",
           "name": "Guard",
           "entries": [
-            "The sword will move up to 20 feet toward a creature. It grants {@variantrule Half Cover} to the creature while it shares that creature's space as it attempts to deflect incoming attacks. The first time a hostile creature comes within 5 feet of the sword, it will attack that creature, making a melee spell attack. On a hit, the target takes Force damage equal to {@damage 3d10} plus your spellcasting ability modifier. It cannot attack again until you issue a command again."
+            "The sword will move up to 20 feet toward a creature. It grants {@rule Cover|Half Cover} to the creature while it shares that creature's space as it attempts to deflect incoming attacks. The first time a hostile creature comes within 5 feet of the sword, it will attack that creature, making a melee spell attack. On a hit, the target takes Force damage equal to {@damage 3d10} plus your spellcasting ability modifier. It cannot attack again until you issue a command again."
           ]
         },
         {
@@ -26760,7 +26763,7 @@
           "type": "inset",
           "name": "Caius' Notes: The Lost True Version",
           "entries": [
-            "Dug up this spell in a Mwongali Jungle Druid Grove. This is clearly the spell that has been perverted into {@spell Beast Sense} and {@spell Beast Bond}, and it is altogether more usable."
+            "Dug up this spell in a Mwongali Jungle Druid Grove. This is clearly the spell that has been perverted into {@spell Beast Sense} and a now defunct spellform for {@i Beast Bond}, and it is altogether more usable."
           ]
         }
       ],
@@ -28667,7 +28670,7 @@
             {
               "type": "item",
               "name": "Hailstorm",
-              "entry": "Icy stones rain down. Each creature (other than you) under the cloud takes {@damage 2d10} Bludgeoning damage each turn. Creatures under the cloud have {@variantrule Disadvantage} on checks to maintain {@variantrule Concentration}."
+              "entry": "Icy stones rain down. Each creature (other than you) under the cloud takes {@damage 2d10} Bludgeoning damage each turn. Creatures under the cloud have {@variantrule Disadvantage} on checks to maintain {@status Concentration}."
             },
             {
               "type": "item",
@@ -30497,7 +30500,7 @@
       ]
     },
     {
-      "name": "Caius' Earthen Ripple",
+      "name": "Caius' Earthen Embrace",
       "source": "BREW",
       "level": 2,
       "school": "T",
@@ -30550,7 +30553,7 @@
           "type": "inset",
           "name": "Caius' Notes: Maximilian was a hack",
           "entries": [
-            "There was a famous geomancer named Maximilian some 200 years ago and he was a hack. I produced this spell largely as a way to upstage his \"earthen grasp\", which was pitifully weak and about a quarter as adaptable. Dunce."
+            "There was a famous geomancer named Maximilian some 200 years ago and he was a hack. I produced this spell largely as a way to upstage his {@spell Maximilian's Earthen Grasp}, which was pitifully weak and about a quarter as adaptable. Dunce."
           ]
         }
       ],
@@ -33007,6 +33010,2377 @@
           "name": "Wizard",
           "source": "PHB"
         }
+      ]
+    },
+    {
+      "name": "Control Flames",
+      "source": "XGE",
+      "page": 152,
+      "level": 0,
+      "school": "T",
+      "time": [
+        {
+          "number": 1,
+          "unit": "action"
+        }
+      ],
+      "range": {
+        "type": "point",
+        "distance": {
+          "type": "feet",
+          "amount": 60
+        }
+      },
+      "components": {
+        "s": true
+      },
+      "duration": [
+        {
+          "type": "instant"
+        },
+        {
+          "type": "timed",
+          "duration": {
+            "type": "hour",
+            "amount": 1
+          }
+        }
+      ],
+      "entries": [
+        "You choose nonmagical flame that you can see within range and that fits within a 5-foot {@rule Cube [Area of Effect]|Cube}. You affect it in one of the following ways:",
+        {
+          "type": "list",
+          "items": [
+            "You instantaneously expand the flame 5 feet in one direction, provided that wood or other fuel is present in the new location.",
+            "You instantaneously extinguish the flames within the Cube.",
+            "You double or halve the area of {@rule Bright Light} and {@rule Dim Light} cast by the flame, change its color, or both. The change lasts for 1 hour.",
+            "You cause simple shapes—such as the vague form of a creature, an inanimate object, or a location—to appear within the flames and animate as you like. The shapes last for 1 hour."
+          ]
+        },
+        "If you cast this spell multiple times, you can have up to three non-instantaneous effects created by it active at a time, and you can dismiss such an effect as a {@action Magic} action."
+      ],
+      "miscTags": [
+        "SGT"
+      ],
+      "areaTags": [
+        "C"
+      ]
+    },
+    {
+      "name": "Encode Thoughts",
+      "source": "GGR",
+      "page": 47,
+      "level": 0,
+      "school": "D",
+      "time": [
+        {
+          "number": 1,
+          "unit": "action"
+        }
+      ],
+      "range": {
+        "type": "point",
+        "distance": {
+          "type": "self"
+        }
+      },
+      "components": {
+        "s": true
+      },
+      "duration": [
+        {
+          "type": "timed",
+          "duration": {
+            "type": "hour",
+            "amount": 8
+          }
+        }
+      ],
+      "entries": [
+        "Putting a finger to your head, you pull a memory, an idea, or a message from your mind and transform it into a tangible string of glowing energy called a thought strand, which persists for the duration or until you cast this spell again. The thought strand appears in an unoccupied space within 5 feet of you as a Tiny, weightless, semisolid object that can be held and carried like a ribbon. It is otherwise stationary.",
+        "If you cast this spell while maintaining {@status Concentration} on a spell or an ability that allows you to read or manipulate the thoughts of others (such as {@spell Detect Thoughts} or {@spell Modify Memory}), you can transform the thoughts or memories you read, rather than your own, into a thought strand.",
+        "Casting this spell while holding a thought strand allows you to instantly receive whatever memory, idea, or message the thought strand contains. Casting {@spell Detect Thoughts} on the strand has the same effect.",
+        {
+          "type": "inset",
+          "name": "Caius' Notes: Denari Dead-Drops",
+          "entries": [
+            "Born out of the labyrinthine House politics of Denari, where a sealed letter is practically an invitation to blackmail. Spies and fixers pass these little ribbons of memory between rival Houses so that even if a courier is caught, there's no ink left on paper to implicate anyone."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Erupting Earth",
+      "source": "XGE",
+      "page": 155,
+      "level": 3,
+      "school": "V",
+      "time": [
+        {
+          "number": 1,
+          "unit": "action"
+        }
+      ],
+      "range": {
+        "type": "point",
+        "distance": {
+          "type": "feet",
+          "amount": 120
+        }
+      },
+      "components": {
+        "v": true,
+        "s": true,
+        "m": "a piece of obsidian"
+      },
+      "duration": [
+        {
+          "type": "instant"
+        }
+      ],
+      "entries": [
+        "Choose a point you can see on the ground within range. A fountain of churned earth and stone erupts in a 20-foot {@rule Cube [Area of Effect]|Cube} centered on that point. Each creature in that area makes a Dexterity saving throw, taking {@damage 3d12} Bludgeoning damage on a failed save or half as much damage on a successful one. Additionally, the ground in that area becomes {@rule Difficult Terrain} until cleared. Each 5-foot-square portion of the area requires at least 1 minute to clear by hand.",
+        {
+          "type": "inset",
+          "name": "3rd Ecumenical Spell Council of Capital",
+          "entries": [
+            "Nothing is being transmuted by this spell, force is simply being applied underground, resulting in a localized eruption."
+          ]
+        }
+      ],
+      "entriesHigherLevel": [
+        {
+          "type": "entries",
+          "name": "Using a Higher-Level Spell Slot",
+          "entries": [
+            "The damage increases by {@damage 1d12} for each spell slot level above 3."
+          ]
+        }
+      ],
+      "damageInflict": [
+        "bludgeoning"
+      ],
+      "savingThrow": [
+        "dexterity"
+      ],
+      "miscTags": [
+        "DFT",
+        "SGT"
+      ],
+      "areaTags": [
+        "C"
+      ]
+    },
+    {
+      "name": "Gust",
+      "source": "XGE",
+      "page": 157,
+      "level": 0,
+      "school": "V",
+      "time": [
+        {
+          "number": 1,
+          "unit": "action"
+        }
+      ],
+      "range": {
+        "type": "point",
+        "distance": {
+          "type": "feet",
+          "amount": 30
+        }
+      },
+      "components": {
+        "v": true,
+        "s": true
+      },
+      "duration": [
+        {
+          "type": "instant"
+        }
+      ],
+      "entries": [
+        "You seize the air and compel it to create one of the following effects at a point you can see within range:",
+        {
+          "type": "list",
+          "items": [
+            "One Medium or smaller creature that you choose must succeed on a Strength saving throw or be pushed up to 5 feet away from you.",
+            "You create a small blast of air capable of moving one object that is neither held nor carried and that weighs no more than 5 pounds. The object is pushed up to 10 feet away from you. It isn't pushed with enough force to cause damage.",
+            "You create a harmless sensory effect using air, such as causing leaves to rustle, wind to slam shutters closed, or your clothing to ripple in a breeze."
+          ]
+        },
+        {
+          "type": "inset",
+          "name": "3rd Ecumenical Spell Council of Capital",
+          "entries": [
+            "Air magic of non-poison varieties (eg. cloudkill, stinking cloud) is performed with evocation and force energy, not by transmuting."
+          ]
+        }
+      ],
+      "savingThrow": [
+        "strength"
+      ],
+      "miscTags": [
+        "FMV",
+        "OBJ",
+        "SGT"
+      ],
+      "areaTags": [
+        "ST"
+      ]
+    },
+    {
+      "name": "Haywire",
+      "source": "BREW",
+      "level": 3,
+      "school": "E",
+      "time": [
+        {
+          "number": 1,
+          "unit": "action"
+        }
+      ],
+      "range": {
+        "type": "point",
+        "distance": {
+          "type": "feet",
+          "amount": 90
+        }
+      },
+      "components": {
+        "v": true,
+        "s": true
+      },
+      "duration": [
+        {
+          "type": "timed",
+          "duration": {
+            "type": "minute",
+            "amount": 1
+          },
+          "concentration": true
+        }
+      ],
+      "entries": [
+        "This spell plays havoc with JadeTech devices, making the use of such devices all but impossible. Each JadeTech device in a 10-foot-radius {@rule Sphere [Area of Effect]|Sphere} centered on a point you choose within range is subject to random behavior while it remains within the area. A device not held by a creature is automatically affected. If a JadeTech device is held by a creature, that creature must succeed on a Wisdom saving throw or have the device affected by the spell.",
+        "At the start of each of your turns, roll a {@dice d6} for each affected device to determine its behavior. Except where otherwise indicated, that behavior lasts until the start of your next turn while this spell is in effect.",
+        {
+          "type": "table",
+          "colLabels": [
+            "{@dice d6}",
+            "Effect"
+          ],
+          "colStyles": [
+            "col-1 text-center no-wrap",
+            "col-11"
+          ],
+          "rows": [
+            [
+              "1",
+              "The device shuts down and must be restarted. Do not roll again for this device until it is restarted."
+            ],
+            [
+              "2–4",
+              "The device does not function."
+            ],
+            [
+              "5",
+              "The device experiences a power surge, causing an electric shock to the wielder (if any) and one random creature within 5 feet of the device. Each affected creature makes a Dexterity saving throw against your spell save DC, taking {@damage 6d6} Lightning damage on a failed save or half as much damage on a successful one."
+            ],
+            [
+              "6",
+              "The device is usable as normal."
+            ]
+          ]
+        },
+        {
+          "type": "inset",
+          "name": "Caius' Notes: Shizomi Sabotage",
+          "entries": [
+            "Picked this up from a rather paranoid artificer in the back alleys of Shizomi. Wherever technology proliferates, mages inevitably invent ways to make it spark and misbehave."
+          ]
+        }
+      ],
+      "entriesHigherLevel": [
+        {
+          "type": "entries",
+          "name": "Using a Higher-Level Spell Slot",
+          "entries": [
+            "The radius of the Sphere increases by 5 feet for each spell slot level above 3."
+          ]
+        }
+      ],
+      "damageInflict": [
+        "lightning"
+      ],
+      "savingThrow": [
+        "wisdom",
+        "dexterity"
+      ],
+      "areaTags": [
+        "S"
+      ]
+    },
+    {
+      "name": "Healing Spirit",
+      "source": "XGE",
+      "page": 157,
+      "level": 2,
+      "school": "C",
+      "time": [
+        {
+          "number": 1,
+          "unit": "bonus"
+        }
+      ],
+      "range": {
+        "type": "point",
+        "distance": {
+          "type": "feet",
+          "amount": 60
+        }
+      },
+      "components": {
+        "v": true,
+        "s": true
+      },
+      "duration": [
+        {
+          "type": "timed",
+          "duration": {
+            "type": "minute",
+            "amount": 1
+          },
+          "concentration": true
+        }
+      ],
+      "entries": [
+        "You call forth a nature spirit to soothe the wounded. The intangible spirit appears in a 5-foot {@rule Cube [Area of Effect]|Cube} you can see within range. The spirit looks like a transparent Beast or Fey (your choice).",
+        "Until the spell ends, whenever you or a creature you can see moves into the spirit's space for the first time on a turn or starts its turn there, you can cause the spirit to restore {@dice 1d6} {@rule Hit Points} to that creature (no action required). The spirit can't heal Constructs or Undead. The spirit can heal a number of times equal to 1 plus your spellcasting ability modifier (minimum of twice). After healing that number of times, the spirit disappears.",
+        "As a {@rule Bonus Action} on your turn, you can move the spirit up to 30 feet to a space you can see."
+      ],
+      "entriesHigherLevel": [
+        {
+          "type": "entries",
+          "name": "Using a Higher-Level Spell Slot",
+          "entries": [
+            "The healing increases by {@dice 1d6} for each spell slot level above 2."
+          ]
+        }
+      ],
+      "miscTags": [
+        "HL",
+        "SGT"
+      ],
+      "areaTags": [
+        "C"
+      ]
+    },
+    {
+      "name": "Immolation",
+      "source": "XGE",
+      "page": 158,
+      "level": 5,
+      "school": "V",
+      "time": [
+        {
+          "number": 1,
+          "unit": "action"
+        }
+      ],
+      "range": {
+        "type": "point",
+        "distance": {
+          "type": "feet",
+          "amount": 90
+        }
+      },
+      "components": {
+        "v": true
+      },
+      "duration": [
+        {
+          "type": "timed",
+          "duration": {
+            "type": "minute",
+            "amount": 1
+          },
+          "concentration": true
+        }
+      ],
+      "entries": [
+        "Flames wreathe one creature you can see within range. The target makes a Dexterity saving throw, taking {@damage 8d6} Fire damage on a failed save or half as much damage on a successful one. On a failed save, the target also burns for the duration. The burning target sheds {@rule Bright Light} in a 30-foot radius and {@rule Dim Light} for an additional 30 feet. At the end of each of its turns, the target repeats the save, taking {@damage 4d6} Fire damage on a failed save or ending the spell on a success. These magical flames can't be extinguished by nonmagical means.",
+        "If damage from this spell reduces a target to 0 {@rule Hit Points}, the target is turned to ash.",
+        {
+          "type": "inset",
+          "name": "Caius' Notes: A Lost Cause",
+          "entries": [
+            "I spent a winter trying to salvage this spellform and came away empty-handed. Far too much Fifth-Circle energy for far too little flame—any sensible mage will leave it on the shelf."
+          ]
+        }
+      ],
+      "damageInflict": [
+        "fire"
+      ],
+      "savingThrow": [
+        "dexterity"
+      ],
+      "miscTags": [
+        "LGT",
+        "SGT"
+      ],
+      "areaTags": [
+        "ST"
+      ]
+    },
+    {
+      "name": "Intellect Fortress",
+      "source": "TCE",
+      "page": 107,
+      "level": 3,
+      "school": "A",
+      "time": [
+        {
+          "number": 1,
+          "unit": "action"
+        }
+      ],
+      "range": {
+        "type": "point",
+        "distance": {
+          "type": "feet",
+          "amount": 30
+        }
+      },
+      "components": {
+        "v": true
+      },
+      "duration": [
+        {
+          "type": "timed",
+          "duration": {
+            "type": "hour",
+            "amount": 1
+          },
+          "concentration": true
+        }
+      ],
+      "entries": [
+        "For the duration, you or one willing creature you can see within range has {@rule Resistance} to Psychic damage, as well as {@rule Advantage} on Intelligence, Wisdom, and Charisma saving throws."
+      ],
+      "entriesHigherLevel": [
+        {
+          "type": "entries",
+          "name": "Using a Higher-Level Spell Slot",
+          "entries": [
+            "You can target one additional creature for each spell slot level above 3."
+          ]
+        }
+      ],
+      "damageResist": [
+        "psychic"
+      ],
+      "miscTags": [
+        "SGT"
+      ],
+      "areaTags": [
+        "ST"
+      ]
+    },
+    {
+      "name": "Invisibility to Tech",
+      "source": "BREW",
+      "level": 3,
+      "school": "I",
+      "time": [
+        {
+          "number": 1,
+          "unit": "action"
+        }
+      ],
+      "range": {
+        "type": "point",
+        "distance": {
+          "type": "feet",
+          "amount": 10
+        }
+      },
+      "components": {
+        "v": true,
+        "s": true,
+        "m": "a scrap of black paper"
+      },
+      "duration": [
+        {
+          "type": "timed",
+          "duration": {
+            "type": "hour",
+            "amount": 1
+          }
+        }
+      ],
+      "entries": [
+        "Up to four creatures of your choice within range become undetectable to sensors and cameras for the duration. Anything a target is wearing or carrying is likewise undetectable as long as it is on the target's person. The targets remain visible to normal vision.",
+        {
+          "type": "inset",
+          "name": "Caius' Notes: Illusion Ghosting",
+          "entries": [
+            "A staple among Shizomi's corporate infiltrators and dissidents alike. Rather than bending light for living eyes like standard {@spell Invisibility}, this spellform scrambles the technical optics and recording arrays that watch every street corner there."
+          ]
+        }
+      ],
+      "areaTags": [
+        "MT"
+      ]
+    },
+    {
+      "name": "Maelstrom",
+      "source": "XGE",
+      "page": 160,
+      "level": 5,
+      "school": "V",
+      "time": [
+        {
+          "number": 1,
+          "unit": "action"
+        }
+      ],
+      "range": {
+        "type": "point",
+        "distance": {
+          "type": "feet",
+          "amount": 120
+        }
+      },
+      "components": {
+        "v": true,
+        "s": true,
+        "m": "paper or leaf in the shape of a funnel"
+      },
+      "duration": [
+        {
+          "type": "timed",
+          "duration": {
+            "type": "minute",
+            "amount": 1
+          },
+          "concentration": true
+        }
+      ],
+      "entries": [
+        "A swirling mass of 5-foot-deep water appears in a 30-foot-radius circle centered on a point you can see within range. The point must be on the ground or in a body of water. Until the spell ends, that area is {@rule Difficult Terrain}, and any creature that starts its turn there must succeed on a Strength saving throw or take {@damage 6d6} Bludgeoning damage and be pulled 10 feet toward the center."
+      ],
+      "damageInflict": [
+        "bludgeoning"
+      ],
+      "savingThrow": [
+        "strength"
+      ],
+      "miscTags": [
+        "DFT",
+        "FMV",
+        "SGT"
+      ],
+      "areaTags": [
+        "S"
+      ]
+    },
+    {
+      "name": "Maximilian's Earthen Grasp",
+      "replaced": "Caius' Earthen Ripple",
+      "source": "XGE",
+      "page": 161,
+      "level": 2,
+      "school": "T",
+      "time": [
+        {
+          "number": 1,
+          "unit": "action"
+        }
+      ],
+      "range": {
+        "type": "point",
+        "distance": {
+          "type": "feet",
+          "amount": 30
+        }
+      },
+      "components": {
+        "v": true,
+        "s": true,
+        "m": "a miniature hand sculpted from clay"
+      },
+      "duration": [
+        {
+          "type": "timed",
+          "duration": {
+            "type": "minute",
+            "amount": 1
+          },
+          "concentration": true
+        }
+      ],
+      "entries": [
+        "You choose a 5-foot-square unoccupied space on the ground that you can see within range. A Medium hand made from compacted soil rises there and reaches for one creature you can see within 5 feet of it. The target must succeed on a Strength saving throw or take {@damage 2d6} Bludgeoning damage and have the {@condition Restrained} condition for the duration.",
+        "As a {@action Magic} action, you can cause the hand to crush the {@condition Restrained} target, which makes a Strength saving throw, taking {@damage 2d6} Bludgeoning damage on a failed save or half as much damage on a successful one.",
+        "To break out, the {@condition Restrained} target can take an action to make a Strength check against your spell save DC. On a success, the target escapes and the condition ends on it.",
+        "As a {@action Magic} action, you can cause the hand to reach for a different creature or to move to a different unoccupied space within range. The hand releases a {@condition Restrained} target if you do either."
+      ],
+      "damageInflict": [
+        "bludgeoning"
+      ],
+      "conditionInflict": [
+        "restrained"
+      ],
+      "savingThrow": [
+        "strength"
+      ],
+      "miscTags": [
+        "SGT"
+      ],
+      "areaTags": [
+        "ST"
+      ]
+    },
+    {
+      "name": "Melf's Minute Meteors",
+      "source": "XGE",
+      "page": 161,
+      "level": 3,
+      "school": "V",
+      "time": [
+        {
+          "number": 1,
+          "unit": "action"
+        }
+      ],
+      "range": {
+        "type": "point",
+        "distance": {
+          "type": "self"
+        }
+      },
+      "components": {
+        "v": true,
+        "s": true,
+        "m": "niter, sulfur, and pine tar formed into a bead"
+      },
+      "duration": [
+        {
+          "type": "timed",
+          "duration": {
+            "type": "minute",
+            "amount": 10
+          },
+          "concentration": true
+        }
+      ],
+      "entries": [
+        "You create six tiny meteors in your space. They float in the air and orbit you for the duration. When you cast the spell—and as a {@rule Bonus Action} on each of your later turns—you can expend one or two of the meteors, sending them streaking toward a point or points you choose within 120 feet of you. Once a meteor reaches its destination or impacts against a solid surface, the meteor explodes. Each creature within 5 feet of the point where the meteor explodes makes a Dexterity saving throw, taking {@damage 2d6} Fire damage on a failed save or half as much damage on a successful one.",
+        {
+          "type": "inset",
+          "name": "3rd Ecumenical Spell Council of Capital",
+          "entries": [
+            "No change was made here but a name change was requested. This spell in no way deals with chronomancy - the council has submitted 'Melf's tiny meteors' for consideration"
+          ]
+        }
+      ],
+      "entriesHigherLevel": [
+        {
+          "type": "entries",
+          "name": "Using a Higher-Level Spell Slot",
+          "entries": [
+            "The number of meteors created increases by two for each spell slot level above 3."
+          ]
+        }
+      ],
+      "damageInflict": [
+        "fire"
+      ],
+      "savingThrow": [
+        "dexterity"
+      ],
+      "areaTags": [
+        "S"
+      ]
+    },
+    {
+      "name": "Mold Earth",
+      "source": "XGE",
+      "page": 162,
+      "level": 0,
+      "school": "T",
+      "time": [
+        {
+          "number": 1,
+          "unit": "action"
+        }
+      ],
+      "range": {
+        "type": "point",
+        "distance": {
+          "type": "feet",
+          "amount": 30
+        }
+      },
+      "components": {
+        "s": true
+      },
+      "duration": [
+        {
+          "type": "instant"
+        },
+        {
+          "type": "timed",
+          "duration": {
+            "type": "hour",
+            "amount": 1
+          }
+        }
+      ],
+      "entries": [
+        "You choose a portion of dirt or stone that you can see within range and that fits within a 5-foot {@rule Cube [Area of Effect]|Cube}. You manipulate it in one of the following ways:",
+        {
+          "type": "list",
+          "items": [
+            "If you target an area of loose earth, you can instantaneously excavate it, move it along the ground, and deposit it up to 5 feet away. This movement doesn't involve enough force to cause damage.",
+            "You cause shapes, colors, or both to appear on the dirt or stone, spelling out words, creating images, or shaping patterns. The changes last for 1 hour.",
+            "If the dirt or stone you target is on the ground, you cause it to become {@rule Difficult Terrain}. Alternatively, you can cause the ground to become normal terrain if it is already {@rule Difficult Terrain}. This change lasts for 1 hour."
+          ]
+        },
+        "If you cast this spell multiple times, you can have no more than two of its non-instantaneous effects active at a time, and you can dismiss such an effect as a {@action Magic} action."
+      ],
+      "miscTags": [
+        "DFT",
+        "SGT"
+      ],
+      "areaTags": [
+        "C"
+      ]
+    },
+    {
+      "name": "Pyrotechnics",
+      "source": "XGE",
+      "page": 163,
+      "level": 2,
+      "school": "T",
+      "time": [
+        {
+          "number": 1,
+          "unit": "action"
+        }
+      ],
+      "range": {
+        "type": "point",
+        "distance": {
+          "type": "feet",
+          "amount": 60
+        }
+      },
+      "components": {
+        "v": true,
+        "s": true
+      },
+      "duration": [
+        {
+          "type": "instant"
+        }
+      ],
+      "entries": [
+        "You summon a fiery explosion, creating fireworks, smoke, or heat. You may conjure the explosion at any point within 60 feet, but it has an enhanced effect if you conjure it atop an existing nonmagical flame (extinguishing up to a 5-foot {@rule Cube [Area of Effect]|Cube} of flame). Choose one of the following effects:",
+        {
+          "type": "entries",
+          "name": "Fireworks",
+          "entries": [
+            "You create a dazzling display of colors. Each creature in a 10-foot-radius {@rule Sphere [Area of Effect]|Sphere} must succeed on a Constitution saving throw or have the {@condition Blinded} condition until the end of your next turn. Creatures within 5 feet of the targeted location automatically fail this save. If you target an existing flame, the outer radius is 20 feet."
+          ]
+        },
+        {
+          "type": "entries",
+          "name": "Smoke",
+          "entries": [
+            "You create a 15-foot-radius cloud of thick, oily smoke. It spreads around corners, and its area is {@rule Heavily Obscured}. If you target an existing flame, the radius is 30 feet. The cloud lasts for 1 minute or until dispersed by a strong breeze."
+          ]
+        },
+        {
+          "type": "entries",
+          "name": "Heat",
+          "entries": [
+            "You conjure a blast of intense heat, forcing each creature in a 10-foot-radius {@rule Sphere [Area of Effect]|Sphere} to make a Constitution saving throw. On a failed save, a creature takes {@damage 3d6} Fire damage, or half as much damage on a successful one. If you target an existing flame, the damage increases to {@damage 4d6}."
+          ]
+        },
+        {
+          "type": "inset",
+          "name": "Caius' Notes: Bring Your Own Spark",
+          "entries": [
+            "Requiring an existing torch just to set off a bit of flash-powder was always absurd. This revised form supplies its own ignition, rewards you with a larger burst if you feed it an existing flame, and guarantees a brief flash-blind right at the epicenter."
+          ]
+        }
+      ],
+      "damageInflict": [
+        "fire"
+      ],
+      "conditionInflict": [
+        "blinded"
+      ],
+      "savingThrow": [
+        "constitution"
+      ],
+      "miscTags": [
+        "OBS",
+        "SGT"
+      ],
+      "areaTags": [
+        "S"
+      ]
+    },
+    {
+      "name": "Remote Access",
+      "source": "BREW",
+      "level": 1,
+      "school": "T",
+      "time": [
+        {
+          "number": 1,
+          "unit": "action"
+        }
+      ],
+      "range": {
+        "type": "point",
+        "distance": {
+          "type": "feet",
+          "amount": 120
+        }
+      },
+      "components": {
+        "v": true,
+        "s": true
+      },
+      "duration": [
+        {
+          "type": "timed",
+          "duration": {
+            "type": "minute",
+            "amount": 10
+          }
+        }
+      ],
+      "entries": [
+        "You can use any JadeTech device within range as if it were in your hands. This is not a telekinesis effect. Rather, this spell allows you to simulate a device's mechanical functions magically. You are able to access only functions that a person using the device manually would be able to access. You can use Remote Access with only one device at a time.",
+        {
+          "type": "inset",
+          "name": "Caius' Notes: Shizomi Convenience",
+          "entries": [
+            "Copied this down during a stay in Shizomi after watching a local mage operate half a workshop of JadeTech consoles without ever leaving his armchair. Equally useful for laziness and bypassing locked doors from the wrong side (ahem... allegedly)."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Shape Water",
+      "source": "XGE",
+      "page": 164,
+      "level": 0,
+      "school": "T",
+      "time": [
+        {
+          "number": 1,
+          "unit": "action"
+        }
+      ],
+      "range": {
+        "type": "point",
+        "distance": {
+          "type": "feet",
+          "amount": 30
+        }
+      },
+      "components": {
+        "s": true
+      },
+      "duration": [
+        {
+          "type": "instant"
+        },
+        {
+          "type": "timed",
+          "duration": {
+            "type": "hour",
+            "amount": 1
+          }
+        }
+      ],
+      "entries": [
+        "You choose an area of water that you can see within range and that fits within a 5-foot {@rule Cube [Area of Effect]|Cube}. You manipulate it in one of the following ways:",
+        {
+          "type": "list",
+          "items": [
+            "You instantaneously move or otherwise change the flow of the water as you direct, up to 5 feet in any direction. This movement doesn't have enough force to cause damage.",
+            "You cause the water to form into simple shapes and animate at your direction. This change lasts for 1 hour.",
+            "You change the water's color or opacity. The water must be changed in the same way throughout. This change lasts for 1 hour.",
+            "You freeze the water, provided that there are no creatures in it. The water unfreezes in 1 hour."
+          ]
+        },
+        "If you cast this spell multiple times, you can have no more than two of its non-instantaneous effects active at a time, and you can dismiss such an effect as a {@action Magic} action."
+      ],
+      "miscTags": [
+        "SGT"
+      ],
+      "areaTags": [
+        "C"
+      ]
+    },
+    {
+      "name": "Skill Empowerment",
+      "source": "XGE",
+      "page": 165,
+      "level": 5,
+      "school": "T",
+      "time": [
+        {
+          "number": 1,
+          "unit": "action"
+        }
+      ],
+      "range": {
+        "type": "point",
+        "distance": {
+          "type": "touch"
+        }
+      },
+      "components": {
+        "v": true,
+        "s": true
+      },
+      "duration": [
+        {
+          "type": "timed",
+          "duration": {
+            "type": "hour",
+            "amount": 1
+          },
+          "concentration": true
+        }
+      ],
+      "entries": [
+        "Your magic deepens a creature's understanding of its own talent. You touch one willing creature and give it {@rule Expertise} in one skill of your choice; until the spell ends, the creature doubles its {@rule Proficiency|Proficiency Bonus} for ability checks it makes that use the chosen skill.",
+        "You must choose a skill in which the target is proficient and that isn't already benefiting from an effect, such as {@rule Expertise}, that doubles its {@rule Proficiency|Proficiency Bonus}."
+      ],
+      "areaTags": [
+        "ST"
+      ]
+    },
+    {
+      "name": "Caius' Blizzard Barrage",
+      "source": "BREW",
+      "page": 165,
+      "level": 2,
+      "school": "V",
+      "time": [
+        {
+          "number": 1,
+          "unit": "action"
+        }
+      ],
+      "range": {
+        "type": "point",
+        "distance": {
+          "type": "feet",
+          "amount": 90
+        }
+      },
+      "components": {
+        "v": true,
+        "s": true,
+        "m": "a piece of ice or a small white rock chip"
+      },
+      "duration": [
+        {
+          "type": "instant"
+        }
+      ],
+      "entries": [
+        "A flurry of magic snowballs erupts from 3 points you choose within range. Each creature in a 5-foot-radius {@rule Sphere [Area of Effect]|Sphere} centered on any of those 3 points makes a Dexterity saving throw, taking {@damage 3d6} Cold damage on a failed save or half as much damage on a successful one. A creature in the area of more than one snowball swarm is affected only once.",
+        {
+          "type": "inset",
+          "name": "Caius' Notes: Snilloc was a Hack",
+          "entries": [
+            "{@i Snilloc's Snowball Swarm} was a spell created by a hack who couldn't even outpace {@spell Shatter}. My version splits the spellform into three smaller clusters gives it an actual niche for targets who refuse to stand politely in one clump."
+          ]
+        }
+      ],
+      "entriesHigherLevel": [
+        {
+          "type": "entries",
+          "name": "Using a Higher-Level Spell Slot",
+          "entries": [
+            "The damage increases by {@damage 1d6} for each spell slot level above 2."
+          ]
+        }
+      ],
+      "damageInflict": [
+        "cold"
+      ],
+      "savingThrow": [
+        "dexterity"
+      ],
+      "areaTags": [
+        "S"
+      ]
+    },
+    {
+      "name": "Storm Sphere",
+      "source": "XGE",
+      "page": 166,
+      "level": 4,
+      "school": "V",
+      "time": [
+        {
+          "number": 1,
+          "unit": "action"
+        }
+      ],
+      "range": {
+        "type": "point",
+        "distance": {
+          "type": "feet",
+          "amount": 150
+        }
+      },
+      "components": {
+        "v": true,
+        "s": true
+      },
+      "duration": [
+        {
+          "type": "timed",
+          "duration": {
+            "type": "minute",
+            "amount": 1
+          },
+          "concentration": true
+        }
+      ],
+      "entries": [
+        "A 20-foot-radius {@rule Sphere [Area of Effect]|Sphere} of whirling air springs into existence, centered on a point you choose within range. The Sphere remains for the duration; at the start of each of your turns, you can move the Sphere up to 10 feet in a direction of your choice.",
+        "Each creature in the Sphere when it appears or that ends its turn there must succeed on a Strength saving throw or take {@damage 4d6} Bludgeoning damage. The Sphere's space is {@rule Difficult Terrain}.",
+        "Until the spell ends, you can take a {@rule Bonus Action} on each of your turns to cause a bolt of lightning to leap from the center of the Sphere toward one creature you choose within 60 feet of the center. Make a ranged spell attack. You have {@rule Advantage} on the attack roll if the target is in the Sphere. On a hit, the target takes {@damage 4d6} Lightning damage.",
+        "Creatures within 30 feet of the Sphere have {@rule Disadvantage} on Wisdom ({@skill Perception}) checks made to listen.",
+        {
+          "type": "inset",
+          "name": "Caius' Notes: Mobile Squall",
+          "entries": [
+            "A storm that sits politely in one spot is barely worthy of the name. Tightening the initial vortex doubles the opening wind-slam and lets the caster drift the sphere slowly across the field, setting it apart from static hazards like {@spell Sickening Radiance}."
+          ]
+        }
+      ],
+      "entriesHigherLevel": [
+        {
+          "type": "entries",
+          "name": "Using a Higher-Level Spell Slot",
+          "entries": [
+            "The damage for each of its effects increases by {@damage 1d6} for each spell slot level above 4."
+          ]
+        }
+      ],
+      "damageInflict": [
+        "bludgeoning",
+        "lightning"
+      ],
+      "savingThrow": [
+        "strength"
+      ],
+      "spellAttack": [
+        "R"
+      ],
+      "miscTags": [
+        "DFT"
+      ],
+      "areaTags": [
+        "S"
+      ]
+    },
+    {
+      "name": "Synchronicity",
+      "source": "BREW",
+      "level": 4,
+      "school": "E",
+      "time": [
+        {
+          "number": 1,
+          "unit": "action"
+        }
+      ],
+      "range": {
+        "type": "point",
+        "distance": {
+          "type": "touch"
+        }
+      },
+      "components": {
+        "v": true,
+        "s": true
+      },
+      "duration": [
+        {
+          "type": "timed",
+          "duration": {
+            "type": "hour",
+            "amount": 1
+          },
+          "concentration": true
+        }
+      ],
+      "entries": [
+        "The creature you touch feels reality subtly shifted in its favor for the duration. The target isn't inconvenienced by mundane setbacks of any sort. Roadblocks are always clear, there's always a waiting transport, and a convenient event is always around the corner. The target can run at full speed through dense crowds, and {@action Opportunity Attack|Opportunity Attacks} provoked by the target's movement have {@rule Disadvantage}.",
+        "Synchronicity grants {@rule Advantage} on Dexterity ({@skill Stealth}) checks, since the target always finds a handy piece of cover available. Additionally, the target has {@rule Advantage} on all ability checks made to drive a vehicle.",
+        "In the event that two or more creatures under the effect of Synchronicity are attempting to avoid being inconvenienced by each other, the creatures make contested Charisma checks each time the effects of the spells would oppose each other.",
+        {
+          "type": "inset",
+          "name": "Caius' Notes: Luck Magic",
+          "entries": [
+            "A very rare example of a largely unexplored branch of Luck Magic. Watching two casters try to out-luck one another through a market square is extremely advisable, but casting the spell too often can lead to mania."
+          ]
+        }
+      ],
+      "areaTags": [
+        "ST"
+      ]
+    },
+    {
+      "name": "Tasha's Mind Whip",
+      "source": "TCE",
+      "page": 115,
+      "level": 2,
+      "school": "E",
+      "time": [
+        {
+          "number": 1,
+          "unit": "action"
+        }
+      ],
+      "range": {
+        "type": "point",
+        "distance": {
+          "type": "feet",
+          "amount": 90
+        }
+      },
+      "components": {
+        "v": true
+      },
+      "duration": [
+        {
+          "type": "timed",
+          "duration": {
+            "type": "round",
+            "amount": 1
+          }
+        }
+      ],
+      "entries": [
+        "You psychically lash out at one creature you can see within range. The target makes an Intelligence saving throw. On a failed save, the target takes {@damage 3d6} Psychic damage, and it can't take a {@rule Reaction} until the end of its next turn. Moreover, on its next turn, it must choose whether it gets a move, an action, or a {@rule Bonus Action}; it gets only one of the three. On a successful save, the target takes half as much damage only."
+      ],
+      "entriesHigherLevel": [
+        {
+          "type": "entries",
+          "name": "Using a Higher-Level Spell Slot",
+          "entries": [
+            "You can target one additional creature for each spell slot level above 2. The creatures must be within 30 feet of each other when you target them."
+          ]
+        }
+      ],
+      "damageInflict": [
+        "psychic"
+      ],
+      "savingThrow": [
+        "intelligence"
+      ],
+      "miscTags": [
+        "SGT"
+      ],
+      "areaTags": [
+        "ST"
+      ]
+    },
+    {
+      "name": "Tidal Wave",
+      "source": "XGE",
+      "page": 168,
+      "level": 3,
+      "school": "C",
+      "time": [
+        {
+          "number": 1,
+          "unit": "action"
+        }
+      ],
+      "range": {
+        "type": "point",
+        "distance": {
+          "type": "feet",
+          "amount": 120
+        }
+      },
+      "components": {
+        "v": true,
+        "s": true,
+        "m": "a drop of water"
+      },
+      "duration": [
+        {
+          "type": "instant"
+        }
+      ],
+      "entries": [
+        "You conjure a wave of water that crashes down on an area within range. The area can be up to 30 feet long, up to 10 feet wide, and up to 10 feet tall. Each creature in that area makes a Dexterity saving throw. On a failed save, a creature takes {@damage 5d8} Bludgeoning damage and has the {@condition Prone} condition. On a successful save, a creature takes half as much damage only. The water then spreads out across the ground in all directions, extinguishing unprotected flames in its area and within 30 feet of it, and then it vanishes.",
+        {
+          "type": "inset",
+          "name": "Caius' Notes: Heavy Surf",
+          "entries": [
+            "Even with a bit more weight behind the wave, it won't out-blast {@spell Fireball} or {@spell Lightning Bolt}—nor does it need to. Knocking a line of foes flat on their backs in an awkward corridor is plenty useful on its own."
+          ]
+        }
+      ],
+      "damageInflict": [
+        "bludgeoning"
+      ],
+      "conditionInflict": [
+        "prone"
+      ],
+      "savingThrow": [
+        "dexterity"
+      ]
+    },
+    {
+      "name": "Warding Wind",
+      "source": "XGE",
+      "page": 170,
+      "level": 2,
+      "school": "V",
+      "time": [
+        {
+          "number": 1,
+          "unit": "action"
+        }
+      ],
+      "range": {
+        "type": "point",
+        "distance": {
+          "type": "self"
+        }
+      },
+      "components": {
+        "v": true
+      },
+      "duration": [
+        {
+          "type": "timed",
+          "duration": {
+            "type": "minute",
+            "amount": 10
+          },
+          "concentration": true
+        }
+      ],
+      "entries": [
+        "A strong wind (20 miles per hour) blows around you in a 10-foot {@rule Emanation [Area of Effect]|Emanation} for the duration.",
+        "The wind has the following effects:",
+        {
+          "type": "list",
+          "items": [
+            "You and other creatures in the Emanation have the {@condition Deafened} condition.",
+            "It extinguishes unprotected flames in its area that are torch-sized or smaller.",
+            "It hedges out vapor, gas, and fog that can be dispersed by strong wind.",
+            "The area is {@rule Difficult Terrain} for creatures other than you.",
+            "Attack rolls of ranged weapon attacks have {@rule Disadvantage} if the attacks pass in or out of the wind."
+          ]
+        }
+      ],
+      "conditionInflict": [
+        "deafened"
+      ],
+      "miscTags": [
+        "DFT"
+      ],
+      "areaTags": [
+        "S"
+      ]
+    },
+    {
+      "name": "Caius' Searing Stream",
+      "source": "BREW",
+      "page": 150,
+      "level": 2,
+      "school": "V",
+      "time": [
+        {
+          "number": 1,
+          "unit": "action"
+        }
+      ],
+      "range": {
+        "type": "point",
+        "distance": {
+          "type": "feet",
+          "amount": 30
+        }
+      },
+      "components": {
+        "v": true,
+        "s": true,
+        "m": "a red dragon's scale"
+      },
+      "duration": [
+        {
+          "type": "instant"
+        }
+      ],
+      "entries": [
+        "A {@rule Line [Area of Effect]|Line} of roaring flame 30 feet long and 5 feet wide emanates from you in a direction you choose. Each creature in the Line makes a Dexterity saving throw, taking {@damage 4d8} Fire damage on a failed save or half as much damage on a successful one.",
+        {
+          "type": "inset",
+          "name": "Caius' Notes: Aganazzar's is a Hack",
+          "entries": [
+            "Aganazzar slapped his name on an underwhelming jet of fire. I was able to increase both area and power without increasing the Spell Circle because of how bad a wizard he was."
+          ]
+        }
+      ],
+      "entriesHigherLevel": [
+        {
+          "type": "entries",
+          "name": "Using a Higher-Level Spell Slot",
+          "entries": [
+            "The damage increases by {@damage 1d8} for each spell slot level above 2."
+          ]
+        }
+      ],
+      "damageInflict": [
+        "fire"
+      ],
+      "savingThrow": [
+        "dexterity"
+      ],
+      "areaTags": [
+        "L"
+      ]
+    },
+    {
+      "name": "Force Push",
+      "source": "BREW",
+      "page": 150,
+      "level": 1,
+      "school": "V",
+      "time": [
+        {
+          "number": 1,
+          "unit": "action"
+        }
+      ],
+      "range": {
+        "type": "point",
+        "distance": {
+          "type": "feet",
+          "amount": 60
+        }
+      },
+      "components": {
+        "s": true
+      },
+      "duration": [
+        {
+          "type": "instant"
+        }
+      ],
+      "entries": [
+        "Choose one object weighing up to 10 pounds within range that isn't being worn or carried. The object flies in a straight line up to 90 feet in a direction you choose before falling to the ground, stopping early if it impacts against a solid surface. If the object would strike a creature, that creature must make a Dexterity saving throw. On a failed save, the object strikes the target and stops moving. When the object strikes something, the object and what it strikes each take {@damage 3d8} Bludgeoning damage.",
+        {
+          "type": "inset",
+          "name": "Caius' Notes: Heavier Payloads",
+          "entries": [
+            "Commonly taught as {@i Catapult} - this spellform can actually push whatever you want. I also improved it to push more weight at higher Circles."
+          ]
+        },
+        {
+          "type": "inset",
+          "name": "3rd Ecumenical Spell Council of Capital",
+          "entries": [
+            "Pushing objects is an application of evocation. Obvious corollaries might be drawn to Thunderwave, where a spellform is altered to not involve concussive force."
+          ]
+        }
+      ],
+      "entriesHigherLevel": [
+        {
+          "type": "entries",
+          "name": "Using a Higher-Level Spell Slot",
+          "entries": [
+            "The maximum weight of objects that you can target increases by 50 pounds, and the damage increases by {@damage 1d8}, for each spell slot level above 1."
+          ]
+        }
+      ],
+      "damageInflict": [
+        "bludgeoning"
+      ],
+      "savingThrow": [
+        "dexterity"
+      ],
+      "miscTags": [
+        "OBJ"
+      ],
+      "areaTags": [
+        "L"
+      ]
+    },
+    {
+      "name": "Lesser Earthquake",
+      "source": "BREW",
+      "page": 155,
+      "level": 1,
+      "school": "V",
+      "time": [
+        {
+          "number": 1,
+          "unit": "action"
+        }
+      ],
+      "range": {
+        "type": "point",
+        "distance": {
+          "type": "feet",
+          "amount": 10
+        }
+      },
+      "components": {
+        "v": true,
+        "s": true
+      },
+      "duration": [
+        {
+          "type": "instant"
+        }
+      ],
+      "entries": [
+        "You cause a tremor in the ground within range. Each creature other than you in that area makes a Dexterity saving throw. On a failed save, a creature takes {@damage 2d6} Bludgeoning damage and has the {@condition Prone} condition. On a successful save, a creature takes half as much damage only. If the terrain is dirt or stone, it becomes {@rule Difficult Terrain} for creatures other than you for 1 hour.",
+        {
+          "type": "inset",
+          "name": "Caius' Notes: Steady Footing",
+          "entries": [
+            "An improvement over the older {@i Earth Tremor} spellform. Stronger tremors, reliable shockwaves, and leaving a few places for the caster to step let it rival {@spell Thunderwave} when you need to break free of a crowd."
+          ]
+        }
+      ],
+      "entriesHigherLevel": [
+        {
+          "type": "entries",
+          "name": "Using a Higher-Level Spell Slot",
+          "entries": [
+            "The damage increases by {@damage 1d6} for each spell slot level above 1, and the radius increases by 5 feet for every two spell slot levels above 1."
+          ]
+        }
+      ],
+      "damageInflict": [
+        "bludgeoning"
+      ],
+      "conditionInflict": [
+        "prone"
+      ],
+      "savingThrow": [
+        "dexterity"
+      ],
+      "miscTags": [
+        "DFT"
+      ],
+      "areaTags": [
+        "S"
+      ]
+    },
+    {
+      "name": "Burning Stride",
+      "source": "BREW",
+      "level": 2,
+      "school": "T",
+      "time": [
+        {
+          "number": 1,
+          "unit": "bonus"
+        }
+      ],
+      "range": {
+        "type": "point",
+        "distance": {
+          "type": "self"
+        }
+      },
+      "components": {
+        "v": true,
+        "s": true
+      },
+      "duration": [
+        {
+          "type": "timed",
+          "duration": {
+            "type": "minute",
+            "amount": 1
+          },
+          "concentration": true
+        }
+      ],
+      "entries": [
+        "The billowing flames of a dragon blast from your feet, granting you explosive speed. For the duration, your {@rule Speed} increases by 10 feet and your movement doesn't provoke {@action Opportunity Attack|Opportunity Attacks}.",
+        "When you move within 5 feet of a creature or an object that isn't being worn or carried, it takes {@damage 1d6} Fire damage from your trail of heat. A creature or object can take this damage only once per turn.",
+        {
+          "type": "inset",
+          "name": "Caius' Notes: Skirmisher's Flame",
+          "entries": [
+            "The original Third Circle {@i Ashardalon's Stride} based on the Great Wyrm's wings was developed with the wrong audience in mind. Compressing the spellform down to the Second Circle lets <s>stupid</s> brave frontliners cast it instead of risking a valuable caster."
+          ]
+        }
+      ],
+      "entriesHigherLevel": [
+        {
+          "type": "entries",
+          "name": "Using a Higher-Level Spell Slot",
+          "entries": [
+            "Your Speed increases by an additional 5 feet and the Fire damage increases by {@damage 1d6} for each spell slot level above 2."
+          ]
+        }
+      ],
+      "damageInflict": [
+        "fire"
+      ]
+    },
+    {
+      "name": "Ethereal Stutter",
+      "source": "BREW",
+      "level": 3,
+      "school": "C",
+      "time": [
+        {
+          "number": 1,
+          "unit": "action"
+        }
+      ],
+      "range": {
+        "type": "point",
+        "distance": {
+          "type": "self"
+        }
+      },
+      "components": {
+        "v": true,
+        "s": true
+      },
+      "duration": [
+        {
+          "type": "timed",
+          "duration": {
+            "type": "minute",
+            "amount": 1
+          }
+        }
+      ],
+      "entries": [
+        "You thin the fabric of the Ethereal Plane, allowing yourself to slide seamlessly over the boundary. At the end of the turn you cast this spell and then at the end of every other turn until the spell ends, you slip into the Ethereal Plane, returning at the start of your next turn to an unoccupied space of your choice within 10 feet of the space you vanished from. If that space is occupied, you appear in the nearest unoccupied space.",
+        "While on the Ethereal Plane, you can't be perceived except by creatures capable of seeing into the Ethereal Plane. You can see and hear your plane of origin out to a range of 60 feet, but you can't interact with anything or affect any creatures there. When the spell ends, you reappear on your plane of origin. You can't cast this spell while already on the Ethereal Plane.",
+        {
+          "type": "inset",
+          "name": "Caius' Notes: Predictable Phase",
+          "entries": [
+            "Traditional {@i Blink} relies on a coin-flip to decide whether you actually leave the Plane Material. Unacceptable (and suicidal) in a real fight. Stabilizing the cadence trades blind luck for something useable."
+          ]
+        },
+        {
+          "type": "inset",
+          "name": "3rd Ecumenical Spell Council of Capital",
+          "entries": [
+            "Planar travel and short range teleportation are both in the realm of conjuration."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Stalagmite",
+      "source": "BREW",
+      "level": 6,
+      "school": "T",
+      "time": [
+        {
+          "number": 1,
+          "unit": "action"
+        }
+      ],
+      "range": {
+        "type": "point",
+        "distance": {
+          "type": "feet",
+          "amount": 120
+        }
+      },
+      "components": {
+        "v": true,
+        "s": true
+      },
+      "duration": [
+        {
+          "type": "instant"
+        }
+      ],
+      "entries": [
+        "You haul up to six spires of rock out of the ground, erupting at locations you can see within range. Each spire occupies a 5-foot space, is up to 30 feet tall, and has {@rule Armor Class|AC} 10 and 20 {@rule Hit Points}.",
+        "If a spire is created under a creature, you can choose pillar or spike.",
+        "If you choose pillar, that creature must succeed on a Dexterity saving throw or be lifted by the pillar. A creature can choose to fail the save.",
+        "If you choose spike, that creature makes a Dexterity saving throw. On a failed save, it takes {@damage 5d10} Piercing damage and is impaled if it is Medium or smaller, gaining the {@condition Restrained} condition at the top of the spike. Large creatures can be {@condition Restrained} if targeted with two or more spikes, Huge creatures with four or more, and Gargantuan creatures with six or more. On a successful save, a target takes half as much damage only. A creature can be damaged by the spell only once.",
+        "An impaled target can take an action to make a Strength ({@skill Athletics}) or Dexterity ({@skill Acrobatics}) check against your spell save DC to free itself. On a success, it is no longer {@condition Restrained} and falls. Targets are also freed if their spike is destroyed.",
+        "If a creature is slammed into a ceiling or other obstacle when it gets impaled, it takes an additional {@damage 2d10} Bludgeoning damage, and checks to free itself are made with {@rule Disadvantage}. The spikes crumble back into the earth after 1 hour.",
+        {
+          "type": "inset",
+          "name": "Caius' Notes: No Ceiling Required",
+          "entries": [
+            "The older {@i Bones of the Earth} spellform was embarrassingly dependent on fighting inside a low cave. Sharpening the spires into proper spikes and allowing multiple spikes to pin down massive beasts makes it worthy of the Sixth Circle."
+          ]
+        }
+      ],
+      "entriesHigherLevel": [
+        {
+          "type": "entries",
+          "name": "Using a Higher-Level Spell Slot",
+          "entries": [
+            "You can create two additional spires for each spell slot level above 6."
+          ]
+        }
+      ],
+      "damageInflict": [
+        "piercing",
+        "bludgeoning"
+      ],
+      "conditionInflict": [
+        "restrained"
+      ],
+      "savingThrow": [
+        "dexterity"
+      ],
+      "miscTags": [
+        "SGT"
+      ],
+      "areaTags": [
+        "MT"
+      ]
+    },
+    {
+      "name": "Power Word: Nap",
+      "source": "BREW",
+      "level": 3,
+      "school": "E",
+      "time": [
+        {
+          "number": 1,
+          "unit": "action"
+        }
+      ],
+      "range": {
+        "type": "point",
+        "distance": {
+          "type": "feet",
+          "amount": 30
+        }
+      },
+      "components": {
+        "s": true,
+        "m": "a pinch of sand"
+      },
+      "duration": [
+        {
+          "type": "special"
+        }
+      ],
+      "entries": [
+        "You command up to three willing {@condition Prone} creatures of your choice that you can see within range to sleep. The spell ends for a target if it wakes up, such as through taking damage or being shaken awake as an action. If a target remains {@condition Unconscious} for the full duration, that target gains the benefit of a {@rule Short Rest}, and it can't be affected by this spell again until it finishes a {@rule Long Rest}. The spell's duration is one-fifth the time normally required for a {@rule Short Rest} (e.g., 12 minutes for a 1-hour rest).",
+        {
+          "type": "inset",
+          "name": "Caius' Notes: Relative Rest",
+          "entries": [
+            "A small temporal adjustment to the classic {@i Catnap} spellform so that it compresses recovery proportionally across the Planescape, regardless of how long inhabitants normally need to catch their breath."
+          ]
+        }
+      ],
+      "entriesHigherLevel": [
+        {
+          "type": "entries",
+          "name": "Using a Higher-Level Spell Slot",
+          "entries": [
+            "You can target one additional willing creature for each spell slot level above 3."
+          ]
+        }
+      ],
+      "conditionInflict": [
+        "unconscious"
+      ],
+      "miscTags": [
+        "SGT"
+      ],
+      "areaTags": [
+        "MT"
+      ]
+    },
+    {
+      "name": "Prismatic Bolt",
+      "source": "BREW",
+      "level": 1,
+      "school": "V",
+      "time": [
+        {
+          "number": 1,
+          "unit": "action"
+        }
+      ],
+      "range": {
+        "type": "point",
+        "distance": {
+          "type": "feet",
+          "amount": 120
+        }
+      },
+      "components": {
+        "v": true,
+        "s": true
+      },
+      "duration": [
+        {
+          "type": "instant"
+        }
+      ],
+      "entries": [
+        "You hurl an undulating, warbling mass of chaotic energy at one creature in range. Make a ranged spell attack against the target. On a hit, the target takes {@damage 1d8} damage. The number rolled on the die determines the damage type, additional damage, and additional effects. If you roll more than 1d8 (for instance, by a {@rule Critical Hit} or casting at a higher level), you may select which d8 determines the result.",
+        {
+          "type": "table",
+          "caption": "Prismatic Bolt",
+          "colLabels": [
+            "{@dice d8}",
+            "Damage Type",
+            "Effect"
+          ],
+          "colStyles": [
+            "col-2 text-center",
+            "col-2 text-center",
+            "col-8"
+          ],
+          "rows": [
+            [
+              "1",
+              "Acid",
+              "The target takes {@damage 2d4} Acid damage, and {@damage 2d4} Acid damage at the end of its next turn."
+            ],
+            [
+              "2",
+              "Cold",
+              "The target takes {@damage 2d8} Cold damage and has its {@rule Speed} reduced by half until the end of its next turn."
+            ],
+            [
+              "3",
+              "Fire",
+              "The target takes {@damage 3d6} Fire damage."
+            ],
+            [
+              "4",
+              "Force",
+              "The target takes {@damage 3d4} Force damage and has the {@condition Prone} condition if it is Large or smaller."
+            ],
+            [
+              "5",
+              "Lightning",
+              "The target takes {@damage 1d12} Lightning damage and can't take {@rule Reaction|Reactions} until the start of its next turn."
+            ],
+            [
+              "6",
+              "Poison",
+              "The target takes {@damage 1d12} Poison damage and has the {@condition Poisoned} condition until the end of its next turn."
+            ],
+            [
+              "7",
+              "Psychic",
+              "The target takes {@damage 2d8} Psychic damage and has the {@condition Charmed} condition from you until the end of its next turn."
+            ],
+            [
+              "8",
+              "Thunder",
+              "The target takes {@damage 2d8} Thunder damage and has the {@condition Deafened} condition until the end of its next turn."
+            ]
+          ]
+        },
+        {
+          "type": "inset",
+          "name": "Caius' Notes: Controlled Chaos",
+          "entries": [
+            "It was positively silly that the signature sorcerous bolt {@i Chaos Bolt} lagged behind {@spell Chromatic Orb} and refused to twin cleanly. Focusing the <s>inferior mages</s> sorcerers twin the spell, adds elemental riders, and provides a modicum of control at higher Circles."
+          ]
+        }
+      ],
+      "entriesHigherLevel": [
+        {
+          "type": "entries",
+          "name": "Using a Higher-Level Spell Slot",
+          "entries": [
+            "The initial roll increases by {@damage 1d8} for each spell slot level above 1."
+          ]
+        }
+      ],
+      "damageInflict": [
+        "acid",
+        "cold",
+        "fire",
+        "force",
+        "lightning",
+        "poison",
+        "psychic",
+        "thunder"
+      ],
+      "conditionInflict": [
+        "prone",
+        "poisoned",
+        "charmed",
+        "deafened"
+      ],
+      "spellAttack": [
+        "R"
+      ],
+      "areaTags": [
+        "ST"
+      ]
+    },
+    {
+      "name": "Bewilder",
+      "source": "BREW",
+      "level": 4,
+      "school": "E",
+      "time": [
+        {
+          "number": 1,
+          "unit": "action"
+        }
+      ],
+      "range": {
+        "type": "point",
+        "distance": {
+          "type": "feet",
+          "amount": 90
+        }
+      },
+      "components": {
+        "v": true,
+        "s": true,
+        "m": "three nut shells"
+      },
+      "duration": [
+        {
+          "type": "timed",
+          "duration": {
+            "type": "minute",
+            "amount": 1
+          },
+          "concentration": true
+        }
+      ],
+      "entries": [
+        "This spell assaults and twists creatures' minds, spawning delusions and provoking uncontrolled action. Each creature in a 20-foot-radius {@rule Sphere [Area of Effect]|Sphere} centered on a point you choose within range must succeed on a Wisdom saving throw when you cast this spell or be affected by it.",
+        "An affected target can't take {@rule Reaction|Reactions}. At the start of each of its turns, it spends half its movement to travel in a random ({@dice d8}) direction. It then must roll a {@dice d4} to determine its actions, with any conditions lasting until the start of its next turn.",
+        {
+          "type": "table",
+          "caption": "Confusion Behavior",
+          "colLabels": [
+            "{@dice d4}",
+            "Behavior"
+          ],
+          "colStyles": [
+            "col-1 text-center",
+            "col-11"
+          ],
+          "rows": [
+            [
+              "1",
+              "The creature has the {@condition Stunned} condition."
+            ],
+            [
+              "2",
+              "The creature treats every other creature as its enemy and fights them with its typical tactics."
+            ],
+            [
+              "3",
+              "The creature has the {@condition Frightened} condition toward every other creature it can see, then takes its turn as normal."
+            ],
+            [
+              "4",
+              "The creature drops any weapons or items it is holding and takes no actions."
+            ]
+          ]
+        },
+        "At the end of each of its turns, an affected target can repeat the saving throw, ending the effect on itself on a success. A creature can also repeat the saving throw anytime it takes damage.",
+        {
+          "type": "inset",
+          "name": "Caius' Notes: Focused Delirium",
+          "entries": [
+            "The standard {@spell Confusion} spellform was far too cramped and had an irritating habit of leaving targets completely coherent. Widening the sphere and paring the delirium down to four decisive outcomes makes the enchantment far more reliable."
+          ]
+        }
+      ],
+      "entriesHigherLevel": [
+        {
+          "type": "entries",
+          "name": "Using a Higher-Level Spell Slot",
+          "entries": [
+            "The radius of the Sphere increases by 5 feet for each spell slot level above 4."
+          ]
+        }
+      ],
+      "conditionInflict": [
+        "stunned",
+        "frightened"
+      ],
+      "savingThrow": [
+        "wisdom"
+      ],
+      "areaTags": [
+        "S"
+      ]
+    },
+    {
+      "name": "Brilliance",
+      "source": "BREW",
+      "level": 2,
+      "school": "V",
+      "time": [
+        {
+          "number": 1,
+          "unit": "action"
+        }
+      ],
+      "range": {
+        "type": "point",
+        "distance": {
+          "type": "feet",
+          "amount": 60
+        }
+      },
+      "components": {
+        "v": true,
+        "s": true
+      },
+      "duration": [
+        {
+          "type": "timed",
+          "duration": {
+            "type": "hour",
+            "amount": 1
+          }
+        }
+      ],
+      "entries": [
+        "A 60-foot-radius {@rule Sphere [Area of Effect]|Sphere} of light spreads out from a point you choose within range. The Sphere is {@rule Bright Light} and sheds {@rule Dim Light} for an additional 60 feet. It is not sunlight.",
+        "If you chose a point on an object you are holding or one that isn't being worn or carried, the light shines from the object and moves with it. Completely covering the affected object with an opaque object blocks the light.",
+        "If any of this spell's area overlaps with an area of {@rule Darkness} created by a spell of its own level, or an equivalent magical effect, the light in that area is converted to {@rule Dim Light}.",
+        "Furthermore, if any of this spell's area overlaps with an area of {@rule Darkness} created by a spell of a lower level, or an equivalent magical effect, the spell or effect that created the {@rule Darkness} is dispelled.",
+        {
+          "type": "inset",
+          "name": "Caius' Notes: True Radiance",
+          "entries": [
+            "Calling {@spell Daylight} a Third-Circle spell when it couldn't even produce real sunlight was false advertising of the highest order. I found this version that brings the base version down to Second Circle and creates actual sunlight when upcast at a vampire hunter's output in Pfennig."
+          ]
+        }
+      ],
+      "entriesHigherLevel": [
+        {
+          "type": "entries",
+          "name": "Using a Higher-Level Spell Slot",
+          "entries": [
+            "When you cast this spell using a level 4+ spell slot, the light it creates is sunlight."
+          ]
+        }
+      ],
+      "miscTags": [
+        "LGT"
+      ],
+      "areaTags": [
+        "S"
+      ]
+    },
+    {
+      "name": "Dust Cyclone",
+      "source": "BREW",
+      "level": 2,
+      "school": "C",
+      "time": [
+        {
+          "number": 1,
+          "unit": "action"
+        }
+      ],
+      "range": {
+        "type": "point",
+        "distance": {
+          "type": "feet",
+          "amount": 60
+        }
+      },
+      "components": {
+        "v": true,
+        "s": true,
+        "m": "a pinch of dust"
+      },
+      "duration": [
+        {
+          "type": "timed",
+          "duration": {
+            "type": "minute",
+            "amount": 1
+          },
+          "concentration": true
+        }
+      ],
+      "entries": [
+        "Choose an unoccupied 5-foot {@rule Cube [Area of Effect]|Cube} of air that you can see within range. A small cyclone whips up at the target point with a radius of 5 feet and a height of 30 feet.",
+        "Any creature that ends its turn inside the radius of the cyclone or enters its radius for the first time on a turn makes a Strength saving throw. On a failed save, the creature takes {@damage 1d10} Bludgeoning damage and is pushed 5 feet away from the center of the cyclone. On a successful save, the creature takes half as much damage only.",
+        "As a {@rule Bonus Action}, you can move the cyclone up to 30 feet in any direction. If the cyclone runs into a creature, that creature must make the saving throw against the cyclone's damage and push. You can continue to move the cyclone, but its strength is exhausted until the end of your turn and subsequent creatures are unaffected by it passing through them.",
+        "If the cyclone moves over sand, dust, loose dirt, or small gravel, it sucks up the material and its radius becomes {@rule Heavily Obscured} until the start of your next turn.",
+        {
+          "type": "inset",
+          "name": "Caius' Notes: Dust Devil Revised",
+          "entries": [
+            "A sandwalker in the Shuriman Desert taught me this sharper version of the sluggish {@i Dust Devil} spellform. It uses a similar ramming approach to {@spell Flaming Sphere} and kicks up some blinding grit into the bargain."
+          ]
+        },
+        {
+          "type": "inset",
+          "name": "3rd Ecumenical Spell Council of Capital",
+          "entries": [
+            "Like other spells dealing with air currents, this spell utilizes evocation force magic."
+          ]
+        }
+      ],
+      "entriesHigherLevel": [
+        {
+          "type": "entries",
+          "name": "Using a Higher-Level Spell Slot",
+          "entries": [
+            "The damage increases by {@damage 1d20} for each spell slot level above 2."
+          ]
+        }
+      ],
+      "damageInflict": [
+        "bludgeoning"
+      ],
+      "savingThrow": [
+        "strength"
+      ],
+      "miscTags": [
+        "FMV",
+        "OBS",
+        "SGT"
+      ],
+      "areaTags": [
+        "Y"
+      ]
+    },
+    {
+      "name": "Expose Weakness",
+      "source": "BREW",
+      "level": 4,
+      "school": "T",
+      "time": [
+        {
+          "number": 1,
+          "unit": "bonus"
+        }
+      ],
+      "range": {
+        "type": "point",
+        "distance": {
+          "type": "feet",
+          "amount": 90
+        }
+      },
+      "components": {
+        "v": true,
+        "s": true
+      },
+      "duration": [
+        {
+          "type": "timed",
+          "duration": {
+            "type": "minute",
+            "amount": 1
+          },
+          "concentration": true
+        }
+      ],
+      "entries": [
+        "Select one creature you can see within range and one damage type other than Bludgeoning, Piercing, or Slashing. The target must succeed on a Charisma saving throw or lose any {@rule Resistance} to that damage type for the duration. Twice per turn when the target takes damage of the chosen type, it takes an extra {@damage 2d6} damage of that type.",
+        {
+          "type": "inset",
+          "name": "Caius' Notes: Cracks in the Armor",
+          "entries": [
+            "The older {@i Elemental Bane} spellform pitted itself against directly against monster flesh (which is usually the strongest part of the monster). Targeting Charisma instead opens the spell up to extra damage types and allows a twice as much overflow mana damage during quick spell exchanges."
+          ]
+        }
+      ],
+      "entriesHigherLevel": [
+        {
+          "type": "entries",
+          "name": "Using a Higher-Level Spell Slot",
+          "entries": [
+            "You can target one additional creature for each spell slot level above 4. The creatures must be within 30 feet of each other when you target them."
+          ]
+        }
+      ],
+      "savingThrow": [
+        "charisma"
+      ],
+      "miscTags": [
+        "SGT"
+      ],
+      "areaTags": [
+        "ST"
+      ]
+    },
+    {
+      "name": "Fiery Quiver",
+      "source": "BREW",
+      "level": 2,
+      "school": "V",
+      "time": [
+        {
+          "number": 1,
+          "unit": "action"
+        }
+      ],
+      "range": {
+        "type": "point",
+        "distance": {
+          "type": "touch"
+        }
+      },
+      "components": {
+        "v": true,
+        "s": true
+      },
+      "duration": [
+        {
+          "type": "timed",
+          "duration": {
+            "type": "hour",
+            "amount": 1
+          }
+        }
+      ],
+      "entries": [
+        "You touch a quiver containing arrows or bolts. When a target is hit by a ranged weapon attack using a piece of ammunition drawn from the quiver, the target takes an extra {@damage 1d6} Fire damage. The spell's magic ends on a piece of ammunition when it hits or misses, and the spell ends when twelve pieces of ammunition have been drawn from the quiver or if you cast the spell again on a different quiver.",
+        "A flammable object hit by these arrows ignites if it isn't being worn or carried.",
+        {
+          "type": "inset",
+          "name": "Caius' Notes: Unencumbered Volley",
+          "entries": [
+            "{@i Flame Arrows} is yet another spell designed by an ivory tower wizard with no regard for its users. An elvish Arcane Archer provided me this version that is Second Circle, doesn't require Concentration, and products actual fire instead of just extreme heat so that nearby objects might ignite."
+          ]
+        },
+        {
+          "type": "inset",
+          "name": "3rd Ecumenical Spell Council of Capital",
+          "entries": [
+            "So clearly an evocation effect. What did scholars even think was being transmuted here?"
+          ]
+        }
+      ],
+      "entriesHigherLevel": [
+        {
+          "type": "entries",
+          "name": "Using a Higher-Level Spell Slot",
+          "entries": [
+            "The number of pieces of ammunition you can affect increases by two for each spell slot level above 2."
+          ]
+        }
+      ],
+      "damageInflict": [
+        "fire"
+      ]
+    },
+    {
+      "name": "Injunction",
+      "source": "BREW",
+      "level": 5,
+      "school": "E",
+      "time": [
+        {
+          "number": 1,
+          "unit": "minute"
+        }
+      ],
+      "range": {
+        "type": "point",
+        "distance": {
+          "type": "feet",
+          "amount": 60
+        }
+      },
+      "components": {
+        "v": true
+      },
+      "duration": [
+        {
+          "type": "timed",
+          "duration": {
+            "type": "day",
+            "amount": 30
+          }
+        }
+      ],
+      "entries": [
+        "You magically bind a creature that can understand you within range to either complete or abstain from some action or activity. It must succeed on a Wisdom saving throw or have the {@condition Charmed} condition from you for the duration. Once per turn while the creature is {@condition Charmed} in this way, the target's current and maximum {@rule Hit Points} are reduced by {@damage 5d10} if its behavior contradicts your instructions. This reduction lasts until the spell ends.",
+        "For each day spent in compliance with the spell, the target regains up to 5 maximum {@rule Hit Points}.",
+        "You can issue any command you choose, though the spell ends if you issue a suicidal command. The creature's death does not end the spell.",
+        "As a {@action Magic} action, you can end the spell early. A {@spell Wish} or {@spell Remove Curse} cast at the spell's level also ends the spell. {@spell Greater Restoration} restores the target's Hit Point maximum but does not end the spell.",
+        {
+          "type": "inset",
+          "name": "Caius' Notes: Binding Terms",
+          "entries": [
+            "A version of the spell {@spell Geas} rooted in Infernal contract law instead of the vagueries of Faerie. Draining maximum vitality on every breach ensures even the hardiest target respects the terms."
+          ]
+        }
+      ],
+      "entriesHigherLevel": [
+        {
+          "type": "entries",
+          "name": "Using a Higher-Level Spell Slot",
+          "entries": [
+            "If you use a level 7 or 8 spell slot, the duration is 1 year and 1 day. If you use a level 9 spell slot, the spell lasts until it is ended by one of the spells mentioned above."
+          ]
+        }
+      ],
+      "conditionInflict": [
+        "charmed"
+      ],
+      "savingThrow": [
+        "wisdom"
+      ],
+      "areaTags": [
+        "ST"
+      ]
+    },
+    {
+      "name": "Sickening Radiance",
+      "source": "XGE",
+      "page": 164,
+      "level": 4,
+      "school": "V",
+      "time": [
+        {
+          "number": 1,
+          "unit": "action"
+        }
+      ],
+      "range": {
+        "type": "point",
+        "distance": {
+          "type": "feet",
+          "amount": 120
+        }
+      },
+      "components": {
+        "v": true,
+        "s": true
+      },
+      "duration": [
+        {
+          "type": "timed",
+          "duration": {
+            "type": "minute",
+            "amount": 10
+          },
+          "concentration": true
+        }
+      ],
+      "entries": [
+        "Dim, greenish light spreads within a 30-foot-radius {@rule Sphere [Area of Effect]|Sphere} centered on a point you choose within range. The light spreads around corners and lasts for the duration.",
+        "When a creature moves into the Sphere for the first time on a turn or starts its turn there, it makes a Constitution saving throw. Constructs automatically succeed on saving throws against this spell.",
+        "On a failed save, the creature takes {@damage 4d10} Radiant damage, its {@rule Speed} decreases by 5 feet, and it takes a -1 penalty to {@rule D20 Test|D20 Tests} and save DCs. These penalties stack with each failed saving throw. If a creature fails its saving throw five times, it dies.",
+        "Additionally on a failed save, the creature emits {@rule Dim Light} in a 5-foot radius and can't benefit from the {@condition Invisible} condition. Each failed save increases this light's radius by 5 feet.",
+        "All effects caused by this spell (except death) remain until the creature finishes a {@rule Short Rest}.",
+        {
+          "type": "inset",
+          "name": "Caius' Notes: Lingering Fallout",
+          "entries": [
+            "I reverse engineered this spell at the entrace to a very strange ancient facility that was making a nearby village terribly sick. This nasty formulation inflicts a steadily worsening sickness and can blight a site permanently until someone brings a matching {@spell Dispel Magic}."
+          ]
+        }
+      ],
+      "entriesHigherLevel": [
+        {
+          "type": "entries",
+          "name": "Using a Higher-Level Spell Slot",
+          "entries": [
+            "If you use a level 7+ spell slot, the duration becomes {@status Concentration}, up to 8 hours. If you maintain {@status Concentration} for the full 8 hours, the effect within the Sphere becomes permanent until dispelled by {@spell Dispel Magic} cast at an equal or higher level."
+          ]
+        }
+      ],
+      "damageInflict": [
+        "radiant"
+      ],
+      "savingThrow": [
+        "constitution"
+      ],
+      "miscTags": [
+        "LGT"
+      ],
+      "areaTags": [
+        "S"
+      ]
+    },
+    {
+      "name": "Absorb Elements",
+      "source": "XGE",
+      "page": 150,
+      "level": 1,
+      "school": "A",
+      "time": [
+        {
+          "number": 1,
+          "unit": "reaction",
+          "condition": "which you take when you take Acid, Cold, Fire, Lightning, or Thunder damage"
+        }
+      ],
+      "range": {
+        "type": "point",
+        "distance": {
+          "type": "self"
+        }
+      },
+      "components": {
+        "s": true
+      },
+      "duration": [
+        {
+          "type": "timed",
+          "duration": {
+            "type": "round",
+            "amount": 1
+          }
+        }
+      ],
+      "entries": [
+        "The spell captures some of the incoming energy, lessening its effect on you and storing it for your next melee attack. You have {@rule Resistance} to the triggering damage type until the start of your next turn. Also, the first time you hit with a melee attack on your next turn, the target takes an extra {@damage 1d6} damage of the triggering type, and the spell ends."
+      ],
+      "entriesHigherLevel": [
+        {
+          "type": "entries",
+          "name": "Using a Higher-Level Spell Slot",
+          "entries": [
+            "The extra damage increases by {@damage 1d6} for each spell slot level above 1."
+          ]
+        }
+      ],
+      "damageResist": [
+        "acid",
+        "cold",
+        "fire",
+        "lightning",
+        "thunder"
       ]
     }
   ]

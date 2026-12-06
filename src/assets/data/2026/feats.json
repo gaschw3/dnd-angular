@@ -4658,7 +4658,7 @@
                 "type": "entries",
                 "name": "Firearm Proficiency",
                 "entries": [
-                    "You gain proficiency with firearms (see \"{@rule Firearms}\" in the Dungeon Master's Guide)."
+                    "You gain proficiency with firearms."
                 ]
             },
             {
@@ -5060,7 +5060,7 @@
                 "type": "entries",
                 "name": "Master Scribe",
                 "entries": [
-                    "You gain proficiency with {@item Calligrapher's Supplies} (or {@rule Expertise} if you already have proficiency). You craft {@item Spell Scroll|Spell Scrolls} in half the normal time and for 25 percent less gold."
+                    "You gain proficiency with {@item Calligrapher's Supplies} (or {@rule Expertise} if you already have proficiency). You craft {@item Spell Scroll (Leveled)|Spell Scrolls} in half the normal time and for 25 percent less gold."
                 ]
             },
             {
@@ -5965,7 +5965,7 @@
                 "type": "entries",
                 "name": "Replenishing Meal",
                 "entries": [
-                    "As part of a {@rule Short Rest}, you can cook special food if you have ingredients and {@item Cook's Utensils} on hand. You can prepare enough of this food for a number of creatures equal to 4 plus your {@rule Proficiency|Proficiency Bonus}. At the end of the {@rule Short Rest}, any creature who eats the food and spends one or more Hit Dice to regain {@rule Hit Points} regains extra Hit Points equal to {@dice 1d8} plus your {@rule Proficiency Bonus}."
+                    "As part of a {@rule Short Rest}, you can cook special food if you have ingredients and {@item Cook's Utensils} on hand. You can prepare enough of this food for a number of creatures equal to 4 plus your {@rule Proficiency|Proficiency Bonus}. At the end of the {@rule Short Rest}, any creature who eats the food and spends one or more Hit Dice to regain {@rule Hit Points} regains extra Hit Points equal to {@dice 1d8} plus your Proficiency Bonus."
                 ]
             },
             {

@@ -1,0 +1,921 @@
+[
+  {
+    "name": "Arcane Blight",
+    "source": "IDRotF",
+    "page": 233,
+    "type": "disease",
+    "edition": "2014",
+    "entries": [
+      "Any humanoid that spends 12 hours in the necropolis must succeed on a {@dc 15} Constitution saving throw or contract an arcane blight. This magical disease transforms the humanoid into a {@creature nothic}, but only after the victim experiences hallucinations and feelings of isolation and paranoia. Other symptoms include clammy skin, hair loss, and myopia (nearsightedness).",
+      "A player character infected with the arcane blight gains the following flaw: \"I don't trust anyone.\" This flaw, which supersedes any conflicting flaw, is fed by delusions that are difficult for the character to distinguish from reality. Common delusions include the belief that allies are conspiring to steal the victim's riches or otherwise turn against the victim.",
+      "Whenever it finishes a long rest, an infected humanoid must repeat the saving throw. On a successful save, the DC for future saves against the arcane blight drops by {@dice 1d6}. If the saving throw DC drops to 0, the creature overcomes the arcane blight and becomes immune to the effect of further exposure. A creature that fails three of these saving throws transforms into a {@creature nothic} under the DM's control. Only a {@spell wish} spell or divine intervention can undo this transformation.",
+      "A {@spell greater restoration} spell or similar magic ends the infection on the target, removing the flaw and all other symptoms, but this magic doesn't protect the target against further exposure."
+    ]
+  },
+  {
+    "name": "Blinded",
+    "source": "PHB'24",
+    "page": 361,
+    "type": "condition",
+    "edition": "2024",
+    "entries": [
+      "While you have the Blinded condition, you experience the following effects.",
+      {
+        "type": "entries",
+        "name": "Can't See",
+        "entries": [
+          "You can't see and automatically fail any ability check that requires sight."
+        ]
+      },
+      {
+        "type": "entries",
+        "name": "Attacks Affected",
+        "entries": [
+          "{@action Attack} rolls against you have {@rule Advantage}, and your attack rolls have {@rule Disadvantage}."
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Bloodied",
+    "source": "PHB'24",
+    "page": 362,
+    "type": "status",
+    "edition": "2024",
+    "entries": [
+      "A creature is Bloodied while it has half its {@rule Hit Points} or fewer remaining."
+    ]
+  },
+  {
+    "name": "Blue Mist Fever",
+    "source": "ToA",
+    "page": 40,
+    "type": "disease",
+    "edition": "2014",
+    "entries": [
+      "A magical mist creeps through the jungles of Chult. Contact with this thin, blue, odorless mist can infect giants and humanoids with blue mist fever. A {@spell dispel magic} spell destroys the mist in a 20-foot square starting at a point chosen by the caster within the spell's range. An encounter with this mist typically covers {@dice 1d6} such areas (400-2,400 square feet).",
+      "A giant or humanoid that comes into contact with the mist must succeed on a {@dc 13} Constitution saving throw or become infected with blue mist fever. An infected creature begins seeing vivid hallucinations of blue monkeys {@dice 1d6} hours after failing the save, and the hallucinations last until the disease ends on the creature. A creature can repeat the saving throw every 24 hours, ending the effect on itself on a success."
+    ]
+  },
+  {
+    "name": "Bluerot",
+    "source": "GoS",
+    "page": 234,
+    "type": "disease",
+    "edition": "2014",
+    "entries": [
+      "This disease targets humanoids. While afflicted with bluerot, a victim grows grotesque blue boils on their face and back. This disease is carried by undead (including the drowned ones in Tammeraut's Fate), and victims most often acquire it through wounds caused by infected creatures. The disease's boils manifest in {@dice 1d4} hours, causing the victim's Constitution and Charisma scores to decrease by {@dice 1d4} each, to a minimum of 3. This is quickly followed by a fever and tingling in the extremities. An infected creature is vulnerable to radiant damage and gains the ability to breathe underwater.",
+      "At the end of each long rest, an infected creature makes a {@dc 12} Constitution saving throw. On a success, the victim regains 1 point of Constitution and 1 point of Charisma lost to the disease. If the infected creature regains all the points lost to the disease, it is cured. Other effects that raise the victim's ability scores do not cure the disease. On a failed saving throw, the victim takes 18 ({@damage 4d8}) necrotic damage as the boils burst and spread. A creature reduced to 0 hit points by this damage cannot regain hit points until the disease is cured, though it can be stabilized as normal."
+    ]
+  },
+  {
+    "name": "Cackle Fever",
+    "source": "DMG'24",
+    "page": 61,
+    "type": "disease",
+    "subtype": "Magical Contagion",
+    "edition": "2024",
+    "entries": [
+      "Cheaply made potions and elixirs are sometimes tainted by Cackle Fever, which affects Humanoids only (gnomes are strangely immune). A creature suffers the following effects {@dice 1d4} days after infection:",
+      {
+        "type": "list",
+        "style": "list-hang-notitle",
+        "items": [
+          {
+            "type": "item",
+            "name": "Fever",
+            "entry": "The creature gains 1 {@condition Exhaustion} level, which lasts until the contagion ends on the creature."
+          },
+          {
+            "type": "item",
+            "name": "Uncontrollable Laughter",
+            "entry": "While the creature has the {@condition Exhaustion} condition, the creature makes a {@dc 13} Constitution saving throw each time it takes damage other than Psychic damage. On a failed save, the creature takes 5 ({@damage 1d10}) Psychic damage and has the {@condition Incapacitated} condition as it laughs uncontrollably. At the end of each of its turns, the creature repeats the save, ending the effect on itself on a success. After 1 minute, it succeeds automatically."
+          }
+        ]
+      },
+      {
+        "type": "entries",
+        "name": "Fighting the Contagion",
+        "entries": [
+          "At the end of each Long Rest, an infected creature makes a {@dc 13} Constitution saving throw. After the creature succeeds on three of these saves, the contagion ends on it, and the creature is immune to Cackle Fever for 1 year."
+        ]
+      },
+      {
+        "type": "entries",
+        "name": "Spreading the Contagion",
+        "entries": [
+          "Any Humanoid (other than a gnome) that starts its turn within a 10-foot {@rule Emanation [Area of Effect]|Emanation} originating from a creature infected with Cackle Fever must succeed on a {@dc 10} Constitution saving throw or also become infected with the contagion. On a successful save, the Humanoid can't catch the contagion from that particular infected creature for the next 24 hours."
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Charmed",
+    "source": "PHB'24",
+    "page": 361,
+    "type": "condition",
+    "edition": "2024",
+    "entries": [
+      "While you have the Charmed condition, you experience the following effects.",
+      {
+        "type": "entries",
+        "name": "Can't Harm the Charmer",
+        "entries": [
+          "You can't attack the charmer or target the charmer with damaging abilities or {@rule Magical Effect|magical effects}."
+        ]
+      },
+      {
+        "type": "entries",
+        "name": "Social Advantage",
+        "entries": [
+          "The charmer has {@rule Advantage} on any ability check to interact with you socially."
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Concentration",
+    "source": "PHB'24",
+    "page": 363,
+    "type": "status",
+    "edition": "2024",
+    "entries": [
+      "Some spells and other effects require Concentration to remain active, as specified in their descriptions. If the effect's creator loses Concentration, the effect ends. If the effect has a maximum duration, the effect's description specifies how long the creator can concentrate on it: up to 1 minute, 1 hour, or some other duration. The creator can end Concentration at any time (no action required). The following factors break Concentration.",
+      {
+        "type": "entries",
+        "name": "Another Concentration Effect",
+        "entries": [
+          "You lose Concentration on an effect the moment you start casting a spell that requires Concentration or activate another effect that requires Concentration."
+        ]
+      },
+      {
+        "type": "entries",
+        "name": "Damage",
+        "entries": [
+          "If you take damage, you must succeed on a Constitution {@rule Saving Throw|saving throw} to maintain Concentration. The DC equals 10 or half the damage taken (round down), whichever number is higher, up to a maximum DC of 30."
+        ]
+      },
+      {
+        "type": "entries",
+        "name": "Incapacitated or Dead",
+        "entries": [
+          "Your Concentration ends if you have the {@condition Incapacitated} condition or you die."
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Dazed",
+    "source": "BREW",
+    "type": "condition",
+    "entries": [
+      {
+        "type": "list",
+        "items": [
+          "A dazed creature can only do one of the following things on their turn: move, use an action, or use a bonus action. If a creature becomes dazed during their turn, their turn ends."
+        ]
+      },
+      {
+        "name": "Extra Actions while Dazed.",
+        "type": "section",
+        "entries": [
+          "When a dazed creature is affected by a spell or effect that gives them an extra action on their turn (like the {@spell haste} spell or the fighter's Action Surge feature), they can still take this extra action, in addition to the movement, action, or bonus action allowed by the dazed condition."
+        ]
+      },
+      {
+        "name": "Immunity to the Dazed Condition.",
+        "type": "section",
+        "entries": [
+          "A creature that is immune to the {@condition paralyzed} or {@condition stunned} condition also has immunity to the dazed condition."
+        ]
+      },
+      {
+        "name": "Ending the Dazed Condition.",
+        "type": "section",
+        "entries": [
+          "Any effect that ends the {@condition Paralyzed} or {@condition Stunned} condition can also end the Dazed condition."
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Deafened",
+    "source": "PHB'24",
+    "page": 365,
+    "type": "condition",
+    "edition": "2024",
+    "entries": [
+      "While you have the Deafened condition, you experience the following effect.",
+      {
+        "type": "entries",
+        "name": "Can't Hear",
+        "entries": [
+          "You can't hear and automatically fail any ability check that requires hearing."
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Dominated",
+    "source": "BREW",
+    "type": "condition",
+    "entries": [
+      {
+        "type": "list",
+        "items": [
+          "A creature that is Dominated is {@condition charmed} and must follow the verbal or telepathic commands of the creature Dominating it to the best of its ability. If given no commands, the Dominated creature attempts to protect itself and the creature Dominating it. Any ability that allows a creature to resist or ignore the effects of the {@condition Charmed} condition also applies to the Dominated condition."
+        ]
+      },
+      {
+        "name": "Ending the Dominated Condition.",
+        "type": "section",
+        "entries": [
+          "Any effect that ends the {@condition Charmed} condition can also end the Dominated condition."
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Exhaustion",
+    "source": "PHB'24",
+    "page": 365,
+    "type": "condition",
+    "edition": "2024",
+    "entries": [
+      "While you have the Exhaustion condition, you experience the following effects.",
+      {
+        "type": "entries",
+        "name": "Exhaustion Levels",
+        "entries": [
+          "This condition is cumulative. Each time you receive it, you gain 1 Exhaustion level. You die if your Exhaustion level is 6."
+        ]
+      },
+      {
+        "type": "entries",
+        "name": "D20 Tests Affected",
+        "entries": [
+          "When you make a D20 Test, the roll is reduced by 2 times your Exhaustion level."
+        ]
+      },
+      {
+        "type": "entries",
+        "name": "Speed Reduced",
+        "entries": [
+          "Your {@rule Speed} is reduced by a number of feet equal to 5 times your Exhaustion level."
+        ]
+      },
+      {
+        "type": "entries",
+        "name": "Removing Exhaustion Levels",
+        "entries": [
+          "Finishing a {@rule Long Rest} removes 1 of your Exhaustion levels. When your Exhaustion level reaches 0, the condition ends."
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Filth Fever",
+    "source": "PHB",
+    "change": "change",
+    "changeNote": "Add ongoing effect and possibility of recovery.",
+    "type": "disease",
+    "entries": [
+      "A raging fever sweeps through the creature's body, giving it disadvantage on Strength-based attacks, saving throws and checks. Every 24 hours, the target make a {@dc 15} Constitution saving throw, reducing its hit point maximum by 5 ({@dice 1d10}) until the disease is cured on a failure, or curing the disease on a success. The target dies if the disease reduces its hit point maximum to 0."
+    ]
+  },
+  {
+    "name": "Frightened",
+    "source": "PHB'24",
+    "page": 367,
+    "type": "condition",
+    "edition": "2024",
+    "entries": [
+      "While you have the Frightened condition, you experience the following effects.",
+      {
+        "type": "entries",
+        "name": "Ability Checks and Attacks Affected",
+        "entries": [
+          "You have {@rule Disadvantage} on ability checks and attack rolls while the source of fear is within line of sight."
+        ]
+      },
+      {
+        "type": "entries",
+        "name": "Can't Approach",
+        "entries": [
+          "You can't willingly move closer to the source of fear."
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Grappled",
+    "source": "PHB'24",
+    "page": 367,
+    "type": "condition",
+    "edition": "2024",
+    "entries": [
+      "While you have the Grappled condition, you experience the following effects.",
+      {
+        "type": "entries",
+        "name": "Speed 0",
+        "entries": [
+          "Your {@rule Speed} is 0 and can't increase."
+        ]
+      },
+      {
+        "type": "entries",
+        "name": "Attacks Affected",
+        "entries": [
+          "You have {@rule Disadvantage} on attack rolls against any target other than the grappler."
+        ]
+      },
+      {
+        "type": "entries",
+        "name": "Movable",
+        "entries": [
+          "The grappler can drag or carry you when it moves, but every foot of movement costs it 1 extra foot unless you are Tiny or two or more sizes smaller than it."
+        ]
+      },
+      {
+        "type": "entries",
+        "name": "Ending a Grapple",
+        "entries": [
+          "A Grappled creature can use its action to make a Strength ({@skill Athletics}) or Dexterity ({@skill Acrobatics}) check against the grapple's escape DC, ending the {@rule Condition|condition} on itself on a success. The {@rule Condition|condition} also ends if the grappler has the {@condition Incapacitated} condition or if the distance between the Grappled target and the grappler exceeds the grapple's range. In addition, the grappler can release the target at any time (no action required)."
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Incapacitated",
+    "source": "PHB'24",
+    "page": 369,
+    "type": "condition",
+    "edition": "2024",
+    "entries": [
+      "While you have the Incapacitated condition, you experience the following effects.",
+      {
+        "type": "entries",
+        "name": "Inactive",
+        "entries": [
+          "You can't take any {@rule Action|action}, {@rule Bonus Action}, or {@rule Reaction}."
+        ]
+      },
+      {
+        "type": "entries",
+        "name": "No Concentration",
+        "entries": [
+          "Your {@status Concentration} is broken."
+        ]
+      },
+      {
+        "type": "entries",
+        "name": "Speechless",
+        "entries": [
+          "You can't speak."
+        ]
+      },
+      {
+        "type": "entries",
+        "name": "Surprised",
+        "entries": [
+          "If you're Incapacitated when you roll {@rule Initiative}, you have {@rule Disadvantage} on the roll."
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Invisible",
+    "source": "PHB'24",
+    "page": 370,
+    "type": "condition",
+    "edition": "2024",
+    "entries": [
+      "While you have the Invisible condition, you experience the following effects.",
+      {
+        "type": "entries",
+        "name": "Surprise",
+        "entries": [
+          "If you're Invisible when you roll {@rule Initiative}, you have {@rule Advantage} on the roll."
+        ]
+      },
+      {
+        "type": "entries",
+        "name": "Concealed",
+        "entries": [
+          "You aren't affected by any effect that requires its target to be seen unless the effect's creator can somehow see you. Any equipment you are wearing or carrying is also concealed."
+        ]
+      },
+      {
+        "type": "entries",
+        "name": "Attacks Affected",
+        "entries": [
+          "{@action Attack} rolls against you have {@rule Disadvantage}, and your attack rolls have {@rule Advantage}. If a creature can somehow see you, you don't gain this benefit against that creature."
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Marrowrot",
+    "source": "BREW",
+    "type": "disease",
+    "entries": [
+      "Attacks against a creature afflicted with marrowrot score a critical on an 18-20."
+    ]
+  },
+  {
+    "name": "Paralyzed",
+    "source": "PHB'24",
+    "page": 371,
+    "type": "condition",
+    "edition": "2024",
+    "entries": [
+      "While you have the Paralyzed condition, you experience the following effects.",
+      {
+        "type": "entries",
+        "name": "Incapacitated",
+        "entries": [
+          "You have the {@condition Incapacitated} condition."
+        ]
+      },
+      {
+        "type": "entries",
+        "name": "Speed 0",
+        "entries": [
+          "Your {@rule Speed} is 0 and can't increase."
+        ]
+      },
+      {
+        "type": "entries",
+        "name": "Saving Throws Affected",
+        "entries": [
+          "You automatically fail Strength and Dexterity {@rule Saving Throw|saving throws}."
+        ]
+      },
+      {
+        "type": "entries",
+        "name": "Attacks Affected",
+        "entries": [
+          "{@action Attack} rolls against you have {@rule Advantage}."
+        ]
+      },
+      {
+        "type": "entries",
+        "name": "Automatic Critical Hits",
+        "entries": [
+          "Any attack roll that hits you is a {@rule Critical Hit} if the attacker is within 5 feet of you."
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Petrified",
+    "source": "PHB'24",
+    "page": 372,
+    "type": "condition",
+    "edition": "2024",
+    "entries": [
+      "While you have the Petrified condition, you experience the following effects.",
+      {
+        "type": "entries",
+        "name": "Turned to Inanimate Substance",
+        "entries": [
+          "You are transformed, along with any nonmagical objects you are wearing and carrying, into a solid inanimate substance (usually stone). Your weight increases by a factor of ten, and you cease aging."
+        ]
+      },
+      {
+        "type": "entries",
+        "name": "Incapacitated",
+        "entries": [
+          "You have the {@condition Incapacitated} condition."
+        ]
+      },
+      {
+        "type": "entries",
+        "name": "Speed 0",
+        "entries": [
+          "Your {@rule Speed} is 0 and can't increase."
+        ]
+      },
+      {
+        "type": "entries",
+        "name": "Attacks Affected",
+        "entries": [
+          "{@action Attack} rolls against you have {@rule Advantage}."
+        ]
+      },
+      {
+        "type": "entries",
+        "name": "Saving Throws Affected",
+        "entries": [
+          "You automatically fail Strength and Dexterity {@rule Saving Throw|saving throws}."
+        ]
+      },
+      {
+        "type": "entries",
+        "name": "Resist Damage",
+        "entries": [
+          "You have {@rule Resistance} to all damage."
+        ]
+      },
+      {
+        "type": "entries",
+        "name": "Poison Immunity",
+        "entries": [
+          "You have {@rule Immunity} to the {@condition Poisoned} condition."
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Poisoned",
+    "source": "PHB'24",
+    "page": 372,
+    "type": "condition",
+    "edition": "2024",
+    "entries": [
+      "While you have the Poisoned condition, you experience the following effect.",
+      {
+        "type": "entries",
+        "name": "Ability Checks and Attacks Affected",
+        "entries": [
+          "You have {@rule Disadvantage} on attack rolls and ability checks."
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Prone",
+    "source": "PHB'24",
+    "page": 372,
+    "type": "condition",
+    "edition": "2024",
+    "entries": [
+      "While you have the Prone condition, you experience the following effects.",
+      {
+        "type": "entries",
+        "name": "Restricted Movement",
+        "entries": [
+          "Your only movement options are to {@rule Crawling|crawl} or to spend an amount of movement equal to half your {@rule Speed} (round down) to right yourself and thereby end the condition. If your {@rule Speed} is 0, you can't right yourself."
+        ]
+      },
+      {
+        "type": "entries",
+        "name": "Attacks Affected",
+        "entries": [
+          "You have {@rule Disadvantage} on attack rolls. An attack roll against you has {@rule Advantage} if the attacker is within 5 feet of you. Otherwise, that attack roll has {@rule Disadvantage}."
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Possessed",
+    "source": "ConfC",
+    "type": "condition",
+    "entries": [
+      {
+        "type": "list",
+        "items": [
+          "When a creature or object becomes Possessed, the possessing creature (hereafter referred to as a \"spirit\") is removed from play; it can't be affected or harmed by any means unless otherwise stated, and it can't take actions, bonus actions, or reactions."
+        ]
+      },
+      {
+        "name": "Possessing a Creature.",
+        "type": "section",
+        "entries": [
+          "The body of a Possessed creature or object is controlled by the spirit possessing it, and can use any of the abilities normally available to the creature. Unless otherwise stated, the possessing spirit gains no special insight into a Possessed creature's thoughts or memories."
+        ]
+      },
+      {
+        "name": "Ending the Possessed Condition.",
+        "type": "section",
+        "entries": [
+          "In addition to any other means specific to a given spirit, the following means can be used to end the Possessed condition on a creature or object. When a creature or object ceases to be Possessed, the possessing spirit is expelled into the nearest unoccupied space.",
+          {
+            "type": "list",
+            "items": [
+              "The Ceremony spell may be used to perform an exorcism on a Possessed creature or object the spell caster can see within 15 feet. Upon casting, the spirit must succeed on a Charisma saving throw against the spell caster's Save DC or be expelled from the Possessed creature or object.",
+              "The Banishment spell may target a spirit Possessing a creature or object in its range. A spirit that fails a saving throw against it immediately ends any Possession it is imposing, in addition to the spells other effects.",
+              "The Dispel Good and Evil spell expels any spirit Possessing its target.",
+              "Any effect that imposes the {@condition turned|confc|Turned} condition affects possessing spirits as though they were in the space of the creature or object Possessed by them. A spirit that is Turned is immediately expelled from any creature or object it is Possessing."
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Releasing a Possessed Creature or Object.",
+        "type": "section",
+        "entries": [
+          "Unless otherwise stated, a possessing spirit may release a creature or object Possessed by it at any time, with no action required."
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Restrained",
+    "source": "PHB'24",
+    "page": 373,
+    "type": "condition",
+    "edition": "2024",
+    "entries": [
+      "While you have the Restrained condition, you experience the following effects.",
+      {
+        "type": "entries",
+        "name": "Speed 0",
+        "entries": [
+          "Your {@rule Speed} is 0 and can't increase."
+        ]
+      },
+      {
+        "type": "entries",
+        "name": "Attacks Affected",
+        "entries": [
+          "{@action Attack} rolls against you have {@rule Advantage}, and your attack rolls have {@rule Disadvantage}."
+        ]
+      },
+      {
+        "type": "entries",
+        "name": "Saving Throws Affected",
+        "entries": [
+          "You have {@rule Disadvantage} on Dexterity {@rule Saving Throw|saving throws}."
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Sewer Plague",
+    "source": "DMG'24",
+    "page": 61,
+    "type": "disease",
+    "subtype": "Magical Contagion",
+    "edition": "2024",
+    "entries": [
+      "Fouled potions and alchemical waste can give rise to Sewer Plague, which incubates in sewers and refuse heaps and is sometimes transmitted by creatures that dwell in such areas, including otyughs and rats. Any Humanoid that is wounded by a creature that carries the contagion or that comes into contact with contaminated filth or offal must succeed on a {@dc 11} Constitution saving throw or become infected with Sewer Plague. A creature suffers the following effects {@dice 1d4} days after infection:",
+      {
+        "type": "list",
+        "style": "list-hang-notitle",
+        "items": [
+          {
+            "type": "item",
+            "name": "Fatigue",
+            "entry": "The creature gains 1 {@condition Exhaustion} level."
+          },
+          {
+            "type": "item",
+            "name": "Weakness",
+            "entry": "While the creature has any Exhaustion levels, it regains only half the normal number of Hit Points from spending Hit Point Dice."
+          },
+          {
+            "type": "item",
+            "name": "Restlessness",
+            "entry": "While the creature has any Exhaustion levels, finishing a Long Rest neither restores lost Hit Points nor reduces the creature's Exhaustion level."
+          }
+        ]
+      },
+      {
+        "type": "entries",
+        "name": "Fighting the Contagion",
+        "entries": [
+          "Daily at dawn, an infected creature makes a {@dc 11} Constitution saving throw. On a failed save, the creature gains 1 {@condition Exhaustion} level as its fatigue worsens. On a successful save, the creature's Exhaustion level decreases by 1. If the creature's Exhaustion level is reduced to 0, the contagion ends on the creature."
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Shaking Plague",
+    "source": "FRAiF",
+    "page": 70,
+    "type": "disease",
+    "subtype": "Magical Contagion",
+    "edition": "2024",
+    "entries": [
+      "Magical experiments gone awry gave rise to Shaking Plague, which affects Humanoids. A creature suffers the following effects {@dice 1d4} days after infection:",
+      {
+        "type": "list",
+        "style": "list-hang-notitle",
+        "items": [
+          {
+            "type": "item",
+            "name": "Fatigue",
+            "entry": "The creature gains 1 {@condition Exhaustion} level. While the creature has any {@condition Exhaustion} levels, finishing a {@rule Long Rest} doesn't reduce the creature's {@condition Exhaustion} level."
+          },
+          {
+            "type": "item",
+            "name": "Pus Boils",
+            "entry": "While the creature has any {@condition Exhaustion} levels, its skin is covered in pus-filled boils."
+          },
+          {
+            "type": "item",
+            "name": "Shaking",
+            "entry": "While the creature has any {@condition Exhaustion} levels, magic-dampening tremors afflict it. The creature has {@rule Disadvantage} on Dexterity checks and saving throws, and whenever the creature casts a spell with a Somatic component, it must succeed on a {@dc 11} Constitution saving throw, or the spell dissipates with no effect and the action, {@rule Bonus Action}, or {@rule Reaction} used to cast it is wasted. If that spell was cast with a spell slot, that slot isn't expended."
+          }
+        ]
+      },
+      {
+        "type": "entries",
+        "name": "Fighting the Contagion",
+        "entries": [
+          "Daily at dawn, an infected creature makes a {@dc 11} Constitution saving throw. On a failed save, the creature gains 1 {@condition Exhaustion} level as its fatigue worsens. On a successful save, the creature's {@condition Exhaustion} level decreases by 1. If the creature's {@condition Exhaustion} level is reduced to 0, the contagion ends on the creature."
+        ]
+      },
+      {
+        "type": "entries",
+        "name": "Spreading the Contagion",
+        "entries": [
+          "Any Humanoid that makes skin contact with a creature infected with Shaking Plague must succeed on a {@dc 11} Constitution saving throw or also become infected with the contagion. On a successful save, the Humanoid can't catch the contagion from that particular infected creature for the next 24 hours."
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Shivering Sickness",
+    "source": "ToA",
+    "page": 40,
+    "type": "disease",
+    "edition": "2014",
+    "entries": [
+      "Insects native to the jungles and marshes of Chult carry this disease, shivering sickness. The easiest protection against it is a coating of insect-repelling salve on all exposed skin (for the cost of insect repellent, see Buying a Special Item).",
+      "A giant or humanoid that takes damage from {@creature Swarm of Insects|insect swarms} or from {@creature giant centipede|giant centipedes}, {@creature giant scorpion|giant scorpions}, or {@creature giant wasp|giant wasps} is exposed to the disease at the end of the encounter. Those who haven't applied insect repellent since their previous long rest are exposed to the disease when they finish a long rest.",
+      "A giant or humanoid exposed to the disease must succeed on a {@dc 11} Constitution saving throw or become infected. A creature with natural armor has advantage on the saving throw. It takes {@dice 2d6} hours for symptoms to manifest in an infected creature. Symptoms include blurred vision, disorientation, and a sudden drop in body temperature that causes uncontrollable shivering and chattering of the teeth.",
+      "Once symptoms begin, the infected creature regains only half the normal number of hit points from spending Hit Dice and no hit points from a long rest. The infected creature also has disadvantage on ability checks and attack rolls. At the end of a long rest, an infected creature repeats the saving throw, shaking off the disease on a successful save."
+    ]
+  },
+  {
+    "name": "Sight Rot",
+    "source": "DMG'24",
+    "page": 61,
+    "type": "disease",
+    "subtype": "Magical Contagion",
+    "edition": "2024",
+    "entries": [
+      "Any Beast or Humanoid that drinks water tainted by Sight Rot must succeed on a {@dc 15} Constitution saving throw or have the {@condition Blinded} condition until the contagion ends.",
+      {
+        "type": "entries",
+        "name": "Fighting the Contagion",
+        "entries": [
+          "Magic such as a {@spell Heal} or {@spell Lesser Restoration} spell ends the contagion immediately. A character who is proficient with an {@item Herbalism Kit} can use it to create one dose of nonmagical ointment, which takes 1 hour. When applied to the eyes of a creature suffering from Sight Rot, the ointment suppresses the contagion on that creature for 24 hours. If the contagion is suppressed in this way for a total of 72 hours (requiring three doses and applications of the ointment), the contagion ends on the creature."
+        ]
+      },
+      {
+        "type": "entries",
+        "name": "Spreading the Contagion",
+        "entries": [
+          "Any Humanoid that makes skin contact with a creature infected with Sight Rot must succeed on a {@dc 15} Constitution saving throw or also become infected with the contagion. On a successful save, the Humanoid can't catch the contagion from that particular infected creature for the next 24 hours."
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Stunned",
+    "source": "PHB'24",
+    "page": 376,
+    "type": "condition",
+    "edition": "2024",
+    "entries": [
+      "While you have the Stunned condition, you experience the following effects.",
+      {
+        "type": "entries",
+        "name": "Incapacitated",
+        "entries": [
+          "You have the {@condition Incapacitated} condition."
+        ]
+      },
+      {
+        "type": "entries",
+        "name": "Saving Throws Affected",
+        "entries": [
+          "You automatically fail Strength and Dexterity {@rule Saving Throw|saving throws}."
+        ]
+      },
+      {
+        "type": "entries",
+        "name": "Attacks Affected",
+        "entries": [
+          "{@action Attack} rolls against you have {@rule Advantage}."
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Surprised",
+    "source": "PHB'24",
+    "page": 376,
+    "type": "status",
+    "edition": "2024",
+    "entries": [
+      "If a creature is caught unawares by the start of combat, that creature is surprised, which causes it to have {@rule Disadvantage} on its {@rule Initiative} roll."
+    ]
+  },
+  {
+    "name": "The Rusting",
+    "source": "FRAiF",
+    "page": 165,
+    "type": "disease",
+    "subtype": "Magical Contagion",
+    "edition": "2024",
+    "entries": [
+      "The Rusting manifests as a thin, iron coating that grows over a victim's body. When exposed to moisture, this iron skin corrodes into a rust-colored plaque. As the Rusting covers the victim, the victim eventually transforms into a type of creature known as a Rusted (see chapter 9).",
+      "Any creature that is wounded by a Rusted creature or spends 1 hour in an area where the Rusting has manifested makes a {@dc 10} Constitution saving throw. Constructs and Undead automatically succeed on this save. On a failed save, the creature is afflicted by the Rusting and suffers the following effects:",
+      {
+        "type": "list",
+        "style": "list-hang-notitle",
+        "items": [
+          {
+            "type": "item",
+            "name": "Curse",
+            "entry": "The creature gains 1 {@condition Exhaustion} level and is cursed. While the creature is cursed, finishing a {@rule Long Rest} doesn't reduce the creature's {@condition Exhaustion} level."
+          },
+          {
+            "type": "item",
+            "name": "Plated Joints",
+            "entry": "The creature's {@rule Speed} is reduced by 5 feet."
+          },
+          {
+            "type": "item",
+            "name": "Rusted Fate",
+            "entry": "When a cursed creature's {@condition Exhaustion} level reaches 6, it doesn't die. Instead, the creature transforms into a Rusted version of its former self; its creature type becomes Construct, and it gains {@rule Immunity} to Poison damage and the {@condition Exhaustion}, {@condition Petrified}, and {@condition Poisoned} conditions. The curse then ends for that creature."
+          }
+        ]
+      },
+      {
+        "type": "entries",
+        "name": "Fighting the Contagion",
+        "entries": [
+          "Daily at dawn, an afflicted creature makes a {@dc 10} Constitution saving throw. On a failed save, the creature gains 1 {@condition Exhaustion} level as more iron coats its skin. On a successful save, the creature's {@condition Exhaustion} level decreases by 1. If the creature's {@condition Exhaustion} level is reduced to 0, the contagion ends on the creature.",
+          "Removing the curse immediately ends the contagion for a creature."
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Turned",
+    "source": "BREW",
+    "type": "condition",
+    "entries": [
+      {
+        "type": "list",
+        "items": [
+          "A Turned creature must spend its action and movement on each of its turns trying to move as far away as possible from the creature or effect that turned it, can't willingly move to a space within 30 feet of that creature or effect, and can't take reactions. If there's nowhere to move, the creature can use the {@action Dodge} action."
+        ]
+      },
+      {
+        "name": "Ending the Turned Condition.",
+        "type": "section",
+        "entries": [
+          "A Turned creature that takes any damage has the condition end for it."
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Unconscious",
+    "source": "PHB'24",
+    "page": 376,
+    "type": "condition",
+    "edition": "2024",
+    "entries": [
+      "While you have the Unconscious condition, you experience the following effects.",
+      {
+        "type": "entries",
+        "name": "Inert",
+        "entries": [
+          "You have the {@condition Incapacitated} and {@condition Prone} conditions, and you drop whatever you're holding. When this condition ends, you remain {@condition Prone}."
+        ]
+      },
+      {
+        "type": "entries",
+        "name": "Speed 0",
+        "entries": [
+          "Your {@rule Speed} is 0 and can't increase."
+        ]
+      },
+      {
+        "type": "entries",
+        "name": "Attacks Affected",
+        "entries": [
+          "{@action Attack} rolls against you have {@rule Advantage}."
+        ]
+      },
+      {
+        "type": "entries",
+        "name": "Saving Throws Affected",
+        "entries": [
+          "You automatically fail Strength and Dexterity {@rule Saving Throw|saving throws}."
+        ]
+      },
+      {
+        "type": "entries",
+        "name": "Automatic Critical Hits",
+        "entries": [
+          "Any attack roll that hits you is a {@rule Critical Hit} if the attacker is within 5 feet of you."
+        ]
+      },
+      {
+        "type": "entries",
+        "name": "Unaware",
+        "entries": [
+          "You're unaware of your surroundings."
+        ]
+      }
+    ]
+  }
+]
