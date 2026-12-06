@@ -13,6 +13,7 @@ import { hasKnownFeatureType, normalizeOtherFeature } from 'src/app/models/other
 import { normalizeRule } from 'src/app/models/rule';
 import { Spell } from 'src/app/models/spell';
 import { isRenderedTag, transformLinks } from './helpers/linkmaker';
+import { flattenMapLocations, mapEntryId } from './services/dnd-data.service';
 
 // Every {@tag} link should resolve to a real link
 // Known messed up targets are in 'known-broken-links.json'
@@ -40,8 +41,15 @@ function buildIdIndex(): Record<string, Set<string>> {
     ancestries: ids(readJson('2024/ancestry.json').map(normalizeAncestry)),
     'other-features': ids(readJson('2026/otherFeatures.json').filter(hasKnownFeatureType).map(normalizeOtherFeature)),
     conditions: ids(readJson('2026/conditions.json').map(normalizeCondition)),
-    rules: ids(readJson('2026/rules.json').map(normalizeRule))
+    rules: ids(readJson('2026/rules.json').map(normalizeRule)),
+    map: new Set(mapEntryNames().map(mapEntryId))
   };
+}
+
+// every label and place on the map
+function mapEntryNames(): string[] {
+  const { labels, places } = flattenMapLocations(readJson('brew/mapLocations.json'));
+  return [...labels.map(label => label.name), ...places.map(place => place.name)];
 }
 
 function dataFiles(): string[] {

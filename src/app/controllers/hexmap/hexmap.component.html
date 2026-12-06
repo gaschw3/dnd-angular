@@ -7,25 +7,33 @@
         class="form-control"
         placeholder="Fly to location (city, town, sea, etc.)"
         [ngModel]="searchQuery()"
-        (ngModelChange)="searchQuery.set($event)"
+        (ngModelChange)="onSearchInput($event)"
+        (focus)="searchOpen.set(true)"
+        (keydown)="onSearchKeydown($event)"
         aria-label="Search map locations"
       />
     </div>
     @if (filteredLocations().length > 0) {
-      <div class="map-search-results list-group">
-        @for (loc of filteredLocations(); track loc.name + loc.x + loc.y) {
-          <button type="button" class="list-group-item list-group-item-action py-1 px-2 d-flex justify-content-between align-items-center" (click)="flyToLocation(loc)">
+      <div class="map-search-results list-group" role="listbox">
+        @for (loc of filteredLocations(); track loc.id; let i = $index) {
+          <button
+            type="button"
+            class="list-group-item list-group-item-action py-1 px-2 d-flex justify-content-between align-items-center gap-2"
+            [class.active]="i === activeResultIndex()"
+            (mouseenter)="activeResultIndex.set(i)"
+            (click)="flyToLocation(loc)"
+          >
             <span>{{ loc.name }}</span>
-            <small class="opacity-75">{{ loc.category }}</small>
+            <small class="opacity-75 text-end">{{ loc.category }}{{ loc.region !== loc.name ? ' · ' + loc.region : '' }}</small>
           </button>
         }
       </div>
     }
   </div>
-  <div class="map-frame">
-    <div id="map"></div>
-  </div>
-  @if (alignTarget(); as target) {
-    <app-map-align [target]="target" />
+  <div id="map" #mapEl></div>
+  @defer (when alignTarget()) {
+    @if (alignTarget(); as target) {
+      <app-map-align [target]="target" />
+    }
   }
 </div>

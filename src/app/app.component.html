@@ -1,10 +1,10 @@
-@if (particles() && hasParticles()) {
+@if (particles() && hasParticles() && !fullBleedPage()) {
   <!-- defer big theme css until someone turns it on. -->
   @defer {
     <app-particles [theme]="theme()"></app-particles>
   }
 }
-<div class="theme-container" [class.occultum]="particles()" [class.paint-pages]="paintPages()" [attr.data-house]="theme() === 'royal' ? swornHouse() : null">
+<div class="theme-container" [class.occultum]="particles() && !fullBleedPage()" [class.full-bleed-page]="fullBleedPage()" [class.paint-pages]="paintPages()" [attr.data-house]="theme() === 'royal' ? swornHouse() : null">
   <a class="skip-link" href="#main-content">Skip to main content</a>
   <nav class="navbar sticky-top navbar-expand-lg bg-primary" [class.navbar-light]="lightNavbar()" [class.navbar-dark]="!lightNavbar()">
     <div class="container-fluid">

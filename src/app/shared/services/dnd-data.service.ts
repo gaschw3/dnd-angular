@@ -232,7 +232,42 @@ function groupByClassName<T extends { className?: string }>(entries: T[]): Map<s
 }
 
 // [name, x, y] in world-image pixels
-export type MapCoordEntry = [string, number, number];
+// what a place is, which picks its icon; cities default to 'city', towns to 'town' and Shizomi's places to 'landmark'
+export const MAP_PLACE_TYPES = [
+  'capital',
+  'city',
+  'town',
+  'village',
+  'fort',
+  'manor',
+  'temple',
+  'monastery',
+  'ruins',
+  'dungeon',
+  'camp',
+  'lair',
+  'tower',
+  'dam',
+  'mountain',
+  'forest',
+  'landmark'
+] as const;
+export type MapPlaceType = (typeof MAP_PLACE_TYPES)[number];
+
+// [name, x, y, type?]
+export type MapCoordEntry = [string, number, number, MapPlaceType?];
+
+export type MapPlaceKind = 'city' | 'town' | 'shizomi';
+
+export interface MapPlace {
+  name: string;
+  x: number;
+  y: number;
+  kind: MapPlaceKind;
+  type?: MapPlaceType;
+  // campaign region group from mapLocations.json
+  region: string;
+}
 
 export const MAP_LABEL_KINDS = ['continent', 'country', 'region', 'water', 'mountains', 'forest'] as const;
 export type MapLabelKind = (typeof MAP_LABEL_KINDS)[number];
@@ -245,25 +280,48 @@ export interface MapLabel {
   size: number;
   // one point centers the label there; multiple points make a line or curve for the word to follow
   path: [number, number][];
+  // campaign region group from mapLocations.json (set when flattened)
+  region?: string;
+}
+
+export interface MapLocationsGroup {
+  labels?: MapLabel[];
+  cities?: MapCoordEntry[];
+  towns?: MapCoordEntry[];
+  shizomi?: MapCoordEntry[];
 }
 
 export interface MapLocationsData {
-  labels: MapLabel[];
-  cities: MapCoordEntry[];
-  towns: MapCoordEntry[];
-  shizomi: MapCoordEntry[];
+  labels: (MapLabel & { region: string })[];
+  // ordered by importance (cities, then towns, then shizomi) for decluttering
+  places: MapPlace[];
+}
+
+// a label's or place's id, from its name like the rest of the data (so renaming it renames the id, and the link
+// checker catches anything still pointing at the old one); ids are unique across labels and places
+export function mapEntryId(name: string): string {
+  return slugify(name);
 }
 
 // brew/mapLocations.json groups everything by campaign region for easier editing
-// eso this smashes them back into a flat list to draw
-export type MapLocationsFile = Record<string, Partial<MapLocationsData>>;
+// so this flattens them into lists to draw while keeping each entry's region name
+export type MapLocationsFile = Record<string, MapLocationsGroup>;
+
+const PLACE_BUCKETS: [keyof Pick<MapLocationsGroup, 'cities' | 'towns' | 'shizomi'>, MapPlaceKind][] = [
+  ['cities', 'city'],
+  ['towns', 'town'],
+  ['shizomi', 'shizomi']
+];
 
 export function flattenMapLocations(file: MapLocationsFile): MapLocationsData {
-  const groups = Object.values(file);
-  return {
-    labels: groups.flatMap(group => group.labels ?? []),
-    cities: groups.flatMap(group => group.cities ?? []),
-    towns: groups.flatMap(group => group.towns ?? []),
-    shizomi: groups.flatMap(group => group.shizomi ?? [])
-  };
+  const entries = Object.entries(file);
+  const labels = entries.flatMap(([region, group]) =>
+    (group.labels ?? []).map(label => ({ ...label, region }))
+  );
+  const places = PLACE_BUCKETS.flatMap(([bucket, kind]) =>
+    entries.flatMap(([region, group]) =>
+      (group[bucket] ?? []).map(([name, x, y, type]) => ({ name, x, y, kind, type, region }))
+    )
+  );
+  return { labels, places };
 }

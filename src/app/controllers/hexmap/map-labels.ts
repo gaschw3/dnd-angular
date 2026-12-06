@@ -1,13 +1,14 @@
 import * as L from 'leaflet';
 
-import { MapCoordEntry, MapLabel, MapLabelKind } from 'src/app/shared/services/dnd-data.service';
-import { NATIVE_ZOOM, WORLD_MAX_ZOOM } from './map-config';
+import { MapLabel, MapLabelKind, MapPlace, MapPlaceKind, MapPlaceType } from 'src/app/shared/services/dnd-data.service';
+import { MapRegion, NATIVE_ZOOM, WORLD_MAX_ZOOM, ZOOM_SNAP } from './map-config';
 import { toLatLng, toLatLngBounds } from './map-geo';
+import { PLACE_TYPES, iconSvg } from './place-icons';
 
 // The map has two kinds of labels
 // - painted labels (continents, countries, regions, water, mountains, forests) are SVG, so
 //   they grow and shrink with the map, and can follow a curve
-// - places (cities, towns) are a pin + name
+// - places (cities, towns) are a pin + name; the pin's icon says what kind of place it is
 
 export const LABEL_CATEGORY: Record<MapLabelKind, string> = {
   continent: 'Continent',
@@ -53,23 +54,47 @@ export interface PaintedLabel {
   box?: DOMRect;
 }
 
-export type PlaceKind = 'city' | 'town' | 'shizomi';
+export type PlaceKind = MapPlaceKind;
 
 export interface Place {
   kind: PlaceKind;
   marker: L.Marker;
+  // the pin and name's box relative to the place's point, measured once since it doesn't change with zoom
+  extent?: DOMRect;
 }
 
-// zoom from which each kind of place shows, if there's room
-const PLACE_MIN_ZOOM: Record<PlaceKind, number> = { city: 4.5, town: 6, shizomi: 6.5 };
+// per-tier display and search zoom settings, and default icon when mapLocations.json doesn't say
+export const PLACE_TIERS: Record<
+  PlaceKind,
+  { minZoom: number; searchZoom: number; regionOffset: number; defaultType: MapPlaceType }
+> = {
+  city: { minZoom: 4.5, searchZoom: 5.5, regionOffset: 2.5, defaultType: 'city' },
+  town: { minZoom: 6, searchZoom: 6.25, regionOffset: 3, defaultType: 'town' },
+  shizomi: { minZoom: 6.5, searchZoom: 8, regionOffset: 3, defaultType: 'landmark' }
+};
+
+// flying to a place lands this many zoom levels past where its icon first shows, for a closer look
+const PLACE_ZOOM_IN = 2;
 
 // letter height in world pixels
 const drawnSize = ({ kind, size }: MapLabel) => size * LABEL_SCALE[kind];
 const screenPx = (label: MapLabel, zoom: number) => drawnSize(label) * 2 ** (zoom - NATIVE_ZOOM);
 
+export function snapZoom(zoom: number, maxZoom = WORLD_MAX_ZOOM): number {
+  return Math.min(maxZoom, Math.round(zoom / ZOOM_SNAP) * ZOOM_SNAP);
+}
+
 // the zoom at which a painted label reads comfortably
 export function labelZoom(label: MapLabel, maxZoom = WORLD_MAX_ZOOM): number {
-  return Math.min(maxZoom, NATIVE_ZOOM + Math.log2(LABEL_SEARCH_PX / drawnSize(label)));
+  return snapZoom(NATIVE_ZOOM + Math.log2(LABEL_SEARCH_PX / drawnSize(label)), maxZoom);
+}
+
+// the zoom a search/link lands at for a place
+export function placeZoom(kind: PlaceKind, region: MapRegion | undefined, maxZoom = WORLD_MAX_ZOOM): number {
+  const { searchZoom, regionOffset } = PLACE_TIERS[kind];
+  const shownZoom =
+    region?.minZoom !== undefined ? Math.min(maxZoom, Math.max(searchZoom, region.minZoom + regionOffset)) : searchZoom;
+  return snapZoom(shownZoom + PLACE_ZOOM_IN, maxZoom);
 }
 
 export function labelCenter({ path }: MapLabel): [number, number] {
@@ -90,7 +115,8 @@ export function paintedLabel(label: MapLabel, index: number): PaintedLabel {
   // the element covers the path's surroundings; text running past it still shows (overflow: visible)
   const svg = document.createElementNS(SVG_NS, 'svg');
   svg.setAttribute('viewBox', [left, top, right - left, bottom - top].map(v => v * SVG_SCALE).join(' '));
-  svg.classList.add('map-label', `map-label-${kind}`);
+  // starts hidden so the first showPaintedLabels only ever fades labels in
+  svg.classList.add('map-label', `map-label-${kind}`, 'map-label-hidden');
   svg.style.fontSize = `${size * SVG_SCALE}px`;
   const text = svgElement('text');
 
@@ -157,37 +183,53 @@ function textBox(entry: PaintedLabel): DOMRect | undefined {
   return entry.box;
 }
 
-export function place([name, x, y]: MapCoordEntry, kind: PlaceKind): Place {
+export function placeType(entry: Pick<MapPlace, 'kind' | 'type'>): MapPlaceType {
+  return entry.type ?? PLACE_TIERS[entry.kind].defaultType;
+}
+
+export function place(entry: MapPlace): Place {
+  const { name, x, y, kind } = entry;
+  const type = placeType(entry);
   const content = document.createElement('div');
   const pin = document.createElement('span');
-  pin.className = 'map-place-pin';
+  pin.className = `map-place-pin map-place-type-${type}`;
+  pin.append(iconSvg(PLACE_TYPES[type].icon));
   const label = document.createElement('span');
   label.className = 'map-place-name';
   label.textContent = name;
   content.append(pin, label);
   //the pin is centred on the point and the name sits to its right
-  const icon = L.divIcon({ className: `map-place map-place-${kind}`, html: content, iconSize: null });
+  // starts hidden so the first declutterPlaces only ever fades places in
+  const icon = L.divIcon({ className: `map-place map-place-${kind} map-place-hidden`, html: content, iconSize: null });
   return { kind, marker: L.marker(toLatLng(x, y), { icon, interactive: false, keyboard: false }) };
 }
 
 // continent and country names 'override' smaller map stuff underneath
 const PLACES_YIELD_TO: MapLabelKind[] = ['continent', 'country'];
 
-// shows each place that 'visible' at current zoom and doesn't overlap one higher in the list
-export function declutterPlaces(places: Place[], labels: PaintedLabel[], zoom: number): void {
+// shows each place that's 'visible' at the map's zoom and doesn't overlap one higher in the list.
+// Boxes are worked out from map coordinates rather than read off the page, since at zoomend the page
+// can still report where things were before the zoom.
+export function declutterPlaces(places: Place[], labels: PaintedLabel[], map: L.Map): void {
+  const zoom = map.getZoom();
   const shown = labels
     .filter(({ label, layer }) => PLACES_YIELD_TO.includes(label.kind) && !layer.getElement()?.classList.contains('map-label-hidden'))
-    .map(({ layer }) => layer.getElement()?.querySelector('text'))
-    .filter((text): text is SVGTextElement => !!text?.isConnected)
-    .map(text => text.getBoundingClientRect());
-  // measure all candidate places before toggling visibility to avoid thrashing
+    .map(entry => labelScreenBox(entry, map))
+    .filter(box => box !== undefined);
+  // measure every place that needs it before toggling any, so the page isn't laid out again for each one
   const candidates: { element: HTMLElement; box: DOMRect | null }[] = [];
-  for (const { kind, marker } of places) {
-    const element: HTMLElement | undefined = marker.getElement();
+  for (const place of places) {
+    const element: HTMLElement | undefined = place.marker.getElement();
     if (!element?.isConnected) {
       continue;
     }
-    candidates.push({ element, box: zoom >= PLACE_MIN_ZOOM[kind] ? outline(element) : null });
+    let box: DOMRect | null = null;
+    if (zoom >= PLACE_TIERS[place.kind].minZoom) {
+      place.extent ??= extent(element);
+      const { x, y } = map.latLngToContainerPoint(place.marker.getLatLng());
+      box = new DOMRect(x + place.extent.x, y + place.extent.y, place.extent.width, place.extent.height);
+    }
+    candidates.push({ element, box });
   }
   for (const { element, box } of candidates) {
     let visible = false;
@@ -199,14 +241,35 @@ export function declutterPlaces(places: Place[], labels: PaintedLabel[], zoom: n
   }
 }
 
-// the box around a place's pin and name (the name's line height already leaves a little room)
-function outline(element: HTMLElement): DOMRect {
+// forget measured place sizes, eg. once web fonts have swapped in
+export function clearPlaceExtents(places: Place[]): void {
+  for (const place of places) {
+    place.extent = undefined;
+  }
+}
+
+// a painted label's text box in map container pixels
+function labelScreenBox(entry: PaintedLabel, map: L.Map): DOMRect | undefined {
+  const box = textBox(entry);
+  if (!box) {
+    return undefined;
+  }
+  const point = (x: number, y: number) => map.latLngToContainerPoint(toLatLng(x / SVG_SCALE, y / SVG_SCALE));
+  const topLeft = point(box.left, box.top);
+  const bottomRight = point(box.right, box.bottom);
+  return new DOMRect(topLeft.x, topLeft.y, bottomRight.x - topLeft.x, bottomRight.y - topLeft.y);
+}
+
+// the box around a place's pin and name relative to its point, which is the marker element's own corner
+// (the name's line height already leaves a little room)
+function extent(element: HTMLElement): DOMRect {
+  const origin = element.getBoundingClientRect();
   const boxes = [...element.querySelectorAll('span')].map(span => span.getBoundingClientRect());
   const left = Math.min(...boxes.map(box => box.left));
   const top = Math.min(...boxes.map(box => box.top));
   const right = Math.max(...boxes.map(box => box.right));
   const bottom = Math.max(...boxes.map(box => box.bottom));
-  return new DOMRect(left, top, right - left, bottom - top);
+  return new DOMRect(left - origin.left, top - origin.top, right - left, bottom - top);
 }
 
 function overlaps(a: DOMRect, b: DOMRect): boolean {

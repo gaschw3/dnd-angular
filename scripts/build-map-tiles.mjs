@@ -16,6 +16,7 @@
  */
 
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
@@ -38,8 +39,16 @@ const EDGE_FADE = 2;
 // a region may lose this much of its detail (as a power of two, so about 7%) rather than need
 // a whole extra zoom level of tiles
 const DETAIL_SLACK = 0.1;
+// open sea in a regional map (water reaching its edge, so not lakes) stays solid this many world
+// pixels out from the coast, then fades out over WATER_FADE more, so the world's ocean shows
+// beyond instead of a rectangle of differently painted water
+const WATER_KEEP = 1.5;
+const WATER_FADE = 4;
+// long side, in pixels, of the working copy the water mask is worked out on
+const MASK_SIZE = 2048;
 const PREVIEW_SIZE = 2048;
 const WEBP = { quality: 85 };
+const TILE_CONCURRENCY = Math.min(8, Math.max(1, os.cpus().length));
 
 const CACHE_PATH = path.join(OUT_DIR, '.build-cache.json');
 const args = process.argv.slice(2);
@@ -47,7 +56,7 @@ const force = args.includes('--force');
 const onlyRegions = new Set(args.filter(arg => !arg.startsWith('--')));
 
 const WORLD_CONFIG = { TILE_SIZE, NATIVE_ZOOM, WEBP };
-const REGION_CONFIG = { TILE_SIZE, NATIVE_ZOOM, MAX_ZOOM, MIN_REGION_WIDTH, EDGE_FADE, DETAIL_SLACK, PREVIEW_SIZE, WEBP };
+const REGION_CONFIG = { TILE_SIZE, NATIVE_ZOOM, MAX_ZOOM, MIN_REGION_WIDTH, EDGE_FADE, DETAIL_SLACK, WATER_KEEP, WATER_FADE, MASK_SIZE, PREVIEW_SIZE, WEBP };
 
 const sources = JSON.parse(fs.readFileSync(path.join(__dirname, 'map-sources.json'), 'utf8'));
 const sourceDir = path.resolve(ROOT_DIR, sources.sourceDir);
@@ -119,6 +128,127 @@ function fadeEdges(data, width, height, fade) {
   }
 }
 
+// the teal of the painted sea, as opposed to land, ice, ink or shadow
+function isWater(r, g, b) {
+  const max = Math.max(r, g, b);
+  const range = max - Math.min(r, g, b);
+  if (max < 40 || range / max < 0.18) {
+    return false;
+  }
+  let hue;
+  if (max === r) {
+    hue = ((g - b) / range) % 6;
+  } else if (max === g) {
+    hue = (b - r) / range + 2;
+  } else {
+    hue = (r - g) / range + 4;
+  }
+  hue = (hue * 60 + 360) % 360;
+  return hue >= 165 && hue <= 215;
+}
+
+// distance in pixels from each open pixel to the nearest closed one (two-pass chamfer), in place
+function distanceTransform(dist, width, height) {
+  const diagonal = Math.SQRT2;
+  for (let y = 0; y < height; y++) {
+    for (let x = 0; x < width; x++) {
+      const i = y * width + x;
+      let d = dist[i];
+      if (x > 0) d = Math.min(d, dist[i - 1] + 1);
+      if (y > 0) {
+        d = Math.min(d, dist[i - width] + 1);
+        if (x > 0) d = Math.min(d, dist[i - width - 1] + diagonal);
+        if (x < width - 1) d = Math.min(d, dist[i - width + 1] + diagonal);
+      }
+      dist[i] = d;
+    }
+  }
+  for (let y = height - 1; y >= 0; y--) {
+    for (let x = width - 1; x >= 0; x--) {
+      const i = y * width + x;
+      let d = dist[i];
+      if (x < width - 1) d = Math.min(d, dist[i + 1] + 1);
+      if (y < height - 1) {
+        d = Math.min(d, dist[i + width] + 1);
+        if (x < width - 1) d = Math.min(d, dist[i + width + 1] + diagonal);
+        if (x > 0) d = Math.min(d, dist[i + width - 1] + diagonal);
+      }
+      dist[i] = d;
+    }
+  }
+}
+
+// alpha mask (one byte per pixel) that fades out the region's open sea away from any coast;
+// land on the world map underneath counts as coast too, so islands the regional map leaves out
+// or moves stay covered rather than showing through as ghosts
+async function waterMask(input, worldInput, bounds) {
+  const [[left, top], [right, bottom]] = bounds;
+  const worldWidth = right - left;
+  const worldHeight = bottom - top;
+  const perWorldPixel = MASK_SIZE / Math.max(worldWidth, worldHeight);
+  const width = Math.max(1, Math.round(worldWidth * perWorldPixel));
+  const height = Math.max(1, Math.round(worldHeight * perWorldPixel));
+  const rgb = file => file.removeAlpha().resize(width, height, { fit: 'fill' }).raw().toBuffer();
+  const region = await rgb(sharp(input, { limitInputPixels: false }));
+  const under = await rgb(
+    sharp(worldInput, { limitInputPixels: false }).extract({
+      left: Math.floor(left),
+      top: Math.floor(top),
+      width: Math.ceil(right) - Math.floor(left),
+      height: Math.ceil(bottom) - Math.floor(top)
+    })
+  );
+
+  const size = width * height;
+  const water = new Uint8Array(size);
+  for (let i = 0; i < size; i++) {
+    water[i] = isWater(region[i * 3], region[i * 3 + 1], region[i * 3 + 2]) ? 1 : 0;
+  }
+  // open sea is the water reachable from the region's edge
+  const open = new Uint8Array(size);
+  const stack = [];
+  const visit = i => {
+    if (water[i] && !open[i]) {
+      open[i] = 1;
+      stack.push(i);
+    }
+  };
+  for (let x = 0; x < width; x++) {
+    visit(x);
+    visit((height - 1) * width + x);
+  }
+  for (let y = 0; y < height; y++) {
+    visit(y * width);
+    visit(y * width + width - 1);
+  }
+  while (stack.length) {
+    const i = stack.pop();
+    const x = i % width;
+    if (x > 0) visit(i - 1);
+    if (x < width - 1) visit(i + 1);
+    if (i >= width) visit(i - width);
+    if (i < size - width) visit(i + width);
+  }
+
+  const dist = new Float32Array(size);
+  for (let i = 0; i < size; i++) {
+    const sea = open[i] && isWater(under[i * 3], under[i * 3 + 1], under[i * 3 + 2]);
+    dist[i] = sea ? Infinity : 0;
+  }
+  distanceTransform(dist, width, height);
+
+  // tiny regions get a proportionally narrower coast band
+  const limit = Math.min(worldWidth, worldHeight) / 10;
+  const keep = Math.min(WATER_KEEP, limit) * perWorldPixel;
+  const fade = Math.max(1, Math.min(WATER_FADE, limit) * perWorldPixel);
+  const mask = Buffer.alloc(size);
+  for (let i = 0; i < size; i++) {
+    const t = Math.min(1, Math.max(0, (dist[i] - keep) / fade));
+    mask[i] = Math.round(255 * (1 - t * t * (3 - 2 * t)));
+  }
+  return { mask, width, height };
+}
+
 function hasVisiblePixels(data, stride, left, top) {
   for (let y = top; y < top + TILE_SIZE; y++) {
     for (let x = left; x < left + TILE_SIZE; x++) {
@@ -130,8 +260,68 @@ function hasVisiblePixels(data, stride, left, top) {
   return false;
 }
 
+// packs a sorted list of tile columns for one row into inclusive [row, colStart, colEnd] spans
+function packRowSpans(row, cols) {
+  const spans = [];
+  let start = cols[0];
+  let end = cols[0];
+  for (let i = 1; i < cols.length; i++) {
+    if (cols[i] === end + 1) {
+      end = cols[i];
+    } else {
+      spans.push([row, start, end]);
+      start = end = cols[i];
+    }
+  }
+  spans.push([row, start, end]);
+  return spans;
+}
+
+// builds the compact per-zoom tile coverage map from a region's output folder
+function scanRegionTiles(outDir, minZoom, nativeZoom) {
+  const tiles = {};
+  for (let zoom = minZoom; zoom <= nativeZoom; zoom++) {
+    const zoomDir = path.join(outDir, String(zoom));
+    if (!fs.existsSync(zoomDir)) {
+      continue;
+    }
+    const spans = [];
+    const rows = fs
+      .readdirSync(zoomDir)
+      .map(Number)
+      .filter(Number.isInteger)
+      .sort((a, b) => a - b);
+    for (const row of rows) {
+      const cols = fs
+        .readdirSync(path.join(zoomDir, String(row)))
+        .filter(name => name.endsWith('.webp'))
+        .map(name => Number(name.slice(0, -5)))
+        .filter(Number.isInteger)
+        .sort((a, b) => a - b);
+      if (cols.length > 0) {
+        spans.push(...packRowSpans(row, cols));
+      }
+    }
+    if (spans.length > 0) {
+      tiles[zoom] = spans;
+    }
+  }
+  return tiles;
+}
+
+async function runPool(items, limit, worker) {
+  let next = 0;
+  await Promise.all(
+    Array.from({ length: Math.min(limit, items.length) }, async () => {
+      while (next < items.length) {
+        await worker(items[next++]);
+      }
+    })
+  );
+}
+
 // renders the region at one zoom onto the world's tile grid and writes the tiles it covers
-async function tileRegionAtZoom(input, bounds, zoom, outDir) {
+async function tileRegionAtZoom(input, bounds, water, zoom, outDir) {
   const scale = 2 ** (zoom - NATIVE_ZOOM);
   const [[left, top], [right, bottom]] = bounds;
   const width = Math.max(1, Math.round((right - left) * scale));
@@ -150,6 +340,14 @@ async function tileRegionAtZoom(input, bounds, zoom, outDir) {
     .toBuffer();
   const fade = Math.min(EDGE_FADE, Math.min(right - left, bottom - top) / 10) * scale;
   fadeEdges(region, width, height, fade);
+  const waterAlpha = await sharp(water.mask, { raw: { width: water.width, height: water.height, channels: 1 } })
+    .resize(width, height, { fit: 'fill' })
+    .extractChannel(0)
+    .raw()
+    .toBuffer();
+  for (let i = 0; i < width * height; i++) {
+    region[i * 4 + 3] = Math.round((region[i * 4 + 3] * waterAlpha[i]) / 255);
+  }
 
   const canvasWidth = columns * TILE_SIZE;
   const canvasHeight = rows * TILE_SIZE;
@@ -164,36 +362,50 @@ async function tileRegionAtZoom(input, bounds, zoom, outDir) {
     .raw()
     .toBuffer();
 
-  let written = 0;
+  const jobs = [];
+  const spans = [];
   for (let row = 0; row < rows; row++) {
+    const rowCols = [];
+    const worldRow = firstRow + row;
     for (let column = 0; column < columns; column++) {
       const tileLeft = column * TILE_SIZE;
       const tileTop = row * TILE_SIZE;
       if (!hasVisiblePixels(canvas, canvasWidth, tileLeft, tileTop)) {
         continue;
       }
-      const dir = path.join(outDir, String(zoom), String(firstRow + row));
-      fs.mkdirSync(dir, { recursive: true });
-      await sharp(canvas, { raw: { width: canvasWidth, height: canvasHeight, channels: 4 } })
-        .extract({ left: tileLeft, top: tileTop, width: TILE_SIZE, height: TILE_SIZE })
-        .webp(WEBP)
-        .toFile(path.join(dir, `${firstColumn + column}.webp`));
-      written++;
+      const worldCol = firstColumn + column;
+      rowCols.push(worldCol);
+      jobs.push({ tileLeft, tileTop, worldRow, worldCol });
+    }
+    if (rowCols.length > 0) {
+      fs.mkdirSync(path.join(outDir, String(zoom), String(worldRow)), { recursive: true });
+      spans.push(...packRowSpans(worldRow, rowCols));
     }
   }
-  return written;
+
+  await runPool(jobs, TILE_CONCURRENCY, ({ tileLeft, tileTop, worldRow, worldCol }) =>
+    sharp(canvas, { raw: { width: canvasWidth, height: canvasHeight, channels: 4 } })
+      .extract({ left: tileLeft, top: tileTop, width: TILE_SIZE, height: TILE_SIZE })
+      .webp(WEBP)
+      .toFile(path.join(outDir, String(zoom), String(worldRow), `${worldCol}.webp`))
+  );
+  return { written: jobs.length, spans };
 }
 
 async function buildRegion(id, { name, file, bounds }, world, cache) {
   const input = path.join(regionDir, file);
   const outDir = path.join(OUT_DIR, 'regions', id);
-  const key = JSON.stringify({ name, file, bounds: bounds ?? null, stamp: fileStamp(input), world, config: REGION_CONFIG });
+  const key = JSON.stringify({ name, file, bounds: bounds ?? null, stamp: fileStamp(input), world, worldStamp: fileStamp(path.join(sourceDir, sources.world)), config: REGION_CONFIG });
   const cached = cache.regions?.[id];
   const hasOutputs =
     fs.existsSync(path.join(outDir, 'preview.webp')) &&
     (!bounds || (cached?.manifest?.minZoom !== undefined && fs.existsSync(path.join(outDir, String(cached.manifest.minZoom)))));
   const skip = onlyRegions.size > 0 && !onlyRegions.has(id);
   if (cached && hasOutputs && (skip || (!force && cached.key === key))) {
+    // backfill the tile coverage map from existing tiles without re-rendering
+    if (bounds && !cached.manifest.tiles) {
+      cached.manifest.tiles = scanRegionTiles(outDir, cached.manifest.minZoom, cached.manifest.nativeZoom);
+    }
     console.log(`Region ${id} unchanged, skipping`);
     return cached.manifest;
   }
@@ -223,13 +435,19 @@ async function buildRegion(id, { name, file, bounds }, world, cache) {
   const nativeZoom = Math.min(MAX_ZOOM, Math.ceil(NATIVE_ZOOM + Math.log2(width / worldWidth) - DETAIL_SLACK));
   const minZoom = Math.min(nativeZoom, Math.max(0, Math.ceil(NATIVE_ZOOM + Math.log2(MIN_REGION_WIDTH / worldWidth))));
 
-  let tiles = 0;
+  const water = await waterMask(input, path.join(sourceDir, sources.world), bounds);
+  let tileCount = 0;
+  const tiles = {};
   for (let zoom = minZoom; zoom <= nativeZoom; zoom++) {
-    tiles += await tileRegionAtZoom(input, bounds, zoom, outDir);
+    const { written, spans } = await tileRegionAtZoom(input, bounds, water, zoom, outDir);
+    tileCount += written;
+    if (spans.length > 0) {
+      tiles[zoom] = spans;
+    }
   }
   const detail = Math.round((width / worldWidth) * 10) / 10;
-  console.log(`Region ${id} ${width}x${height}, ${detail}x world detail: zoom ${minZoom}-${nativeZoom}, ${tiles} tiles`);
-  const manifest = { id, name, size: [width, height], bounds, minZoom, nativeZoom };
+  console.log(`Region ${id} ${width}x${height}, ${detail}x world detail: zoom ${minZoom}-${nativeZoom}, ${tileCount} tiles`);
+  const manifest = { id, name, size: [width, height], bounds, minZoom, nativeZoom, tiles };
   cache.regions[id] = { key, manifest };
   return manifest;
 }
@@ -256,7 +474,7 @@ async function buildRegions(world, cache) {
       }
     }
   }
-  fs.writeFileSync(path.join(OUT_DIR, 'regions.json'), JSON.stringify(manifest, null, 2) + '\n');
+  fs.writeFileSync(path.join(OUT_DIR, 'regions.json'), JSON.stringify(manifest) + '\n');
 }
 
 const cache = loadCache();

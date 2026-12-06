@@ -3,6 +3,7 @@
 @use './scss-theme/occultum';
 @use './scss-theme/display';
 @use './app/controllers/hexmap/map-labels';
+@use './app/controllers/hexmap/map-controls';
 
 .theme-container {
   // Border background images for realms that define --theme-bg-image

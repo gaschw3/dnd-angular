@@ -94,10 +94,34 @@ $label-fade: 0.35s;
   }
 }
 
+// the place type's icon, centred on the point: white with a black outline drawn behind it
 .map-place-pin {
   position: absolute;
-  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   transform: translate(-50%, -50%);
+  color: #fff;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.6));
+
+  svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+
+  path {
+    stroke: #000;
+    stroke-width: 3px;
+    stroke-linejoin: round;
+    paint-order: stroke;
+    vector-effect: non-scaling-stroke;
+  }
+}
+
+// capitals in gold
+.map-place-type-capital {
+  color: #f2c94c;
 }
 
 .map-place-name {
@@ -113,44 +137,27 @@ $label-fade: 0.35s;
     1px 1px 1px #000;
 }
 
-// a star in a ring
 .map-place-city {
   .map-place-pin {
-    width: 16px;
-    height: 16px;
-    background: #fff;
-    border: 1.5px solid #1b1712;
-    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.7);
-
-    &::after {
-      content: '★';
-      position: absolute;
-      inset: 0;
-      font-size: 10px;
-      line-height: 13px;
-      text-align: center;
-      color: #1b1712;
-    }
+    width: 30px;
+    height: 30px;
   }
 
   .map-place-name {
-    left: 12px;
+    left: 19px;
     font-size: 21px;
   }
 }
 
-// a dot in a ring
 .map-place-town,
 .map-place-shizomi {
   .map-place-pin {
-    width: 11px;
-    height: 11px;
-    background: radial-gradient(#1b1712 0 2px, #fff 2.5px);
-    border: 1px solid #1b1712;
+    width: 22px;
+    height: 22px;
   }
 
   .map-place-name {
-    left: 9px;
+    left: 15px;
     font-size: 16px;
   }
 }
@@ -161,4 +168,34 @@ $label-fade: 0.35s;
   border-radius: 3px;
   background: rgba(20, 16, 12, 0.72);
   text-shadow: none;
+}
+
+// marks the place a /map/:place link points at: a ring that pulses outward twice, then fades
+.map-highlight div {
+  position: absolute;
+  width: 56px;
+  height: 56px;
+  margin: -28px 0 0 -28px;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 2px rgba(0, 0, 0, 0.55),
+    inset 0 0 0 2px rgba(0, 0, 0, 0.55);
+  pointer-events: none;
+  animation: map-highlight-pulse 1s ease-out 2 both;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+@keyframes map-highlight-pulse {
+  from {
+    transform: scale(0.35);
+    opacity: 1;
+  }
+  to {
+    transform: scale(1.1);
+    opacity: 0;
+  }
 }

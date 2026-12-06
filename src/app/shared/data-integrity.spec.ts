@@ -6,7 +6,7 @@ import { WORLD_HEIGHT, WORLD_WIDTH } from 'src/app/controllers/hexmap/map-config
 import { DndClass } from 'src/app/models/dnd-class';
 import { spellSchool } from 'src/app/models/spell';
 import { crXpMap } from './helpers/monster/experienceMaps';
-import { MAP_LABEL_KINDS, MapLocationsFile, flattenMapLocations, mergeBrewSubclasses } from './services/dnd-data.service';
+import { MAP_LABEL_KINDS, MAP_PLACE_TYPES, MapLocationsFile, mapEntryId, flattenMapLocations, mergeBrewSubclasses } from './services/dnd-data.service';
 
 const readJson = (relativePath: string): any => {
   const fullPath = resolve(process.cwd(), 'src/assets/data', relativePath);
@@ -145,11 +145,30 @@ describe('JSON data asset integrity', () => {
         expect(isOnWorld(x, y), `${name} at [${x}, ${y}]`).toBe(true);
       }
     }
-    for (const key of ['cities', 'towns', 'shizomi'] as const) {
-      for (const [name, x, y] of mapData[key]) {
-        expect(typeof name).toBe('string');
-        expect(isOnWorld(x, y), `${name} at [${x}, ${y}]`).toBe(true);
+    for (const { name, x, y, type, region } of mapData.places) {
+      expect(typeof name).toBe('string');
+      expect(region.length, name).toBeGreaterThan(0);
+      expect(isOnWorld(x, y), `${name} at [${x}, ${y}]`).toBe(true);
+      if (type !== undefined) {
+        expect(MAP_PLACE_TYPES, name).toContain(type);
       }
     }
+  });
+
+  it('gives every brew/mapLocations.json label and place its own id', () => {
+    const file: MapLocationsFile = readJson('brew/mapLocations.json');
+    const owners = new Map<string, string[]>();
+    for (const [group, lists] of Object.entries(file)) {
+      const places = [...(lists.cities ?? []), ...(lists.towns ?? []), ...(lists.shizomi ?? [])];
+      const names = [...(lists.labels ?? []).map(label => label.name), ...places.map(([name]) => name)];
+      for (const name of names) {
+        const id = mapEntryId(name);
+        owners.set(id, [...(owners.get(id) ?? []), `${group}: ${name.replace(/\n/g, ' ')}`]);
+      }
+    }
+    const duplicates = [...owners]
+      .filter(([, names]) => names.length > 1)
+      .map(([id, names]) => `${id} (${names.join(', ')})`);
+    expect(duplicates).toEqual([]);
   });
 });
