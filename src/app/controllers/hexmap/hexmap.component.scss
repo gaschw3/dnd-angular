@@ -53,6 +53,12 @@
   font-size: 0.7rem;
 }
 
+.map-result-lore {
+  flex-shrink: 0;
+  font-size: 0.65rem;
+  opacity: 0.6;
+}
+
 .map-local-bar {
   position: absolute;
   top: 50px;

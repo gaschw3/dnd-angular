@@ -4,6 +4,7 @@ import { resolve } from 'node:path';
 
 import { WORLD_HEIGHT, WORLD_WIDTH } from 'src/app/controllers/hexmap/map-config';
 import { DndClass } from 'src/app/models/dnd-class';
+import { GAZETTEER_FIELDS, GazetteerFile } from 'src/app/models/gazetteer';
 import { MAP_LABEL_KINDS, MAP_PLACE_TYPES, MapLocationsFile, flattenMapLocations, mapEntryId } from 'src/app/models/map-location';
 import { spellSchool } from 'src/app/models/spell';
 import { crXpMap } from './helpers/monster/experienceMaps';
@@ -198,6 +199,35 @@ describe('JSON data asset integrity', () => {
     for (const [group, lists] of Object.entries(file)) {
       if (lists.map !== undefined) {
         expect(localIds, `${group}.map`).toContain(lists.map);
+      }
+    }
+  });
+
+  it('gives brew/gazetteer.json entries only to map labels and places, in the expected shape', () => {
+    const gazetteer: GazetteerFile = readJson('brew/gazetteer.json');
+    const { labels, places } = flattenMapLocations(readJson('brew/mapLocations.json'));
+    const mapIds = new Set([...labels, ...places].map(entry => mapEntryId(entry.name)));
+    expect(typeof gazetteer.regions).toBe('object');
+    const seen = new Set<string>();
+    for (const [region, group] of Object.entries(gazetteer.regions)) {
+      expect(typeof group, region).toBe('object');
+      for (const [name, entry] of Object.entries(group)) {
+        const id = mapEntryId(name);
+        expect(mapIds.has(id), `gazetteer "${region}.${name}" isn't a label or place in mapLocations.json`).toBe(true);
+        expect(seen.has(id), `duplicate gazetteer entry for "${name}"`).toBe(false);
+        seen.add(id);
+        for (const key of Object.keys(entry)) {
+          expect(GAZETTEER_FIELDS, `${region}.${name}.${key}`).toContain(key);
+        }
+        if (entry.summary !== undefined) {
+          expect(typeof entry.summary, `${region}.${name}.summary`).toBe('string');
+        }
+        for (const [fact, value] of Object.entries(entry.facts ?? {})) {
+          expect(typeof value, `${region}.${name}.facts.${fact}`).toBe('string');
+        }
+        if (entry.entries !== undefined) {
+          expect(Array.isArray(entry.entries), `${region}.${name}.entries`).toBe(true);
+        }
       }
     }
   });

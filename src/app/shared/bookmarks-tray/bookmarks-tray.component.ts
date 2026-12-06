@@ -124,7 +124,8 @@ export class BookmarksTrayComponent {
       backgrounds: 'Background',
       'other-features': 'Feature',
       conditions: 'Condition',
-      rules: 'Rule'
+      rules: 'Rule',
+      map: 'Place'
     };
 
     const params = new URLSearchParams(queryString);

@@ -1,6 +1,7 @@
 <div
   class="map-container"
   [class.has-place-card]="selectedLocation()"
+  [class.reading-panel-open]="panelOpen()"
   [class.in-local-map]="activeLocal()"
   [class.local-label-backing]="activeLocal()?.labelBacking"
   [class.measuring]="measuring()"
@@ -44,6 +45,9 @@
                 <fa-icon [icon]="loc.icon" aria-hidden="true" />
               </span>
               <span class="text-truncate">{{ loc.name }}</span>
+              @if (hasLore(loc.id)) {
+                <fa-icon class="map-result-lore" [icon]="faBookOpen" title="Has a gazetteer entry" aria-label="Has a gazetteer entry" />
+              }
             </span>
             <small class="opacity-75 text-end text-nowrap">{{ loc.category }}{{ loc.region !== loc.name ? ' · ' + loc.region : '' }}</small>
           </button>
@@ -68,6 +72,10 @@
       [location]="loc"
       [locations]="allLocations()"
       [locals]="localsById()"
+      [gazetteer]="gazetteer()"
+      [lore]="selectedLore()"
+      [expanded]="panelOpen()"
+      (expandedChange)="loreOpen.set($event)"
       (goTo)="goTo($event)"
       (openLocal)="openLocalMap($event)"
       (dismiss)="clearSelection()"

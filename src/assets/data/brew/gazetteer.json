@@ -1,0 +1,162 @@
+{
+  "comment": [
+    "Lore for the map's place cards, grouped by region like mapLocations.json. Each entry key is a label or place name exactly as it is in mapLocations.json (data-integrity.spec.ts checks this, so renaming a place means renaming its entry too).",
+    "Every field is optional. summary: one line shown in the card. facts: a few short details, in the order written; the card shows the first three. entries: the full write-up, in the same format as spells and rules, eg. paragraphs as strings and sections as { \"type\": \"entries\", \"name\": \"History\", \"entries\": [\"...\"] }.",
+    "Any text can link with tags such as {@place Old City} or {@creature Owlbear}; link-integrity.spec.ts checks them.",
+    "The site is public, so nothing in here is hidden from players."
+  ],
+  "regions": {
+    "Concordat": {
+      "Concordat": {
+        "summary": "A northern union of five former constituent states, now governed from its capital at {@place Throne}.",
+        "facts": {
+          "Capital": "{@place Throne}",
+          "Former Capitals": "{@place Aldovia}, {@place Ascalon}, {@place Ivry-sur-Vin}, {@place Redharbour}, {@place Kyvyrthin}",
+          "Borders": "{@place Great North Sea} to the north"
+        },
+        "entries": [
+          "Unified under the Concord from five formerly independent states — once centred on {@place Aldovia}, {@place Ascalon}, {@place Ivry-sur-Vin}, {@place Redharbour}, and {@place Kyvyrthin} — the Concordat now governs from {@place Throne}. Travel along the cobbled roads between {@place Throne}, {@place Aldovia}, and {@place Redharbour} is generally safe by day, though the wild hills around {@place Black Barrow} remain thinly patrolled."
+        ]
+      },
+      "Throne": {
+        "summary": "Capital of the {@place Concordat}, raised as the shared seat of governance after the five constituent states unified under the Concord.",
+        "facts": {
+          "Nation": "{@place Concordat}",
+          "Nearby": "{@place Red Gate} & {@place Ivry-sur-Vin}",
+          "Role": "Seat of the Concord"
+        }
+      },
+      "Aldovia": {
+        "summary": "One of the five former capitals unified into the {@place Concordat}, still famed for its gilded terraces, purple banners, and rival noble houses.",
+        "facts": {
+          "Population": "~45,000",
+          "Status": "Former state capital (now under {@place Throne})",
+          "Trade": "Timber, silverwork, northern pelts",
+          "Patronage": "Royal Academy & Guild of Cartographers",
+          "Notable Road": "King's Way east to {@place Redharbour}"
+        },
+        "entries": [
+          "Built along terraced limestone bluffs above the northern coast, Aldovia was one of the five constituent capitals — alongside {@place Ascalon}, {@place Ivry-sur-Vin}, {@place Redharbour}, and {@place Kyvyrthin} — prior to unification under the {@place Concordat}. Though the seat of rule moved to {@place Throne}, Aldovia remains a proud noble stronghold and busy staging port for ships crossing the {@place Great North Sea}.",
+          {
+            "type": "entries",
+            "name": "Districts of Note",
+            "entries": [
+              {
+                "type": "list",
+                "items": [
+                  {
+                    "type": "item",
+                    "name": "The Old Terrace",
+                    "entry": "Former palace grounds, chancery halls, and the bell-towers that chime the change of the guard."
+                  },
+                  {
+                    "type": "item",
+                    "name": "Lantern Quay",
+                    "entry": "Timber wharves, spice warehouses, and mariners' taverns welcoming vessels from {@place Redharbour} and {@place Ascalon}."
+                  },
+                  {
+                    "type": "item",
+                    "name": "The Old Cloisters",
+                    "entry": "Bookbinders, arcane copyists, and quiet stone courtyards frequented by scholars casting {@spell Sending} for merchant syndicates."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "inset",
+            "name": "Traveller's Note",
+            "entries": [
+              "Armed companies entering the Upper Ward must peace-bond blades at the gatehouse. Wagons bound south toward {@place Screaming Winds} usually hire an extra outrider after dusk."
+            ]
+          },
+          {
+            "type": "table",
+            "caption": "Local Rumours",
+            "colLabels": ["d4", "Heard in Lantern Quay"],
+            "colStyles": ["col-1 text-center", "col-11"],
+            "rows": [
+              ["1", "A courier from {@place Verdunia} rode through the gates at midnight with a sealed wax tube."],
+              ["2", "Smugglers have been using sea caves near {@place Red Gate} when the tide ebbs low."],
+              ["3", "An unlicensed {@creature Knight} has been issuing challenge writs on the bridge steps."],
+              ["4", "Bells in the drowned crypts beneath {@place Black Barrow} rang three times before dawn."]
+            ]
+          }
+        ]
+      }
+    },
+    "Fairpoint": {
+      "Fairpoint": {
+        "summary": "A cliffside coastal town in {@place Florin}, perched beside ancient ruins and surrounded by restless goblin tribes.",
+        "facts": {
+          "Population": "~1,200",
+          "Region": "{@place Florin}",
+          "Landmark": "{@place Old Light}",
+          "Local Hazard": "Coastal raids & marsh beasts"
+        },
+        "entries": [
+          "Founded where a sheltered harbour meets fertile coastal meadows, Fairpoint serves as the market hub for farmsteads scattered across {@place Whispering Moors} and the edges of {@place Great Whisperwood}. Its timber halls smell of salt air, glassworks smoke, and fresh cider.",
+          {
+            "type": "entries",
+            "name": "Surrounding Hinterlands",
+            "entries": [
+              "A day's hike inland leads past {@place Harpell Manor} and the crumbling walls of the {@place Sanitarium}. Travellers straying off the cart tracks into {@place Bracklog Marsh} risk running afoul of {@creature Goblin} raiding parties from the {@place Licktoad Tribe} or a territorial {@creature Owlbear} wandering down from {@place Devil's Rise}."
+            ]
+          }
+        ]
+      },
+      "Old Light": {
+        "summary": "A sheared stub of ancient fused stone overlooking Fairpoint's harbour — sailors swear it once burned brighter than {@spell Light} itself."
+      }
+    },
+    "Hidden Vale": {
+      "Oakheart": {
+        "summary": "Bustling capital of the Hidden Vale, carved into the roots and hollows of a colossal ancient oak.",
+        "facts": {
+          "Inhabitants": "Micefolk of the Vale",
+          "Nearby": "{@place Lake Iris} & {@place Low Glade}",
+          "Travel": "~2 days mouse-walk south of {@place Brambleweave}"
+        },
+        "entries": [
+          "Lanterns strung along root-bridges light the busy market terraces of Oakheart from dusk till dawn. Couriers depart daily along mossy trails toward {@place Whitestone Abbey} and the border villages of {@place Brambleweave} and {@place Hearth}, carefully skirting the deeper shadows of {@place Whisperwode}."
+        ]
+      }
+    },
+    "Arkhos": {
+      "Scythia": {
+        "summary": "Sun-bleached polis of {@place Arkhos}, terraced above the {@place Cerulean Sea} beneath the shadow of the {@place Pantheon Mountains}.",
+        "facts": {
+          "Nation": "{@place Arkhos}",
+          "Harbour": "{@place Gulf of Megara}",
+          "Neighbours": "{@place Melos} & {@place Megara}"
+        },
+        "entries": [
+          "Known for its bronze foundries, terraced olive groves, and open-air amphitheatre, Scythia anchors the eastern coast of {@place Arkhos}. Ships bound between {@place Kydonia} and {@place Olynthos} routinely put in here for fresh water and mountain timber."
+        ]
+      }
+    },
+    "Hokai": {
+      "Shizomi": {
+        "summary": "Sprawling island capital of {@place Hokai}, famed for its stepped canals, jade workshops, and towering ancestral groves.",
+        "facts": {
+          "Nation": "{@place Hokai}",
+          "Seat of Power": "{@place Imperial Palace}",
+          "Wonders": "{@place World Tree} & {@place Tori Dam}"
+        },
+        "entries": [
+          "Shizomi rises in wide, lantern-lit tiers from its outer harbours toward the walled gardens of the {@place Imperial Palace}. Narrow alleys in the {@place Old City} twist beside fast-running millstreams fed by {@place Tori Dam}, while pilgrims walk the cedar avenues beneath the canopy of the {@place World Tree}.",
+          "Open Shizomi's city map from this card to explore its wards and landmarks up close."
+        ]
+      }
+    },
+    "Shizomi": {
+      "Imperial Palace": {
+        "summary": "The lacquered, multi-courtyard citadel at the heart of {@place Shizomi}, ringed by carp moats and ceremonial bridges.",
+        "facts": {
+          "District": "Central {@place Shizomi}",
+          "Access": "Outer courts open by writ; inner gardens restricted"
+        }
+      }
+    }
+  }
+}

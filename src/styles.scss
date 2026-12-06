@@ -121,6 +121,13 @@ div:has(.entry-title p:only-child) {
   .detail-header-title {
     font-size: 1.7rem;
   }
+
+  // omit the header rule when nothing sits underneath (e.g. a place with no brief lore yet)
+  app-detail-header:not(:has(.detail-change-note)):not(:has(~ :not(:empty))) .detail-header {
+    padding-bottom: 0;
+    margin-bottom: 0;
+    border-bottom: 0;
+  }
 }
 
 // corner handle of the dev-only map align tool (map-align.component)

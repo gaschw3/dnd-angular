@@ -14,6 +14,7 @@ export type BookmarkCategory =
   | 'Feature'
   | 'Condition'
   | 'Rule'
+  | 'Place'
   | 'Page';
 
 export interface BookmarkItem {

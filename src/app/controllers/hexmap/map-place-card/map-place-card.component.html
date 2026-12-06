@@ -1,10 +1,10 @@
 @let loc = location();
-<div class="map-place-card-header">
+<header class="map-place-card-header" [class.has-body]="hasBody()">
   <span [class]="'map-tone-disc map-place-card-badge ' + loc.toneClass">
     <fa-icon [icon]="loc.icon" aria-hidden="true" />
   </span>
   <div class="map-place-card-title">
-    <h2>{{ loc.name }}</h2>
+    <h2 class="display-title" [attr.data-phy]="loc.name">{{ loc.name }}</h2>
     <div class="map-place-card-meta">
       <span>{{ loc.category }}</span>
       @if (parentRegion(); as parent) {
@@ -16,17 +16,37 @@
     </div>
   </div>
   <div class="map-place-card-actions">
+    @if (hasMore()) {
+      <button
+        type="button"
+        class="map-card-icon-btn"
+        [class.active]="expanded()"
+        (click)="expandedChange.emit(!expanded())"
+        [title]="expanded() ? 'Back to summary' : 'Read gazetteer entry'"
+        [attr.aria-pressed]="expanded()"
+        aria-label="Gazetteer entry"
+      >
+        <fa-icon [icon]="faBookOpen" aria-hidden="true" />
+      </button>
+    }
     <button type="button" class="map-card-icon-btn" (click)="goTo.emit(loc)" title="Center and zoom" aria-label="Center and zoom on location">
       <fa-icon [icon]="faCrosshairs" aria-hidden="true" />
-    </button>
-    <button type="button" class="map-card-icon-btn" (click)="copyLink()" [title]="linkCopied() ? 'Link copied' : 'Copy shareable link'" aria-label="Copy shareable link">
-      <fa-icon [icon]="linkCopied() ? faCheck : faLink" aria-hidden="true" />
     </button>
     <button type="button" class="map-card-icon-btn" (click)="dismiss.emit()" title="Close" aria-label="Close place details">
       <fa-icon [icon]="faXmark" aria-hidden="true" />
     </button>
   </div>
-</div>
+</header>
+
+@if (lore(); as entry) {
+  <app-gazetteer-entry class="map-place-card-lore" [entry]="entry" [mode]="expanded() ? 'full' : 'brief'" />
+  @if (hasMore() && !expanded()) {
+    <button type="button" class="btn btn-sm display-action-btn map-place-card-more" (click)="expandedChange.emit(true)">
+      <fa-icon [icon]="faBookOpen" aria-hidden="true" />
+      <span>Read more</span>
+    </button>
+  }
+}
 
 @if (localMap(); as preview) {
   <button type="button" class="map-local-preview" (click)="openLocal.emit(preview.local.id)">
@@ -46,11 +66,14 @@
     <div class="map-place-card-heading">{{ related.heading }}</div>
     <div class="map-place-card-chips">
       @for (item of related.items; track item.id) {
-        <button type="button" class="map-place-chip" (click)="goTo.emit(item)">
+        <button type="button" class="display-chip-btn map-place-chip" (click)="goTo.emit(item)">
           <span [class]="'map-tone-disc map-chip-icon ' + item.toneClass">
             <fa-icon [icon]="item.icon" aria-hidden="true" />
           </span>
           <span>{{ item.name }}</span>
+          @if (hasLore(item.id)) {
+            <fa-icon class="map-chip-lore" [icon]="faBookOpen" aria-hidden="true" />
+          }
         </button>
       }
     </div>

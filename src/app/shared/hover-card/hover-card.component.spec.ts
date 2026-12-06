@@ -37,7 +37,13 @@ describe('HoverCardComponent', () => {
         {
           provide: DndDataService,
           useValue: emptyDataServiceMock({
-            getSpells: () => of([FIREBALL, SHIELD])
+            getSpells: () => of([FIREBALL, SHIELD]),
+            getMapLocations: () =>
+              of({
+                labels: [],
+                places: [{ name: 'Throne', x: 4159.3, y: 950, kind: 'city', type: 'capital', region: 'Concordat' }]
+              }),
+            getGazetteer: () => of(new Map([['throne', { summary: 'Capital of the Concordat.' }]]))
           })
         }
       ]
@@ -139,6 +145,18 @@ describe('HoverCardComponent', () => {
     hover(link('./spells/not-a-spell'));
     vi.advanceTimersByTime(350);
     expect(component.card()).toBeNull();
+  });
+
+  it('previews a map place with its gazetteer brief', async () => {
+    await create();
+    hover(link('./map/throne'));
+    vi.advanceTimersByTime(350);
+
+    expect(component.card()?.content?.place).toEqual({
+      name: 'Throne',
+      subtitle: 'Capital · Concordat',
+      lore: { summary: 'Capital of the Concordat.' }
+    });
   });
 
   it('stays off on touch screens', async () => {

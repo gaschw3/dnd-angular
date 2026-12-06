@@ -66,6 +66,7 @@ function dataFiles(): string[] {
     '2026/conditions.json',
     '2026/rules.json',
     '2026/classes/brew.json',
+    'brew/gazetteer.json',
     ...classIndex.map(entry => `2026/classes/${entry.file}`)
   ];
 }

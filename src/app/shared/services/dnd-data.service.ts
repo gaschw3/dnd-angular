@@ -14,6 +14,7 @@ import { OtherFeature, RawOtherFeature, hasKnownFeatureType, normalizeOtherFeatu
 import { Condition, RawCondition, normalizeCondition } from 'src/app/models/condition';
 import { Rule, RawRule, normalizeRule } from 'src/app/models/rule';
 import { MapLocationsData, MapLocationsFile, flattenMapLocations } from 'src/app/models/map-location';
+import { GazetteerEntry, GazetteerFile, gazetteerById } from 'src/app/models/gazetteer';
 import { slugify } from 'src/app/shared/helpers/slug';
 
 const DATA_ROOT = 'assets/data';
@@ -149,6 +150,11 @@ export class DndDataService {
     return this.cached('map-locations', () =>
       this.getJson<MapLocationsFile>('brew/mapLocations.json').pipe(map(flattenMapLocations))
     );
+  }
+
+  // lore for map entries, keyed by map entry id; loaded apart from the map so it never holds up drawing it
+  getGazetteer(): Observable<ReadonlyMap<string, GazetteerEntry>> {
+    return this.cached('gazetteer', () => this.getJson<GazetteerFile>('brew/gazetteer.json').pipe(map(gazetteerById)));
   }
 
   private loadFeats(file: string): Observable<Feat[]> {

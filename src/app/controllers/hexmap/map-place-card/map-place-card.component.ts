@@ -1,43 +1,45 @@
-import { Component, DestroyRef, computed, inject, input, output, signal } from '@angular/core';
-import { faCheck, faCrosshairs, faLink, faMap, faXmark } from '@fortawesome/free-solid-svg-icons';
+import { Component, computed, input, output } from '@angular/core';
+import { faBookOpen, faCrosshairs, faMap, faXmark } from '@fortawesome/free-solid-svg-icons';
 
+import { GazetteerEntry, hasMoreToRead } from 'src/app/models/gazetteer';
 import { mapEntryId } from 'src/app/models/map-location';
+import { GazetteerEntryComponent } from 'src/app/shared/gazetteer-entry/gazetteer-entry.component';
 import { IconComponent } from 'src/app/shared/icon/icon.component';
 import { MAP_ROOT, MapLocal } from '../map-config';
 import { SearchableLocation } from '../map-search';
 
 const NEARBY_LIMIT = 4;
 const REGION_PLACES_LIMIT = 8;
-const COPIED_MS = 1800;
 
-// the card for the selected label or place: its region, its own local map if it has one, and places around it
+// the card for the selected label or place: its region, gazetteer lore, its own local map if it has one, and
+// places around it; expanded, it becomes a wider reading panel with the full gazetteer entry
 @Component({
-  imports: [IconComponent],
+  imports: [GazetteerEntryComponent, IconComponent],
   selector: 'app-map-place-card',
   templateUrl: './map-place-card.component.html',
   styleUrls: ['./map-place-card.component.scss'],
-  host: { role: 'complementary', '[attr.aria-label]': 'location().name' }
+  host: { role: 'complementary', '[attr.aria-label]': 'location().name', '[class.expanded]': 'expanded()' }
 })
 export class MapPlaceCardComponent {
-  readonly faCheck = faCheck;
+  readonly faBookOpen = faBookOpen;
   readonly faCrosshairs = faCrosshairs;
-  readonly faLink = faLink;
   readonly faMap = faMap;
   readonly faXmark = faXmark;
 
   readonly location = input.required<SearchableLocation>();
   readonly locations = input.required<SearchableLocation[]>();
   readonly locals = input.required<ReadonlyMap<string, MapLocal>>();
+  readonly gazetteer = input<ReadonlyMap<string, GazetteerEntry>>(new Map());
+  readonly lore = input<GazetteerEntry>();
+  // showing the full entry; the map decides, since it keeps the place clear of the wider panel
+  readonly expanded = input(false);
+  readonly expandedChange = output<boolean>();
+  readonly hasMore = computed(() => hasMoreToRead(this.lore()));
 
   // centering on the place itself, or moving to another one in the card
   readonly goTo = output<SearchableLocation>();
   readonly openLocal = output<string>();
   readonly dismiss = output<void>();
-
-  // tied to the place, so moving to another one resets the copied tick
-  private readonly copiedId = signal<string | null>(null);
-  readonly linkCopied = computed(() => this.copiedId() === this.location().id);
-  private copiedTimer?: ReturnType<typeof setTimeout>;
 
   // clickable parent region in the subtitle, when the region itself is a map entry
   readonly parentRegion = computed(() => {
@@ -78,19 +80,9 @@ export class MapPlaceCardComponent {
     return nearby.length > 0 ? { heading: 'Nearby', items: nearby } : null;
   });
 
-  constructor() {
-    inject(DestroyRef).onDestroy(() => clearTimeout(this.copiedTimer));
-  }
+  readonly hasBody = computed(() => Boolean(this.lore() || this.localMap() || this.related()));
 
-  // the address bar already links to the selected place
-  async copyLink(): Promise<void> {
-    try {
-      await navigator.clipboard.writeText(window.location.href);
-      this.copiedId.set(this.location().id);
-      clearTimeout(this.copiedTimer);
-      this.copiedTimer = setTimeout(() => this.copiedId.set(null), COPIED_MS);
-    } catch {
-      // clipboard API unavailable in non-secure contexts
-    }
+  hasLore(id: string): boolean {
+    return this.gazetteer().has(id);
   }
 }

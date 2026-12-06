@@ -1,15 +1,17 @@
 import { HttpClient } from '@angular/common/http';
-import { AfterViewInit, Component, DestroyRef, ElementRef, computed, inject, isDevMode, signal, viewChild } from '@angular/core';
+import { AfterViewInit, Component, DestroyRef, ElementRef, computed, effect, inject, isDevMode, signal, viewChild } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
 import { Title } from '@angular/platform-browser';
 import { ActivatedRoute, Router } from '@angular/router';
 import * as L from 'leaflet';
 import { IconComponent } from 'src/app/shared/icon/icon.component';
-import { faArrowLeft, faLocationDot } from '@fortawesome/free-solid-svg-icons';
+import { faArrowLeft, faBookOpen, faLocationDot } from '@fortawesome/free-solid-svg-icons';
 import { Observable, catchError, combineLatest, forkJoin, of } from 'rxjs';
 
+import { GazetteerEntry, hasMoreToRead } from 'src/app/models/gazetteer';
 import { MAP_LABEL_KINDS, MAP_PLACE_KINDS, MapLabelKind, MapLocationsData, MapPlaceKind, mapEntryId } from 'src/app/models/map-location';
+import { whenIdle } from 'src/app/shared/helpers/idle';
 import { pageTitle } from 'src/app/shared/list-page/list-detail';
 import { DndDataService } from 'src/app/shared/services/dnd-data.service';
 import { MapAlignComponent } from './map-align/map-align.component';
@@ -85,6 +87,9 @@ const HIGHLIGHT_PANE = 'highlightPane';
 const DETAIL_ZOOM_PAD = 0.35;
 // zooming through a place to its local map, the world map flies this much deeper than the place's usual zoom
 const CLOSE_UP_ZOOM = 2.5;
+// the place card's reading panel (.expanded in map-place-card.component.scss): a column on the left, or a
+// sheet over the bottom of the map on phones
+const READING_PANEL = { margin: 10, width: 440, sheetHeight: 0.7, phoneMaxWidth: 768 };
 
 // a layers-control toggle and the label and place kinds it shows; toggles with nothing on the map are left out
 interface OverlaySpec {
@@ -117,6 +122,7 @@ const LOCAL_OVERLAYS: OverlaySpec[] = [
 export class HexmapComponent implements AfterViewInit {
   readonly faLocationDot = faLocationDot;
   readonly faArrowLeft = faArrowLeft;
+  readonly faBookOpen = faBookOpen;
   // two stacked panes, so one map can animate away while the next comes in (map-transition.ts)
   private readonly paneA = viewChild.required<ElementRef<HTMLDivElement>>('paneA');
   private readonly paneB = viewChild.required<ElementRef<HTMLDivElement>>('paneB');
@@ -138,6 +144,16 @@ export class HexmapComponent implements AfterViewInit {
   readonly allLocations = signal<SearchableLocation[]>([]);
   readonly localsById = signal<ReadonlyMap<string, MapLocal>>(new Map());
 
+  // brew/gazetteer.json, by map entry id; loaded once the map is up, or as soon as something is selected
+  readonly gazetteer = signal<ReadonlyMap<string, GazetteerEntry>>(new Map());
+  readonly selectedLore = computed(() => {
+    const loc = this.selectedLocation();
+    return loc ? this.gazetteer().get(loc.id) : undefined;
+  });
+  // reading mode: stays on while moving between places, but the panel only opens for those with more to read
+  readonly loreOpen = signal(false);
+  readonly panelOpen = computed(() => this.loreOpen() && hasMoreToRead(this.selectedLore()));
+
   private dataService = inject(DndDataService);
   private http = inject(HttpClient);
   private destroyRef = inject(DestroyRef);
@@ -156,6 +172,28 @@ export class HexmapComponent implements AfterViewInit {
   private pendingHighlight?: () => void;
   private refreshLabels?: () => void;
   private preserveZoomNext = false;
+  private gazetteerRequested = false;
+  // what the reading panel was showing last time it changed, to tell opening it from moving to another place
+  private panelShown: { open: boolean; id?: string } = { open: false };
+
+  constructor() {
+    effect(() => {
+      if (this.selectedLocation()) {
+        this.loadGazetteer();
+      }
+    });
+    // opening the panel over a place moves the map so the place isn't hidden under it; moving to a new
+    // place with the panel open is handled by showLocation, which already aims beside the panel
+    effect(() => {
+      const open = this.panelOpen();
+      const loc = this.selectedLocation();
+      const opened = open && !this.panelShown.open && loc?.id === this.panelShown.id;
+      this.panelShown = { open, id: loc?.id };
+      if (opened && loc) {
+        this.keepClearOfPanel(loc);
+      }
+    });
+  }
 
   readonly filteredLocations = computed(() =>
     this.searchOpen() ? searchLocations(this.allLocations(), this.searchQuery()) : []
@@ -164,7 +202,12 @@ export class HexmapComponent implements AfterViewInit {
   ngAfterViewInit(): void {
     this.trackNavbarHeight();
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === 'Escape' && !this.measuring() && !this.searchOpen() && this.selectedLocation()) {
+      if (event.key !== 'Escape' || this.measuring() || this.searchOpen()) {
+        return;
+      }
+      if (this.panelOpen()) {
+        this.loreOpen.set(false);
+      } else if (this.selectedLocation()) {
         this.clearSelection();
       }
     };
@@ -189,6 +232,28 @@ export class HexmapComponent implements AfterViewInit {
         this.localsById.set(localMap);
         this.allLocations.set(buildSearchIndex(data, regions, localMap));
         this.followRoute();
+        this.destroyRef.onDestroy(whenIdle(() => this.loadGazetteer()));
+      });
+  }
+
+  hasLore(id: string): boolean {
+    return this.gazetteer().has(id);
+  }
+
+  private loadGazetteer(): void {
+    if (this.gazetteerRequested) {
+      return;
+    }
+    this.gazetteerRequested = true;
+    this.dataService
+      .getGazetteer()
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: entries => this.gazetteer.set(entries),
+        // the map works without lore; a later selection tries again
+        error: () => {
+          this.gazetteerRequested = false;
+        }
       });
   }
 
@@ -276,6 +341,7 @@ export class HexmapComponent implements AfterViewInit {
 
   clearSelection(): void {
     this.selectedLocation.set(null);
+    this.loreOpen.set(false);
     this.clearHighlight();
     this.refreshLabels?.();
     const local = this.activeLocal();
@@ -378,11 +444,12 @@ export class HexmapComponent implements AfterViewInit {
       map.setMaxZoom(targetZoom);
     }
     const target = toLatLng(loc.x, loc.y);
+    const center = this.centerBesidePanel(map, target, targetZoom);
     this.clearHighlight();
     // already there, so the map won't move: just ping it again
     const atTarget =
       Math.abs(map.getZoom() - targetZoom) < 0.01 &&
-      map.latLngToContainerPoint(target).distanceTo(map.getSize().divideBy(2)) < 1;
+      map.latLngToContainerPoint(center).distanceTo(map.getSize().divideBy(2)) < 1;
     if (atTarget) {
       this.highlightAt(target);
       return;
@@ -395,12 +462,47 @@ export class HexmapComponent implements AfterViewInit {
     map.once('moveend', onMoveEnd);
     if (animate) {
       if (preserveZoom && Math.abs(map.getZoom() - targetZoom) < 0.01) {
-        map.panTo(target, { animate: true, duration: 0.45 });
+        map.panTo(center, { animate: true, duration: 0.45 });
       } else {
-        map.flyTo(target, targetZoom, { duration: 1.1 });
+        map.flyTo(center, targetZoom, { duration: 1.1 });
       }
     } else {
-      map.setView(target, targetZoom);
+      map.setView(center, targetZoom);
+    }
+  }
+
+  // how much of the map the reading panel covers, from the left (desktop) or the bottom (phones)
+  private readingPanelInset(map: L.Map): { left: number; bottom: number } {
+    if (!this.panelOpen()) {
+      return { left: 0, bottom: 0 };
+    }
+    const { x: width, y: height } = map.getSize();
+    const { margin, width: panelWidth, sheetHeight, phoneMaxWidth } = READING_PANEL;
+    return window.innerWidth < phoneMaxWidth
+      ? { left: 0, bottom: height * sheetHeight + margin }
+      : { left: Math.min(panelWidth, width - 2 * margin) + margin, bottom: 0 };
+  }
+
+  // the map center that puts a point in the middle of what the reading panel leaves showing
+  private centerBesidePanel(map: L.Map, point: L.LatLng, zoom: number): L.LatLng {
+    const { left, bottom } = this.readingPanelInset(map);
+    if (!left && !bottom) {
+      return point;
+    }
+    return map.unproject(map.project(point, zoom).add([-left / 2, bottom / 2]), zoom);
+  }
+
+  // pans a place out from under the reading panel, if it's under it (or right at its edge)
+  private keepClearOfPanel(loc: SearchableLocation): void {
+    const map = this.map;
+    if (!map) {
+      return;
+    }
+    const { left, bottom } = this.readingPanelInset(map);
+    const point = map.latLngToContainerPoint(toLatLng(loc.x, loc.y));
+    const edge = 40;
+    if (point.x < left + edge || point.y > map.getSize().y - bottom - edge) {
+      map.panTo(this.centerBesidePanel(map, toLatLng(loc.x, loc.y), map.getZoom()), { animate: true, duration: 0.45 });
     }
   }
 

@@ -31,6 +31,11 @@
   }
 }
 
+// the gazetteer reading panel runs down the same side
+:host-context(.reading-panel-open) .map-align-panel {
+  display: none;
+}
+
 .map-align-title {
   font-weight: bold;
 }
