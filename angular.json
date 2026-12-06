@@ -31,7 +31,12 @@
             },
             "assets": [
               "src/favicon.ico",
-              "src/assets",
+              {
+                "glob": "**/*",
+                "input": "src/assets",
+                "output": "assets",
+                "ignore": ["map/.build-cache.json"]
+              },
               "src/manifest.json",
               "src/icon_x192.png",
               "src/icon_x512.png",
@@ -66,6 +71,32 @@
           },
           "configurations": {
             "production": {
+              "assets": [
+                "src/favicon.ico",
+                {
+                  "glob": "**/*",
+                  "input": "src/assets",
+                  "output": "assets",
+                  "ignore": ["map/.build-cache.json", "map/regions/*/preview.webp"]
+                },
+                "src/manifest.json",
+                "src/icon_x192.png",
+                "src/icon_x512.png",
+                "src/icon_maskable_192.png",
+                "src/icon_maskable_512.png",
+                {
+                  "glob": "royal-seal.png",
+                  "input": "src/scss-theme/images",
+                  "output": "."
+                },
+                "src/robots.txt",
+                "src/llms.txt",
+                {
+                  "glob": "**/*",
+                  "input": "src/.well-known",
+                  "output": ".well-known"
+                }
+              ],
               "optimization": {
                 "scripts": true,
                 "styles": {
