@@ -13,6 +13,7 @@ import { Feat, RawFeat } from 'src/app/models/feat';
 import { OtherFeature, RawOtherFeature, hasKnownFeatureType, normalizeOtherFeature } from 'src/app/models/otherFeature';
 import { Condition, RawCondition, normalizeCondition } from 'src/app/models/condition';
 import { Rule, RawRule, normalizeRule } from 'src/app/models/rule';
+import { MapLocationsData, MapLocationsFile, flattenMapLocations } from 'src/app/models/map-location';
 import { slugify } from 'src/app/shared/helpers/slug';
 
 const DATA_ROOT = 'assets/data';
@@ -229,99 +230,4 @@ function groupByClassName<T extends { className?: string }>(entries: T[]): Map<s
     grouped.set(key, list);
   }
   return grouped;
-}
-
-// [name, x, y] in world-image pixels
-// what a place is, which picks its icon; cities default to 'city', towns to 'town' and Shizomi's places to 'landmark'
-export const MAP_PLACE_TYPES = [
-  'capital',
-  'city',
-  'town',
-  'village',
-  'fort',
-  'manor',
-  'temple',
-  'monastery',
-  'ruins',
-  'dungeon',
-  'camp',
-  'lair',
-  'tower',
-  'dam',
-  'mountain',
-  'forest',
-  'landmark'
-] as const;
-export type MapPlaceType = (typeof MAP_PLACE_TYPES)[number];
-
-// [name, x, y, type?]
-export type MapCoordEntry = [string, number, number, MapPlaceType?];
-
-export type MapPlaceKind = 'city' | 'town' | 'shizomi';
-
-export interface MapPlace {
-  name: string;
-  x: number;
-  y: number;
-  kind: MapPlaceKind;
-  type?: MapPlaceType;
-  // campaign region group from mapLocations.json
-  region: string;
-}
-
-export const MAP_LABEL_KINDS = ['continent', 'country', 'region', 'water', 'mountains', 'forest'] as const;
-export type MapLabelKind = (typeof MAP_LABEL_KINDS)[number];
-
-// a name drawn onto the map itself that scales (vs. a city/town which doesn't)
-export interface MapLabel {
-  name: string;
-  kind: MapLabelKind;
-  // letter height in world-image pixels
-  size: number;
-  // one point centers the label there; multiple points make a line or curve for the word to follow
-  path: [number, number][];
-  // campaign region group from mapLocations.json (set when flattened)
-  region?: string;
-}
-
-export interface MapLocationsGroup {
-  labels?: MapLabel[];
-  cities?: MapCoordEntry[];
-  towns?: MapCoordEntry[];
-  shizomi?: MapCoordEntry[];
-}
-
-export interface MapLocationsData {
-  labels: (MapLabel & { region: string })[];
-  // ordered by importance (cities, then towns, then shizomi) for decluttering
-  places: MapPlace[];
-}
-
-// a label's or place's id, from its name like the rest of the data (so renaming it renames the id, and the link
-// checker catches anything still pointing at the old one); ids are unique across labels and places
-export function mapEntryId(name: string): string {
-  return slugify(name);
-}
-
-// brew/mapLocations.json groups everything by campaign region for easier editing
-// so this flattens them into lists to draw while keeping each entry's region name
-export type MapLocationsFile = Record<string, MapLocationsGroup>;
-
-const PLACE_BUCKETS: [keyof Pick<MapLocationsGroup, 'cities' | 'towns' | 'shizomi'>, MapPlaceKind][] = [
-  ['cities', 'city'],
-  ['towns', 'town'],
-  ['shizomi', 'shizomi']
-];
-
-export function flattenMapLocations(file: MapLocationsFile): MapLocationsData {
-  const entries = Object.entries(file);
-  const labels = entries.flatMap(([region, group]) =>
-    (group.labels ?? []).map(label => ({ ...label, region }))
-  );
-  const places = PLACE_BUCKETS.flatMap(([bucket, kind]) =>
-    entries.flatMap(([region, group]) =>
-      (group[bucket] ?? []).map(([name, x, y, type]) => ({ name, x, y, kind, type, region }))
-    )
-  );
-  return { labels, places };
 }

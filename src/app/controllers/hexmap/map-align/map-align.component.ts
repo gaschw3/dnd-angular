@@ -77,7 +77,8 @@ export class MapAlignComponent {
       bubblingMouseEvents: false,
       zIndex: 1000
     }).addTo(map);
-    this.overlay.getElement().addEventListener('mousedown', (event: MouseEvent) => this.startDrag(event));
+    // an image overlay has its element once it is on the map
+    this.overlay.getElement()!.addEventListener('mousedown', (event: MouseEvent) => this.startDrag(event));
 
     this.handle = L.marker(this.corner(), {
       draggable: true,

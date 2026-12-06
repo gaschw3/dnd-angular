@@ -2,8 +2,11 @@ import {
   IconDefinition,
   faBridgeWater,
   faCampground,
+  faCompass,
   faCrown,
   faDungeon,
+  faEarthAmericas,
+  faFlag,
   faHouse,
   faHouseChimney,
   faLocationDot,
@@ -15,11 +18,12 @@ import {
   faSynagogue,
   faTowerObservation,
   faTree,
-  faVihara
+  faVihara,
+  faWater
 } from '@fortawesome/free-solid-svg-icons';
 import { faFortAwesome } from '@fortawesome/free-brands-svg-icons';
 
-import { MapPlaceType } from 'src/app/shared/services/dnd-data.service';
+import { MapLabelKind, MapPlaceType } from 'src/app/models/map-location';
 
 // the icon on each type of place's pin, and its name in the search results
 export const PLACE_TYPES: Record<MapPlaceType, { icon: IconDefinition; label: string }> = {
@@ -40,6 +44,16 @@ export const PLACE_TYPES: Record<MapPlaceType, { icon: IconDefinition; label: st
   mountain: { icon: faMountain, label: 'Mountain' },
   forest: { icon: faTree, label: 'Forest' },
   landmark: { icon: faLocationDot, label: 'Landmark' }
+};
+
+// icons for painted map labels in search results and the place card
+export const LABEL_ICONS: Record<MapLabelKind, IconDefinition> = {
+  continent: faEarthAmericas,
+  country: faFlag,
+  region: faCompass,
+  water: faWater,
+  mountains: faMountain,
+  forest: faTree
 };
 
 // a FontAwesome icon as a bare SVG element, for map pins Leaflet builds outside Angular

@@ -6,48 +6,26 @@ import { Title } from '@angular/platform-browser';
 import { ActivatedRoute, Router } from '@angular/router';
 import * as L from 'leaflet';
 import { IconComponent } from 'src/app/shared/icon/icon.component';
-import { faLocationDot } from '@fortawesome/free-solid-svg-icons';
-import { Observable, forkJoin } from 'rxjs';
+import { faArrowLeft, faLocationDot } from '@fortawesome/free-solid-svg-icons';
+import { Observable, catchError, combineLatest, forkJoin, of } from 'rxjs';
 
+import { MAP_LABEL_KINDS, MAP_PLACE_KINDS, MapLabelKind, MapLocationsData, MapPlaceKind, mapEntryId } from 'src/app/models/map-location';
 import { pageTitle } from 'src/app/shared/list-page/list-detail';
-import { DndDataService, MapLabelKind, MapLocationsData, mapEntryId } from 'src/app/shared/services/dnd-data.service';
+import { DndDataService } from 'src/app/shared/services/dnd-data.service';
 import { MapAlignComponent } from './map-align/map-align.component';
 import type { MapAlignTarget } from './map-align/map-align.component';
-import { MAP_ROOT, MAX_ZOOM, MapRegion, NATIVE_ZOOM, TileSpan, WORLD_MAX_ZOOM, ZOOM_SNAP } from './map-config';
-import { WORLD_BOUNDS, WORLD_CRS, toLatLng, toLatLngBounds } from './map-geo';
-import { LABEL_CATEGORY, PlaceKind, clearLabelBoxes, clearPlaceExtents, declutterPlaces, labelCenter, labelZoom, paintedLabel, place, placeType, placeZoom, showPaintedLabels } from './map-labels';
-import { PLACE_TYPES } from './place-icons';
+import { MAP_ROOT, MAX_ZOOM, MapLocal, MapRegion, NATIVE_ZOOM, TileSpan, WORLD_MAX_ZOOM, ZOOM_SNAP } from './map-config';
+import { WORLD_BOUNDS, WORLD_CRS, createPixelCrs, toLatLng, toLatLngBounds } from './map-geo';
+import { clearLabelBoxes, clearPlaceExtents, declutterPlaces, paintedLabel, place, showPaintedLabels, syncPaintedLabels, syncPlaces } from './map-labels';
+import { MapPlaceCardComponent } from './map-place-card/map-place-card.component';
+import { SearchableLocation, buildSearchIndex, searchLocations } from './map-search';
 
 const LEAFLET_CSS = 'leaflet.css';
 // transparent fallback for empty tiles skipped by build-map-tiles.mjs
 const EMPTY_TILE = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
 
-// smallest placed region covering (x, y), so sub-regions take precedence over the region they sit in
-function containingRegion(x: number, y: number, regions: MapRegion[]): MapRegion | undefined {
-  let best: MapRegion | undefined;
-  let bestArea = Infinity;
-  for (const region of regions) {
-    if (!region.bounds) {
-      continue;
-    }
-    const [[left, top], [right, bottom]] = region.bounds;
-    if (x >= left && x <= right && y >= top && y <= bottom) {
-      const area = (right - left) * (bottom - top);
-      if (area < bestArea) {
-        best = region;
-        bestArea = area;
-      }
-    }
-  }
-  return best;
-}
-
 // builds a regional tile layer that skips requests for transparent tiles omitted by build-map-tiles.mjs
-function regionTileLayer(
-  urlTemplate: string,
-  options: Record<string, unknown>,
-  tiles?: Record<string, TileSpan[]>
-): L.TileLayer {
+function regionTileLayer(urlTemplate: string, options: L.TileLayerOptions, tiles?: Record<string, TileSpan[]>): L.TileLayer {
   const layer = L.tileLayer(urlTemplate, options);
   if (!tiles) {
     return layer;
@@ -66,8 +44,9 @@ function regionTileLayer(
     index.set(Number(zoomKey), rows);
   }
   const defaultGetTileUrl = layer.getTileUrl.bind(layer);
-  layer.getTileUrl = function (coords: { x: number; y: number; z: number }): string {
-    const spans = index.get(this._getZoomForUrl())?.get(coords.y);
+  // coords.z is already the tile zoom, capped at maxNativeZoom
+  layer.getTileUrl = (coords: L.Coords): string => {
+    const spans = index.get(coords.z)?.get(coords.y);
     if (!spans?.some(([start, end]) => coords.x >= start && coords.x <= end)) {
       return EMPTY_TILE;
     }
@@ -103,24 +82,37 @@ const HIGHLIGHT_PANE = 'highlightPane';
 // margin around detailed regions so panning slightly off a tiny inset doesn't snap the zoom back out
 const DETAIL_ZOOM_PAD = 0.35;
 
-interface SearchableLocation {
-  id: string;
+// a layers-control toggle and the label and place kinds it shows; toggles with nothing on the map are left out
+interface OverlaySpec {
   name: string;
-  category: string;
-  region: string;
-  x: number;
-  y: number;
-  zoom: number;
+  labels?: readonly MapLabelKind[];
+  places?: readonly MapPlaceKind[];
 }
 
+const WORLD_OVERLAYS: OverlaySpec[] = [
+  { name: 'Continents & countries', labels: ['continent', 'country'] },
+  { name: 'Regions', labels: ['region'] },
+  { name: 'Water', labels: ['water'] },
+  { name: 'Mountains & forests', labels: ['mountains', 'forest'] },
+  { name: 'Cities', places: ['city'] },
+  { name: 'Towns', places: ['town'] },
+  { name: 'Landmarks', places: ['poi'] }
+];
+
+const LOCAL_OVERLAYS: OverlaySpec[] = [
+  { name: 'Areas', labels: MAP_LABEL_KINDS },
+  { name: 'Places', places: MAP_PLACE_KINDS }
+];
+
 @Component({
-  imports: [FormsModule, IconComponent, MapAlignComponent],
+  imports: [FormsModule, IconComponent, MapAlignComponent, MapPlaceCardComponent],
   selector: 'app-hexmap',
   templateUrl: './hexmap.component.html',
   styleUrls: ['./hexmap.component.scss']
 })
 export class HexmapComponent implements AfterViewInit {
   readonly faLocationDot = faLocationDot;
+  readonly faArrowLeft = faArrowLeft;
   private readonly mapEl = viewChild.required<ElementRef<HTMLDivElement>>('mapEl');
   private map?: L.Map;
   // dev builds only: the map, regions and their layers, for the align tool
@@ -129,7 +121,10 @@ export class HexmapComponent implements AfterViewInit {
   readonly searchQuery = signal('');
   readonly searchOpen = signal(false);
   readonly activeResultIndex = signal(0);
-  private readonly allLocations = signal<SearchableLocation[]>([]);
+  readonly selectedLocation = signal<SearchableLocation | null>(null);
+  readonly activeLocal = signal<MapLocal | null>(null);
+  readonly allLocations = signal<SearchableLocation[]>([]);
+  readonly localsById = signal<ReadonlyMap<string, MapLocal>>(new Map());
 
   private dataService = inject(DndDataService);
   private http = inject(HttpClient);
@@ -138,52 +133,47 @@ export class HexmapComponent implements AfterViewInit {
   private route = inject(ActivatedRoute);
   private router = inject(Router);
   private title = inject(Title);
+  private mapData?: MapLocationsData;
+  private regions: MapRegion[] = [];
+  private savedWorldView?: { center: L.LatLng; zoom: number };
+  private teardownMap?: () => void;
   private highlight?: L.Marker;
   private highlightTimer?: ReturnType<typeof setTimeout>;
   private pendingHighlight?: () => void;
+  private refreshLabels?: () => void;
+  private preserveZoomNext = false;
 
-  readonly filteredLocations = computed(() => {
-    const q = this.searchQuery().trim().toLowerCase();
-    if (!q || !this.searchOpen()) {
-      return [];
-    }
-    const prefix: SearchableLocation[] = [];
-    const nameMatch: SearchableLocation[] = [];
-    const metaMatch: SearchableLocation[] = [];
-    for (const loc of this.allLocations()) {
-      const name = loc.name.toLowerCase();
-      if (name.startsWith(q)) {
-        prefix.push(loc);
-      } else if (name.includes(q)) {
-        nameMatch.push(loc);
-      } else if (loc.category.toLowerCase().includes(q) || loc.region.toLowerCase().includes(q)) {
-        metaMatch.push(loc);
-      }
-    }
-    return [...prefix, ...nameMatch, ...metaMatch].slice(0, 12);
-  });
+  readonly filteredLocations = computed(() =>
+    this.searchOpen() ? searchLocations(this.allLocations(), this.searchQuery()) : []
+  );
 
   ngAfterViewInit(): void {
     this.trackNavbarHeight();
-    this.destroyRef.onDestroy(() => {
-      this.clearHighlight();
-      if (this.map) {
-        this.map.remove();
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape' && !this.searchOpen() && this.selectedLocation()) {
+        this.clearSelection();
       }
+    };
+    document.addEventListener('keydown', onKey);
+    this.destroyRef.onDestroy(() => {
+      document.removeEventListener('keydown', onKey);
+      this.destroyCurrentMap();
     });
 
     forkJoin([
       this.dataService.getMapLocations(),
       this.http.get<MapRegion[]>(`${MAP_ROOT}/regions.json`),
+      this.http.get<MapLocal[]>(`${MAP_ROOT}/locals.json`).pipe(catchError(() => of<MapLocal[]>([]))),
       loadStylesheet(LEAFLET_CSS)
     ])
       .pipe(takeUntilDestroyed(this.destroyRef))
-      .subscribe(([data, regions]) => {
-        this.buildSearchIndex(data, regions);
-        const initialId = this.route.snapshot.paramMap.get('place');
-        const initialLoc = initialId ? this.allLocations().find(entry => entry.id === initialId) : undefined;
-        this.initMap(data, regions, initialLoc);
-        this.followRoute(initialLoc);
+      .subscribe(([data, regions, locals]) => {
+        this.mapData = data;
+        this.regions = regions;
+        const localMap = new Map(locals.map(local => [local.id, local]));
+        this.localsById.set(localMap);
+        this.allLocations.set(buildSearchIndex(data, regions, localMap));
+        this.followRoute();
       });
   }
 
@@ -210,35 +200,129 @@ export class HexmapComponent implements AfterViewInit {
       this.activeResultIndex.update(i => (i - 1 + results.length) % results.length);
     } else if (event.key === 'Enter') {
       event.preventDefault();
-      const chosen = results[this.activeResultIndex()] ?? results[0];
-      if (chosen) {
-        this.flyToLocation(chosen);
-      }
+      this.pickResult(results[this.activeResultIndex()] ?? results[0]);
     }
   }
 
-  // /map/:place centres on that place: straight there when the page opens on it, flying there afterwards
-  private followRoute(initialLoc?: SearchableLocation): void {
+  pickResult(loc: SearchableLocation): void {
+    this.searchQuery.set('');
+    this.activeResultIndex.set(0);
+    this.goTo(loc);
+  }
+
+  // going to a place links to it, so the address can be shared or bookmarked;
+  // preserveZoom keeps the view if the user is already zoomed in closer, for clicking pins
+  goTo(loc: SearchableLocation, preserveZoom = false): void {
+    this.searchOpen.set(false);
+    const samePlace =
+      this.route.snapshot.paramMap.get('place') === loc.id &&
+      this.route.snapshot.queryParamMap.get('view') !== 'local';
+    if (samePlace) {
+      // already its address, so the router won't emit again
+      this.selectedLocation.set(loc);
+      this.refreshLabels?.();
+      this.showLocation(loc, true, preserveZoom);
+    } else {
+      this.preserveZoomNext = preserveZoom;
+      this.router.navigate(['/map', loc.id]);
+    }
+  }
+
+  openLocalMap(id: string): void {
+    if (!this.localsById().has(id)) {
+      return;
+    }
+    this.searchOpen.set(false);
+    this.router.navigate(['/map', id], { queryParams: { view: 'local' } });
+  }
+
+  exitLocalMap(): void {
+    const local = this.activeLocal();
+    if (!local) {
+      return;
+    }
+    const hasWorldEntry = this.allLocations().some(entry => entry.id === local.id && !entry.mapId);
+    if (hasWorldEntry) {
+      this.router.navigate(['/map', local.id]);
+    } else {
+      this.router.navigate(['/map']);
+    }
+  }
+
+  clearSelection(): void {
+    this.selectedLocation.set(null);
+    this.clearHighlight();
+    this.refreshLabels?.();
+    const local = this.activeLocal();
+    if (local) {
+      this.router.navigate(['/map', local.id], { queryParams: { view: 'local' }, replaceUrl: true });
+    } else if (this.route.snapshot.paramMap.get('place')) {
+      this.router.navigate(['/map'], { replaceUrl: true });
+    }
+  }
+
+  private selectPin(id: string): void {
+    const loc = this.allLocations().find(entry => entry.id === id);
+    if (loc) {
+      this.goTo(loc, true);
+    }
+  }
+
+  // /map, /map/:place and /map/:place?view=local drive both the active map (world vs. local) and the camera
+  private followRoute(): void {
     let first = true;
-    this.route.paramMap.pipe(takeUntilDestroyed(this.destroyRef)).subscribe(params => {
-      const id = params.get('place');
-      const loc = id ? this.allLocations().find(entry => entry.id === id) : undefined;
-      if (id && !loc) {
-        // a renamed or mistyped place: fall back to the plain map
-        this.router.navigate(['/map'], { replaceUrl: true });
-        return;
-      }
-      this.title.setTitle(pageTitle(loc ? `${loc.name} · Map` : 'Map'));
-      if (loc) {
-        if (first && loc === initialLoc) {
-          // initMap already opened directly on initialLoc, so just pulse it
-          this.highlightAt(toLatLng(loc.x, loc.y));
-        } else {
-          this.showLocation(loc, !first);
+    combineLatest([this.route.paramMap, this.route.queryParamMap])
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe(([params, query]) => {
+        const id = params.get('place');
+        const wantLocal = query.get('view') === 'local';
+        const loc = id ? this.allLocations().find(entry => entry.id === id) : undefined;
+        const directLocal = id ? this.localsById().get(id) : undefined;
+        if (id && !loc && !directLocal) {
+          // a renamed or mistyped place: fall back to the plain map
+          this.router.navigate(['/map'], { replaceUrl: true });
+          return;
         }
-      }
-      first = false;
-    });
+        const targetLocal = loc?.mapId
+          ? (this.localsById().get(loc.mapId) ?? null)
+          : wantLocal && directLocal
+            ? directLocal
+            : null;
+        // entering a city/dungeon map via ?view=local shows the map itself rather than its overworld card
+        const selected = loc && (!wantLocal || !!loc.mapId) ? loc : null;
+        const preserveZoom = this.preserveZoomNext;
+        this.preserveZoomNext = false;
+
+        this.selectedLocation.set(selected);
+        this.title.setTitle(
+          pageTitle(selected ? `${selected.name} · Map` : targetLocal ? `${targetLocal.name} · Map` : 'Map')
+        );
+
+        const switchedMap = !this.map || (this.activeLocal()?.id ?? null) !== (targetLocal?.id ?? null);
+        if (switchedMap) {
+          if (this.map && !this.activeLocal()) {
+            this.savedWorldView = { center: this.map.getCenter(), zoom: this.map.getZoom() };
+          }
+          this.destroyCurrentMap();
+          this.activeLocal.set(targetLocal);
+          if (targetLocal) {
+            this.initLocalMap(targetLocal, selected ?? undefined);
+          } else {
+            this.initWorldMap(selected ?? undefined);
+          }
+          if (selected) {
+            this.highlightAt(toLatLng(selected.x, selected.y));
+          }
+        } else {
+          this.refreshLabels?.();
+          if (selected) {
+            this.showLocation(selected, !first, preserveZoom);
+          } else {
+            this.clearHighlight();
+          }
+        }
+        first = false;
+      });
   }
 
   // the map sits just below the sticky navbar, whose height changes as it wraps; ignore the mobile
@@ -260,33 +344,21 @@ export class HexmapComponent implements AfterViewInit {
     this.destroyRef.onDestroy(() => observer.disconnect());
   }
 
-  // picking a search result links to it, so the address can be shared or bookmarked
-  flyToLocation(loc: SearchableLocation): void {
-    this.searchQuery.set('');
-    this.searchOpen.set(false);
-    this.activeResultIndex.set(0);
-    if (this.route.snapshot.paramMap.get('place') === loc.id) {
-      // already its address, so the router won't emit again
-      this.showLocation(loc, true);
-    } else {
-      this.router.navigate(['/map', loc.id]);
-    }
-  }
-
-  private showLocation(loc: SearchableLocation, animate: boolean): void {
+  private showLocation(loc: SearchableLocation, animate: boolean, preserveZoom = false): void {
     const map = this.map;
     if (!map) {
       return;
     }
+    const targetZoom = preserveZoom ? Math.max(map.getZoom(), loc.zoom) : loc.zoom;
     // allowDetailZoom raises maxZoom only after moveend, so unlock deep zoom ahead of the move
-    if (loc.zoom > map.getMaxZoom()) {
-      map.setMaxZoom(loc.zoom);
+    if (targetZoom > map.getMaxZoom()) {
+      map.setMaxZoom(targetZoom);
     }
     const target = toLatLng(loc.x, loc.y);
     this.clearHighlight();
     // already there, so the map won't move: just ping it again
     const atTarget =
-      Math.abs(map.getZoom() - loc.zoom) < 0.01 &&
+      Math.abs(map.getZoom() - targetZoom) < 0.01 &&
       map.latLngToContainerPoint(target).distanceTo(map.getSize().divideBy(2)) < 1;
     if (atTarget) {
       this.highlightAt(target);
@@ -299,9 +371,13 @@ export class HexmapComponent implements AfterViewInit {
     this.pendingHighlight = onMoveEnd;
     map.once('moveend', onMoveEnd);
     if (animate) {
-      map.flyTo(target, loc.zoom, { duration: 1.1 });
+      if (preserveZoom && Math.abs(map.getZoom() - targetZoom) < 0.01) {
+        map.panTo(target, { animate: true, duration: 0.45 });
+      } else {
+        map.flyTo(target, targetZoom, { duration: 1.1 });
+      }
     } else {
-      map.setView(target, loc.zoom);
+      map.setView(target, targetZoom);
     }
   }
 
@@ -327,49 +403,19 @@ export class HexmapComponent implements AfterViewInit {
     this.highlight = undefined;
   }
 
-  private buildSearchIndex(data: MapLocationsData, regions: MapRegion[]): void {
-    const labels = data.labels.map(label => {
-      const [x, y] = labelCenter(label);
-      const region = containingRegion(x, y, regions);
-      const maxZoom = Math.max(WORLD_MAX_ZOOM, region?.nativeZoom ?? WORLD_MAX_ZOOM);
-      return {
-        id: mapEntryId(label.name),
-        name: label.name.replace(/\n/g, ' '),
-        category: LABEL_CATEGORY[label.kind],
-        region: label.region,
-        x,
-        y,
-        zoom: labelZoom(label, maxZoom)
-      };
-    });
-    const places = data.places.map(entry => {
-      const region = containingRegion(entry.x, entry.y, regions);
-      const maxZoom = Math.max(WORLD_MAX_ZOOM, region?.nativeZoom ?? WORLD_MAX_ZOOM);
-      return {
-        id: mapEntryId(entry.name),
-        name: entry.name,
-        category: PLACE_TYPES[placeType(entry)].label,
-        region: entry.region,
-        x: entry.x,
-        y: entry.y,
-        zoom: placeZoom(entry.kind, region, maxZoom)
-      };
-    });
-    this.allLocations.set([...labels, ...places]);
+  private destroyCurrentMap(): void {
+    this.clearHighlight();
+    this.refreshLabels = undefined;
+    this.alignTarget.set(null);
+    this.teardownMap?.();
+    this.teardownMap = undefined;
+    if (this.map) {
+      this.map.remove();
+      this.map = undefined;
+    }
   }
 
-  private initMap(data: MapLocationsData, regions: MapRegion[], initialLoc?: SearchableLocation): void {
-    const initialCenter = initialLoc ? toLatLng(initialLoc.x, initialLoc.y) : toLatLng(4210, 973);
-    const initialZoom = initialLoc ? initialLoc.zoom : 4;
-    const initialMaxZoom = initialLoc ? Math.max(WORLD_MAX_ZOOM, initialLoc.zoom) : WORLD_MAX_ZOOM;
-    const map = L.map(this.mapEl().nativeElement, {
-      crs: WORLD_CRS,
-      zoomSnap: ZOOM_SNAP,
-      maxZoom: initialMaxZoom,
-      maxBounds: WORLD_BOUNDS,
-      maxBoundsViscosity: 1,
-      zoomControl: false
-    }).setView(initialCenter, initialZoom);
+  private setupBaseMap(map: L.Map, bounds: L.LatLngBounds, fillViewport: boolean): { destroyed: () => boolean } {
     this.map = map;
     L.control.zoom({ position: 'bottomright' }).addTo(map);
     map.createPane(HIGHLIGHT_PANE).style.zIndex = '550';
@@ -379,14 +425,77 @@ export class HexmapComponent implements AfterViewInit {
       }
     });
 
-    // never zoom out past the point where the world still fills the view
-    const clampMinZoom = () => map.setMinZoom(map.getBoundsZoom(WORLD_BOUNDS, true));
+    const clampMinZoom = () => map.setMinZoom(map.getBoundsZoom(bounds, fillViewport));
     clampMinZoom();
     map.on('resize', clampMinZoom);
     // Leaflet only notices window resizes, not the navbar or the pinned pages tray changing the map's size
     const resizeObserver = new ResizeObserver(() => map.invalidateSize());
     resizeObserver.observe(map.getContainer());
-    this.destroyRef.onDestroy(() => resizeObserver.disconnect());
+
+    map.on('click', () => {
+      if (this.selectedLocation()) {
+        this.clearSelection();
+      }
+    });
+    // the map element outlives each Leaflet map, so listeners added to it directly are removed by hand
+    const stopDevTools = isDevMode() ? this.addCoordinatePopup(map) : undefined;
+
+    let disposed = false;
+    this.teardownMap = () => {
+      disposed = true;
+      resizeObserver.disconnect();
+      stopDevTools?.();
+    };
+    return { destroyed: () => disposed };
+  }
+
+  // dev only: middle-click anywhere to read its pixel position for mapLocations.json
+  private addCoordinatePopup(map: L.Map): () => void {
+    const container = map.getContainer();
+    const onAuxClick = (event: MouseEvent) => {
+      if (event.button !== 1) {
+        return;
+      }
+      const { lat, lng } = map.mouseEventToLatLng(event);
+      L.popup()
+        .setLatLng([lat, lng])
+        .setContent(`[${Math.round(lng * 10) / 10}, ${Math.round(lat * 10) / 10}]`)
+        .openOn(map);
+    };
+    // keeps the browser's middle-button autoscroll from starting
+    const onMouseDown = (event: MouseEvent) => {
+      if (event.button === 1) {
+        event.preventDefault();
+      }
+    };
+    container.addEventListener('auxclick', onAuxClick);
+    container.addEventListener('mousedown', onMouseDown);
+    return () => {
+      container.removeEventListener('auxclick', onAuxClick);
+      container.removeEventListener('mousedown', onMouseDown);
+    };
+  }
+
+  private initWorldMap(initialLoc?: SearchableLocation): void {
+    const data = this.mapData;
+    if (!data) {
+      return;
+    }
+    const fallbackCenter = this.savedWorldView?.center ?? toLatLng(4210, 973);
+    const fallbackZoom = this.savedWorldView?.zoom ?? 4;
+    const initialCenter = initialLoc ? toLatLng(initialLoc.x, initialLoc.y) : fallbackCenter;
+    const initialZoom = initialLoc ? initialLoc.zoom : fallbackZoom;
+    const initialMaxZoom = Math.max(WORLD_MAX_ZOOM, initialZoom);
+
+    const map = L.map(this.mapEl().nativeElement, {
+      crs: WORLD_CRS,
+      zoomSnap: ZOOM_SNAP,
+      maxZoom: initialMaxZoom,
+      maxBounds: WORLD_BOUNDS,
+      maxBoundsViscosity: 1,
+      zoomControl: false
+    }).setView(initialCenter, initialZoom);
+    const lifecycle = this.setupBaseMap(map, WORLD_BOUNDS, true);
 
     L.tileLayer(`${MAP_ROOT}/world/{z}/{y}/{x}.webp`, {
       maxNativeZoom: NATIVE_ZOOM,
@@ -395,21 +504,53 @@ export class HexmapComponent implements AfterViewInit {
       noWrap: true
     }).addTo(map);
 
-    const regionLayers = this.addRegions(map, regions);
-    this.allowDetailZoom(map, regions);
+    const regionLayers = this.addRegions(map, this.regions);
+    this.allowDetailZoom(map, this.regions);
 
-    this.addLabels(map, data);
+    this.addLabels(map, data, undefined, NATIVE_ZOOM, WORLD_OVERLAYS, lifecycle.destroyed);
 
     if (isDevMode()) {
-      this.alignTarget.set({ map, regions, regionLayers });
-      // dev only: click anywhere to read its world-pixel position for mapLocations.json
-      map.on('click', (e: { latlng: L.LatLng }) =>
-        L.popup()
-          .setLatLng(e.latlng)
-          .setContent(`[${Math.round(e.latlng.lng * 10) / 10}, ${Math.round(e.latlng.lat * 10) / 10}]`)
-          .openOn(map)
-      );
+      this.alignTarget.set({ map, regions: this.regions, regionLayers });
     }
+  }
+
+  private initLocalMap(local: MapLocal, initialLoc?: SearchableLocation): void {
+    const data = this.mapData;
+    if (!data) {
+      return;
+    }
+    const { nativeZoom } = local;
+    const maxZoom = nativeZoom + 2;
+    const bounds = toLatLngBounds([[0, 0], local.size]);
+
+    const map = L.map(this.mapEl().nativeElement, {
+      crs: createPixelCrs(nativeZoom),
+      zoomSnap: ZOOM_SNAP,
+      maxZoom,
+      maxBounds: bounds.pad(0.08),
+      maxBoundsViscosity: 1,
+      zoomControl: false
+    });
+    if (initialLoc) {
+      map.setView(toLatLng(initialLoc.x, initialLoc.y), initialLoc.zoom);
+    } else {
+      map.fitBounds(bounds);
+    }
+    const lifecycle = this.setupBaseMap(map, bounds, false);
+
+    if (local.mode === 'tiles') {
+      L.tileLayer(`${MAP_ROOT}/locals/${local.id}/{z}/{y}/{x}.webp`, {
+        maxNativeZoom: nativeZoom,
+        maxZoom,
+        bounds,
+        noWrap: true,
+        errorTileUrl: EMPTY_TILE
+      }).addTo(map);
+    } else {
+      L.imageOverlay(`${MAP_ROOT}/locals/${local.id}/image.webp`, bounds).addTo(map);
+    }
+
+    this.addLabels(map, data, local.id, nativeZoom, LOCAL_OVERLAYS, lifecycle.destroyed);
   }
 
   // each placed region is its own tile layer, drawn in list order so sub-regions sit on top;
@@ -454,41 +595,74 @@ export class HexmapComponent implements AfterViewInit {
     update();
   }
 
-  // painted labels and places, grouped for the layers control
-  private addLabels(map: L.Map, data: MapLocationsData): void {
-    const painted = data.labels.map(paintedLabel);
-    const paintedGroup = (...kinds: MapLabelKind[]) =>
-      L.layerGroup(painted.filter(({ label }) => kinds.includes(label.kind)).map(({ layer }) => layer)).addTo(map);
+  // painted labels and places on the world map (mapId undefined) or one local map, each kind under its layers toggle;
+  // only entries near the viewport and zoom range are mounted
+  private addLabels(
+    map: L.Map,
+    data: MapLocationsData,
+    mapId: string | undefined,
+    nativeZoom: number,
+    overlaySpecs: OverlaySpec[],
+    destroyed: () => boolean
+  ): void {
+    const painted = data.labels.filter(label => label.mapId === mapId).map(paintedLabel);
+    const locals = this.localsById();
     // in order of importance: where two would overlap, the earlier one shows
-    const places = data.places.map(place);
-    const placeGroup = (kind: PlaceKind) =>
-      L.layerGroup(places.filter(p => p.kind === kind).map(p => p.marker)).addTo(map);
+    const places = data.places
+      .filter(entry => entry.mapId === mapId)
+      .map(entry =>
+        place(entry, {
+          hasLocalMap: locals.has(mapEntryId(entry.name)),
+          onSelect: id => this.selectPin(id),
+          onOpenLocal: id => this.openLocalMap(id)
+        })
+      );
 
-    L.control.layers(undefined, {
-      'Continents & countries': paintedGroup('continent', 'country'),
-      Regions: paintedGroup('region'),
-      Water: paintedGroup('water'),
-      'Mountains & forests': paintedGroup('mountains', 'forest'),
-      Cities: placeGroup('city'),
-      Towns: placeGroup('town'),
-      Shizomi: placeGroup('shizomi')
-    }, { collapsed: true }).addTo(map);
+    const paintedGroups = new Map<MapLabelKind, L.LayerGroup>();
+    const placeGroups = new Map<MapPlaceKind, L.LayerGroup>();
+    const overlays: Record<string, L.LayerGroup> = {};
+    for (const spec of overlaySpecs) {
+      const labelKinds = (spec.labels ?? []).filter(kind => painted.some(entry => entry.label.kind === kind));
+      const placeKinds = (spec.places ?? []).filter(kind => places.some(entry => entry.kind === kind));
+      if (labelKinds.length === 0 && placeKinds.length === 0) {
+        continue;
+      }
+      const group = L.layerGroup().addTo(map);
+      labelKinds.forEach(kind => paintedGroups.set(kind, group));
+      placeKinds.forEach(kind => placeGroups.set(kind, group));
+      overlays[spec.name] = group;
+    }
+    if (Object.keys(overlays).length > 0) {
+      L.control.layers(undefined, overlays, { collapsed: true }).addTo(map);
+    }
 
-    // painted labels start fading as a zoom starts; places are measured once it has finished
-    map.on('zoomanim', (e: { zoom: number }) => showPaintedLabels(painted, e.zoom));
+    this.bindLabelUpdates(map, painted, paintedGroups, places, placeGroups, nativeZoom, destroyed);
+  }
+
+  private bindLabelUpdates(
+    map: L.Map,
+    painted: ReturnType<typeof paintedLabel>[],
+    paintedGroups: ReadonlyMap<MapLabelKind, L.LayerGroup>,
+    places: ReturnType<typeof place>[],
+    placeGroups: ReadonlyMap<MapPlaceKind, L.LayerGroup>,
+    nativeZoom: number,
+    destroyed: () => boolean
+  ): void {
+    // painted labels start fading as a zoom starts; viewport mounting and decluttering settle at moveend
+    map.on('zoomanim', (e: L.ZoomAnimEvent) => showPaintedLabels(painted, e.zoom, nativeZoom));
     const update = () => {
-      showPaintedLabels(painted, map.getZoom());
-      declutterPlaces(places, painted, map);
+      const selectedId = this.selectedLocation()?.id;
+      syncPaintedLabels(painted, paintedGroups, map, nativeZoom);
+      showPaintedLabels(painted, map.getZoom(), nativeZoom);
+      syncPlaces(places, placeGroups, map, selectedId);
+      declutterPlaces(places, painted, map, selectedId);
     };
-    map.on('zoomend overlayadd overlayremove', update);
+    this.refreshLabels = update;
+    map.on('moveend overlayadd overlayremove', update);
     update();
     // re-measure once async web fonts finish swapping in
-    let destroyed = false;
-    this.destroyRef.onDestroy(() => {
-      destroyed = true;
-    });
     document.fonts?.ready.then(() => {
-      if (!destroyed) {
+      if (!destroyed()) {
         clearLabelBoxes(painted);
         clearPlaceExtents(places);
         update();

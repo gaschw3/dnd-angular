@@ -78,31 +78,158 @@ $label-fade: 0.35s;
   stroke-width: 0.12em;
 }
 
+// a place's or label's icon on a dark disc in its colour family, for search results and the place card
+.map-tone-disc {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: rgba(20, 16, 12, 0.74);
+  color: var(--pin-color, #fff7e6);
+}
+
+// cartographic colour families shared by map pins, search icons and the place card
+.map-place-type-capital {
+  --pin-color: #f5cb5c;
+}
+
+.map-place-type-city {
+  --pin-color: #fff7e6;
+}
+
+.map-place-type-town,
+.map-place-type-village,
+.map-place-type-manor {
+  --pin-color: #ede0c8;
+}
+
+.map-place-type-fort,
+.map-place-type-tower,
+.map-place-type-dam {
+  --pin-color: #9bc8eb;
+}
+
+.map-place-type-temple,
+.map-place-type-monastery {
+  --pin-color: #e2c2ff;
+}
+
+.map-place-type-ruins {
+  --pin-color: #dfb88a;
+}
+
+.map-place-type-dungeon,
+.map-place-type-lair,
+.map-place-type-camp {
+  --pin-color: #f28b79;
+}
+
+.map-place-type-forest {
+  --pin-color: #8fd67c;
+}
+
+.map-place-type-mountain {
+  --pin-color: #d6c7b2;
+}
+
+.map-place-type-landmark {
+  --pin-color: #7ce0d3;
+}
+
+.map-label-tone-continent,
+.map-label-tone-country {
+  --pin-color: #e8cfa0;
+}
+
+.map-label-tone-region {
+  --pin-color: #f6ecce;
+}
+
+.map-label-tone-water {
+  --pin-color: #9fd6f4;
+}
+
+.map-label-tone-mountains {
+  --pin-color: #f1c628;
+}
+
+.map-label-tone-forest {
+  --pin-color: #79c456;
+}
+
 // places: a pin centred on the point with the name to its right, at a fixed screen size
 .map-place {
+  cursor: pointer;
+  outline: none;
+
   > div {
     position: relative;
     transition: opacity $label-fade;
   }
 
   &.map-place-hidden {
+    visibility: hidden;
     pointer-events: none;
+    transition: visibility 0s $label-fade;
 
     > div {
       opacity: 0;
     }
   }
+
+  &:hover,
+  &:focus-visible {
+    z-index: 1000 !important;
+
+    .map-place-pin {
+      transform: translate(-50%, -50%) scale(1.22);
+      filter: drop-shadow(0 0 6px color-mix(in srgb, var(--pin-color, #fff) 85%, transparent));
+    }
+
+    .map-place-name {
+      color: #fff;
+      text-shadow:
+        0 0 3px #000,
+        0 0 6px rgba(0, 0, 0, 0.9),
+        0 0 10px color-mix(in srgb, var(--pin-color, #fff) 55%, transparent);
+    }
+  }
+
+  &:focus-visible .map-place-pin::after,
+  &.map-place-selected .map-place-pin::after {
+    content: '';
+    position: absolute;
+    inset: -6px;
+    border-radius: 50%;
+    border: 2px solid var(--pin-color, #fff);
+    box-shadow:
+      0 0 0 1.5px rgba(0, 0, 0, 0.7),
+      0 0 10px color-mix(in srgb, var(--pin-color, #fff) 75%, transparent);
+    pointer-events: none;
+  }
+
+  &.map-place-selected {
+    z-index: 950 !important;
+
+    .map-place-pin {
+      transform: translate(-50%, -50%) scale(1.22);
+      filter: drop-shadow(0 0 6px color-mix(in srgb, var(--pin-color, #fff) 85%, transparent));
+    }
+  }
 }
 
-// the place type's icon, centred on the point: white with a black outline drawn behind it
+// the place type's icon, centred on the point: coloured fill with a dark outline drawn behind it
 .map-place-pin {
   position: absolute;
   display: flex;
   align-items: center;
   justify-content: center;
   transform: translate(-50%, -50%);
-  color: #fff;
-  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.6));
+  color: var(--pin-color, #fff7e6);
+  transition:
+    transform 0.16s ease,
+    filter 0.16s ease;
 
   svg {
     width: 100%;
@@ -111,17 +238,12 @@ $label-fade: 0.35s;
   }
 
   path {
-    stroke: #000;
+    stroke: #16120e;
     stroke-width: 3px;
     stroke-linejoin: round;
     paint-order: stroke;
     vector-effect: non-scaling-stroke;
   }
-}
-
-// capitals in gold
-.map-place-type-capital {
-  color: #f2c94c;
 }
 
 .map-place-name {
@@ -131,6 +253,9 @@ $label-fade: 0.35s;
   white-space: nowrap;
   font-family: 'IM Fell English', serif;
   color: #fff;
+  transition:
+    color 0.16s ease,
+    text-shadow 0.16s ease;
   text-shadow:
     0 0 2px #000,
     0 0 3px #000,
@@ -147,10 +272,22 @@ $label-fade: 0.35s;
     left: 19px;
     font-size: 21px;
   }
+
+  &.map-place-type-capital {
+    .map-place-pin {
+      width: 34px;
+      height: 34px;
+    }
+
+    .map-place-name {
+      left: 21px;
+      color: #fce7a2;
+    }
+  }
 }
 
 .map-place-town,
-.map-place-shizomi {
+.map-place-poi {
   .map-place-pin {
     width: 22px;
     height: 22px;
@@ -160,13 +297,36 @@ $label-fade: 0.35s;
     left: 15px;
     font-size: 16px;
   }
+
+  &.map-place-type-capital {
+    .map-place-pin {
+      width: 25px;
+      height: 25px;
+    }
+
+    .map-place-name {
+      left: 17px;
+      color: #fce7a2;
+    }
+  }
 }
 
-// Shizomi's inset is a busy, brightly coloured street map, so its names sit on a dark backing
-.map-place-shizomi .map-place-name {
-  padding: 0 4px;
+// subtle indicator ring on overworld pins that have a standalone town/city/dungeon map
+.map-place-has-local .map-place-pin::before {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 1.5px dashed color-mix(in srgb, var(--pin-color, #fff) 85%, transparent);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.55);
+  pointer-events: none;
+}
+
+// bright, busy local street maps can enable a dark backing behind pin names via locals.json
+.local-label-backing .map-place-name {
+  padding: 0 5px;
   border-radius: 3px;
-  background: rgba(20, 16, 12, 0.72);
+  background: rgba(20, 16, 12, 0.76);
   text-shadow: none;
 }
 

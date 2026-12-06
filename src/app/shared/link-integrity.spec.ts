@@ -10,10 +10,10 @@ import { Feat } from 'src/app/models/feat';
 import { normalizeItem } from 'src/app/models/item';
 import { normalizeMonster } from 'src/app/models/monster';
 import { hasKnownFeatureType, normalizeOtherFeature } from 'src/app/models/otherFeature';
+import { flattenMapLocations, mapEntryId } from 'src/app/models/map-location';
 import { normalizeRule } from 'src/app/models/rule';
 import { Spell } from 'src/app/models/spell';
 import { isRenderedTag, transformLinks } from './helpers/linkmaker';
-import { flattenMapLocations, mapEntryId } from './services/dnd-data.service';
 
 // Every {@tag} link should resolve to a real link
 // Known messed up targets are in 'known-broken-links.json'

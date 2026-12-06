@@ -13,6 +13,18 @@
   color: #ddd;
   border-radius: 6px;
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+
+  @media (max-width: 767.98px) {
+    bottom: 10px;
+    left: 10px;
+    width: min(260px, calc(100vw - 80px));
+  }
+}
+
+@media (max-width: 767.98px) {
+  :host-context(.has-place-card) .map-align-panel {
+    display: none;
+  }
 }
 
 .map-align-title {

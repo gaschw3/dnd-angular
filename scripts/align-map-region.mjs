@@ -55,10 +55,13 @@ async function main() {
     limitInputPixels: false
   }).metadata();
 
-  // mapLocations.json groups labels and places by region
+  // mapLocations.json groups labels and places by region (skip standalone local maps)
   const groups = Object.values(JSON.parse(fs.readFileSync(LOCATIONS_PATH, 'utf8')));
   const world = new Map();
   for (const group of groups) {
+    if (group.map) {
+      continue;
+    }
     for (const [key, entries] of Object.entries(group)) {
       for (const entry of entries) {
         if (key === 'labels') {

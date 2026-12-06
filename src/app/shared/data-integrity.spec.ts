@@ -4,18 +4,24 @@ import { resolve } from 'node:path';
 
 import { WORLD_HEIGHT, WORLD_WIDTH } from 'src/app/controllers/hexmap/map-config';
 import { DndClass } from 'src/app/models/dnd-class';
+import { MAP_LABEL_KINDS, MAP_PLACE_TYPES, MapLocationsFile, flattenMapLocations, mapEntryId } from 'src/app/models/map-location';
 import { spellSchool } from 'src/app/models/spell';
 import { crXpMap } from './helpers/monster/experienceMaps';
-import { MAP_LABEL_KINDS, MAP_PLACE_TYPES, MapLocationsFile, mapEntryId, flattenMapLocations, mergeBrewSubclasses } from './services/dnd-data.service';
+import { mergeBrewSubclasses } from './services/dnd-data.service';
 
 const readJson = (relativePath: string): any => {
   const fullPath = resolve(process.cwd(), 'src/assets/data', relativePath);
   return JSON.parse(readFileSync(fullPath, 'utf8'));
 };
 
-// map positions are world-image pixels
-const isOnWorld = (x: unknown, y: unknown) =>
-  typeof x === 'number' && typeof y === 'number' && x >= 0 && x <= WORLD_WIDTH && y >= 0 && y <= WORLD_HEIGHT;
+// map positions are world-image pixels, or local-map pixels for a group with its own map (whose size
+// comes from source art outside the repo, so only the lower bound is checked there)
+const isOnMap = (x: unknown, y: unknown, mapId?: string) =>
+  typeof x === 'number' &&
+  typeof y === 'number' &&
+  x >= 0 &&
+  y >= 0 &&
+  (mapId !== undefined || (x <= WORLD_WIDTH && y <= WORLD_HEIGHT));
 
 describe('JSON data asset integrity', () => {
   it('validates 2024/spells.json entries and school codes', () => {
@@ -127,28 +133,31 @@ describe('JSON data asset integrity', () => {
     }
   });
 
-  it('validates brew/mapLocations.json places sit on the world image', () => {
+  it('validates brew/mapLocations.json places sit on their map', () => {
     const file: MapLocationsFile = readJson('brew/mapLocations.json');
     for (const [group, lists] of Object.entries(file)) {
       for (const key of Object.keys(lists)) {
-        expect(['labels', 'cities', 'towns', 'shizomi'], `${group}.${key}`).toContain(key);
+        expect(['map', 'labels', 'cities', 'towns', 'places'], `${group}.${key}`).toContain(key);
+      }
+      if (lists.map !== undefined) {
+        expect(typeof lists.map, `${group}.map`).toBe('string');
       }
     }
     const mapData = flattenMapLocations(file);
     expect(mapData.labels.length).toBeGreaterThan(0);
-    for (const { name, kind, size, path } of mapData.labels) {
+    for (const { name, kind, size, path, mapId } of mapData.labels) {
       expect(typeof name).toBe('string');
       expect(MAP_LABEL_KINDS, name).toContain(kind);
       expect(size, name).toBeGreaterThan(0);
       expect(path.length, name).toBeGreaterThan(0);
       for (const [x, y] of path) {
-        expect(isOnWorld(x, y), `${name} at [${x}, ${y}]`).toBe(true);
+        expect(isOnMap(x, y, mapId), `${name} at [${x}, ${y}]`).toBe(true);
       }
     }
-    for (const { name, x, y, type, region } of mapData.places) {
+    for (const { name, x, y, type, region, mapId } of mapData.places) {
       expect(typeof name).toBe('string');
       expect(region.length, name).toBeGreaterThan(0);
-      expect(isOnWorld(x, y), `${name} at [${x}, ${y}]`).toBe(true);
+      expect(isOnMap(x, y, mapId), `${name} at [${x}, ${y}]`).toBe(true);
       if (type !== undefined) {
         expect(MAP_PLACE_TYPES, name).toContain(type);
       }
@@ -159,7 +168,7 @@ describe('JSON data asset integrity', () => {
     const file: MapLocationsFile = readJson('brew/mapLocations.json');
     const owners = new Map<string, string[]>();
     for (const [group, lists] of Object.entries(file)) {
-      const places = [...(lists.cities ?? []), ...(lists.towns ?? []), ...(lists.shizomi ?? [])];
+      const places = [...(lists.cities ?? []), ...(lists.towns ?? []), ...(lists.places ?? [])];
       const names = [...(lists.labels ?? []).map(label => label.name), ...places.map(([name]) => name)];
       for (const name of names) {
         const id = mapEntryId(name);
@@ -170,5 +179,26 @@ describe('JSON data asset integrity', () => {
       .filter(([, names]) => names.length > 1)
       .map(([id, names]) => `${id} (${names.join(', ')})`);
     expect(duplicates).toEqual([]);
+  });
+
+  // a local map opens from the world place whose id matches its key in scripts/map-sources.json,
+  // so renaming the place (or the key) would quietly drop the place card's map link
+  it('links every local map in scripts/map-sources.json to a world place and back', () => {
+    const sources = JSON.parse(readFileSync(resolve(process.cwd(), 'scripts/map-sources.json'), 'utf8'));
+    const localIds = Object.keys(sources.locals ?? {});
+    const file: MapLocationsFile = readJson('brew/mapLocations.json');
+    const worldPlaceIds = new Set(
+      flattenMapLocations(file)
+        .places.filter(entry => !entry.mapId)
+        .map(entry => mapEntryId(entry.name))
+    );
+    for (const id of localIds) {
+      expect(worldPlaceIds.has(id), `local map "${id}" has no world place with that id`).toBe(true);
+    }
+    for (const [group, lists] of Object.entries(file)) {
+      if (lists.map !== undefined) {
+        expect(localIds, `${group}.map`).toContain(lists.map);
+      }
+    }
   });
 });

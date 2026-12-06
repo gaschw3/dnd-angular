@@ -6,13 +6,17 @@
  *                                     from the zoom it becomes visible to the zoom its detail runs out
  *   - regions/<id>/preview.webp       a small copy of every regional map, for the dev align tool
  *   - regions.json                    what the map page needs to show each region
+ *   - locals/<id>/{z}/{y}/{x}.webp    standalone town/city/dungeon maps (> 4096px), or a single image.webp
+ *   - locals/<id>/thumb.webp          small thumbnail for the place card preview
+ *   - locals.json                     manifest of standalone local maps keyed by place id
  *
  * Map coordinates are world-image pixels. A region's `bounds` are its top-left and bottom-right corners
  * on the world image; regions without bounds yet only get a preview. Regions later in the list draw on
  * top of earlier ones, so list a sub-region after the region it sits in.
  *
  * Usage:
- *   node scripts/build-map-tiles.mjs [--force] [region-id ...]
+ *   node scripts/build-map-tiles.mjs [--force] [region-or-local-id ...]
+ * Naming ids rebuilds only those; the rest keep their last build.
  */
 
 import fs from 'node:fs';
@@ -25,10 +29,15 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = path.resolve(__dirname, '..');
 const OUT_DIR = path.join(ROOT_DIR, 'src', 'assets', 'map');
 
-// keep in step with src/app/controllers/hexmap/map-config.ts
-const TILE_SIZE = 256;
-const NATIVE_ZOOM = 5;
-const MAX_ZOOM = 13;
+// shared with src/app/controllers/hexmap/map-config.ts
+const WORLD_SPEC_PATH = path.join(ROOT_DIR, 'src', 'app', 'controllers', 'hexmap', 'map-world.json');
+const {
+  worldWidth: WORLD_WIDTH,
+  worldHeight: WORLD_HEIGHT,
+  tileSize: TILE_SIZE,
+  nativeZoom: NATIVE_ZOOM,
+  maxZoom: MAX_ZOOM
+} = JSON.parse(fs.readFileSync(WORLD_SPEC_PATH, 'utf8'));
 
 // a region appears once it is this many screen pixels wide
 const MIN_REGION_WIDTH = 50;
@@ -47,16 +56,20 @@ const WATER_FADE = 4;
 // long side, in pixels, of the working copy the water mask is worked out on
 const MASK_SIZE = 2048;
 const PREVIEW_SIZE = 2048;
-const WEBP = { quality: 85 };
+// local maps larger than this on their long side are cut into tiles; smaller ones ship as a single webp
+const LOCAL_TILE_THRESHOLD = 4096;
+const LOCAL_THUMB_WIDTH = 480;
+const WEBP = { quality: 78, effort: 5 };
 const TILE_CONCURRENCY = Math.min(8, Math.max(1, os.cpus().length));
 
 const CACHE_PATH = path.join(OUT_DIR, '.build-cache.json');
 const args = process.argv.slice(2);
 const force = args.includes('--force');
-const onlyRegions = new Set(args.filter(arg => !arg.startsWith('--')));
+const onlyIds = new Set(args.filter(arg => !arg.startsWith('--')));
 
 const WORLD_CONFIG = { TILE_SIZE, NATIVE_ZOOM, WEBP };
 const REGION_CONFIG = { TILE_SIZE, NATIVE_ZOOM, MAX_ZOOM, MIN_REGION_WIDTH, EDGE_FADE, DETAIL_SLACK, WATER_KEEP, WATER_FADE, MASK_SIZE, PREVIEW_SIZE, WEBP };
+const LOCAL_CONFIG = { TILE_SIZE, LOCAL_TILE_THRESHOLD, LOCAL_THUMB_WIDTH, WEBP };
 
 const sources = JSON.parse(fs.readFileSync(path.join(__dirname, 'map-sources.json'), 'utf8'));
 const sourceDir = path.resolve(ROOT_DIR, sources.sourceDir);
@@ -87,7 +100,7 @@ async function buildWorldTiles(cache) {
   const input = path.join(sourceDir, sources.world);
   const outDir = path.join(OUT_DIR, 'world');
   const key = JSON.stringify({ file: sources.world, stamp: fileStamp(input), config: WORLD_CONFIG });
-  const skipWorld = onlyRegions.size > 0 && cache.world && fs.existsSync(outDir);
+  const skipWorld = onlyIds.size > 0 && cache.world && fs.existsSync(outDir);
   if ((!force && cache.world?.key === key && fs.existsSync(outDir)) || skipWorld) {
     console.log(`World unchanged, skipping`);
     return cache.world.size;
@@ -96,8 +109,10 @@ async function buildWorldTiles(cache) {
   const image = sharp(input, { limitInputPixels: false });
   const { width, height } = await image.metadata();
   const nativeZoom = Math.ceil(Math.log2(Math.max(width, height) / TILE_SIZE));
-  if (nativeZoom !== NATIVE_ZOOM) {
-    throw new Error(`World image ${width}x${height} needs native zoom ${nativeZoom}; update NATIVE_ZOOM here and in map-config.ts`);
+  if (width !== WORLD_WIDTH || height !== WORLD_HEIGHT || nativeZoom !== NATIVE_ZOOM) {
+    throw new Error(
+      `World image is ${width}x${height} (native zoom ${nativeZoom}); update src/app/controllers/hexmap/map-world.json`
+    );
   }
 
   fs.rmSync(outDir, { recursive: true, force: true });
@@ -400,7 +415,7 @@ async function buildRegion(id, { name, file, bounds }, world, cache) {
   const hasOutputs =
     fs.existsSync(path.join(outDir, 'preview.webp')) &&
     (!bounds || (cached?.manifest?.minZoom !== undefined && fs.existsSync(path.join(outDir, String(cached.manifest.minZoom)))));
-  const skip = onlyRegions.size > 0 && !onlyRegions.has(id);
+  const skip = onlyIds.size > 0 && !onlyIds.has(id);
   if (cached && hasOutputs && (skip || (!force && cached.key === key))) {
     // backfill the tile coverage map from existing tiles without re-rendering
     if (bounds && !cached.manifest.tiles) {
@@ -456,9 +471,10 @@ async function buildRegions(world, cache) {
   cache.regions ??= {};
   const manifest = [];
   const knownIds = new Set(Object.keys(sources.regions));
-  for (const id of onlyRegions) {
-    if (!knownIds.has(id)) {
-      throw new Error(`Unknown region "${id}" in scripts/map-sources.json`);
+  const localIds = new Set(Object.keys(sources.locals ?? {}));
+  for (const id of onlyIds) {
+    if (!knownIds.has(id) && !localIds.has(id)) {
+      throw new Error(`Unknown region or local map "${id}" in scripts/map-sources.json`);
     }
   }
   for (const [id, region] of Object.entries(sources.regions)) {
@@ -477,7 +493,83 @@ async function buildRegions(world, cache) {
   fs.writeFileSync(path.join(OUT_DIR, 'regions.json'), JSON.stringify(manifest) + '\n');
 }
 
+async function buildLocal(id, { name, file, labelBacking }, cache) {
+  const input = path.join(regionDir, file);
+  const outDir = path.join(OUT_DIR, 'locals', id);
+  const key = JSON.stringify({ name, file, labelBacking: !!labelBacking, stamp: fileStamp(input), config: LOCAL_CONFIG });
+  const cached = cache.locals?.[id];
+  // manifests from before every local map recorded its nativeZoom are rebuilt
+  const hasOutputs =
+    cached?.manifest?.nativeZoom !== undefined &&
+    fs.existsSync(path.join(outDir, 'thumb.webp')) &&
+    (cached.manifest.mode === 'image'
+      ? fs.existsSync(path.join(outDir, 'image.webp'))
+      : fs.existsSync(path.join(outDir, String(cached.manifest.nativeZoom))));
+  const skip = onlyIds.size > 0 && !onlyIds.has(id);
+  if (cached && hasOutputs && (skip || (!force && cached.key === key))) {
+    console.log(`Local ${id} unchanged, skipping`);
+    return cached.manifest;
+  }
+
+  fs.rmSync(outDir, { recursive: true, force: true });
+  fs.mkdirSync(outDir, { recursive: true });
+
+  const image = sharp(input, { limitInputPixels: false });
+  const { width, height } = await image.metadata();
+
+  // the map page sizes its pixel CRS from this whether the map is tiled or a single image
+  const nativeZoom = Math.ceil(Math.log2(Math.max(width, height) / TILE_SIZE));
+  const manifest = { id, name, size: [width, height], mode: 'image', nativeZoom };
+  if (labelBacking) {
+    manifest.labelBacking = true;
+  }
+
+  if (Math.max(width, height) > LOCAL_TILE_THRESHOLD) {
+    await sharp(input, { limitInputPixels: false })
+      .ensureAlpha()
+      .webp(WEBP)
+      .tile({ size: TILE_SIZE, layout: 'google', background: { r: 0, g: 0, b: 0, alpha: 0 } })
+      .toFile(outDir);
+    fs.rmSync(path.join(OUT_DIR, 'locals', 'vips-properties.xml'), { force: true });
+    manifest.mode = 'tiles';
+    console.log(`Local ${id} ${width}x${height}: tiled zoom 0-${nativeZoom}`);
+  } else {
+    await sharp(input, { limitInputPixels: false }).webp(WEBP).toFile(path.join(outDir, 'image.webp'));
+    console.log(`Local ${id} ${width}x${height}: single image`);
+  }
+
+  // thumbnail for the world-map place card preview (written after tiling so sharp never clears it)
+  await sharp(input, { limitInputPixels: false })
+    .resize(LOCAL_THUMB_WIDTH, LOCAL_THUMB_WIDTH, { fit: 'inside', withoutEnlargement: true })
+    .webp({ quality: 80 })
+    .toFile(path.join(outDir, 'thumb.webp'));
+
+  cache.locals[id] = { key, manifest };
+  return manifest;
+}
+
+async function buildLocals(cache) {
+  cache.locals ??= {};
+  const locals = sources.locals ?? {};
+  const manifest = [];
+  const knownIds = new Set(Object.keys(locals));
+  for (const [id, entry] of Object.entries(locals)) {
+    manifest.push(await buildLocal(id, entry, cache));
+  }
+  const localsOutDir = path.join(OUT_DIR, 'locals');
+  if (fs.existsSync(localsOutDir)) {
+    for (const entry of fs.readdirSync(localsOutDir)) {
+      if (!knownIds.has(entry)) {
+        fs.rmSync(path.join(localsOutDir, entry), { recursive: true, force: true });
+        delete cache.locals[entry];
+      }
+    }
+  }
+  fs.writeFileSync(path.join(OUT_DIR, 'locals.json'), JSON.stringify(manifest) + '\n');
+}
+
 const cache = loadCache();
 const world = await buildWorldTiles(cache);
 await buildRegions(world, cache);
+await buildLocals(cache);
 saveCache(cache);

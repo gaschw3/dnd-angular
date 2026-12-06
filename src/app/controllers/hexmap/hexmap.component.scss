@@ -20,7 +20,7 @@
   position: absolute;
   top: 10px;
   left: 10px;
-  z-index: 1000;
+  z-index: 1005;
   width: min(320px, calc(100% - 80px));
 
   .input-group {
@@ -33,7 +33,70 @@
   max-height: 260px;
   overflow-y: auto;
   margin-top: 2px;
+  background-color: var(--theme-card-color);
+  border-radius: var(--bs-border-radius-sm);
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+
+  // overrides.scss uses semi-transparent --theme-table-hover for .active, which bleeds through over the map
+  .list-group-item.active {
+    background-color: color-mix(in srgb, var(--theme-primary) 18%, var(--theme-card-color));
+    border-color: var(--theme-primary);
+    color: var(--theme-text-link-color, var(--theme-text-color));
+  }
+}
+
+.map-result-icon {
+  width: 20px;
+  height: 20px;
+  font-size: 0.7rem;
+}
+
+.map-local-bar {
+  position: absolute;
+  top: 50px;
+  left: 10px;
+  z-index: 998;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  max-width: calc(100% - 80px);
+  padding: 0.28rem 0.65rem 0.28rem 0.45rem;
+  border: 1px solid var(--theme-input-border);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--theme-card-color) 95%, transparent);
+  color: var(--theme-text-color);
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.35);
+  font-size: 0.82rem;
+}
+
+.map-local-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.1rem 0.35rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--theme-link-color);
+  font-weight: 500;
+  cursor: pointer;
+
+  &:hover,
+  &:focus-visible {
+    background: color-mix(in srgb, var(--theme-primary) 14%, transparent);
+  }
+}
+
+.map-local-sep {
+  opacity: 0.5;
+}
+
+.map-local-name {
+  font-family: 'IM Fell English', serif;
+  font-size: 0.95rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 #map {

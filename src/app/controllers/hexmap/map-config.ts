@@ -1,17 +1,19 @@
 // Map coordinates are pixels on the world image (x right, y down), so every position in
 // mapLocations.json and scripts/map-sources.json can be read straight off the source art.
+import mapWorld from './map-world.json';
 
-// size of the world image the tiles are cut from (scripts/build-map-tiles.mjs)
-export const WORLD_WIDTH = 8192;
-export const WORLD_HEIGHT = 4608;
+// shared with scripts/build-map-tiles.mjs via map-world.json
+export const WORLD_WIDTH = mapWorld.worldWidth;
+export const WORLD_HEIGHT = mapWorld.worldHeight;
+export const TILE_SIZE = mapWorld.tileSize;
 
 // zoom at which one world pixel is one screen pixel; deeper zooms upscale the tiles
-export const NATIVE_ZOOM = 5;
+export const NATIVE_ZOOM = mapWorld.nativeZoom;
 // deepest zoom over most of the map
-export const WORLD_MAX_ZOOM = 9;
+export const WORLD_MAX_ZOOM = mapWorld.worldMaxZoom;
 // deepest zoom anywhere, reachable only while a region drawn in that much detail is in view;
 // regional maps with more detail than this are downscaled to fit
-export const MAX_ZOOM = 13;
+export const MAX_ZOOM = mapWorld.maxZoom;
 // zoom increment Leaflet snaps to; search targets snap to this too
 export const ZOOM_SNAP = 0.25;
 
@@ -35,4 +37,18 @@ export interface MapRegion {
   nativeZoom?: number;
   // non-empty tile spans per zoom, so missing transparent tiles never trigger 404 requests
   tiles?: Record<string, TileSpan[]>;
+}
+
+// locals.json entry: standalone town, city, or dungeon map linked to a place by id
+export interface MapLocal {
+  id: string;
+  name: string;
+  // source image size in local pixels
+  size: [number, number];
+  // large local maps are tiled into {z}/{y}/{x}.webp; smaller ones load as a single image.webp
+  mode: 'tiles' | 'image';
+  // zoom at which one local-map pixel is one screen pixel
+  nativeZoom: number;
+  // dark backing behind pin names for bright/busy street maps
+  labelBacking?: boolean;
 }
