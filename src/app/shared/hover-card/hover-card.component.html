@@ -27,6 +27,10 @@
           <app-ancestry [ancestry]="ancestry" />
         } @else if (content.feature; as feature) {
           <app-feature [feature]="feature" />
+        } @else if (content.condition; as condition) {
+          <app-condition [condition]="condition" />
+        } @else if (content.rule; as rule) {
+          <app-rule [rule]="rule" />
         }
       } @placeholder {
         <div class="hover-card-loading">Loading…</div>

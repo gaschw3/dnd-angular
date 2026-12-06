@@ -62,6 +62,15 @@ describe('EntryRendererComponent', () => {
     expect(el.textContent).not.toContain('variantSub');
   });
 
+  it('renders section headings without doubling trailing punctuation and omits empty inset prefixes', () => {
+    const el = render([
+      { type: 'section', name: 'Ending the Condition.', entries: ['Takes an action.'] },
+      { type: 'inset', entries: ['Quoted text.'] }
+    ]);
+    expect(el.querySelector('.entry-title strong')?.textContent).toBe('Ending the Condition. ');
+    expect(el.querySelector('.alert')?.textContent?.trim()).toBe('Quoted text.');
+  });
+
   it('keeps internal links and styled spans while letting Angular sanitize unsafe HTML', () => {
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
     try {

@@ -11,7 +11,12 @@ export const ROUTED_TAGS: Readonly<Record<string, string>> = {
   class: 'classes',
   background: 'backgrounds',
   ancestry: 'ancestries',
-  'other-features': 'other-features'
+  'other-features': 'other-features',
+  condition: 'conditions',
+  status: 'conditions',
+  disease: 'conditions',
+  rule: 'rules',
+  variantrule: 'rules'
 };
 
 // tags with their own formatting in renderTag
@@ -44,7 +49,7 @@ const ATTACK_TYPES: Readonly<Record<string, string>> = {
   rs: 'Ranged Spell'
 };
 
-// any tag that isn't routed or formatted renders as its label (e.g. {@condition Prone}, {@skill Stealth})
+// any tag that isn't routed or formatted renders as its label (e.g. {@action Dodge}, {@skill Stealth})
 export function isRenderedTag(tag: string): boolean {
   return tag in ROUTED_TAGS || FORMATTED_TAGS.has(tag);
 }

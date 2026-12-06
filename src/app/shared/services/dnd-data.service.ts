@@ -11,6 +11,8 @@ import { Ancestry, RawAncestry, normalizeAncestry } from 'src/app/models/ancestr
 import { Background, RawBackground } from 'src/app/models/background';
 import { Feat, RawFeat } from 'src/app/models/feat';
 import { OtherFeature, RawOtherFeature, hasKnownFeatureType, normalizeOtherFeature } from 'src/app/models/otherFeature';
+import { Condition, RawCondition, normalizeCondition } from 'src/app/models/condition';
+import { Rule, RawRule, normalizeRule } from 'src/app/models/rule';
 import { slugify } from 'src/app/shared/helpers/slug';
 
 const DATA_ROOT = 'assets/data';
@@ -122,6 +124,22 @@ export class DndDataService {
     return this.cached('other-features', () =>
       this.getJson<RawOtherFeature[]>('2026/otherFeatures.json').pipe(
         map(features => features.filter(hasKnownFeatureType).map(normalizeOtherFeature))
+      )
+    );
+  }
+
+  getConditions(): Observable<Condition[]> {
+    return this.cached('conditions', () =>
+      this.getJson<RawCondition[]>('2026/conditions.json').pipe(
+        map(conditions => conditions.map(normalizeCondition).sort((a, b) => a.name.localeCompare(b.name)))
+      )
+    );
+  }
+
+  getRules(): Observable<Rule[]> {
+    return this.cached('rules', () =>
+      this.getJson<RawRule[]>('2026/rules.json').pipe(
+        map(rules => rules.map(normalizeRule).sort((a, b) => a.name.localeCompare(b.name)))
       )
     );
   }

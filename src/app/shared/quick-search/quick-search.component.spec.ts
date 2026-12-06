@@ -6,6 +6,7 @@ import { Subject, of, throwError } from 'rxjs';
 import { QuickSearchComponent } from './quick-search.component';
 import { QuickSearchService } from './quick-search.service';
 import { DndDataService } from 'src/app/shared/services/dnd-data.service';
+import { emptyDataServiceMock } from 'src/app/shared/services/dnd-data.service.testing';
 import { DndClass } from 'src/app/models/dnd-class';
 import { Monster } from 'src/app/models/monster';
 
@@ -44,17 +45,9 @@ describe('QuickSearchComponent', () => {
       providers: [
         {
           provide: DndDataService,
-          useValue: {
-            getSpells: () => of([]),
-            getClasses: () => of(mockClasses),
-            getMonsters: () => of([]),
-            getItems: () => of([]),
-            getFeats: () => of([]),
-            getEpicBoons: () => of([]),
-            getAncestries: () => of([]),
-            getBackgrounds: () => of([]),
-            getOtherFeatures: () => of([])
-          }
+          useValue: emptyDataServiceMock({
+            getClasses: () => of(mockClasses)
+          })
         },
         {
           provide: Router,
@@ -126,17 +119,10 @@ describe('QuickSearchComponent incremental index', () => {
       providers: [
         {
           provide: DndDataService,
-          useValue: {
+          useValue: emptyDataServiceMock({
             getSpells: () => of([{ id: 'fireball', name: 'Fireball', level: '3', school: { name: 'Evocation' }, source: 'XPHB', classes: [] }]),
-            getClasses: () => of([]),
-            getMonsters: () => monsters$,
-            getItems: () => of([]),
-            getFeats: () => of([]),
-            getEpicBoons: () => of([]),
-            getAncestries: () => of([]),
-            getBackgrounds: () => of([]),
-            getOtherFeatures: () => of([])
-          }
+            getMonsters: () => monsters$
+          })
         },
         { provide: Router, useValue: { navigateByUrl: vi.fn() } }
       ]
@@ -168,18 +154,11 @@ describe('QuickSearchComponent failed datasets', () => {
       providers: [
         {
           provide: DndDataService,
-          useValue: {
+          useValue: emptyDataServiceMock({
             getSpells: () => of([{ id: 'fireball', name: 'Fireball', level: '3', school: { name: 'Evocation' }, source: 'XPHB', classes: [] }]),
-            getClasses: () => of([]),
             getMonsters: () =>
-              monstersFail ? throwError(() => new Error('404')) : of([{ id: 'goblin', name: 'Goblin', cr: '1/4', source: 'XMM' } as Monster]),
-            getItems: () => of([]),
-            getFeats: () => of([]),
-            getEpicBoons: () => of([]),
-            getAncestries: () => of([]),
-            getBackgrounds: () => of([]),
-            getOtherFeatures: () => of([])
-          }
+              monstersFail ? throwError(() => new Error('404')) : of([{ id: 'goblin', name: 'Goblin', cr: '1/4', source: 'XMM' } as Monster])
+          })
         },
         { provide: Router, useValue: { navigate, navigateByUrl } }
       ]
@@ -210,17 +189,9 @@ describe('QuickSearchComponent opened through QuickSearchService', () => {
       providers: [
         {
           provide: DndDataService,
-          useValue: {
-            getSpells: () => of([{ id: 'fireball', name: 'Fireball', level: '3', school: { name: 'Evocation' }, source: 'XPHB', classes: [] }]),
-            getClasses: () => of([]),
-            getMonsters: () => of([]),
-            getItems: () => of([]),
-            getFeats: () => of([]),
-            getEpicBoons: () => of([]),
-            getAncestries: () => of([]),
-            getBackgrounds: () => of([]),
-            getOtherFeatures: () => of([])
-          }
+          useValue: emptyDataServiceMock({
+            getSpells: () => of([{ id: 'fireball', name: 'Fireball', level: '3', school: { name: 'Evocation' }, source: 'XPHB', classes: [] }])
+          })
         },
         { provide: Router, useValue: { navigateByUrl: vi.fn() } }
       ]

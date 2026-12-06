@@ -1,0 +1,17 @@
+@if (rule(); as r) {
+  <div class="pb-4">
+    <div class="card">
+      <div class="card-body">
+        <app-detail-header
+          [title]="r.name"
+          [subtitle]="r.ruleTypeLabel + ' Rule'"
+          [source]="r.source"
+          [change]="r.change"
+          [changeNote]="r.changeNote"
+        ></app-detail-header>
+
+        <app-entry-renderer [entries]="r.entries" parent=""></app-entry-renderer>
+      </div>
+    </div>
+  </div>
+}

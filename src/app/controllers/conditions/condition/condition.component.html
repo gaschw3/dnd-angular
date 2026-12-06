@@ -1,0 +1,17 @@
+@if (condition(); as c) {
+  <div class="pb-4">
+    <div class="card">
+      <div class="card-body">
+        <app-detail-header
+          [title]="c.name"
+          [subtitle]="c.subtype ? c.typeLabel + ' · ' + c.subtype : c.typeLabel"
+          [source]="c.source"
+          [change]="c.change"
+          [changeNote]="c.changeNote"
+        ></app-detail-header>
+
+        <app-entry-renderer [entries]="c.entries" parent=""></app-entry-renderer>
+      </div>
+    </div>
+  </div>
+}

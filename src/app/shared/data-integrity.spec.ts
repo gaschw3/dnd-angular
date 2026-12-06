@@ -100,14 +100,16 @@ describe('JSON data asset integrity', () => {
     }
   });
 
-  it('validates items, ancestry, and 2026 feats, epic-boons, backgrounds, and otherFeatures', () => {
+  it('validates items, ancestry, and 2026 feats, epic-boons, backgrounds, otherFeatures, conditions, and rules', () => {
     const files = [
       '2024/items.json',
       '2024/ancestry.json',
       '2026/feats.json',
       '2026/epic-boons.json',
       '2026/backgrounds.json',
-      '2026/otherFeatures.json'
+      '2026/otherFeatures.json',
+      '2026/conditions.json',
+      '2026/rules.json'
     ];
     for (const file of files) {
       const list = readJson(file);

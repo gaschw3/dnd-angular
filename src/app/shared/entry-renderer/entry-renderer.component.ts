@@ -23,6 +23,9 @@ export class EntryRendererComponent {
     if (!isEntryObject(entry) || !entry.type) {
       return '';
     }
+    if (entry.type === 'section') {
+      return 'entries';
+    }
     return KNOWN_ENTRY_TYPES.has(entry.type) ? entry.type : 'undef';
   }
 
@@ -57,10 +60,10 @@ export class EntryRendererComponent {
   }
 
   getListItemHtml(entry: EntryObject): string {
-    return '<strong>' + this.formatItemName(entry.name) + '</strong> ' + (entry.entry ?? '');
+    return '<strong>' + this.formatEntryName(entry.name) + '</strong> ' + (entry.entry ?? '');
   }
 
-  formatItemName(name: string | undefined): string {
+  formatEntryName(name: string | undefined): string {
     if (!name) {
       return '';
     }

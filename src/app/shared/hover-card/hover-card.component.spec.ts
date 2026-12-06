@@ -6,6 +6,7 @@ import { Subject, of } from 'rxjs';
 import { HoverCardComponent } from './hover-card.component';
 import { Spell } from 'src/app/models/spell';
 import { DndDataService } from 'src/app/shared/services/dnd-data.service';
+import { emptyDataServiceMock } from 'src/app/shared/services/dnd-data.service.testing';
 
 const spell = (name: string) =>
   new Spell({
@@ -35,16 +36,9 @@ describe('HoverCardComponent', () => {
         { provide: Router, useValue: { events: new Subject() } },
         {
           provide: DndDataService,
-          useValue: {
-            getSpells: () => of([FIREBALL, SHIELD]),
-            getMonsters: () => of([]),
-            getItems: () => of([]),
-            getFeats: () => of([]),
-            getEpicBoons: () => of([]),
-            getBackgrounds: () => of([]),
-            getAncestries: () => of([]),
-            getOtherFeatures: () => of([])
-          }
+          useValue: emptyDataServiceMock({
+            getSpells: () => of([FIREBALL, SHIELD])
+          })
         }
       ]
     }).compileComponents();

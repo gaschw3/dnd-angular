@@ -19,6 +19,10 @@ const loadItems = () =>
   import('./controllers/items/items.component').then(m => m.ItemsComponent);
 const loadOtherFeatures = () =>
   import('./controllers/other-features/other-features.component').then(m => m.OtherFeaturesComponent);
+const loadConditions = () =>
+  import('./controllers/conditions/conditions.component').then(m => m.ConditionsComponent);
+const loadRules = () =>
+  import('./controllers/rules/rules.component').then(m => m.RulesComponent);
 const loadCharacterBuilder = () =>
   import('./controllers/character-builder/character-builder.component').then(m => m.CharacterBuilderComponent);
 const loadEncounterBuilder = () =>
@@ -46,6 +50,10 @@ export const routes: Routes = [
   { path: 'items/:itemName', loadComponent: loadItems },
   { path: 'other-features', title: pageTitle('Misc. Features'), loadComponent: loadOtherFeatures },
   { path: 'other-features/:feature', loadComponent: loadOtherFeatures },
+  { path: 'conditions', title: pageTitle('Conditions'), loadComponent: loadConditions },
+  { path: 'conditions/:conditionName', loadComponent: loadConditions },
+  { path: 'rules', title: pageTitle('Rules'), loadComponent: loadRules },
+  { path: 'rules/:ruleName', loadComponent: loadRules },
   { path: 'character-builder', title: pageTitle('Character Builder'), loadComponent: loadCharacterBuilder },
   { path: 'encounter-builder', title: pageTitle('Encounter Builder'), loadComponent: loadEncounterBuilder },
   { path: 'map', title: pageTitle('Map'), loadComponent: loadHexmap },

@@ -12,6 +12,8 @@ export type BookmarkCategory =
   | 'Ancestry'
   | 'Background'
   | 'Feature'
+  | 'Condition'
+  | 'Rule'
   | 'Page';
 
 export interface BookmarkItem {

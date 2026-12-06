@@ -4,11 +4,13 @@ import { resolve } from 'node:path';
 
 import { normalizeAncestry } from 'src/app/models/ancestry';
 import { Background } from 'src/app/models/background';
+import { normalizeCondition } from 'src/app/models/condition';
 import { DndClass } from 'src/app/models/dnd-class';
 import { Feat } from 'src/app/models/feat';
 import { normalizeItem } from 'src/app/models/item';
 import { normalizeMonster } from 'src/app/models/monster';
 import { hasKnownFeatureType, normalizeOtherFeature } from 'src/app/models/otherFeature';
+import { normalizeRule } from 'src/app/models/rule';
 import { Spell } from 'src/app/models/spell';
 import { isRenderedTag, transformLinks } from './helpers/linkmaker';
 
@@ -36,7 +38,9 @@ function buildIdIndex(): Record<string, Set<string>> {
     'epic-boons': ids(readJson('2026/epic-boons.json').map((f: any) => new Feat(f))),
     backgrounds: ids(readJson('2026/backgrounds.json').map((b: any) => new Background(b))),
     ancestries: ids(readJson('2024/ancestry.json').map(normalizeAncestry)),
-    'other-features': ids(readJson('2026/otherFeatures.json').filter(hasKnownFeatureType).map(normalizeOtherFeature))
+    'other-features': ids(readJson('2026/otherFeatures.json').filter(hasKnownFeatureType).map(normalizeOtherFeature)),
+    conditions: ids(readJson('2026/conditions.json').map(normalizeCondition)),
+    rules: ids(readJson('2026/rules.json').map(normalizeRule))
   };
 }
 
@@ -51,6 +55,8 @@ function dataFiles(): string[] {
     '2026/epic-boons.json',
     '2026/backgrounds.json',
     '2026/otherFeatures.json',
+    '2026/conditions.json',
+    '2026/rules.json',
     '2026/classes/brew.json',
     ...classIndex.map(entry => `2026/classes/${entry.file}`)
   ];
@@ -97,8 +103,6 @@ const TEXT_ONLY_TAGS = new Set([
   'action',
   'book',
   'classFeature',
-  'condition',
-  'disease',
   'filter',
   'hitYourSpellAttack',
   'itemMastery',
@@ -106,15 +110,12 @@ const TEXT_ONLY_TAGS = new Set([
   'note',
   'optfeature',
   'quickref',
-  'rule',
   'scaledamage',
   'scaledice',
   'sense',
   'skill',
-  'status',
   'subclassFeature',
-  'tip',
-  'variantrule'
+  'tip'
 ]);
 
 describe('tag coverage', () => {

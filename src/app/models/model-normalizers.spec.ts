@@ -3,6 +3,8 @@ import { describe, it, expect } from 'vitest';
 import { RawMonster, normalizeMonster } from './monster';
 import { RawItem, normalizeItem } from './item';
 import { hasKnownFeatureType, normalizeOtherFeature } from './otherFeature';
+import { normalizeCondition } from './condition';
+import { normalizeRule } from './rule';
 import { Spell } from './spell';
 import { DndClass, RawClassFile } from './dnd-class';
 import { Feat } from './feat';
@@ -123,6 +125,35 @@ describe('Model normalizers', () => {
     expect(hasKnownFeatureType({ featureType: ['PB'] })).toBe(false);
     expect(hasKnownFeatureType({ featureType: [] })).toBe(false);
     expect(hasKnownFeatureType({})).toBe(false);
+  });
+
+  it('normalizes Condition and Rule labels, change metadata, and search text', () => {
+    const cond = normalizeCondition({
+      name: 'Cackle Fever',
+      source: "DMG'24",
+      type: 'disease',
+      subtype: 'Magical Contagion',
+      change: 'change',
+      changeNote: 'Updated DC.',
+      entries: ['Target must save or become {@condition Incapacitated}.']
+    });
+    expect(cond.id).toBe('cackle-fever');
+    expect(cond.typeLabel).toBe('Disease');
+    expect(cond.change).toBe('change');
+    expect(cond.searchText).toContain('magical contagion');
+    expect(cond.searchText).toContain('incapacitated');
+    expect(cond.searchText).not.toContain('{@condition');
+
+    const rule = normalizeRule({
+      name: 'Bonus Action',
+      source: "PHB'24",
+      ruleType: 'C',
+      entries: ['A special action that takes only a moment.']
+    });
+    expect(rule.id).toBe('bonus-action');
+    expect(rule.ruleType).toBe('C');
+    expect(rule.ruleTypeLabel).toBe('Core');
+    expect(rule.searchText).toContain('special action');
   });
 
   it('builds plain-text full-text search index for Spells with inline tags stripped', () => {

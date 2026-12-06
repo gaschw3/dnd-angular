@@ -35,11 +35,20 @@ describe('transformLinks', () => {
     expect(transformLinks('{@feat Alert}')).toBe('<a class="internal-link" href="./feats/alert">Alert</a>');
     expect(transformLinks('{@spell Fireball}')).toBe('<a class="internal-link" href="./spells/fireball">Fireball</a>');
     expect(transformLinks('{@creature Goblin}')).toBe('<a class="internal-link" href="./bestiary/goblin">Goblin</a>');
+    expect(transformLinks('{@condition prone}')).toBe('<a class="internal-link" href="./conditions/prone">prone</a>');
+    expect(transformLinks('{@status Concentration|Concentrating}')).toBe(
+      '<a class="internal-link" href="./conditions/concentration">Concentrating</a>'
+    );
+    expect(transformLinks('{@disease Filth Fever}')).toBe('<a class="internal-link" href="./conditions/filth-fever">Filth Fever</a>');
+    expect(transformLinks('{@rule Bonus Action}')).toBe('<a class="internal-link" href="./rules/bonus-action">Bonus Action</a>');
+    expect(transformLinks('{@variantrule Difficult Terrain}')).toBe(
+      '<a class="internal-link" href="./rules/difficult-terrain">Difficult Terrain</a>'
+    );
   });
 
   it('render non-routed tags as plain text or formatted labels', () => {
-    expect(transformLinks('{@condition prone}')).toBe('prone');
-    expect(transformLinks('{@rule Bonus Action}')).toBe('Bonus Action');
+    expect(transformLinks('{@action Dodge}')).toBe('Dodge');
+    expect(transformLinks('{@skill Stealth}')).toBe('Stealth');
   });
 
   it('render dice tags as roll spans', () => {

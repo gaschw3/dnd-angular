@@ -4,7 +4,9 @@
     @case ('inset') {
       <div>
         <div class="alert alert-dark" role="alert">
-          <strong>{{ block.name }} - </strong><app-entry-renderer [entries]="block.entries"></app-entry-renderer>
+          @if (block.name) {
+            <strong>{{ block.name }} - </strong>
+          }<app-entry-renderer [entries]="block.entries"></app-entry-renderer>
         </div>
       </div>
     }
@@ -21,7 +23,7 @@
                 @if (li.entries?.length) {
                   <li class="entry-title">
                     @if (li.name) {
-                      <strong>{{ formatItemName(li.name) }} </strong>
+                      <strong>{{ formatEntryName(li.name) }} </strong>
                     }<app-entry-renderer [entries]="li.entries" parent="entries"></app-entry-renderer>
                   </li>
                 } @else {
@@ -81,7 +83,7 @@
       <div>
         <div class="pb-0 mb-2 entry-title">
           @if (block.name) {
-            <strong>{{ block.name }}. </strong>
+            <strong>{{ formatEntryName(block.name) }} </strong>
           }<app-entry-renderer [entries]="block.entries" parent="entries"></app-entry-renderer>
         </div>
       </div>
@@ -90,7 +92,7 @@
       @if (block.entries?.length) {
         <div class="pb-0 mb-2 entry-title">
           @if (block.name) {
-            <strong>{{ formatItemName(block.name) }} </strong>
+            <strong>{{ formatEntryName(block.name) }} </strong>
           }<app-entry-renderer [entries]="block.entries" parent="entries"></app-entry-renderer>
         </div>
       } @else {

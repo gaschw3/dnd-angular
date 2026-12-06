@@ -122,7 +122,9 @@ export class BookmarksTrayComponent {
       'epic-boons': 'Feat',
       ancestries: 'Ancestry',
       backgrounds: 'Background',
-      'other-features': 'Feature'
+      'other-features': 'Feature',
+      conditions: 'Condition',
+      rules: 'Rule'
     };
 
     const params = new URLSearchParams(queryString);

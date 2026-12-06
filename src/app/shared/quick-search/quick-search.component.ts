@@ -50,7 +50,9 @@ export class QuickSearchComponent {
     'Feat',
     'Ancestry',
     'Background',
-    'Feature'
+    'Feature',
+    'Condition',
+    'Rule'
   ];
 
   readonly results = computed(() => {
@@ -226,7 +228,7 @@ export class QuickSearchComponent {
             map(spells =>
               spells.map(spell => {
                 const levelText = Number(spell.level) === 0 ? 'Cantrip' : `Level ${spell.level}`;
-                const subtitle = `${levelText} ${spell.school?.name || ''} · ${spell.source || ''}`.trim();
+                const subtitle = withSource(`${levelText} ${spell.school?.name || ''}`.trim(), spell.source);
                 return searchEntry('Spell', `spell:${spell.id}`, spell.name, `/spells/${spell.id}`, subtitle, spell.classes.join(' '));
               })
             )
@@ -239,7 +241,7 @@ export class QuickSearchComponent {
           data.getClasses().pipe(
             map(classes =>
               classes.flatMap(dndClass => [
-                searchEntry('Class', `class:${dndClass.id}`, dndClass.name, `/classes/${dndClass.id}`, `Class · ${dndClass.source || ''}`.trim()),
+                searchEntry('Class', `class:${dndClass.id}`, dndClass.name, `/classes/${dndClass.id}`, withSource('Class', dndClass.source)),
                 ...(dndClass.subclass || []).map(subclass => ({
                   ...searchEntry(
                     'Subclass',
@@ -267,7 +269,7 @@ export class QuickSearchComponent {
                   `monster:${monster.id}`,
                   monster.name,
                   `/bestiary/${monster.id}`,
-                  `CR ${monster.cr} · ${monster.source || ''}`.trim(),
+                  withSource(`CR ${monster.cr}`, monster.source),
                   `cr ${monster.cr}`
                 )
               )
@@ -281,7 +283,7 @@ export class QuickSearchComponent {
           data.getItems().pipe(
             map(items =>
               items.map(item =>
-                searchEntry('Item', `item:${item.id}`, item.plainName, `/items/${item.id}`, `${item.rarity || 'item'} · ${item.source || ''}`.trim())
+                searchEntry('Item', `item:${item.id}`, item.plainName, `/items/${item.id}`, withSource(item.rarity || 'item', item.source))
               )
             )
           )
@@ -293,7 +295,7 @@ export class QuickSearchComponent {
           data.getFeats().pipe(
             map(feats =>
               feats.map(feat =>
-                searchEntry('Feat', `feat:${feat.id}`, feat.name, `/feats/${feat.id}`, `${feat.category || 'Feat'} · ${feat.source || ''}`.trim())
+                searchEntry('Feat', `feat:${feat.id}`, feat.name, `/feats/${feat.id}`, withSource(feat.category || 'Feat', feat.source))
               )
             )
           )
@@ -305,7 +307,7 @@ export class QuickSearchComponent {
           data.getEpicBoons().pipe(
             map(boons =>
               boons.map(boon =>
-                searchEntry('Feat', `epic-boon:${boon.id}`, boon.name, `/epic-boons/${boon.id}`, `Epic Boon · ${boon.source || ''}`.trim())
+                searchEntry('Feat', `epic-boon:${boon.id}`, boon.name, `/epic-boons/${boon.id}`, withSource('Epic Boon', boon.source))
               )
             )
           )
@@ -317,7 +319,7 @@ export class QuickSearchComponent {
           data.getAncestries().pipe(
             map(ancestries =>
               ancestries.map(ancestry =>
-                searchEntry('Ancestry', `ancestry:${ancestry.id}`, ancestry.name, `/ancestries/${ancestry.id}`, `Ancestry · ${ancestry.source || ''}`.trim())
+                searchEntry('Ancestry', `ancestry:${ancestry.id}`, ancestry.name, `/ancestries/${ancestry.id}`, withSource('Ancestry', ancestry.source))
               )
             )
           )
@@ -334,7 +336,7 @@ export class QuickSearchComponent {
                   `bg:${background.id}`,
                   background.name,
                   `/backgrounds/${background.id}`,
-                  `${background.skill || 'Background'} · ${background.source || ''}`.trim()
+                  withSource(background.skill || 'Background', background.source)
                 )
               )
             )
@@ -347,7 +349,43 @@ export class QuickSearchComponent {
           data.getOtherFeatures().pipe(
             map(features =>
               features.map(feature =>
-                searchEntry('Feature', `feature:${feature.id}`, feature.name, `/other-features/${feature.id}`, `Feature · ${feature.source || ''}`.trim())
+                searchEntry('Feature', `feature:${feature.id}`, feature.name, `/other-features/${feature.id}`, withSource('Feature', feature.source))
+              )
+            )
+          )
+      },
+      {
+        key: 'conditions',
+        label: 'Conditions',
+        load: () =>
+          data.getConditions().pipe(
+            map(conditions =>
+              conditions.map(condition =>
+                searchEntry(
+                  'Condition',
+                  `condition:${condition.id}`,
+                  condition.name,
+                  `/conditions/${condition.id}`,
+                  withSource(condition.typeLabel, condition.source)
+                )
+              )
+            )
+          )
+      },
+      {
+        key: 'rules',
+        label: 'Rules',
+        load: () =>
+          data.getRules().pipe(
+            map(rules =>
+              rules.map(rule =>
+                searchEntry(
+                  'Rule',
+                  `rule:${rule.id}`,
+                  rule.name,
+                  `/rules/${rule.id}`,
+                  withSource(`${rule.ruleTypeLabel} Rule`, rule.source)
+                )
               )
             )
           )
@@ -372,4 +410,9 @@ function searchEntry(
     subtitle,
     searchText: `${name} ${subtitle} ${extraSearchText}`.toLowerCase()
   };
+}
+
+// "Label · Source", or just the label when there is no source
+function withSource(label: string, source: string | undefined): string {
+  return source ? `${label} · ${source}` : label;
 }

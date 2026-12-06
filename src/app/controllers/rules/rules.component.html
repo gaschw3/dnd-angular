@@ -1,0 +1,100 @@
+<h1>D&D 5e Rules</h1>
+
+<div class="card mb-3">
+  <div class="card-body py-2 px-3 display-filter-stack">
+    <div class="display-filter-row">
+      <div class="display-filter-group">
+        <span class="display-filter-label">Type</span>
+        <div class="display-chip-row">
+          <button
+            type="button"
+            class="display-chip-btn"
+            [class.active]="filters.values.type() === 'all'"
+            [attr.aria-pressed]="filters.values.type() === 'all'"
+            (click)="filters.set('type', 'all')"
+          >
+            All
+          </button>
+          @for (opt of typeOptions; track opt.key) {
+            <button
+              type="button"
+              class="display-chip-btn"
+              [class.active]="filters.values.type() === opt.key"
+              [attr.aria-pressed]="filters.values.type() === opt.key"
+              (click)="filters.set('type', opt.key)"
+            >
+              {{ opt.label }}
+            </button>
+          }
+        </div>
+      </div>
+
+      <div class="display-filter-group">
+        <button
+          type="button"
+          class="display-chip-btn"
+          [class.active]="filters.values.modified()"
+          [attr.aria-pressed]="filters.values.modified()"
+          (click)="filters.set('modified', !filters.values.modified())"
+        >
+          Modified
+        </button>
+        @if (filters.active()) {
+          <button
+            type="button"
+            class="btn btn-sm btn-link display-clear-btn"
+            (click)="filters.reset()"
+          >
+            Reset
+          </button>
+        }
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row g-3 align-items-start">
+  @if (rules.all().length) {
+    <div class="col-xl-6 rules-table">
+      <app-search-bar
+        idPrefix="rule"
+        itemLabel="rules"
+        [name]="filters.values.name()"
+        [text]="filters.values.text()"
+        textPlaceholder="Full-text search (rules text, mechanics, source...)"
+        (nameChange)="filters.set('name', $event)"
+        (textChange)="filters.set('text', $event)"
+      />
+
+      <app-reference-table
+        tableId="tbl-rules"
+        [data]="shownRules()"
+        [columns]="columns"
+        [rowKey]="rowKey"
+        [selectedKey]="rules.selected()?.id || null"
+        [pageSize]="15"
+        [pageSizeOptions]="[15, 30, 60, -1]"
+        itemLabel="rules"
+        defaultSortKey="name"
+        [syncUrl]="true"
+        (rowClick)="rules.select($event)"
+      >
+        <ng-template appTableCell="name" let-rule>
+          <span>{{ rule.name }}</span>
+          <app-change-badge [change]="rule.change" [note]="rule.changeNote" />
+        </ng-template>
+      </app-reference-table>
+    </div>
+  }
+
+  <div id="rule-detail-pane" class="col-xl-6 display-detail-pane">
+    @if (rules.selected(); as rule) {
+      <app-rule [rule]="rule"></app-rule>
+    } @else {
+      <div class="display-empty-state">
+        <div class="display-empty-title">Select a Rule</div>
+        <p>Choose a rule from the table to view its description and mechanics.</p>
+      </div>
+    }
+  </div>
+</div>

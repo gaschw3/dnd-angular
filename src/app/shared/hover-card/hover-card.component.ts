@@ -6,16 +6,20 @@ import { Observable, Subscription, filter, map } from 'rxjs';
 import { AncestryComponent } from 'src/app/controllers/ancestries/ancestry/ancestry.component';
 import { BackgroundComponent } from 'src/app/controllers/backgrounds/background/background.component';
 import { MonsterComponent } from 'src/app/controllers/bestiary/monster/monster.component';
+import { ConditionComponent } from 'src/app/controllers/conditions/condition/condition.component';
 import { FeatComponent } from 'src/app/controllers/feats/feat/feat.component';
 import { ItemComponent } from 'src/app/controllers/items/item/item.component';
 import { FeatureComponent } from 'src/app/controllers/other-features/feature/feature.component';
+import { RuleComponent } from 'src/app/controllers/rules/rule/rule.component';
 import { SpellComponent } from 'src/app/controllers/spells/spell/spell.component';
 import type { Ancestry } from 'src/app/models/ancestry';
 import type { Background } from 'src/app/models/background';
+import type { Condition } from 'src/app/models/condition';
 import type { Feat } from 'src/app/models/feat';
 import type { Item } from 'src/app/models/item';
 import type { Monster } from 'src/app/models/monster';
 import type { OtherFeature } from 'src/app/models/otherFeature';
+import type { Rule } from 'src/app/models/rule';
 import type { Spell } from 'src/app/models/spell';
 import { DndDataService } from 'src/app/shared/services/dnd-data.service';
 
@@ -35,6 +39,8 @@ interface CardContent {
   background?: Background;
   ancestry?: Ancestry;
   feature?: OtherFeature;
+  condition?: Condition;
+  rule?: Rule;
 }
 
 interface CardState {
@@ -51,7 +57,17 @@ interface CardState {
 // internal {@tag} link. Touch screens skip it and keep tap-to-navigate.
 @Component({
   selector: 'app-hover-card',
-  imports: [SpellComponent, MonsterComponent, ItemComponent, FeatComponent, BackgroundComponent, AncestryComponent, FeatureComponent],
+  imports: [
+    SpellComponent,
+    MonsterComponent,
+    ItemComponent,
+    FeatComponent,
+    BackgroundComponent,
+    AncestryComponent,
+    FeatureComponent,
+    ConditionComponent,
+    RuleComponent
+  ],
   templateUrl: './hover-card.component.html',
   styleUrls: ['./hover-card.component.scss']
 })
@@ -76,7 +92,9 @@ export class HoverCardComponent {
     'epic-boons': id => findById(this.data.getEpicBoons(), id, feat => ({ feat })),
     backgrounds: id => findById(this.data.getBackgrounds(), id, background => ({ background })),
     ancestries: id => findById(this.data.getAncestries(), id, ancestry => ({ ancestry })),
-    'other-features': id => findById(this.data.getOtherFeatures(), id, feature => ({ feature }))
+    'other-features': id => findById(this.data.getOtherFeatures(), id, feature => ({ feature })),
+    conditions: id => findById(this.data.getConditions(), id, condition => ({ condition })),
+    rules: id => findById(this.data.getRules(), id, rule => ({ rule }))
   };
 
   constructor() {

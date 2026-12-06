@@ -94,6 +94,15 @@
               "optimization": false,
               "extractLicenses": false,
               "sourceMap": true
+            },
+            "test": {
+              "optimization": false,
+              "extractLicenses": false,
+              "sourceMap": true,
+              "externalDependencies": [
+                "node:fs",
+                "node:path"
+              ]
             }
           },
           "defaultConfiguration": "production"
@@ -119,6 +128,7 @@
         "test": {
           "builder": "@angular/build:unit-test",
           "options": {
+            "buildTarget": "dnd-angular:build:test",
             "tsConfig": "src/tsconfig.spec.json",
             "runner": "vitest"
           }
