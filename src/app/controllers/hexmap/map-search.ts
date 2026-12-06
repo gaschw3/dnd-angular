@@ -45,7 +45,7 @@ export function containingRegion(x: number, y: number, regions: MapRegion[]): Ma
 }
 
 // deepest zoom a world point can be shown at: past WORLD_MAX_ZOOM only inside a more detailed region
-function worldMaxZoom(x: number, y: number, regions: MapRegion[]): { region?: MapRegion; maxZoom: number } {
+export function worldMaxZoom(x: number, y: number, regions: MapRegion[]): { region?: MapRegion; maxZoom: number } {
   const region = containingRegion(x, y, regions);
   return { region, maxZoom: Math.max(WORLD_MAX_ZOOM, region?.nativeZoom ?? WORLD_MAX_ZOOM) };
 }

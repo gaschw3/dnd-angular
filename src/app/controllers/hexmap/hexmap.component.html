@@ -3,6 +3,7 @@
   [class.has-place-card]="selectedLocation()"
   [class.in-local-map]="activeLocal()"
   [class.local-label-backing]="activeLocal()?.labelBacking"
+  [class.measuring]="measuring()"
 >
   <div class="map-search-overlay">
     <div class="input-group input-group-sm">
@@ -73,7 +74,10 @@
     />
   }
 
-  <div id="map" #mapEl></div>
+  <!-- the map shows in one pane while the other waits for the next map to animate in (map-transition.ts) -->
+  <div class="map-pane" #paneA></div>
+  <div class="map-pane map-pane-hidden" inert #paneB></div>
+  <app-map-ruler [map]="worldMap()" [regions]="regionsList()" [active]="measuring()" (activeChange)="onMeasuringChange($event)" />
   @defer (when alignTarget()) {
     @if (alignTarget(); as target) {
       <app-map-align [target]="target" />

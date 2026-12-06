@@ -1,0 +1,277 @@
+import { Component, DestroyRef, computed, effect, inject, input, model, signal } from '@angular/core';
+import * as L from 'leaflet';
+import { faRotateLeft, faRuler, faTrash, faXmark } from '@fortawesome/free-solid-svg-icons';
+
+import { IconComponent } from 'src/app/shared/icon/icon.component';
+import { MapRegion } from '../map-config';
+import { toLatLng } from '../map-geo';
+import {
+  ScaleBarState,
+  TravelScale,
+  computeScaleBar,
+  formatDistance,
+  isMousefolkPoint,
+  scaleForViewport,
+  travelEstimates,
+  worldPxToMiles
+} from '../map-travel';
+
+interface Waypoint {
+  x: number;
+  y: number;
+  name?: string;
+}
+
+@Component({
+  imports: [IconComponent],
+  selector: 'app-map-ruler',
+  templateUrl: './map-ruler.component.html',
+  styleUrls: ['./map-ruler.component.scss']
+})
+export class MapRulerComponent {
+  readonly faRuler = faRuler;
+  readonly faRotateLeft = faRotateLeft;
+  readonly faTrash = faTrash;
+  readonly faXmark = faXmark;
+
+  readonly map = input<L.Map | null>(null);
+  readonly regions = input<MapRegion[]>([]);
+  readonly active = model(false);
+
+  readonly scaleBar = signal<ScaleBarState | null>(null);
+  readonly waypoints = signal<Waypoint[]>([]);
+  readonly hoverPoint = signal<{ x: number; y: number } | null>(null);
+
+  // Hidden Vale uses its own mouse-walk scale; everywhere else uses standard human travel
+  readonly activeScale = computed<TravelScale>(() => {
+    const pts = this.waypoints();
+    if (pts.length > 0) {
+      return pts.every(p => isMousefolkPoint(p.x, p.y, this.regions())) ? 'mousefolk' : 'standard';
+    }
+    return this.scaleBar()?.scale ?? 'standard';
+  });
+
+  readonly totalMiles = computed(() => {
+    const pts = this.waypoints();
+    let worldPx = 0;
+    for (let i = 1; i < pts.length; i++) {
+      worldPx += Math.hypot(pts[i].x - pts[i - 1].x, pts[i].y - pts[i - 1].y);
+    }
+    return worldPxToMiles(worldPx, this.activeScale());
+  });
+
+  readonly previewLegMiles = computed(() => {
+    const pts = this.waypoints();
+    const hover = this.hoverPoint();
+    if (!this.active() || pts.length === 0 || !hover) {
+      return 0;
+    }
+    const last = pts[pts.length - 1];
+    return worldPxToMiles(Math.hypot(hover.x - last.x, hover.y - last.y), this.activeScale());
+  });
+
+  readonly totalDistanceLabel = computed(() => formatDistance(this.totalMiles()));
+  readonly previewLegLabel = computed(() => {
+    const leg = this.previewLegMiles();
+    return leg > 0.01 ? formatDistance(leg) : '';
+  });
+
+  readonly routeTitle = computed(() => {
+    const pts = this.waypoints();
+    if (pts.length === 0) {
+      return 'Travel Ruler';
+    }
+    const first = pts[0];
+    const last = pts[pts.length - 1];
+    if (pts.length === 1) {
+      return first.name ? `From ${first.name}` : 'Start point set';
+    }
+    if (first.name && last.name) {
+      return `${first.name} → ${last.name}`;
+    }
+    return `${pts.length} waypoints`;
+  });
+
+  readonly estimates = computed(() => travelEstimates(this.totalMiles(), this.activeScale()));
+
+  private routeLayer?: L.LayerGroup;
+  private previewLine?: L.Polyline;
+
+  constructor() {
+    const onKey = (event: KeyboardEvent) => {
+      if (!this.active() || event.target instanceof HTMLInputElement || event.target instanceof HTMLTextAreaElement) {
+        return;
+      }
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        this.close();
+      } else if (event.key === 'Backspace' || ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'z')) {
+        if (this.waypoints().length > 0) {
+          event.preventDefault();
+          this.undo();
+        }
+      }
+    };
+    document.addEventListener('keydown', onKey);
+    inject(DestroyRef).onDestroy(() => document.removeEventListener('keydown', onKey));
+
+    // bind Leaflet scale + ruler listeners to the active world map (and detach on local maps / destroy)
+    effect(onCleanup => {
+      const map = this.map();
+      if (!map) {
+        this.scaleBar.set(null);
+        this.active.set(false);
+        this.clear();
+        return;
+      }
+
+      const routeLayer = L.layerGroup().addTo(map);
+      this.routeLayer = routeLayer;
+
+      const updateScale = () => {
+        const center = map.getCenter();
+        const zoom = map.getZoom();
+        const scale = scaleForViewport(center.lng, center.lat, zoom, this.regions());
+        this.scaleBar.set(computeScaleBar(zoom, scale));
+      };
+      const onClick = (event: L.LeafletMouseEvent) => {
+        if (!this.active()) {
+          return;
+        }
+        this.addWaypoint(event.latlng.lng, event.latlng.lat);
+      };
+      const onMouseMove = (event: L.LeafletMouseEvent) => {
+        if (!this.active() || this.waypoints().length === 0) {
+          return;
+        }
+        this.hoverPoint.set({ x: event.latlng.lng, y: event.latlng.lat });
+      };
+      const onMouseOut = () => {
+        if (this.hoverPoint()) {
+          this.hoverPoint.set(null);
+        }
+      };
+
+      map.on('moveend zoomend resize', updateScale);
+      map.on('click', onClick);
+      map.on('mousemove', onMouseMove);
+      map.on('mouseout', onMouseOut);
+      updateScale();
+
+      onCleanup(() => {
+        map.off('moveend zoomend resize', updateScale);
+        map.off('click', onClick);
+        map.off('mousemove', onMouseMove);
+        map.off('mouseout', onMouseOut);
+        routeLayer.remove();
+        this.routeLayer = undefined;
+        this.previewLine = undefined;
+      });
+    });
+
+    // redraw static waypoints and route path whenever waypoints or active state change
+    effect(() => {
+      const map = this.map();
+      const layer = this.routeLayer;
+      const isActive = this.active();
+      const pts = this.waypoints();
+      if (!map || !layer) {
+        return;
+      }
+      layer.clearLayers();
+      this.previewLine = undefined;
+      if (!isActive || pts.length === 0) {
+        return;
+      }
+
+      const latlngs = pts.map(p => toLatLng(p.x, p.y));
+      if (latlngs.length >= 2) {
+        // dark casing beneath a dashed gold line so the route reads cleanly on both dark forests and pale deserts
+        L.polyline(latlngs, { color: '#16120e', weight: 5, opacity: 0.75, interactive: false }).addTo(layer);
+        L.polyline(latlngs, {
+          color: '#f5cb5c',
+          weight: 2.5,
+          opacity: 0.95,
+          dashArray: '8 6',
+          interactive: false
+        }).addTo(layer);
+      }
+
+      latlngs.forEach((latlng, i) => {
+        const isEnd = i === 0 || i === latlngs.length - 1;
+        const marker = L.circleMarker(latlng, {
+          radius: isEnd ? 6 : 4.5,
+          color: '#16120e',
+          weight: 2,
+          fillColor: isEnd ? '#f5cb5c' : '#fff7e6',
+          fillOpacity: 1
+        }).addTo(layer);
+        marker.on('click', event => {
+          L.DomEvent.stopPropagation(event);
+          if (i === latlngs.length - 1) {
+            this.undo();
+          }
+        });
+      });
+    });
+
+    // update only the lightweight rubber-band preview line as the pointer moves
+    effect(() => {
+      const map = this.map();
+      const layer = this.routeLayer;
+      const isActive = this.active();
+      const pts = this.waypoints();
+      const hover = this.hoverPoint();
+      if (!map || !layer) {
+        return;
+      }
+      if (!isActive || pts.length === 0 || !hover) {
+        this.previewLine?.remove();
+        this.previewLine = undefined;
+        return;
+      }
+      const last = pts[pts.length - 1];
+      const seg = [toLatLng(last.x, last.y), toLatLng(hover.x, hover.y)];
+      if (this.previewLine) {
+        this.previewLine.setLatLngs(seg);
+      } else {
+        this.previewLine = L.polyline(seg, {
+          color: '#f5cb5c',
+          weight: 2,
+          opacity: 0.65,
+          dashArray: '4 6',
+          interactive: false
+        }).addTo(layer);
+      }
+    });
+  }
+
+  toggle(): void {
+    if (this.active()) {
+      this.close();
+    } else {
+      this.active.set(true);
+    }
+  }
+
+  close(): void {
+    this.active.set(false);
+    this.clear();
+  }
+
+  addWaypoint(x: number, y: number, name?: string): void {
+    this.waypoints.update(pts => [...pts, { x, y, name }]);
+  }
+
+  undo(): void {
+    this.waypoints.update(pts => pts.slice(0, -1));
+    if (this.waypoints().length === 0) {
+      this.hoverPoint.set(null);
+    }
+  }
+
+  clear(): void {
+    this.waypoints.set([]);
+    this.hoverPoint.set(null);
+  }
+}

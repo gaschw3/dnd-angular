@@ -56,6 +56,11 @@ $layers-icon: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' 
     }
   }
 
+  // leave room below the zoom buttons for the scale bar + ruler button dock on the world map
+  .leaflet-bottom.leaflet-right .leaflet-control-zoom {
+    margin-bottom: 54px;
+  }
+
   // keep the expanded layers panel above the search bar on narrow screens
   .leaflet-top.leaflet-right:has(.leaflet-control-layers-expanded) {
     z-index: 1020;
@@ -134,4 +139,8 @@ $layers-icon: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' 
   a.leaflet-popup-close-button {
     color: var(--theme-text-color);
   }
+}
+
+.map-container.in-local-map .leaflet-container .leaflet-bottom.leaflet-right .leaflet-control-zoom {
+  margin-bottom: 10px;
 }

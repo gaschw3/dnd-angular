@@ -18,7 +18,9 @@ import { MAP_ROOT, MAX_ZOOM, MapLocal, MapRegion, NATIVE_ZOOM, TileSpan, WORLD_M
 import { WORLD_BOUNDS, WORLD_CRS, createPixelCrs, toLatLng, toLatLngBounds } from './map-geo';
 import { clearLabelBoxes, clearPlaceExtents, declutterPlaces, paintedLabel, place, showPaintedLabels, syncPaintedLabels, syncPlaces } from './map-labels';
 import { MapPlaceCardComponent } from './map-place-card/map-place-card.component';
-import { SearchableLocation, buildSearchIndex, searchLocations } from './map-search';
+import { MapRulerComponent } from './map-ruler/map-ruler.component';
+import { SearchableLocation, buildSearchIndex, searchLocations, worldMaxZoom } from './map-search';
+import { LeavingMap, MapView, hidePane, prefersReducedMotion, showPane, transitionMaps } from './map-transition';
 
 const LEAFLET_CSS = 'leaflet.css';
 // transparent fallback for empty tiles skipped by build-map-tiles.mjs
@@ -81,6 +83,8 @@ const HIGHLIGHT_MS = 2200;
 const HIGHLIGHT_PANE = 'highlightPane';
 // margin around detailed regions so panning slightly off a tiny inset doesn't snap the zoom back out
 const DETAIL_ZOOM_PAD = 0.35;
+// zooming through a place to its local map, the world map flies this much deeper than the place's usual zoom
+const CLOSE_UP_ZOOM = 2.5;
 
 // a layers-control toggle and the label and place kinds it shows; toggles with nothing on the map are left out
 interface OverlaySpec {
@@ -105,7 +109,7 @@ const LOCAL_OVERLAYS: OverlaySpec[] = [
 ];
 
 @Component({
-  imports: [FormsModule, IconComponent, MapAlignComponent, MapPlaceCardComponent],
+  imports: [FormsModule, IconComponent, MapAlignComponent, MapPlaceCardComponent, MapRulerComponent],
   selector: 'app-hexmap',
   templateUrl: './hexmap.component.html',
   styleUrls: ['./hexmap.component.scss']
@@ -113,10 +117,18 @@ const LOCAL_OVERLAYS: OverlaySpec[] = [
 export class HexmapComponent implements AfterViewInit {
   readonly faLocationDot = faLocationDot;
   readonly faArrowLeft = faArrowLeft;
-  private readonly mapEl = viewChild.required<ElementRef<HTMLDivElement>>('mapEl');
+  // two stacked panes, so one map can animate away while the next comes in (map-transition.ts)
+  private readonly paneA = viewChild.required<ElementRef<HTMLDivElement>>('paneA');
+  private readonly paneB = viewChild.required<ElementRef<HTMLDivElement>>('paneB');
+  private activePane?: HTMLElement;
+  private readonly ruler = viewChild(MapRulerComponent);
   private map?: L.Map;
   // dev builds only: the map, regions and their layers, for the align tool
   readonly alignTarget = signal<MapAlignTarget | null>(null);
+  // set while the world map is active, powering the scale bar and travel ruler
+  readonly worldMap = signal<L.Map | null>(null);
+  readonly regionsList = signal<MapRegion[]>([]);
+  readonly measuring = signal(false);
 
   readonly searchQuery = signal('');
   readonly searchOpen = signal(false);
@@ -137,6 +149,8 @@ export class HexmapComponent implements AfterViewInit {
   private regions: MapRegion[] = [];
   private savedWorldView?: { center: L.LatLng; zoom: number };
   private teardownMap?: () => void;
+  // set while a transition between maps is running; jumps it to the end
+  private finishTransition?: () => void;
   private highlight?: L.Marker;
   private highlightTimer?: ReturnType<typeof setTimeout>;
   private pendingHighlight?: () => void;
@@ -150,7 +164,7 @@ export class HexmapComponent implements AfterViewInit {
   ngAfterViewInit(): void {
     this.trackNavbarHeight();
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === 'Escape' && !this.searchOpen() && this.selectedLocation()) {
+      if (event.key === 'Escape' && !this.measuring() && !this.searchOpen() && this.selectedLocation()) {
         this.clearSelection();
       }
     };
@@ -170,6 +184,7 @@ export class HexmapComponent implements AfterViewInit {
       .subscribe(([data, regions, locals]) => {
         this.mapData = data;
         this.regions = regions;
+        this.regionsList.set(regions);
         const localMap = new Map(locals.map(local => [local.id, local]));
         this.localsById.set(localMap);
         this.allLocations.set(buildSearchIndex(data, regions, localMap));
@@ -228,8 +243,18 @@ export class HexmapComponent implements AfterViewInit {
     }
   }
 
+  onMeasuringChange(active: boolean): void {
+    this.measuring.set(active);
+    if (active) {
+      this.searchOpen.set(false);
+      if (this.selectedLocation()) {
+        this.clearSelection();
+      }
+    }
+  }
+
   openLocalMap(id: string): void {
-    if (!this.localsById().has(id)) {
+    if (this.measuring() || !this.localsById().has(id)) {
       return;
     }
     this.searchOpen.set(false);
@@ -263,9 +288,14 @@ export class HexmapComponent implements AfterViewInit {
 
   private selectPin(id: string): void {
     const loc = this.allLocations().find(entry => entry.id === id);
-    if (loc) {
-      this.goTo(loc, true);
+    if (!loc) {
+      return;
     }
+    if (this.measuring()) {
+      this.ruler()?.addWaypoint(loc.x, loc.y, loc.name);
+      return;
+    }
+    this.goTo(loc, true);
   }
 
   // /map, /map/:place and /map/:place?view=local drive both the active map (world vs. local) and the camera
@@ -274,6 +304,8 @@ export class HexmapComponent implements AfterViewInit {
     combineLatest([this.route.paramMap, this.route.queryParamMap])
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe(([params, query]) => {
+        // a new address mid-transition starts from where that transition was headed
+        this.finishTransition?.();
         const id = params.get('place');
         const wantLocal = query.get('view') === 'local';
         const loc = id ? this.allLocations().find(entry => entry.id === id) : undefined;
@@ -303,16 +335,7 @@ export class HexmapComponent implements AfterViewInit {
           if (this.map && !this.activeLocal()) {
             this.savedWorldView = { center: this.map.getCenter(), zoom: this.map.getZoom() };
           }
-          this.destroyCurrentMap();
-          this.activeLocal.set(targetLocal);
-          if (targetLocal) {
-            this.initLocalMap(targetLocal, selected ?? undefined);
-          } else {
-            this.initWorldMap(selected ?? undefined);
-          }
-          if (selected) {
-            this.highlightAt(toLatLng(selected.x, selected.y));
-          }
+          this.switchMap(this.activeLocal(), targetLocal, selected);
         } else {
           this.refreshLabels?.();
           if (selected) {
@@ -403,16 +426,83 @@ export class HexmapComponent implements AfterViewInit {
     this.highlight = undefined;
   }
 
-  private destroyCurrentMap(): void {
+  // replaces the active map; moving straight between the world and a local map that opens from a world
+  // place zooms through that place, other switches crossfade, and reduced motion swaps at once
+  private switchMap(fromLocal: MapLocal | null, toLocal: MapLocal | null, selected: SearchableLocation | null): void {
+    const leaving = this.detachCurrentMap();
+    this.activeLocal.set(toLocal);
+    const pane = leaving?.pane === this.paneA().nativeElement ? this.paneB().nativeElement : this.paneA().nativeElement;
+    const animate = !!leaving && !prefersReducedMotion();
+
+    const local = toLocal ?? fromLocal;
+    const anchor =
+      animate && local && !fromLocal !== !toLocal
+        ? this.allLocations().find(entry => entry.id === local.id && !entry.mapId)
+        : undefined;
+    const closeUp = anchor ? this.closeUpView(anchor) : undefined;
+
+    const entering = toLocal
+      ? this.initLocalMap(pane, toLocal, selected ?? undefined)
+      : this.initWorldMap(pane, selected ?? undefined, closeUp);
+    this.activePane = pane;
+    const highlightSelected = () => {
+      if (selected) {
+        this.highlightAt(toLatLng(selected.x, selected.y));
+      }
+    };
+
+    if (!leaving || !animate || !entering) {
+      leaving?.destroy();
+      if (leaving && leaving.pane !== pane) {
+        hidePane(leaving.pane);
+      }
+      showPane(pane);
+      highlightSelected();
+      return;
+    }
+    this.finishTransition = transitionMaps(
+      { ...leaving, flyTo: toLocal ? closeUp : undefined, shrink: !!closeUp && !!fromLocal },
+      { ...entering, pane, flyTo: closeUp && !toLocal ? entering.target : undefined, grow: !!closeUp && !!toLocal },
+      cancelled => {
+        this.finishTransition = undefined;
+        if (!cancelled) {
+          highlightSelected();
+        }
+      }
+    );
+  }
+
+  // the world view right down on a place, deeper than it's normally shown, for zooming through to its local map
+  private closeUpView(anchor: SearchableLocation): MapView {
+    const { maxZoom } = worldMaxZoom(anchor.x, anchor.y, this.regions);
+    return { center: toLatLng(anchor.x, anchor.y), zoom: Math.min(anchor.zoom + CLOSE_UP_ZOOM, maxZoom) };
+  }
+
+  // unhooks the active map from the page without removing it yet, so it can animate away
+  private detachCurrentMap(): LeavingMap | undefined {
     this.clearHighlight();
     this.refreshLabels = undefined;
     this.alignTarget.set(null);
-    this.teardownMap?.();
+    this.worldMap.set(null);
+    const { map, activePane: pane, teardownMap: teardown } = this;
+    this.map = undefined;
     this.teardownMap = undefined;
-    if (this.map) {
-      this.map.remove();
-      this.map = undefined;
+    if (!map || !pane) {
+      return undefined;
     }
+    return {
+      map,
+      pane,
+      destroy: () => {
+        teardown?.();
+        map.remove();
+      }
+    };
+  }
+
+  private destroyCurrentMap(): void {
+    this.finishTransition?.();
+    this.detachCurrentMap()?.destroy();
   }
 
   private setupBaseMap(map: L.Map, bounds: L.LatLngBounds, fillViewport: boolean): { destroyed: () => boolean } {
@@ -433,11 +523,11 @@ export class HexmapComponent implements AfterViewInit {
     resizeObserver.observe(map.getContainer());
 
     map.on('click', () => {
-      if (this.selectedLocation()) {
+      if (!this.measuring() && this.selectedLocation()) {
         this.clearSelection();
       }
     });
-    // the map element outlives each Leaflet map, so listeners added to it directly are removed by hand
+    // the pane outlives each Leaflet map, so listeners added to it directly are removed by hand
     const stopDevTools = isDevMode() ? this.addCoordinatePopup(map) : undefined;
 
     let disposed = false;
@@ -476,28 +566,32 @@ export class HexmapComponent implements AfterViewInit {
     };
   }
 
-  private initWorldMap(initialLoc?: SearchableLocation): void {
+  // the world map, at the initial place or the last world view; startView sets it up elsewhere to fly in from
+  private initWorldMap(
+    pane: HTMLElement,
+    initialLoc?: SearchableLocation,
+    startView?: MapView
+  ): { map: L.Map; base: L.Layer; target: MapView } | undefined {
     const data = this.mapData;
     if (!data) {
-      return;
+      return undefined;
     }
-    const fallbackCenter = this.savedWorldView?.center ?? toLatLng(4210, 973);
-    const fallbackZoom = this.savedWorldView?.zoom ?? 4;
-    const initialCenter = initialLoc ? toLatLng(initialLoc.x, initialLoc.y) : fallbackCenter;
-    const initialZoom = initialLoc ? initialLoc.zoom : fallbackZoom;
-    const initialMaxZoom = Math.max(WORLD_MAX_ZOOM, initialZoom);
+    const target: MapView = initialLoc
+      ? { center: toLatLng(initialLoc.x, initialLoc.y), zoom: initialLoc.zoom }
+      : (this.savedWorldView ?? { center: toLatLng(4210, 973), zoom: 4 });
+    const start = startView ?? target;
 
-    const map = L.map(this.mapEl().nativeElement, {
+    const map = L.map(pane, {
       crs: WORLD_CRS,
       zoomSnap: ZOOM_SNAP,
-      maxZoom: initialMaxZoom,
+      maxZoom: Math.max(WORLD_MAX_ZOOM, target.zoom, start.zoom),
       maxBounds: WORLD_BOUNDS,
       maxBoundsViscosity: 1,
       zoomControl: false
-    }).setView(initialCenter, initialZoom);
+    }).setView(start.center, start.zoom);
     const lifecycle = this.setupBaseMap(map, WORLD_BOUNDS, true);
 
-    L.tileLayer(`${MAP_ROOT}/world/{z}/{y}/{x}.webp`, {
+    const base = L.tileLayer(`${MAP_ROOT}/world/{z}/{y}/{x}.webp`, {
       maxNativeZoom: NATIVE_ZOOM,
       maxZoom: MAX_ZOOM,
       bounds: WORLD_BOUNDS,
@@ -508,22 +602,28 @@ export class HexmapComponent implements AfterViewInit {
     this.allowDetailZoom(map, this.regions);
 
     this.addLabels(map, data, undefined, NATIVE_ZOOM, WORLD_OVERLAYS, lifecycle.destroyed);
+    this.worldMap.set(map);
 
     if (isDevMode()) {
       this.alignTarget.set({ map, regions: this.regions, regionLayers });
     }
+    return { map, base, target };
   }
 
-  private initLocalMap(local: MapLocal, initialLoc?: SearchableLocation): void {
+  private initLocalMap(
+    pane: HTMLElement,
+    local: MapLocal,
+    initialLoc?: SearchableLocation
+  ): { map: L.Map; base: L.Layer; target: MapView } | undefined {
     const data = this.mapData;
     if (!data) {
-      return;
+      return undefined;
     }
     const { nativeZoom } = local;
     const maxZoom = nativeZoom + 2;
     const bounds = toLatLngBounds([[0, 0], local.size]);
 
-    const map = L.map(this.mapEl().nativeElement, {
+    const map = L.map(pane, {
       crs: createPixelCrs(nativeZoom),
       zoomSnap: ZOOM_SNAP,
       maxZoom,
@@ -538,19 +638,19 @@ export class HexmapComponent implements AfterViewInit {
     }
     const lifecycle = this.setupBaseMap(map, bounds, false);
 
-    if (local.mode === 'tiles') {
-      L.tileLayer(`${MAP_ROOT}/locals/${local.id}/{z}/{y}/{x}.webp`, {
-        maxNativeZoom: nativeZoom,
-        maxZoom,
-        bounds,
-        noWrap: true,
-        errorTileUrl: EMPTY_TILE
-      }).addTo(map);
-    } else {
-      L.imageOverlay(`${MAP_ROOT}/locals/${local.id}/image.webp`, bounds).addTo(map);
-    }
+    const base: L.Layer =
+      local.mode === 'tiles'
+        ? L.tileLayer(`${MAP_ROOT}/locals/${local.id}/{z}/{y}/{x}.webp`, {
+            maxNativeZoom: nativeZoom,
+            maxZoom,
+            bounds,
+            noWrap: true,
+            errorTileUrl: EMPTY_TILE
+          }).addTo(map)
+        : L.imageOverlay(`${MAP_ROOT}/locals/${local.id}/image.webp`, bounds).addTo(map);
 
     this.addLabels(map, data, local.id, nativeZoom, LOCAL_OVERLAYS, lifecycle.destroyed);
+    return { map, base, target: { center: map.getCenter(), zoom: map.getZoom() } };
   }
 
   // each placed region is its own tile layer, drawn in list order so sub-regions sit on top;

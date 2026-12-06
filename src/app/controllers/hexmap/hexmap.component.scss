@@ -2,6 +2,8 @@
 // and --theme-nav-overhang is any decoration a theme hangs below it (Arkhos's rim)
 .map-container {
   position: fixed;
+  // shows around a local map while it grows or shrinks
+  background: var(--theme-bg-color, #272b30);
   top: calc(var(--map-top, 56px) + var(--theme-nav-overhang, 0px));
   left: 0;
   right: 0;
@@ -99,11 +101,46 @@
   text-overflow: ellipsis;
 }
 
-#map {
-  height: 100%;
+// two stacked panes for moving between maps (map-transition.ts); in its resting state the showing pane
+// sets no z-index, opacity or transform, so Leaflet's controls still stack against the overlays above
+$pane-fade: 0.45s;
+
+.map-pane {
+  position: absolute;
+  inset: 0;
+  transition:
+    opacity $pane-fade ease,
+    transform $pane-fade ease;
+}
+
+.map-pane-hidden {
+  opacity: 0;
+}
+
+.map-pane-leaving {
+  z-index: 1;
+}
+
+.map-pane-shrunk {
+  transform: scale(0.88);
+}
+
+.map-pane-instant {
+  transition: none;
+}
+
+// map-transition.ts skips the animation too, swapping maps at once
+@media (prefers-reduced-motion: reduce) {
+  .map-pane {
+    transition: none;
+  }
 }
 
 .leaflet-container {
   background: var(--theme-bg-color, #272b30);
   outline: 0;
+}
+
+.map-container.measuring .leaflet-container {
+  cursor: crosshair;
 }
