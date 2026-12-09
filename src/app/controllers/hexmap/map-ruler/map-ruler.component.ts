@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, DestroyRef, computed, effect, inject, input, model, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, computed, effect, inject, input, model, signal, untracked } from '@angular/core';
 import * as L from 'leaflet';
 import { faRotateLeft, faRuler, faTrash, faXmark } from '@fortawesome/free-solid-svg-icons';
 
@@ -227,8 +227,8 @@ export class MapRulerComponent {
         });
       });
 
-      // restore the rubber-band line immediately after a waypoint is added or undone
-      const hover = this.hoverPoint();
+      // restore the rubber-band line immediately after a waypoint is added or undone without re-running on every hover frame
+      const hover = untracked(() => this.hoverPoint());
       if (hover) {
         this.drawPreviewLine(pts[pts.length - 1], hover);
       }

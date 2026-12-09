@@ -28,7 +28,17 @@ const ENTRY_TEXT_KEYS = [
   'sixth',
   'seventh',
   'eighth',
-  'ninth'
+  'ninth',
+  '0',
+  '1',
+  '2',
+  '3',
+  '4',
+  '5',
+  '6',
+  '7',
+  '8',
+  '9'
 ] as const;
 
 const WORD_RE = /[\p{L}\p{N}']+/gu;

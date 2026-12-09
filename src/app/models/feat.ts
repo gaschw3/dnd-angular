@@ -56,15 +56,15 @@ export class Feat {
         const from: string[] = Array.isArray(choose.from)
           ? choose.from.map(a => String(a).toLowerCase())
           : [];
-        if (from.length == 6) {
+        if (from.length === 6) {
           this.asiAbilities = ['any'];
-          if (choose.amount == 2)
+          if (choose.amount === 2)
             this.asi = `Any +1, Any +1`;
           else 
             this.asi = `Any +1`;
         } else {
           this.asiAbilities = from.filter(a => ABILITY_KEYS.has(a));
-          this.asi = `${choose.from.join('/')} +${choose.amount ?? 1}`;
+          this.asi = `${from.join('/')} +${choose.amount ?? 1}`;
         }
       } else {
         const keys = Object.keys(ability).map(k => k.toLowerCase()).filter(k => ABILITY_KEYS.has(k));
@@ -75,12 +75,12 @@ export class Feat {
 
     const jsonPrereq = feat.prerequisite?.[0];
     if (jsonPrereq) {
-      const prereqArr = [];
+      const prereqArr: string[] = [];
       if (jsonPrereq.level) {
         prereqArr.push(`${getOrdinal(jsonPrereq.level)} level`);
       }
-      if (jsonPrereq.spellcasting == true) {
-        prereqArr.push("Spellcasting or pact magic feature");
+      if (jsonPrereq.spellcasting === true) {
+        prereqArr.push('Spellcasting or pact magic feature');
       }
       if (jsonPrereq.race) {
         prereqArr.push(joinWithOr(jsonPrereq.race.map(ancestry => ancestry.name)));
@@ -96,8 +96,10 @@ export class Feat {
         }
       }
       if (jsonPrereq.ability) {
-        const abilityArr = jsonPrereq.ability.map(
-          ability => `${Object.keys(ability)[0].toUpperCase()} ${Object.values(ability)[0]}+`
+        const abilityArr = jsonPrereq.ability.map(entry =>
+          Object.entries(entry)
+            .map(([stat, score]) => `${stat.toUpperCase()} ${score}+`)
+            .join(' and ')
         );
         prereqArr.push(joinWithOr(abilityArr));
       }
@@ -107,7 +109,7 @@ export class Feat {
       if (jsonPrereq.feature) {
         prereqArr.push(`${capitalize(jsonPrereq.feature[0])} feature`);
       }
-      this.prerequisite = capitalize(prereqArr.join("; "));
+      this.prerequisite = capitalize(prereqArr.join('; '));
     }
 
     this.searchText = buildSearchText([

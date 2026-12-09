@@ -42,6 +42,7 @@ export class MapAlignComponent {
   private placement?: Placement;
   private overlay?: L.ImageOverlay;
   private handle?: L.Marker;
+  private stopDrag?: () => void;
 
   constructor() {
     const onKey = (event: KeyboardEvent) => this.onKey(event);
@@ -53,6 +54,7 @@ export class MapAlignComponent {
   }
 
   select(id: string): void {
+    this.stopDrag?.();
     const { map, regions, regionLayers } = this.target();
     this.overlay?.remove();
     this.handle?.remove();
@@ -110,6 +112,7 @@ export class MapAlignComponent {
   }
 
   private startDrag(event: MouseEvent): void {
+    this.stopDrag?.();
     const map = this.target().map;
     const start = map.mouseEventToLatLng(event);
     const origin = { ...this.placement! };
@@ -119,18 +122,23 @@ export class MapAlignComponent {
       this.placement = { ...origin, left: origin.left + current.lng - start.lng, top: origin.top + current.lat - start.lat };
       this.update();
     };
-    const stop = () => {
+    const cleanup = () => {
       map.dragging.enable();
       document.removeEventListener('mousemove', move);
-      document.removeEventListener('mouseup', stop);
+      document.removeEventListener('mouseup', onMouseUp);
+      this.stopDrag = undefined;
+    };
+    const onMouseUp = () => {
+      cleanup();
       // the click that ends the drag lands on the map container and would open the dev position popup;
       // it is dispatched straight after mouseup, before any timer runs
       const swallowClick = (clickEvent: MouseEvent) => clickEvent.stopPropagation();
       document.addEventListener('click', swallowClick, { capture: true, once: true });
       setTimeout(() => document.removeEventListener('click', swallowClick, { capture: true }));
     };
+    this.stopDrag = cleanup;
     document.addEventListener('mousemove', move);
-    document.addEventListener('mouseup', stop);
+    document.addEventListener('mouseup', onMouseUp);
     event.preventDefault();
   }
 

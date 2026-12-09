@@ -285,7 +285,8 @@ export class IceEffect implements ThemeEffect {
       return 0;
     }
     const gt = (this.gustTime += dt);
-    if (gt > GUST_HOLD + GUST_FALL) {
+    const holdEnd = GUST_RISE + GUST_HOLD;
+    if (gt > holdEnd + GUST_FALL) {
       this.gustTime = -1;
       this.nextGust = rand(15, 25);
       return 0;
@@ -293,7 +294,7 @@ export class IceEffect implements ThemeEffect {
     if (gt < GUST_RISE) {
       return Math.sin(((gt / GUST_RISE) * Math.PI) / 2) ** 2;
     }
-    return gt < GUST_HOLD ? 1 : Math.max(0, 1 - (gt - GUST_HOLD) / GUST_FALL);
+    return gt < holdEnd ? 1 : Math.max(0, 1 - (gt - holdEnd) / GUST_FALL);
   }
 
   private move(p: Flake, dt: number, t: number, g: number): void {

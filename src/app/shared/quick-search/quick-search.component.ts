@@ -1,4 +1,5 @@
-import { Component, ElementRef, HostListener, afterRenderEffect, computed, effect, inject, signal, untracked, viewChild } from '@angular/core';
+import { Component, DestroyRef, ElementRef, HostListener, afterRenderEffect, computed, effect, inject, signal, untracked, viewChild } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Router } from '@angular/router';
 import { Observable, catchError, map, merge, of } from 'rxjs';
 import { IconComponent } from 'src/app/shared/icon/icon.component';
@@ -87,6 +88,7 @@ export class QuickSearchComponent {
   private dataService = inject(DndDataService);
   public bookmarks = inject(BookmarksService);
   private router = inject(Router);
+  private destroyRef = inject(DestroyRef);
 
   constructor() {
     // also covers opens from the navbar or Ctrl+G, including the one that caused this component to load
@@ -142,7 +144,6 @@ export class QuickSearchComponent {
 
   open(): void {
     this.search.open();
-    this.onOpened();
   }
 
   close(): void {
@@ -204,7 +205,9 @@ export class QuickSearchComponent {
       )
     );
 
-    merge(...loads).subscribe({
+    merge(...loads)
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
       next: ({ key, entries }) => {
         loaded.set(key, entries);
         this.entries.set(sources.flatMap(source => loaded.get(source.key) ?? []));

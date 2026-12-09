@@ -127,7 +127,19 @@ export class ParticlesComponent {
       });
     });
 
+    // attach pointer listeners directly rather than via @HostListener so mouse moves don't trigger Angular CD
+    const onPointerMove = (event: PointerEvent) => {
+      if (event.pointerType === 'mouse') {
+        this.current?.pointerMove?.(event.clientX, event.clientY);
+      }
+    };
+    const onPointerLeave = () => this.current?.pointerLeave?.();
+    window.addEventListener('pointermove', onPointerMove, { passive: true });
+    document.addEventListener('mouseleave', onPointerLeave);
+
     this.destroyRef.onDestroy(() => {
+      window.removeEventListener('pointermove', onPointerMove);
+      document.removeEventListener('mouseleave', onPointerLeave);
       document.documentElement.classList.remove('law-cursor');
       this.stopLoop();
       if (this.themeTimer !== null) {
@@ -163,19 +175,6 @@ export class ParticlesComponent {
     } else if (this.current) {
       this.startLoop();
     }
-  }
-
-  // effects that follow the pointer (Axiom's reticle) only follow a real mouse
-  @HostListener('window:pointermove', ['$event'])
-  onPointerMove(event: PointerEvent): void {
-    if (event.pointerType === 'mouse') {
-      this.current?.pointerMove?.(event.clientX, event.clientY);
-    }
-  }
-
-  @HostListener('document:mouseleave')
-  onPointerLeave(): void {
-    this.current?.pointerLeave?.();
   }
 
   // fade the current effect out, then swap in the new theme's effect (which fades back in via css)

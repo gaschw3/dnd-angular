@@ -51,6 +51,16 @@ describe('Model normalizers', () => {
     expect(monster.searchText).toContain('recharge 5–6');
     expect(monster.searchText).toContain('ray of frost');
     expect(monster.searchText).not.toContain('{@atk');
+
+    const numericCaster = normalizeMonster(fixture<RawMonster>({
+      name: 'Acererak',
+      source: 'ToA',
+      size: 'M',
+      type: 'undead',
+      spellcasting: [{ name: 'Spellcasting', spells: { '0': { spells: ['{@spells mage hand}'] }, '9': { spells: ['{@spells time stop}'] } } }]
+    }));
+    expect(numericCaster.searchText).toContain('mage hand');
+    expect(numericCaster.searchText).toContain('time stop');
   });
 
   it('keeps Monster AC tags for display but indexes their plain text', () => {
@@ -334,6 +344,22 @@ describe('Model normalizers', () => {
       entries: []
     });
     expect(objClassPrereq.prerequisite).toBe('{@class Bard}, {@class Sorcerer} or {@class Wizard}');
+
+    const altAbilities = new Feat({
+      name: 'Ritual Caster',
+      source: "PHB'24",
+      prerequisite: [{ level: 4, ability: [{ int: 13 }, { wis: 13 }, { cha: 13 }] }],
+      entries: []
+    });
+    expect(altAbilities.prerequisite).toBe('4th level; INT 13+, WIS 13+ or CHA 13+');
+
+    const multiAbilityAnd = new Feat({
+      name: 'Elusive Brawler',
+      source: 'BREW',
+      prerequisite: [{ level: 4, ability: [{ dex: 13, wis: 13 }] }],
+      entries: []
+    });
+    expect(multiAbilityAnd.prerequisite).toBe('4th level; DEX 13+ and WIS 13+');
   });
 
   it('merges brew subclasses and features into matching base classes without mutating inputs', () => {

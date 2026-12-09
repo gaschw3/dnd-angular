@@ -1,12 +1,13 @@
-import { Component, HostListener } from '@angular/core';
+import { ChangeDetectionStrategy, Component, HostListener, signal } from '@angular/core';
 import { IconComponent } from 'src/app/shared/icon/icon.component';
 import { faChevronUp } from '@fortawesome/free-solid-svg-icons';
 
 @Component({
   selector: 'app-scroll-top',
   imports: [IconComponent],
+  changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    @if (visible) {
+    @if (visible()) {
       <button
         type="button"
         class="scrolltop-button"
@@ -44,11 +45,11 @@ import { faChevronUp } from '@fortawesome/free-solid-svg-icons';
 })
 export class ScrollTopComponent {
   readonly faChevronUp = faChevronUp;
-  visible = false;
+  readonly visible = signal(window.scrollY > 300);
 
   @HostListener('window:scroll')
   onScroll(): void {
-    this.visible = window.scrollY > 300;
+    this.visible.set(window.scrollY > 300);
   }
 
   scrollToTop(): void {
