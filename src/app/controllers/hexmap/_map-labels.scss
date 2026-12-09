@@ -5,14 +5,28 @@ $label-fade: 0.35s;
 // painted labels: SVG text in world pixels, so sizes here are relative to the label's own font size
 .map-label {
   overflow: visible;
-  pointer-events: none;
+  // only the glyphs take pointer hits, never the SVG's empty bounding box (overrides Leaflet's .leaflet-interactive)
+  pointer-events: none !important;
+  cursor: default;
 
   text {
     text-anchor: middle;
     dominant-baseline: central;
     paint-order: stroke;
     stroke-linejoin: round;
-    transition: opacity $label-fade;
+    pointer-events: visiblePainted;
+    cursor: pointer;
+    transition:
+      opacity $label-fade,
+      filter 0.16s ease;
+
+    &:hover {
+      filter: drop-shadow(0 0 0.16em rgba(255, 244, 210, 0.9));
+    }
+  }
+
+  &.map-label-selected text {
+    filter: drop-shadow(0 0 0.18em rgba(245, 203, 92, 0.95));
   }
 
   // the SVG itself carries Leaflet's zoom transform, so only its contents fade
@@ -22,8 +36,14 @@ $label-fade: 0.35s;
 
     text {
       opacity: 0;
+      pointer-events: none;
     }
   }
+}
+
+.map-container.measuring .map-label text {
+  pointer-events: none;
+  cursor: inherit;
 }
 
 .map-label-continent text {
@@ -341,7 +361,7 @@ $label-fade: 0.35s;
   }
 }
 
-// subtle warm-gold rubric diamond beside names that have a gazetteer entry
+// subtle warm-gold rubric diamond beside names that have a full gazetteer entry ("Read more")
 .map-place-has-lore {
   .map-place-name::after {
     content: '';
@@ -388,6 +408,11 @@ $label-fade: 0.35s;
   border-radius: 3px;
   background: rgba(20, 16, 12, 0.76);
   text-shadow: none;
+}
+
+.local-label-backing .map-label-region text {
+  stroke: rgba(20, 16, 12, 0.92);
+  stroke-width: 0.18em;
 }
 
 // marks the place a /map/:place link points at: a ring that pulses outward twice, then fades

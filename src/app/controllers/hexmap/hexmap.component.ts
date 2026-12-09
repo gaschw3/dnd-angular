@@ -1,11 +1,11 @@
 import { AfterViewInit, ChangeDetectionStrategy, Component, DestroyRef, ElementRef, computed, effect, inject, isDevMode, signal, viewChild } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Title } from '@angular/platform-browser';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, NavigationEnd, Router } from '@angular/router';
 import * as L from 'leaflet';
 import { IconComponent } from 'src/app/shared/icon/icon.component';
 import { faArrowLeft } from '@fortawesome/free-solid-svg-icons';
-import { combineLatest, forkJoin } from 'rxjs';
+import { filter, forkJoin, startWith } from 'rxjs';
 
 import { GazetteerEntry, hasMoreToRead } from 'src/app/models/gazetteer';
 import { MAP_LABEL_KINDS, MAP_PLACE_KINDS, MapLabelKind, MapLocationsData, MapPlaceKind, mapEntryId } from 'src/app/models/map-location';
@@ -335,14 +335,31 @@ export class HexmapComponent implements AfterViewInit {
     this.goTo(loc, true);
   }
 
+  private selectLabel(id: string): void {
+    if (this.measuring()) {
+      return;
+    }
+    const loc = this.allLocations().find(entry => entry.id === id);
+    if (loc) {
+      this.goTo(loc, true);
+    }
+  }
+
   // /map, /map/:place and /map/:place?view=local drive both the active map (world vs. local) and the camera
   private followRoute(): void {
     let first = true;
-    combineLatest([this.route.paramMap, this.route.queryParamMap])
-      .pipe(takeUntilDestroyed(this.destroyRef))
-      .subscribe(([params, query]) => {
+    // wait for NavigationEnd rather than combining paramMap + queryParamMap, which emit separately and would
+    // briefly see (place='shizomi', view=null) when dropping ?view=local to select a local node
+    this.router.events
+      .pipe(
+        filter(event => event instanceof NavigationEnd),
+        startWith(null),
+        takeUntilDestroyed(this.destroyRef)
+      )
+      .subscribe(() => {
         // a new address mid-transition starts from where that transition was headed
         this.finishTransition?.();
+        const { paramMap: params, queryParamMap: query } = this.route.snapshot;
         const id = params.get('place');
         const wantLocal = query.get('view') === 'local';
         const loc = id ? this.allLocations().find(entry => entry.id === id) : undefined;
@@ -791,7 +808,9 @@ export class HexmapComponent implements AfterViewInit {
     overlaySpecs: OverlaySpec[],
     lifecycle: { destroyed: () => boolean; onTeardown: (fn: () => void) => void }
   ): void {
-    const painted = data.labels.filter(label => label.mapId === mapId).map(paintedLabel);
+    const painted = data.labels
+      .filter(label => label.mapId === mapId)
+      .map(label => paintedLabel(label, { onSelect: id => this.selectLabel(id) }));
     const locals = this.localsById();
     // in order of importance: where two would overlap, the earlier one shows
     const places = data.places
@@ -866,7 +885,9 @@ export class HexmapComponent implements AfterViewInit {
     afterUpdate?: () => void
   ): void {
     // painted labels start fading as a zoom starts; viewport mounting and decluttering settle at moveend
-    map.on('zoomanim', (e: L.ZoomAnimEvent) => showPaintedLabels(painted, e.zoom, nativeZoom));
+    map.on('zoomanim', (e: L.ZoomAnimEvent) =>
+      showPaintedLabels(painted, e.zoom, nativeZoom, this.selectedLocation()?.id)
+    );
     const update = (clearExtents = false) => {
       if (clearExtents) {
         clearPlaceExtents(places);
@@ -874,9 +895,9 @@ export class HexmapComponent implements AfterViewInit {
       const selectedId = this.selectedLocation()?.id;
       const lore = this.gazetteer();
       syncPaintedLabels(painted, paintedGroups, map, nativeZoom);
-      showPaintedLabels(painted, map.getZoom(), nativeZoom);
+      showPaintedLabels(painted, map.getZoom(), nativeZoom, selectedId);
       syncPlaces(places, placeGroups, map, selectedId);
-      declutterPlaces(places, painted, map, selectedId, id => lore.has(id));
+      declutterPlaces(places, painted, map, selectedId, id => hasMoreToRead(lore.get(id)));
       afterUpdate?.();
     };
     this.refreshLabels = update;

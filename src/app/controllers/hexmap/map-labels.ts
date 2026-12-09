@@ -35,7 +35,7 @@ const LABEL_SCALE: Record<MapLabelKind, number> = {
 const LABEL_MIN_PX = 10;
 const LABEL_MAX_PX: Record<MapLabelKind, number> = {
   continent: 90,
-  country: 72,
+  country: 36,
   region: 180,
   water: 180,
   mountains: 180,
@@ -56,12 +56,17 @@ const SVG_NS = 'http://www.w3.org/2000/svg';
 let nextPathId = 0;
 
 export interface PaintedLabel {
+  id: string;
   label: MapLabel;
   layer: L.SVGOverlay;
   // padded world bounds covering overflow text, used for viewport culling
   cullBounds: L.LatLngBounds;
   // cached text box bounds in case the map loads before fonts
   box?: DOMRect;
+}
+
+export interface PaintedLabelOptions {
+  onSelect?: (id: string) => void;
 }
 
 export interface Place {
@@ -80,8 +85,8 @@ export const PLACE_TIERS: Record<
   MapPlaceKind,
   { minZoom: number; searchZoom: number; regionOffset: number; defaultType: MapPlaceType }
 > = {
-  city: { minZoom: 4.5, searchZoom: 5.5, regionOffset: 2.25, defaultType: DEFAULT_PLACE_TYPE.city },
-  town: { minZoom: 6, searchZoom: 6.25, regionOffset: 2.25, defaultType: DEFAULT_PLACE_TYPE.town },
+  city: { minZoom: 3.5, searchZoom: 5.5, regionOffset: 2.25, defaultType: DEFAULT_PLACE_TYPE.city },
+  town: { minZoom: 5, searchZoom: 6.25, regionOffset: 2.25, defaultType: DEFAULT_PLACE_TYPE.town },
   poi: { minZoom: 0, searchZoom: 3, regionOffset: 0, defaultType: DEFAULT_PLACE_TYPE.poi }
 };
 
@@ -114,8 +119,10 @@ export function labelCenter({ path }: MapLabel): [number, number] {
   return path[Math.floor(path.length / 2)];
 }
 
-export function paintedLabel(label: MapLabel): PaintedLabel {
-  const { name, kind, path } = label;
+export function paintedLabel(label: MapLabel, options: PaintedLabelOptions = {}): PaintedLabel {
+  const { name, kind, path, region } = label;
+  const id = mapEntryId(name);
+  const displayName = name.replace(/\n/g, ' ');
   const size = drawnSize(label);
   const scaled = path.map(([x, y]) => [x * SVG_SCALE, y * SVG_SCALE] as [number, number]);
   const xs = path.map(([x]) => x);
@@ -132,6 +139,11 @@ export function paintedLabel(label: MapLabel): PaintedLabel {
   svg.classList.add('map-label', `map-label-${kind}`, 'map-label-hidden');
   svg.style.fontSize = `${size * SVG_SCALE}px`;
   const text = svgElement('text');
+  const typeLabel = mapKindLabel(kind);
+  const subtitle = region && region !== displayName ? `${typeLabel} · ${region}` : typeLabel;
+  const title = svgElement('title');
+  title.textContent = `${displayName} (${subtitle})`;
+  text.append(title);
 
   if (scaled.length === 1) {
     const [x, y] = scaled[0];
@@ -142,17 +154,27 @@ export function paintedLabel(label: MapLabel): PaintedLabel {
       text.append(tspan);
     });
   } else {
-    const id = `map-label-path-${++nextPathId}`;
+    const pathId = `map-label-path-${++nextPathId}`;
     const defs = svgElement('defs');
-    defs.append(svgElement('path', { id, d: smoothPath(extendEnds(scaled)) }));
-    const textPath = svgElement('textPath', { href: `#${id}`, startOffset: '50%' });
+    defs.append(svgElement('path', { id: pathId, d: smoothPath(extendEnds(scaled)) }));
+    const textPath = svgElement('textPath', { href: `#${pathId}`, startOffset: '50%' });
     textPath.textContent = name;
     text.append(textPath);
     svg.append(defs);
   }
 
   svg.append(text);
-  const layer = L.svgOverlay(svg, toLatLngBounds([[left, top], [right, bottom]]), { interactive: false });
+  const { onSelect } = options;
+  const layer = L.svgOverlay(svg, toLatLngBounds([[left, top], [right, bottom]]), {
+    interactive: Boolean(onSelect),
+    bubblingMouseEvents: false
+  });
+  if (onSelect) {
+    layer.on('click', (event: L.LeafletMouseEvent) => {
+      L.DomEvent.stopPropagation(event);
+      onSelect(id);
+    });
+  }
   // single-point labels overflow horizontally beyond ±size, so widen cullBounds to cover the full text width
   const lines = name.split('\n');
   const halfWidth = Math.max(size, Math.max(...lines.map(line => line.length)) * size * 0.45);
@@ -161,7 +183,7 @@ export function paintedLabel(label: MapLabel): PaintedLabel {
     [Math.min(...xs) - halfWidth, Math.min(...ys) - halfHeight],
     [Math.max(...xs) + halfWidth, Math.max(...ys) + halfHeight]
   ]);
-  return { label, layer, cullBounds };
+  return { id, label, layer, cullBounds };
 }
 
 export function clearLabelBoxes(labels: PaintedLabel[]): void {
@@ -198,7 +220,12 @@ export function syncPaintedLabels(
 }
 
 // fades painted labels in or out for the zoom the map is at or heading to
-export function showPaintedLabels(labels: PaintedLabel[], zoom: number, nativeZoom = NATIVE_ZOOM): void {
+export function showPaintedLabels(
+  labels: PaintedLabel[],
+  zoom: number,
+  nativeZoom = NATIVE_ZOOM,
+  selectedId?: string
+): void {
   const fits = (label: MapLabel) => {
     const px = screenPx(label, zoom, nativeZoom);
     return px >= LABEL_MIN_PX && px <= LABEL_MAX_PX[label.kind];
@@ -220,6 +247,7 @@ export function showPaintedLabels(labels: PaintedLabel[], zoom: number, nativeZo
       visible = !box || !continents.some(continent => overlaps(box, continent));
     }
     element.classList.toggle('map-label-hidden', !visible);
+    element.classList.toggle('map-label-selected', entry.id === selectedId);
   }
 }
 
@@ -285,7 +313,7 @@ export function place(entry: MapPlace, options: PlaceOptions = {}): Place {
   const displayName = name.replace(/\n/g, ' ');
   const typeLabel = mapKindLabel(type);
   const subtitle = region !== displayName ? `${typeLabel} · ${region}` : typeLabel;
-  const mapHint = options.hasLocalMap ? ' — double-click to open map' : '';
+  const mapHint = options.hasLocalMap ? ' - double-click to open map' : '';
   const marker = L.marker(toLatLng(x, y), {
     icon,
     interactive: true,

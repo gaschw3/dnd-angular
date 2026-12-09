@@ -94,6 +94,6 @@ export class MapPlaceCardComponent {
   readonly hasBody = computed(() => Boolean(this.lore() || this.nightWhisper() || this.localMap() || this.related()));
 
   hasLore(id: string): boolean {
-    return this.gazetteer().has(id);
+    return hasMoreToRead(this.gazetteer().get(id));
   }
 }

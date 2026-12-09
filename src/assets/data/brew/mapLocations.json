@@ -42,7 +42,7 @@
       ["Bear Tribe", 2011.8, 632.5, "camp"],
       ["Monastery of the\nFrozen Lotus", 2057.6, 660.5, "monastery"],
       ["The Summer Sun", 2035.1, 665.1, "ruins"],
-      ["Research Output", 2072.2, 612.4, "camp"],
+      ["Research Outpost", 2072.2, 612.4, "camp"],
       ["The Thing in the Ice", 2071.8, 599.2, "lair"],
       ["True Ice Throne", 1970.1, 594.7, "lair"]
     ]
@@ -72,7 +72,7 @@
       ["Doors of Dagin", 1382, 1490.4, "fort"],
       ["Volung's Gate", 1359.9, 1497.3, "fort"],
       ["Sungaze Monastery", 1389.9, 1504.5, "monastery"],
-      ["Temple of the Wordless Word", 1380.8, 1551.9, "monastery"],
+      ["Temple of the\nWordless Word", 1380.8, 1551.9, "monastery"],
       ["Archdruid of Swarms", 1386.3, 1564.3, "lair"]
     ]
   },
@@ -119,7 +119,7 @@
       ["Adler Larkspur Manor", 1623.07, 1557.55, "manor"],
       ["Butcher's Isle", 1633.81, 1545.64, "lair"],
       ["Old Light", 1633.31, 1545.95, "tower"],
-      ["Rat King's Cave", 1632.59, 1548.03, "lair"],
+      ["Rat King's Cave", 1633.7, 1548.3, "lair"],
       ["Rockthrow Tribe", 1635.09, 1549.08, "camp"],
       ["Sanitarium", 1633.94, 1551.26, "dungeon"],
       ["Wailing Pit", 1641.1, 1551.87, "dungeon"],
@@ -207,7 +207,7 @@
       {"name": "Singing\nDunes", "kind": "region", "size": 14, "path": [[4468, 2030]]},
       {"name": "Sunspire\nRuins", "kind": "region", "size": 14, "path": [[4759, 1953]]},
       {"name": "Ashen\nDeadlands", "kind": "region", "size": 14, "path": [[4516, 2149]]},
-      {"name": "Frobiddance", "kind": "region", "size": 14, "path": [[4604.6, 2561.6], [4698.6, 2493.8]]},
+      {"name": "Forbiddance", "kind": "region", "size": 14, "path": [[4604.6, 2561.6], [4698.6, 2493.8]]},
       {"name": "Great North Sea", "kind": "water", "size": 16, "path": [[4232.5, 896]]},
       {"name": "Lake\nAstris", "kind": "water", "size": 16, "path": [[4436.9, 1543.6]]},
       {"name": "Gulf of\nElune", "kind": "water", "size": 16, "path": [[4716.4, 1588.8]]},
@@ -243,15 +243,15 @@
     "labels": [
       {"name": "Arkhos", "kind": "country", "size": 24, "path": [[4551.1, 1664]]},
       {"name": "Pantheon Mountains", "kind": "mountains", "size": 4.8, "path": [[4612.4, 1648.7], [4627.2, 1619.3], [4636.4, 1590.4]]},
-      {"name": "Pylean\nMtns", "kind": "mountains", "size": 4.1, "path": [[4476.2, 1640]]},
+      {"name": "Pylean Mountains", "kind": "mountains", "size": 4.1, "path": [[4473.8, 1669.5],[4475.6, 1646.8],[4480.8, 1623.9]]},
       {"name": "Taygetus Mtns", "kind": "mountains", "size": 3.4, "path": [[4586.3, 1701.2], [4606.4, 1681.1]]},
-      {"name": "Siren Sea", "kind": "water", "size": 6.9, "path": [[4639.8, 1746.5]]},
-      {"name": "Cerulean Sea", "kind": "water", "size": 5.2, "path": [[4548.1, 1717]]},
+      {"name": "Siren Sea", "kind": "water", "size": 8, "path": [[4636.6, 1710.2]]},
+      {"name": "Cerulean Sea", "kind": "water", "size": 6, "path": [[4522.9, 1688.4]]},
       {"name": "Odunos Gulf", "kind": "water", "size": 3.8, "path": [[4526.1, 1615.5]]},
       {"name": "Gulf of Megara", "kind": "water", "size": 3.4, "path": [[4596.6, 1668], [4619.1, 1662.5]]},
-      {"name": "Nessian Wilds", "kind": "forest", "size": 4.1, "path": [[4575.5, 1663.9], [4580.6, 1647.3], [4585.3, 1631.6]]},
+      {"name": "Nessian Wilds", "kind": "forest", "size": 4.1, "path": [[4575.5, 1663.9], [4585.1, 1650.7], [4585.3, 1631.6]]},
       {"name": "Aspis\nForest", "kind": "forest", "size": 3.8, "path": [[4584.6, 1596.2]]},
-      {"name": "Kalemne's\nVeil", "kind": "forest", "size": 3.4, "path": [[4510, 1654.8]]}
+      {"name": "Kalemne's\nVeil", "kind": "forest", "size": 3.4, "path": [[4512.4, 1660.3]]}
     ],
     "cities": [
       ["Scythia", 4597.5, 1695.6],
@@ -349,6 +349,17 @@
   },
   "Shizomi": {
     "map": "shizomi",
+    "labels": [
+      {"name": "Imperial\nCity", "kind": "region", "size": 80, "path": [[3640, 2970]]},
+      {"name": "FinCom", "kind": "region", "size": 95, "path": [[3420, 3960]]},
+      {"name": "Eastside", "kind": "region", "size": 95, "path": [[4480, 3620]]},
+      {"name": "Underbranch\n(NoTo)", "kind": "region", "size": 90, "path": [[3060, 2120]]},
+      {"name": "Forge", "kind": "region", "size": 95, "path": [[2280, 3480]]},
+      {"name": "Waterfront", "kind": "region", "size": 95, "path": [[1480, 3960]]},
+      {"name": "A&E", "kind": "region", "size": 95, "path": [[5560, 3450]]},
+      {"name": "Ibo Heights", "kind": "region", "size": 95, "path": [[4760, 2000]]},
+      {"name": "AetherCorp", "kind": "region", "size": 95, "path": [[2740, 5480]]}
+    ],
     "places": [
       ["Imperial Palace", 3700.4, 3259.8, "capital"],
       ["World Tree", 2744.8, 2569.6, "forest"],

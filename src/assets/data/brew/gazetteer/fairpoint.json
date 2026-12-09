@@ -1,0 +1,23 @@
+{
+  "Fairpoint": {
+    "summary": "A coastal town in {@place Florin}, perched beside ancient ruins and surrounded by restless goblin tribes.",
+    "facts": {
+      "Population": "~1,000",
+      "Region": "{@place Florin}",
+      "Landmark": "{@place Old Light}"
+    },
+    "entries": [
+      "Resting in a natural cove along the Long Road up the Illian Sea, Fairpoint serves as the market hub for farmsteads scattered across the nearby hinterlands. Its timber halls smell of salt air, glassworks smoke, and fresh cider.",
+      {
+        "type": "entries",
+        "name": "Surrounding Hinterlands",
+        "entries": [
+          "A day's hike inland leads past a crumbling {@place Sanitarium} toward the {@place Harpell Rise}, where an eccentric wizarding family has lived for generations. Travellers straying off the Long Road into {@place Bracklog Marsh} or {@place Brambletop Forest} risk running afoul of {@creature Goblin} raiding parties or territorial {@creature Owlbear|owlbears}."
+        ]
+      }
+    ]
+  },
+  "Old Light": {
+    "summary": "A sheared stub of ancient fused stone overlooking Fairpoint's harbour. Elders in Fairpoint say it once burned with a bright silver light."
+  }
+}

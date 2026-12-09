@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import { MapPlace } from 'src/app/models/map-location';
-import { placeMinZoom } from './map-labels';
+import { PLACE_TIERS, placeMinZoom } from './map-labels';
 import { hopDelay, nextSpot, startMovers, voyagePosition, voyageRouteLayer } from './map-movers';
 
 const DAY = 24 * 60 * 60 * 1000;
@@ -40,7 +40,7 @@ describe('map movers', () => {
     const spots: [number, number][] = [[1, 1], [2, 2]];
     expect(placeMinZoom({ kind: 'poi', movement: { spots, seconds: [1, 2], pinZoom: 7.5 } })).toBe(7.5);
     expect(placeMinZoom({ kind: 'poi', movement: { spots, seconds: [1, 2] } })).toBe(0);
-    expect(placeMinZoom({ kind: 'city' })).toBe(4.5);
+    expect(placeMinZoom({ kind: 'city' })).toBe(PLACE_TIERS.city.minZoom);
   });
 
   it('starts wanderers at a random spot and voyagers where they have got to', () => {

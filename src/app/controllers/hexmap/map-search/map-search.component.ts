@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, DestroyRef, ElementRef, computed, i
 import { FormsModule } from '@angular/forms';
 import { faBookOpen, faLocationDot } from '@fortawesome/free-solid-svg-icons';
 
-import { GazetteerEntry } from 'src/app/models/gazetteer';
+import { GazetteerEntry, hasMoreToRead } from 'src/app/models/gazetteer';
 import { IconComponent } from 'src/app/shared/icon/icon.component';
 import { SearchableLocation, searchLocations } from '../map-search';
 
@@ -41,7 +41,7 @@ export class MapSearchComponent {
   }
 
   hasLore(id: string): boolean {
-    return this.gazetteer().has(id);
+    return hasMoreToRead(this.gazetteer().get(id));
   }
 
   onInput(value: string): void {
