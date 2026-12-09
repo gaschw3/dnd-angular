@@ -52,6 +52,60 @@ export function regionTileLayer(
   return new RegionTileLayer(urlTemplate, options, index);
 }
 
+// Leaflet's overlay layers control with Show all / Hide all buttons when 2+ overlays exist
+export function overlayLayersControl(map: L.Map, overlays: Record<string, L.LayerGroup>): L.Control.Layers {
+  const control = L.control.layers(undefined, overlays, { collapsed: true }).addTo(map);
+  const groups = Object.values(overlays);
+  const list = control.getContainer()?.querySelector<HTMLElement>('.leaflet-control-layers-list');
+  if (groups.length < 2 || !list) {
+    return control;
+  }
+
+  const actions = document.createElement('div');
+  actions.className = 'leaflet-control-layers-actions';
+
+  const makeButton = (label: string, visible: boolean) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'leaflet-control-layers-action';
+    button.textContent = label;
+    button.addEventListener('click', () => {
+      for (const group of groups) {
+        const onMap = map.hasLayer(group);
+        if (visible && !onMap) {
+          map.addLayer(group);
+        } else if (!visible && onMap) {
+          map.removeLayer(group);
+        }
+      }
+      syncButtons();
+    });
+    return button;
+  };
+
+  const syncButtons = () => {
+    const shown = groups.filter(group => map.hasLayer(group)).length;
+    showAll.disabled = shown === groups.length;
+    hideAll.disabled = shown === 0;
+  };
+
+  const showAll = makeButton('Show all', true);
+  const hideAll = makeButton('Hide all', false);
+  actions.append(showAll, hideAll);
+  list.prepend(actions);
+
+  map.on('overlayadd overlayremove', syncButtons);
+  syncButtons();
+
+  const baseOnRemove = control.onRemove?.bind(control);
+  control.onRemove = target => {
+    target.off('overlayadd overlayremove', syncButtons);
+    baseOnRemove?.(target);
+  };
+
+  return control;
+}
+
 // resolves once the stylesheet has loaded
 export function loadStylesheet(href: string): Observable<void> {
   return new Observable<void>(subscriber => {

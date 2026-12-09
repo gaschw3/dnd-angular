@@ -130,6 +130,7 @@ export class MapRulerComponent {
 
       const routeLayer = L.layerGroup().addTo(map);
       this.routeLayer = routeLayer;
+      const container = map.getContainer();
 
       const updateScale = () => {
         const center = map.getCenter();
@@ -163,11 +164,25 @@ export class MapRulerComponent {
       const onMouseOut = () => {
         this.clearHover();
       };
+      // DOM listener rather than map.on('contextmenu') so right-clicks over pins/labels work while measuring
+      // without suppressing the browser's context menu when the ruler is inactive
+      const onContextMenu = (event: MouseEvent) => {
+        if (!this.active() || (event.target as Element | null)?.closest('.leaflet-control-container')) {
+          return;
+        }
+        event.preventDefault();
+        if (this.waypoints().length > 0) {
+          this.undo();
+        } else {
+          this.close();
+        }
+      };
 
       map.on('moveend zoomend resize', updateScale);
       map.on('click', onClick);
       map.on('mousemove', onMouseMove);
       map.on('mouseout', onMouseOut);
+      container.addEventListener('contextmenu', onContextMenu);
       updateScale();
 
       onCleanup(() => {
@@ -176,6 +191,7 @@ export class MapRulerComponent {
         map.off('click', onClick);
         map.off('mousemove', onMouseMove);
         map.off('mouseout', onMouseOut);
+        container.removeEventListener('contextmenu', onContextMenu);
         routeLayer.remove();
         this.routeLayer = undefined;
         this.previewLine = undefined;
