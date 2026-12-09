@@ -5,7 +5,8 @@ import { Title } from '@angular/platform-browser';
 import { ActivatedRoute, Router, convertToParamMap } from '@angular/router';
 import { BehaviorSubject, Observable, of, throwError } from 'rxjs';
 
-import { createListDetail, pageTitle } from './list-detail';
+import { pageTitle } from 'src/app/shared/helpers/navigation';
+import { createListDetail } from './list-detail';
 
 interface Entry {
   id: string;
@@ -18,7 +19,7 @@ describe('createListDetail', () => {
 
   const create = (data: Observable<Entry[]>) =>
     runInInjectionContext(TestBed.inject(Injector), () =>
-      createListDetail<Entry>({ data, param: 'spellName', listTitle: pageTitle('Spells'), basePath: '/spells' })
+      createListDetail<Entry>({ data, param: 'spellName', listTitle: 'Spells', basePath: '/spells' })
     );
 
   beforeEach(() => {
@@ -36,6 +37,7 @@ describe('createListDetail', () => {
     const spells = create(of([{ id: 'fireball', name: 'Fireball' }, { id: 'shield', name: 'Shield' }]));
     expect(spells.all().length).toBe(2);
     expect(spells.selected()).toBeUndefined();
+    expect(TestBed.inject(Title).getTitle()).toBe(pageTitle('Spells'));
 
     paramMap$.next(convertToParamMap({ spellName: 'shield' }));
     expect(spells.selected()?.name).toBe('Shield');

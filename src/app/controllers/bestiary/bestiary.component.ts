@@ -6,7 +6,7 @@ import { MonsterFilterBarComponent } from './monster-filter-bar/monster-filter-b
 import { Monster } from 'src/app/models/monster';
 import { sourceColorClass, titleCase } from 'src/app/shared/helpers/format.utils';
 import { getMonsterType, getSortCr } from 'src/app/shared/helpers/monster/monster.utils';
-import { createListDetail, pageTitle } from 'src/app/shared/list-page/list-detail';
+import { createListDetail } from 'src/app/shared/list-page/list-detail';
 import { SearchBarComponent } from 'src/app/shared/search-bar/search-bar.component';
 import { DndDataService } from 'src/app/shared/services/dnd-data.service';
 import {
@@ -30,7 +30,7 @@ export class BestiaryComponent {
   readonly monsters = createListDetail({
     data: inject(DndDataService).getMonsters(),
     param: 'monsterName',
-    listTitle: pageTitle('Bestiary'),
+    listTitle: 'Bestiary',
     basePath: '/bestiary',
     detailPaneId: 'monster-detail-pane'
   });

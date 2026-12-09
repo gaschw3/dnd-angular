@@ -5,7 +5,7 @@ import { FeatureComponent } from './feature/feature.component';
 import { featureType, OtherFeature } from 'src/app/models/otherFeature';
 import { ChangeBadgeComponent } from 'src/app/shared/change-badge/change-badge.component';
 import { matchesPhrase, sourceColorClass } from 'src/app/shared/helpers/format.utils';
-import { createListDetail, pageTitle } from 'src/app/shared/list-page/list-detail';
+import { createListDetail } from 'src/app/shared/list-page/list-detail';
 import { choiceParam, createQueryFilters, flagParam, textParam } from 'src/app/shared/list-page/query-filters';
 import { SearchBarComponent } from 'src/app/shared/search-bar/search-bar.component';
 import { DndDataService } from 'src/app/shared/services/dnd-data.service';
@@ -35,7 +35,7 @@ export class OtherFeaturesComponent {
   readonly features = createListDetail({
     data: inject(DndDataService).getOtherFeatures(),
     param: 'feature',
-    listTitle: pageTitle('Misc. Features'),
+    listTitle: 'Misc. Features',
     basePath: '/other-features',
     detailPaneId: 'feature-detail-pane'
   });

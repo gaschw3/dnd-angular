@@ -12,7 +12,8 @@ import { DetailHeaderComponent } from 'src/app/shared/detail-header/detail-heade
 import { EntryRendererComponent } from 'src/app/shared/entry-renderer/entry-renderer.component';
 import { sourceColorClass } from 'src/app/shared/helpers/format.utils';
 import { whenIdle } from 'src/app/shared/helpers/idle';
-import { createListDetail, pageTitle, showServerError } from 'src/app/shared/list-page/list-detail';
+import { showServerError } from 'src/app/shared/helpers/navigation';
+import { createListDetail } from 'src/app/shared/list-page/list-detail';
 import { createQueryFilters, flagParam, listParam } from 'src/app/shared/list-page/query-filters';
 import { ClassSummary, DndDataService } from 'src/app/shared/services/dnd-data.service';
 import { ReferenceTableColumn, ReferenceTableComponent } from 'src/app/shared/reference-table/reference-table.component';
@@ -33,7 +34,7 @@ export class ClassesComponent {
   readonly classes = createListDetail({
     data: this.data.getClassIndex(),
     param: 'className',
-    listTitle: pageTitle('Classes'),
+    listTitle: 'Classes',
     basePath: '/classes'
   });
 

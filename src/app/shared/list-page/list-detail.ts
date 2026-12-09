@@ -4,18 +4,14 @@ import { Title } from '@angular/platform-browser';
 import { ActivatedRoute, NavigationExtras, Router } from '@angular/router';
 import { Observable, combineLatest } from 'rxjs';
 
-export const SITE_TITLE = 'EotCC 5e';
-
-export function pageTitle(name: string): string {
-  return `${name} — ${SITE_TITLE}`;
-}
+import { pageTitle, showServerError } from 'src/app/shared/helpers/navigation';
 
 const STACKED_LAYOUT_MAX_WIDTH = 1200; // below this the detail pane stacks under the table
 
 export interface ListDetailOptions<T> {
   data: Observable<T[]>;
   param: string; // e.g. 'spellName' for /spells/:spellName
-  listTitle: string; // browser title when nothing is selected
+  listTitle: string; // page title when nothing is selected, e.g. 'Spells'
   basePath: string; // e.g. '/spells'
   detailPaneId?: string; // scrolled into view on narrow screens
   titleOf?: (entry: T) => string; // defaults to name
@@ -46,7 +42,7 @@ export function createListDetail<T extends { id: string; name: string }>(options
         const id = params.get(options.param);
         const found = id ? entries.find(entry => entry.id === id) : undefined;
         selected.set(found);
-        title.setTitle(found ? pageTitle(titleOf(found)) : options.listTitle);
+        title.setTitle(pageTitle(found ? titleOf(found) : options.listTitle));
       },
       // this page can't work without its data; keep the URL so a refresh retries it
       error: () => showServerError(router)
@@ -64,11 +60,6 @@ export function createListDetail<T extends { id: string; name: string }>(options
       }
     }
   };
-}
-
-// keeps the URL so a refresh retries
-export function showServerError(router: Router): void {
-  router.navigate(['/500'], { skipLocationChange: true });
 }
 
 export function scrollToDetailPane(paneId: string): void {

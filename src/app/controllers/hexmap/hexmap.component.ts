@@ -10,7 +10,7 @@ import { filter, forkJoin, startWith } from 'rxjs';
 import { GazetteerEntry, hasMoreToRead } from 'src/app/models/gazetteer';
 import { MAP_LABEL_KINDS, MAP_PLACE_KINDS, MapLabelKind, MapLocationsData, MapPlaceKind, mapEntryId } from 'src/app/models/map-location';
 import { whenIdle } from 'src/app/shared/helpers/idle';
-import { pageTitle } from 'src/app/shared/list-page/list-detail';
+import { pageTitle } from 'src/app/shared/helpers/navigation';
 import { DndDataService } from 'src/app/shared/services/dnd-data.service';
 import { MapAlignComponent } from './map-align/map-align.component';
 import type { MapAlignTarget } from './map-align/map-align.component';

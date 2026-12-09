@@ -4,7 +4,7 @@ import { RuleComponent } from './rule/rule.component';
 import { Rule, ruleTypeLabel } from 'src/app/models/rule';
 import { ChangeBadgeComponent } from 'src/app/shared/change-badge/change-badge.component';
 import { matchesPhrase, sourceColorClass } from 'src/app/shared/helpers/format.utils';
-import { createListDetail, pageTitle } from 'src/app/shared/list-page/list-detail';
+import { createListDetail } from 'src/app/shared/list-page/list-detail';
 import { choiceParam, createQueryFilters, flagParam, textParam } from 'src/app/shared/list-page/query-filters';
 import { SearchBarComponent } from 'src/app/shared/search-bar/search-bar.component';
 import { DndDataService } from 'src/app/shared/services/dnd-data.service';
@@ -34,7 +34,7 @@ export class RulesComponent {
   readonly rules = createListDetail({
     data: inject(DndDataService).getRules(),
     param: 'ruleName',
-    listTitle: pageTitle('Rules'),
+    listTitle: 'Rules',
     basePath: '/rules',
     detailPaneId: 'rule-detail-pane'
   });

@@ -24,8 +24,8 @@ import { createCopyFeedback } from 'src/app/shared/helpers/clipboard';
 import { sourceColorClass } from 'src/app/shared/helpers/format.utils';
 import { levelXp, levelXp2024 } from 'src/app/shared/helpers/monster/experienceMaps';
 import { getMonsterType, getSortCr, getXpByCr, translateAlignment, translateSize } from 'src/app/shared/helpers/monster/monster.utils';
+import { showServerError } from 'src/app/shared/helpers/navigation';
 import { readJson, writeJson } from 'src/app/shared/helpers/storage';
-import { showServerError } from 'src/app/shared/list-page/list-detail';
 import { SearchBarComponent } from 'src/app/shared/search-bar/search-bar.component';
 import { DndDataService } from 'src/app/shared/services/dnd-data.service';
 import {

@@ -87,7 +87,7 @@ export class MapPlaceCardComponent {
   // subtle nighttime whisper for haunted/dusk-bound locations (e.g. Wai'ta Mala)
   readonly nightWhisper = computed(() =>
     this.location().effect === 'spectral-night' && isNighttime()
-      ? 'Low tide — pale lights drift along the black sand tonight.'
+      ? 'Pale lights drift along the black sand tonight.'
       : null
   );
 
