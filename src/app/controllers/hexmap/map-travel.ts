@@ -4,8 +4,8 @@ import { NATIVE_ZOOM } from './map-config';
 // Calibrated to roughly Earth's circumference (8192 px * 3 = 24,576 mi vs. Earth's 24,901 mi),
 // putting Denari ([1351.9,1536]->[1363.9,1523.4], 17.4 px = 52 mi) at ~1 day of mounted travel.
 export const WORLD_MILES_PER_PX = 3;
-// Hidden Vale uses its own mouse-scale projection: [2708.6,1419.7]->[2707.4,1421.4] (2.1 px = 4.2 mi) = ~2 days mouse-walk,
-// and the full vale (~31 px tall) = ~1 month of mouse-walking.
+// Hidden Vale uses its own mouse-scale projection: [2760.38,1305.55]->[2759.1,1307.23] (2.1 px = 4.2 mi) = ~2 days mouse-walk,
+// and the full vale (~30 px tall) = ~1 month of mouse-walking.
 export const MOUSEFOLK_MILES_PER_PX = 2;
 
 export type TravelScale = 'standard' | 'mousefolk';
@@ -27,7 +27,7 @@ export interface ScaleBarState {
   scale: TravelScale;
 }
 
-// 5e overland paces (miles per day); mousefolk calibrated so [2708.6,1419.7]->[2707.4,1421.4] (~2.1 px / 4.2 mi) = ~2 days
+// 5e overland paces (miles per day); mousefolk calibrated so [2760.38,1305.55]->[2759.1,1307.23] (~2.1 px / 4.2 mi) = ~2 days
 const STANDARD_RATES = {
   slow: 18,
   normal: 24,

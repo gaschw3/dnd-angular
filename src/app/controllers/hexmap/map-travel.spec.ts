@@ -8,8 +8,8 @@ const VALE: MapRegion = {
   name: 'Hidden Vale',
   size: [3000, 3840],
   bounds: [
-    [2695.4, 1416.7],
-    [2719.9, 1448.1]
+    [2747.5, 1302.8],
+    [2771.3, 1332.5]
   ],
   minZoom: 7,
   nativeZoom: 12
@@ -17,7 +17,7 @@ const VALE: MapRegion = {
 
 describe('map-travel', () => {
   it('calibrates Hidden Vale Brambleweave-to-Hearth as ~2 days of mouse-walk', () => {
-    const px = Math.hypot(2707.4 - 2708.6, 1421.4 - 1419.7);
+    const px = Math.hypot(2759.1 - 2760.38, 1307.23 - 1305.55);
     const miles = worldPxToMiles(px, 'mousefolk');
     const estimates = travelEstimates(miles, 'mousefolk');
     const normal = estimates.find(e => e.emphasis);
@@ -32,10 +32,10 @@ describe('map-travel', () => {
   });
 
   it('auto-detects Hidden Vale only when zoomed in on the vale', () => {
-    expect(isMousefolkPoint(2708, 1420, [VALE])).toBe(true);
+    expect(isMousefolkPoint(2760, 1315, [VALE])).toBe(true);
     expect(isMousefolkPoint(4187, 972, [VALE])).toBe(false);
-    expect(scaleForViewport(2708, 1420, 9, [VALE])).toBe('mousefolk');
-    expect(scaleForViewport(2708, 1420, 4, [VALE])).toBe('standard');
+    expect(scaleForViewport(2760, 1315, 9, [VALE])).toBe('mousefolk');
+    expect(scaleForViewport(2760, 1315, 4, [VALE])).toBe('standard');
   });
 
   it('formats short and long distances and durations cleanly', () => {
