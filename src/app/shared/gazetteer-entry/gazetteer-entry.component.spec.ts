@@ -34,9 +34,10 @@ describe('GazetteerEntryComponent', () => {
 });
 
 describe('gazetteer model', () => {
-  it('keys entries by map entry id across region groups', () => {
-    const byId = gazetteerById({ regions: { Seas: { 'Sea of\nStorms': { summary: 'Wet.' } } } });
+  it('keys entries by map entry id across region files', () => {
+    const byId = gazetteerById([{ 'Sea of\nStorms': { summary: 'Wet.' } }, { Throne: { summary: 'Capital.' } }]);
     expect(byId.get('sea-of-storms')?.summary).toBe('Wet.');
+    expect(byId.get('throne')?.summary).toBe('Capital.');
   });
 
   it('has more to read with a write-up or more facts than the brief view shows', () => {

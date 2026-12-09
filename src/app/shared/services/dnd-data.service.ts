@@ -14,10 +14,12 @@ import { OtherFeature, RawOtherFeature, hasKnownFeatureType, normalizeOtherFeatu
 import { Condition, RawCondition, normalizeCondition } from 'src/app/models/condition';
 import { Rule, RawRule, normalizeRule } from 'src/app/models/rule';
 import { MapLocationsData, MapLocationsFile, flattenMapLocations } from 'src/app/models/map-location';
-import { GazetteerEntry, GazetteerFile, gazetteerById } from 'src/app/models/gazetteer';
+import { GazetteerEntry, GazetteerIndexEntry, GazetteerRegionFile, gazetteerById } from 'src/app/models/gazetteer';
+import type { MapLocal, MapRegion } from 'src/app/controllers/hexmap/map-config';
 import { slugify } from 'src/app/shared/helpers/slug';
 
 const DATA_ROOT = 'assets/data';
+const MAP_ROOT = 'assets/map';
 
 @Injectable({
   providedIn: 'root'
@@ -154,7 +156,29 @@ export class DndDataService {
 
   // lore for map entries, keyed by map entry id; loaded apart from the map so it never holds up drawing it
   getGazetteer(): Observable<ReadonlyMap<string, GazetteerEntry>> {
-    return this.cached('gazetteer', () => this.getJson<GazetteerFile>('brew/gazetteer.json').pipe(map(gazetteerById)));
+    return this.cached('gazetteer', () =>
+      this.getJson<GazetteerIndexEntry[]>('brew/gazetteer/index.json').pipe(
+        switchMap(entries =>
+          entries.length
+            ? forkJoin(entries.map(entry => this.getJson<GazetteerRegionFile>(`brew/gazetteer/${entry.file}`)))
+            : of([])
+        ),
+        map(gazetteerById)
+      )
+    );
+  }
+
+  // generated regional/local map manifests; cached so returning to /map doesn't refetch them
+  getMapRegions(): Observable<MapRegion[]> {
+    return this.cached('map-regions', () =>
+      this.http.get<MapRegion[]>(`${MAP_ROOT}/regions.json`).pipe(catchError(() => of<MapRegion[]>([])))
+    );
+  }
+
+  getMapLocals(): Observable<MapLocal[]> {
+    return this.cached('map-locals', () =>
+      this.http.get<MapLocal[]>(`${MAP_ROOT}/locals.json`).pipe(catchError(() => of<MapLocal[]>([])))
+    );
   }
 
   private loadFeats(file: string): Observable<Feat[]> {

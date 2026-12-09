@@ -1,23 +1,24 @@
 import * as L from 'leaflet';
 
-import { MapLabel, MapLabelKind, MapPlace, MapPlaceKind, MapPlaceType, mapEntryId } from 'src/app/models/map-location';
+import {
+  DEFAULT_PLACE_TYPE,
+  MapLabel,
+  MapLabelKind,
+  MapPlace,
+  MapPlaceEffect,
+  MapPlaceKind,
+  MapPlaceType,
+  mapEntryId,
+  mapKindLabel
+} from 'src/app/models/map-location';
 import { MapRegion, NATIVE_ZOOM, WORLD_MAX_ZOOM, ZOOM_SNAP } from './map-config';
 import { toLatLng, toLatLngBounds } from './map-geo';
-import { PLACE_TYPES, iconSvg } from './place-icons';
+import { PLACE_ICONS, iconSvg } from './place-icons';
 
 // The map has two kinds of labels
 // - painted labels (continents, countries, regions, water, mountains, forests) are SVG, so
 //   they grow and shrink with the map, and can follow a curve
 // - places (cities, towns) are a pin + name; the pin's icon says what kind of place it is
-
-export const LABEL_CATEGORY: Record<MapLabelKind, string> = {
-  continent: 'Continent',
-  country: 'Country',
-  region: 'Region',
-  water: 'Water',
-  mountains: 'Mountains',
-  forest: 'Forest'
-};
 
 // labels are drawn this much bigger than their size in mapLocations.json
 // so I can change sizes all together
@@ -51,6 +52,8 @@ const PLACE_MOUNT_ZOOM_BUFFER = 1;
 // SVG coordinates are world pixels times this, so small labels still have font sizes that work
 const SVG_SCALE = 16;
 const SVG_NS = 'http://www.w3.org/2000/svg';
+// unique across dual-pane map transitions so entering/leaving SVG textPaths never collide
+let nextPathId = 0;
 
 export interface PaintedLabel {
   label: MapLabel;
@@ -64,7 +67,10 @@ export interface PaintedLabel {
 export interface Place {
   id: string;
   kind: MapPlaceKind;
+  // zoom from which its pin shows
+  minZoom: number;
   marker: L.Marker;
+  effect?: MapPlaceEffect;
   // the pin and name's box relative to the place's point, measured once since it doesn't change with zoom
   extent?: DOMRect;
 }
@@ -74,9 +80,9 @@ export const PLACE_TIERS: Record<
   MapPlaceKind,
   { minZoom: number; searchZoom: number; regionOffset: number; defaultType: MapPlaceType }
 > = {
-  city: { minZoom: 4.5, searchZoom: 5.5, regionOffset: 2.25, defaultType: 'city' },
-  town: { minZoom: 6, searchZoom: 6.25, regionOffset: 2.25, defaultType: 'town' },
-  poi: { minZoom: 0, searchZoom: 3, regionOffset: 0, defaultType: 'landmark' }
+  city: { minZoom: 4.5, searchZoom: 5.5, regionOffset: 2.25, defaultType: DEFAULT_PLACE_TYPE.city },
+  town: { minZoom: 6, searchZoom: 6.25, regionOffset: 2.25, defaultType: DEFAULT_PLACE_TYPE.town },
+  poi: { minZoom: 0, searchZoom: 3, regionOffset: 0, defaultType: DEFAULT_PLACE_TYPE.poi }
 };
 
 // flying to a place lands this many zoom levels past where its icon first shows, leaving surrounding context in view
@@ -108,7 +114,7 @@ export function labelCenter({ path }: MapLabel): [number, number] {
   return path[Math.floor(path.length / 2)];
 }
 
-export function paintedLabel(label: MapLabel, index: number): PaintedLabel {
+export function paintedLabel(label: MapLabel): PaintedLabel {
   const { name, kind, path } = label;
   const size = drawnSize(label);
   const scaled = path.map(([x, y]) => [x * SVG_SCALE, y * SVG_SCALE] as [number, number]);
@@ -136,7 +142,7 @@ export function paintedLabel(label: MapLabel, index: number): PaintedLabel {
       text.append(tspan);
     });
   } else {
-    const id = `map-label-path-${index}`;
+    const id = `map-label-path-${++nextPathId}`;
     const defs = svgElement('defs');
     defs.append(svgElement('path', { id, d: smoothPath(extendEnds(scaled)) }));
     const textPath = svgElement('textPath', { href: `#${id}`, startOffset: '50%' });
@@ -230,6 +236,21 @@ function textBox(entry: PaintedLabel): DOMRect | undefined {
   return entry.box;
 }
 
+const HIDDEN_PIN_ZOOM = 7.5;
+
+const ownPinZoom = ({ movement }: Pick<MapPlace, 'movement'>) =>
+  movement && 'pinZoom' in movement ? movement.pinZoom : undefined;
+
+// zoom from which a place's pin shows: its tier's, unless it's one that has to be looked for
+export function placeMinZoom(entry: Pick<MapPlace, 'kind' | 'hidden' | 'movement'>): number {
+  return ownPinZoom(entry) ?? (entry.hidden ? HIDDEN_PIN_ZOOM : PLACE_TIERS[entry.kind].minZoom);
+}
+
+// a place that has to be looked for, so it's left out of the search and other places' cards
+export function isHiddenPlace(entry: Pick<MapPlace, 'hidden' | 'movement'>): boolean {
+  return Boolean(entry.hidden) || ownPinZoom(entry) !== undefined;
+}
+
 export function placeType(entry: Pick<MapPlace, 'kind' | 'type'>): MapPlaceType {
   return entry.type ?? PLACE_TIERS[entry.kind].defaultType;
 }
@@ -247,28 +268,30 @@ export function place(entry: MapPlace, options: PlaceOptions = {}): Place {
   const content = document.createElement('div');
   const pin = document.createElement('span');
   pin.className = 'map-place-pin';
-  pin.append(iconSvg(PLACE_TYPES[type].icon));
+  pin.append(iconSvg(PLACE_ICONS[type]));
   const label = document.createElement('span');
   label.className = 'map-place-name';
   label.textContent = name;
   content.append(pin, label);
   // the pin is centred on the point and the name sits to its right
   // starts hidden so the first declutterPlaces only ever fades places in
-  const extraClass = options.hasLocalMap ? ' map-place-has-local' : '';
+  const extraClass = (options.hasLocalMap ? ' map-place-has-local' : '') + (entry.movement ? ' map-place-moving' : '');
   const icon = L.divIcon({
     className: `map-place map-place-${kind} map-place-type-${type}${extraClass} map-place-hidden`,
     html: content,
     // the pin and name are positioned around the point itself
     iconSize: [0, 0]
   });
-  const subtitle = region !== name ? `${PLACE_TYPES[type].label} · ${region}` : PLACE_TYPES[type].label;
+  const displayName = name.replace(/\n/g, ' ');
+  const typeLabel = mapKindLabel(type);
+  const subtitle = region !== displayName ? `${typeLabel} · ${region}` : typeLabel;
   const mapHint = options.hasLocalMap ? ' — double-click to open map' : '';
   const marker = L.marker(toLatLng(x, y), {
     icon,
     interactive: true,
     keyboard: true,
-    title: `${name} (${subtitle})${mapHint}`,
-    alt: name
+    title: `${displayName} (${subtitle})${mapHint}`,
+    alt: displayName
   });
   // markers don't pass their clicks on to the map, so these never also deselect or zoom it
   const { onSelect, onOpenLocal } = options;
@@ -278,7 +301,7 @@ export function place(entry: MapPlace, options: PlaceOptions = {}): Place {
   if (options.hasLocalMap && onOpenLocal) {
     marker.on('dblclick', () => onOpenLocal(id));
   }
-  return { id, kind, marker };
+  return { id, kind, minZoom: placeMinZoom(entry), marker, effect: entry.effect };
 }
 
 // mounts only places near the viewport and close to their visible zoom range (plus the selected place)
@@ -298,7 +321,7 @@ export function syncPlaces(
     const selected = entry.id === selectedId;
     const inRange =
       selected ||
-      (zoom >= PLACE_TIERS[entry.kind].minZoom - PLACE_MOUNT_ZOOM_BUFFER && view.contains(entry.marker.getLatLng()));
+      (zoom >= entry.minZoom - PLACE_MOUNT_ZOOM_BUFFER && view.contains(entry.marker.getLatLng()));
     const shouldMount = map.hasLayer(group) && inRange;
     const mounted = group.hasLayer(entry.marker);
     if (shouldMount && !mounted) {
@@ -315,7 +338,13 @@ const PLACES_YIELD_TO: MapLabelKind[] = ['continent', 'country'];
 // shows each place that's 'visible' at the map's zoom and doesn't overlap one higher in the list.
 // Boxes are worked out from map coordinates rather than read off the page, since at zoomend the page
 // can still report where things were before the zoom.
-export function declutterPlaces(places: Place[], labels: PaintedLabel[], map: L.Map, selectedId?: string): void {
+export function declutterPlaces(
+  places: Place[],
+  labels: PaintedLabel[],
+  map: L.Map,
+  selectedId?: string,
+  hasLore?: (id: string) => boolean
+): void {
   const zoom = map.getZoom();
   const shown = labels
     .filter(({ label, layer }) => {
@@ -328,6 +357,12 @@ export function declutterPlaces(places: Place[], labels: PaintedLabel[], map: L.
   const ordered = selectedId
     ? [...places.filter(p => p.id === selectedId), ...places.filter(p => p.id !== selectedId)]
     : places;
+  // apply lore badge class before measuring so extent includes it when gazetteer is already loaded
+  if (hasLore) {
+    for (const entry of ordered) {
+      entry.marker.getElement()?.classList.toggle('map-place-has-lore', hasLore(entry.id));
+    }
+  }
   // measure every place that needs it before toggling any, so the page isn't laid out again for each one
   const candidates: { place: Place; element: HTMLElement; box: DOMRect | null; selected: boolean }[] = [];
   for (const entry of ordered) {
@@ -337,7 +372,7 @@ export function declutterPlaces(places: Place[], labels: PaintedLabel[], map: L.
     }
     const selected = entry.id === selectedId;
     let box: DOMRect | null = null;
-    if (selected || zoom >= PLACE_TIERS[entry.kind].minZoom) {
+    if (selected || zoom >= entry.minZoom) {
       entry.extent ??= extent(element);
       const { x, y } = map.latLngToContainerPoint(entry.marker.getLatLng());
       box = new DOMRect(x + entry.extent.x, y + entry.extent.y, entry.extent.width, entry.extent.height);

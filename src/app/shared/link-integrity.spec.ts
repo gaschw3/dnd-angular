@@ -54,6 +54,7 @@ function mapEntryNames(): string[] {
 
 function dataFiles(): string[] {
   const classIndex: { file: string }[] = readJson('2026/classes/index.json');
+  const gazetteerIndex: { file: string }[] = readJson('brew/gazetteer/index.json');
   return [
     '2024/spells.json',
     '2023/bestiary.json',
@@ -66,7 +67,7 @@ function dataFiles(): string[] {
     '2026/conditions.json',
     '2026/rules.json',
     '2026/classes/brew.json',
-    'brew/gazetteer.json',
+    ...gazetteerIndex.map(entry => `brew/gazetteer/${entry.file}`),
     ...classIndex.map(entry => `2026/classes/${entry.file}`)
   ];
 }

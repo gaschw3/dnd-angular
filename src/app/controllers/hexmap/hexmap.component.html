@@ -6,55 +6,14 @@
   [class.local-label-backing]="activeLocal()?.labelBacking"
   [class.measuring]="measuring()"
 >
-  <div class="map-search-overlay">
-    <div class="input-group input-group-sm">
-      <span class="input-group-text"><fa-icon [icon]="faLocationDot" aria-hidden="true" /></span>
-      <input
-        type="search"
-        class="form-control"
-        placeholder="Fly to location (city, town, sea, etc.)"
-        [ngModel]="searchQuery()"
-        (ngModelChange)="onSearchInput($event)"
-        (focus)="searchOpen.set(true)"
-        (keydown)="onSearchKeydown($event)"
-        role="combobox"
-        aria-autocomplete="list"
-        aria-controls="map-search-results"
-        [attr.aria-expanded]="filteredLocations().length > 0"
-        [attr.aria-activedescendant]="filteredLocations().length > 0 ? 'map-search-result-' + activeResultIndex() : null"
-        aria-label="Search map locations"
-      />
+  <app-map-search [locations]="allLocations()" [gazetteer]="gazetteer()" [(open)]="searchOpen" (pick)="goTo($event)" />
+
+  @if (loadError()) {
+    <div class="map-load-error" role="alert">
+      <span>Could not load map data.</span>
+      <button type="button" class="btn btn-sm btn-outline-light" (click)="retryLoad()">Retry</button>
     </div>
-    @if (filteredLocations().length > 0) {
-      <div id="map-search-results" class="map-search-results list-group" role="listbox" aria-label="Map locations">
-        @for (loc of filteredLocations(); track loc.id; let i = $index) {
-          <!-- arrow keys in the search box move through these, so they stay out of the tab order -->
-          <button
-            type="button"
-            role="option"
-            tabindex="-1"
-            [id]="'map-search-result-' + i"
-            [attr.aria-selected]="i === activeResultIndex()"
-            class="list-group-item list-group-item-action py-1 px-2 d-flex justify-content-between align-items-center gap-2"
-            [class.active]="i === activeResultIndex()"
-            (mouseenter)="activeResultIndex.set(i)"
-            (click)="pickResult(loc)"
-          >
-            <span class="d-flex align-items-center gap-2 text-truncate">
-              <span [class]="'map-tone-disc map-result-icon ' + loc.toneClass">
-                <fa-icon [icon]="loc.icon" aria-hidden="true" />
-              </span>
-              <span class="text-truncate">{{ loc.name }}</span>
-              @if (hasLore(loc.id)) {
-                <fa-icon class="map-result-lore" [icon]="faBookOpen" title="Has a gazetteer entry" aria-label="Has a gazetteer entry" />
-              }
-            </span>
-            <small class="opacity-75 text-end text-nowrap">{{ loc.category }}{{ loc.region !== loc.name ? ' · ' + loc.region : '' }}</small>
-          </button>
-        }
-      </div>
-    }
-  </div>
+  }
 
   @if (activeLocal(); as local) {
     <div class="map-local-bar">

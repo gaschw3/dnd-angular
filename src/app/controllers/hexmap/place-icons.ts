@@ -13,10 +13,12 @@ import {
   faMonument,
   faMountain,
   faPlaceOfWorship,
+  faSailboat,
   faShieldHalved,
   faSkull,
   faSynagogue,
   faTowerObservation,
+  faTrailer,
   faTree,
   faVihara,
   faWater
@@ -25,25 +27,27 @@ import { faFortAwesome } from '@fortawesome/free-brands-svg-icons';
 
 import { MapLabelKind, MapPlaceType } from 'src/app/models/map-location';
 
-// the icon on each type of place's pin, and its name in the search results
-export const PLACE_TYPES: Record<MapPlaceType, { icon: IconDefinition; label: string }> = {
-  capital: { icon: faCrown, label: 'Capital' },
-  city: { icon: faFortAwesome, label: 'City' },
-  town: { icon: faHouseChimney, label: 'Town' },
-  village: { icon: faHouse, label: 'Village' },
-  fort: { icon: faShieldHalved, label: 'Fort' },
-  manor: { icon: faSynagogue, label: 'Manor' },
-  temple: { icon: faPlaceOfWorship, label: 'Temple' },
-  monastery: { icon: faVihara, label: 'Monastery' },
-  ruins: { icon: faMonument, label: 'Ruins' },
-  dungeon: { icon: faDungeon, label: 'Dungeon' },
-  camp: { icon: faCampground, label: 'Camp' },
-  lair: { icon: faSkull, label: 'Lair' },
-  tower: { icon: faTowerObservation, label: 'Tower' },
-  dam: { icon: faBridgeWater, label: 'Dam' },
-  mountain: { icon: faMountain, label: 'Mountain' },
-  forest: { icon: faTree, label: 'Forest' },
-  landmark: { icon: faLocationDot, label: 'Landmark' }
+// the icon on each type of place's pin, in search results, and on the place card
+export const PLACE_ICONS: Record<MapPlaceType, IconDefinition> = {
+  capital: faCrown,
+  city: faFortAwesome,
+  town: faHouseChimney,
+  village: faHouse,
+  fort: faShieldHalved,
+  manor: faSynagogue,
+  temple: faPlaceOfWorship,
+  monastery: faVihara,
+  ruins: faMonument,
+  dungeon: faDungeon,
+  camp: faCampground,
+  lair: faSkull,
+  tower: faTowerObservation,
+  dam: faBridgeWater,
+  mountain: faMountain,
+  forest: faTree,
+  ship: faSailboat,
+  caravan: faTrailer,
+  landmark: faLocationDot
 };
 
 // icons for painted map labels in search results and the place card

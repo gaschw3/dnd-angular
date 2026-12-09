@@ -133,8 +133,13 @@ $label-fade: 0.35s;
   --pin-color: #d6c7b2;
 }
 
+.map-place-type-ship,
 .map-place-type-landmark {
   --pin-color: #7ce0d3;
+}
+
+.map-place-type-caravan {
+  --pin-color: #f3a65a;
 }
 
 .map-label-tone-continent,
@@ -219,6 +224,29 @@ $label-fade: 0.35s;
   }
 }
 
+// places that move (map-movers.ts): a wanderer shimmers out before it hops, then back in where it lands;
+// the 0.6s is VANISH_MS there
+.map-place-moving > div,
+.map-mover-art {
+  transition:
+    opacity 0.6s ease,
+    filter 0.6s ease;
+}
+
+.map-place-moving.map-mover-vanish {
+  pointer-events: none;
+
+  > div {
+    opacity: 0;
+    filter: blur(3px) hue-rotate(140deg);
+  }
+}
+
+.map-mover-art.map-mover-vanish {
+  opacity: 0;
+  filter: blur(3px) hue-rotate(140deg);
+}
+
 // the place type's icon, centred on the point: coloured fill with a dark outline drawn behind it
 .map-place-pin {
   position: absolute;
@@ -250,7 +278,9 @@ $label-fade: 0.35s;
   position: absolute;
   top: 0;
   transform: translateY(-52%);
-  white-space: nowrap;
+  // pre preserves explicit \n breaks in long place names without wrapping single lines
+  white-space: pre;
+  line-height: 1.15;
   font-family: 'IM Fell English', serif;
   color: #fff;
   transition:
@@ -308,6 +338,36 @@ $label-fade: 0.35s;
       left: 17px;
       color: #fce7a2;
     }
+  }
+}
+
+// subtle warm-gold rubric diamond beside names that have a gazetteer entry
+.map-place-has-lore {
+  .map-place-name::after {
+    content: '';
+    display: inline-block;
+    width: 4.5px;
+    height: 4.5px;
+    margin-left: 5px;
+    vertical-align: middle;
+    transform: translateY(-1px) rotate(45deg);
+    background: #f5cb5c;
+    box-shadow:
+      0 0 0 1px rgba(16, 12, 8, 0.8),
+      0 0 4px rgba(245, 203, 92, 0.75);
+    opacity: 0.82;
+    transition:
+      opacity 0.16s ease,
+      box-shadow 0.16s ease;
+  }
+
+  &:hover .map-place-name::after,
+  &:focus-visible .map-place-name::after,
+  &.map-place-selected .map-place-name::after {
+    opacity: 1;
+    box-shadow:
+      0 0 0 1px rgba(16, 12, 8, 0.85),
+      0 0 8px rgba(245, 203, 92, 0.95);
   }
 }
 

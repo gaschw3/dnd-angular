@@ -99,4 +99,20 @@ describe('DndDataService', () => {
     http.verify();
     expect(names).toEqual(['Bard']);
   });
+
+  it('loads and merges per-region gazetteer files from the index', () => {
+    let entries: ReadonlyMap<string, { summary?: string }> | undefined;
+    service.getGazetteer().subscribe(result => (entries = result));
+
+    http.expectOne('assets/data/brew/gazetteer/index.json').flush([
+      { region: 'Concordat', file: 'concordat.json' },
+      { region: 'The Shackles', file: 'the-shackles.json' }
+    ]);
+    http.expectOne('assets/data/brew/gazetteer/concordat.json').flush({ Throne: { summary: 'Capital.' } });
+    http.expectOne('assets/data/brew/gazetteer/the-shackles.json').flush({ Bilgebarrow: { summary: 'Lagoon city.' } });
+    http.verify();
+
+    expect(entries?.get('throne')?.summary).toBe('Capital.');
+    expect(entries?.get('bilgebarrow')?.summary).toBe('Lagoon city.');
+  });
 });

@@ -48,6 +48,10 @@
   }
 }
 
+@if (nightWhisper(); as whisper) {
+  <p class="map-place-card-whisper">{{ whisper }}</p>
+}
+
 @if (localMap(); as preview) {
   <button type="button" class="map-local-preview" (click)="openLocal.emit(preview.local.id)">
     <img [src]="preview.thumbUrl" [alt]="preview.local.name + ' map preview'" loading="lazy" />

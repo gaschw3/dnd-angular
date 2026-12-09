@@ -1,4 +1,4 @@
-import { Component, DestroyRef, computed, effect, inject, input, model, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, computed, effect, inject, input, model, signal } from '@angular/core';
 import * as L from 'leaflet';
 import { faRotateLeft, faRuler, faTrash, faXmark } from '@fortawesome/free-solid-svg-icons';
 
@@ -26,7 +26,8 @@ interface Waypoint {
   imports: [IconComponent],
   selector: 'app-map-ruler',
   templateUrl: './map-ruler.component.html',
-  styleUrls: ['./map-ruler.component.scss']
+  styleUrls: ['./map-ruler.component.scss'],
+  changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class MapRulerComponent {
   readonly faRuler = faRuler;
@@ -96,10 +97,12 @@ export class MapRulerComponent {
 
   private routeLayer?: L.LayerGroup;
   private previewLine?: L.Polyline;
+  private hoverRaf?: number;
+  private pendingHover: { x: number; y: number } | null = null;
 
   constructor() {
     const onKey = (event: KeyboardEvent) => {
-      if (!this.active() || event.target instanceof HTMLInputElement || event.target instanceof HTMLTextAreaElement) {
+      if (event.defaultPrevented || !this.active() || event.target instanceof HTMLInputElement || event.target instanceof HTMLTextAreaElement) {
         return;
       }
       if (event.key === 'Escape') {
@@ -141,15 +144,24 @@ export class MapRulerComponent {
         this.addWaypoint(event.latlng.lng, event.latlng.lat);
       };
       const onMouseMove = (event: L.LeafletMouseEvent) => {
-        if (!this.active() || this.waypoints().length === 0) {
+        const pts = this.waypoints();
+        if (!this.active() || pts.length === 0) {
           return;
         }
-        this.hoverPoint.set({ x: event.latlng.lng, y: event.latlng.lat });
+        const pt = { x: event.latlng.lng, y: event.latlng.lat };
+        // update the rubber-band polyline straight away and coalesce the distance readout to one signal write per frame
+        this.drawPreviewLine(pts[pts.length - 1], pt);
+        this.pendingHover = pt;
+        this.hoverRaf ??= requestAnimationFrame(() => {
+          this.hoverRaf = undefined;
+          if (this.pendingHover && this.active() && this.waypoints().length > 0) {
+            this.hoverPoint.set(this.pendingHover);
+          }
+          this.pendingHover = null;
+        });
       };
       const onMouseOut = () => {
-        if (this.hoverPoint()) {
-          this.hoverPoint.set(null);
-        }
+        this.clearHover();
       };
 
       map.on('moveend zoomend resize', updateScale);
@@ -159,6 +171,7 @@ export class MapRulerComponent {
       updateScale();
 
       onCleanup(() => {
+        this.cancelHoverRaf();
         map.off('moveend zoomend resize', updateScale);
         map.off('click', onClick);
         map.off('mousemove', onMouseMove);
@@ -213,37 +226,49 @@ export class MapRulerComponent {
           }
         });
       });
-    });
 
-    // update only the lightweight rubber-band preview line as the pointer moves
-    effect(() => {
-      const map = this.map();
-      const layer = this.routeLayer;
-      const isActive = this.active();
-      const pts = this.waypoints();
+      // restore the rubber-band line immediately after a waypoint is added or undone
       const hover = this.hoverPoint();
-      if (!map || !layer) {
-        return;
-      }
-      if (!isActive || pts.length === 0 || !hover) {
-        this.previewLine?.remove();
-        this.previewLine = undefined;
-        return;
-      }
-      const last = pts[pts.length - 1];
-      const seg = [toLatLng(last.x, last.y), toLatLng(hover.x, hover.y)];
-      if (this.previewLine) {
-        this.previewLine.setLatLngs(seg);
-      } else {
-        this.previewLine = L.polyline(seg, {
-          color: '#f5cb5c',
-          weight: 2,
-          opacity: 0.65,
-          dashArray: '4 6',
-          interactive: false
-        }).addTo(layer);
+      if (hover) {
+        this.drawPreviewLine(pts[pts.length - 1], hover);
       }
     });
+  }
+
+  private drawPreviewLine(from: { x: number; y: number }, to: { x: number; y: number }): void {
+    const layer = this.routeLayer;
+    if (!layer) {
+      return;
+    }
+    const seg = [toLatLng(from.x, from.y), toLatLng(to.x, to.y)];
+    if (this.previewLine) {
+      this.previewLine.setLatLngs(seg);
+    } else {
+      this.previewLine = L.polyline(seg, {
+        color: '#f5cb5c',
+        weight: 2,
+        opacity: 0.65,
+        dashArray: '4 6',
+        interactive: false
+      }).addTo(layer);
+    }
+  }
+
+  private cancelHoverRaf(): void {
+    if (this.hoverRaf !== undefined) {
+      cancelAnimationFrame(this.hoverRaf);
+      this.hoverRaf = undefined;
+    }
+    this.pendingHover = null;
+  }
+
+  private clearHover(): void {
+    this.cancelHoverRaf();
+    this.previewLine?.remove();
+    this.previewLine = undefined;
+    if (this.hoverPoint()) {
+      this.hoverPoint.set(null);
+    }
   }
 
   toggle(): void {
@@ -266,12 +291,12 @@ export class MapRulerComponent {
   undo(): void {
     this.waypoints.update(pts => pts.slice(0, -1));
     if (this.waypoints().length === 0) {
-      this.hoverPoint.set(null);
+      this.clearHover();
     }
   }
 
   clear(): void {
     this.waypoints.set([]);
-    this.hoverPoint.set(null);
+    this.clearHover();
   }
 }

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { faLocationDot } from '@fortawesome/free-solid-svg-icons';
 
 import { MapRegion } from './map-config';
-import { SearchableLocation, containingRegion, searchLocations } from './map-search';
+import { SearchableLocation, buildSearchIndex, containingRegion, searchLocations } from './map-search';
 
 const entry = (name: string, extra: Partial<SearchableLocation> = {}): SearchableLocation => ({
   id: name.toLowerCase(),
@@ -52,5 +52,21 @@ describe('containingRegion', () => {
 
   it('finds nothing outside every placed region', () => {
     expect(containingRegion(500, 500, regions)).toBeUndefined();
+  });
+});
+
+describe('buildSearchIndex', () => {
+  it('keeps places that have to be looked for out of search, landing close enough to see them', () => {
+    const movement = { spots: [[10, 10], [20, 20]] as [number, number][], seconds: [1, 2] as [number, number] };
+    const data = {
+      labels: [],
+      places: [
+        { name: 'Hidden', x: 10, y: 10, kind: 'poi' as const, region: 'Seas', movement: { ...movement, pinZoom: 7.5 } },
+        { name: 'Drifting', x: 20, y: 20, kind: 'poi' as const, region: 'Seas', movement }
+      ]
+    };
+    const [hidden, drifting] = buildSearchIndex(data, [], new Map());
+    expect(hidden).toMatchObject({ searchable: false, zoom: 8 });
+    expect(drifting).toMatchObject({ searchable: true, zoom: 4 });
   });
 });

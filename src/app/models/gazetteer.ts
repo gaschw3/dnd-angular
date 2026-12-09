@@ -11,18 +11,21 @@ export interface GazetteerEntry {
   entries?: Entry[];
 }
 
-// brew/gazetteer.json: entries grouped by region (like mapLocations.json), keyed by label or place name
-export interface GazetteerFile {
-  comment?: string | string[];
-  regions: Record<string, Record<string, GazetteerEntry>>;
+// brew/gazetteer/index.json entry
+export interface GazetteerIndexEntry {
+  region: string;
+  file: string;
 }
+
+// brew/gazetteer/<region>.json: keyed by exact label or place name from mapLocations.json
+export type GazetteerRegionFile = Record<string, GazetteerEntry>;
 
 export const GAZETTEER_FIELDS: readonly (keyof GazetteerEntry)[] = ['summary', 'facts', 'entries'];
 
 // keyed by map entry id, so lookups match /map/:place and the search index
-export function gazetteerById(file: GazetteerFile): ReadonlyMap<string, GazetteerEntry> {
-  const entries = Object.values(file.regions ?? {}).flatMap(group =>
-    Object.entries(group).map(([name, entry]): [string, GazetteerEntry] => [mapEntryId(name), entry])
+export function gazetteerById(files: readonly GazetteerRegionFile[]): ReadonlyMap<string, GazetteerEntry> {
+  const entries = files.flatMap(file =>
+    Object.entries(file).map(([name, entry]): [string, GazetteerEntry] => [mapEntryId(name), entry])
   );
   return new Map(entries);
 }

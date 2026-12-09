@@ -21,6 +21,8 @@ export function emptyDataServiceMock(overrides: DataServiceMock = {}): DataServi
     getRules: () => of([]),
     getMapLocations: () => of({ labels: [], places: [] }),
     getGazetteer: () => of(new Map()),
+    getMapRegions: () => of([]),
+    getMapLocals: () => of([]),
     ...overrides
   };
 }

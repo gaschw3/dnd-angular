@@ -1,13 +1,11 @@
-import { HttpClient } from '@angular/common/http';
-import { AfterViewInit, Component, DestroyRef, ElementRef, computed, effect, inject, isDevMode, signal, viewChild } from '@angular/core';
+import { AfterViewInit, ChangeDetectionStrategy, Component, DestroyRef, ElementRef, computed, effect, inject, isDevMode, signal, viewChild } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { FormsModule } from '@angular/forms';
 import { Title } from '@angular/platform-browser';
 import { ActivatedRoute, Router } from '@angular/router';
 import * as L from 'leaflet';
 import { IconComponent } from 'src/app/shared/icon/icon.component';
-import { faArrowLeft, faBookOpen, faLocationDot } from '@fortawesome/free-solid-svg-icons';
-import { Observable, catchError, combineLatest, forkJoin, of } from 'rxjs';
+import { faArrowLeft } from '@fortawesome/free-solid-svg-icons';
+import { combineLatest, forkJoin } from 'rxjs';
 
 import { GazetteerEntry, hasMoreToRead } from 'src/app/models/gazetteer';
 import { MAP_LABEL_KINDS, MAP_PLACE_KINDS, MapLabelKind, MapLocationsData, MapPlaceKind, mapEntryId } from 'src/app/models/map-location';
@@ -16,68 +14,20 @@ import { pageTitle } from 'src/app/shared/list-page/list-detail';
 import { DndDataService } from 'src/app/shared/services/dnd-data.service';
 import { MapAlignComponent } from './map-align/map-align.component';
 import type { MapAlignTarget } from './map-align/map-align.component';
-import { MAP_ROOT, MAX_ZOOM, MapLocal, MapRegion, NATIVE_ZOOM, TileSpan, WORLD_MAX_ZOOM, ZOOM_SNAP } from './map-config';
+import { MAP_ROOT, MAX_ZOOM, MapLocal, MapRegion, NATIVE_ZOOM, WORLD_MAX_ZOOM, ZOOM_SNAP } from './map-config';
+import { bindMapEffects } from './map-effects';
 import { WORLD_BOUNDS, WORLD_CRS, createPixelCrs, toLatLng, toLatLngBounds } from './map-geo';
 import { clearLabelBoxes, clearPlaceExtents, declutterPlaces, paintedLabel, place, showPaintedLabels, syncPaintedLabels, syncPlaces } from './map-labels';
+import { EMPTY_TILE, loadStylesheet, regionTileLayer } from './map-layers';
+import { Mover, artBounds, moverArt, runMovers, startMovers, vanishAndMove, voyageRouteLayer } from './map-movers';
 import { MapPlaceCardComponent } from './map-place-card/map-place-card.component';
 import { MapRulerComponent } from './map-ruler/map-ruler.component';
-import { SearchableLocation, buildSearchIndex, searchLocations, worldMaxZoom } from './map-search';
+import { SearchableLocation, buildSearchIndex, worldMaxZoom } from './map-search';
+import { MapSearchComponent } from './map-search/map-search.component';
 import { LeavingMap, MapView, hidePane, prefersReducedMotion, showPane, transitionMaps } from './map-transition';
 
-const LEAFLET_CSS = 'leaflet.css';
-// transparent fallback for empty tiles skipped by build-map-tiles.mjs
-const EMPTY_TILE = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
-
-// builds a regional tile layer that skips requests for transparent tiles omitted by build-map-tiles.mjs
-function regionTileLayer(urlTemplate: string, options: L.TileLayerOptions, tiles?: Record<string, TileSpan[]>): L.TileLayer {
-  const layer = L.tileLayer(urlTemplate, options);
-  if (!tiles) {
-    return layer;
-  }
-  const index = new Map<number, Map<number, [number, number][]>>();
-  for (const [zoomKey, spans] of Object.entries(tiles)) {
-    const rows = new Map<number, [number, number][]>();
-    for (const [row, start, end] of spans) {
-      const list = rows.get(row);
-      if (list) {
-        list.push([start, end]);
-      } else {
-        rows.set(row, [[start, end]]);
-      }
-    }
-    index.set(Number(zoomKey), rows);
-  }
-  const defaultGetTileUrl = layer.getTileUrl.bind(layer);
-  // coords.z is already the tile zoom, capped at maxNativeZoom
-  layer.getTileUrl = (coords: L.Coords): string => {
-    const spans = index.get(coords.z)?.get(coords.y);
-    if (!spans?.some(([start, end]) => coords.x >= start && coords.x <= end)) {
-      return EMPTY_TILE;
-    }
-    return defaultGetTileUrl(coords);
-  };
-  return layer;
-}
-
-// resolves once the stylesheet has loaded
-function loadStylesheet(href: string): Observable<void> {
-  return new Observable<void>(subscriber => {
-    const existing = document.querySelector<HTMLLinkElement>(`link[rel="stylesheet"][href="${href}"]`);
-    if (existing?.dataset['loaded']) {
-      subscriber.next();
-      subscriber.complete();
-      return;
-    }
-    const link = existing ?? document.head.appendChild(Object.assign(document.createElement('link'), { rel: 'stylesheet', href }));
-    const done = () => {
-      link.dataset['loaded'] = 'true';
-      subscriber.next();
-      subscriber.complete();
-    };
-    link.addEventListener('load', done, { once: true });
-    link.addEventListener('error', done, { once: true });
-  });
-}
+// lazy stylesheet bundling leaflet.css, _map-labels.scss, _map-controls.scss, and _map-effects.scss
+const MAP_CSS = 'map.css';
 
 // how long the ring marking a linked place stays up
 const HIGHLIGHT_MS = 2200;
@@ -114,15 +64,14 @@ const LOCAL_OVERLAYS: OverlaySpec[] = [
 ];
 
 @Component({
-  imports: [FormsModule, IconComponent, MapAlignComponent, MapPlaceCardComponent, MapRulerComponent],
+  imports: [IconComponent, MapAlignComponent, MapPlaceCardComponent, MapRulerComponent, MapSearchComponent],
   selector: 'app-hexmap',
   templateUrl: './hexmap.component.html',
-  styleUrls: ['./hexmap.component.scss']
+  styleUrls: ['./hexmap.component.scss'],
+  changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class HexmapComponent implements AfterViewInit {
-  readonly faLocationDot = faLocationDot;
   readonly faArrowLeft = faArrowLeft;
-  readonly faBookOpen = faBookOpen;
   // two stacked panes, so one map can animate away while the next comes in (map-transition.ts)
   private readonly paneA = viewChild.required<ElementRef<HTMLDivElement>>('paneA');
   private readonly paneB = viewChild.required<ElementRef<HTMLDivElement>>('paneB');
@@ -135,16 +84,15 @@ export class HexmapComponent implements AfterViewInit {
   readonly worldMap = signal<L.Map | null>(null);
   readonly regionsList = signal<MapRegion[]>([]);
   readonly measuring = signal(false);
+  readonly loadError = signal(false);
 
-  readonly searchQuery = signal('');
   readonly searchOpen = signal(false);
-  readonly activeResultIndex = signal(0);
   readonly selectedLocation = signal<SearchableLocation | null>(null);
   readonly activeLocal = signal<MapLocal | null>(null);
   readonly allLocations = signal<SearchableLocation[]>([]);
   readonly localsById = signal<ReadonlyMap<string, MapLocal>>(new Map());
 
-  // brew/gazetteer.json, by map entry id; loaded once the map is up, or as soon as something is selected
+  // brew/gazetteer/, by map entry id; loaded once the map is up, or as soon as something is selected
   readonly gazetteer = signal<ReadonlyMap<string, GazetteerEntry>>(new Map());
   readonly selectedLore = computed(() => {
     const loc = this.selectedLocation();
@@ -155,13 +103,15 @@ export class HexmapComponent implements AfterViewInit {
   readonly panelOpen = computed(() => this.loreOpen() && hasMoreToRead(this.selectedLore()));
 
   private dataService = inject(DndDataService);
-  private http = inject(HttpClient);
   private destroyRef = inject(DestroyRef);
   private host = inject<ElementRef<HTMLElement>>(ElementRef);
   private route = inject(ActivatedRoute);
   private router = inject(Router);
   private title = inject(Title);
   private mapData?: MapLocationsData;
+  // places that don't stay put (the Mysterious Isle, ships), and the active map's hook for moving their pins
+  private movers: Mover[] = [];
+  private moveOnMap?: (mover: Mover, hop: boolean) => void;
   private regions: MapRegion[] = [];
   private savedWorldView?: { center: L.LatLng; zoom: number };
   private teardownMap?: () => void;
@@ -170,7 +120,7 @@ export class HexmapComponent implements AfterViewInit {
   private highlight?: L.Marker;
   private highlightTimer?: ReturnType<typeof setTimeout>;
   private pendingHighlight?: () => void;
-  private refreshLabels?: () => void;
+  private refreshLabels?: (clearExtents?: boolean) => void;
   private preserveZoomNext = false;
   private gazetteerRequested = false;
   // what the reading panel was showing last time it changed, to tell opening it from moving to another place
@@ -181,6 +131,23 @@ export class HexmapComponent implements AfterViewInit {
       if (this.selectedLocation()) {
         this.loadGazetteer();
       }
+    });
+    // once gazetteer lore finishes loading, re-measure and badge pins that have entries
+    effect(() => {
+      if (this.gazetteer().size > 0) {
+        this.refreshLabels?.(true);
+      }
+    });
+    // show a subtle dotted trade route while a voyager (ship or caravan) is selected on the world map
+    effect(onCleanup => {
+      const map = this.worldMap();
+      const loc = this.selectedLocation();
+      if (!map || !loc || loc.mapId) {
+        return;
+      }
+      const mover = this.movers.find(entry => entry.id === loc.id);
+      const route = mover ? voyageRouteLayer(mover, HIGHLIGHT_PANE)?.addTo(map) : undefined;
+      onCleanup(() => route?.remove());
     });
     // opening the panel over a place moves the map so the place isn't hidden under it; moving to a new
     // place with the panel open is handled by showLocation, which already aims beside the panel
@@ -195,14 +162,10 @@ export class HexmapComponent implements AfterViewInit {
     });
   }
 
-  readonly filteredLocations = computed(() =>
-    this.searchOpen() ? searchLocations(this.allLocations(), this.searchQuery()) : []
-  );
-
   ngAfterViewInit(): void {
     this.trackNavbarHeight();
     const onKey = (event: KeyboardEvent) => {
-      if (event.key !== 'Escape' || this.measuring() || this.searchOpen()) {
+      if (event.defaultPrevented || event.key !== 'Escape' || this.measuring() || this.searchOpen()) {
         return;
       }
       if (this.panelOpen()) {
@@ -217,27 +180,68 @@ export class HexmapComponent implements AfterViewInit {
       this.destroyCurrentMap();
     });
 
+    this.loadMap();
+  }
+
+  retryLoad(): void {
+    this.loadMap();
+  }
+
+  private loadMap(): void {
+    this.loadError.set(false);
     forkJoin([
       this.dataService.getMapLocations(),
-      this.http.get<MapRegion[]>(`${MAP_ROOT}/regions.json`),
-      this.http.get<MapLocal[]>(`${MAP_ROOT}/locals.json`).pipe(catchError(() => of<MapLocal[]>([]))),
-      loadStylesheet(LEAFLET_CSS)
+      this.dataService.getMapRegions(),
+      this.dataService.getMapLocals(),
+      loadStylesheet(MAP_CSS)
     ])
       .pipe(takeUntilDestroyed(this.destroyRef))
-      .subscribe(([data, regions, locals]) => {
-        this.mapData = data;
-        this.regions = regions;
-        this.regionsList.set(regions);
-        const localMap = new Map(locals.map(local => [local.id, local]));
-        this.localsById.set(localMap);
-        this.allLocations.set(buildSearchIndex(data, regions, localMap));
-        this.followRoute();
-        this.destroyRef.onDestroy(whenIdle(() => this.loadGazetteer()));
+      .subscribe({
+        next: ([data, regions, locals]) => {
+          this.movers = startMovers(data.places);
+          this.mapData = this.withMovers(data);
+          this.regions = regions;
+          this.regionsList.set(regions);
+          const localMap = new Map(locals.map(local => [local.id, local]));
+          this.localsById.set(localMap);
+          this.allLocations.set(buildSearchIndex(this.mapData, regions, localMap));
+          this.followRoute();
+          this.destroyRef.onDestroy(
+            runMovers(
+              this.movers,
+              (mover, hop) => this.onMoverMoved(mover, hop),
+              id => this.selectedLocation()?.id === id
+            )
+          );
+          this.destroyRef.onDestroy(whenIdle(() => this.loadGazetteer()));
+        },
+        error: () => this.loadError.set(true)
       });
   }
 
-  hasLore(id: string): boolean {
-    return this.gazetteer().has(id);
+  // the map data with each moving place where it is now
+  private withMovers(data: MapLocationsData): MapLocationsData {
+    const byId = new Map(this.movers.map(mover => [mover.id, mover]));
+    const places = data.places.map(entry => {
+      const mover = entry.movement && !entry.mapId ? byId.get(mapEntryId(entry.name)) : undefined;
+      return mover ? { ...entry, x: mover.x, y: mover.y } : entry;
+    });
+    return { ...data, places };
+  }
+
+  private onMoverMoved(mover: Mover, hop: boolean): void {
+    if (this.mapData) {
+      this.mapData = this.withMovers(this.mapData);
+    }
+    this.allLocations.update(list =>
+      list.map(entry => (entry.id === mover.id && !entry.mapId ? { ...entry, x: mover.x, y: mover.y } : entry))
+    );
+    // keep a selected voyager's coordinates current so re-centering or opening the reading panel aims where it is now
+    const selected = this.selectedLocation();
+    if (selected && selected.id === mover.id && !selected.mapId) {
+      this.selectedLocation.set({ ...selected, x: mover.x, y: mover.y });
+    }
+    this.moveOnMap?.(mover, hop);
   }
 
   private loadGazetteer(): void {
@@ -255,39 +259,6 @@ export class HexmapComponent implements AfterViewInit {
           this.gazetteerRequested = false;
         }
       });
-  }
-
-  onSearchInput(value: string): void {
-    this.searchQuery.set(value);
-    this.searchOpen.set(true);
-    this.activeResultIndex.set(0);
-  }
-
-  onSearchKeydown(event: KeyboardEvent): void {
-    const results = this.filteredLocations();
-    if (event.key === 'Escape') {
-      this.searchOpen.set(false);
-      return;
-    }
-    if (results.length === 0) {
-      return;
-    }
-    if (event.key === 'ArrowDown') {
-      event.preventDefault();
-      this.activeResultIndex.update(i => (i + 1) % results.length);
-    } else if (event.key === 'ArrowUp') {
-      event.preventDefault();
-      this.activeResultIndex.update(i => (i - 1 + results.length) % results.length);
-    } else if (event.key === 'Enter') {
-      event.preventDefault();
-      this.pickResult(results[this.activeResultIndex()] ?? results[0]);
-    }
-  }
-
-  pickResult(loc: SearchableLocation): void {
-    this.searchQuery.set('');
-    this.activeResultIndex.set(0);
-    this.goTo(loc);
   }
 
   // going to a place links to it, so the address can be shared or bookmarked;
@@ -584,6 +555,7 @@ export class HexmapComponent implements AfterViewInit {
   private detachCurrentMap(): LeavingMap | undefined {
     this.clearHighlight();
     this.refreshLabels = undefined;
+    this.moveOnMap = undefined;
     this.alignTarget.set(null);
     this.worldMap.set(null);
     const { map, activePane: pane, teardownMap: teardown } = this;
@@ -607,7 +579,11 @@ export class HexmapComponent implements AfterViewInit {
     this.detachCurrentMap()?.destroy();
   }
 
-  private setupBaseMap(map: L.Map, bounds: L.LatLngBounds, fillViewport: boolean): { destroyed: () => boolean } {
+  private setupBaseMap(
+    map: L.Map,
+    bounds: L.LatLngBounds,
+    fillViewport: boolean
+  ): { destroyed: () => boolean; onTeardown: (fn: () => void) => void } {
     this.map = map;
     L.control.zoom({ position: 'bottomright' }).addTo(map);
     map.createPane(HIGHLIGHT_PANE).style.zIndex = '550';
@@ -633,12 +609,14 @@ export class HexmapComponent implements AfterViewInit {
     const stopDevTools = isDevMode() ? this.addCoordinatePopup(map) : undefined;
 
     let disposed = false;
+    const cleanups: (() => void)[] = [];
     this.teardownMap = () => {
       disposed = true;
+      cleanups.forEach(fn => fn());
       resizeObserver.disconnect();
       stopDevTools?.();
     };
-    return { destroyed: () => disposed };
+    return { destroyed: () => disposed, onTeardown: fn => cleanups.push(fn) };
   }
 
   // dev only: middle-click anywhere to read its pixel position for mapLocations.json
@@ -690,7 +668,12 @@ export class HexmapComponent implements AfterViewInit {
       maxBounds: WORLD_BOUNDS,
       maxBoundsViscosity: 1,
       zoomControl: false
-    }).setView(start.center, start.zoom);
+    });
+    // if switching maps while the reading panel is already open, aim beside the panel instead of under it
+    if (initialLoc) {
+      target.center = this.centerBesidePanel(map, target.center, target.zoom);
+    }
+    map.setView(start.center, start.zoom);
     const lifecycle = this.setupBaseMap(map, WORLD_BOUNDS, true);
 
     const base = L.tileLayer(`${MAP_ROOT}/world/{z}/{y}/{x}.webp`, {
@@ -703,7 +686,7 @@ export class HexmapComponent implements AfterViewInit {
     const regionLayers = this.addRegions(map, this.regions);
     this.allowDetailZoom(map, this.regions);
 
-    this.addLabels(map, data, undefined, NATIVE_ZOOM, WORLD_OVERLAYS, lifecycle.destroyed);
+    this.addLabels(map, data, undefined, NATIVE_ZOOM, WORLD_OVERLAYS, lifecycle);
     this.worldMap.set(map);
 
     if (isDevMode()) {
@@ -734,7 +717,8 @@ export class HexmapComponent implements AfterViewInit {
       zoomControl: false
     });
     if (initialLoc) {
-      map.setView(toLatLng(initialLoc.x, initialLoc.y), initialLoc.zoom);
+      const center = this.centerBesidePanel(map, toLatLng(initialLoc.x, initialLoc.y), initialLoc.zoom);
+      map.setView(center, initialLoc.zoom);
     } else {
       map.fitBounds(bounds);
     }
@@ -751,7 +735,7 @@ export class HexmapComponent implements AfterViewInit {
           }).addTo(map)
         : L.imageOverlay(`${MAP_ROOT}/locals/${local.id}/image.webp`, bounds).addTo(map);
 
-    this.addLabels(map, data, local.id, nativeZoom, LOCAL_OVERLAYS, lifecycle.destroyed);
+    this.addLabels(map, data, local.id, nativeZoom, LOCAL_OVERLAYS, lifecycle);
     return { map, base, target: { center: map.getCenter(), zoom: map.getZoom() } };
   }
 
@@ -805,7 +789,7 @@ export class HexmapComponent implements AfterViewInit {
     mapId: string | undefined,
     nativeZoom: number,
     overlaySpecs: OverlaySpec[],
-    destroyed: () => boolean
+    lifecycle: { destroyed: () => boolean; onTeardown: (fn: () => void) => void }
   ): void {
     const painted = data.labels.filter(label => label.mapId === mapId).map(paintedLabel);
     const locals = this.localsById();
@@ -838,7 +822,37 @@ export class HexmapComponent implements AfterViewInit {
       L.control.layers(undefined, overlays, { collapsed: true }).addTo(map);
     }
 
-    this.bindLabelUpdates(map, painted, paintedGroups, places, placeGroups, nativeZoom, destroyed);
+    const effects = mapId === undefined ? bindMapEffects(map, places, HIGHLIGHT_PANE, lifecycle.destroyed) : undefined;
+    if (effects) {
+      lifecycle.onTeardown(() => effects.destroy());
+    }
+    this.bindLabelUpdates(map, painted, paintedGroups, places, placeGroups, nativeZoom, lifecycle.destroyed, () =>
+      effects?.sync()
+    );
+    if (mapId === undefined) {
+      this.bindMovers(map, places, lifecycle.destroyed);
+    }
+  }
+
+  // draws moving places' own art and moves their pins and art along with them while this map is up
+  private bindMovers(map: L.Map, places: ReturnType<typeof place>[], destroyed: () => boolean): void {
+    const art = new Map(this.movers.map(mover => [mover.id, moverArt(mover)?.addTo(map)]));
+    this.moveOnMap = (mover, hop) => {
+      const pin = places.find(entry => entry.id === mover.id)?.marker;
+      const image = art.get(mover.id);
+      const move = () => {
+        if (destroyed()) {
+          return;
+        }
+        pin?.setLatLng(toLatLng(mover.x, mover.y));
+        const bounds = artBounds(mover);
+        if (image && bounds) {
+          image.setBounds(bounds);
+        }
+        this.refreshLabels?.();
+      };
+      vanishAndMove([pin?.getElement(), image?.getElement()], move, hop && !prefersReducedMotion());
+    };
   }
 
   private bindLabelUpdates(
@@ -848,26 +862,31 @@ export class HexmapComponent implements AfterViewInit {
     places: ReturnType<typeof place>[],
     placeGroups: ReadonlyMap<MapPlaceKind, L.LayerGroup>,
     nativeZoom: number,
-    destroyed: () => boolean
+    destroyed: () => boolean,
+    afterUpdate?: () => void
   ): void {
     // painted labels start fading as a zoom starts; viewport mounting and decluttering settle at moveend
     map.on('zoomanim', (e: L.ZoomAnimEvent) => showPaintedLabels(painted, e.zoom, nativeZoom));
-    const update = () => {
+    const update = (clearExtents = false) => {
+      if (clearExtents) {
+        clearPlaceExtents(places);
+      }
       const selectedId = this.selectedLocation()?.id;
+      const lore = this.gazetteer();
       syncPaintedLabels(painted, paintedGroups, map, nativeZoom);
       showPaintedLabels(painted, map.getZoom(), nativeZoom);
       syncPlaces(places, placeGroups, map, selectedId);
-      declutterPlaces(places, painted, map, selectedId);
+      declutterPlaces(places, painted, map, selectedId, id => lore.has(id));
+      afterUpdate?.();
     };
     this.refreshLabels = update;
-    map.on('moveend overlayadd overlayremove', update);
+    map.on('moveend overlayadd overlayremove', () => update());
     update();
     // re-measure once async web fonts finish swapping in
     document.fonts?.ready.then(() => {
       if (!destroyed()) {
         clearLabelBoxes(painted);
-        clearPlaceExtents(places);
-        update();
+        update(true);
       }
     });
   }

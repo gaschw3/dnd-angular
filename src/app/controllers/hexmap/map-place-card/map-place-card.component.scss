@@ -175,6 +175,17 @@
   padding: 0.2rem 0.55rem;
 }
 
+.map-place-card-whisper {
+  margin: 0.5rem 0 0;
+  padding: 0.35rem 0.55rem;
+  border-left: 2px solid rgba(124, 236, 224, 0.75);
+  border-radius: 0 var(--bs-border-radius-sm) var(--bs-border-radius-sm) 0;
+  background: rgba(114, 228, 214, 0.08);
+  color: color-mix(in srgb, #9ef4eb 70%, var(--theme-text-color));
+  font-size: 0.78rem;
+  font-style: italic;
+}
+
 .map-local-preview {
   position: relative;
   display: block;

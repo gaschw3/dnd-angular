@@ -1,9 +1,9 @@
 import { IconDefinition } from '@fortawesome/free-solid-svg-icons';
 
-import { MapLocationsData, mapEntryId } from 'src/app/models/map-location';
+import { MapLocationsData, MapPlaceEffect, mapEntryId, mapKindLabel } from 'src/app/models/map-location';
 import { MapLocal, MapRegion, WORLD_MAX_ZOOM } from './map-config';
-import { LABEL_CATEGORY, labelCenter, labelZoom, placeType, placeZoom, snapZoom } from './map-labels';
-import { LABEL_ICONS, PLACE_TYPES } from './place-icons';
+import { isHiddenPlace, labelCenter, labelZoom, placeMinZoom, placeType, placeZoom, snapZoom } from './map-labels';
+import { LABEL_ICONS, PLACE_ICONS } from './place-icons';
 
 // every label and place, flattened for the search box, the place card and /map/:place links
 export interface SearchableLocation {
@@ -13,6 +13,7 @@ export interface SearchableLocation {
   region: string;
   mapId?: string;
   isPlace: boolean;
+  // offered in the search box and in other places' cards
   searchable: boolean;
   icon: IconDefinition;
   toneClass: string;
@@ -20,6 +21,8 @@ export interface SearchableLocation {
   y: number;
   // where a search or link lands
   zoom: number;
+  // optional ambient effect at this place (map-effects.ts)
+  effect?: MapPlaceEffect;
 }
 
 const SEARCH_LIMIT = 12;
@@ -64,7 +67,7 @@ export function buildSearchIndex(
     return {
       id: mapEntryId(label.name),
       name: label.name.replace(/\n/g, ' '),
-      category: LABEL_CATEGORY[label.kind],
+      category: mapKindLabel(label.kind),
       region: label.region,
       mapId: label.mapId,
       isPlace: false,
@@ -84,21 +87,23 @@ export function buildSearchIndex(
       zoom = snapZoom(Math.max(local.nativeZoom - 1, 2), local.nativeZoom + 2);
     } else {
       const { region, maxZoom } = worldMaxZoom(entry.x, entry.y, regions);
-      zoom = placeZoom(entry.kind, region, maxZoom);
+      // close enough to see its pin, for places that only show up close
+      zoom = Math.max(placeZoom(entry.kind, region, maxZoom), snapZoom(placeMinZoom(entry) + 0.5, maxZoom));
     }
     return {
       id: mapEntryId(entry.name),
-      name: entry.name,
-      category: PLACE_TYPES[type].label,
+      name: entry.name.replace(/\n/g, ' '),
+      category: mapKindLabel(type),
       region: entry.region,
       mapId: entry.mapId,
       isPlace: true,
-      searchable: true,
-      icon: PLACE_TYPES[type].icon,
+      searchable: !isHiddenPlace(entry),
+      icon: PLACE_ICONS[type],
       toneClass: `map-place-type-${type}`,
       x: entry.x,
       y: entry.y,
-      zoom
+      zoom,
+      effect: entry.effect
     };
   });
   return [...labels, ...places];

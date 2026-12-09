@@ -20,7 +20,7 @@ import type { Condition } from 'src/app/models/condition';
 import type { Feat } from 'src/app/models/feat';
 import { GazetteerEntry, hasBriefLore } from 'src/app/models/gazetteer';
 import type { Item } from 'src/app/models/item';
-import { MapLocationsData, mapEntryId } from 'src/app/models/map-location';
+import { DEFAULT_PLACE_TYPE, MapLocationsData, mapEntryId, mapKindLabel } from 'src/app/models/map-location';
 import type { Monster } from 'src/app/models/monster';
 import type { OtherFeature } from 'src/app/models/otherFeature';
 import type { Rule } from 'src/app/models/rule';
@@ -166,7 +166,15 @@ export class HoverCardComponent {
     this.scheduleHide();
   }
 
-  @HostListener('document:keydown.escape')
+  @HostListener('document:keydown.escape', ['$event'])
+  onEscape(event: Event): void {
+    if (this.card() || this.pendingLink) {
+      // prevent map panels behind the hover card from also closing on the same Escape press
+      event.preventDefault();
+      this.hide();
+    }
+  }
+
   @HostListener('window:scroll')
   @HostListener('window:resize')
   onDismiss(): void {
@@ -246,12 +254,6 @@ export class HoverCardComponent {
   }
 }
 
-const DEFAULT_PLACE_KIND_LABEL: Record<string, string> = { city: 'City', town: 'Town', poi: 'Landmark' };
-
-function titleWord(value: string): string {
-  return value.charAt(0).toUpperCase() + value.slice(1);
-}
-
 function buildPlacePreview(
   locations: MapLocationsData,
   gazetteer: ReadonlyMap<string, GazetteerEntry>,
@@ -261,14 +263,15 @@ function buildPlacePreview(
   const lore = hasBriefLore(entry) ? entry : undefined;
   const place = locations.places.find(item => mapEntryId(item.name) === id);
   if (place) {
-    const typeLabel = place.type ? titleWord(place.type) : (DEFAULT_PLACE_KIND_LABEL[place.kind] ?? 'Place');
-    const subtitle = place.region !== place.name ? `${typeLabel} · ${place.region}` : typeLabel;
-    return { place: { name: place.name, subtitle, lore } };
+    const name = place.name.replace(/\n/g, ' ');
+    const typeLabel = mapKindLabel(place.type ?? DEFAULT_PLACE_TYPE[place.kind]);
+    const subtitle = place.region !== name ? `${typeLabel} · ${place.region}` : typeLabel;
+    return { place: { name, subtitle, lore } };
   }
   const label = locations.labels.find(item => mapEntryId(item.name) === id);
   if (label) {
     const name = label.name.replace(/\n/g, ' ');
-    const kindLabel = titleWord(label.kind);
+    const kindLabel = mapKindLabel(label.kind);
     const subtitle = label.region !== name ? `${kindLabel} · ${label.region}` : kindLabel;
     return { place: { name, subtitle, lore } };
   }

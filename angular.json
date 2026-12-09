@@ -63,8 +63,8 @@
               "src/assets/fonts/fonts.css",
               "node_modules/bootstrap/dist/css/bootstrap.min.css",
               {
-                "input": "node_modules/leaflet/dist/leaflet.css",
-                "bundleName": "leaflet",
+                "input": "src/app/controllers/hexmap/map-styles.scss",
+                "bundleName": "map",
                 "inject": false
               }
             ],

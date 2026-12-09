@@ -18,6 +18,8 @@ export const MAP_PLACE_TYPES = [
   'dam',
   'mountain',
   'forest',
+  'ship',
+  'caravan',
   'landmark'
 ] as const;
 export type MapPlaceType = (typeof MAP_PLACE_TYPES)[number];
@@ -29,6 +31,16 @@ export type MapCoordEntry = [string, number, number, MapPlaceType?];
 export const MAP_PLACE_KINDS = ['city', 'town', 'poi'] as const;
 export type MapPlaceKind = (typeof MAP_PLACE_KINDS)[number];
 
+export const DEFAULT_PLACE_TYPE: Record<MapPlaceKind, MapPlaceType> = {
+  city: 'city',
+  town: 'town',
+  poi: 'landmark'
+};
+
+// ambient world-map visual effects, keyed by place name in its group's `effects` (map-effects.ts)
+export const MAP_PLACE_EFFECTS = ['cyclone', 'lightning', 'spectral-night', 'radiant-pulse'] as const;
+export type MapPlaceEffect = (typeof MAP_PLACE_EFFECTS)[number];
+
 export interface MapPlace {
   name: string;
   x: number;
@@ -39,10 +51,40 @@ export interface MapPlace {
   region: string;
   // set when coordinates belong to a standalone local map (locals.json) instead of the world map
   mapId?: string;
+  // left out of search and nearby cards; pin only appears when zoomed in close
+  hidden?: boolean;
+  // set for a world place that doesn't stay put; its own x and y then aren't used
+  movement?: MapMovement;
+  // optional ambient effect drawn at this world place
+  effect?: MapPlaceEffect;
 }
+
+// a world place that doesn't stay put, keyed by its name in its group's `moving` (map-movers.ts moves it)
+// - a wanderer hops to another of its spots at random every so often (seconds: [shortest, longest] wait),
+//   starting from a random one, and holds still while it's selected
+// - a voyager (a ship or caravan) travels its route and back to the start every `days`, so everyone sees it in the same place
+export interface MapWander {
+  spots: [number, number][];
+  seconds: [number, number];
+  // an image in assets/map-art drawn on the map under its pin, `size` world pixels across
+  art?: { file: string; size: number };
+  // zoom from which its pin shows, so it can only be found by looking closely (until then only its art shows);
+  // it's also left out of the map search and other places' cards
+  pinZoom?: number;
+}
+export interface MapVoyage {
+  route: [number, number][];
+  days: number;
+}
+export type MapMovement = MapWander | MapVoyage;
 
 export const MAP_LABEL_KINDS = ['continent', 'country', 'region', 'water', 'mountains', 'forest'] as const;
 export type MapLabelKind = (typeof MAP_LABEL_KINDS)[number];
+
+// display name for a place type or map label kind (single lowercase word -> capitalized)
+export function mapKindLabel(kind: MapPlaceType | MapLabelKind): string {
+  return kind.charAt(0).toUpperCase() + kind.slice(1);
+}
 
 // a name drawn onto the map itself that scales (vs. a city/town which doesn't)
 export interface MapLabel {
@@ -65,6 +107,10 @@ export interface MapLocationsGroup {
   cities?: MapCoordEntry[];
   towns?: MapCoordEntry[];
   places?: MapCoordEntry[];
+  // POIs left out of search and nearby cards whose pins only show when zoomed in close
+  hidden?: MapCoordEntry[];
+  moving?: Record<string, MapMovement>;
+  effects?: Record<string, MapPlaceEffect>;
 }
 
 export interface MapLocationsData {
@@ -83,10 +129,11 @@ export function mapEntryId(name: string): string {
 // so this flattens them into lists to draw while keeping each entry's region name and optional local map id
 export type MapLocationsFile = Record<string, MapLocationsGroup>;
 
-const PLACE_BUCKETS: [keyof Pick<MapLocationsGroup, 'cities' | 'towns' | 'places'>, MapPlaceKind][] = [
-  ['cities', 'city'],
-  ['towns', 'town'],
-  ['places', 'poi']
+const PLACE_BUCKETS: [keyof Pick<MapLocationsGroup, 'cities' | 'towns' | 'places' | 'hidden'>, MapPlaceKind, boolean][] = [
+  ['cities', 'city', false],
+  ['towns', 'town', false],
+  ['places', 'poi', false],
+  ['hidden', 'poi', true]
 ];
 
 export function flattenMapLocations(file: MapLocationsFile): MapLocationsData {
@@ -94,7 +141,7 @@ export function flattenMapLocations(file: MapLocationsFile): MapLocationsData {
   const labels = entries.flatMap(([region, group]) =>
     (group.labels ?? []).map(label => ({ ...label, region, ...(group.map ? { mapId: group.map } : {}) }))
   );
-  const places = PLACE_BUCKETS.flatMap(([bucket, kind]) =>
+  const places = PLACE_BUCKETS.flatMap(([bucket, kind, hidden]) =>
     entries.flatMap(([region, group]) =>
       (group[bucket] ?? []).map(([name, x, y, type]) => ({
         name,
@@ -103,7 +150,10 @@ export function flattenMapLocations(file: MapLocationsFile): MapLocationsData {
         kind,
         type,
         region,
-        ...(group.map ? { mapId: group.map } : {})
+        ...(group.map ? { mapId: group.map } : {}),
+        ...(hidden ? { hidden: true } : {}),
+        ...(group.moving?.[name] ? { movement: group.moving[name] } : {}),
+        ...(group.effects?.[name] ? { effect: group.effects[name] } : {})
       }))
     )
   );

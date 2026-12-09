@@ -1,4 +1,4 @@
-import { Component, computed, input, output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
 import { faBookOpen, faCrosshairs, faMap, faXmark } from '@fortawesome/free-solid-svg-icons';
 
 import { GazetteerEntry, hasMoreToRead } from 'src/app/models/gazetteer';
@@ -6,6 +6,7 @@ import { mapEntryId } from 'src/app/models/map-location';
 import { GazetteerEntryComponent } from 'src/app/shared/gazetteer-entry/gazetteer-entry.component';
 import { IconComponent } from 'src/app/shared/icon/icon.component';
 import { MAP_ROOT, MapLocal } from '../map-config';
+import { isNighttime } from '../map-effects';
 import { SearchableLocation } from '../map-search';
 
 const NEARBY_LIMIT = 4;
@@ -18,6 +19,7 @@ const REGION_PLACES_LIMIT = 8;
   selector: 'app-map-place-card',
   templateUrl: './map-place-card.component.html',
   styleUrls: ['./map-place-card.component.scss'],
+  changeDetection: ChangeDetectionStrategy.OnPush,
   host: { role: 'complementary', '[attr.aria-label]': 'location().name', '[class.expanded]': 'expanded()' }
 })
 export class MapPlaceCardComponent {
@@ -65,7 +67,9 @@ export class MapPlaceCardComponent {
   // places inside a selected country/region, or nearest places on the same map around a selected pin
   readonly related = computed<{ heading: string; items: SearchableLocation[] } | null>(() => {
     const loc = this.location();
-    const places = this.locations().filter(entry => entry.isPlace && entry.id !== loc.id && entry.mapId === loc.mapId);
+    const places = this.locations().filter(
+      entry => entry.isPlace && entry.searchable && entry.id !== loc.id && entry.mapId === loc.mapId
+    );
     if (!loc.isPlace) {
       const inside = places.filter(entry => entry.region === loc.name).slice(0, REGION_PLACES_LIMIT);
       if (inside.length > 0) {
@@ -80,7 +84,14 @@ export class MapPlaceCardComponent {
     return nearby.length > 0 ? { heading: 'Nearby', items: nearby } : null;
   });
 
-  readonly hasBody = computed(() => Boolean(this.lore() || this.localMap() || this.related()));
+  // subtle nighttime whisper for haunted/dusk-bound locations (e.g. Wai'ta Mala)
+  readonly nightWhisper = computed(() =>
+    this.location().effect === 'spectral-night' && isNighttime()
+      ? 'Low tide — pale lights drift along the black sand tonight.'
+      : null
+  );
+
+  readonly hasBody = computed(() => Boolean(this.lore() || this.nightWhisper() || this.localMap() || this.related()));
 
   hasLore(id: string): boolean {
     return this.gazetteer().has(id);

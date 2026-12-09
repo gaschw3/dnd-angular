@@ -1,0 +1,73 @@
+import * as L from 'leaflet';
+import { Observable } from 'rxjs';
+
+import { TileSpan } from './map-config';
+
+// transparent fallback for empty tiles skipped by build-map-tiles.mjs
+export const EMPTY_TILE = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
+
+class RegionTileLayer extends L.TileLayer {
+  constructor(
+    urlTemplate: string,
+    options: L.TileLayerOptions,
+    private readonly index: Map<number, Map<number, [number, number][]>>
+  ) {
+    super(urlTemplate, options);
+  }
+
+  // coords.z is already the tile zoom, capped at maxNativeZoom; skip creating <img> nodes for empty tiles
+  override createTile(coords: L.Coords, done: L.DoneCallback): HTMLElement {
+    const spans = this.index.get(coords.z)?.get(coords.y);
+    if (!spans?.some(([start, end]) => coords.x >= start && coords.x <= end)) {
+      const empty = document.createElement('div');
+      queueMicrotask(() => done(undefined, empty));
+      return empty;
+    }
+    return super.createTile(coords, done);
+  }
+}
+
+// builds a regional tile layer that skips requests for transparent tiles omitted by build-map-tiles.mjs
+export function regionTileLayer(
+  urlTemplate: string,
+  options: L.TileLayerOptions,
+  tiles?: Record<string, TileSpan[]>
+): L.TileLayer {
+  if (!tiles) {
+    return L.tileLayer(urlTemplate, options);
+  }
+  const index = new Map<number, Map<number, [number, number][]>>();
+  for (const [zoomKey, spans] of Object.entries(tiles)) {
+    const rows = new Map<number, [number, number][]>();
+    for (const [row, start, end] of spans) {
+      const list = rows.get(row);
+      if (list) {
+        list.push([start, end]);
+      } else {
+        rows.set(row, [[start, end]]);
+      }
+    }
+    index.set(Number(zoomKey), rows);
+  }
+  return new RegionTileLayer(urlTemplate, options, index);
+}
+
+// resolves once the stylesheet has loaded
+export function loadStylesheet(href: string): Observable<void> {
+  return new Observable<void>(subscriber => {
+    const existing = document.querySelector<HTMLLinkElement>(`link[rel="stylesheet"][href="${href}"]`);
+    if (existing?.dataset['loaded']) {
+      subscriber.next();
+      subscriber.complete();
+      return;
+    }
+    const link = existing ?? document.head.appendChild(Object.assign(document.createElement('link'), { rel: 'stylesheet', href }));
+    const done = () => {
+      link.dataset['loaded'] = 'true';
+      subscriber.next();
+      subscriber.complete();
+    };
+    link.addEventListener('load', done, { once: true });
+    link.addEventListener('error', done, { once: true });
+  });
+}
