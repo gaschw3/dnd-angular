@@ -8,17 +8,14 @@
   <a class="skip-link" href="#main-content">Skip to main content</a>
   <nav class="navbar sticky-top navbar-expand-lg bg-primary" [class.navbar-light]="lightNavbar()" [class.navbar-dark]="!lightNavbar()">
     <div class="container-fluid">
-      @if (theme() !== 'royal') {
-        <div class="me-2 d-flex align-items-center">
-          <img src="./favicon.ico" width="30" height="30" alt="site favicon">
-        </div>
-      }
-      @if (theme() === 'royal') {
-        <div class="me-2 d-flex align-items-center">
-          <img src="./royal-seal.png" width="30" height="36" alt="site icon">
-        </div>
-      }
-      <a class="d-inline-flex align-items-center navbar-brand me-auto me-lg-3" routerLink="/classes" data-phy="EotX 5e" (click)="closeMenus()">EotCC 5e</a>
+      <a class="d-inline-flex align-items-center navbar-brand me-auto me-lg-3" routerLink="/classes" (click)="closeMenus()">
+        @if (theme() !== 'royal') {
+          <img src="./favicon.ico" width="30" height="30" alt="">
+        } @else {
+          <img src="./royal-seal.png" width="30" height="36" alt="">
+        }
+        <span class="navbar-brand-label" data-phy="EotX 5e">EotCC 5e</span>
+      </a>
       <div class="d-flex d-lg-none align-items-center gap-2 me-2">
         <button type="button" class="btn btn-sm d-flex align-items-center justify-content-center nav-util-btn nav-mobile-btn" (click)="openQuickSearch()" aria-label="Quick Search" title="Quick Search">
           <fa-icon [icon]="faSearch" aria-hidden="true" />
