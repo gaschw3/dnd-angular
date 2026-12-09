@@ -1,6 +1,7 @@
 import { Component, computed, input } from '@angular/core';
+import { ChangeType, normalizeChangeType } from 'src/app/models/change';
 import { RichTextPipe } from 'src/app/pipes/rich-text.pipe';
-import { ChangeBadgeComponent, ChangeType, normalizeChangeType } from 'src/app/shared/change-badge/change-badge.component';
+import { ChangeBadgeComponent } from 'src/app/shared/change-badge/change-badge.component';
 import { sourceColorClass } from 'src/app/shared/helpers/format.utils';
 
 @Component({

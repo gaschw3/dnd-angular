@@ -17,8 +17,8 @@ import {
 } from '@fortawesome/free-solid-svg-icons';
 
 import { MonsterComponent } from 'src/app/controllers/bestiary/monster/monster.component';
-import { createMonsterFilters } from 'src/app/controllers/bestiary/monster-filter-bar/monster-filters';
-import { MonsterFilterBarComponent } from 'src/app/controllers/bestiary/monster-filter-bar/monster-filter-bar.component';
+import { createMonsterFilters } from 'src/app/shared/monster-filter-bar/monster-filters';
+import { MonsterFilterBarComponent } from 'src/app/shared/monster-filter-bar/monster-filter-bar.component';
 import { Monster } from 'src/app/models/monster';
 import { createCopyFeedback } from 'src/app/shared/helpers/clipboard';
 import { sourceColorClass } from 'src/app/shared/helpers/format.utils';

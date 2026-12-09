@@ -1,5 +1,6 @@
 import { slugify } from 'src/app/shared/helpers/slug';
-import { buildSearchText, capitalize, extractEntryText } from 'src/app/shared/helpers/format.utils';
+import { buildSearchText, capitalize, extractEntryText, toPlainSearchText } from 'src/app/shared/helpers/format.utils';
+import { ChangeType, normalizeChangeType } from './change';
 import { Entry, EntryObject, isEntryObject } from './entry';
 
 export interface SpellSchool {
@@ -51,7 +52,7 @@ export class Spell {
   classes:    string[] = [];
   subclasses: string[] = [];
   entries:    Entry[];
-  change?:    string;
+  change?:    ChangeType;
   changeNote?: string;
   replaced?:  string;
   higher?:    EntryObject;
@@ -134,7 +135,7 @@ export class Spell {
       }
     }
     this.entries = spellJson.entries;
-    this.change = spellJson.change;
+    this.change = normalizeChangeType(spellJson.change);
     this.changeNote = spellJson.changeNote;
     this.higher = spellJson.entriesHigherLevel?.[0];
     this.ritual = spellJson.meta?.ritual;
@@ -164,6 +165,7 @@ function buildSpellSearchText(spell: Spell): string {
     spell.duration || '',
     ...spell.classes,
     ...spell.subclasses,
+    toPlainSearchText(spell.changeNote || ''),
     extractEntryText(spell.entries),
     extractEntryText(spell.higher)
   ]);

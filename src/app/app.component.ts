@@ -7,7 +7,7 @@ import { IconComponent } from 'src/app/shared/icon/icon.component';
 import { faGear, faSearch, faThumbtack } from '@fortawesome/free-solid-svg-icons';
 import { faSuperpowers } from '@fortawesome/free-brands-svg-icons';
 
-import { ParticlesComponent } from './controllers/particles/particles.component';
+import { ParticlesComponent } from './shared/particles/particles.component';
 import { BookmarksTrayComponent } from './shared/bookmarks-tray/bookmarks-tray.component';
 import { DiceTrayComponent } from './shared/dice/dice-tray.component';
 import { readString, writeString } from './shared/helpers/storage';

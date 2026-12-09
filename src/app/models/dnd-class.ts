@@ -1,7 +1,6 @@
-import { commonFeatures } from './consts';
 import { slugify } from 'src/app/shared/helpers/slug';
 import { joinWithOr, toPlainSearchText } from 'src/app/shared/helpers/format.utils';
-import { ChangeType, normalizeChangeType } from 'src/app/shared/change-badge/change-badge.component';
+import { ChangeType, normalizeChangeType } from './change';
 import { Entry } from './entry';
 
 // One class file from 2026/classes/...
@@ -169,12 +168,8 @@ export class Proficiencies {
 }
 
 export class DndClass {
-  cantripProgression?: number[];
-  casterProgression?: string;
   levelTable: string[][];
   subclassTableColumns: SubclassTableColumn[];
-  classTableGroups: ClassTableGroup[];
-  subclassTableGroups: ClassTableGroup[];
   fluff?: ClassFluff;
   hd: string; // {face: 8, number: 1}
   hdNumber: number;
@@ -184,7 +179,6 @@ export class DndClass {
   multiclassing: ClassMulticlass;
   name: string;
   id: string;
-  preparedSpells: string; // "<$level$> + <$wis_mod$>"
   primaryAbility: string;
   saves: string; // ['wis', 'cha']
   source: string;
@@ -204,8 +198,6 @@ export class DndClass {
     const currClass = classJson.class[0];
     this.name = currClass.name;
     this.id = slugify(currClass.name);
-    this.cantripProgression = currClass.cantripProgression;
-    this.casterProgression = currClass.casterProgression;
     this.fluff = currClass.fluff?.[0];
     this.hdNumber = currClass.hd?.number ?? 1;
     this.hdFaces = currClass.hd?.faces ?? 8;
@@ -234,22 +226,44 @@ export class DndClass {
 
     //create levelTable[][] from JSON.classTableGroups
     //all classes start with the same 3 columns
-    this.levelTable = JSON.parse(JSON.stringify(commonFeatures)); //this is some goofy javascript witchcraft, 2D arrays get shallow copied in 95% of the normal scenarios I would use, this makes a deep copy to reset it for each new class.
-    this.classTableGroups = currClass.classTableGroups || [];
-    for (const group of this.classTableGroups) {
+    this.levelTable = BASE_LEVEL_TABLE.map(row => [...row]);
+    for (const group of currClass.classTableGroups || []) {
       this.levelTable[0] = this.levelTable[0].concat(group.colLabels ?? []);
       (group.rows ?? []).forEach((row, j) => {
         this.levelTable[j + 1] = this.levelTable[j + 1].concat(row.map(String));
       });
     }
 
-    this.subclassTableGroups = currClass.subclassTableGroups || [];
     this.subclassTableColumns = [
-      ...extractSubclassTableColumns(this.subclassTableGroups),
+      ...extractSubclassTableColumns(currClass.subclassTableGroups || []),
       ...this.subclass.flatMap(sub => extractSubclassTableColumns(sub.subclassTableGroups, sub.shortName))
     ];
   }
 }
+
+const BASE_LEVEL_TABLE: readonly (readonly string[])[] = [
+  ['Level', 'Proficiency', 'Features'],
+  ['1', '+2', 'features'],
+  ['2', '+2', 'features'],
+  ['3', '+2', 'features'],
+  ['4', '+2', 'features'],
+  ['5', '+3', 'features'],
+  ['6', '+3', 'features'],
+  ['7', '+3', 'features'],
+  ['8', '+3', 'features'],
+  ['9', '+4', 'features'],
+  ['10', '+4', 'features'],
+  ['11', '+4', 'features'],
+  ['12', '+4', 'features'],
+  ['13', '+5', 'features'],
+  ['14', '+5', 'features'],
+  ['15', '+5', 'features'],
+  ['16', '+5', 'features'],
+  ['17', '+6', 'features'],
+  ['18', '+6', 'features'],
+  ['19', '+6', 'features'],
+  ['20', '+6', 'features']
+];
 
 function deduplicateFeatureIds(features: ClassFeature[]): void {
   const counts = new Map<string, number>();

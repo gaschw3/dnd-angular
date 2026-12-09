@@ -11,9 +11,9 @@ import {
   untracked,
   viewChild
 } from '@angular/core';
+import { prefersReducedMotion } from 'src/app/shared/helpers/motion';
 import { AxiomEffect } from './effects/axiom-effect';
-import { prefersReducedMotion } from './effects/effect-utils';
-import { EndEffect } from './effects/end-effect';
+import { EndEffect, MIRAGE_TILE } from './effects/end-effect';
 import { ForestEffect } from './effects/forest-effect';
 import { GreekEffect } from './effects/greek-effect';
 import { IceEffect } from './effects/ice-effect';
@@ -25,8 +25,7 @@ import { ThemeEffect } from './effects/theme-effect';
 // how long the old effect takes to fade out before a new theme's effect starts (matches the scss)
 const THEME_FADE_MS = 350;
 const RESIZE_DEBOUNCE_MS = 120;
-// matches MIRAGE_TILE in end-effect.ts and the 28vh mirage strip in particles.component.scss
-const MIRAGE_TILE_PX = 256;
+// matches the 28vh mirage strip in particles.component.scss
 const MIRAGE_STRIP_VH = 0.28;
 
 // Occultum effects. This component owns canvases, sizing, frames, and fading between themes
@@ -46,7 +45,7 @@ export class ParticlesComponent {
   readonly mirageOffsetARef = viewChild<ElementRef<SVGElement>>('mirageOffsetA');
   readonly mirageOffsetBRef = viewChild<ElementRef<SVGElement>>('mirageOffsetB');
 
-  protected readonly reducedMotion = prefersReducedMotion;
+  protected readonly reducedMotion = prefersReducedMotion();
   // Axiom swaps the mouse pointer for a snapping reticle; only with a real mouse, and not for reduced motion
   protected readonly lawCursor = !this.reducedMotion && (window.matchMedia?.('(pointer: fine)').matches ?? false);
   // SVG backdrop-filter refraction only renders in Chromium; Firefox & Safari get CSS haze instead
@@ -62,8 +61,8 @@ export class ParticlesComponent {
   // viewport-matched bounds for Worldbreaker's SVG mirage filter (padded by one tile for seamless scrolling)
   readonly mirageWidth = signal(Math.ceil(window.innerWidth));
   readonly mirageStripHeight = signal(Math.ceil(window.innerHeight * MIRAGE_STRIP_VH));
-  readonly mirageFilterWidth = computed(() => this.mirageWidth() + MIRAGE_TILE_PX);
-  readonly mirageFilterHeight = computed(() => this.mirageStripHeight() + MIRAGE_TILE_PX);
+  readonly mirageFilterWidth = computed(() => this.mirageWidth() + MIRAGE_TILE);
+  readonly mirageFilterHeight = computed(() => this.mirageStripHeight() + MIRAGE_TILE);
   // effects drawn behind the page, and the ones that also draw some of their figures in front of it
   readonly behindContent = computed(() => ['rainbow', 'ice', 'stars', 'axiom'].includes(this.activeTheme()));
   readonly frontCanvas = computed(() => ['rainbow', 'ice'].includes(this.activeTheme()));

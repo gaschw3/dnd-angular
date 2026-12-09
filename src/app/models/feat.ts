@@ -1,6 +1,6 @@
 import { slugify } from 'src/app/shared/helpers/slug';
 import { buildSearchText, capitalize, extractEntryText, joinWithOr, toPlainSearchText } from '../shared/helpers/format.utils';
-import { ChangeType, normalizeChangeType } from "../shared/change-badge/change-badge.component";
+import { ChangeType, normalizeChangeType } from './change';
 import { Entry } from './entry';
 
 type AbilityKey = 'str' | 'dex' | 'con' | 'int' | 'wis' | 'cha';

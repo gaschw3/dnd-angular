@@ -1,6 +1,6 @@
 import { slugify } from 'src/app/shared/helpers/slug';
 import { buildSearchText, capitalize, extractEntryText } from 'src/app/shared/helpers/format.utils';
-import { ChangeType, normalizeChangeType } from 'src/app/shared/change-badge/change-badge.component';
+import { ChangeType, normalizeChangeType } from './change';
 import { typeTable } from 'src/app/shared/itemTypes';
 import { Entry } from './entry';
 
