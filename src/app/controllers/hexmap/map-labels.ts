@@ -8,10 +8,11 @@ import {
   MapPlaceEffect,
   MapPlaceKind,
   MapPlaceType,
+  MapRegion,
   mapEntryId,
   mapKindLabel
 } from 'src/app/models/map-location';
-import { MapRegion, NATIVE_ZOOM, WORLD_MAX_ZOOM, ZOOM_SNAP } from './map-config';
+import { NATIVE_ZOOM, WORLD_MAX_ZOOM, ZOOM_SNAP } from './map-config';
 import { toLatLng, toLatLngBounds } from './map-geo';
 import { PLACE_ICONS, iconSvg } from './place-icons';
 

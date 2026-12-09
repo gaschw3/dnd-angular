@@ -1,7 +1,7 @@
 import { IconDefinition } from '@fortawesome/free-solid-svg-icons';
 
-import { MapLocationsData, MapPlaceEffect, mapEntryId, mapKindLabel } from 'src/app/models/map-location';
-import { MapLocal, MapRegion, WORLD_MAX_ZOOM } from './map-config';
+import { MapLocal, MapLocationsData, MapPlaceEffect, MapRegion, mapEntryId, mapKindLabel } from 'src/app/models/map-location';
+import { WORLD_MAX_ZOOM } from './map-config';
 import { isHiddenPlace, labelCenter, labelZoom, placeMinZoom, placeType, placeZoom, snapZoom } from './map-labels';
 import { LABEL_ICONS, PLACE_ICONS } from './place-icons';
 

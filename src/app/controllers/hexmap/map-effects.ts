@@ -1,8 +1,8 @@
 import * as L from 'leaflet';
 
+import { prefersReducedMotion } from 'src/app/shared/helpers/motion';
 import { toLatLng, toLatLngBounds } from './map-geo';
 import { Place } from './map-labels';
-import { prefersReducedMotion } from './map-transition';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 

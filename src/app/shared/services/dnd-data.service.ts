@@ -13,13 +13,11 @@ import { Feat, RawFeat } from 'src/app/models/feat';
 import { OtherFeature, RawOtherFeature, hasKnownFeatureType, normalizeOtherFeature } from 'src/app/models/otherFeature';
 import { Condition, RawCondition, normalizeCondition } from 'src/app/models/condition';
 import { Rule, RawRule, normalizeRule } from 'src/app/models/rule';
-import { MapLocationsData, MapLocationsFile, flattenMapLocations } from 'src/app/models/map-location';
+import { MAP_ROOT, MapLocal, MapLocationsData, MapLocationsFile, MapRegion, flattenMapLocations } from 'src/app/models/map-location';
 import { GazetteerEntry, GazetteerIndexEntry, GazetteerRegionFile, gazetteerById } from 'src/app/models/gazetteer';
-import type { MapLocal, MapRegion } from 'src/app/controllers/hexmap/map-config';
 import { slugify } from 'src/app/shared/helpers/slug';
 
 const DATA_ROOT = 'assets/data';
-const MAP_ROOT = 'assets/map';
 
 @Injectable({
   providedIn: 'root'

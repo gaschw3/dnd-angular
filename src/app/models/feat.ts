@@ -1,5 +1,5 @@
 import { slugify } from 'src/app/shared/helpers/slug';
-import { buildSearchText, capitalize, extractEntryText, joinWithOr, toPlainSearchText } from '../shared/helpers/format.utils';
+import { buildSearchText, capitalize, extractEntryText, joinWithOr, ordinal, toPlainSearchText } from '../shared/helpers/format.utils';
 import { ChangeType, normalizeChangeType } from './change';
 import { Entry } from './entry';
 
@@ -77,7 +77,7 @@ export class Feat {
     if (jsonPrereq) {
       const prereqArr: string[] = [];
       if (jsonPrereq.level) {
-        prereqArr.push(`${getOrdinal(jsonPrereq.level)} level`);
+        prereqArr.push(`${ordinal(jsonPrereq.level)} level`);
       }
       if (jsonPrereq.spellcasting === true) {
         prereqArr.push('Spellcasting or pact magic feature');
@@ -123,20 +123,6 @@ export class Feat {
     ]);
   }
 }
-
-const getOrdinal = (number: number): string => {
-  if (number > 3 && number < 21) return `${number}th`;
-  switch (number % 10) {
-    case 1:
-      return `${number}st`;
-    case 2:
-      return `${number}nd`;
-    case 3:
-      return `${number}rd`;
-    default:
-      return `${number}th`;
-  }
-};
 
 export const featCategory: Record<string, string> = {
   "O": "Origin",

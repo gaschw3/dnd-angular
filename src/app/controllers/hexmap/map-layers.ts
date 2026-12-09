@@ -1,7 +1,7 @@
 import * as L from 'leaflet';
 import { Observable } from 'rxjs';
 
-import { TileSpan } from './map-config';
+import { TileSpan } from 'src/app/models/map-location';
 
 // transparent fallback for empty tiles skipped by build-map-tiles.mjs
 export const EMPTY_TILE = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';

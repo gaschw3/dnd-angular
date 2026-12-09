@@ -56,10 +56,6 @@ export function hidePane(pane: HTMLElement): void {
   pane.inert = true;
 }
 
-export function prefersReducedMotion(): boolean {
-  return window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
-}
-
 // runs the transition, calling onDone when it ends; the returned function skips straight to the end
 // (for when the route changes again mid-way), which also calls onDone, with cancelled true
 export function transitionMaps(

@@ -1,4 +1,3 @@
-import { CommonModule } from '@angular/common';
 import { Component, computed, input, signal } from '@angular/core';
 import { Monster, Spellcasting } from 'src/app/models/monster';
 import { getMonsterType, getXpByCr, translateAlignment, translateSize } from 'src/app/shared/helpers/monster/monster.utils';
@@ -19,7 +18,7 @@ export interface SpellLevelRow {
 }
 
 @Component({
-  imports: [CommonModule, DetailHeaderComponent, EntryRendererComponent, RichTextPipe],
+  imports: [DetailHeaderComponent, EntryRendererComponent, RichTextPipe],
   selector: 'app-monster',
   templateUrl: './monster.component.html',
   styleUrls: ['./monster.component.scss']

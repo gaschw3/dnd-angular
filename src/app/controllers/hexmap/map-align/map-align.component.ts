@@ -1,7 +1,8 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, inject, input, signal } from '@angular/core';
 import * as L from 'leaflet';
 
-import { MAP_ROOT, MapBounds, MapRegion, NATIVE_ZOOM } from '../map-config';
+import { MAP_ROOT, MapBounds, MapRegion } from 'src/app/models/map-location';
+import { NATIVE_ZOOM } from '../map-config';
 import { toLatLng, toLatLngBounds } from '../map-geo';
 
 export interface MapAlignTarget {

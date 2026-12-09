@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { MapRegion } from './map-config';
+import { MapRegion } from 'src/app/models/map-location';
 import { computeScaleBar, formatDistance, formatDuration, isMousefolkPoint, scaleForViewport, travelEstimates, worldPxToMiles } from './map-travel';
 
 const VALE: MapRegion = {

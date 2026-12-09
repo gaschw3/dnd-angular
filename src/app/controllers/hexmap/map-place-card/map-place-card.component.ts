@@ -2,10 +2,9 @@ import { ChangeDetectionStrategy, Component, computed, input, output } from '@an
 import { faBookOpen, faCrosshairs, faMap, faXmark } from '@fortawesome/free-solid-svg-icons';
 
 import { GazetteerEntry, hasMoreToRead } from 'src/app/models/gazetteer';
-import { mapEntryId } from 'src/app/models/map-location';
+import { MAP_ROOT, MapLocal, mapEntryId } from 'src/app/models/map-location';
 import { GazetteerEntryComponent } from 'src/app/shared/gazetteer-entry/gazetteer-entry.component';
 import { IconComponent } from 'src/app/shared/icon/icon.component';
-import { MAP_ROOT, MapLocal } from '../map-config';
 import { isNighttime } from '../map-effects';
 import { SearchableLocation } from '../map-search';
 

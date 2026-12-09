@@ -1,6 +1,7 @@
 import * as L from 'leaflet';
 
-import { MapBounds, NATIVE_ZOOM, WORLD_HEIGHT, WORLD_WIDTH } from './map-config';
+import { MapBounds } from 'src/app/models/map-location';
+import { NATIVE_ZOOM, WORLD_HEIGHT, WORLD_WIDTH } from './map-config';
 
 // map coordinates are image pixels eg. LatLng(y, x), with nativeZoom setting 1 image px = 1 screen px
 export function createPixelCrs(nativeZoom: number): L.CRS {

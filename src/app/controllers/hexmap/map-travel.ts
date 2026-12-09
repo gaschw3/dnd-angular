@@ -1,4 +1,5 @@
-import { MapRegion, NATIVE_ZOOM } from './map-config';
+import { MapRegion } from 'src/app/models/map-location';
+import { NATIVE_ZOOM } from './map-config';
 
 // Calibrated to roughly Earth's circumference (8192 px * 3 = 24,576 mi vs. Earth's 24,901 mi),
 // putting Denari ([1351.9,1536]->[1363.9,1523.4], 17.4 px = 52 mi) at ~1 day of mounted travel.

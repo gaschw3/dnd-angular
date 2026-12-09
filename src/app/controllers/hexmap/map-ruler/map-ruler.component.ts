@@ -2,8 +2,8 @@ import { ChangeDetectionStrategy, Component, DestroyRef, computed, effect, injec
 import * as L from 'leaflet';
 import { faRotateLeft, faRuler, faTrash, faXmark } from '@fortawesome/free-solid-svg-icons';
 
+import { MapRegion } from 'src/app/models/map-location';
 import { IconComponent } from 'src/app/shared/icon/icon.component';
-import { MapRegion } from '../map-config';
 import { toLatLng } from '../map-geo';
 import {
   ScaleBarState,

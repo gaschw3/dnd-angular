@@ -91,10 +91,6 @@ export class BookmarksService {
   readonly items = this._items.asReadonly();
   readonly count = computed(() => this._items().length);
 
-  open(): void {
-    this.isOpen.set(true);
-  }
-
   close(): void {
     this.isOpen.set(false);
   }

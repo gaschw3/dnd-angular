@@ -1,15 +1,16 @@
 import { Component, DestroyRef, HostListener, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { CommonModule, Location } from '@angular/common';
+import { Location } from '@angular/common';
 import { NavigationEnd, Router } from '@angular/router';
 import { filter } from 'rxjs/operators';
 import { IconComponent } from 'src/app/shared/icon/icon.component';
 import { faPlus, faThumbtack } from '@fortawesome/free-solid-svg-icons';
+import { QuickSearchService } from 'src/app/shared/quick-search/quick-search.service';
 import { BookmarkCategory, BookmarksService } from 'src/app/shared/services/bookmarks.service';
 
 @Component({
   selector: 'app-bookmarks-tray',
-  imports: [CommonModule, IconComponent],
+  imports: [IconComponent],
   templateUrl: './bookmarks-tray.component.html',
   styleUrls: ['./bookmarks-tray.component.scss']
 })
@@ -23,6 +24,7 @@ export class BookmarksTrayComponent {
   private dragStartY = 0;
 
   public bookmarks = inject(BookmarksService);
+  private quickSearch = inject(QuickSearchService);
   private router = inject(Router);
   private location = inject(Location);
   private destroyRef = inject(DestroyRef);
@@ -38,11 +40,6 @@ export class BookmarksTrayComponent {
 
   get isOpen() {
     return this.bookmarks.isOpen;
-  }
-
-  open(): void {
-    this.syncCurrentUrl();
-    this.bookmarks.open();
   }
 
   close(): void {
@@ -85,14 +82,9 @@ export class BookmarksTrayComponent {
     }
   }
 
-  toggle(): void {
-    this.syncCurrentUrl();
-    this.bookmarks.toggleOpen();
-  }
-
   @HostListener('document:keydown.escape')
   onEscape(): void {
-    if (this.isOpen() && !document.querySelector('.qs-backdrop')) {
+    if (this.isOpen() && !this.quickSearch.isOpen()) {
       this.close();
     }
   }

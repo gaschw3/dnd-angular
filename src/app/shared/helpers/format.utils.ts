@@ -125,7 +125,28 @@ export function matchesPhrase(searchText: string, query: string): boolean {
   return !normalized || searchText.includes(normalized);
 }
 
+export function abilityModifier(score: string | number): number {
+  return Math.floor((Number(score) - 10) / 2);
+}
+
 export function formatAbilityModifier(score: string | number): string {
-  const mod = Math.floor((Number(score) - 10) / 2);
+  const mod = abilityModifier(score);
   return mod > 0 ? `+${mod}` : String(mod);
+}
+
+export function ordinal(n: number): string {
+  const mod100 = n % 100;
+  if (mod100 > 3 && mod100 < 21) {
+    return `${n}th`;
+  }
+  switch (n % 10) {
+    case 1:
+      return `${n}st`;
+    case 2:
+      return `${n}nd`;
+    case 3:
+      return `${n}rd`;
+    default:
+      return `${n}th`;
+  }
 }

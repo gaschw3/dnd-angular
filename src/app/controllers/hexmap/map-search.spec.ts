@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { faLocationDot } from '@fortawesome/free-solid-svg-icons';
 
-import { MapRegion } from './map-config';
+import { MapRegion } from 'src/app/models/map-location';
 import { SearchableLocation, buildSearchIndex, containingRegion, searchLocations } from './map-search';
 
 const entry = (name: string, extra: Partial<SearchableLocation> = {}): SearchableLocation => ({

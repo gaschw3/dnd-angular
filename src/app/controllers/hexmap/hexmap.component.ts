@@ -8,13 +8,14 @@ import { faArrowLeft } from '@fortawesome/free-solid-svg-icons';
 import { filter, forkJoin, startWith } from 'rxjs';
 
 import { GazetteerEntry, hasMoreToRead } from 'src/app/models/gazetteer';
-import { MAP_LABEL_KINDS, MAP_PLACE_KINDS, MapLabelKind, MapLocationsData, MapPlaceKind, mapEntryId } from 'src/app/models/map-location';
+import { MAP_LABEL_KINDS, MAP_PLACE_KINDS, MAP_ROOT, MapLabelKind, MapLocal, MapLocationsData, MapPlaceKind, MapRegion, mapEntryId } from 'src/app/models/map-location';
 import { whenIdle } from 'src/app/shared/helpers/idle';
+import { prefersReducedMotion } from 'src/app/shared/helpers/motion';
 import { pageTitle } from 'src/app/shared/helpers/navigation';
 import { DndDataService } from 'src/app/shared/services/dnd-data.service';
 import { MapAlignComponent } from './map-align/map-align.component';
 import type { MapAlignTarget } from './map-align/map-align.component';
-import { MAP_ROOT, MAX_ZOOM, MapLocal, MapRegion, NATIVE_ZOOM, WORLD_MAX_ZOOM, ZOOM_SNAP } from './map-config';
+import { MAX_ZOOM, NATIVE_ZOOM, WORLD_MAX_ZOOM, ZOOM_SNAP } from './map-config';
 import { bindMapEffects } from './map-effects';
 import { WORLD_BOUNDS, WORLD_CRS, createPixelCrs, toLatLng, toLatLngBounds } from './map-geo';
 import { clearLabelBoxes, clearPlaceExtents, declutterPlaces, paintedLabel, place, showPaintedLabels, syncPaintedLabels, syncPlaces } from './map-labels';
@@ -24,7 +25,7 @@ import { MapPlaceCardComponent } from './map-place-card/map-place-card.component
 import { MapRulerComponent } from './map-ruler/map-ruler.component';
 import { SearchableLocation, buildSearchIndex, worldMaxZoom } from './map-search';
 import { MapSearchComponent } from './map-search/map-search.component';
-import { LeavingMap, MapView, hidePane, prefersReducedMotion, showPane, transitionMaps } from './map-transition';
+import { LeavingMap, MapView, hidePane, showPane, transitionMaps } from './map-transition';
 
 // lazy stylesheet bundling leaflet.css, _map-labels.scss, _map-controls.scss, and _map-effects.scss
 const MAP_CSS = 'map.css';
@@ -112,7 +113,6 @@ export class HexmapComponent implements AfterViewInit {
   // places that don't stay put (the Mysterious Isle, ships), and the active map's hook for moving their pins
   private movers: Mover[] = [];
   private moveOnMap?: (mover: Mover, hop: boolean) => void;
-  private regions: MapRegion[] = [];
   private savedWorldView?: { center: L.LatLng; zoom: number };
   private teardownMap?: () => void;
   // set while a transition between maps is running; jumps it to the end
@@ -200,7 +200,6 @@ export class HexmapComponent implements AfterViewInit {
         next: ([data, regions, locals]) => {
           this.movers = startMovers(data.places);
           this.mapData = this.withMovers(data);
-          this.regions = regions;
           this.regionsList.set(regions);
           const localMap = new Map(locals.map(local => [local.id, local]));
           this.localsById.set(localMap);
@@ -564,7 +563,7 @@ export class HexmapComponent implements AfterViewInit {
 
   // the world view right down on a place, deeper than it's normally shown, for zooming through to its local map
   private closeUpView(anchor: SearchableLocation): MapView {
-    const { maxZoom } = worldMaxZoom(anchor.x, anchor.y, this.regions);
+    const { maxZoom } = worldMaxZoom(anchor.x, anchor.y, this.regionsList());
     return { center: toLatLng(anchor.x, anchor.y), zoom: Math.min(anchor.zoom + CLOSE_UP_ZOOM, maxZoom) };
   }
 
@@ -700,14 +699,15 @@ export class HexmapComponent implements AfterViewInit {
       noWrap: true
     }).addTo(map);
 
-    const regionLayers = this.addRegions(map, this.regions);
-    this.allowDetailZoom(map, this.regions);
+    const regions = this.regionsList();
+    const regionLayers = this.addRegions(map, regions);
+    this.allowDetailZoom(map, regions);
 
     this.addLabels(map, data, undefined, NATIVE_ZOOM, WORLD_OVERLAYS, lifecycle);
     this.worldMap.set(map);
 
     if (isDevMode()) {
-      this.alignTarget.set({ map, regions: this.regions, regionLayers });
+      this.alignTarget.set({ map, regions, regionLayers });
     }
     return { map, base, target };
   }

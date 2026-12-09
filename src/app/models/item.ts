@@ -1,10 +1,17 @@
 import { slugify } from 'src/app/shared/helpers/slug';
 import { buildSearchText, capitalize, extractEntryText } from 'src/app/shared/helpers/format.utils';
 import { ChangeType, normalizeChangeType } from './change';
-import { typeTable } from 'src/app/shared/itemTypes';
 import { Entry } from './entry';
 
 export type ItemCategory = 'magic' | 'weapons' | 'armor' | 'normal' | 'treasure';
+export const ITEM_RARITIES = ['none', 'common', 'uncommon', 'rare', 'very rare', 'legendary', 'artifact'] as const;
+
+export function raritySlug(rarity: string): string {
+  const normalized = rarity.trim().toLowerCase();
+  return normalized !== 'none' && (ITEM_RARITIES as readonly string[]).includes(normalized)
+    ? normalized.replace(/\s+/g, '-')
+    : 'other';
+}
 
 // shape of 2024/items.json
 export interface RawItem {
@@ -235,22 +242,42 @@ function formatItemValue(value?: number): {
 }
 
 function getRaritySort(rarity: string): number {
-  switch (rarity) {
-    case 'none':
-      return 0;
-    case 'common':
-      return 1;
-    case 'uncommon':
-      return 2;
-    case 'rare':
-      return 3;
-    case 'very rare':
-      return 4;
-    case 'legendary':
-      return 5;
-    case 'artifact':
-      return 6;
-    default:
-      return 0;
-  }
+  const index = (ITEM_RARITIES as readonly string[]).indexOf(rarity);
+  return index >= 0 ? index : 0;
 }
+
+// translation table used to create item types
+const typeTable: Record<string, string> = {
+  G: 'adventuring gear',
+  TG: 'trade good',
+  FD: 'food & drink',
+  TAH: 'tack & harness',
+  AT: "artisan's tools",
+  GS: 'gaming set',
+  T: 'tool',
+  INS: 'musical instrument',
+  MNT: 'mount',
+  AIR: 'vehicle (air)',
+  VEH: 'vehicle (land)',
+  SHP: 'vehicle (water)',
+  $: 'treasure',
+  M: 'melee weapon',
+  R: 'ranged weapon',
+  A: 'ammunition',
+  LA: 'light armor',
+  MA: 'medium armor',
+  HA: 'heavy armor',
+  RG: 'ring',
+  RD: 'rod',
+  WD: 'wand',
+  S: 'shield',
+  SCF: 'spellcasting focus',
+  AEN: 'armor enchantment',
+  WEN: 'weapon enchantment',
+  P: 'consumable',
+  SC: 'consumable',
+  EXP: 'consumable',
+  WON: 'wondrous item',
+  OTH: 'other',
+  SB: 'spellbook'
+};
