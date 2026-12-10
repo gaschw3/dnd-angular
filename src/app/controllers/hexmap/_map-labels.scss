@@ -1,6 +1,8 @@
 // Map labels (map-labels.ts). Global because Leaflet builds these elements outside the component.
 
-$label-fade: 0.35s;
+// matches Leaflet's 0.25s zoom animation so label opacity settles in step with wheel scaling
+$label-fade: 0.25s;
+$label-zoom-ease: cubic-bezier(0, 0, 0.25, 1);
 
 // painted labels: SVG text in world pixels, so sizes here are relative to the label's own font size
 .map-label {
@@ -16,8 +18,9 @@ $label-fade: 0.35s;
     stroke-linejoin: round;
     pointer-events: visiblePainted;
     cursor: pointer;
+    opacity: calc(var(--label-base-opacity, 1) * var(--label-zoom-opacity, 1));
     transition:
-      opacity $label-fade,
+      opacity $label-fade $label-zoom-ease,
       filter 0.16s ease;
 
     &:hover {
@@ -413,6 +416,19 @@ $label-fade: 0.35s;
 .local-label-backing .map-label-region text {
   stroke: rgba(20, 16, 12, 0.92);
   stroke-width: 0.18em;
+}
+
+// local district names sit above place pins as semi-transparent headers (keep .map-label-hidden at opacity 0)
+.in-local-map .map-label-region {
+  --label-base-opacity: 0.68;
+
+  text:hover {
+    --label-base-opacity: 0.92;
+  }
+
+  &.map-label-selected {
+    --label-base-opacity: 0.92;
+  }
 }
 
 // marks the place a /map/:place link points at: a ring that pulses outward twice, then fades

@@ -350,23 +350,37 @@
   "Shizomi": {
     "map": "shizomi",
     "labels": [
-      {"name": "Imperial\nCity", "kind": "region", "size": 80, "path": [[3640, 2970]]},
-      {"name": "FinCom", "kind": "region", "size": 95, "path": [[3420, 3960]]},
-      {"name": "Eastside", "kind": "region", "size": 95, "path": [[4480, 3620]]},
-      {"name": "Underbranch\n(NoTo)", "kind": "region", "size": 90, "path": [[3060, 2120]]},
-      {"name": "Forge", "kind": "region", "size": 95, "path": [[2280, 3480]]},
-      {"name": "Waterfront", "kind": "region", "size": 95, "path": [[1480, 3960]]},
-      {"name": "A&E", "kind": "region", "size": 95, "path": [[5560, 3450]]},
-      {"name": "Ibo Heights", "kind": "region", "size": 95, "path": [[4760, 2000]]},
-      {"name": "AetherCorp", "kind": "region", "size": 95, "path": [[2740, 5480]]}
+      {"name": "Imperial\nCity", "kind": "region", "size": 47.5, "path": [[1820, 1485]]},
+      {"name": "FinCom", "kind": "region", "size": 47.5, "path": [[1710, 1980]]},
+      {"name": "Eastside", "kind": "region", "size": 47.5, "path": [[2240, 1810]]},
+      {"name": "Underbranch\n(NoTo)", "kind": "region", "size": 45, "path": [[1530, 1060]]},
+      {"name": "Forge\nHill", "kind": "region", "size": 47.5, "path": [[1140, 1740]]},
+      {"name": "Waterfront", "kind": "region", "size": 47.5, "path": [[740, 1980]]},
+      {"name": "A&E", "kind": "region", "size": 47.5, "path": [[2780, 1725]]},
+      {"name": "Ibo Heights", "kind": "region", "size": 47.5, "path": [[2380, 1000]]},
+      {"name": "AetherCorp", "kind": "region", "size": 47.5, "path": [[1370, 2740]]},
+      {"name": "Yokai Forest", "kind": "forest", "size": 100, "path": [[719.35, 488.45]]},
+      {"name": "Ibo Reservoir", "kind": "water", "size": 45, "path": [[3094.5, 191.7]]},
+      {"name": "Shizomi Bay", "kind": "water", "size": 65, "path": [[2354.5, 2990.2]]},
+      {"name": "Tori\nRiver", "kind": "water", "size": 40, "path": [[1375.7, 1436.3]]}
     ],
     "places": [
-      ["Imperial Palace", 3700.4, 3259.8, "capital"],
-      ["World Tree", 2744.8, 2569.6, "forest"],
-      ["Zudun Jade", 2882.8, 6047.1],
-      ["Tori Dam", 5845.2, 1061.8, "dam"],
-      ["Yokai Forest", 1438.7, 976.9, "forest"],
-      ["Old City", 2049.3, 3031.5]
+      ["Imperial Palace", 1836.1, 1617.3, "capital"],
+      ["World Tree", 1372.4, 1284.8, "forest"],
+      ["Zudun Jade", 1441.4, 3023.55],
+      ["Tori Dam", 2922.6, 530.9, "dam"],
+      ["Old City", 1024.65, 1515.75],
+      ["Zhudun Battery Park", 1376, 2562],
+      ["Jin Reactor", 1100, 2488],
+      ["Visitor Center", 1314, 2694],
+      ["Imperial Academy", 1882, 1736],
+      ["Yamato HQ", 1695.6, 1991.2],
+      ["Sil's Apartment", 823.8, 1695.6],
+      ["Raijin Superdome", 2795.1, 1530.4],
+      ["Yamato Ultramax", 2966.7, 2630.3],
+      ["Apt. Complex", 1757.2, 1132.1],
+      ["Nik Nak Mnfg", 1647.6, 944],
+      ["Pixl Festival", 1116.5, 1338.5]
     ]
   },
   "The Shackles": {

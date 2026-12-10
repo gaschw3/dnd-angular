@@ -1,5 +1,7 @@
 import * as L from 'leaflet';
 
+import { clampMapView } from './map-geo';
+
 // Moving between the world map and a town/city/dungeon map. Each map lives in its own pane, stacked in the
 // same spot: the new one is built underneath while the old one stays on top, then the old one fades away.
 // Going in, the world flies down onto the place and the local map grows into view under it; coming out,
@@ -80,7 +82,8 @@ export function transitionMaps(
 
   if (leaving.flyTo) {
     leaving.map.setMaxZoom(Math.max(leaving.map.getMaxZoom(), leaving.flyTo.zoom));
-    leaving.map.flyTo(leaving.flyTo.center, leaving.flyTo.zoom, { duration: FLY_S });
+    const { center, zoom } = clampMapView(leaving.map, leaving.flyTo.center, leaving.flyTo.zoom);
+    leaving.map.flyTo(center, zoom, { duration: FLY_S });
   }
 
   const finish = (cancelled: boolean) => {
@@ -106,7 +109,8 @@ export function transitionMaps(
     leaving.pane.classList.toggle('map-pane-shrunk', !!leaving.shrink);
     entering.pane.classList.remove('map-pane-shrunk');
     if (entering.flyTo) {
-      entering.map.flyTo(entering.flyTo.center, entering.flyTo.zoom, { duration: FLY_S });
+      const { center, zoom } = clampMapView(entering.map, entering.flyTo.center, entering.flyTo.zoom);
+      entering.map.flyTo(center, zoom, { duration: FLY_S });
     }
     later(Math.max(FADE_MS, entering.flyTo ? FLY_S * 1000 : 0), () => finish(false));
   };

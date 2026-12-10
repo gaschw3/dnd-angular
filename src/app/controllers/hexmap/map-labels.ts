@@ -25,7 +25,7 @@ import { PLACE_ICONS, iconSvg } from './place-icons';
 // so I can change sizes all together
 const LABEL_SCALE: Record<MapLabelKind, number> = {
   continent: 1,
-  country: 1.5,
+  country: 1.8,
   region: 1.5,
   water: 1.5,
   mountains: 1.5,
@@ -35,13 +35,33 @@ const LABEL_SCALE: Record<MapLabelKind, number> = {
 // on-screen letter height range (px) in which a painted label shows
 const LABEL_MIN_PX = 10;
 const LABEL_MAX_PX: Record<MapLabelKind, number> = {
-  continent: 90,
-  country: 36,
+  continent: 150,
+  country: 75,
   region: 180,
   water: 180,
   mountains: 180,
   forest: 180
 };
+// local map district ('region') labels are drawn larger as semi-transparent headers and dissolve around 1:1 street zoom
+const LOCAL_REGION_SCALE = 2.25;
+const LOCAL_REGION_MAX_PX = 125;
+// zoom-level bands over which painted labels ramp in from LABEL_MIN_PX and dissolve before labelMaxPx
+const LABEL_FADE_IN_ZOOMS = 0.5;
+const LABEL_FADE_OUT_ZOOMS = 1.1;
+const labelMaxPx = ({ kind, mapId }: Pick<MapLabel, 'kind' | 'mapId'>) =>
+  mapId && kind === 'region' ? LOCAL_REGION_MAX_PX : LABEL_MAX_PX[kind];
+
+// 0..1 zoom-driven opacity multiplier so labels dissolve smoothly across wheel ticks instead of snapping at a cliff
+export function labelZoomOpacity(label: MapLabel, zoom: number, nativeZoom = NATIVE_ZOOM): number {
+  const px = screenPx(label, zoom, nativeZoom);
+  const maxPx = labelMaxPx(label);
+  if (px <= LABEL_MIN_PX || px >= maxPx) {
+    return 0;
+  }
+  const fadeIn = Math.min(1, Math.log2(px / LABEL_MIN_PX) / LABEL_FADE_IN_ZOOMS);
+  const fadeOut = Math.min(1, Math.log2(maxPx / px) / LABEL_FADE_OUT_ZOOMS);
+  return Math.min(fadeIn, fadeOut);
+}
 // letter height (px) a label is shown at when flown to from the search
 const LABEL_SEARCH_PX = 28;
 // viewport padding (fraction of screen size on each side) for mounting labels/pins before they scroll in
@@ -68,6 +88,7 @@ export interface PaintedLabel {
 
 export interface PaintedLabelOptions {
   onSelect?: (id: string) => void;
+  pane?: string;
 }
 
 export interface Place {
@@ -86,8 +107,8 @@ export const PLACE_TIERS: Record<
   MapPlaceKind,
   { minZoom: number; searchZoom: number; regionOffset: number; defaultType: MapPlaceType }
 > = {
-  city: { minZoom: 3.5, searchZoom: 5.5, regionOffset: 2.25, defaultType: DEFAULT_PLACE_TYPE.city },
-  town: { minZoom: 5, searchZoom: 6.25, regionOffset: 2.25, defaultType: DEFAULT_PLACE_TYPE.town },
+  city: { minZoom: 5, searchZoom: 5.5, regionOffset: 2.25, defaultType: DEFAULT_PLACE_TYPE.city },
+  town: { minZoom: 5.5, searchZoom: 6.25, regionOffset: 2.25, defaultType: DEFAULT_PLACE_TYPE.town },
   poi: { minZoom: 0, searchZoom: 3, regionOffset: 0, defaultType: DEFAULT_PLACE_TYPE.poi }
 };
 
@@ -95,7 +116,8 @@ export const PLACE_TIERS: Record<
 const PLACE_ZOOM_IN = 1;
 
 // letter height in image pixels
-const drawnSize = ({ kind, size }: MapLabel) => size * LABEL_SCALE[kind];
+const drawnSize = ({ kind, size, mapId }: MapLabel) =>
+  size * (mapId && kind === 'region' ? LOCAL_REGION_SCALE : LABEL_SCALE[kind]);
 const screenPx = (label: MapLabel, zoom: number, nativeZoom = NATIVE_ZOOM) =>
   drawnSize(label) * 2 ** (zoom - nativeZoom);
 
@@ -165,10 +187,11 @@ export function paintedLabel(label: MapLabel, options: PaintedLabelOptions = {})
   }
 
   svg.append(text);
-  const { onSelect } = options;
+  const { onSelect, pane } = options;
   const layer = L.svgOverlay(svg, toLatLngBounds([[left, top], [right, bottom]]), {
     interactive: Boolean(onSelect),
-    bubblingMouseEvents: false
+    bubblingMouseEvents: false,
+    ...(pane ? { pane } : {})
   });
   if (onSelect) {
     layer.on('click', (event: L.LeafletMouseEvent) => {
@@ -208,7 +231,7 @@ export function syncPaintedLabels(
       continue;
     }
     const px = screenPx(entry.label, zoom, nativeZoom);
-    const inZoom = px >= LABEL_MIN_PX / LABEL_MOUNT_MARGIN && px <= LABEL_MAX_PX[entry.label.kind] * LABEL_MOUNT_MARGIN;
+    const inZoom = px >= LABEL_MIN_PX / LABEL_MOUNT_MARGIN && px <= labelMaxPx(entry.label) * LABEL_MOUNT_MARGIN;
     const shouldMount = map.hasLayer(group) && inZoom && view.intersects(entry.cullBounds);
     const mounted = group.hasLayer(entry.layer);
     if (shouldMount && !mounted) {
@@ -220,20 +243,17 @@ export function syncPaintedLabels(
   }
 }
 
-// fades painted labels in or out for the zoom the map is at or heading to
+// fades painted labels smoothly across their zoom range for the zoom the map is at or heading to
 export function showPaintedLabels(
   labels: PaintedLabel[],
   zoom: number,
   nativeZoom = NATIVE_ZOOM,
   selectedId?: string
 ): void {
-  const fits = (label: MapLabel) => {
-    const px = screenPx(label, zoom, nativeZoom);
-    return px >= LABEL_MIN_PX && px <= LABEL_MAX_PX[label.kind];
-  };
+  const opacityFor = (label: MapLabel) => labelZoomOpacity(label, zoom, nativeZoom);
   // text boxes are in world pixels (scaled), so whether two labels overlap doesn't depend on the zoom
   const continents = labels
-    .filter(({ label }) => label.kind === 'continent' && fits(label))
+    .filter(({ label }) => label.kind === 'continent' && opacityFor(label) > 0)
     .map(textBox)
     .filter(box => box !== undefined);
   for (const entry of labels) {
@@ -242,10 +262,16 @@ export function showPaintedLabels(
       continue;
     }
     const { label } = entry;
-    let visible = fits(label);
-    if (visible && label.kind === 'country') {
+    let opacity = opacityFor(label);
+    if (opacity > 0 && label.kind === 'country') {
       const box = textBox(entry);
-      visible = !box || !continents.some(continent => overlaps(box, continent));
+      if (box && continents.some(continent => overlaps(box, continent))) {
+        opacity = 0;
+      }
+    }
+    const visible = opacity > 0;
+    if (visible) {
+      element.style.setProperty('--label-zoom-opacity', opacity.toFixed(3));
     }
     element.classList.toggle('map-label-hidden', !visible);
     element.classList.toggle('map-label-selected', entry.id === selectedId);
@@ -361,8 +387,8 @@ export function syncPlaces(
   }
 }
 
-// continent and country names 'override' smaller map stuff underneath
-const PLACES_YIELD_TO: MapLabelKind[] = ['continent', 'country'];
+// continent names 'override' smaller map stuff underneath
+const PLACES_YIELD_TO: MapLabelKind[] = ['continent'];
 
 // shows each place that's 'visible' at the map's zoom and doesn't overlap one higher in the list.
 // Boxes are worked out from map coordinates rather than read off the page, since at zoomend the page

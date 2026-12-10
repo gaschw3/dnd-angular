@@ -17,7 +17,7 @@ import { MapAlignComponent } from './map-align/map-align.component';
 import type { MapAlignTarget } from './map-align/map-align.component';
 import { MAX_ZOOM, NATIVE_ZOOM, WORLD_MAX_ZOOM, ZOOM_SNAP } from './map-config';
 import { bindMapEffects } from './map-effects';
-import { WORLD_BOUNDS, WORLD_CRS, createPixelCrs, toLatLng, toLatLngBounds } from './map-geo';
+import { WORLD_BOUNDS, WORLD_CRS, clampMapView, clampMapZoom, createPixelCrs, toLatLng, toLatLngBounds } from './map-geo';
 import { clearLabelBoxes, clearPlaceExtents, declutterPlaces, paintedLabel, place, showPaintedLabels, syncPaintedLabels, syncPlaces } from './map-labels';
 import { EMPTY_TILE, loadStylesheet, overlayLayersControl, regionTileLayer } from './map-layers';
 import { Mover, artBounds, moverArt, runMovers, startMovers, vanishAndMove, voyageRouteLayer } from './map-movers';
@@ -34,6 +34,8 @@ const MAP_CSS = 'map.css';
 const HIGHLIGHT_MS = 2200;
 // the ring sits under the place icons (markerPane is 600) but over the painted labels (overlayPane is 400)
 const HIGHLIGHT_PANE = 'highlightPane';
+// local map district labels sit above place pins/names (markerPane is 600) so pin backings don't cut across them
+const LOCAL_REGION_PANE = 'localRegionPane';
 // margin around detailed regions so panning slightly off a tiny inset doesn't snap the zoom back out
 const DETAIL_ZOOM_PAD = 0.35;
 // zooming through a place to its local map, the world map flies this much deeper than the place's usual zoom
@@ -425,18 +427,19 @@ export class HexmapComponent implements AfterViewInit {
     if (!map) {
       return;
     }
-    const targetZoom = preserveZoom ? Math.max(map.getZoom(), loc.zoom) : loc.zoom;
+    const requestedZoom = preserveZoom ? Math.max(map.getZoom(), loc.zoom) : loc.zoom;
     // allowDetailZoom raises maxZoom only after moveend, so unlock deep zoom ahead of the move
-    if (targetZoom > map.getMaxZoom()) {
-      map.setMaxZoom(targetZoom);
+    if (requestedZoom > map.getMaxZoom()) {
+      map.setMaxZoom(requestedZoom);
     }
+    const targetZoom = clampMapZoom(map, requestedZoom);
     const target = toLatLng(loc.x, loc.y);
-    const center = this.centerBesidePanel(map, target, targetZoom);
+    const { center } = clampMapView(map, this.centerBesidePanel(map, target, targetZoom), targetZoom);
     this.clearHighlight();
     // already there, so the map won't move: just ping it again
     const atTarget =
       Math.abs(map.getZoom() - targetZoom) < 0.01 &&
-      map.latLngToContainerPoint(center).distanceTo(map.getSize().divideBy(2)) < 1;
+      map.latLngToContainerPoint(center).distanceTo(map.getSize().divideBy(2)) < 1.5;
     if (atTarget) {
       this.highlightAt(target);
       return;
@@ -489,7 +492,11 @@ export class HexmapComponent implements AfterViewInit {
     const point = map.latLngToContainerPoint(toLatLng(loc.x, loc.y));
     const edge = 40;
     if (point.x < left + edge || point.y > map.getSize().y - bottom - edge) {
-      map.panTo(this.centerBesidePanel(map, toLatLng(loc.x, loc.y), map.getZoom()), { animate: true, duration: 0.45 });
+      const zoom = map.getZoom();
+      const { center } = clampMapView(map, this.centerBesidePanel(map, toLatLng(loc.x, loc.y), zoom), zoom);
+      if (map.latLngToContainerPoint(center).distanceTo(map.getSize().divideBy(2)) >= 1.5) {
+        map.panTo(center, { animate: true, duration: 0.45 });
+      }
     }
   }
 
@@ -603,6 +610,9 @@ export class HexmapComponent implements AfterViewInit {
     this.map = map;
     L.control.zoom({ position: 'bottomright' }).addTo(map);
     map.createPane(HIGHLIGHT_PANE).style.zIndex = '550';
+    const localRegionPane = map.createPane(LOCAL_REGION_PANE);
+    localRegionPane.style.zIndex = '620';
+    localRegionPane.style.pointerEvents = 'none';
     map.on('mousedown zoomstart', () => {
       if (this.searchOpen()) {
         this.searchOpen.set(false);
@@ -672,19 +682,18 @@ export class HexmapComponent implements AfterViewInit {
     if (!data) {
       return undefined;
     }
-    const target: MapView = initialLoc
-      ? { center: toLatLng(initialLoc.x, initialLoc.y), zoom: initialLoc.zoom }
-      : (this.savedWorldView ?? { center: toLatLng(4210, 973), zoom: 4 });
-    const start = startView ?? target;
-
     const map = L.map(pane, {
       crs: WORLD_CRS,
       zoomSnap: ZOOM_SNAP,
-      maxZoom: Math.max(WORLD_MAX_ZOOM, target.zoom, start.zoom),
+      maxZoom: Math.max(WORLD_MAX_ZOOM, initialLoc?.zoom ?? 0, this.savedWorldView?.zoom ?? 0, startView?.zoom ?? 0),
       maxBounds: WORLD_BOUNDS,
       maxBoundsViscosity: 1,
       zoomControl: false
     });
+    const target: MapView = initialLoc
+      ? { center: toLatLng(initialLoc.x, initialLoc.y), zoom: initialLoc.zoom }
+      : (this.savedWorldView ?? { center: WORLD_BOUNDS.getCenter(), zoom: map.getBoundsZoom(WORLD_BOUNDS, true) });
+    const start = startView ?? target;
     // if switching maps while the reading panel is already open, aim beside the panel instead of under it
     if (initialLoc) {
       target.center = this.centerBesidePanel(map, target.center, target.zoom);
@@ -810,7 +819,12 @@ export class HexmapComponent implements AfterViewInit {
   ): void {
     const painted = data.labels
       .filter(label => label.mapId === mapId)
-      .map(label => paintedLabel(label, { onSelect: id => this.selectLabel(id) }));
+      .map(label =>
+        paintedLabel(label, {
+          onSelect: id => this.selectLabel(id),
+          pane: mapId && label.kind === 'region' ? LOCAL_REGION_PANE : undefined
+        })
+      );
     const locals = this.localsById();
     // in order of importance: where two would overlap, the earlier one shows
     const places = data.places
@@ -884,10 +898,11 @@ export class HexmapComponent implements AfterViewInit {
     destroyed: () => boolean,
     afterUpdate?: () => void
   ): void {
-    // painted labels start fading as a zoom starts; viewport mounting and decluttering settle at moveend
+    // painted labels fade in lockstep with both discrete wheel zooms (zoomanim) and continuous flyTo zooms (zoom)
     map.on('zoomanim', (e: L.ZoomAnimEvent) =>
       showPaintedLabels(painted, e.zoom, nativeZoom, this.selectedLocation()?.id)
     );
+    map.on('zoom', () => showPaintedLabels(painted, map.getZoom(), nativeZoom, this.selectedLocation()?.id));
     const update = (clearExtents = false) => {
       if (clearExtents) {
         clearPlaceExtents(places);
