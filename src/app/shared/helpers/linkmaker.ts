@@ -1,4 +1,4 @@
-import { slugify } from './slug';
+import { slugify } from './text';
 import { RollCheck, RollKind, encodeRollSpec, isD20Roll, parseRoll } from 'src/app/shared/dice/dice';
 
 // tags that become route links

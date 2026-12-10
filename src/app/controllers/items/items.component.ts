@@ -5,6 +5,7 @@ import { ITEM_RARITIES, Item, ItemCategory, raritySlug } from 'src/app/models/it
 import { matchesPhrase, sourceColorClass, titleCase } from 'src/app/shared/helpers/format.utils';
 import { createListDetail } from 'src/app/shared/list-page/list-detail';
 import { choiceParam, createQueryFilters, listParam, textParam } from 'src/app/shared/list-page/query-filters';
+import { FilterPanelComponent } from 'src/app/shared/filter-panel/filter-panel.component';
 import { SearchBarComponent } from 'src/app/shared/search-bar/search-bar.component';
 import { DndDataService } from 'src/app/shared/services/dnd-data.service';
 import {
@@ -15,15 +16,30 @@ import {
 
 type ItemCategoryFilter = 'all' | ItemCategory;
 
-const CATEGORY_FILTERS: readonly ItemCategoryFilter[] = ['all', 'magic', 'weapons', 'armor', 'normal', 'treasure'];
+const CATEGORY_OPTIONS: readonly { key: ItemCategoryFilter; label: string }[] = [
+  { key: 'all', label: 'All' },
+  { key: 'magic', label: 'Magic Items' },
+  { key: 'weapons', label: 'Weapons' },
+  { key: 'armor', label: 'Armor' },
+  { key: 'normal', label: 'Adventuring Supplies' },
+  { key: 'treasure', label: 'Treasure' }
+];
+
+// slug is null for 'none' so that chip keeps the plain styling
+const RARITY_OPTIONS = ITEM_RARITIES.map(rarity => ({
+  key: rarity,
+  label: titleCase(rarity),
+  slug: rarity === 'none' ? null : raritySlug(rarity)
+}));
 
 @Component({
-  imports: [ReferenceTableComponent, ReferenceTableCellDirective, SearchBarComponent, ItemComponent],
+  imports: [FilterPanelComponent, ReferenceTableComponent, ReferenceTableCellDirective, SearchBarComponent, ItemComponent],
   selector: 'app-items',
   templateUrl: './items.component.html'
 })
 export class ItemsComponent {
-  readonly rarityOptions = ITEM_RARITIES;
+  readonly categoryOptions = CATEGORY_OPTIONS;
+  readonly rarityOptions = RARITY_OPTIONS;
 
   readonly items = createListDetail({
     data: inject(DndDataService).getItems(),
@@ -35,7 +51,7 @@ export class ItemsComponent {
   });
 
   readonly filters = createQueryFilters({
-    cat: choiceParam(CATEGORY_FILTERS, 'all'),
+    cat: choiceParam(CATEGORY_OPTIONS.map(option => option.key), 'all'),
     rarity: listParam(rarity => rarity.toLowerCase()),
     name: textParam(),
     text: textParam()
@@ -53,7 +69,7 @@ export class ItemsComponent {
         return false;
       }
       if (rarities.length > 0) {
-        const normalized = !item.rarity || item.rarity.includes('none') ? 'none' : item.rarity;
+        const normalized = item.rarity.includes('none') ? 'none' : item.rarity;
         if (!rarities.includes(normalized)) {
           return false;
         }
@@ -79,7 +95,7 @@ export class ItemsComponent {
       key: 'value',
       label: 'Value',
       width: '12%',
-      value: item => item.valueFormatted,
+      value: item => item.valueFormatted || '—',
       sortValue: item => item.value || 0,
       cellClass: item => (item.valueUnit ? `text--${item.valueUnit}` : '')
     },
@@ -102,12 +118,4 @@ export class ItemsComponent {
   ];
 
   readonly rowKey = (item: Item) => item.id;
-
-  formatRarityLabel(rarity: string): string {
-    return titleCase(rarity);
-  }
-
-  getRaritySlug(rarity: string): string {
-    return raritySlug(rarity);
-  }
 }

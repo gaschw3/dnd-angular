@@ -3,7 +3,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { relative, resolve } from 'node:path';
 
 import { MAX_ZOOM, WORLD_HEIGHT, WORLD_WIDTH } from 'src/app/controllers/hexmap/map-config';
-import { DndClass } from 'src/app/models/dnd-class';
+import { normalizeClass } from 'src/app/models/dnd-class';
 import { GAZETTEER_FIELDS, GazetteerIndexEntry, GazetteerRegionFile } from 'src/app/models/gazetteer';
 import {
   MAP_LABEL_KINDS,
@@ -101,7 +101,7 @@ describe('JSON data asset integrity', () => {
 
     const rawClasses = index.map((meta: any) => readJson(`2026/classes/${meta.file}`));
     for (const raw of mergeBrewSubclasses(rawClasses, brew)) {
-      const cls = new DndClass(raw);
+      const cls = normalizeClass(raw);
       const ids = [...cls.classFeature, ...cls.subclassFeature].map(f => f.id);
       expect(new Set(ids).size, `Duplicate feature ids in ${cls.name}`).toBe(ids.length);
     }

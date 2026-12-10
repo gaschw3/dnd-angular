@@ -22,7 +22,7 @@ import { GazetteerEntry, hasBriefLore } from 'src/app/models/gazetteer';
 import type { Item } from 'src/app/models/item';
 import { DEFAULT_PLACE_TYPE, MapLocationsData, mapEntryId, mapKindLabel } from 'src/app/models/map-location';
 import type { Monster } from 'src/app/models/monster';
-import type { OtherFeature } from 'src/app/models/otherFeature';
+import type { OtherFeature } from 'src/app/models/other-feature';
 import type { Rule } from 'src/app/models/rule';
 import type { Spell } from 'src/app/models/spell';
 import { DndDataService } from 'src/app/shared/services/dnd-data.service';

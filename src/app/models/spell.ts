@@ -1,5 +1,5 @@
-import { slugify } from 'src/app/shared/helpers/slug';
 import { buildSearchText, capitalize, extractEntryText, toPlainSearchText } from 'src/app/shared/helpers/format.utils';
+import { slugify } from 'src/app/shared/helpers/text';
 import { ChangeType, normalizeChangeType } from './change';
 import { Entry, EntryObject, isEntryObject } from './entry';
 
@@ -37,138 +37,28 @@ export interface RawSpellSource {
   subclass?: Record<string, Record<string, Record<string, Record<string, unknown>>>>;
 }
 
-export class Spell {
-  name:       string;
-  id:         string;
-  source:     string;
-  level:      string;
-  school?:    SpellSchool;
-  tableTime:  string;
-  time:       string;
-  range:      string;
+export interface Spell {
+  id: string;
+  name: string;
+  source: string;
+  level: string;
+  school?: SpellSchool;
+  time: string; // full casting time, e.g. '1 reaction, which you take when...'
+  tableTime: string; // short form for the table, e.g. 'reaction'
+  range: string;
   components: string;
-  duration:   string;
+  duration: string;
   concentration: boolean;
-  classes:    string[] = [];
-  subclasses: string[] = [];
-  entries:    Entry[];
-  change?:    ChangeType;
+  ritual: boolean;
+  classes: string[];
+  subclasses: string[];
+  entries: Entry[];
+  higher?: EntryObject;
+  replaced?: string;
+  change?: ChangeType;
   changeNote?: string;
-  replaced?:  string;
-  higher?:    EntryObject;
-  ritual?:    boolean;
   hasCaiusNotes: boolean;
   searchText: string;
-
-  constructor(spellJson: RawSpell, spellSource?: RawSpellSource) {
-    this.name = spellJson.name;
-    this.id = slugify(spellJson.name);
-    this.source = spellJson.source;
-    this.level = String(spellJson.level);
-    this.replaced = spellJson.replaced;
-    this.school = spellSchool[spellJson.school];
-    const time = spellJson.time[0];
-
-    const unitLabel = time.unit === 'bonus' ? 'bonus action' : time.unit;
-    this.time = `${time.number} ${unitLabel}${time.condition ? `, ${time.condition}` : ''}`;
-    if (time.unit !== 'bonus' && time.unit !== 'action' && time.unit !== 'reaction') {
-      this.tableTime = `${time.number} ${time.unit}`;
-    } else {
-      this.tableTime = `${time.unit}`;
-    }
-
-    if (spellJson.range.type === 'special') {
-      this.range = 'Special';
-    } else if (spellJson.range.distance.amount) {
-      this.range = `${spellJson.range.distance.amount} ${spellJson.range.distance.type}`;
-    } else {
-      this.range = capitalize(spellJson.range.distance.type);
-    }
-
-    this.components = Object.keys(spellJson.components).join(', ').toUpperCase();
-    const material = spellJson.components['m'];
-    if (material) {
-      this.components += ` (${typeof material === 'object' ? material.text : material})`;
-    }
-
-    const duration = spellJson.duration[0];
-    this.duration = '';
-    this.concentration = false;
-    if (duration.concentration) {
-      this.duration += 'Concentration, up to ';
-      this.concentration = true;
-    }
-    if (duration.type == 'timed' && duration.duration) {
-      this.duration += `${duration.duration.amount} ${duration.duration.type}`;
-      if (duration.duration.amount !== 1) {
-        this.duration += 's'; //pluralize units when it's not 1 minute/hour/day
-      }
-    } else if (duration.type == 'permanent') {
-      this.duration += `${duration.ends?.[0] == 'dispel' ? 'Until dispelled' : 'Permanent'}`;
-      this.duration += `${duration.ends?.[1] == 'trigger' ? ' or triggered' : ''}`;
-    } else {
-      this.duration += duration.type;
-    }
-    this.duration = capitalize(this.duration);
-
-    const classList = spellSource?.class?.['XPHB'];
-    if (classList) {
-      const seen = new Set<string>();
-      for (const rawName in classList) {
-        const trimmed = rawName.trim();
-        const key = trimmed.toLowerCase();
-        if (trimmed && !seen.has(key)) {
-          seen.add(key);
-          this.classes.push(capitalize(trimmed));
-        }
-      }
-    }
-    const subclassList = spellSource?.subclass?.['XPHB'];
-    if (subclassList) {
-      for (const className in subclassList) {
-        const subclasses = subclassList[className]['XPHB'];
-        if (subclasses) {
-          for (const subclassName in subclasses) {
-            this.subclasses.push(`${className} (${subclassName})`);
-          }
-        }
-      }
-    }
-    this.entries = spellJson.entries;
-    this.change = normalizeChangeType(spellJson.change);
-    this.changeNote = spellJson.changeNote;
-    this.higher = spellJson.entriesHigherLevel?.[0];
-    this.ritual = spellJson.meta?.ritual;
-    this.hasCaiusNotes =
-      Array.isArray(spellJson.entries) &&
-      spellJson.entries.some(
-        entry =>
-          isEntryObject(entry) &&
-          entry.type === 'inset' &&
-          typeof entry.name === 'string' &&
-          entry.name.toLowerCase().includes('caius')
-      );
-    this.searchText = buildSpellSearchText(this);
-  }
-}
-
-function buildSpellSearchText(spell: Spell): string {
-  return buildSearchText([
-    spell.name,
-    spell.source || '',
-    spell.school?.name || '',
-    spell.school?.abbrev || '',
-    spell.time || '',
-    spell.tableTime || '',
-    spell.range || '',
-    spell.components || '',
-    spell.duration || '',
-    ...spell.classes,
-    ...spell.subclasses,
-    toPlainSearchText(spell.changeNote || ''),
-    extractEntryText(spell.entries),
-    extractEntryText(spell.higher)
-  ]);
 }
 
 export const spellSchool: Record<string, SpellSchool> = {
@@ -181,3 +71,133 @@ export const spellSchool: Record<string, SpellSchool> = {
   E: { name: 'Enchantment', abbrev: 'Ench' },
   D: { name: 'Divination', abbrev: 'Div' }
 };
+
+// class lists only come from this book
+const CLASS_LIST_SOURCE = 'XPHB';
+
+const ACTION_UNITS = new Set(['action', 'bonus', 'reaction']);
+
+export function normalizeSpell(raw: RawSpell, sources?: RawSpellSource): Spell {
+  const duration = raw.duration[0];
+  const spell: Omit<Spell, 'searchText'> = {
+    id: slugify(raw.name),
+    name: raw.name,
+    source: raw.source,
+    level: String(raw.level),
+    school: spellSchool[raw.school],
+    ...formatCastingTime(raw.time[0]),
+    range: formatRange(raw.range),
+    components: formatComponents(raw.components),
+    duration: formatDuration(duration),
+    concentration: !!duration.concentration,
+    ritual: !!raw.meta?.ritual,
+    classes: spellClasses(sources),
+    subclasses: spellSubclasses(sources),
+    entries: raw.entries,
+    higher: raw.entriesHigherLevel?.[0],
+    replaced: raw.replaced,
+    change: normalizeChangeType(raw.change),
+    changeNote: raw.changeNote,
+    hasCaiusNotes: hasCaiusNotes(raw.entries)
+  };
+
+  return {
+    ...spell,
+    searchText: buildSearchText([
+      spell.name,
+      spell.source,
+      spell.school?.name ?? '',
+      spell.school?.abbrev ?? '',
+      spell.time,
+      spell.tableTime,
+      spell.range,
+      spell.components,
+      spell.duration,
+      ...spell.classes,
+      ...spell.subclasses,
+      toPlainSearchText(spell.changeNote ?? ''),
+      extractEntryText(spell.entries),
+      extractEntryText(spell.higher)
+    ])
+  };
+}
+
+function formatCastingTime(time: RawSpell['time'][number]): Pick<Spell, 'time' | 'tableTime'> {
+  const unitLabel = time.unit === 'bonus' ? 'bonus action' : time.unit;
+  return {
+    time: `${time.number} ${unitLabel}${time.condition ? `, ${time.condition}` : ''}`,
+    tableTime: ACTION_UNITS.has(time.unit) ? time.unit : `${time.number} ${time.unit}`
+  };
+}
+
+function formatRange(range: RawSpell['range']): string {
+  if (range.type === 'special') {
+    return 'Special';
+  }
+  if (range.distance.amount) {
+    return `${range.distance.amount} ${range.distance.type}`;
+  }
+  return capitalize(range.distance.type);
+}
+
+function formatComponents(components: RawSpell['components']): string {
+  const letters = Object.keys(components).join(', ').toUpperCase();
+  const material = components['m'];
+  if (!material) {
+    return letters;
+  }
+  return `${letters} (${typeof material === 'object' ? material.text : material})`;
+}
+
+function formatDuration(duration: RawSpell['duration'][number]): string {
+  const prefix = duration.concentration ? 'Concentration, up to ' : '';
+  let text: string;
+  if (duration.type === 'timed' && duration.duration) {
+    const { amount, type } = duration.duration;
+    text = `${amount} ${type}${amount === 1 ? '' : 's'}`;
+  } else if (duration.type === 'permanent') {
+    text = duration.ends?.[0] === 'dispel' ? 'Until dispelled' : 'Permanent';
+    if (duration.ends?.[1] === 'trigger') {
+      text += ' or triggered';
+    }
+  } else {
+    text = duration.type;
+  }
+  return capitalize(prefix + text);
+}
+
+function spellClasses(sources?: RawSpellSource): string[] {
+  const classList = sources?.class?.[CLASS_LIST_SOURCE];
+  if (!classList) {
+    return [];
+  }
+  const byKey = new Map<string, string>();
+  for (const rawName of Object.keys(classList)) {
+    const trimmed = rawName.trim();
+    if (trimmed && !byKey.has(trimmed.toLowerCase())) {
+      byKey.set(trimmed.toLowerCase(), capitalize(trimmed));
+    }
+  }
+  return [...byKey.values()];
+}
+
+function spellSubclasses(sources?: RawSpellSource): string[] {
+  const byClass = sources?.subclass?.[CLASS_LIST_SOURCE] ?? {};
+  return Object.entries(byClass).flatMap(([className, books]) =>
+    Object.keys(books[CLASS_LIST_SOURCE] ?? {}).map(subclassName => `${className} (${subclassName})`)
+  );
+}
+
+// Caius' notes are insets named after him
+function hasCaiusNotes(entries: Entry[]): boolean {
+  return (
+    Array.isArray(entries) &&
+    entries.some(
+      entry =>
+        isEntryObject(entry) &&
+        entry.type === 'inset' &&
+        typeof entry.name === 'string' &&
+        entry.name.toLowerCase().includes('caius')
+    )
+  );
+}

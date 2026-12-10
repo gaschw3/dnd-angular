@@ -1,80 +1,78 @@
-<div class="card mb-3">
-  <div class="card-body py-2 px-3 display-quick-filters">
-    <div class="display-filter-group cr-range-group">
-      <span class="display-filter-label">
-        CR <span class="cr-range-readout">{{ crMinLabel() }} – {{ crMaxLabel() }}</span>
-      </span>
-      <div class="cr-slider-wrap">
-        <div class="cr-slider-track">
-          <div
-            class="cr-slider-fill"
-            [style.left.%]="crFillLeft()"
-            [style.width.%]="crFillWidth()"
-          ></div>
-        </div>
-        <input
-          type="range"
-          class="cr-slider-input"
-          [min]="0"
-          [max]="crMaxLimit"
-          step="1"
-          [value]="filters().values.crMin()"
-          aria-label="Minimum CR"
-          (input)="onCrMinInput($event)"
-        />
-        <input
-          type="range"
-          class="cr-slider-input"
-          [min]="0"
-          [max]="crMaxLimit"
-          step="1"
-          [value]="filters().values.crMax()"
-          aria-label="Maximum CR"
-          (input)="onCrMaxInput($event)"
-        />
+<app-filter-panel bodyClass="display-quick-filters" [active]="filters().active()">
+  <div class="display-filter-group cr-range-group">
+    <span class="display-filter-label">
+      CR <span class="cr-range-readout">{{ crMinLabel() }} – {{ crMaxLabel() }}</span>
+    </span>
+    <div class="cr-slider-wrap">
+      <div class="cr-slider-track">
+        <div
+          class="cr-slider-fill"
+          [style.left.%]="crFillLeft()"
+          [style.width.%]="crFillWidth()"
+        ></div>
       </div>
-    </div>
-
-    <div class="display-filter-group">
-      <span class="display-filter-label">Type</span>
-      <app-multi-select-dropdown
-        [options]="availableTypes()"
-        [selected]="filters().values.types()"
-        emptyLabel="All Types"
-        pluralLabel="Types"
-        ariaLabel="Filter by creature type"
-        (toggled)="filters().toggle('types', $event)"
+      <input
+        type="range"
+        class="cr-slider-input"
+        [min]="0"
+        [max]="crMaxLimit"
+        step="1"
+        [value]="filters().values.crMin()"
+        aria-label="Minimum CR"
+        (input)="onCrMinInput($event)"
+      />
+      <input
+        type="range"
+        class="cr-slider-input"
+        [min]="0"
+        [max]="crMaxLimit"
+        step="1"
+        [value]="filters().values.crMax()"
+        aria-label="Maximum CR"
+        (input)="onCrMaxInput($event)"
       />
     </div>
-
-    <div class="display-filter-group">
-      <button
-        type="button"
-        class="display-chip-btn"
-        [class.active]="filters().values.leg()"
-        [attr.aria-pressed]="filters().values.leg()"
-        (click)="filters().set('leg', !filters().values.leg())"
-      >
-        Legendary
-      </button>
-      <button
-        type="button"
-        class="display-chip-btn"
-        [class.active]="filters().values.spell()"
-        [attr.aria-pressed]="filters().values.spell()"
-        (click)="filters().set('spell', !filters().values.spell())"
-      >
-        Spellcaster
-      </button>
-      @if (filters().active()) {
-        <button
-          type="button"
-          class="btn btn-sm btn-link display-clear-btn"
-          (click)="filters().reset()"
-        >
-          Reset
-        </button>
-      }
-    </div>
   </div>
-</div>
+
+  <div class="display-filter-group">
+    <span class="display-filter-label">Type</span>
+    <app-multi-select-dropdown
+      [options]="availableTypes()"
+      [selected]="filters().values.types()"
+      emptyLabel="All Types"
+      pluralLabel="Types"
+      ariaLabel="Filter by creature type"
+      (toggled)="filters().toggle('types', $event)"
+    />
+  </div>
+
+  <div class="display-filter-group">
+    <button
+      type="button"
+      class="display-chip-btn"
+      [class.active]="filters().values.leg()"
+      [attr.aria-pressed]="filters().values.leg()"
+      (click)="filters().set('leg', !filters().values.leg())"
+    >
+      Legendary
+    </button>
+    <button
+      type="button"
+      class="display-chip-btn"
+      [class.active]="filters().values.spell()"
+      [attr.aria-pressed]="filters().values.spell()"
+      (click)="filters().set('spell', !filters().values.spell())"
+    >
+      Spellcaster
+    </button>
+    @if (filters().active()) {
+      <button
+        type="button"
+        class="btn btn-sm btn-link display-clear-btn"
+        (click)="filters().reset()"
+      >
+        Reset
+      </button>
+    }
+  </div>
+</app-filter-panel>

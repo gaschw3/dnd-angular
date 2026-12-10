@@ -1,5 +1,5 @@
-import { slugify } from 'src/app/shared/helpers/slug';
 import { buildSearchText, extractEntryText, toPlainSearchText } from 'src/app/shared/helpers/format.utils';
+import { slugify } from 'src/app/shared/helpers/text';
 import { ChangeType, normalizeChangeType } from './change';
 import { Entry } from './entry';
 
@@ -17,39 +17,27 @@ export interface RawBackground {
   changeNote?: string;
 }
 
-export class Background {
-  name: string;
+export interface Background extends Omit<RawBackground, 'change'> {
   id: string;
-  source: string;
-  image?: string;
-  skill?: string;
-  tool?: string;
-  feat?: string;
-  info?: string;
   entries: Entry[];
   change?: ChangeType;
-  changeNote?: string;
   searchText: string;
+}
 
-  constructor(bgJson: RawBackground) {
-    this.name = bgJson.name;
-    this.id = slugify(bgJson.name);
-    this.source = bgJson.source;
-    this.image = bgJson.image;
-    this.skill = bgJson.skill;
-    this.tool = bgJson.tool;
-    this.feat = bgJson.feat;
-    this.info = bgJson.info;
-    this.entries = bgJson.entries ?? [];
-    this.change = normalizeChangeType(bgJson.change);
-    this.changeNote = bgJson.changeNote;
-    this.searchText = buildSearchText([
-      this.name,
-      this.source,
-      this.skill ?? '',
-      toPlainSearchText(this.tool ?? ''),
-      toPlainSearchText(this.feat ?? ''),
-      extractEntryText(this.entries)
-    ]);
-  }
+export function normalizeBackground(raw: RawBackground): Background {
+  const entries = raw.entries ?? [];
+  return {
+    ...raw,
+    id: slugify(raw.name),
+    entries,
+    change: normalizeChangeType(raw.change),
+    searchText: buildSearchText([
+      raw.name,
+      raw.source,
+      raw.skill ?? '',
+      toPlainSearchText(raw.tool ?? ''),
+      toPlainSearchText(raw.feat ?? ''),
+      extractEntryText(entries)
+    ])
+  };
 }

@@ -30,7 +30,7 @@
             @for (entry of a.entries; track entry.name || $index) {
               <section class="ancestry-section">
                 <h3 class="display-section-heading">{{ entry.name }}</h3>
-                <app-entry-renderer [entries]="entry.entries" parent=""></app-entry-renderer>
+                <app-entry-renderer [entries]="entry.entries" />
               </section>
             }
           </div>
@@ -39,7 +39,7 @@
             @for (trait of remainingTraits(); track trait.name || $index) {
               <section class="ancestry-section">
                 <h3 class="display-section-heading">{{ trait.name }}</h3>
-                <app-entry-renderer [entries]="trait.text" parent=""></app-entry-renderer>
+                <app-entry-renderer [entries]="trait.text" />
               </section>
             }
           </div>

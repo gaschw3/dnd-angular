@@ -12,8 +12,8 @@ import { RichTextPipe } from 'src/app/pipes/rich-text.pipe';
 })
 export class LevelTableComponent {
   readonly dndClass = input.required<DndClass>();
-  readonly selectedArchetypes = input<string[]>([]);
-  readonly talk = output<string>();
+  readonly selectedSubclasses = input<string[]>([]);
+  readonly featureJump = output<string>();
 
   private viewport = inject(ViewportScroller);
 
@@ -31,7 +31,7 @@ export class LevelTableComponent {
 
   readonly visibleSubclassCols = computed<SubclassTableColumn[]>(() => {
     const columns = this.dndClass().subclassTableColumns;
-    const selected = this.selectedArchetypes();
+    const selected = this.selectedSubclasses();
     if (!columns?.length || !selected.length) {
       return [];
     }
@@ -46,7 +46,7 @@ export class LevelTableComponent {
 
   jumpToFeature(id: string): void {
     this.viewport.scrollToAnchor(id);
-    this.talk.emit(id);
+    this.featureJump.emit(id);
   }
 }
 

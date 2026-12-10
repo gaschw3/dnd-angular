@@ -1,9 +1,9 @@
-import { slugify } from 'src/app/shared/helpers/slug';
 import { joinWithOr, toPlainSearchText } from 'src/app/shared/helpers/format.utils';
+import { slugify } from 'src/app/shared/helpers/text';
 import { ChangeType, normalizeChangeType } from './change';
 import { Entry } from './entry';
 
-// One class file from 2026/classes/...
+// one class file from 2026/classes/
 export interface RawClassFile {
   class: RawClass[];
   classFeature?: RawClassFeature[];
@@ -71,42 +71,21 @@ export interface SubclassTableColumn {
   rows: string[];
 }
 
-export class ClassFeature {
+export interface ClassFeature {
+  id: string; // unique on the page; used as the feature's anchor
+  name: string;
+  source: string;
   className: string;
   classSource: string;
-  entries: Entry[];
   level: number;
-  name: string;
-  id: string;
-  source: string;
-
-  subclassShortName: string;
+  entries: Entry[];
+  subclassShortName: string; // empty for class features
   subclassSource: string;
   header: number;
   cost: string;
   change?: ChangeType;
   changeNote?: string;
-  // used for the subclass only checkbox
-  grantsSubclassFeature: boolean;
-
-  constructor(feat: RawClassFeature) {
-    this.className = feat.className;
-    this.classSource = feat.classSource;
-    this.entries = feat.entries;
-    this.level = feat.level;
-    this.name = feat.name;
-    this.source = feat.source;
-
-    this.subclassShortName = feat.subclassShortName ? feat.subclassShortName : '';
-    this.subclassSource = feat.subclassSource ? feat.subclassSource : '';
-    const baseId = slugify(this.name);
-    this.id = this.subclassShortName ? `${slugify(this.subclassShortName)}-${baseId}` : baseId;
-    this.header = feat.header ? feat.header : 0;
-    this.cost = feat.cost ? feat.cost : '';
-    this.change = normalizeChangeType(feat.change);
-    this.changeNote = feat.changeNote;
-    this.grantsSubclassFeature = !this.subclassShortName && /\bsubclass( feature)?$/i.test(this.name);
-  }
+  grantsSubclassFeature: boolean; // a "Subclass Feature" placeholder; kept by the subclass-only switch
 }
 
 export type SubclassEdition = '2024' | '2014' | 'brew';
@@ -122,123 +101,43 @@ export interface Subclass {
   source: string;
 }
 
-export class ClassMulticlass {
+export interface Proficiencies {
+  armor: string;
+  weapons: string;
+  tools: string;
+  skills: string;
+}
+
+export interface ClassMulticlass {
   requirements: string;
   proficiencies: Proficiencies;
-
-  constructor(mc: NonNullable<RawClass['multiclassing']>) {
-    const reqArr = [];
-    if (mc.requirements) {
-      for (const [key, value] of Object.entries(mc.requirements)) {
-        reqArr.push(`${key.toUpperCase()} ${value}`);
-      }
-      this.requirements = reqArr.join(', ');
-    } else {
-      this.requirements =
-        'To qualify for a new class, you must have a score of at least 13 in the primary ability of the new class and your current classes.';
-    }
-    if (mc.proficienciesGained) {
-      this.proficiencies = new Proficiencies(mc.proficienciesGained, '');
-    } else {
-      //some multiclasses provide no extra proficiencies
-      this.proficiencies = new Proficiencies({}, '');
-    }
-  }
 }
 
-export class Proficiencies {
-  armor?: string;
-  skills?: string;
-  weapons?: string;
-  tools?: string;
-
-  constructor(prof: RawProficiencies, fallback: string) {
-    this.armor = prof.armor ? prof.armor.join(', ') : fallback;
-    const skills = prof.skills?.[0];
-    if (skills?.any) {
-      this.skills = `Choose any ${skills.any.count}`;
-    } else {
-      this.skills = skills?.choose
-        ? `Choose ${skills.choose.count} from ${skills.choose.from.join(', ')}`
-        : fallback;
-    }
-    this.weapons = prof.weapons ? prof.weapons.join(', ') : fallback;
-    this.tools = prof.tools ? prof.tools.join(', ') : fallback;
-  }
-}
-
-export class DndClass {
-  levelTable: string[][];
-  subclassTableColumns: SubclassTableColumn[];
+export interface DndClass {
+  id: string;
+  name: string;
+  source: string;
   fluff?: ClassFluff;
-  hd: string; // {face: 8, number: 1}
+  hd: string; // e.g. '1d8'
   hdNumber: number;
   hdFaces: number;
   hpAtFirstLevel: string;
   hpAtHigherLevels: string;
-  multiclassing: ClassMulticlass;
-  name: string;
-  id: string;
   primaryAbility: string;
-  saves: string; // ['wis', 'cha']
-  source: string;
+  saves: string; // e.g. 'WIS, CHA'
   spellcastingAbility?: string;
+  startingProficiencies: Proficiencies;
   startingEquipment: string[];
   startingEquipmentEntries: string[];
   startingGold: string;
-  startingProficiencies: Proficiencies;
+  multiclassing: ClassMulticlass;
   subclassTitle: string;
-
-  classFeature: ClassFeature[] = [];
+  levelTable: string[][]; // header row first, then levels 1-20
+  subclassTableColumns: SubclassTableColumn[];
+  classFeature: ClassFeature[];
   subclass: Subclass[]; // data order; drives the level table's subclass columns
   subclassesByName: Subclass[]; // for pickers
-  subclassFeature: ClassFeature[] = [];
-
-  constructor(classJson: RawClassFile) {
-    const currClass = classJson.class[0];
-    this.name = currClass.name;
-    this.id = slugify(currClass.name);
-    this.fluff = currClass.fluff?.[0];
-    this.hdNumber = currClass.hd?.number ?? 1;
-    this.hdFaces = currClass.hd?.faces ?? 8;
-    this.hd = `${this.hdNumber}d${this.hdFaces}`;
-    const maxHp = this.hdNumber * this.hdFaces;
-    const avgHp = this.hdNumber * (Math.floor(this.hdFaces / 2) + 1);
-    this.hpAtFirstLevel = `${maxHp} + CON`;
-    this.hpAtHigherLevels = `${this.hd} (or ${avgHp}) + CON`;
-    this.primaryAbility = formatPrimaryAbility(currClass.primaryAbility);
-
-    this.multiclassing = new ClassMulticlass(currClass.multiclassing || {});
-    this.saves = (currClass.proficiency || []).join(', ').toUpperCase(); // ['wis', 'cha']
-    this.source = currClass.source;
-    this.spellcastingAbility = currClass.spellcastingAbility;
-    this.startingEquipment = currClass.startingEquipment?.default || [];
-    this.startingEquipmentEntries = currClass.startingEquipment?.entries || [];
-    this.startingGold = currClass.startingEquipment?.goldAlternative || '';
-    this.startingProficiencies = new Proficiencies(currClass.startingProficiencies || {}, 'none');
-    this.subclassTitle = currClass.subclassTitle || 'Subclasses';
-
-    (classJson.classFeature || []).forEach(inFeat => this.classFeature.push(new ClassFeature(inFeat)));
-    this.subclass = classJson.subclass || [];
-    this.subclassesByName = [...this.subclass].sort((a, b) => a.name.localeCompare(b.name));
-    (classJson.subclassFeature || []).forEach(inFeat => this.subclassFeature.push(new ClassFeature(inFeat)));
-    deduplicateFeatureIds([...this.classFeature, ...this.subclassFeature]);
-
-    //create levelTable[][] from JSON.classTableGroups
-    //all classes start with the same 3 columns
-    this.levelTable = BASE_LEVEL_TABLE.map(row => [...row]);
-    for (const group of currClass.classTableGroups || []) {
-      this.levelTable[0] = this.levelTable[0].concat(group.colLabels ?? []);
-      (group.rows ?? []).forEach((row, j) => {
-        this.levelTable[j + 1] = this.levelTable[j + 1].concat(row.map(String));
-      });
-    }
-
-    this.subclassTableColumns = [
-      ...extractSubclassTableColumns(currClass.subclassTableGroups || []),
-      ...this.subclass.flatMap(sub => extractSubclassTableColumns(sub.subclassTableGroups, sub.shortName))
-    ];
-  }
+  subclassFeature: ClassFeature[];
 }
 
 const BASE_LEVEL_TABLE: readonly (readonly string[])[] = [
@@ -265,26 +164,131 @@ const BASE_LEVEL_TABLE: readonly (readonly string[])[] = [
   ['20', '+6', 'features']
 ];
 
-function deduplicateFeatureIds(features: ClassFeature[]): void {
+const DEFAULT_MULTICLASS_REQUIREMENTS =
+  'To qualify for a new class, you must have a score of at least 13 in the primary ability of the new class and your current classes.';
+
+export function normalizeClass(file: RawClassFile): DndClass {
+  const raw = file.class[0];
+  const hdNumber = raw.hd?.number ?? 1;
+  const hdFaces = raw.hd?.faces ?? 8;
+  const hd = `${hdNumber}d${hdFaces}`;
+  const avgHp = hdNumber * (Math.floor(hdFaces / 2) + 1);
+
+  const subclass = file.subclass ?? [];
+  const classFeatures = (file.classFeature ?? []).map(normalizeClassFeature);
+  const subclassFeatures = (file.subclassFeature ?? []).map(normalizeClassFeature);
+  const features = withUniqueIds([...classFeatures, ...subclassFeatures]);
+
+  return {
+    id: slugify(raw.name),
+    name: raw.name,
+    source: raw.source,
+    fluff: raw.fluff?.[0],
+    hd,
+    hdNumber,
+    hdFaces,
+    hpAtFirstLevel: `${hdNumber * hdFaces} + CON`,
+    hpAtHigherLevels: `${hd} (or ${avgHp}) + CON`,
+    primaryAbility: formatPrimaryAbility(raw.primaryAbility),
+    saves: (raw.proficiency ?? []).join(', ').toUpperCase(),
+    spellcastingAbility: raw.spellcastingAbility,
+    startingProficiencies: formatProficiencies(raw.startingProficiencies ?? {}, 'none'),
+    startingEquipment: raw.startingEquipment?.default ?? [],
+    startingEquipmentEntries: raw.startingEquipment?.entries ?? [],
+    startingGold: raw.startingEquipment?.goldAlternative ?? '',
+    multiclassing: formatMulticlassing(raw.multiclassing ?? {}),
+    subclassTitle: raw.subclassTitle || 'Subclasses',
+    levelTable: buildLevelTable(raw.classTableGroups ?? []),
+    subclassTableColumns: [
+      ...extractSubclassTableColumns(raw.subclassTableGroups ?? []),
+      ...subclass.flatMap(sub => extractSubclassTableColumns(sub.subclassTableGroups, sub.shortName))
+    ],
+    classFeature: features.slice(0, classFeatures.length),
+    subclass,
+    subclassesByName: [...subclass].sort((a, b) => a.name.localeCompare(b.name)),
+    subclassFeature: features.slice(classFeatures.length)
+  };
+}
+
+export function normalizeClassFeature(raw: RawClassFeature): ClassFeature {
+  const subclassShortName = raw.subclassShortName ?? '';
+  const baseId = slugify(raw.name);
+  return {
+    id: subclassShortName ? `${slugify(subclassShortName)}-${baseId}` : baseId,
+    name: raw.name,
+    source: raw.source,
+    className: raw.className,
+    classSource: raw.classSource,
+    level: raw.level,
+    entries: raw.entries,
+    subclassShortName,
+    subclassSource: raw.subclassSource ?? '',
+    header: raw.header ?? 0,
+    cost: raw.cost ?? '',
+    change: normalizeChangeType(raw.change),
+    changeNote: raw.changeNote,
+    grantsSubclassFeature: !subclassShortName && /\bsubclass( feature)?$/i.test(raw.name)
+  };
+}
+
+function formatProficiencies(raw: RawProficiencies, fallback: string): Proficiencies {
+  const skills = raw.skills?.[0];
+  let skillText = fallback;
+  if (skills?.any) {
+    skillText = `Choose any ${skills.any.count}`;
+  } else if (skills?.choose) {
+    skillText = `Choose ${skills.choose.count} from ${skills.choose.from.join(', ')}`;
+  }
+  return {
+    armor: raw.armor?.join(', ') ?? fallback,
+    weapons: raw.weapons?.join(', ') ?? fallback,
+    tools: raw.tools?.join(', ') ?? fallback,
+    skills: skillText
+  };
+}
+
+// some classes grant no extra proficiencies when multiclassing into them
+function formatMulticlassing(raw: NonNullable<RawClass['multiclassing']>): ClassMulticlass {
+  return {
+    requirements: raw.requirements
+      ? Object.entries(raw.requirements)
+          .map(([ability, score]) => `${ability.toUpperCase()} ${score}`)
+          .join(', ')
+      : DEFAULT_MULTICLASS_REQUIREMENTS,
+    proficiencies: formatProficiencies(raw.proficienciesGained ?? {}, '')
+  };
+}
+
+// every class starts with the level, proficiency and features columns, then adds its own
+function buildLevelTable(groups: ClassTableGroup[]): string[][] {
+  const table = BASE_LEVEL_TABLE.map(row => [...row]);
+  for (const group of groups) {
+    table[0].push(...(group.colLabels ?? []));
+    (group.rows ?? []).forEach((row, index) => table[index + 1].push(...row.map(String)));
+  }
+  return table;
+}
+
+// repeated features (e.g. Ability Score Improvement) get -lv<level> so DOM anchors stay unique
+function withUniqueIds(features: ClassFeature[]): ClassFeature[] {
   const counts = new Map<string, number>();
-  for (const feat of features) {
-    counts.set(feat.id, (counts.get(feat.id) ?? 0) + 1);
+  for (const feature of features) {
+    counts.set(feature.id, (counts.get(feature.id) ?? 0) + 1);
   }
 
-  // Append -lv<level> to repeated features (e.g. Ability Score Improvement) so DOM anchors stay unique
   const seen = new Set<string>();
-  for (const feat of features) {
-    let candidate = (counts.get(feat.id) ?? 0) > 1 ? `${feat.id}-lv${feat.level}` : feat.id;
-    if (seen.has(candidate)) {
+  return features.map(feature => {
+    let id = (counts.get(feature.id) ?? 0) > 1 ? `${feature.id}-lv${feature.level}` : feature.id;
+    if (seen.has(id)) {
       let suffix = 2;
-      while (seen.has(`${candidate}-${suffix}`)) {
+      while (seen.has(`${id}-${suffix}`)) {
         suffix++;
       }
-      candidate = `${candidate}-${suffix}`;
+      id = `${id}-${suffix}`;
     }
-    feat.id = candidate;
-    seen.add(candidate);
-  }
+    seen.add(id);
+    return { ...feature, id };
+  });
 }
 
 function extractSubclassTableColumns(groups: ClassTableGroup[] | undefined, subclassShortName?: string): SubclassTableColumn[] {
@@ -305,7 +309,7 @@ function extractSubclassTableColumns(groups: ClassTableGroup[] | undefined, subc
       let subclassKey = subclassShortName || '';
       let rawLabel = String(rawHeader ?? '');
 
-      // Support class-level legacy format ("PsiWarrior|Psi Die Size")
+      // class-level legacy format: "PsiWarrior|Psi Die Size"
       if (!subclassKey && rawLabel.includes('|') && !rawLabel.includes('{@')) {
         const [prefix, rest] = rawLabel.split('|');
         subclassKey = prefix.trim();

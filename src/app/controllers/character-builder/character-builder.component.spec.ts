@@ -4,18 +4,18 @@ import { of } from 'rxjs';
 
 import { CharacterBuilderComponent } from './character-builder.component';
 import { DndDataService } from 'src/app/shared/services/dnd-data.service';
-import { Background } from 'src/app/models/background';
-import { Feat } from 'src/app/models/feat';
+import { Background, normalizeBackground } from 'src/app/models/background';
+import { Feat, normalizeFeat } from 'src/app/models/feat';
 
 const mockFeats: Feat[] = [
-  new Feat({ name: 'Magic Initiate', source: "PHB'24", category: 'O', entries: ['Learn cantrips.'] }),
-  new Feat({ name: 'Savage Attacker', source: "PHB'24", category: 'O', entries: ['Reroll damage.'] }),
-  new Feat({ name: 'Alert', source: "PHB'24", category: 'O', entries: ['Initiative bonus.'] }),
-  new Feat({ name: 'War Caster', source: "PHB'24", category: 'G', entries: ['General feat.'] })
+  normalizeFeat({ name: 'Magic Initiate', source: "PHB'24", category: 'O', entries: ['Learn cantrips.'] }),
+  normalizeFeat({ name: 'Savage Attacker', source: "PHB'24", category: 'O', entries: ['Reroll damage.'] }),
+  normalizeFeat({ name: 'Alert', source: "PHB'24", category: 'O', entries: ['Initiative bonus.'] }),
+  normalizeFeat({ name: 'War Caster', source: "PHB'24", category: 'G', entries: ['General feat.'] })
 ];
 
 const mockBackgrounds: Background[] = [
-  new Background({
+  normalizeBackground({
     name: 'Acolyte',
     source: "PHB'24",
     skill: 'Insight, Religion',
@@ -31,7 +31,7 @@ const mockBackgrounds: Background[] = [
       }
     ]
   }),
-  new Background({
+  normalizeBackground({
     name: 'Soldier',
     source: "PHB'24",
     skill: 'Athletics, Intimidation',

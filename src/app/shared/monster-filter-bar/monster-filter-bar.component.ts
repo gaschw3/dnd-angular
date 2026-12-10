@@ -3,12 +3,13 @@ import { Component, computed, input } from '@angular/core';
 import { Monster } from 'src/app/models/monster';
 import { titleCase } from 'src/app/shared/helpers/format.utils';
 import { CR_MAX_INDEX, CR_STEPS, MonsterFilters } from './monster-filters';
+import { FilterPanelComponent } from 'src/app/shared/filter-panel/filter-panel.component';
 import { MultiSelectDropdownComponent } from 'src/app/shared/multi-select-dropdown/multi-select-dropdown.component';
 
 // CR slider, type dropdown and flag chips for the bestiary and encounter builder
 @Component({
   selector: 'app-monster-filter-bar',
-  imports: [MultiSelectDropdownComponent],
+  imports: [FilterPanelComponent, MultiSelectDropdownComponent],
   templateUrl: './monster-filter-bar.component.html',
   styleUrls: ['./monster-filter-bar.component.scss']
 })

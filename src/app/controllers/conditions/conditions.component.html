@@ -1,57 +1,55 @@
 <h1>D&D 5e Conditions</h1>
 
-<div class="card mb-3">
-  <div class="card-body py-2 px-3 display-filter-stack">
-    <div class="display-filter-row">
-      <div class="display-filter-group">
-        <span class="display-filter-label">Type</span>
-        <div class="display-chip-row">
-          <button
-            type="button"
-            class="display-chip-btn"
-            [class.active]="filters.values.type() === 'all'"
-            [attr.aria-pressed]="filters.values.type() === 'all'"
-            (click)="filters.set('type', 'all')"
-          >
-            All
-          </button>
-          @for (opt of typeOptions; track opt.key) {
-            <button
-              type="button"
-              class="display-chip-btn"
-              [class.active]="filters.values.type() === opt.key"
-              [attr.aria-pressed]="filters.values.type() === opt.key"
-              (click)="filters.set('type', opt.key)"
-            >
-              {{ opt.label }}
-            </button>
-          }
-        </div>
-      </div>
-
-      <div class="display-filter-group">
+<app-filter-panel [active]="filters.active()">
+  <div class="display-filter-row">
+    <div class="display-filter-group">
+      <span class="display-filter-label">Type</span>
+      <div class="display-chip-row">
         <button
           type="button"
           class="display-chip-btn"
-          [class.active]="filters.values.modified()"
-          [attr.aria-pressed]="filters.values.modified()"
-          (click)="filters.set('modified', !filters.values.modified())"
+          [class.active]="filters.values.type() === 'all'"
+          [attr.aria-pressed]="filters.values.type() === 'all'"
+          (click)="filters.set('type', 'all')"
         >
-          Modified
+          All
         </button>
-        @if (filters.active()) {
+        @for (opt of typeOptions; track opt.key) {
           <button
             type="button"
-            class="btn btn-sm btn-link display-clear-btn"
-            (click)="filters.reset()"
+            class="display-chip-btn"
+            [class.active]="filters.values.type() === opt.key"
+            [attr.aria-pressed]="filters.values.type() === opt.key"
+            (click)="filters.set('type', opt.key)"
           >
-            Reset
+            {{ opt.label }}
           </button>
         }
       </div>
     </div>
+
+    <div class="display-filter-group">
+      <button
+        type="button"
+        class="display-chip-btn"
+        [class.active]="filters.values.modified()"
+        [attr.aria-pressed]="filters.values.modified()"
+        (click)="filters.set('modified', !filters.values.modified())"
+      >
+        Modified
+      </button>
+      @if (filters.active()) {
+        <button
+          type="button"
+          class="btn btn-sm btn-link display-clear-btn"
+          (click)="filters.reset()"
+        >
+          Reset
+        </button>
+      }
+    </div>
   </div>
-</div>
+</app-filter-panel>
 
 <div class="row g-3 align-items-start">
   @if (conditions.all().length) {
@@ -89,7 +87,7 @@
 
   <div id="condition-detail-pane" class="col-xl-6 display-detail-pane">
     @if (conditions.selected(); as condition) {
-      <app-condition [condition]="condition"></app-condition>
+      <app-condition [condition]="condition" />
     } @else {
       <div class="display-empty-state">
         <div class="display-empty-title">Select a Condition</div>

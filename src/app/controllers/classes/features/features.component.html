@@ -4,11 +4,8 @@
       @for (feature of features(); track feature.id) {
         <section
           class="feature"
-          [ngClass]="{
-            archetype: feature.subclassShortName && feature.level === 1,
-            subclass: (feature.subclassShortName && feature.header) || feature.header === 1,
-            subsubclass: feature.header === 3
-          }"
+          [class.subclass]="(feature.subclassShortName && feature.header) || feature.header === 1"
+          [class.subsubclass]="feature.header === 3"
           [id]="feature.id"
         >
           <h3 [class.color-primary]="!feature.subclassShortName" [class.color-secondary]="!!feature.subclassShortName">
@@ -25,7 +22,7 @@
             <p class="small fst-italic mb-2 opacity-75" [innerHtml]="feature.changeNote | richText"></p>
           }
           <div class="feature-text">
-            <app-entry-renderer [entries]="feature.entries" parent=""></app-entry-renderer>
+            <app-entry-renderer [entries]="feature.entries" />
           </div>
         </section>
       }

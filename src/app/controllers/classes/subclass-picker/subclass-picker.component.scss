@@ -1,32 +1,32 @@
-.archetypes-inline {
+.subclass-picker-inline {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 0.45rem 0.65rem;
 }
 
-.archetypes-inline-label,
-.archetypes-title {
+.subclass-picker-inline-label,
+.subclass-picker-title {
   color: var(--theme-secondary, var(--theme-primary));
   font-weight: 600;
 }
 
-.archetypes-title {
+.subclass-picker-title {
   font-size: 1.25rem;
 }
 
-.archetypes-inline-label {
+.subclass-picker-inline-label {
   white-space: nowrap;
 }
 
-.archetypes-controls {
+.subclass-picker-controls {
   display: inline-flex;
   align-items: center;
   gap: 0.2rem;
   flex-shrink: 0;
 }
 
-.archetypes-ctrl-btn {
+.subclass-picker-ctrl-btn {
   padding: 0 0.25rem;
   color: var(--theme-link-color);
   text-decoration: none;
@@ -42,34 +42,34 @@
   }
 }
 
-.archetypes-sep {
+.subclass-picker-sep {
   opacity: 0.45;
 }
 
-.archetypes-chips {
+.subclass-picker-chips {
   display: flex;
   flex-wrap: wrap;
   gap: 0.35rem;
 }
 
 // source book after the subclass name, e.g. "XGE" or "PHB'24"
-.archetype-source {
+.subclass-source {
   font-size: 0.7em;
   font-weight: 600;
   letter-spacing: 0.03em;
 }
 
 // border tint: 2024 rules use blue vs 2014 stuff is yellow
-.display-chip-btn.archetype-new {
+.display-chip-btn.subclass-new {
   --edition-color: #38bdf8;
 }
 
-.display-chip-btn.archetype-old {
+.display-chip-btn.subclass-old {
   --edition-color: #e5a93c;
 }
 
-.display-chip-btn.archetype-new,
-.display-chip-btn.archetype-old {
+.display-chip-btn.subclass-new,
+.display-chip-btn.subclass-old {
   border-color: color-mix(in srgb, var(--edition-color) 65%, transparent);
 
   &:hover,
@@ -79,13 +79,13 @@
   }
 }
 
-.archetypes-subclass-only-row {
+.subclass-picker-subclass-only-row {
   margin: 0.6rem 0 0.1rem;
   padding-top: 0.5rem;
   border-top: 1px solid var(--theme-input-border, rgba(127, 127, 127, 0.3));
 }
 
-.archetypes-subclass-only {
+.subclass-picker-subclass-only {
   margin: 0;
   font-size: 0.9rem;
 

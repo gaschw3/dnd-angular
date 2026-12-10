@@ -6,7 +6,7 @@
         <div class="alert alert-dark" role="alert">
           @if (block.name) {
             <strong>{{ block.name }} - </strong>
-          }<app-entry-renderer [entries]="block.entries"></app-entry-renderer>
+          }<app-entry-renderer [entries]="block.entries" />
         </div>
       </div>
     }
@@ -24,7 +24,7 @@
                   <li class="entry-title">
                     @if (li.name) {
                       <strong>{{ formatEntryName(li.name) }} </strong>
-                    }<app-entry-renderer [entries]="li.entries" parent="entries"></app-entry-renderer>
+                    }<app-entry-renderer [entries]="li.entries" parent="entries" />
                   </li>
                 } @else {
                   <li [innerHtml]="getListItemHtml(li) | richText"></li>
@@ -32,12 +32,12 @@
               }
               @case ('entries') {
                 <li>
-                  <strong>{{ li.name }}. </strong><app-entry-renderer [entries]="li.entries" parent="entries"></app-entry-renderer>
+                  <strong>{{ li.name }}. </strong><app-entry-renderer [entries]="li.entries" parent="entries" />
                 </li>
               }
               @default {
                 <!-- e.g. a nested list: keep it inside an <li> but without a bullet of its own -->
-                <li class="list-unstyled"><app-entry-renderer [entries]="[item]"></app-entry-renderer></li>
+                <li class="list-unstyled"><app-entry-renderer [entries]="[item]" /></li>
               }
             }
           }
@@ -72,10 +72,10 @@
     @case ('column') {
       <div class="row">
         <div class="col-sm-6">
-          <app-entry-renderer [entries]="block.column"></app-entry-renderer>
+          <app-entry-renderer [entries]="block.column" />
         </div>
         <div class="col-sm-6">
-          <app-entry-renderer [entries]="block.column2"></app-entry-renderer>
+          <app-entry-renderer [entries]="block.column2" />
         </div>
       </div>
     }
@@ -84,7 +84,7 @@
         <div class="pb-0 mb-2 entry-title">
           @if (block.name) {
             <strong>{{ formatEntryName(block.name) }} </strong>
-          }<app-entry-renderer [entries]="block.entries" parent="entries"></app-entry-renderer>
+          }<app-entry-renderer [entries]="block.entries" parent="entries" />
         </div>
       </div>
     }
@@ -93,7 +93,7 @@
         <div class="pb-0 mb-2 entry-title">
           @if (block.name) {
             <strong>{{ formatEntryName(block.name) }} </strong>
-          }<app-entry-renderer [entries]="block.entries" parent="entries"></app-entry-renderer>
+          }<app-entry-renderer [entries]="block.entries" parent="entries" />
         </div>
       } @else {
         <p [innerHtml]="getListItemHtml(block) | richText"></p>
@@ -102,7 +102,7 @@
     @case ('undef') {
       <!-- an entry type this renderer doesn't know: still show whatever text it holds -->
       @if (block.entries?.length) {
-        <app-entry-renderer [entries]="block.entries" [parent]="parent()"></app-entry-renderer>
+        <app-entry-renderer [entries]="block.entries" [parent]="parent()" />
       }
     }
     @default {

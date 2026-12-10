@@ -7,6 +7,7 @@ import { ChangeBadgeComponent } from 'src/app/shared/change-badge/change-badge.c
 import { matchesPhrase, sourceColorClass, titlecaseExcept } from 'src/app/shared/helpers/format.utils';
 import { createListDetail } from 'src/app/shared/list-page/list-detail';
 import { createQueryFilters, flagParam, listParam, textParam } from 'src/app/shared/list-page/query-filters';
+import { FilterPanelComponent } from 'src/app/shared/filter-panel/filter-panel.component';
 import { SearchBarComponent } from 'src/app/shared/search-bar/search-bar.component';
 import { DndDataService } from 'src/app/shared/services/dnd-data.service';
 import {
@@ -45,7 +46,7 @@ const parseAsi = (part: string) => {
 };
 
 @Component({
-  imports: [ReferenceTableComponent, ReferenceTableCellDirective, ChangeBadgeComponent, SearchBarComponent, FeatComponent],
+  imports: [FilterPanelComponent, ReferenceTableComponent, ReferenceTableCellDirective, ChangeBadgeComponent, SearchBarComponent, FeatComponent],
   selector: 'app-feats',
   templateUrl: './feats.component.html',
   styleUrls: ['./feats.component.scss']
@@ -91,7 +92,7 @@ export class FeatsComponent {
     return this.feats.all().filter(
       feat =>
         (this.isEpicBoons || categories.length === 0 || categories.includes(feat.category)) &&
-        (abilities.length === 0 || feat.asiAbilities.some(ability => abilities.includes(ability))) &&
+        (abilities.length === 0 || feat.asiAbilities.some(ability => ability === 'any' || abilities.includes(ability))) &&
         (!onlyModified || feat.change) &&
         (!nameTerm || feat.name.toLowerCase().includes(nameTerm)) &&
         matchesPhrase(feat.searchText, fullText)

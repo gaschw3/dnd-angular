@@ -5,7 +5,7 @@ import { catchError, of, switchMap } from 'rxjs';
 import { IconComponent } from 'src/app/shared/icon/icon.component';
 import { faWandSparkles } from '@fortawesome/free-solid-svg-icons';
 
-import { ArchetypesComponent } from './archetypes/archetypes.component';
+import { SubclassPickerComponent } from './subclass-picker/subclass-picker.component';
 import { ClassComponent } from './class/class.component';
 import { LevelTableComponent } from './level-table/level-table.component';
 import { DetailHeaderComponent } from 'src/app/shared/detail-header/detail-header.component';
@@ -20,7 +20,7 @@ import { ClassSummary, DndDataService } from 'src/app/shared/services/dnd-data.s
 import { ReferenceTableColumn, ReferenceTableComponent } from 'src/app/shared/reference-table/reference-table.component';
 
 @Component({
-  imports: [RouterModule, IconComponent, ReferenceTableComponent, DetailHeaderComponent, EntryRendererComponent, ArchetypesComponent, LevelTableComponent, ClassComponent],
+  imports: [RouterModule, IconComponent, ReferenceTableComponent, DetailHeaderComponent, EntryRendererComponent, SubclassPickerComponent, LevelTableComponent, ClassComponent],
   selector: 'app-classes',
   templateUrl: './classes.component.html',
   styleUrls: ['./classes.component.scss']
@@ -73,13 +73,13 @@ export class ClassesComponent {
   private readonly query = createQueryFilters({ subclass: listParam(), subclassOnly: flagParam() });
 
   // only subclasses that belong to the selected class
-  readonly selectedArchetypes = computed(() => {
+  readonly selectedSubclasses = computed(() => {
     const valid = new Set(this.selectedClass()?.subclass.map(subclass => subclass.shortName));
     return this.query.values.subclass().filter(shortName => valid.has(shortName));
   });
 
   // hides class features that aren't subclass placeholders; only means something with a subclass picked
-  readonly subclassOnly = computed(() => this.query.values.subclassOnly() && this.selectedArchetypes().length > 0);
+  readonly subclassOnly = computed(() => this.query.values.subclassOnly() && this.selectedSubclasses().length > 0);
 
   readonly columns: ReferenceTableColumn<ClassSummary>[] = [
     {
@@ -122,7 +122,7 @@ export class ClassesComponent {
     this.classes.select(clicked, undefined, { queryParams: { subclass: null, subclassOnly: null }, queryParamsHandling: 'merge' });
   }
 
-  onArchetypesChange(next: string[]): void {
+  onSubclassesChange(next: string[]): void {
     this.query.set('subclass', next);
   }
 

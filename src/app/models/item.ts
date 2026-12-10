@@ -1,5 +1,5 @@
-import { slugify } from 'src/app/shared/helpers/slug';
-import { buildSearchText, capitalize, extractEntryText } from 'src/app/shared/helpers/format.utils';
+import { slugify } from 'src/app/shared/helpers/text';
+import { buildSearchText, capitalize, extractEntryText, titleCase } from 'src/app/shared/helpers/format.utils';
 import { ChangeType, normalizeChangeType } from './change';
 import { Entry } from './entry';
 
@@ -42,12 +42,14 @@ export interface Item extends Omit<RawItem, 'change'> {
   rarity: string;
   change?: ChangeType;
 
-  // Normalized display fields populated by normalizeItem()
+  // display fields filled in by normalizeItem()
   plainName: string;
   hasHtmlName: boolean;
   category: ItemCategory;
   typeLabel: string;
-  subtitleText: string;
+  rarityLabel: string; // empty for mundane items
+  raritySlug: string; // empty for mundane items; drives the rarity colour classes
+  attunementLabel: string; // empty when attunement isn't needed
   damageText: string;
   valueAmount: number;
   valueUnit: 'op' | 'gp' | 'sp' | 'cp' | '';
@@ -81,11 +83,11 @@ const ITEM_PROPS: Record<string, string> = {
 export function normalizeItem(raw: RawItem): Item {
   const plainName = String(raw.name || '').replace(/<[^>]+>/g, '').trim();
   const rarity = String(raw.rarity || 'none').toLowerCase().trim() || 'none';
+  const isMundane = rarity === 'none';
   const typeLabel = formatItemType(raw);
-  const rarityLabel = formatItemRarity(rarity, raw.reqAttune);
   const { valueAmount, valueUnit, valueFormatted } = formatItemValue(raw.value);
 
-  const subtitleText = [typeLabel, rarityLabel].filter(Boolean).join(', ');
+  const subtitleText = [typeLabel, formatItemRarity(rarity, raw.reqAttune)].filter(Boolean).join(', ');
   const damageText = formatItemDamage(raw);
 
   return {
@@ -98,7 +100,9 @@ export function normalizeItem(raw: RawItem): Item {
     rarity,
     category: classifyItemCategory(raw.type, rarity),
     typeLabel,
-    subtitleText,
+    rarityLabel: isMundane ? '' : titleCase(rarity),
+    raritySlug: isMundane ? '' : raritySlug(rarity),
+    attunementLabel: formatAttunement(raw.reqAttune),
     damageText,
     valueAmount,
     valueUnit,
@@ -189,6 +193,13 @@ function formatItemRarity(rarity: string, reqAttune: RawItem['reqAttune']): stri
     }
   }
   return text.trim();
+}
+
+function formatAttunement(reqAttune: RawItem['reqAttune']): string {
+  if (!reqAttune) {
+    return '';
+  }
+  return reqAttune === true || reqAttune === 'true' ? 'Required' : capitalize(String(reqAttune));
 }
 
 function formatItemDamage(item: RawItem): string {

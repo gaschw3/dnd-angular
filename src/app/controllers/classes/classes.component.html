@@ -12,7 +12,7 @@
         [paging]="false"
         itemLabel="classes"
         (rowClick)="selectClass($event)"
-      ></app-reference-table>
+      />
     </div>
   }
 
@@ -34,7 +34,7 @@
             }
 
             @if (cls.fluff?.entries?.length) {
-              <app-entry-renderer detail-description [entries]="cls.fluff.entries" parent=""></app-entry-renderer>
+              <app-entry-renderer detail-description [entries]="cls.fluff.entries" />
             }
 
             <span detail-meta class="display-meta-pill">
@@ -61,21 +61,21 @@
             }
           </app-detail-header>
 
-          <app-archetypes
-            [archetypes]="cls.subclassesByName"
-            [selectedArchetypes]="selectedArchetypes()"
+          <app-subclass-picker
+            [subclasses]="cls.subclassesByName"
+            [selectedSubclasses]="selectedSubclasses()"
             [subclassTitle]="cls.subclassTitle"
             [inline]="true"
             [subclassOnly]="subclassOnly()"
-            (selectionChange)="onArchetypesChange($event)"
+            (selectionChange)="onSubclassesChange($event)"
             (subclassOnlyChange)="onSubclassOnlyChange($event)"
-          ></app-archetypes>
+          />
 
           <app-level-table
             [dndClass]="cls"
-            [selectedArchetypes]="selectedArchetypes()"
-            (talk)="shake($event)"
-          ></app-level-table>
+            [selectedSubclasses]="selectedSubclasses()"
+            (featureJump)="shake($event)"
+          />
         </div>
       </div>
     } @else if (!classes.selected()) {
@@ -91,10 +91,10 @@
   <app-class
     [class.class-loading]="classLoading()"
     [dndClass]="cls"
-    [selectedArchetypes]="selectedArchetypes()"
+    [selectedSubclasses]="selectedSubclasses()"
     [subclassOnly]="subclassOnly()"
-    (selectedArchetypesChange)="onArchetypesChange($event)"
+    (selectedSubclassesChange)="onSubclassesChange($event)"
     (subclassOnlyChange)="onSubclassOnlyChange($event)"
-    (talk)="shake($event)"
-  ></app-class>
+    (featureJump)="shake($event)"
+  />
 }

@@ -4,7 +4,7 @@ import { ComponentRef } from '@angular/core';
 import { provideRouter } from '@angular/router';
 
 import { ClassComponent } from './class.component';
-import { DndClass, RawClassFile } from 'src/app/models/dnd-class';
+import { RawClassFile, normalizeClass } from 'src/app/models/dnd-class';
 
 const feature = (name: string, level: number, subclassShortName?: string) => ({
   name,
@@ -14,7 +14,7 @@ const feature = (name: string, level: number, subclassShortName?: string) => ({
   entries: [`${name} text`]
 });
 
-const FIGHTER = new DndClass({
+const FIGHTER = normalizeClass({
   class: [{ name: 'Fighter', source: "PHB'24", hd: { number: 1, faces: 10 } }],
   subclass: [
     { name: 'Champion', shortName: 'Champion', source: "PHB'24" },
@@ -46,7 +46,7 @@ describe('ClassComponent', () => {
     component = fixture.componentInstance;
     ref = fixture.componentRef;
     ref.setInput('dndClass', FIGHTER);
-    ref.setInput('selectedArchetypes', ['Champion']);
+    ref.setInput('selectedSubclasses', ['Champion']);
   });
 
   const names = () => component.filteredFeatures().map(f => f.name);

@@ -4,24 +4,24 @@ import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { IconComponent } from 'src/app/shared/icon/icon.component';
 import { faChevronDown } from '@fortawesome/free-solid-svg-icons';
 
-import { ArchetypesComponent } from 'src/app/controllers/classes/archetypes/archetypes.component';
+import { SubclassPickerComponent } from 'src/app/controllers/classes/subclass-picker/subclass-picker.component';
 import { FeaturesComponent } from 'src/app/controllers/classes/features/features.component';
 import { ClassFeature, DndClass } from 'src/app/models/dnd-class';
 import { RichTextPipe } from 'src/app/pipes/rich-text.pipe';
 
 @Component({
-  imports: [RouterModule, IconComponent, ArchetypesComponent, FeaturesComponent, RichTextPipe],
+  imports: [RouterModule, IconComponent, SubclassPickerComponent, FeaturesComponent, RichTextPipe],
   selector: 'app-class',
   templateUrl: './class.component.html',
   styleUrls: ['./class.component.scss']
 })
 export class ClassComponent {
   readonly dndClass = input.required<DndClass>();
-  readonly selectedArchetypes = input<string[]>([]);
-  readonly selectedArchetypesChange = output<string[]>();
+  readonly selectedSubclasses = input<string[]>([]);
+  readonly selectedSubclassesChange = output<string[]>();
   readonly subclassOnly = input(false);
   readonly subclassOnlyChange = output<boolean>();
-  readonly talk = output<string>();
+  readonly featureJump = output<string>();
   readonly overviewExpanded = signal(true);
   readonly faChevronDown = faChevronDown;
 
@@ -36,7 +36,7 @@ export class ClassComponent {
 
   readonly filteredFeatures = computed<ClassFeature[]>(() => {
     const cls = this.dndClass();
-    const selected = this.selectedArchetypes();
+    const selected = this.selectedSubclasses();
     const subFeatures = selected.length
       ? cls.subclassFeature.filter(f => selected.includes(f.subclassShortName))
       : [];
@@ -61,8 +61,8 @@ export class ClassComponent {
     this.overviewExpanded.update(expanded => !expanded);
   }
 
-  onArchetypesChange(next: string[]): void {
-    this.selectedArchetypesChange.emit(next);
+  onSubclassesChange(next: string[]): void {
+    this.selectedSubclassesChange.emit(next);
   }
 
   jumpToFeature(id: string): void {
@@ -70,7 +70,7 @@ export class ClassComponent {
       return;
     }
     this.viewport.scrollToAnchor(id);
-    this.talk.emit(id);
+    this.featureJump.emit(id);
   }
 
   onMobileJump(event: Event): void {

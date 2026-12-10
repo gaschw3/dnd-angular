@@ -96,7 +96,7 @@
             @for (trait of m.trait; track trait.name + '-' + $index) {
               <div class="monster-entry mb-2">
                 <strong [innerHtml]="trait.name | richText"></strong>
-                <app-entry-renderer [entries]="trait.entries" parent=""></app-entry-renderer>
+                <app-entry-renderer [entries]="trait.entries" />
               </div>
             }
           </section>
@@ -152,7 +152,7 @@
             @for (action of m.action; track action.name + '-' + $index) {
               <div class="monster-entry mb-2">
                 <strong [innerHtml]="action.name | richText"></strong>
-                <app-entry-renderer [entries]="action.entries" parent=""></app-entry-renderer>
+                <app-entry-renderer [entries]="action.entries" />
               </div>
             }
           </section>
@@ -164,7 +164,7 @@
             @for (action of m.bonus; track action.name + '-' + $index) {
               <div class="monster-entry mb-2">
                 <strong [innerHtml]="action.name | richText"></strong>
-                <app-entry-renderer [entries]="action.entries" parent=""></app-entry-renderer>
+                <app-entry-renderer [entries]="action.entries" />
               </div>
             }
           </section>
@@ -176,7 +176,7 @@
             @for (action of m.reaction; track action.name + '-' + $index) {
               <div class="monster-entry mb-2">
                 <strong [innerHtml]="action.name | richText"></strong>
-                <app-entry-renderer [entries]="action.entries" parent=""></app-entry-renderer>
+                <app-entry-renderer [entries]="action.entries" />
               </div>
             }
           </section>
@@ -188,7 +188,7 @@
             @for (action of m.legendary; track action.name + '-' + $index) {
               <div class="monster-entry mb-2">
                 <strong [innerHtml]="action.name | richText"></strong>
-                <app-entry-renderer [entries]="action.entries" parent=""></app-entry-renderer>
+                <app-entry-renderer [entries]="action.entries" />
               </div>
             }
           </section>

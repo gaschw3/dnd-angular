@@ -1,0 +1,22 @@
+<div class="card mb-3">
+  <button
+    type="button"
+    class="filter-panel-toggle d-lg-none"
+    [attr.aria-expanded]="open()"
+    [attr.aria-controls]="bodyId"
+    (click)="toggle()"
+  >
+    <span class="filter-panel-title">
+      <fa-icon [icon]="faSliders" />
+      <span>Filters</span>
+      @if (active()) {
+        <span class="badge text-bg-success">On</span>
+      }
+    </span>
+    <fa-icon class="filter-panel-chevron" [class.collapsed]="!open()" [icon]="faChevronDown" />
+  </button>
+  <!-- d-none folds it below lg; d-lg-flex keeps it open from lg up -->
+  <div [id]="bodyId" class="card-body py-2 px-3 d-lg-flex" [class]="bodyClass()" [class.d-none]="!open()">
+    <ng-content />
+  </div>
+</div>

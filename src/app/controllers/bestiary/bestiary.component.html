@@ -53,7 +53,7 @@
 
   <div id="monster-detail-pane" class="col-xl-6 display-detail-pane">
     @if (monsters.selected(); as monster) {
-      <app-monster [monster]="monster"></app-monster>
+      <app-monster [monster]="monster" />
     } @else {
       <div class="display-empty-state">
         <div class="display-empty-title">Select a Monster</div>

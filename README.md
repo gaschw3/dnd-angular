@@ -2,7 +2,8 @@
 More or less a test/personal site that I use to play/run D&D 5e except this time made with Angular and a view towards using components and JSON as if things were coming from an API instead of just local files. It is mostly up to date with current play material but small changes/additions/subtractions have been made throughout based mostly on my whims.
 
 ## To-Do
-* Update to 2024 version of data (mostly done now)
+* Move the remaining data onto convert scripts: the `src/assets/data` year folders show what's done (`2026/` is converted; `2024/` spells, items and ancestries and the `2023/` bestiary aren't yet)
+* Fill in prices for magic items that can be bought
 * Nice but unlikely would be some kind of Markdown -> JSON converter to type up homebrew
 
 ## Running Locally
@@ -12,19 +13,19 @@ Ostensibly you could run this locally if you have npm and node installed. Just p
 
 `npm start`
 
-Pages should be served up at `http://localhost:4200/
+Pages should be served up at `http://localhost:4200/`
 
 ## Data Link Checking
 `src/app/shared/link-integrity.spec.ts` runs as part of `npm test`. It checks that every `{@tag ...}` in the JSON (e.g. `{@spell Fireball}`) points to another entry with a matching id.
 
-There are a collection of known broken links.
+There is a collection of known broken links:
 - old spells that haven't migrated to the new spells JSON
 - new monsters that don't exist in the *old* bestiary JSON
-- generic magic items with no entry in the items JSON (eg.'+1 Longsword')
+- generic magic items with no entry in the items JSON (e.g. '+1 Longsword')
 
 They're listed in `src/app/shared/known-broken-links.json` so they don't fail the tests. The test fails when:
-- a JONS tag points to a nonexistant page (eg. typo'd page names, bad rename, removal of a previously used entry from sibling JSONs)
-- an JSON tag is unrecognized (eg. typo {@spel ..} or new tag {@diety ..})
+- a JSON tag points to a nonexistent page (e.g. typo'd page names, bad rename, removal of a previously used entry from sibling JSONs)
+- a JSON tag is unrecognized (e.g. typo `{@spel ..}` or new tag `{@diety ..}`)
 - an entry in the broken list is fixed
 
 You can regen the broken-links list to accept a new state:

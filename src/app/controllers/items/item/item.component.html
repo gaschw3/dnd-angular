@@ -1,5 +1,5 @@
 @if (item(); as it) {
-  <div class="pb-4" [class]="'pb-4 ' + rarityClass()">
+  <div class="pb-4" [class]="it.raritySlug ? 'item-rarity-accent-' + it.raritySlug : ''">
     <div class="card">
       <div class="card-body">
         <app-detail-header
@@ -7,7 +7,7 @@
           [titleHtml]="it.hasHtmlName ? it.name : undefined"
           [source]="it.source"
         >
-          @if (it.typeLabel || rarityLabel() || attunementLabel()) {
+          @if (it.typeLabel || it.rarityLabel || it.attunementLabel) {
             <div detail-description class="display-header-pills">
               @if (it.typeLabel) {
                 <span class="display-meta-pill">
@@ -15,13 +15,13 @@
                   <span class="display-meta-value">{{ it.typeLabel }}</span>
                 </span>
               }
-              @if (rarityLabel(); as rarity) {
+              @if (it.rarityLabel; as rarity) {
                 <span class="display-meta-pill item-meta-rarity">
                   <span class="display-meta-label">Rarity</span>
                   <span class="display-meta-value">{{ rarity }}</span>
                 </span>
               }
-              @if (attunementLabel(); as attune) {
+              @if (it.attunementLabel; as attune) {
                 <span class="display-meta-pill">
                   <span class="display-meta-label">Attunement</span>
                   <span class="display-meta-value">{{ attune }}</span>
@@ -33,7 +33,7 @@
           @if (it.valueUnit) {
             <span detail-meta class="display-meta-pill">
               <span class="display-meta-label">Value</span>
-              <span class="display-meta-value" [class]="'display-meta-value text--' + it.valueUnit">
+              <span class="display-meta-value" [class]="'text--' + it.valueUnit">
                 {{ it.valueAmount | number:'1.0':'en-US' }} {{ it.valueUnit }}
               </span>
             </span>
@@ -59,7 +59,7 @@
         </app-detail-header>
 
         <div class="feature-text">
-          <app-entry-renderer [entries]="it.entries" parent=""></app-entry-renderer>
+          <app-entry-renderer [entries]="it.entries" />
         </div>
       </div>
     </div>

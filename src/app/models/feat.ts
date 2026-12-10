@@ -1,11 +1,15 @@
-import { slugify } from 'src/app/shared/helpers/slug';
-import { buildSearchText, capitalize, extractEntryText, joinWithOr, ordinal, toPlainSearchText } from '../shared/helpers/format.utils';
+import { buildSearchText, capitalize, extractEntryText, joinWithOr, ordinal, toPlainSearchText } from 'src/app/shared/helpers/format.utils';
+import { slugify } from 'src/app/shared/helpers/text';
 import { ChangeType, normalizeChangeType } from './change';
 import { Entry } from './entry';
 
 type AbilityKey = 'str' | 'dex' | 'con' | 'int' | 'wis' | 'cha';
 
-// A feat or epic boon as stored in 2026/feats.json OR epic-boons.json.
+type RawAbilityBonus = Partial<Record<AbilityKey, number>> & { choose?: { from: string[]; amount?: number } };
+
+type RawPrerequisite = NonNullable<RawFeat['prerequisite']>[number];
+
+// a feat or epic boon from 2026/feats.json or 2026/epic-boons.json
 export interface RawFeat {
   name: string;
   source: string;
@@ -13,7 +17,7 @@ export interface RawFeat {
   entries?: Entry[];
   change?: string;
   changeNote?: string;
-  ability?: (Partial<Record<AbilityKey, number>> & { choose?: { from: string[]; amount?: number } })[];
+  ability?: RawAbilityBonus[];
   prerequisite?: {
     level?: number;
     spellcasting?: boolean;
@@ -25,108 +29,122 @@ export interface RawFeat {
   }[];
 }
 
-const ABILITY_KEYS = new Set(['str', 'dex', 'con', 'int', 'wis', 'cha']);
-
-export class Feat {
-  name:          string;
-  id:            string;
-  source:        string;
-  category:      string;
-  asi?:          string;
-  asiAbilities:  string[] = [];
-  text:          Entry[];
+export interface Feat {
+  id: string;
+  name: string;
+  source: string;
+  category: string; // key into featCategory
+  asi?: string; // e.g. 'Int/Wis/Cha +1'
+  asiAbilities: string[]; // ability keys for filtering; ['any'] when any ability works
   prerequisite?: string;
-  change?:       ChangeType;
-  changeNote?:   string;
-  searchText:    string;
-
-  constructor(feat: RawFeat) {
-    this.name = feat.name;
-    this.id = slugify(feat.name);
-    this.category = feat.category ? feat.category : 'G';
-    this.source = feat.source;
-    this.text = feat.entries ?? [];
-    this.change = normalizeChangeType(feat.change);
-    this.changeNote = feat.changeNote;
-
-    const ability = feat.ability?.[0];
-    if (ability) {
-      const choose = ability.choose;
-      if (choose) {
-        const from: string[] = Array.isArray(choose.from)
-          ? choose.from.map(a => String(a).toLowerCase())
-          : [];
-        if (from.length === 6) {
-          this.asiAbilities = ['any'];
-          if (choose.amount === 2)
-            this.asi = `Any +1, Any +1`;
-          else 
-            this.asi = `Any +1`;
-        } else {
-          this.asiAbilities = from.filter(a => ABILITY_KEYS.has(a));
-          this.asi = `${from.join('/')} +${choose.amount ?? 1}`;
-        }
-      } else {
-        const keys = Object.keys(ability).map(k => k.toLowerCase()).filter(k => ABILITY_KEYS.has(k));
-        this.asiAbilities = keys;
-        this.asi = `${Object.keys(ability)[0]} +${Object.values(ability)[0]}`;
-      }
-    }
-
-    const jsonPrereq = feat.prerequisite?.[0];
-    if (jsonPrereq) {
-      const prereqArr: string[] = [];
-      if (jsonPrereq.level) {
-        prereqArr.push(`${ordinal(jsonPrereq.level)} level`);
-      }
-      if (jsonPrereq.spellcasting === true) {
-        prereqArr.push('Spellcasting or pact magic feature');
-      }
-      if (jsonPrereq.race) {
-        prereqArr.push(joinWithOr(jsonPrereq.race.map(ancestry => ancestry.name)));
-      }
-      if (jsonPrereq.class) {
-        const rawClasses = Array.isArray(jsonPrereq.class) ? jsonPrereq.class : [jsonPrereq.class];
-        const classArr = rawClasses
-          .map(clazz => (typeof clazz === 'string' ? clazz.trim() : clazz?.name?.trim()))
-          .filter((name: string | undefined): name is string => Boolean(name))
-          .map((name: string) => `{@class ${capitalize(name)}}`);
-        if (classArr.length > 0) {
-          prereqArr.push(joinWithOr(classArr));
-        }
-      }
-      if (jsonPrereq.ability) {
-        const abilityArr = jsonPrereq.ability.map(entry =>
-          Object.entries(entry)
-            .map(([stat, score]) => `${stat.toUpperCase()} ${score}+`)
-            .join(' and ')
-        );
-        prereqArr.push(joinWithOr(abilityArr));
-      }
-      if (jsonPrereq.feat) {
-        prereqArr.push(`{@feat ${capitalize(jsonPrereq.feat[0])}} feat`);
-      }
-      if (jsonPrereq.feature) {
-        prereqArr.push(`${capitalize(jsonPrereq.feature[0])} feature`);
-      }
-      this.prerequisite = capitalize(prereqArr.join('; '));
-    }
-
-    this.searchText = buildSearchText([
-      this.name,
-      this.source || '',
-      featCategory[this.category] || this.category,
-      this.asi || '',
-      toPlainSearchText(this.prerequisite || ''),
-      toPlainSearchText(this.changeNote || ''),
-      extractEntryText(this.text)
-    ]);
-  }
+  entries: Entry[];
+  change?: ChangeType;
+  changeNote?: string;
+  searchText: string;
 }
 
 export const featCategory: Record<string, string> = {
-  "O": "Origin",
-  "G": "General",
-  "FS": "Fighting Style",
-  "EB": "Epic Boon"
+  O: 'Origin',
+  G: 'General',
+  FS: 'Fighting Style',
+  EB: 'Epic Boon'
+};
+
+const ABILITY_KEYS = new Set<string>(['str', 'dex', 'con', 'int', 'wis', 'cha']);
+
+export function normalizeFeat(raw: RawFeat): Feat {
+  const category = raw.category || 'G';
+  const { asi, asiAbilities } = formatAbilityBonus(raw.ability?.[0]);
+  const prerequisite = formatPrerequisite(raw.prerequisite?.[0]);
+  const entries = raw.entries ?? [];
+
+  return {
+    id: slugify(raw.name),
+    name: raw.name,
+    source: raw.source,
+    category,
+    asi,
+    asiAbilities,
+    prerequisite,
+    entries,
+    change: normalizeChangeType(raw.change),
+    changeNote: raw.changeNote,
+    searchText: buildSearchText([
+      raw.name,
+      raw.source,
+      featCategory[category] ?? category,
+      asi ?? '',
+      toPlainSearchText(prerequisite ?? ''),
+      toPlainSearchText(raw.changeNote ?? ''),
+      extractEntryText(entries)
+    ])
+  };
+}
+
+function formatAbilityBonus(ability?: RawAbilityBonus): Pick<Feat, 'asi' | 'asiAbilities'> {
+  if (!ability) {
+    return { asiAbilities: [] };
+  }
+
+  const choose = ability.choose;
+  if (choose) {
+    const from = Array.isArray(choose.from) ? choose.from.map(key => String(key).toLowerCase()) : [];
+    if (from.length === ABILITY_KEYS.size) {
+      return { asi: choose.amount === 2 ? 'Any +1, Any +1' : 'Any +1', asiAbilities: ['any'] };
+    }
+    return { asi: `${from.join('/')} +${choose.amount ?? 1}`, asiAbilities: from.filter(key => ABILITY_KEYS.has(key)) };
+  }
+
+  const [first] = Object.entries(ability);
+  return {
+    asi: first ? `${first[0]} +${first[1]}` : undefined,
+    asiAbilities: Object.keys(ability)
+      .map(key => key.toLowerCase())
+      .filter(key => ABILITY_KEYS.has(key))
+  };
+}
+
+function formatPrerequisite(prereq?: RawPrerequisite): string | undefined {
+  if (!prereq) {
+    return undefined;
+  }
+
+  const parts: string[] = [];
+  if (prereq.level) {
+    parts.push(`${ordinal(prereq.level)} level`);
+  }
+  if (prereq.spellcasting === true) {
+    parts.push('Spellcasting or pact magic feature');
+  }
+  if (prereq.race) {
+    parts.push(joinWithOr(prereq.race.map(ancestry => ancestry.name)));
+  }
+  if (prereq.class) {
+    const rawClasses = Array.isArray(prereq.class) ? prereq.class : [prereq.class];
+    const classLinks = rawClasses
+      .map(entry => (typeof entry === 'string' ? entry : entry?.name)?.trim())
+      .filter((name): name is string => !!name)
+      .map(name => `{@class ${capitalize(name)}}`);
+    if (classLinks.length) {
+      parts.push(joinWithOr(classLinks));
+    }
+  }
+  if (prereq.ability) {
+    parts.push(
+      joinWithOr(
+        prereq.ability.map(entry =>
+          Object.entries(entry)
+            .map(([stat, score]) => `${stat.toUpperCase()} ${score}+`)
+            .join(' and ')
+        )
+      )
+    );
+  }
+  if (prereq.feat) {
+    parts.push(`{@feat ${capitalize(prereq.feat[0])}} feat`);
+  }
+  if (prereq.feature) {
+    parts.push(`${capitalize(prereq.feature[0])} feature`);
+  }
+  return capitalize(parts.join('; '));
 }

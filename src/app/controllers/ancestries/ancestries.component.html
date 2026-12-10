@@ -25,12 +25,12 @@
         defaultSortKey="name"
         [syncUrl]="true"
         (rowClick)="ancestries.select($event)"
-      ></app-reference-table>
+      />
     </div>
   }
   <div class="col-lg-8">
     @if (ancestries.selected(); as ancestry) {
-      <app-ancestry [ancestry]="ancestry"></app-ancestry>
+      <app-ancestry [ancestry]="ancestry" />
     } @else {
       <div class="display-empty-state">
         <div class="display-empty-title">Select an Ancestry</div>

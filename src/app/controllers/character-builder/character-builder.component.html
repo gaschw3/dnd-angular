@@ -266,12 +266,12 @@
     <div class="row g-3">
       @if (selectedBackground(); as bg) {
         <div [class]="activeOriginFeat() ? 'col-lg-8' : 'col-12'">
-          <app-background [background]="bg"></app-background>
+          <app-background [background]="bg" />
         </div>
       }
       @if (activeOriginFeat(); as feat) {
         <div [class]="selectedBackground() ? 'col-lg-4' : 'col-12'">
-          <app-feat [feat]="feat"></app-feat>
+          <app-feat [feat]="feat" />
         </div>
       }
     </div>

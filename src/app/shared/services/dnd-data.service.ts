@@ -3,14 +3,14 @@ import { HttpClient } from '@angular/common/http';
 import { forkJoin, Observable, of, throwError } from 'rxjs';
 import { catchError, map, shareReplay, switchMap } from 'rxjs/operators';
 
-import { RawSpell, RawSpellSource, Spell } from 'src/app/models/spell';
-import { DndClass, RawClassFeature, RawClassFile, Subclass } from 'src/app/models/dnd-class';
+import { RawSpell, RawSpellSource, Spell, normalizeSpell } from 'src/app/models/spell';
+import { DndClass, RawClassFeature, RawClassFile, Subclass, normalizeClass } from 'src/app/models/dnd-class';
 import { Monster, RawMonster, normalizeMonster } from 'src/app/models/monster';
 import { Item, RawItem, normalizeItem } from 'src/app/models/item';
 import { Ancestry, RawAncestry, normalizeAncestry } from 'src/app/models/ancestry';
-import { Background, RawBackground } from 'src/app/models/background';
-import { Feat, RawFeat } from 'src/app/models/feat';
-import { OtherFeature, RawOtherFeature, hasKnownFeatureType, normalizeOtherFeature } from 'src/app/models/otherFeature';
+import { Background, RawBackground, normalizeBackground } from 'src/app/models/background';
+import { Feat, RawFeat, normalizeFeat } from 'src/app/models/feat';
+import { OtherFeature, RawOtherFeature, hasKnownFeatureType, normalizeOtherFeature } from 'src/app/models/other-feature';
 import { Condition, RawCondition, normalizeCondition } from 'src/app/models/condition';
 import { Rule, RawRule, normalizeRule } from 'src/app/models/rule';
 import { MAP_ROOT, MapLocal, MapLocationsData, MapLocationsFile, MapRegion, flattenMapLocations } from 'src/app/models/map-location';
@@ -18,7 +18,7 @@ import { GazetteerEntry, GazetteerIndexEntry, GazetteerRegionFile, gazetteerById
 import type { TreasureNames } from 'src/app/models/treasure';
 import { CompiledCulture, NameCultureFile, NameCultureIndexEntry, compileCulture } from 'src/app/models/name-generator';
 import { parseJsonc } from 'src/app/shared/helpers/jsonc';
-import { slugify } from 'src/app/shared/helpers/slug';
+import { slugify } from 'src/app/shared/helpers/text';
 
 const DATA_ROOT = 'assets/data';
 
@@ -38,7 +38,7 @@ export class DndDataService {
         this.getJson<Record<string, RawSpellSource>>('2024/spellSource.json')
       ]).pipe(
         map(([spellsData, spellSource]) =>
-          spellsData.spell.map(spell => new Spell(spell, spellSource[spell.name.toLowerCase()]))
+          spellsData.spell.map(spell => normalizeSpell(spell, spellSource[spell.name.toLowerCase()]))
         )
       )
     );
@@ -65,7 +65,7 @@ export class DndDataService {
           return forkJoin({
             file: this.getJson<RawClassFile>(`2026/classes/${entry.file}`),
             brew: this.getClassBrew()
-          }).pipe(map(({ file, brew }) => new DndClass(mergeBrewSubclasses([file], brew)[0])));
+          }).pipe(map(({ file, brew }) => normalizeClass(mergeBrewSubclasses([file], brew)[0])));
         })
       )
     );
@@ -114,7 +114,7 @@ export class DndDataService {
   getBackgrounds(): Observable<Background[]> {
     return this.cached('backgrounds', () =>
       this.getJson<RawBackground[]>('2026/backgrounds.json').pipe(
-        map(backgrounds => backgrounds.map(bg => new Background(bg)))
+        map(backgrounds => backgrounds.map(bg => normalizeBackground(bg)))
       )
     );
   }
@@ -239,7 +239,7 @@ export class DndDataService {
 
   private loadFeats(file: string): Observable<Feat[]> {
     return this.getJson<RawFeat[]>(file).pipe(
-      map(feats => feats.map(feat => new Feat(feat)).sort((a, b) => a.name.localeCompare(b.name)))
+      map(feats => feats.map(feat => normalizeFeat(feat)).sort((a, b) => a.name.localeCompare(b.name)))
     );
   }
 

@@ -1,100 +1,55 @@
 <h1>D&D 5e Items</h1>
 
-<div class="card mb-3">
-  <div class="card-body py-2 px-3 display-filter-stack">
-    <div class="display-filter-row">
-      <div class="display-filter-group">
-        <span class="display-filter-label">Category</span>
-        <div class="display-chip-row">
+<app-filter-panel [active]="filters.active()">
+  <div class="display-filter-row">
+    <div class="display-filter-group">
+      <span class="display-filter-label">Category</span>
+      <div class="display-chip-row">
+        @for (category of categoryOptions; track category.key) {
           <button
             type="button"
             class="display-chip-btn"
-            [class.active]="filters.values.cat() === 'all'"
-            [attr.aria-pressed]="filters.values.cat() === 'all'"
-            (click)="filters.set('cat', 'all')"
+            [class.active]="filters.values.cat() === category.key"
+            [attr.aria-pressed]="filters.values.cat() === category.key"
+            (click)="filters.set('cat', category.key)"
           >
-            All
+            {{ category.label }}
           </button>
-          <button
-            type="button"
-            class="display-chip-btn"
-            [class.active]="filters.values.cat() === 'magic'"
-            [attr.aria-pressed]="filters.values.cat() === 'magic'"
-            (click)="filters.set('cat', 'magic')"
-          >
-            Magic Items
-          </button>
-          <button
-            type="button"
-            class="display-chip-btn"
-            [class.active]="filters.values.cat() === 'weapons'"
-            [attr.aria-pressed]="filters.values.cat() === 'weapons'"
-            (click)="filters.set('cat', 'weapons')"
-          >
-            Weapons
-          </button>
-          <button
-            type="button"
-            class="display-chip-btn"
-            [class.active]="filters.values.cat() === 'armor'"
-            [attr.aria-pressed]="filters.values.cat() === 'armor'"
-            (click)="filters.set('cat', 'armor')"
-          >
-            Armor
-          </button>
-          <button
-            type="button"
-            class="display-chip-btn"
-            [class.active]="filters.values.cat() === 'normal'"
-            [attr.aria-pressed]="filters.values.cat() === 'normal'"
-            (click)="filters.set('cat', 'normal')"
-          >
-            Adventuring Supplies
-          </button>
-          <button
-            type="button"
-            class="display-chip-btn"
-            [class.active]="filters.values.cat() === 'treasure'"
-            [attr.aria-pressed]="filters.values.cat() === 'treasure'"
-            (click)="filters.set('cat', 'treasure')"
-          >
-            Treasure
-          </button>
-        </div>
+        }
       </div>
-
-      @if (filters.active()) {
-        <button
-          type="button"
-          class="btn btn-sm btn-link display-clear-btn"
-          (click)="filters.reset()"
-        >
-          Reset
-        </button>
-      }
     </div>
 
-    <div class="display-filter-row">
-      <div class="display-filter-group">
-        <span class="display-filter-label">Rarity</span>
-        <div class="display-chip-row">
-          @for (rarity of rarityOptions; track rarity) {
-            <button
-              type="button"
-              class="display-chip-btn"
-              [attr.data-rarity]="rarity !== 'none' ? getRaritySlug(rarity) : null"
-              [class.active]="filters.values.rarity().includes(rarity)"
-              [attr.aria-pressed]="filters.values.rarity().includes(rarity)"
-              (click)="filters.toggle('rarity', rarity)"
-            >
-              {{ formatRarityLabel(rarity) }}
-            </button>
-          }
-        </div>
+    @if (filters.active()) {
+      <button
+        type="button"
+        class="btn btn-sm btn-link display-clear-btn"
+        (click)="filters.reset()"
+      >
+        Reset
+      </button>
+    }
+  </div>
+
+  <div class="display-filter-row">
+    <div class="display-filter-group">
+      <span class="display-filter-label">Rarity</span>
+      <div class="display-chip-row">
+        @for (rarity of rarityOptions; track rarity.key) {
+          <button
+            type="button"
+            class="display-chip-btn"
+            [attr.data-rarity]="rarity.slug"
+            [class.active]="filters.values.rarity().includes(rarity.key)"
+            [attr.aria-pressed]="filters.values.rarity().includes(rarity.key)"
+            (click)="filters.toggle('rarity', rarity.key)"
+          >
+            {{ rarity.label }}
+          </button>
+        }
       </div>
     </div>
   </div>
-</div>
+</app-filter-panel>
 
 <div class="row g-3 align-items-start">
   @if (items.all().length) {
@@ -133,10 +88,8 @@
           }
         </ng-template>
         <ng-template appTableCell="rarity" let-item>
-          @if (item.rarity && item.rarity !== 'none') {
-            <span [class]="'item-rarity-pill item-rarity-' + getRaritySlug(item.rarity)">
-              {{ formatRarityLabel(item.rarity) }}
-            </span>
+          @if (item.rarityLabel) {
+            <span [class]="'item-rarity-pill item-rarity-' + item.raritySlug">{{ item.rarityLabel }}</span>
           } @else {
             —
           }
@@ -147,7 +100,7 @@
 
   <div id="item-detail-pane" class="col-xl-5 display-detail-pane">
     @if (items.selected(); as item) {
-      <app-item [item]="item"></app-item>
+      <app-item [item]="item" />
     } @else {
       <div class="display-empty-state">
         <div class="display-empty-title">Select an Item</div>

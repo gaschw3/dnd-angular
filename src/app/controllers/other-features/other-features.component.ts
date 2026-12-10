@@ -2,11 +2,12 @@ import { Component, computed, inject } from '@angular/core';
 import { KeyValuePipe } from '@angular/common';
 
 import { FeatureComponent } from './feature/feature.component';
-import { featureType, OtherFeature } from 'src/app/models/otherFeature';
+import { featureType, OtherFeature } from 'src/app/models/other-feature';
 import { ChangeBadgeComponent } from 'src/app/shared/change-badge/change-badge.component';
 import { matchesPhrase, sourceColorClass } from 'src/app/shared/helpers/format.utils';
 import { createListDetail } from 'src/app/shared/list-page/list-detail';
 import { choiceParam, createQueryFilters, flagParam, textParam } from 'src/app/shared/list-page/query-filters';
+import { FilterPanelComponent } from 'src/app/shared/filter-panel/filter-panel.component';
 import { SearchBarComponent } from 'src/app/shared/search-bar/search-bar.component';
 import { DndDataService } from 'src/app/shared/services/dnd-data.service';
 import {
@@ -19,6 +20,7 @@ const TYPE_FILTERS = ['all', ...Object.keys(featureType)];
 
 @Component({
   imports: [
+    FilterPanelComponent,
     KeyValuePipe,
     ReferenceTableComponent,
     ReferenceTableCellDirective,

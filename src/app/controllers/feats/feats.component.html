@@ -1,67 +1,65 @@
 <h1>{{ pageHeading }}</h1>
 
-<div class="card mb-3">
-  <div class="card-body py-2 px-3 display-filter-stack">
-    <div class="display-filter-row">
-      @if (!isEpicBoons) {
-        <div class="display-filter-group">
-          <span class="display-filter-label">Category</span>
-          <div class="display-chip-row">
-            @for (cat of categoryOptions; track cat.key) {
-              <button
-                type="button"
-                class="display-chip-btn"
-                [class.active]="filters.values.categories().includes(cat.key)"
-                [attr.aria-pressed]="filters.values.categories().includes(cat.key)"
-                (click)="filters.toggle('categories', cat.key)"
-              >
-                {{ cat.label }}
-              </button>
-            }
-          </div>
-        </div>
-      }
-
+<app-filter-panel [active]="filters.active()">
+  <div class="display-filter-row">
+    @if (!isEpicBoons) {
       <div class="display-filter-group">
-        <span class="display-filter-label">ASI</span>
+        <span class="display-filter-label">Category</span>
         <div class="display-chip-row">
-          @for (asi of asiOptions; track asi.key) {
+          @for (cat of categoryOptions; track cat.key) {
             <button
               type="button"
-              class="display-chip-btn feat-asi-chip"
-              [class.active]="filters.values.asi().includes(asi.key)"
-              [attr.aria-pressed]="filters.values.asi().includes(asi.key)"
-              (click)="filters.toggle('asi', asi.key)"
+              class="display-chip-btn"
+              [class.active]="filters.values.categories().includes(cat.key)"
+              [attr.aria-pressed]="filters.values.categories().includes(cat.key)"
+              (click)="filters.toggle('categories', cat.key)"
             >
-              {{ asi.label }}
+              {{ cat.label }}
             </button>
           }
         </div>
       </div>
+    }
 
-      <div class="display-filter-group">
-        <button
-          type="button"
-          class="display-chip-btn"
-          [class.active]="filters.values.modified()"
-          [attr.aria-pressed]="filters.values.modified()"
-          (click)="filters.set('modified', !filters.values.modified())"
-        >
-          Modified
-        </button>
-        @if (filters.active()) {
+    <div class="display-filter-group">
+      <span class="display-filter-label">ASI</span>
+      <div class="display-chip-row">
+        @for (asi of asiOptions; track asi.key) {
           <button
             type="button"
-            class="btn btn-sm btn-link display-clear-btn"
-            (click)="filters.reset()"
+            class="display-chip-btn feat-asi-chip"
+            [class.active]="filters.values.asi().includes(asi.key)"
+            [attr.aria-pressed]="filters.values.asi().includes(asi.key)"
+            (click)="filters.toggle('asi', asi.key)"
           >
-            Reset
+            {{ asi.label }}
           </button>
         }
       </div>
     </div>
+
+    <div class="display-filter-group">
+      <button
+        type="button"
+        class="display-chip-btn"
+        [class.active]="filters.values.modified()"
+        [attr.aria-pressed]="filters.values.modified()"
+        (click)="filters.set('modified', !filters.values.modified())"
+      >
+        Modified
+      </button>
+      @if (filters.active()) {
+        <button
+          type="button"
+          class="btn btn-sm btn-link display-clear-btn"
+          (click)="filters.reset()"
+        >
+          Reset
+        </button>
+      }
+    </div>
   </div>
-</div>
+</app-filter-panel>
 
 <div class="row g-3 align-items-start">
   @if (feats.all().length) {
@@ -99,7 +97,7 @@
 
   <div id="feat-detail-pane" class="col-xl-6 display-detail-pane">
     @if (feats.selected(); as feat) {
-      <app-feat [feat]="feat"></app-feat>
+      <app-feat [feat]="feat" />
     } @else {
       <div class="display-empty-state">
         <div class="display-empty-title">{{ emptyTitle }}</div>

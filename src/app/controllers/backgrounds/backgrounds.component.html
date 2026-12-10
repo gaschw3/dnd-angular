@@ -25,13 +25,13 @@
         defaultSortKey="name"
         [syncUrl]="true"
         (rowClick)="backgrounds.select($event)"
-      ></app-reference-table>
+      />
     </div>
   }
 </div>
 
 @if (backgrounds.selected(); as background) {
-  <app-background [background]="background"></app-background>
+  <app-background [background]="background" />
 } @else {
   <div class="display-empty-state mt-3">
     <div class="display-empty-title">Select a Background</div>

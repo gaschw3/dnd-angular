@@ -9,6 +9,7 @@ import { capitalize, matchesPhrase, sourceColorClass, titleCase } from 'src/app/
 import { createListDetail } from 'src/app/shared/list-page/list-detail';
 import { createQueryFilters, flagParam, listParam, textParam } from 'src/app/shared/list-page/query-filters';
 import { MultiSelectDropdownComponent } from 'src/app/shared/multi-select-dropdown/multi-select-dropdown.component';
+import { FilterPanelComponent } from 'src/app/shared/filter-panel/filter-panel.component';
 import { SearchBarComponent } from 'src/app/shared/search-bar/search-bar.component';
 import { DndDataService } from 'src/app/shared/services/dnd-data.service';
 import {
@@ -39,6 +40,7 @@ const parseSchool = (part: string) => {
 
 @Component({
   imports: [
+    FilterPanelComponent,
     IconComponent,
     ReferenceTableComponent,
     ReferenceTableCellDirective,

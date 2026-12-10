@@ -4,12 +4,12 @@ import { Router } from '@angular/router';
 import { Subject, of } from 'rxjs';
 
 import { HoverCardComponent } from './hover-card.component';
-import { Spell } from 'src/app/models/spell';
+import { normalizeSpell } from 'src/app/models/spell';
 import { DndDataService } from 'src/app/shared/services/dnd-data.service';
 import { emptyDataServiceMock } from 'src/app/shared/services/dnd-data.service.testing';
 
 const spell = (name: string) =>
-  new Spell({
+  normalizeSpell({
     name,
     source: 'XPHB',
     level: 3,

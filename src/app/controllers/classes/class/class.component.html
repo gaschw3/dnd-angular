@@ -77,14 +77,14 @@
       </div>
 
       <div class="class-sticky-sidebar sticky-top">
-        <app-archetypes
-          [archetypes]="cls.subclassesByName"
-          [selectedArchetypes]="selectedArchetypes()"
+        <app-subclass-picker
+          [subclasses]="cls.subclassesByName"
+          [selectedSubclasses]="selectedSubclasses()"
           [subclassTitle]="cls.subclassTitle"
           [subclassOnly]="subclassOnly()"
-          (selectionChange)="onArchetypesChange($event)"
+          (selectionChange)="onSubclassesChange($event)"
           (subclassOnlyChange)="subclassOnlyChange.emit($event)"
-        ></app-archetypes>
+        />
 
         <div class="card features-outline d-none d-lg-block">
           <div class="card-body py-2 px-3">
@@ -129,7 +129,7 @@
         </div>
       }
 
-      <app-features [features]="filteredFeatures()"></app-features>
+      <app-features [features]="filteredFeatures()" />
     </div>
   </div>
 }

@@ -1,7 +1,7 @@
 @if (particles() && hasParticles() && !fullBleedPage()) {
   <!-- defer big theme css until someone turns it on. -->
   @defer {
-    <app-particles [theme]="theme()"></app-particles>
+    <app-particles [theme]="theme()" />
   }
 }
 <div class="theme-container" [class.occultum]="particles() && !fullBleedPage()" [class.full-bleed-page]="fullBleedPage()" [class.paint-pages]="paintPages()" [attr.data-house]="theme() === 'royal' ? swornHouse() : null">
@@ -131,18 +131,18 @@
   </main>
   <!-- keep these guys out of the first load until page idle or first use -->
   @defer (on idle; when quickSearch.isOpen()) {
-    <app-quick-search></app-quick-search>
+    <app-quick-search />
   }
   @defer (on idle; when bookmarks.isOpen()) {
-    <app-bookmarks-tray></app-bookmarks-tray>
+    <app-bookmarks-tray />
   }
   @if (canHover) {
     @defer (on idle) {
-      <app-hover-card></app-hover-card>
+      <app-hover-card />
     }
   }
   @defer (on idle) {
-    <app-dice-tray></app-dice-tray>
-    <app-scroll-top></app-scroll-top>
+    <app-dice-tray />
+    <app-scroll-top />
   }
 </div>

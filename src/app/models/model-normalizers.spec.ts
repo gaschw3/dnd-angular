@@ -2,12 +2,12 @@ import { describe, it, expect } from 'vitest';
 
 import { RawMonster, normalizeMonster } from './monster';
 import { RawItem, normalizeItem } from './item';
-import { hasKnownFeatureType, normalizeOtherFeature } from './otherFeature';
+import { hasKnownFeatureType, normalizeOtherFeature } from './other-feature';
 import { normalizeCondition } from './condition';
 import { normalizeRule } from './rule';
-import { Spell } from './spell';
-import { DndClass, RawClassFile } from './dnd-class';
-import { Feat } from './feat';
+import { normalizeSpell } from './spell';
+import { RawClassFile, normalizeClass } from './dnd-class';
+import { normalizeFeat } from './feat';
 import { RawAncestry, normalizeAncestry } from './ancestry';
 import { matchesPhrase } from 'src/app/shared/helpers/format.utils';
 import { BrewSubclassesFile, mergeBrewSubclasses } from 'src/app/shared/services/dnd-data.service';
@@ -178,7 +178,7 @@ describe('Model normalizers', () => {
   });
 
   it('builds plain-text full-text search index for Spells with inline tags stripped', () => {
-    const spell = new Spell(
+    const spell = normalizeSpell(
       {
         name: 'Fireball',
         source: "PHB'24",
@@ -213,7 +213,7 @@ describe('Model normalizers', () => {
   });
 
   it('flags the class features that hand out subclass features', () => {
-    const dndClass = new DndClass(fixture<RawClassFile>({
+    const dndClass = normalizeClass(fixture<RawClassFile>({
       class: [{ name: 'Artificer', source: 'EFA', hd: { number: 1, faces: 8 } }],
       classFeature: [
         { name: 'Artificer Subclass', level: 3, entries: ['You gain an Artificer subclass.'] },
@@ -228,7 +228,7 @@ describe('Model normalizers', () => {
   });
 
   it('extracts subclassTableGroups from both class-level and subclass-level definitions', () => {
-    const dndClass = new DndClass(fixture<RawClassFile>({
+    const dndClass = normalizeClass(fixture<RawClassFile>({
       class: [
         {
           name: 'Fighter',
@@ -296,7 +296,7 @@ describe('Model normalizers', () => {
   });
 
   it('extracts Feat asiAbilities, change metadata, and searchText', () => {
-    const dual = new Feat({
+    const dual = normalizeFeat({
       name: 'Athlete',
       source: "PHB'24",
       category: 'G',
@@ -310,7 +310,7 @@ describe('Model normalizers', () => {
     expect(dual.changeNote).toBe('Added extra climb speed.');
     expect(dual.searchText).toContain('climb speed');
 
-    const anyFeat = new Feat({
+    const anyFeat = normalizeFeat({
       name: 'Ability Score Improvement',
       source: "PHB'24",
       category: 'G',
@@ -320,7 +320,7 @@ describe('Model normalizers', () => {
     expect(anyFeat.asiAbilities).toEqual(['any']);
     expect(anyFeat.asi).toBe('Any +1, Any +1');
 
-    const single = new Feat({
+    const single = normalizeFeat({
       name: 'Durable',
       source: "PHB'24",
       category: 'G',
@@ -331,7 +331,7 @@ describe('Model normalizers', () => {
     expect(single.asiAbilities).toEqual(['con']);
     expect(single.change).toBe('nerf');
 
-    const singleClassPrereq = new Feat({
+    const singleClassPrereq = normalizeFeat({
       name: 'Test Single Class',
       source: "PHB'24",
       prerequisite: [{ class: 'Wizard' }],
@@ -340,7 +340,7 @@ describe('Model normalizers', () => {
     expect(singleClassPrereq.prerequisite).toBe('{@class Wizard}');
     expect(singleClassPrereq.searchText).toContain('wizard');
 
-    const multiClassPrereq = new Feat({
+    const multiClassPrereq = normalizeFeat({
       name: 'Initiate of High Sorcery',
       source: 'DSotDQ',
       prerequisite: [{ class: ['Sorcerer', 'Wizard'] }],
@@ -348,7 +348,7 @@ describe('Model normalizers', () => {
     });
     expect(multiClassPrereq.prerequisite).toBe('{@class Sorcerer} or {@class Wizard}');
 
-    const objClassPrereq = new Feat({
+    const objClassPrereq = normalizeFeat({
       name: 'Legacy Class Obj',
       source: 'PHB',
       prerequisite: [{ class: [{ name: 'Bard' }, { name: 'Sorcerer' }, { name: 'Wizard' }] }],
@@ -356,7 +356,7 @@ describe('Model normalizers', () => {
     });
     expect(objClassPrereq.prerequisite).toBe('{@class Bard}, {@class Sorcerer} or {@class Wizard}');
 
-    const altAbilities = new Feat({
+    const altAbilities = normalizeFeat({
       name: 'Ritual Caster',
       source: "PHB'24",
       prerequisite: [{ level: 4, ability: [{ int: 13 }, { wis: 13 }, { cha: 13 }] }],
@@ -364,7 +364,7 @@ describe('Model normalizers', () => {
     });
     expect(altAbilities.prerequisite).toBe('4th level; INT 13+, WIS 13+ or CHA 13+');
 
-    const multiAbilityAnd = new Feat({
+    const multiAbilityAnd = normalizeFeat({
       name: 'Elusive Brawler',
       source: 'BREW',
       prerequisite: [{ level: 4, ability: [{ dex: 13, wis: 13 }] }],
@@ -397,7 +397,7 @@ describe('Model normalizers', () => {
     expect(merged[1]).toBe(baseWizard);
     expect(baseBard.subclass.length).toBe(1);
 
-    const bardModel = new DndClass(merged[0]);
+    const bardModel = normalizeClass(merged[0]);
     expect(bardModel.subclass.find(s => s.shortName === 'Spheres')?.edition).toBe('brew');
     expect(bardModel.subclassFeature.some(f => f.subclassShortName === 'Spheres')).toBe(true);
   });
@@ -418,7 +418,7 @@ describe('Model normalizers', () => {
   });
 
   it('assigns unique feature ids across repeated levels and subclasses', () => {
-    const cls = new DndClass(fixture<RawClassFile>({
+    const cls = normalizeClass(fixture<RawClassFile>({
       class: [{ name: 'Paladin', source: "PHB'24", hd: { number: 1, faces: 10 } }],
       classFeature: [
         { name: 'Lay on Hands', level: 1, entries: [] },

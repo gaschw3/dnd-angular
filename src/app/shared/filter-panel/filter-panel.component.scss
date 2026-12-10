@@ -1,0 +1,39 @@
+.filter-panel-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  background: transparent;
+  border: none;
+  color: var(--theme-text-color);
+  text-align: left;
+  cursor: pointer;
+
+  &:hover,
+  &:focus-visible {
+    background-color: var(--theme-table-hover, rgba(255, 255, 255, 0.06));
+  }
+}
+
+.filter-panel-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 600;
+}
+
+.filter-panel-chevron {
+  transition: transform 0.2s ease;
+
+  &.collapsed {
+    transform: rotate(-90deg);
+  }
+}
+
+// the toggle and the open filters share the card, so split them with a rule
+@media (max-width: 991.98px) {
+  .filter-panel-toggle[aria-expanded='true'] + .card-body {
+    border-top: 1px solid var(--theme-input-border, rgba(255, 255, 255, 0.2));
+  }
+}

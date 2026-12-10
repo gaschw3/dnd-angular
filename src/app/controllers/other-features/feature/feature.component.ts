@@ -1,5 +1,5 @@
 import { Component, input } from '@angular/core';
-import { OtherFeature } from 'src/app/models/otherFeature';
+import { OtherFeature } from 'src/app/models/other-feature';
 import { DetailHeaderComponent } from 'src/app/shared/detail-header/detail-header.component';
 import { EntryRendererComponent } from 'src/app/shared/entry-renderer/entry-renderer.component';
 

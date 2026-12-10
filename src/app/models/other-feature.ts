@@ -1,4 +1,4 @@
-import { slugify } from 'src/app/shared/helpers/slug';
+import { slugify } from 'src/app/shared/helpers/text';
 import { buildSearchText, extractEntryText, toPlainSearchText } from 'src/app/shared/helpers/format.utils';
 import { ChangeType, normalizeChangeType } from './change';
 import { Entry } from './entry';

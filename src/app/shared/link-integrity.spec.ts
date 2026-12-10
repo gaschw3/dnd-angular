@@ -3,16 +3,16 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 import { normalizeAncestry } from 'src/app/models/ancestry';
-import { Background } from 'src/app/models/background';
+import { normalizeBackground } from 'src/app/models/background';
 import { normalizeCondition } from 'src/app/models/condition';
-import { DndClass } from 'src/app/models/dnd-class';
-import { Feat } from 'src/app/models/feat';
+import { normalizeClass } from 'src/app/models/dnd-class';
+import { normalizeFeat } from 'src/app/models/feat';
 import { normalizeItem } from 'src/app/models/item';
 import { normalizeMonster } from 'src/app/models/monster';
-import { hasKnownFeatureType, normalizeOtherFeature } from 'src/app/models/otherFeature';
+import { hasKnownFeatureType, normalizeOtherFeature } from 'src/app/models/other-feature';
 import { flattenMapLocations, mapEntryId } from 'src/app/models/map-location';
 import { normalizeRule } from 'src/app/models/rule';
-import { Spell } from 'src/app/models/spell';
+import { normalizeSpell } from 'src/app/models/spell';
 import { isRenderedTag, transformLinks } from './helpers/linkmaker';
 
 // Every {@tag} link should resolve to a real link
@@ -31,13 +31,13 @@ function buildIdIndex(): Record<string, Set<string>> {
   const ids = (list: { id: string }[]) => new Set(list.map(entry => entry.id));
 
   return {
-    spells: ids(readJson('2024/spells.json').spell.map((s: any) => new Spell(s, spellSource[s.name.toLowerCase()]))),
-    classes: ids(classIndex.map(entry => new DndClass(readJson(`2026/classes/${entry.file}`)))),
+    spells: ids(readJson('2024/spells.json').spell.map((s: any) => normalizeSpell(s, spellSource[s.name.toLowerCase()]))),
+    classes: ids(classIndex.map(entry => normalizeClass(readJson(`2026/classes/${entry.file}`)))),
     bestiary: ids(readJson('2023/bestiary.json').monsters.map(normalizeMonster)),
     items: ids(readJson('2024/items.json').map(normalizeItem)),
-    feats: ids(readJson('2026/feats.json').map((f: any) => new Feat(f))),
-    'epic-boons': ids(readJson('2026/epic-boons.json').map((f: any) => new Feat(f))),
-    backgrounds: ids(readJson('2026/backgrounds.json').map((b: any) => new Background(b))),
+    feats: ids(readJson('2026/feats.json').map((f: any) => normalizeFeat(f))),
+    'epic-boons': ids(readJson('2026/epic-boons.json').map((f: any) => normalizeFeat(f))),
+    backgrounds: ids(readJson('2026/backgrounds.json').map((b: any) => normalizeBackground(b))),
     ancestries: ids(readJson('2024/ancestry.json').map(normalizeAncestry)),
     'other-features': ids(readJson('2026/otherFeatures.json').filter(hasKnownFeatureType).map(normalizeOtherFeature)),
     conditions: ids(readJson('2026/conditions.json').map(normalizeCondition)),
