@@ -108,7 +108,7 @@ app-item .feature-text {
 $op-split: -1px 0 3px rgba($op-green, 0.75), 1px 0 3px rgba($op-magenta, 0.75), 0 0 8px rgba($op-cyan, 0.3);
 $op-split-wide: -3px 0 1px rgba($op-green, 0.9), 3px 0 1px rgba($op-magenta, 0.9), 0 0 10px rgba($op-yellow, 0.5);
 
-.form-switch #particles:checked {
+.form-switch :is(#particles, #home-particles):checked {
   border-color: transparent;
   background-color: #150c1c;
   background-image:
@@ -214,8 +214,8 @@ $op-split-wide: -3px 0 1px rgba($op-green, 0.9), 3px 0 1px rgba($op-magenta, 0.9
 @media (prefers-reduced-motion: reduce) {
   app-item .text--op,
   app-items .text--op,
-  .form-switch #particles:checked,
-  .form-switch #particles:checked + .form-check-label {
+  .form-switch :is(#particles, #home-particles):checked,
+  .form-switch :is(#particles, #home-particles):checked + .form-check-label {
     animation: none;
   }
 }
