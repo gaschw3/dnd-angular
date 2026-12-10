@@ -1,7 +1,7 @@
 import { Component, DestroyRef, ElementRef, HostListener, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NavigationStart, Router } from '@angular/router';
-import { Observable, Subscription, filter, map } from 'rxjs';
+import { Observable, Subscription, catchError, filter, forkJoin, map, of } from 'rxjs';
 
 import { AncestryComponent } from 'src/app/controllers/ancestries/ancestry/ancestry.component';
 import { BackgroundComponent } from 'src/app/controllers/backgrounds/background/background.component';
@@ -12,11 +12,15 @@ import { ItemComponent } from 'src/app/controllers/items/item/item.component';
 import { FeatureComponent } from 'src/app/controllers/other-features/feature/feature.component';
 import { RuleComponent } from 'src/app/controllers/rules/rule/rule.component';
 import { SpellComponent } from 'src/app/controllers/spells/spell/spell.component';
+import { DetailHeaderComponent } from 'src/app/shared/detail-header/detail-header.component';
+import { GazetteerEntryComponent } from 'src/app/shared/gazetteer-entry/gazetteer-entry.component';
 import type { Ancestry } from 'src/app/models/ancestry';
 import type { Background } from 'src/app/models/background';
 import type { Condition } from 'src/app/models/condition';
 import type { Feat } from 'src/app/models/feat';
+import { GazetteerEntry, hasBriefLore } from 'src/app/models/gazetteer';
 import type { Item } from 'src/app/models/item';
+import { DEFAULT_PLACE_TYPE, MapLocationsData, mapEntryId, mapKindLabel } from 'src/app/models/map-location';
 import type { Monster } from 'src/app/models/monster';
 import type { OtherFeature } from 'src/app/models/otherFeature';
 import type { Rule } from 'src/app/models/rule';
@@ -30,6 +34,12 @@ const CARD_WIDTH_PX = 550;
 const CARD_MAX_HEIGHT_PX = 500;
 const EDGE_GAP_PX = 8;
 
+interface PlacePreview {
+  name: string;
+  subtitle: string;
+  lore?: GazetteerEntry;
+}
+
 // exactly one of these is set once the entry has loaded
 interface CardContent {
   spell?: Spell;
@@ -41,6 +51,7 @@ interface CardContent {
   feature?: OtherFeature;
   condition?: Condition;
   rule?: Rule;
+  place?: PlacePreview;
 }
 
 interface CardState {
@@ -66,7 +77,9 @@ interface CardState {
     AncestryComponent,
     FeatureComponent,
     ConditionComponent,
-    RuleComponent
+    RuleComponent,
+    DetailHeaderComponent,
+    GazetteerEntryComponent
   ],
   templateUrl: './hover-card.component.html',
   styleUrls: ['./hover-card.component.scss']
@@ -94,7 +107,8 @@ export class HoverCardComponent {
     ancestries: id => findById(this.data.getAncestries(), id, ancestry => ({ ancestry })),
     'other-features': id => findById(this.data.getOtherFeatures(), id, feature => ({ feature })),
     conditions: id => findById(this.data.getConditions(), id, condition => ({ condition })),
-    rules: id => findById(this.data.getRules(), id, rule => ({ rule }))
+    rules: id => findById(this.data.getRules(), id, rule => ({ rule })),
+    map: id => this.loadPlace(id)
   };
 
   constructor() {
@@ -152,7 +166,15 @@ export class HoverCardComponent {
     this.scheduleHide();
   }
 
-  @HostListener('document:keydown.escape')
+  @HostListener('document:keydown.escape', ['$event'])
+  onEscape(event: Event): void {
+    if (this.card() || this.pendingLink) {
+      // prevent map panels behind the hover card from also closing on the same Escape press
+      event.preventDefault();
+      this.hide();
+    }
+  }
+
   @HostListener('window:scroll')
   @HostListener('window:resize')
   onDismiss(): void {
@@ -223,6 +245,37 @@ export class HoverCardComponent {
     const loader = this.loaders[section];
     return loader && id ? loader(id) : null;
   }
+
+  private loadPlace(id: string): Observable<CardContent | undefined> {
+    return forkJoin([
+      this.data.getMapLocations(),
+      this.data.getGazetteer().pipe(catchError(() => of(new Map<string, GazetteerEntry>())))
+    ]).pipe(map(([locations, gazetteer]) => buildPlacePreview(locations, gazetteer, id)));
+  }
+}
+
+function buildPlacePreview(
+  locations: MapLocationsData,
+  gazetteer: ReadonlyMap<string, GazetteerEntry>,
+  id: string
+): CardContent | undefined {
+  const entry = gazetteer.get(id);
+  const lore = hasBriefLore(entry) ? entry : undefined;
+  const place = locations.places.find(item => mapEntryId(item.name) === id);
+  if (place) {
+    const name = place.name.replace(/\n/g, ' ');
+    const typeLabel = mapKindLabel(place.type ?? DEFAULT_PLACE_TYPE[place.kind]);
+    const subtitle = place.region !== name ? `${typeLabel} · ${place.region}` : typeLabel;
+    return { place: { name, subtitle, lore } };
+  }
+  const label = locations.labels.find(item => mapEntryId(item.name) === id);
+  if (label) {
+    const name = label.name.replace(/\n/g, ' ');
+    const kindLabel = mapKindLabel(label.kind);
+    const subtitle = label.region !== name ? `${kindLabel} · ${label.region}` : kindLabel;
+    return { place: { name, subtitle, lore } };
+  }
+  return undefined;
 }
 
 function findById<T extends { id: string }>(

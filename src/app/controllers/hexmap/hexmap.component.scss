@@ -1,39 +1,128 @@
+// the map fills the window below the navbar; --map-top is the navbar's height, kept up to date by the component,
+// and --theme-nav-overhang is any decoration a theme hangs below it (Arkhos's rim)
 .map-container {
-  position: absolute;
-  top: 0;
+  position: fixed;
+  // shows around a local map while it grows or shrinks
+  background: var(--theme-bg-color, #272b30);
+  top: calc(var(--map-top, 56px) + var(--theme-nav-overhang, 0px));
   left: 0;
   right: 0;
   bottom: 0;
-  margin: 30px;
+  transition: right 0.2s ease;
 }
 
-.map-search-overlay {
+// leave room for the pinned pages tray, as other pages do
+@media (min-width: 992px) {
+  :host-context(main.bookmarks-open) .map-container {
+    right: 332px;
+  }
+}
+
+.map-load-error {
   position: absolute;
-  top: 62px;
-  left: 56px;
-  z-index: 1000;
-  width: min(300px, calc(100vw - 130px));
+  top: 50%;
+  left: 50%;
+  z-index: 1010;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--theme-input-border);
+  border-radius: var(--bs-border-radius);
+  background: var(--theme-card-color);
+  color: var(--theme-text-color);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
 }
 
-.map-search-results {
-  max-height: 260px;
-  overflow-y: auto;
-  margin-top: 2px;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+.map-local-bar {
+  position: absolute;
+  top: 50px;
+  left: 10px;
+  z-index: 998;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  max-width: calc(100% - 80px);
+  padding: 0.28rem 0.65rem 0.28rem 0.45rem;
+  border: 1px solid var(--theme-input-border);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--theme-card-color) 95%, transparent);
+  color: var(--theme-text-color);
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.35);
+  font-size: 0.82rem;
 }
 
-.map-frame {
-  border: 2px solid black;
-  height: 96%;
-  margin-top: 50px;
-  margin-bottom: 25px;
+.map-local-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.1rem 0.35rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--theme-link-color);
+  font-weight: 500;
+  cursor: pointer;
+
+  &:hover,
+  &:focus-visible {
+    background: color-mix(in srgb, var(--theme-primary) 14%, transparent);
+  }
 }
 
-#map {
-  height: 100%;
+.map-local-sep {
+  opacity: 0.5;
+}
+
+.map-local-name {
+  font-family: 'IM Fell English', serif;
+  font-size: 0.95rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+// two stacked panes for moving between maps (map-transition.ts); in its resting state the showing pane
+// sets no z-index, opacity or transform, so Leaflet's controls still stack against the overlays above
+$pane-fade: 0.45s;
+
+.map-pane {
+  position: absolute;
+  inset: 0;
+  transition:
+    opacity $pane-fade ease,
+    transform $pane-fade ease;
+}
+
+.map-pane-hidden {
+  opacity: 0;
+}
+
+.map-pane-leaving {
+  z-index: 1;
+}
+
+.map-pane-shrunk {
+  transform: scale(0.88);
+}
+
+.map-pane-instant {
+  transition: none;
+}
+
+// map-transition.ts skips the animation too, swapping maps at once
+@media (prefers-reduced-motion: reduce) {
+  .map-pane {
+    transition: none;
+  }
 }
 
 .leaflet-container {
-  background: #272B30;
+  background: var(--theme-bg-color, #272b30);
   outline: 0;
+}
+
+.map-container.measuring .leaflet-container {
+  cursor: crosshair;
 }

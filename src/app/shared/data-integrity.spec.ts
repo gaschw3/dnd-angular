@@ -1,8 +1,18 @@
 import { describe, it, expect } from 'vitest';
-import { readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
+import { MAX_ZOOM, WORLD_HEIGHT, WORLD_WIDTH } from 'src/app/controllers/hexmap/map-config';
 import { DndClass } from 'src/app/models/dnd-class';
+import { GAZETTEER_FIELDS, GazetteerIndexEntry, GazetteerRegionFile } from 'src/app/models/gazetteer';
+import {
+  MAP_LABEL_KINDS,
+  MAP_PLACE_EFFECTS,
+  MAP_PLACE_TYPES,
+  MapLocationsFile,
+  flattenMapLocations,
+  mapEntryId
+} from 'src/app/models/map-location';
 import { spellSchool } from 'src/app/models/spell';
 import { crXpMap } from './helpers/monster/experienceMaps';
 import { mergeBrewSubclasses } from './services/dnd-data.service';
@@ -11,6 +21,15 @@ const readJson = (relativePath: string): any => {
   const fullPath = resolve(process.cwd(), 'src/assets/data', relativePath);
   return JSON.parse(readFileSync(fullPath, 'utf8'));
 };
+
+// map positions are world-image pixels, or local-map pixels for a group with its own map (whose size
+// comes from source art outside the repo, so only the lower bound is checked there)
+const isOnMap = (x: unknown, y: unknown, mapId?: string) =>
+  typeof x === 'number' &&
+  typeof y === 'number' &&
+  x >= 0 &&
+  y >= 0 &&
+  (mapId !== undefined || (x <= WORLD_WIDTH && y <= WORLD_HEIGHT));
 
 describe('JSON data asset integrity', () => {
   it('validates 2024/spells.json entries and school codes', () => {
@@ -122,15 +141,157 @@ describe('JSON data asset integrity', () => {
     }
   });
 
-  it('validates brew/mapLocations.json coordinate tuples', () => {
-    const mapData = readJson('brew/mapLocations.json');
-    for (const key of ['continents', 'countries', 'seas', 'cities', 'towns', 'shizomi']) {
-      expect(Array.isArray(mapData[key])).toBe(true);
-      for (const entry of mapData[key]) {
-        expect(entry.length).toBe(3);
-        expect(typeof entry[0]).toBe('string');
-        expect(typeof entry[1]).toBe('number');
-        expect(typeof entry[2]).toBe('number');
+  it('validates brew/mapLocations.json places sit on their map', () => {
+    const file: MapLocationsFile = readJson('brew/mapLocations.json');
+    for (const [group, lists] of Object.entries(file)) {
+      for (const key of Object.keys(lists)) {
+        expect(['map', 'labels', 'cities', 'towns', 'places', 'hidden', 'moving', 'effects'], `${group}.${key}`).toContain(key);
+      }
+      if (lists.map !== undefined) {
+        expect(typeof lists.map, `${group}.map`).toBe('string');
+      }
+    }
+    const mapData = flattenMapLocations(file);
+    expect(mapData.labels.length).toBeGreaterThan(0);
+    for (const { name, kind, size, path, mapId } of mapData.labels) {
+      expect(typeof name).toBe('string');
+      expect(MAP_LABEL_KINDS, name).toContain(kind);
+      expect(size, name).toBeGreaterThan(0);
+      expect(path.length, name).toBeGreaterThan(0);
+      for (const [x, y] of path) {
+        expect(isOnMap(x, y, mapId), `${name} at [${x}, ${y}]`).toBe(true);
+      }
+    }
+    for (const { name, x, y, type, region, mapId } of mapData.places) {
+      expect(typeof name).toBe('string');
+      expect(region.length, name).toBeGreaterThan(0);
+      expect(isOnMap(x, y, mapId), `${name} at [${x}, ${y}]`).toBe(true);
+      if (type !== undefined) {
+        expect(MAP_PLACE_TYPES, name).toContain(type);
+      }
+    }
+  });
+
+  it('gives brew/mapLocations.json moving places somewhere to go', () => {
+    const file: MapLocationsFile = readJson('brew/mapLocations.json');
+    for (const [group, lists] of Object.entries(file)) {
+      const placeNames = new Set(
+        [...(lists.cities ?? []), ...(lists.towns ?? []), ...(lists.places ?? []), ...(lists.hidden ?? [])].map(([name]) => name)
+      );
+      for (const [name, movement] of Object.entries(lists.moving ?? {})) {
+        const where = `${group}.moving.${name}`;
+        expect(lists.map, `${where}: only world places can move`).toBeUndefined();
+        expect(placeNames.has(name), `${where} isn't a place in ${group}`).toBe(true);
+        if ('route' in movement) {
+          expect(movement.route.length, where).toBeGreaterThan(1);
+          expect(movement.route.every(([x, y]) => isOnMap(x, y)), where).toBe(true);
+          expect(movement.days, where).toBeGreaterThan(0);
+        } else {
+          expect(movement.spots.length, where).toBeGreaterThan(1);
+          expect(movement.spots.every(([x, y]) => isOnMap(x, y)), where).toBe(true);
+          const [shortest, longest] = movement.seconds;
+          expect(shortest > 0 && longest >= shortest, `${where}.seconds`).toBe(true);
+          if (movement.pinZoom !== undefined) {
+            expect(movement.pinZoom >= 0 && movement.pinZoom <= MAX_ZOOM, `${where}.pinZoom`).toBe(true);
+          }
+          if (movement.art) {
+            expect(movement.art.size, where).toBeGreaterThan(0);
+            const artPath = resolve(process.cwd(), 'src/assets/map-art', movement.art.file);
+            expect(existsSync(artPath), `${where}.art`).toBe(true);
+          }
+        }
+      }
+    }
+  });
+
+  it('validates brew/mapLocations.json ambient place effects', () => {
+    const file: MapLocationsFile = readJson('brew/mapLocations.json');
+    for (const [group, lists] of Object.entries(file)) {
+      const placeNames = new Set(
+        [...(lists.cities ?? []), ...(lists.towns ?? []), ...(lists.places ?? []), ...(lists.hidden ?? [])].map(([name]) => name)
+      );
+      for (const [name, effect] of Object.entries(lists.effects ?? {})) {
+        const where = `${group}.effects.${name}`;
+        expect(lists.map, `${where}: only world places can have ambient effects`).toBeUndefined();
+        expect(placeNames.has(name), `${where} isn't a place in ${group}`).toBe(true);
+        expect(MAP_PLACE_EFFECTS, where).toContain(effect);
+      }
+    }
+  });
+
+  it('gives every brew/mapLocations.json label and place its own id', () => {
+    const file: MapLocationsFile = readJson('brew/mapLocations.json');
+    const owners = new Map<string, string[]>();
+    for (const [group, lists] of Object.entries(file)) {
+      const places = [...(lists.cities ?? []), ...(lists.towns ?? []), ...(lists.places ?? []), ...(lists.hidden ?? [])];
+      const names = [...(lists.labels ?? []).map(label => label.name), ...places.map(([name]) => name)];
+      for (const name of names) {
+        const id = mapEntryId(name);
+        owners.set(id, [...(owners.get(id) ?? []), `${group}: ${name.replace(/\n/g, ' ')}`]);
+      }
+    }
+    const duplicates = [...owners]
+      .filter(([, names]) => names.length > 1)
+      .map(([id, names]) => `${id} (${names.join(', ')})`);
+    expect(duplicates).toEqual([]);
+  });
+
+  // a local map opens from the world place whose id matches its key in scripts/map-sources.json,
+  // so renaming the place (or the key) would quietly drop the place card's map link
+  it('links every local map in scripts/map-sources.json to a world place and back', () => {
+    const sources = JSON.parse(readFileSync(resolve(process.cwd(), 'scripts/map-sources.json'), 'utf8'));
+    const localIds = Object.keys(sources.locals ?? {});
+    const file: MapLocationsFile = readJson('brew/mapLocations.json');
+    const worldPlaceIds = new Set(
+      flattenMapLocations(file)
+        .places.filter(entry => !entry.mapId)
+        .map(entry => mapEntryId(entry.name))
+    );
+    for (const id of localIds) {
+      expect(worldPlaceIds.has(id), `local map "${id}" has no world place with that id`).toBe(true);
+    }
+    for (const [group, lists] of Object.entries(file)) {
+      if (lists.map !== undefined) {
+        expect(localIds, `${group}.map`).toContain(lists.map);
+      }
+    }
+  });
+
+  it('validates brew/gazetteer/index.json and per-region entries against mapLocations.json', () => {
+    const index: GazetteerIndexEntry[] = readJson('brew/gazetteer/index.json');
+    expect(Array.isArray(index)).toBe(true);
+    expect(index.length).toBeGreaterThan(0);
+
+    const onDisk = readdirSync(resolve(process.cwd(), 'src/assets/data/brew/gazetteer'))
+      .filter(file => file.endsWith('.json') && file !== 'index.json')
+      .sort();
+    expect(index.map(entry => entry.file).sort(), 'unindexed gazetteer region file').toEqual(onDisk);
+
+    const { labels, places } = flattenMapLocations(readJson('brew/mapLocations.json'));
+    const mapIds = new Set([...labels, ...places].map(entry => mapEntryId(entry.name)));
+    const seen = new Set<string>();
+    for (const { region, file } of index) {
+      expect(typeof region, file).toBe('string');
+      expect(typeof file, region).toBe('string');
+      const group: GazetteerRegionFile = readJson(`brew/gazetteer/${file}`);
+      expect(typeof group, file).toBe('object');
+      for (const [name, entry] of Object.entries(group)) {
+        const id = mapEntryId(name);
+        expect(mapIds.has(id), `gazetteer "${region}.${name}" isn't a label or place in mapLocations.json`).toBe(true);
+        expect(seen.has(id), `duplicate gazetteer entry for "${name}"`).toBe(false);
+        seen.add(id);
+        for (const key of Object.keys(entry)) {
+          expect(GAZETTEER_FIELDS, `${region}.${name}.${key}`).toContain(key);
+        }
+        if (entry.summary !== undefined) {
+          expect(typeof entry.summary, `${region}.${name}.summary`).toBe('string');
+        }
+        for (const [fact, value] of Object.entries(entry.facts ?? {})) {
+          expect(typeof value, `${region}.${name}.facts.${fact}`).toBe('string');
+        }
+        if (entry.entries !== undefined) {
+          expect(Array.isArray(entry.entries), `${region}.${name}.entries`).toBe(true);
+        }
       }
     }
   });

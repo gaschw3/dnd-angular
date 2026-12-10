@@ -1,0 +1,21 @@
+{
+  "sourceDir": "../../D&D/world map",
+  "world": "app-webps/world-no-labels.webp",
+  "regionDir": "app-webps",
+  "regions": {
+    "arkhos": { "name": "Arkhos", "file": "arkhos-no-labels.webp", "bounds": [[4468.6, 1584.3], [4674.1, 1774.1]] },
+    "concordat": { "name": "Concordat", "file": "concordat-no-labels.webp", "bounds": [[4140.3, 906.8], [4265.3, 1059.1]] },
+    "denari": { "name": "Denari", "file": "denari-no-labels.webp", "bounds": [[1250.5, 1386.4], [1516.3, 1648.5]] },
+    "florin": { "name": "Florin", "file": "florin-no-labels.webp", "bounds": [[1503.2, 1418.2], [1877.8, 1659]] },
+    "fairpoint": { "name": "Fairpoint Hinterlands", "file": "sandpointer-hinterlands-no-labels.webp", "bounds": [[1622.5, 1544.5], [1649.2, 1559.5]] },
+    "pfennig": { "name": "Pfennig", "file": "pfennig-no-labels.webp", "bounds": [[1513.7, 1657.7], [1879.6, 1893.6]] },
+    "hokai": { "name": "Hokai", "file": "hokai-no-labels.webp", "bounds": [[7222.9, 1110.4], [7752.5, 1563.9]] },
+    "chult": { "name": "Chult", "file": "chult-no-labels.webp", "bounds": [[5823.3, 1992.9], [6217.3, 2629.5]] },
+    "shackles": { "name": "The Shackles", "file": "shackles-no-labels.webp", "bounds": [[6757.5, 1903], [7651.2, 2938.4]] },
+    "vale": { "name": "Hidden Vale", "file": "vale-no-labels.webp", "bounds": [[2747.5, 1302.8], [2771.3, 1332.5]] },
+    "sevencities": { "name": "Seven Cities", "file": "seven-cities-no-labels.webp", "bounds": [[1920.5, 586.3], [2106.9, 729.7]] }
+  },
+  "locals": {
+    "shizomi": { "name": "Shizomi", "file": "shizomi-googlemaps.webp", "labelBacking": true }
+  }
+}

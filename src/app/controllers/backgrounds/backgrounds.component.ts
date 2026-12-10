@@ -3,7 +3,7 @@ import { Component, computed, inject } from '@angular/core';
 import { BackgroundComponent } from './background/background.component';
 import { Background } from 'src/app/models/background';
 import { matchesPhrase, sourceColorClass, toPlainSearchText } from 'src/app/shared/helpers/format.utils';
-import { createListDetail, pageTitle } from 'src/app/shared/list-page/list-detail';
+import { createListDetail } from 'src/app/shared/list-page/list-detail';
 import { createQueryFilters, textParam } from 'src/app/shared/list-page/query-filters';
 import { SearchBarComponent } from 'src/app/shared/search-bar/search-bar.component';
 import { DndDataService } from 'src/app/shared/services/dnd-data.service';
@@ -18,7 +18,7 @@ export class BackgroundsComponent {
   readonly backgrounds = createListDetail({
     data: inject(DndDataService).getBackgrounds(),
     param: 'backgroundName',
-    listTitle: pageTitle('Backgrounds'),
+    listTitle: 'Backgrounds',
     basePath: '/backgrounds'
   });
 

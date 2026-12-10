@@ -1,9 +1,9 @@
 import { Component, computed, inject } from '@angular/core';
 
 import { ItemComponent } from './item/item.component';
-import { Item, ItemCategory } from 'src/app/models/item';
+import { ITEM_RARITIES, Item, ItemCategory, raritySlug } from 'src/app/models/item';
 import { matchesPhrase, sourceColorClass, titleCase } from 'src/app/shared/helpers/format.utils';
-import { createListDetail, pageTitle } from 'src/app/shared/list-page/list-detail';
+import { createListDetail } from 'src/app/shared/list-page/list-detail';
 import { choiceParam, createQueryFilters, listParam, textParam } from 'src/app/shared/list-page/query-filters';
 import { SearchBarComponent } from 'src/app/shared/search-bar/search-bar.component';
 import { DndDataService } from 'src/app/shared/services/dnd-data.service';
@@ -12,17 +12,6 @@ import {
   ReferenceTableColumn,
   ReferenceTableComponent
 } from 'src/app/shared/reference-table/reference-table.component';
-
-const RARITY_OPTIONS = ['none', 'common', 'uncommon', 'rare', 'very rare', 'legendary', 'artifact'] as const;
-
-const RARITY_SLUG_MAP: Record<string, string> = {
-  common: 'common',
-  uncommon: 'uncommon',
-  rare: 'rare',
-  'very rare': 'very-rare',
-  legendary: 'legendary',
-  artifact: 'artifact'
-};
 
 type ItemCategoryFilter = 'all' | ItemCategory;
 
@@ -34,12 +23,12 @@ const CATEGORY_FILTERS: readonly ItemCategoryFilter[] = ['all', 'magic', 'weapon
   templateUrl: './items.component.html'
 })
 export class ItemsComponent {
-  readonly rarityOptions = RARITY_OPTIONS;
+  readonly rarityOptions = ITEM_RARITIES;
 
   readonly items = createListDetail({
     data: inject(DndDataService).getItems(),
     param: 'itemName',
-    listTitle: pageTitle('Items'),
+    listTitle: 'Items',
     basePath: '/items',
     detailPaneId: 'item-detail-pane',
     titleOf: item => item.plainName
@@ -119,6 +108,6 @@ export class ItemsComponent {
   }
 
   getRaritySlug(rarity: string): string {
-    return RARITY_SLUG_MAP[rarity] || 'other';
+    return raritySlug(rarity);
   }
 }

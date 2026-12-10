@@ -1,0 +1,53 @@
+{
+  "Shizomi": {
+    "summary": "Neon-lit imperial capital of {@place Hokai}, where towering skyscrapers, magitech corporations, and glowing kami spirits crowd over land cleared from the {@place Yokai Forest} beneath the {@place World Tree}.",
+    "facts": {
+      "Nation": "{@place Hokai}",
+      "Government": "The Empress & Imperial Ministries",
+      "Currency": "Credit chips (silver standard)",
+      "Peoples": "Humans, ratfolk, tengu, tabaxi",
+      "Key Landmarks": "{@place Imperial Palace}, {@place World Tree}, {@place Yokai Forest}"
+    },
+    "entries": [
+      "Built on a cleared portion of the {@place Yokai Forest}, Shizomi is the seat of imperial power in {@place Hokai} and the crucible where modern magitech collides with the Spirit Realm. Looming skyscrapers blot out the sky, plunging the lower city into shadows lit only by glowing illusory signage, hovering lanterns, and the strange neon radiance of wandering kami.",
+      "Everyday life runs on magitech enabled by AetherCorp batteries and long-distance magic transmission breakthoughs: data-pads, holographic interfaces, hardware keys, hoverbikes, and experimental mechs share the streets with shrines and enhanced blades.",
+      {
+        "type": "entries",
+        "name": "Factions & Power Brokers",
+        "entries": [
+          {
+            "type": "list",
+            "items": [
+              {
+                "type": "item",
+                "name": "Imperials",
+                "entry": "The Empress and her Ministries regulate magitech to avoid malfunctions and keep from angering the kami. Recently, corporate conflicts have grown, while the officially outlawed ultra-traditionalist Ministry of Purity gathers quiet sympathizers within the bureaucracy."
+              },
+              {
+                "type": "item",
+                "name": "Corporations",
+                "entry": "Megacorps chafing under Imperial regulation. Notably: AetherCorp (energy, batteries), Yamato (high-tech security, mechs, insurance), Raijin (elemental magic think-tank), Empress's Choice (cut-rate goods), B&S Arcanics (a research firm), and Integrated Healthcare (medical supplies and denied claims)."
+              },
+              {
+                "type": "item",
+                "name": "Syndicates",
+                "entry": "Pragmatic criminal gangs concentrated in Shizomi's slums, especially {@place Ibo Heights}. Largely split into 4 Syndicates: The Neon Syndicate (underground pleasure economy), the Silk Syndicate (high society and banking), the Steel Syndicate (decentralized gunrunners and 'peacekeepers'), and the Ash Syndicate (thieves, sabotage, and wetwork)."
+              },
+              {
+                "type": "item",
+                "name": "Futurists",
+                "entry": "Radical inventors and researchers centered in {@place Eastside}, willing to trample the Spirit Realm in pursuit of progress."
+              },
+              {
+                "type": "item",
+                "name": "Preservers",
+                "entry": "Traditional servants of the kami living beneath the {@place World Tree} and in the {@place Yokai Forest}, broadly opposed to unchecked technological expansion, with extremist factions turning to eco-sabotage."
+              }
+            ]
+          }
+        ]
+      },
+      "Open Shizomi's city map from this card to explore its districts and landmarks up close."
+    ]
+  }
+}

@@ -13,6 +13,8 @@ import { Feat, RawFeat } from 'src/app/models/feat';
 import { OtherFeature, RawOtherFeature, hasKnownFeatureType, normalizeOtherFeature } from 'src/app/models/otherFeature';
 import { Condition, RawCondition, normalizeCondition } from 'src/app/models/condition';
 import { Rule, RawRule, normalizeRule } from 'src/app/models/rule';
+import { MAP_ROOT, MapLocal, MapLocationsData, MapLocationsFile, MapRegion, flattenMapLocations } from 'src/app/models/map-location';
+import { GazetteerEntry, GazetteerIndexEntry, GazetteerRegionFile, gazetteerById } from 'src/app/models/gazetteer';
 import { slugify } from 'src/app/shared/helpers/slug';
 
 const DATA_ROOT = 'assets/data';
@@ -145,7 +147,36 @@ export class DndDataService {
   }
 
   getMapLocations(): Observable<MapLocationsData> {
-    return this.cached('map-locations', () => this.getJson<MapLocationsData>('brew/mapLocations.json'));
+    return this.cached('map-locations', () =>
+      this.getJson<MapLocationsFile>('brew/mapLocations.json').pipe(map(flattenMapLocations))
+    );
+  }
+
+  // lore for map entries, keyed by map entry id; loaded apart from the map so it never holds up drawing it
+  getGazetteer(): Observable<ReadonlyMap<string, GazetteerEntry>> {
+    return this.cached('gazetteer', () =>
+      this.getJson<GazetteerIndexEntry[]>('brew/gazetteer/index.json').pipe(
+        switchMap(entries =>
+          entries.length
+            ? forkJoin(entries.map(entry => this.getJson<GazetteerRegionFile>(`brew/gazetteer/${entry.file}`)))
+            : of([])
+        ),
+        map(gazetteerById)
+      )
+    );
+  }
+
+  // generated regional/local map manifests; cached so returning to /map doesn't refetch them
+  getMapRegions(): Observable<MapRegion[]> {
+    return this.cached('map-regions', () =>
+      this.http.get<MapRegion[]>(`${MAP_ROOT}/regions.json`).pipe(catchError(() => of<MapRegion[]>([])))
+    );
+  }
+
+  getMapLocals(): Observable<MapLocal[]> {
+    return this.cached('map-locals', () =>
+      this.http.get<MapLocal[]>(`${MAP_ROOT}/locals.json`).pipe(catchError(() => of<MapLocal[]>([])))
+    );
   }
 
   private loadFeats(file: string): Observable<Feat[]> {
@@ -227,15 +258,4 @@ function groupByClassName<T extends { className?: string }>(entries: T[]): Map<s
     grouped.set(key, list);
   }
   return grouped;
-}
-
-export type MapCoordEntry = [string, number, number];
-
-export interface MapLocationsData {
-  continents: MapCoordEntry[];
-  countries: MapCoordEntry[];
-  seas: MapCoordEntry[];
-  cities: MapCoordEntry[];
-  towns: MapCoordEntry[];
-  shizomi: MapCoordEntry[];
 }

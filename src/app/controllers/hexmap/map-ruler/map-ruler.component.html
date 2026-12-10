@@ -1,0 +1,85 @@
+@if (map()) {
+  <div class="map-scale-dock" [class.ruler-open]="active()">
+    @if (scaleBar(); as bar) {
+      <div class="map-scale-bar" aria-label="Map scale">
+        <div class="map-scale-track" [style.width.px]="bar.widthPx">
+          <span class="map-scale-seg"></span>
+          <span class="map-scale-seg"></span>
+          <span class="map-scale-seg"></span>
+          <span class="map-scale-seg"></span>
+        </div>
+        <div class="map-scale-text">
+          <strong>{{ bar.distanceLabel }}</strong>
+          <span aria-hidden="true">·</span>
+          <span>{{ bar.travelLabel }}</span>
+          @if (bar.scale === 'mousefolk') {
+            <span class="map-scale-tag">Mousefolk</span>
+          }
+        </div>
+      </div>
+    }
+
+    <button
+      type="button"
+      class="map-ruler-toggle"
+      [class.active]="active()"
+      (click)="toggle()"
+      [attr.aria-pressed]="active()"
+      [title]="active() ? 'Exit travel ruler (Esc)' : 'Measure travel distance'"
+      aria-label="Measure travel distance"
+    >
+      <fa-icon [icon]="faRuler" aria-hidden="true" />
+    </button>
+  </div>
+
+  @if (active()) {
+    <section class="map-ruler-panel" aria-label="Travel ruler">
+      <div class="map-ruler-header">
+        <div class="map-ruler-title">
+          <fa-icon [icon]="faRuler" class="map-ruler-accent" aria-hidden="true" />
+          <span>{{ routeTitle() }}</span>
+        </div>
+        <div class="map-ruler-actions">
+          @if (waypoints().length > 0) {
+            <button type="button" class="map-ruler-icon-btn" (click)="undo()" title="Undo last point (Backspace / right-click)" aria-label="Undo last waypoint">
+              <fa-icon [icon]="faRotateLeft" aria-hidden="true" />
+            </button>
+            <button type="button" class="map-ruler-icon-btn" (click)="clear()" title="Clear route" aria-label="Clear route">
+              <fa-icon [icon]="faTrash" aria-hidden="true" />
+            </button>
+          }
+          <button type="button" class="map-ruler-icon-btn" (click)="close()" title="Close ruler (Esc)" aria-label="Close travel ruler">
+            <fa-icon [icon]="faXmark" aria-hidden="true" />
+          </button>
+        </div>
+      </div>
+
+      @if (waypoints().length === 0) {
+        <p class="map-ruler-hint">Click anywhere on the map to measure a journey. Right-click to exit.</p>
+      } @else if (waypoints().length === 1) {
+        <p class="map-ruler-hint">
+          Click the next waypoint, or right-click to undo.
+          @if (previewLegLabel(); as leg) {
+            <strong class="map-ruler-preview">Next leg: {{ leg }}</strong>
+          }
+        </p>
+      } @else {
+        <div class="map-ruler-summary">
+          <span class="map-ruler-total">{{ totalDistanceLabel() }}</span>
+          @if (previewLegLabel(); as leg) {
+            <span class="map-ruler-next">+ {{ leg }}</span>
+          }
+        </div>
+        <div class="map-ruler-estimates">
+          @for (est of estimates(); track est.label) {
+            <div class="map-ruler-est" [class.emphasis]="est.emphasis">
+              <span class="map-ruler-est-label">{{ est.label }}</span>
+              <strong class="map-ruler-est-time">{{ est.duration }}</strong>
+              <small class="map-ruler-est-rate">{{ est.detail }}</small>
+            </div>
+          }
+        </div>
+      }
+    </section>
+  }
+}

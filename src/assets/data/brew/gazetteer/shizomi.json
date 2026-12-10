@@ -1,0 +1,67 @@
+{
+  "Imperial City": {
+    "summary": "High white walls at the center of {@place Shizomi}, enclose the Imperial Ministries, Training academies, bureaucratic offices, and the {@place Imperial Palace}."
+  },
+  "FinCom": {
+    "summary": "Shizomi's financial and commercial core, packed with megacorp headquarters, military outposts, and opulent clubs."
+  },
+  "Eastside": {
+    "summary": "A gleaming new research district of coloured-glass towers patrolled by surveillance drones and experimental origami mechs.",
+    "facts": {
+      "Faction Stronghold": "The Futurists"
+    },
+    "entries": [
+      "Eastside is the stronghold of radical inventors and researchers pushing the boundaries of magitech, even at the expense of the Spirit Realm."
+    ]
+  },
+  "Underbranch (NoTo)": {
+    "summary": "Former slum beneath the boughs of the {@place World Tree}, rebranded \"North of Tori\" as a trendy retreat back to nature.",
+    "facts": {
+      "Key Landmark": "{@place World Tree}",
+      "Faction Stronghold": "Preservers"
+    },
+    "entries": [
+      "Traditional Preservers who serve the kami still dwell beneath the {@place World Tree} and along the nearby {@place Yokai Forest}, eying Shizomi's relentless expansion with deepening hostility."
+    ]
+  },
+  "Forge Hill": {
+    "summary": "A mostly residential ward between the {@place Waterfront} docks and {@place FinCom}, its old forges shuttered or replaced by AetherTech."
+  },
+  "Waterfront": {
+    "summary": "Shizomi's largest and busiest ports, flanked by sprawling warehouses and markets that double as smuggling hubs.",
+    "facts": {
+      "Character": "Shipping, warehouses & black-market trade"
+    }
+  },
+  "A&E": {
+    "summary": "Shizomi's Arts & Entertainment district features hot springs, airships, and the Great Market by day with shadowy dealers and fighting pits taking their place at night.",
+    "facts": {
+      "Full Name": "Arts & Entertainment"
+    },
+    "entries": [
+      "On Shizomi's eastern coast, the Arts & Entertainment district officially boasts a world-class hot spring resort, {@place Hokai}'s first airship platform, and the sprawling Great Market.",
+      "Unofficially, A&E is more famous for what opens after dark: the Night Market, a simulcast fighting pit, and a bar notorious for serving \"Riot Punch.\""
+    ]
+  },
+  "Ibo Heights": {
+    "summary": "Artificially reclaimed land raised over a fetid swamp, now the largest stronghold of Shizomi's Syndicate gangs.",
+    "facts": {
+      "Faction Stronghold": "The Syndicates"
+    }
+  },
+  "AetherCorp": {
+    "summary": "A southern island recently purchased by AetherCorp for an expanded manufacturing depot and a new Aether Reactor.",
+    "facts": {
+      "Former Use": "Port authority & customs island"
+    },
+    "entries": [
+      "Linked to {@place FinCom} by a long southern bridge, this island was formerly used by Shizomi's port authority and customs offices. AetherCorp bought the island outright to build an expanded manufacturing depot and a state-of-the-art Aether Reactor scheduled to open later this year."
+    ]
+  },
+  "Imperial Palace": {
+    "summary": "The lacquered, multi-courtyard citadel at the heart of {@place Shizomi}, ringed by carp moats and ceremonial bridges.",
+    "facts": {
+      "Access": "Outer courts open by writ; inner gardens restricted"
+    }
+  }
+}

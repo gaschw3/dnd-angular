@@ -1,0 +1,19 @@
+@let lore = entry();
+@if (lore.summary) {
+  <p class="gazetteer-summary" [innerHtml]="lore.summary | richText"></p>
+}
+@if (facts().length > 0) {
+  <dl class="gazetteer-facts display-header-pills">
+    @for (fact of facts(); track fact[0]) {
+      <div class="display-meta-pill gazetteer-fact">
+        <dt class="display-meta-label">{{ fact[0] }}</dt>
+        <dd class="display-meta-value" [innerHtml]="fact[1] | richText"></dd>
+      </div>
+    }
+  </dl>
+}
+@if (mode() === 'full' && lore.entries?.length) {
+  <div class="gazetteer-body">
+    <app-entry-renderer [entries]="lore.entries" parent="" />
+  </div>
+}

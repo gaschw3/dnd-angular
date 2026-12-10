@@ -2,6 +2,7 @@ import { Component, DestroyRef, OnInit, computed, inject, signal } from '@angula
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { UpperCasePipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { forkJoin } from 'rxjs';
 import { IconComponent } from 'src/app/shared/icon/icon.component';
 import { faCopy, faCheck, faMinus, faPlus, faRotateLeft } from '@fortawesome/free-solid-svg-icons';
@@ -12,7 +13,8 @@ import { Background } from 'src/app/models/background';
 import { isEntryObject } from 'src/app/models/entry';
 import { Feat } from 'src/app/models/feat';
 import { createCopyFeedback } from 'src/app/shared/helpers/clipboard';
-import { formatAbilityModifier } from 'src/app/shared/helpers/format.utils';
+import { abilityModifier, formatAbilityModifier } from 'src/app/shared/helpers/format.utils';
+import { showServerError } from 'src/app/shared/helpers/navigation';
 import { readJson, writeJson } from 'src/app/shared/helpers/storage';
 import { DndDataService } from 'src/app/shared/services/dnd-data.service';
 
@@ -105,6 +107,7 @@ export class CharacterBuilderComponent implements OnInit {
   readonly copied = this.clipboard.copied;
 
   private dataService = inject(DndDataService);
+  private router = inject(Router);
   private destroyRef = inject(DestroyRef);
 
   readonly minScore = computed(() => (this.extendedRange() ? 6 : 8));
@@ -182,18 +185,21 @@ export class CharacterBuilderComponent implements OnInit {
       feats: this.dataService.getFeats()
     })
       .pipe(takeUntilDestroyed(this.destroyRef))
-      .subscribe(({ backgrounds, feats }) => {
-        this.backgrounds.set(backgrounds);
-        const origins = feats.filter(f => f.category === 'O');
-        this.originFeats.set(origins);
-        if (this.selectedBackgroundId() && !this.selectedBackground()) {
-          this.selectedBackgroundId.set(null);
-        }
-        const selectedOrigin = this.selectedOriginFeatId();
-        if (selectedOrigin && !origins.some(f => f.id === selectedOrigin)) {
-          this.selectedOriginFeatId.set(null);
-        }
-        this.enforceAllowedBonuses();
+      .subscribe({
+        next: ({ backgrounds, feats }) => {
+          this.backgrounds.set(backgrounds);
+          const origins = feats.filter(f => f.category === 'O');
+          this.originFeats.set(origins);
+          if (this.selectedBackgroundId() && !this.selectedBackground()) {
+            this.selectedBackgroundId.set(null);
+          }
+          const selectedOrigin = this.selectedOriginFeatId();
+          if (selectedOrigin && !origins.some(f => f.id === selectedOrigin)) {
+            this.selectedOriginFeatId.set(null);
+          }
+          this.enforceAllowedBonuses();
+        },
+        error: () => showServerError(this.router)
       });
   }
 
@@ -321,7 +327,7 @@ export class CharacterBuilderComponent implements OnInit {
   }
 
   getModNum(stat: AbilityStat): number {
-    return parseInt(this.getMod(stat), 10);
+    return abilityModifier(this.getTotalScore(stat));
   }
 
   getBackgroundAbilitySummary(bg: Background): string {

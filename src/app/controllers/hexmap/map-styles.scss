@@ -1,0 +1,6 @@
+// Lazy-loaded stylesheet for /map (configured with inject: false in angular.json) so Leaflet
+// and global map label/control/effect rules stay out of the initial CSS bundle for other pages.
+@use 'leaflet/dist/leaflet.css';
+@use './map-labels';
+@use './map-controls';
+@use './map-effects';

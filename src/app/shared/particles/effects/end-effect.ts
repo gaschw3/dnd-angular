@@ -1,12 +1,13 @@
 // Iridescent oil pool with shimmer-y gas vapor rising with oil drips from nav
 
-import { TAU, drawGlow, glowSprite, pick, prefersReducedMotion, rand } from './effect-utils';
+import { prefersReducedMotion } from 'src/app/shared/helpers/motion';
+import { TAU, drawGlow, glowSprite, pick, rand } from './effect-utils';
 import { EffectFrame, EffectLayout, ThemeEffect } from './theme-effect';
 
 // modifiers for gas vapor mirage effect, probably don't change them
 const SHIMMER_STRIP = 4;
 const SHIMMER_PAD = 8;
-const MIRAGE_TILE = 256;
+export const MIRAGE_TILE = 256;
 // throttle SVG backdrop-filter DOM updates so Chromium doesn't re-rasterize at 120-144Hz
 const MIRAGE_STEP = 1 / 24;
 const WAVE_STEP = 24;
@@ -158,7 +159,7 @@ export class EndEffect implements ThemeEffect {
     // the pool and its vapor are drawn to a side layer (sized to the shimmer band), then copied back in wavering strips
     const shimmerTop = Math.floor(Math.max(0, h - h * 0.3 - 110));
     const regionH = h - shimmerTop;
-    const shimmerLayer = prefersReducedMotion ? null : this.oilLayerContext(shimmerTop, regionH);
+    const shimmerLayer = prefersReducedMotion() ? null : this.oilLayerContext(shimmerTop, regionH);
     if (shimmerLayer) {
       shimmerLayer.clearRect(-SHIMMER_PAD, shimmerTop, w + SHIMMER_PAD * 2, regionH);
     }

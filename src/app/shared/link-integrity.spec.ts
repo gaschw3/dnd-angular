@@ -10,6 +10,7 @@ import { Feat } from 'src/app/models/feat';
 import { normalizeItem } from 'src/app/models/item';
 import { normalizeMonster } from 'src/app/models/monster';
 import { hasKnownFeatureType, normalizeOtherFeature } from 'src/app/models/otherFeature';
+import { flattenMapLocations, mapEntryId } from 'src/app/models/map-location';
 import { normalizeRule } from 'src/app/models/rule';
 import { Spell } from 'src/app/models/spell';
 import { isRenderedTag, transformLinks } from './helpers/linkmaker';
@@ -40,12 +41,20 @@ function buildIdIndex(): Record<string, Set<string>> {
     ancestries: ids(readJson('2024/ancestry.json').map(normalizeAncestry)),
     'other-features': ids(readJson('2026/otherFeatures.json').filter(hasKnownFeatureType).map(normalizeOtherFeature)),
     conditions: ids(readJson('2026/conditions.json').map(normalizeCondition)),
-    rules: ids(readJson('2026/rules.json').map(normalizeRule))
+    rules: ids(readJson('2026/rules.json').map(normalizeRule)),
+    map: new Set(mapEntryNames().map(mapEntryId))
   };
+}
+
+// every label and place on the map
+function mapEntryNames(): string[] {
+  const { labels, places } = flattenMapLocations(readJson('brew/mapLocations.json'));
+  return [...labels.map(label => label.name), ...places.map(place => place.name)];
 }
 
 function dataFiles(): string[] {
   const classIndex: { file: string }[] = readJson('2026/classes/index.json');
+  const gazetteerIndex: { file: string }[] = readJson('brew/gazetteer/index.json');
   return [
     '2024/spells.json',
     '2023/bestiary.json',
@@ -58,6 +67,7 @@ function dataFiles(): string[] {
     '2026/conditions.json',
     '2026/rules.json',
     '2026/classes/brew.json',
+    ...gazetteerIndex.map(entry => `brew/gazetteer/${entry.file}`),
     ...classIndex.map(entry => `2026/classes/${entry.file}`)
   ];
 }

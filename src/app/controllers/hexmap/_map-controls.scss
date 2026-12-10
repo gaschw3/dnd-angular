@@ -1,0 +1,182 @@
+// Leaflet's controls and popups in the site's theme colours. Global because Leaflet builds these
+// elements outside the component; each rule is nested under .map-container .leaflet-container so it
+// outranks leaflet.css, which loads after the app's styles.
+
+$control-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+$control-border: 1px solid var(--theme-input-border, rgba(127, 127, 127, 0.4));
+
+// three stacked sheets, drawn in the text colour through a mask
+$layers-icon: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linejoin='round'%3e%3cpath d='M12 2.5 2.5 7.5l9.5 5 9.5-5z'/%3e%3cpath d='m2.5 12 9.5 5 9.5-5'/%3e%3cpath d='m2.5 16.5 9.5 5 9.5-5'/%3e%3c/svg%3e");
+
+.map-container .leaflet-container {
+  font-family: var(--bs-body-font-family);
+  font-size: 0.85rem;
+
+  // zoom buttons
+  .leaflet-bar {
+    border: $control-border;
+    border-radius: var(--bs-border-radius);
+    box-shadow: $control-shadow;
+    background-clip: border-box;
+    overflow: hidden;
+
+    a {
+      width: 32px;
+      height: 32px;
+      line-height: 32px;
+      font-size: 1.1rem;
+      font-weight: 400;
+      background-color: var(--theme-card-color);
+      color: var(--theme-text-color);
+      border-bottom: $control-border;
+      border-radius: 0;
+
+      &:last-child {
+        border-bottom: 0;
+      }
+
+      &:hover,
+      &:focus-visible {
+        background-color: var(--theme-card-hover, var(--theme-card-color));
+        color: var(--theme-primary);
+      }
+
+      &.leaflet-disabled {
+        background-color: var(--theme-card-color);
+        color: var(--theme-text-color);
+        opacity: 0.4;
+      }
+
+      @media (pointer: coarse) {
+        width: 40px;
+        height: 40px;
+        line-height: 40px;
+        font-size: 1.25rem;
+      }
+    }
+  }
+
+  // leave room below the zoom buttons for the scale bar + ruler button dock on the world map
+  .leaflet-bottom.leaflet-right .leaflet-control-zoom {
+    margin-bottom: 54px;
+  }
+
+  // keep the expanded layers panel above the search bar on narrow screens
+  .leaflet-top.leaflet-right:has(.leaflet-control-layers-expanded) {
+    z-index: 1020;
+  }
+
+  // layers toggle and list
+  .leaflet-control-layers {
+    border: $control-border;
+    border-radius: var(--bs-border-radius);
+    box-shadow: $control-shadow;
+    background: var(--theme-card-color);
+    color: var(--theme-text-color);
+  }
+
+  .leaflet-control-layers-toggle {
+    position: relative;
+    width: 36px;
+    height: 36px;
+    background-image: none;
+    color: var(--theme-text-color);
+
+    &:hover {
+      color: var(--theme-primary);
+    }
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 7px;
+      background-color: currentColor;
+      mask: $layers-icon center / contain no-repeat;
+    }
+  }
+
+  .leaflet-control-layers-expanded {
+    padding: 0.5rem 0.75rem 0.5rem 0.6rem;
+    color: var(--theme-text-color);
+    background: var(--theme-card-color);
+
+    label {
+      margin-bottom: 0.15rem;
+      cursor: pointer;
+    }
+
+    input {
+      accent-color: var(--theme-primary);
+      margin-right: 0.35rem;
+    }
+  }
+
+  .leaflet-control-layers-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding-bottom: 0.4rem;
+    margin-bottom: 0.4rem;
+    border-bottom: $control-border;
+  }
+
+  .leaflet-control-layers-action {
+    flex: 1 1 0;
+    padding: 0.2rem 0.45rem;
+    border: $control-border;
+    border-radius: var(--bs-border-radius-sm, 0.25rem);
+    background: transparent;
+    color: var(--theme-text-color);
+    font-size: 0.78rem;
+    font-weight: 500;
+    line-height: 1.3;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+
+    &:hover:not(:disabled),
+    &:focus-visible:not(:disabled) {
+      background-color: var(--theme-card-hover, color-mix(in srgb, var(--theme-primary) 14%, transparent));
+      border-color: var(--theme-primary);
+      color: var(--theme-primary);
+    }
+
+    &:disabled {
+      opacity: 0.42;
+      cursor: default;
+    }
+  }
+
+  .leaflet-control-layers-separator {
+    border-top: $control-border;
+  }
+
+  .leaflet-control-attribution {
+    background: color-mix(in srgb, var(--theme-card-color) 75%, transparent);
+    color: var(--theme-text-color);
+
+    a {
+      color: var(--theme-link-color);
+    }
+  }
+
+  .leaflet-popup-content-wrapper,
+  .leaflet-popup-tip {
+    background: var(--theme-card-color);
+    color: var(--theme-text-color);
+    box-shadow: $control-shadow;
+  }
+
+  .leaflet-popup-content-wrapper {
+    border: $control-border;
+    border-radius: var(--bs-border-radius);
+  }
+
+  a.leaflet-popup-close-button {
+    color: var(--theme-text-color);
+  }
+}
+
+.map-container.in-local-map .leaflet-container .leaflet-bottom.leaflet-right .leaflet-control-zoom {
+  margin-bottom: 10px;
+}

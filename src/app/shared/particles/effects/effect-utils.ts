@@ -6,8 +6,6 @@ export const rand = (a: number, b: number): number => a + Math.random() * (b - a
 
 export const pick = <T>(list: readonly T[]): T => list[Math.floor(Math.random() * list.length)];
 
-export const prefersReducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
-
 // free-floating particles shift by scrollY x depth x this
 export const PARALLAX = 0.1;
 

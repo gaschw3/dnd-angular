@@ -1,6 +1,6 @@
 import { DecimalPipe } from '@angular/common';
 import { Component, computed, input } from '@angular/core';
-import { Item } from 'src/app/models/item';
+import { Item, raritySlug } from 'src/app/models/item';
 import { DetailHeaderComponent } from 'src/app/shared/detail-header/detail-header.component';
 import { EntryRendererComponent } from 'src/app/shared/entry-renderer/entry-renderer.component';
 import { capitalize, titleCase } from 'src/app/shared/helpers/format.utils';
@@ -19,7 +19,7 @@ export class ItemComponent {
     if (!r || r === 'none') {
       return '';
     }
-    return `item-rarity-accent-${r.replace(/\s+/g, '-')}`;
+    return `item-rarity-accent-${raritySlug(r)}`;
   });
 
   readonly rarityLabel = computed(() => {

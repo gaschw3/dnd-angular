@@ -1,0 +1,269 @@
+:host {
+  position: absolute;
+  top: 52px;
+  left: 10px;
+  z-index: 995;
+  width: min(320px, calc(100% - 20px));
+  padding: 0.7rem 0.8rem;
+  border: 1px solid var(--theme-input-border);
+  border-radius: var(--bs-border-radius);
+  background: color-mix(in srgb, var(--theme-card-color) 95%, transparent);
+  color: var(--theme-text-color);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.42);
+  backdrop-filter: blur(6px);
+  animation: map-card-in 0.16s ease-out;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+
+  @media (max-width: 767.98px) {
+    top: auto;
+    bottom: 10px;
+    right: 64px;
+    width: auto;
+    max-height: 46%;
+    overflow-y: auto;
+  }
+}
+
+// below the local map's breadcrumb bar
+@media (min-width: 768px) {
+  :host-context(.in-local-map) {
+    top: 90px;
+  }
+}
+
+// the reading panel: a taller, wider column on the left, or most of the screen's height on phones;
+// the map keeps the place clear of it using the same sizes (readingPanelInset in hexmap.component.ts)
+:host(.expanded) {
+  // over Leaflet's controls (1000), which the phone sheet runs across, but under the search box (1005)
+  z-index: 1001;
+  width: min(440px, calc(100% - 20px));
+  bottom: 10px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+
+  @media (max-width: 767.98px) {
+    right: 10px;
+    width: auto;
+    height: 70%;
+    max-height: none;
+  }
+
+  // the title and actions stay in view while scrolling through a long entry; sticking happens inside
+  // the panel's padding, so the offset matches it to sit flush with the top
+  .map-place-card-header {
+    position: sticky;
+    top: -0.7rem;
+    z-index: 1;
+    margin: -0.7rem -0.8rem 0;
+    padding: 0.7rem 0.8rem 0.6rem;
+    background: var(--theme-card-color);
+    border-bottom: 2px solid var(--theme-primary);
+  }
+
+  .map-place-card-lore {
+    margin-top: 0.75rem;
+  }
+}
+
+@keyframes map-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.map-place-card-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+
+  // mirrors DetailHeaderComponent's accent rule when content sits below the header
+  &.has-body {
+    padding-bottom: 0.55rem;
+    border-bottom: 2px solid var(--theme-primary);
+  }
+}
+
+.map-place-card-badge {
+  width: 34px;
+  height: 34px;
+  border: 1.5px solid color-mix(in srgb, var(--pin-color, #fff7e6) 65%, transparent);
+  font-size: 0.95rem;
+}
+
+.map-place-card-title {
+  min-width: 0;
+  flex: 1;
+
+  h2 {
+    margin: 0;
+    font-family: var(--theme-header-font, 'IM Fell English', serif);
+    font-size: 1.35rem;
+    line-height: 1.15;
+    color: var(--theme-header-color);
+  }
+}
+
+.map-place-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem;
+  margin-top: 0.15rem;
+  font-size: 0.8rem;
+  opacity: 0.82;
+}
+
+.map-place-card-region {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--theme-link-color);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+
+  &:hover {
+    opacity: 0.85;
+  }
+}
+
+.map-place-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+  flex-shrink: 0;
+}
+
+.map-card-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: var(--bs-border-radius-sm);
+  background: transparent;
+  color: inherit;
+  opacity: 0.78;
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s, opacity 0.15s;
+
+  &:hover,
+  &:focus-visible,
+  &.active {
+    opacity: 1;
+    color: var(--theme-primary);
+    background: color-mix(in srgb, var(--theme-text-color) 10%, transparent);
+  }
+}
+
+.map-place-card-lore {
+  margin-top: 0.6rem;
+  font-size: 0.88rem;
+}
+
+.map-place-card-more {
+  font-size: 0.78rem;
+  padding: 0.2rem 0.55rem;
+}
+
+.map-place-card-whisper {
+  margin: 0.5rem 0 0;
+  padding: 0.35rem 0.55rem;
+  border-left: 2px solid rgba(124, 236, 224, 0.75);
+  border-radius: 0 var(--bs-border-radius-sm) var(--bs-border-radius-sm) 0;
+  background: rgba(114, 228, 214, 0.08);
+  color: color-mix(in srgb, #9ef4eb 70%, var(--theme-text-color));
+  font-size: 0.78rem;
+  font-style: italic;
+}
+
+.map-local-preview {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 112px;
+  margin-top: 0.6rem;
+  padding: 0;
+  overflow: hidden;
+  border-radius: var(--bs-border-radius-sm);
+  border: 1px solid var(--theme-input-border);
+  background: rgba(0, 0, 0, 0.35);
+  cursor: pointer;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.25s ease;
+  }
+
+  &:hover img,
+  &:focus-visible img {
+    transform: scale(1.04);
+  }
+}
+
+.map-local-preview-cta {
+  position: absolute;
+  inset: auto 0 0 0;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.45rem 0.6rem 0.38rem;
+  background: linear-gradient(to top, rgba(12, 10, 8, 0.88), rgba(12, 10, 8, 0.45) 70%, transparent);
+  color: #fff;
+  font-size: 0.82rem;
+  font-weight: 500;
+
+  small {
+    opacity: 0.78;
+    font-weight: 400;
+  }
+}
+
+.map-place-card-related {
+  margin-top: 0.6rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--theme-input-border);
+}
+
+.map-place-card-heading {
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--theme-primary);
+  margin-bottom: 0.4rem;
+}
+
+.map-place-card-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+
+.map-place-chip {
+  padding: 0.18rem 0.5rem 0.18rem 0.3rem;
+  font-size: 0.78rem;
+}
+
+.map-chip-icon {
+  width: 16px;
+  height: 16px;
+  font-size: 0.62rem;
+}
+
+.map-chip-lore {
+  font-size: 0.65rem;
+  opacity: 0.65;
+}

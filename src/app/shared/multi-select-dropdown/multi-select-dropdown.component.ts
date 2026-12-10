@@ -63,8 +63,4 @@ export class MultiSelectDropdownComponent {
   onEscape(): void {
     this.isOpen.set(false);
   }
-
-  close(): void {
-    this.isOpen.set(false);
-  }
 }

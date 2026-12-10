@@ -14,7 +14,9 @@
     "convert:conditions": "node scripts/convert-conditions.mjs",
     "convert:rules": "node scripts/convert-rules.mjs",
     "convert:all": "npm run convert:classes && npm run convert:backgrounds && npm run convert:feats && npm run convert:optional-features && npm run convert:conditions && npm run convert:rules",
-    "sort:json": "node scripts/sort-json.mjs"
+    "sort:json": "node scripts/sort-json.mjs",
+    "build:map": "node scripts/build-map-tiles.mjs",
+    "deploy": "npm run build:map && ng deploy --base-href=https://gaschw3.github.io/dnd-angular/"
   },
   "private": true,
   "engines": {
@@ -41,11 +43,13 @@
     "@angular/cli": "^22.0.0",
     "@angular/compiler-cli": "^22.0.0",
     "@eslint/js": "^10.0.1",
+    "@types/leaflet": "^1.9.23",
     "@types/node": "^22.0.0",
     "angular-cli-ghpages": "^2.0.2",
     "angular-eslint": "22.8.0",
     "eslint": "^10.14.0",
     "jsdom": "^31.0.1",
+    "sharp": "^0.35.6",
     "typescript": "~6.0.0",
     "typescript-eslint": "8.72.2",
     "vitest": "^5.1.1"

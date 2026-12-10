@@ -16,7 +16,8 @@ export const ROUTED_TAGS: Readonly<Record<string, string>> = {
   status: 'conditions',
   disease: 'conditions',
   rule: 'rules',
-  variantrule: 'rules'
+  variantrule: 'rules',
+  place: 'map'
 };
 
 // tags with their own formatting in renderTag

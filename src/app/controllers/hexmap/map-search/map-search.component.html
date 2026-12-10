@@ -1,0 +1,47 @@
+<div class="input-group input-group-sm">
+  <span class="input-group-text"><fa-icon [icon]="faLocationDot" aria-hidden="true" /></span>
+  <input
+    type="search"
+    class="form-control"
+    placeholder="Fly to location (city, town, sea, etc.)"
+    [ngModel]="query()"
+    (ngModelChange)="onInput($event)"
+    (focus)="open.set(true)"
+    (keydown)="onKeydown($event)"
+    role="combobox"
+    aria-autocomplete="list"
+    aria-controls="map-search-results"
+    [attr.aria-expanded]="results().length > 0"
+    [attr.aria-activedescendant]="results().length > 0 ? 'map-search-result-' + activeIndex() : null"
+    aria-label="Search map locations"
+  />
+</div>
+@if (results().length > 0) {
+  <div id="map-search-results" class="map-search-results list-group" role="listbox" aria-label="Map locations">
+    @for (loc of results(); track loc.id; let i = $index) {
+      <!-- arrow keys in the search box move through these, so they stay out of the tab order -->
+      <button
+        type="button"
+        role="option"
+        tabindex="-1"
+        [id]="'map-search-result-' + i"
+        [attr.aria-selected]="i === activeIndex()"
+        class="list-group-item list-group-item-action py-1 px-2 d-flex justify-content-between align-items-center gap-2"
+        [class.active]="i === activeIndex()"
+        (mouseenter)="activeIndex.set(i)"
+        (click)="selectResult(loc)"
+      >
+        <span class="d-flex align-items-center gap-2 text-truncate">
+          <span [class]="'map-tone-disc map-result-icon ' + loc.toneClass">
+            <fa-icon [icon]="loc.icon" aria-hidden="true" />
+          </span>
+          <span class="text-truncate">{{ loc.name }}</span>
+          @if (hasLore(loc.id)) {
+            <fa-icon class="map-result-lore" [icon]="faBookOpen" title="Has a gazetteer entry" aria-label="Has a gazetteer entry" />
+          }
+        </span>
+        <small class="opacity-75 text-end text-nowrap">{{ loc.category }}{{ loc.region !== loc.name ? ' · ' + loc.region : '' }}</small>
+      </button>
+    }
+  </div>
+}

@@ -17,10 +17,6 @@ export class LevelTableComponent {
 
   private viewport = inject(ViewportScroller);
 
-  constructor() {
-    this.viewport.setOffset([0, 85]);
-  }
-
   readonly levelRows = computed(() => this.dndClass().levelTable.slice(1));
 
   readonly featuresByLevel = computed(() => {
@@ -49,7 +45,6 @@ export class LevelTableComponent {
   }
 
   jumpToFeature(id: string): void {
-    this.viewport.setOffset([0, 85]);
     this.viewport.scrollToAnchor(id);
     this.talk.emit(id);
   }

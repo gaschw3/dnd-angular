@@ -131,6 +131,7 @@ describe('QuickSearchComponent incremental index', () => {
     const fixture = TestBed.createComponent(QuickSearchComponent);
     const component = fixture.componentInstance;
     component.open();
+    fixture.detectChanges();
 
     expect(component.loading()).toBe(true);
     expect(component.results().map(r => r.name)).toEqual(['Fireball']);
@@ -164,8 +165,10 @@ describe('QuickSearchComponent failed datasets', () => {
       ]
     }).compileComponents();
 
-    const component = TestBed.createComponent(QuickSearchComponent).componentInstance;
+    const fixture = TestBed.createComponent(QuickSearchComponent);
+    const component = fixture.componentInstance;
     component.open();
+    fixture.detectChanges();
 
     expect(component.loading()).toBe(false);
     expect(component.failedSources()).toEqual(['Monsters']);
@@ -175,7 +178,9 @@ describe('QuickSearchComponent failed datasets', () => {
 
     monstersFail = false;
     component.close();
+    fixture.detectChanges();
     component.open();
+    fixture.detectChanges();
 
     expect(component.failedSources()).toEqual([]);
     expect(component.results().map(r => r.name)).toEqual(['Fireball', 'Goblin']);

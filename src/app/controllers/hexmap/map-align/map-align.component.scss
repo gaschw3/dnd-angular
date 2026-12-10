@@ -1,0 +1,56 @@
+.map-align-panel {
+  position: absolute;
+  bottom: 40px;
+  left: 12px;
+  z-index: 1000;
+  width: 260px;
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.8rem;
+  background: rgba(20, 22, 26, 0.92);
+  color: #ddd;
+  border-radius: 6px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+
+  @media (max-width: 767.98px) {
+    bottom: 10px;
+    left: 10px;
+    width: min(260px, calc(100vw - 80px));
+  }
+}
+
+:host-context(.measuring) .map-align-panel {
+  display: none;
+}
+
+@media (max-width: 767.98px) {
+  :host-context(.has-place-card) .map-align-panel {
+    display: none;
+  }
+}
+
+// the gazetteer reading panel runs down the same side
+:host-context(.reading-panel-open) .map-align-panel {
+  display: none;
+}
+
+.map-align-title {
+  font-weight: bold;
+}
+
+.map-align-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.map-align-hint {
+  opacity: 0.75;
+}
+
+.map-align-bounds {
+  user-select: all;
+  word-break: break-all;
+}

@@ -44,11 +44,14 @@
   }
 
   .navbar-brand {
-    padding-left: 0.35rem;
+    gap: 0.85rem;
+    min-height: 2.5rem;
+    padding-block: 0;
     color: var(--theme-brand-text);
     font-weight: 600;
 
-    &:hover {
+    &:hover,
+    &:focus-visible {
       color: var(--theme-brand-text-hover);
     }
   }
@@ -119,67 +122,18 @@ div:has(.entry-title p:only-child) {
   .detail-header-title {
     font-size: 1.7rem;
   }
+
+  // omit the header rule when nothing sits underneath (e.g. a place with no brief lore yet)
+  app-detail-header:not(:has(.detail-change-note)):not(:has(~ :not(:empty))) .detail-header {
+    padding-bottom: 0;
+    margin-bottom: 0;
+    border-bottom: 0;
+  }
 }
 
-/* Labels for Leaflet map */
-.continent-label,
-.country-label,
-.city-label,
-.town-label,
-.shizomi-label,
-.water-label {
-  background-color: transparent !important;
-  border: transparent !important;
-  box-shadow: none !important;
-}
-
-.continent-label,
-.country-label {
-  font-weight: bold;
-  text-shadow: -1px -1px 0 #fff, 1px -1px 0 #fff, -1px 1px 0 #fff, 1px 1px 0 #fff;
-}
-
-.continent-label {
-  font-size: 50px;
-  letter-spacing: 6px;
-  color: #000 !important;
-}
-
-.country-label {
-  font-size: 30px;
-  letter-spacing: 4px;
-  color: #111 !important;
-}
-
-.city-label {
-  font-size: 18px;
-  font-weight: bold;
-  opacity: 0;
-  color: #fff !important;
-  text-shadow: -1px 0 0 #000, 1px 0 0 #000, 0 1px 0 #000, 0 -1px 0 #000;
-}
-
-.town-label,
-.shizomi-label {
-  font-size: 14px;
-  opacity: 0;
-}
-
-.town-label {
-  color: #fff !important;
-}
-
-.shizomi-label {
-  color: #000 !important;
-}
-
-.water-label {
-  font-size: 22px;
-  font-weight: bold;
-  color: rgb(88, 180, 255) !important;
-  text-shadow: -1px -1px 0 #555, 1px -1px 0 #555, -1px 1px 0 #555, 1px 1px 0 #555;
-}
-
-.leaflet-marker-icon {
-  opacity: 0;
+// corner handle of the dev-only map align tool (map-align.component)
+.map-align-handle {
+  background: #fff;
+  border: 2px solid #000;
+  cursor: nwse-resize;
 }

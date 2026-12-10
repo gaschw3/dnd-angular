@@ -92,7 +92,7 @@ $oil-film: linear-gradient(90deg,
 
 // Phyrexian script overlay for Worldbreaker theme (navbar + page/detail headings)
 .theme-end .theme-container {
-  nav a[data-phy]::before,
+  nav [data-phy]::before,
   main#main-content h1[data-phy]::before,
   main#main-content .display-title[data-phy]::before {
     content: attr(data-phy);
@@ -106,7 +106,7 @@ $oil-film: linear-gradient(90deg,
     z-index: 2;
   }
 
-  nav a[data-phy] {
+  nav [data-phy] {
     position: relative;
 
     &::before {
@@ -117,8 +117,8 @@ $oil-film: linear-gradient(90deg,
       color: rgba(248, 80, 91, 0.78);
     }
 
-    &.navbar-brand::before {
-      left: 0.35rem;
+    &.navbar-brand-label::before {
+      left: 0;
       right: 0;
     }
   }

@@ -53,6 +53,9 @@ $meander-rim: url(../images/arkhos/meander-rim.svg);
 $meander-rule: url(../images/arkhos/meander-rule.svg);
 
 .theme-greek .theme-container {
+  // how far the rim hangs below the navbar, for full-window pages (the map) that sit just under it
+  --theme-nav-overhang: #{$rim-height};
+
   // left and bottom clay band
   background-image: $clay-fill, $clay-fill, $clay-fill, $clay-fill, $glaze-sheen;
   background-repeat: no-repeat;

@@ -1,28 +1,53 @@
-<div class="map-container">
-  <div class="map-search-overlay">
-    <div class="input-group input-group-sm">
-      <span class="input-group-text"><fa-icon [icon]="faLocationDot" aria-hidden="true" /></span>
-      <input
-        type="search"
-        class="form-control"
-        placeholder="Fly to location (city, town, sea, etc.)"
-        [ngModel]="searchQuery()"
-        (ngModelChange)="searchQuery.set($event)"
-        aria-label="Search map locations"
-      />
+<div
+  class="map-container"
+  [class.has-place-card]="selectedLocation()"
+  [class.reading-panel-open]="panelOpen()"
+  [class.in-local-map]="activeLocal()"
+  [class.local-label-backing]="activeLocal()?.labelBacking"
+  [class.measuring]="measuring()"
+>
+  <app-map-search [locations]="allLocations()" [gazetteer]="gazetteer()" [(open)]="searchOpen" (pick)="goTo($event)" />
+
+  @if (loadError()) {
+    <div class="map-load-error" role="alert">
+      <span>Could not load map data.</span>
+      <button type="button" class="btn btn-sm btn-outline-light" (click)="retryLoad()">Retry</button>
     </div>
-    @if (filteredLocations().length > 0) {
-      <div class="map-search-results list-group">
-        @for (loc of filteredLocations(); track loc.name + loc.lat + loc.lng) {
-          <button type="button" class="list-group-item list-group-item-action py-1 px-2 d-flex justify-content-between align-items-center" (click)="flyToLocation(loc)">
-            <span>{{ loc.name }}</span>
-            <small class="opacity-75">{{ loc.category }}</small>
-          </button>
-        }
-      </div>
+  }
+
+  @if (activeLocal(); as local) {
+    <div class="map-local-bar">
+      <button type="button" class="map-local-back" (click)="exitLocalMap()">
+        <fa-icon [icon]="faArrowLeft" aria-hidden="true" />
+        <span>World Map</span>
+      </button>
+      <span class="map-local-sep" aria-hidden="true">›</span>
+      <span class="map-local-name">{{ local.name }}</span>
+    </div>
+  }
+
+  @if (selectedLocation(); as loc) {
+    <app-map-place-card
+      [location]="loc"
+      [locations]="allLocations()"
+      [locals]="localsById()"
+      [gazetteer]="gazetteer()"
+      [lore]="selectedLore()"
+      [expanded]="panelOpen()"
+      (expandedChange)="loreOpen.set($event)"
+      (goTo)="goTo($event)"
+      (openLocal)="openLocalMap($event)"
+      (dismiss)="clearSelection()"
+    />
+  }
+
+  <!-- the map shows in one pane while the other waits for the next map to animate in (map-transition.ts) -->
+  <div class="map-pane" #paneA></div>
+  <div class="map-pane map-pane-hidden" inert #paneB></div>
+  <app-map-ruler [map]="worldMap()" [regions]="regionsList()" [active]="measuring()" (activeChange)="onMeasuringChange($event)" />
+  @defer (when alignTarget()) {
+    @if (alignTarget(); as target) {
+      <app-map-align [target]="target" />
     }
-  </div>
-  <div class="map-frame">
-    <div id="map"></div>
-  </div>
+  }
 </div>

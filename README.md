@@ -38,6 +38,8 @@ Just because I'll probably forget:
 
 `npm install -g angular-cli-ghpages` (don't need this one anymore, but maybe on a different machine)
 
-`ng deploy --base-href="https://gaschw3.github.io/dnd-angular/"` (base-href is required like this, it doesn't work per the cli-githubpage docs)
+`npm run deploy` rebuilds the map images (`npm run build:map`) and then runs `ng deploy --base-href="https://gaschw3.github.io/dnd-angular/"` (base-href is required like this, it doesn't work per the cli-githubpage docs)
+
+The map images are git-ignored and built from the source art listed in `scripts/map-sources.json`, so deploy from a machine that has that art.
 
 Should update within a few minutes to most recent version.

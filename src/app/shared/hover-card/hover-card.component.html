@@ -31,6 +31,15 @@
           <app-condition [condition]="condition" />
         } @else if (content.rule; as rule) {
           <app-rule [rule]="rule" />
+        } @else if (content.place; as place) {
+          <div class="card">
+            <div class="card-body">
+              <app-detail-header [title]="place.name" [subtitle]="place.subtitle" />
+              @if (place.lore; as lore) {
+                <app-gazetteer-entry [entry]="lore" mode="brief" />
+              }
+            </div>
+          </div>
         }
       } @placeholder {
         <div class="hover-card-loading">Loading…</div>

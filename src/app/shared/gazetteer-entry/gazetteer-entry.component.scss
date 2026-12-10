@@ -1,0 +1,41 @@
+:host {
+  display: block;
+}
+
+.gazetteer-summary {
+  margin: 0 0 0.55rem;
+  font-style: italic;
+  line-height: 1.45;
+  opacity: 0.92;
+}
+
+// reuses the site's .display-meta-pill tokens from _display.scss inside a semantic <dl>
+.gazetteer-facts {
+  margin: 0 0 0.55rem;
+  gap: 0.35rem;
+}
+
+.gazetteer-fact {
+  padding: 0.16rem 0.55rem;
+  font-size: 0.8rem;
+
+  dt,
+  dd {
+    margin: 0;
+  }
+
+  dd {
+    font-weight: 500;
+  }
+}
+
+.gazetteer-body {
+  margin-top: 0.75rem;
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--theme-input-border);
+  line-height: 1.5;
+
+  :last-child {
+    margin-bottom: 0;
+  }
+}

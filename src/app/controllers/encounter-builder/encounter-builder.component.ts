@@ -17,15 +17,15 @@ import {
 } from '@fortawesome/free-solid-svg-icons';
 
 import { MonsterComponent } from 'src/app/controllers/bestiary/monster/monster.component';
-import { createMonsterFilters } from 'src/app/controllers/bestiary/monster-filter-bar/monster-filters';
-import { MonsterFilterBarComponent } from 'src/app/controllers/bestiary/monster-filter-bar/monster-filter-bar.component';
+import { createMonsterFilters } from 'src/app/shared/monster-filter-bar/monster-filters';
+import { MonsterFilterBarComponent } from 'src/app/shared/monster-filter-bar/monster-filter-bar.component';
 import { Monster } from 'src/app/models/monster';
 import { createCopyFeedback } from 'src/app/shared/helpers/clipboard';
 import { sourceColorClass } from 'src/app/shared/helpers/format.utils';
 import { levelXp, levelXp2024 } from 'src/app/shared/helpers/monster/experienceMaps';
 import { getMonsterType, getSortCr, getXpByCr, translateAlignment, translateSize } from 'src/app/shared/helpers/monster/monster.utils';
+import { showServerError } from 'src/app/shared/helpers/navigation';
 import { readJson, writeJson } from 'src/app/shared/helpers/storage';
-import { showServerError } from 'src/app/shared/list-page/list-detail';
 import { SearchBarComponent } from 'src/app/shared/search-bar/search-bar.component';
 import { DndDataService } from 'src/app/shared/services/dnd-data.service';
 import {
@@ -438,16 +438,19 @@ export class EncounterBuilderComponent implements OnInit {
   }
 
   loadEncounter(saved: SavedEncounter): void {
-    this.ruleset.set(saved.ruleset || '2024');
-    this.partySize.set(saved.partySize);
-    this.partyLevel.set(saved.partyLevel);
+    this.applyPartySettings({
+      ruleset: saved.ruleset || '2024',
+      partySize: saved.partySize,
+      partyLevel: saved.partyLevel
+    });
     this.encounterName.set(saved.name);
     const allMonsters = this.monsters();
     const loaded: EncounterMonster[] = [];
     for (const entry of saved.entries) {
       const found = allMonsters.find(m => m.id === entry.monsterId || m.name === entry.monsterName);
+      const count = typeof entry.number === 'number' && Number.isFinite(entry.number) ? Math.max(1, Math.round(entry.number)) : 1;
       if (found) {
-        loaded.push({ monster: found, number: entry.number });
+        loaded.push({ monster: found, number: count });
       }
     }
     this.currEncounter.set(loaded);
@@ -511,18 +514,22 @@ export class EncounterBuilderComponent implements OnInit {
   }
 
   private restorePartySettings(): void {
-    const parsed = readJson(PARTY_STORAGE_KEY) as StoredPartySettings | undefined;
+    const parsed = readJson(PARTY_STORAGE_KEY) as Partial<StoredPartySettings> | undefined;
     if (!parsed || typeof parsed !== 'object') {
       return;
     }
-    if (typeof parsed.partySize === 'number' && parsed.partySize >= 1 && parsed.partySize <= 10) {
-      this.partySize.set(Math.round(parsed.partySize));
+    this.applyPartySettings(parsed);
+  }
+
+  private applyPartySettings(settings: Partial<StoredPartySettings>): void {
+    if (typeof settings.partySize === 'number' && Number.isFinite(settings.partySize)) {
+      this.partySize.set(Math.min(10, Math.max(1, Math.round(settings.partySize))));
     }
-    if (typeof parsed.partyLevel === 'number' && parsed.partyLevel >= 1 && parsed.partyLevel <= 20) {
-      this.partyLevel.set(Math.round(parsed.partyLevel));
+    if (typeof settings.partyLevel === 'number' && Number.isFinite(settings.partyLevel)) {
+      this.partyLevel.set(Math.min(20, Math.max(1, Math.round(settings.partyLevel))));
     }
-    if (parsed.ruleset === '2024' || parsed.ruleset === '2014') {
-      this.ruleset.set(parsed.ruleset);
+    if (settings.ruleset === '2024' || settings.ruleset === '2014') {
+      this.ruleset.set(settings.ruleset);
     }
   }
 

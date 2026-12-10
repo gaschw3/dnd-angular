@@ -6,7 +6,7 @@ import { SpellComponent } from './spell/spell.component';
 import { Spell, spellSchool } from 'src/app/models/spell';
 import { ChangeBadgeComponent } from 'src/app/shared/change-badge/change-badge.component';
 import { capitalize, matchesPhrase, sourceColorClass, titleCase } from 'src/app/shared/helpers/format.utils';
-import { createListDetail, pageTitle } from 'src/app/shared/list-page/list-detail';
+import { createListDetail } from 'src/app/shared/list-page/list-detail';
 import { createQueryFilters, flagParam, listParam, textParam } from 'src/app/shared/list-page/query-filters';
 import { MultiSelectDropdownComponent } from 'src/app/shared/multi-select-dropdown/multi-select-dropdown.component';
 import { SearchBarComponent } from 'src/app/shared/search-bar/search-bar.component';
@@ -60,7 +60,7 @@ export class SpellsComponent {
   readonly spells = createListDetail({
     data: inject(DndDataService).getSpells(),
     param: 'spellName',
-    listTitle: pageTitle('Spells'),
+    listTitle: 'Spells',
     basePath: '/spells',
     detailPaneId: 'spell-detail-pane'
   });

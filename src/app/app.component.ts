@@ -7,7 +7,7 @@ import { IconComponent } from 'src/app/shared/icon/icon.component';
 import { faGear, faSearch, faThumbtack } from '@fortawesome/free-solid-svg-icons';
 import { faSuperpowers } from '@fortawesome/free-brands-svg-icons';
 
-import { ParticlesComponent } from './controllers/particles/particles.component';
+import { ParticlesComponent } from './shared/particles/particles.component';
 import { BookmarksTrayComponent } from './shared/bookmarks-tray/bookmarks-tray.component';
 import { DiceTrayComponent } from './shared/dice/dice-tray.component';
 import { readString, writeString } from './shared/helpers/storage';
@@ -58,6 +58,8 @@ export class AppComponent {
   readonly hasParticles = computed(() => this.theme() !== 'dark' && this.theme() !== 'light');
   // whether pages paint themselves in as they open (Arkhos's Occultum); set by the first navigation with Occultum on
   readonly paintPages = signal(false);
+  // the current route fills the window (route data fullBleed), so Occultum and the theme's side decorations stay off it
+  readonly fullBleedPage = signal(false);
   // which sworn house hangs its banner beside the royal one in Aldovia (1-8); a different one after every navigation
   readonly swornHouse = signal(1 + Math.floor(Math.random() * SWORN_HOUSES));
 
@@ -98,6 +100,7 @@ export class AppComponent {
       )
       .subscribe(e => {
         this.closeMenus();
+        this.fullBleedPage.set(this.routeData()['fullBleed'] === true);
         const nextSection = e.urlAfterRedirects.split('?')[0].split('#')[0].split('/')[1] || '';
         if (nextSection !== this.lastSection && !e.urlAfterRedirects.includes('#')) {
           window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -118,6 +121,15 @@ export class AppComponent {
         }
         this.syncPhyrexianHeadings();
       });
+  }
+
+  // data of the deepest active route
+  private routeData(): Record<string, unknown> {
+    let route = this.router.routerState.snapshot.root;
+    while (route.firstChild) {
+      route = route.firstChild;
+    }
+    return route.data;
   }
 
   toggleNavbar(): void {

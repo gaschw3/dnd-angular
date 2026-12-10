@@ -180,6 +180,12 @@ $houses: (
     }
   }
 
+  // full-window pages (the map) have no gutter for the banners to hang in, so they'd cover the page
+  &.full-bleed-page::before,
+  &.full-bleed-page::after {
+    display: none;
+  }
+
   // a deep purple rule and a heavy shadow under the tarnished gold navbar
   .navbar {
     border-bottom: 3px solid #2e1842;

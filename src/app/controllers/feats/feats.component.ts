@@ -5,7 +5,7 @@ import { FeatComponent } from './feat/feat.component';
 import { Feat, featCategory } from 'src/app/models/feat';
 import { ChangeBadgeComponent } from 'src/app/shared/change-badge/change-badge.component';
 import { matchesPhrase, sourceColorClass, titlecaseExcept } from 'src/app/shared/helpers/format.utils';
-import { createListDetail, pageTitle } from 'src/app/shared/list-page/list-detail';
+import { createListDetail } from 'src/app/shared/list-page/list-detail';
 import { createQueryFilters, flagParam, listParam, textParam } from 'src/app/shared/list-page/query-filters';
 import { SearchBarComponent } from 'src/app/shared/search-bar/search-bar.component';
 import { DndDataService } from 'src/app/shared/services/dnd-data.service';
@@ -67,7 +67,7 @@ export class FeatsComponent {
   readonly feats = createListDetail({
     data: this.isEpicBoons ? this.dataService.getEpicBoons() : this.dataService.getFeats(),
     param: 'featName',
-    listTitle: pageTitle(this.isEpicBoons ? 'Epic Boons' : 'Feats'),
+    listTitle: this.isEpicBoons ? 'Epic Boons' : 'Feats',
     basePath: this.isEpicBoons ? '/epic-boons' : '/feats',
     detailPaneId: 'feat-detail-pane'
   });

@@ -1,0 +1,22 @@
+<div class="map-align-panel">
+  <div class="map-align-title">Align region (dev only)</div>
+  <select class="form-select form-select-sm" [value]="regionId()" (change)="select($any($event.target).value)" aria-label="Region to align">
+    <option value="">None</option>
+    @for (region of target().regions; track region.id) {
+      <option [value]="region.id">{{ region.name }}{{ region.bounds ? '' : ' (unplaced)' }}</option>
+    }
+  </select>
+  @if (regionId()) {
+    <label class="map-align-row">
+      Opacity
+      <input type="range" min="0.1" max="1" step="0.05" [value]="opacity()" (input)="setOpacity(+$any($event.target).value)" />
+    </label>
+    <label class="map-align-row">
+      <input type="checkbox" [checked]="lockAspect()" (change)="lockAspect.set($any($event.target).checked)" />
+      Lock aspect ratio
+    </label>
+    <div class="map-align-hint">Drag to move, corner to resize. Arrow keys nudge, [ ] scale.</div>
+    <code class="map-align-bounds">{{ boundsText() }}</code>
+    <button type="button" class="btn btn-sm btn-primary" (click)="copy()">{{ copied() ? 'Copied' : 'Copy bounds' }}</button>
+  }
+</div>
