@@ -2,6 +2,8 @@ import { Routes, UrlMatcher, UrlSegment } from '@angular/router';
 import { NotFoundComponent } from './error/not-found/not-found.component';
 import { ServerErrorComponent } from './error/server-error/server-error.component';
 
+const loadHome = () =>
+  import('./controllers/home/home.component').then(m => m.HomeComponent);
 const loadClasses = () =>
   import('./controllers/classes/classes.component').then(m => m.ClassesComponent);
 const loadSpells = () =>
@@ -39,7 +41,7 @@ const mapMatcher: UrlMatcher = segments => {
 };
 
 export const routes: Routes = [
-  { path: '', redirectTo: 'classes', pathMatch: 'full' },
+  { path: '', title: 'Home', loadComponent: loadHome, pathMatch: 'full', data: { hideNavSearch: true } },
   { path: 'classes', title: 'Classes', loadComponent: loadClasses },
   { path: 'classes/:className', loadComponent: loadClasses },
   { path: 'spells', title: 'Spells', loadComponent: loadSpells },

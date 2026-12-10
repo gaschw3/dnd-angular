@@ -27,6 +27,21 @@
   }
 }
 
+.detail-header-title-row {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.detail-header-icon {
+  width: 2.15rem;
+  height: 2.15rem;
+  flex-shrink: 0;
+  background: var(--detail-header-accent, var(--theme-primary));
+  mask: var(--header-icon) center / contain no-repeat;
+  -webkit-mask: var(--header-icon) center / contain no-repeat;
+}
+
 .detail-header-title {
   line-height: 1.15;
 }

@@ -8,7 +8,7 @@
   <a class="skip-link" href="#main-content">Skip to main content</a>
   <nav class="navbar sticky-top navbar-expand-lg bg-primary" [class.navbar-light]="lightNavbar()" [class.navbar-dark]="!lightNavbar()">
     <div class="container-fluid">
-      <a class="d-inline-flex align-items-center navbar-brand me-auto me-lg-3" routerLink="/classes" (click)="closeMenus()">
+      <a class="d-inline-flex align-items-center navbar-brand me-auto me-lg-3" routerLink="/" (click)="closeMenus()">
         @if (theme() !== 'royal') {
           <img src="./favicon.ico" width="30" height="30" alt="">
         } @else {
@@ -17,9 +17,11 @@
         <span class="navbar-brand-label" data-phy="EotX 5e">EotCC 5e</span>
       </a>
       <div class="d-flex d-lg-none align-items-center gap-2 me-2">
-        <button type="button" class="btn btn-sm d-flex align-items-center justify-content-center nav-util-btn nav-mobile-btn" (click)="openQuickSearch()" aria-label="Quick Search" title="Quick Search">
-          <fa-icon [icon]="faSearch" aria-hidden="true" />
-        </button>
+        @if (!hideNavSearch()) {
+          <button type="button" class="btn btn-sm d-flex align-items-center justify-content-center nav-util-btn nav-mobile-btn" (click)="openQuickSearch()" aria-label="Quick Search" title="Quick Search">
+            <fa-icon [icon]="faSearch" aria-hidden="true" />
+          </button>
+        }
         <button type="button" class="btn btn-sm d-flex align-items-center justify-content-center gap-1 nav-util-btn nav-mobile-btn" (click)="toggleBookmarks()" aria-label="Session Pinned Pages" title="Session Pinned Pages">
           <fa-icon [icon]="faThumbtack" aria-hidden="true" />
           @if (bookmarks.count() > 0) {
@@ -72,15 +74,17 @@
           </li>
         </ul>
         <ul class="navbar-nav portal align-items-lg-center gap-2">
-          <li class="nav-item d-none d-lg-block">
-            <div class="input-group input-group-sm nav-search-group">
-              <span class="input-group-text"><fa-icon [icon]="faSearch" aria-hidden="true" /></span>
-              <button type="button" class="form-control nav-search-trigger d-flex align-items-center justify-content-between gap-2" (click)="openQuickSearch()" title="Quick Search (Ctrl+G)">
-                <span class="nav-search-placeholder">Global Search</span>
-                <kbd class="d-none d-xl-inline nav-kbd">Ctrl+G</kbd>
-              </button>
-            </div>
-          </li>
+          @if (!hideNavSearch()) {
+            <li class="nav-item d-none d-lg-block">
+              <div class="input-group input-group-sm nav-search-group">
+                <span class="input-group-text"><fa-icon [icon]="faSearch" aria-hidden="true" /></span>
+                <button type="button" class="form-control nav-search-trigger d-flex align-items-center justify-content-between gap-2" (click)="openQuickSearch()" title="Quick Search (Ctrl+G)">
+                  <span class="nav-search-placeholder">Global Search</span>
+                  <kbd class="d-none d-xl-inline nav-kbd">Ctrl+G</kbd>
+                </button>
+              </div>
+            </li>
+          }
           <li class="nav-item d-none d-lg-block">
             <button type="button" class="btn btn-sm d-flex align-items-center justify-content-center gap-2 nav-util-btn nav-bookmark-btn" (click)="toggleBookmarks()" title="Session Pinned Pages">
               <fa-icon [icon]="faThumbtack" aria-hidden="true" />
@@ -100,23 +104,16 @@
                 <div class="mb-3">
                   <label for="theme-select"><fa-icon [icon]="faSuperpowers" animation="spin" aria-hidden="true" /> Destination</label>
                   <select class="form-select form-select-sm mt-1" id="theme-select" #themeSelect [value]="theme()" (change)="setTheme(themeSelect.value)" name="theme">
-                    <option value="dark">Aerth (Night)</option>
-                    <option value="light">Aerth (Day)</option>
-                    <option value="greek">Arkhos</option>
-                    <option value="ice">Seven Cities</option>
-                    <option value="rainbow">Shizomi</option>
-                    <option value="royal">Aldovia</option>
-                    <option value="end">Worldbreaker</option>
-                    <option value="forest">Hidden Vale</option>
-                    <option value="stars">Sea of Stars</option>
-                    <option value="axiom">Axiom</option>
+                    @for (dest of themeService.destinations; track dest.id) {
+                      <option [value]="dest.id" [selected]="dest.id === theme()">{{ dest.label }}</option>
+                    }
                   </select>
                 </div>
                 @if (hasParticles()) {
                   <div class="mb-3">
                     <div class="form-check form-switch">
                       <input type="checkbox" class="form-check-input" #particlesToggle [checked]="particles()" (change)="setParticles(particlesToggle.checked)" id="particles" name="particles">
-                      <label class="form-check-label" for="particles">Use Occultum<sup><a class="text--op" routerLink="/items/occultum-op" (click)="closeMenus()">?</a></sup></label>
+                      <label class="form-check-label" for="particles">Use Occultum<sup><a class="text--op internal-link" href="./items/occultum-op" (click)="onInternalLinkClick($event); closeMenus()">?</a></sup></label>
                     </div>
                   </div>
                 }

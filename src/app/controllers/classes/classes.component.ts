@@ -13,6 +13,7 @@ import { EntryRendererComponent } from 'src/app/shared/entry-renderer/entry-rend
 import { sourceColorClass } from 'src/app/shared/helpers/format.utils';
 import { whenIdle } from 'src/app/shared/helpers/idle';
 import { showServerError } from 'src/app/shared/helpers/navigation';
+import { classSvgMask } from 'src/app/shared/helpers/svg-icons';
 import { createListDetail } from 'src/app/shared/list-page/list-detail';
 import { createQueryFilters, flagParam, listParam } from 'src/app/shared/list-page/query-filters';
 import { ClassSummary, DndDataService } from 'src/app/shared/services/dnd-data.service';
@@ -26,6 +27,7 @@ import { ReferenceTableColumn, ReferenceTableComponent } from 'src/app/shared/re
 })
 export class ClassesComponent {
   readonly faWandSparkles = faWandSparkles;
+  readonly classSvgMask = classSvgMask;
 
   private readonly data = inject(DndDataService);
   private readonly router = inject(Router);

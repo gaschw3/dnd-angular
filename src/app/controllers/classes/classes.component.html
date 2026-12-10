@@ -20,7 +20,7 @@
     @if (selectedClass(); as cls) {
       <div class="card mb-3">
         <div class="card-body">
-          <app-detail-header [title]="cls.name" [source]="cls.source">
+          <app-detail-header [title]="cls.name" [source]="cls.source" [iconMask]="classSvgMask(cls.id)">
             @if (cls.spellcastingAbility) {
               <a
                 detail-actions

@@ -227,8 +227,8 @@ function formatItemValue(value?: number): {
     return { valueAmount: 0, valueUnit: '', valueFormatted: '' };
   }
   if (value / 1000000000 >= 1) {
-    const amt = value / 100;
-    return { valueAmount: amt, valueUnit: 'op', valueFormatted: `1 op` };
+    const amt = Math.max(1, Math.round(value / 100000000000));
+    return { valueAmount: amt, valueUnit: 'op', valueFormatted: `${amt.toLocaleString('en-US')} op` };
   }
   if (value / 100 >= 1) {
     const amt = value / 100;

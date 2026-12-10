@@ -114,6 +114,17 @@ describe('Model normalizers', () => {
 
     const shield = normalizeItem({ name: 'Shield', source: 'XPHB', type: 'S', rarity: 'none', ac: '2' });
     expect(shield.category).toBe('armor');
+
+    const occultumCoin = normalizeItem({
+      name: "<span class='text--op'>Occultum (op)</span>",
+      source: 'BREW',
+      type: '$',
+      rarity: 'none',
+      value: 100000000000
+    });
+    expect(occultumCoin.valueAmount).toBe(1);
+    expect(occultumCoin.valueUnit).toBe('op');
+    expect(occultumCoin.valueFormatted).toBe('1 op');
   });
 
   it('normalizes OtherFeature type labels and prerequisites', () => {

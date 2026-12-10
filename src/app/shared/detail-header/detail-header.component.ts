@@ -13,6 +13,7 @@ import { sourceColorClass } from 'src/app/shared/helpers/format.utils';
 export class DetailHeaderComponent {
   readonly title = input.required<string>();
   readonly titleHtml = input<string | undefined>(undefined);
+  readonly iconMask = input<string | null | undefined>(undefined);
   readonly subtitle = input<string | undefined>(undefined);
   readonly source = input<string | undefined>(undefined);
   readonly change = input<ChangeType | string | undefined>(undefined);

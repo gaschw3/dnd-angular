@@ -1,4 +1,4 @@
-import { Component, HostListener, Injector, afterNextRender, computed, effect, inject, signal } from '@angular/core';
+import { Component, HostListener, Injector, afterNextRender, effect, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ViewportScroller } from '@angular/common';
 import { NavigationEnd, Router, RouterModule } from '@angular/router';
@@ -10,20 +10,17 @@ import { faSuperpowers } from '@fortawesome/free-brands-svg-icons';
 import { ParticlesComponent } from './shared/particles/particles.component';
 import { BookmarksTrayComponent } from './shared/bookmarks-tray/bookmarks-tray.component';
 import { DiceTrayComponent } from './shared/dice/dice-tray.component';
-import { readString, writeString } from './shared/helpers/storage';
 import { HoverCardComponent } from './shared/hover-card/hover-card.component';
 import { QuickSearchComponent } from './shared/quick-search/quick-search.component';
 import { QuickSearchService } from './shared/quick-search/quick-search.service';
 import { ScrollTopComponent } from './shared/scroll-top/scroll-top.component';
 import { BookmarksService } from './shared/services/bookmarks.service';
+import { ThemeService } from './shared/services/theme.service';
 
 // index.html has the gtag id
 declare const gtag: ((command: 'event', name: 'page_view', params: { page_path: string; page_location: string }) => void) | undefined;
 
-const THEME_KEY = 'theme';
-const PARTICLES_KEY = 'particles';
 const SWORN_HOUSES = 8;
-const DEFAULT_THEME = 'dark';
 
 // keeps anchor targets clear of the sticky navbar
 const SCROLL_OFFSET_PX = 80;
@@ -51,15 +48,18 @@ export class AppComponent {
 
   readonly isNavbarCollapsed = signal(true);
   readonly openDropdown = signal<string | null>(null);
-  readonly particles = signal(readString(PARTICLES_KEY) === 'true');
-  readonly theme = signal(readString(THEME_KEY) || DEFAULT_THEME);
+  readonly themeService = inject(ThemeService);
+  readonly particles = this.themeService.particles;
+  readonly theme = this.themeService.theme;
   // Aldovia's gold navbar and Arkhos's clay one take dark text and a dark menu icon
-  readonly lightNavbar = computed(() => this.theme() === 'royal' || this.theme() === 'greek');
-  readonly hasParticles = computed(() => this.theme() !== 'dark' && this.theme() !== 'light');
+  readonly lightNavbar = this.themeService.lightNavbar;
+  readonly hasParticles = this.themeService.hasParticles;
   // whether pages paint themselves in as they open (Arkhos's Occultum); set by the first navigation with Occultum on
-  readonly paintPages = signal(false);
+  readonly paintPages = this.themeService.paintPages;
   // the current route fills the window (route data fullBleed), so Occultum and the theme's side decorations stay off it
   readonly fullBleedPage = signal(false);
+  // the page has its own search bar (route data hideNavSearch), so the navbar's would just repeat it; Ctrl+G still works
+  readonly hideNavSearch = signal(false);
   // which sworn house hangs its banner beside the royal one in Aldovia (1-8); a different one after every navigation
   readonly swornHouse = signal(1 + Math.floor(Math.random() * SWORN_HOUSES));
 
@@ -90,6 +90,7 @@ export class AppComponent {
       }
       root.add(nextClass);
       this.appliedThemeClass = nextClass;
+      this.syncPhyrexianHeadings();
     });
 
     this.viewportScroller.setOffset([0, SCROLL_OFFSET_PX]);
@@ -101,6 +102,7 @@ export class AppComponent {
       .subscribe(e => {
         this.closeMenus();
         this.fullBleedPage.set(this.routeData()['fullBleed'] === true);
+        this.hideNavSearch.set(this.routeData()['hideNavSearch'] === true);
         const nextSection = e.urlAfterRedirects.split('?')[0].split('#')[0].split('/')[1] || '';
         if (nextSection !== this.lastSection && !e.urlAfterRedirects.includes('#')) {
           window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -207,17 +209,13 @@ export class AppComponent {
   }
 
   setTheme(theme: string): void {
-    this.theme.set(theme);
-    writeString(THEME_KEY, theme);
+    this.themeService.setTheme(theme);
     this.closeMobileMenu();
-    this.syncPhyrexianHeadings();
   }
 
   setParticles(enabled: boolean): void {
-    this.particles.set(enabled);
-    this.paintPages.set(false);
+    this.themeService.setParticles(enabled);
     this.closeMobileMenu();
-    writeString(PARTICLES_KEY, String(enabled));
   }
 
   // the Worldbreaker theme re-renders page headings from data-phy
