@@ -1,0 +1,190 @@
+// Aerth Common: the plain, familiar names heard in towns and on roads across Aerth.
+// Sound: plain, familiar Anglo-Norman fantasy (Aldric, Cecily, Hartwell) mixed with everyday older
+// English names, the sort a bartender or farmhand might have (Hubert Wells, Gloria Brennan). Nothing
+// too modern. It should read as "ordinary" next to everything else, so real samples are let through
+// more often.
+// The base for Ketrix, Pallian and Corsair, so changes here reach those too.
+{
+  "id": "common",
+  "markov": {
+    // English spelling is irregular, so the chain needs a longer memory than most packs or it splices
+    // names at odd points (Saac, Udlda)
+    "order": 5,
+    "fallbackOrder": 4,
+    // new names need 4 letters, since shorter ones tend to be word fragments; short real samples
+    // (Ned, Hal, Guy) still come through unchanged
+    "minLength": 4,
+    "maxLength": 10,
+    // sample names come out unchanged well above the default rate, so Common reads as ordinary
+    "allowTrainingRate": 0.35,
+    // a generated name is rejected if it matches any of these
+    "banPatterns": [
+      "[^aeiouy]{4}", // four consonants in a row
+      "^[^aeiouy]{3}(?<!^(?:chr|str|spr|scr|thr|shr))", // opening on three consonants, except chr, str, spr, scr, thr and shr
+      "([^aeiouy])\\1[^aeiouy]" // a doubled consonant without a vowel after it
+    ]
+  },
+  // surnames are split between generated ones (Hartwell-ish) and compound place-names (Ashford)
+  "templates": [
+    { "weight": 6, "pattern": "{given} {surname}" },
+    { "weight": 4, "pattern": "{given} {compoundSurname}" },
+    { "weight": 1, "pattern": "{given} of {place}" },
+    { "weight": 3, "pattern": "{surname}", "kind": "surname" },
+    { "weight": 2, "pattern": "{compoundSurname}", "kind": "surname" }
+  ],
+  "pools": {
+    "givenMasculine": {
+      "mode": "markov",
+      "samples": [
+        "Aldric", "Alaric", "Ansel", "Arlen", "Barnaby", "Bertram", "Bram", "Brannock", "Caddoc", "Calder",
+        "Cedric", "Corwin", "Cuthbert", "Dallin", "Darian", "Davin", "Dorran", "Edric", "Edmund", "Elric", "Emmet",
+        "Evander", "Falk", "Fenwick", "Garrick", "Garret", "Gideon", "Godric", "Gorran", "Halvard", "Harlan",
+        "Hollis", "Ivo", "Jasper", "Jory", "Joss", "Kellan", "Kendrick", "Lambert", "Leofric", "Linus", "Lowell",
+        "Lucan", "Madoc", "Merrick", "Milo", "Nolan", "Norris", "Oswin", "Osric", "Perrin", "Piers", "Quillon",
+        "Radley", "Randal", "Reynard", "Roderick", "Rowan", "Rupert", "Seward", "Silas", "Stellan", "Tobias",
+        "Torvin", "Tristan", "Ulric", "Varian", "Wendel", "Wilmot", "Wystan", "Yorick", "Bastian", "Crispin",
+        "Dunstan", "Everard", "Fulke", "Hamlin", "Ivor", "Jarvis", "Lorcan", "Marek", "Orrin", "Percival", "Rafe",
+        "Sterling", "Tavish", "Willem", "Anselm", "Corin", "Dorian", "Galen", "Aubrey", "Hugh", "Ned", "Rolf",
+        "Walter", "Conrad", "Benedict", "Fitz", "Gareth", "Harold", "John", "William", "Thomas", "Henry", "Richard",
+        "Robert", "Geoffrey", "Arthur", "Lancelot", "Gawain", "Galahad", "Bedivere", "Mordred", "Merlin", "Francis",
+        "Michael", "Gabriel", "Matthew", "Peter", "Paul", "Stephen", "Christopher", "George", "Edward", "Alfred",
+        "Godwin", "Jacob", "Samuel", "Elijah", "Isaac", "Simon", "Andrew", "Philip", "Nicholas", "Hubert", "Elmer",
+        "Jack", "Milton", "Louis", "Scott", "Jonah", "Albert", "Alvin", "Amos", "Archie", "Arnold", "Barney",
+        "Benjamin", "Bernard", "Calvin", "Carl", "Chester", "Clarence", "Clifford", "Clyde", "Daniel", "Dennis",
+        "Donald", "Douglas", "Earl", "Edgar", "Edwin", "Elliott", "Ernest", "Eugene", "Floyd", "Frank", "Franklin",
+        "Frederick", "Gilbert", "Gordon", "Harvey", "Herbert", "Homer", "Horace", "Howard", "Irving", "Jerome",
+        "Jesse", "Joseph", "Julian", "Kenneth", "Lawrence", "Leonard", "Leroy", "Lester", "Lewis", "Lloyd",
+        "Luther", "Marvin", "Martin", "Maurice", "Melvin", "Morris", "Nathan", "Norman", "Oliver", "Oscar", "Otis",
+        "Owen", "Raymond", "Ralph", "Roland", "Russell", "Sidney", "Theodore", "Victor", "Vernon", "Virgil",
+        "Wallace", "Warren", "Wesley", "Wilbur", "Willard", "Abner", "Ezra", "Rufus", "Charles", "James",
+        // more real English names, from the name datasets: ones shared with many other languages, so
+        // they read as familiar without being tied to one time or place
+        "Aaron", "Abel", "Abraham", "Adam", "Adrian", "Alan", "Albin", "Alec", "Alexander", "Allan", "Aloysius",
+        "Alphonso", "Ambrose", "Andre", "Anthony", "Antony", "Ariel", "Asher", "August", "Austin", "Baldwin", "Bart",
+        "Bartholomew", "Benny", "Bert", "Bertrand", "Caleb", "Casimir", "Cecil", "Charlie", "Christian", "Claude",
+        "Clem", "Clement", "Cornelius", "Cosmo", "Cyril", "Cyrus", "Damian", "Damon", "Darius", "Delbert", "Denis",
+        "Derek", "Desmond", "Dion", "Dirk", "Dominic", "Drew", "Eddie", "Elias", "Elmo", "Emery", "Emil", "Emmanuel",
+        "Emory", "Eric", "Erik", "Eustace", "Everette", "Ezekiel", "Felix", "Ferdinand", "Freddie", "Fredric", "Gene",
+        "Gerald", "Gerard", "Giles", "Godfrey", "Gregory", "Guy", "Hal", "Hank", "Harry", "Hector", "Herb", "Herman",
+        "Hilary", "Hiram", "Hugo", "Ian", "Ike", "Isadore", "Isaiah", "Isidore", "Israel", "Ivan", "Jem", "Jerald",
+        "Jeremiah", "Jeremy", "Jerry", "Jess", "Jimmy", "Joel", "Jonathan", "Joshua", "Josiah", "Judd", "Julius",
+        "Justin", "Karl", "Kit", "Lenard", "Leo", "Leon", "Leopold", "Levi", "Lionel", "Lon", "Loren", "Louie",
+        "Lucas", "Lucian", "Lucius", "Luke", "Malachi", "Malcolm", "Manuel", "Marcus", "Mark", "Mathew", "Maximilian",
+        "Mel", "Micah", "Miles", "Moses", "Myron", "Nat", "Nathaniel", "Norbert", "Ollie", "Otto", "Patrick",
+        "Phillip", "Quentin", "Raphael", "Ray", "Reginald", "Reuben", "Reynold", "Robin", "Rodger", "Roger",
+        "Rolland", "Rollo", "Ronald", "Rowland", "Rudolph", "Rudy", "Sal", "Sammy", "Samson", "Sandy", "Sebastian",
+        "Sigmund", "Silvester", "Solomon", "Sylvester", "Tad", "Ted", "Teddy", "Thad", "Thaddeus", "Theo", "Timothy",
+        "Titus", "Toby", "Tommy", "Ulysses", "Vergil", "Vic", "Vince", "Vincent", "Waldo", "Wally", "Walt", "Wat",
+        "Wilfred", "Willie", "Xavier", "Zachariah", "Zachary", "Zechariah", "Zeke"
+      ]
+    },
+    "givenFeminine": {
+      "mode": "markov",
+      "samples": [
+        "Adela", "Aldith", "Alys", "Amabel", "Annora", "Ardith", "Avelina", "Beatrix", "Bryony", "Cecily",
+        "Clemence", "Cordelia", "Dulcie", "Edith", "Edlyn", "Elspeth", "Elowen", "Emmeline", "Estrid", "Evelyn",
+        "Faye", "Gisela", "Gwendolyn", "Hazel", "Helewise", "Hester", "Isolde", "Ivy", "Jessamy", "Joan", "Juliana",
+        "Kestrel", "Lettice", "Linnet", "Lorna", "Mabel", "Maren", "Margery", "Marigold", "Mirabel", "Nell",
+        "Nesta", "Odette", "Orla", "Petra", "Philippa", "Primrose", "Rosalind", "Rowena", "Sabine", "Seraphine",
+        "Sybil", "Tamsin", "Thomasina", "Tilda", "Ursula", "Verity", "Wenna", "Wren", "Yseult", "Briar", "Cressida",
+        "Delphine", "Elinor", "Fenella", "Gilda", "Hesper", "Imogen", "Isabeau", "Jocosa", "Liesl", "Maude",
+        "Melisende", "Morwen", "Ottilie", "Perrine", "Rhoswen", "Rosamund", "Sidony", "Tansy", "Wilhelmina",
+        "Annis", "Agnes", "Bess", "Clara", "Dora", "Ella", "Greta", "Hilde", "Ida", "Lena", "Molly", "Rose",
+        "Winifred", "Mary", "Margaret", "Elizabeth", "Catherine", "Anne", "Eleanor", "Guinevere", "Morgana",
+        "Matilda", "Alice", "Emma", "Magdalene", "Grace", "Faith", "Hope", "Charity", "Prudence", "Mercy",
+        "Constance", "Ruth", "Esther", "Miriam", "Sarah", "Hannah", "Elaine", "Enid", "Vivienne", "Igraine",
+        "Gloria", "Jessie", "Jean", "Michele", "Sheri", "Dolores", "Julia", "Christine", "Melanie", "Arianna",
+        "Jackie", "Alma", "Audrey", "Bernice", "Bertha", "Beulah", "Carol", "Cora", "Daisy", "Della", "Dorothy",
+        "Doris", "Edna", "Eloise", "Ethel", "Eva", "Florence", "Frances", "Georgia", "Gertrude", "Helen", "Irene",
+        "Iris", "Josephine", "June", "Kathleen", "Laura", "Lillian", "Lois", "Louise", "Lucille", "Marian",
+        "Martha", "Maxine", "Mildred", "Minnie", "Myrtle", "Nora", "Opal", "Pearl", "Ruby", "Sylvia", "Thelma",
+        "Vera", "Viola", "Violet", "Wanda", "Wilma", "Bonnie", "Shirley", "Lorraine", "Marjorie", "Nellie", "Peggy",
+        "Sally", "Susan", "Sheila", "Paula", "Rita", "Hattie", "Rosalie", "Loretta", "Norma", "Patricia", "Skye", "Sara",
+        // more real English names, from the name datasets: ones shared with many other languages, so
+        // they read as familiar without being tied to one time or place
+        "Abigail", "Ada", "Adelaide", "Adele", "Adelia", "Adeline", "Adella", "Adriana", "Agatha", "Aileen",
+        "Alberta", "Alfreda", "Alicia", "Aline", "Alison", "Amelia", "Anastasia", "Angela", "Angelica", "Angelina",
+        "Ann", "Anna", "Annabel", "Annabelle", "Annette", "Annie", "Antonia", "Arabella", "Augusta", "Aurora", "Avis",
+        "Bea", "Beatrice", "Bella", "Belle", "Bernadette", "Bernadine", "Bessie", "Beth", "Betsy", "Bettie", "Betty",
+        "Blanch", "Blanche", "Bridget", "Callie", "Camilla", "Carmen", "Carolina", "Caroline", "Carolyn", "Carrie",
+        "Cassandra", "Cassie", "Catharine", "Cathleen", "Cecelia", "Cecilia", "Celeste", "Celia", "Charlotte",
+        "Christina", "Cicely", "Claire", "Clare", "Claribel", "Clarice", "Clarinda", "Clarissa", "Claudia",
+        "Cornelia", "Daniela", "Daphne", "Deanna", "Deborah", "Delilah", "Denise", "Diana", "Diane", "Dinah",
+        "Doreen", "Dorinda", "Dorothea", "Dot", "Dottie", "Edie", "Edwina", "Edythe", "Eileen", "Eleanora",
+        "Eleanore", "Elenora", "Elisa", "Elisabeth", "Elise", "Eliza", "Ellie", "Elnora", "Elsa", "Elsie", "Emilia",
+        "Emily", "Emmaline", "Ernestine", "Essie", "Estella", "Estelle", "Etta", "Eugenia", "Eula", "Eunice",
+        "Evaline", "Eve", "Evelina", "Eveline", "Evie", "Fannie", "Felicia", "Felicity", "Flo", "Flora", "Florrie",
+        "Francine", "Freda", "Frederica", "Frieda", "Georgiana", "Georgina", "Geraldine", "Gertie", "Gillian",
+        "Ginny", "Gladys", "Gretchen", "Hallie", "Harriet", "Hatty", "Helena", "Henrietta", "Hettie", "Hilda", "Ina",
+        "Inez", "Ione", "Irma", "Isabel", "Isabella", "Isadora", "Jane", "Janet", "Janice", "Jeanette", "Jeanne",
+        "Jeannie", "Jill", "Joanna", "Johanna", "Josie", "Joyce", "Judith", "Judy", "Julianna", "Juliet", "Justina",
+        "Justine", "Kate", "Katharine", "Katherine", "Kitty", "Lana", "Leah", "Lenora", "Lenore", "Leola", "Leona",
+        "Letitia", "Lettie", "Libby", "Lilian", "Lily", "Lizzie", "Lottie", "Louella", "Louisa", "Lucetta", "Lucia",
+        "Lucile", "Lucinda", "Lucy", "Luella", "Lula", "Lydia", "Madeleine", "Madge", "Mae", "Magdalen", "Magdalena",
+        "Maggie", "Mamie", "Margo", "Marianne", "Marie", "Mariel", "Marina", "Marjory", "Mathilda", "Mattie", "Maud",
+        "May", "Meg", "Millie", "Minerva", "Miranda", "Moira", "Mollie", "Muriel", "Myra", "Nan", "Nancy", "Nanette",
+        "Nelly", "Nettie", "Norah", "Octavia", "Odelia", "Olivia", "Ophelia", "Pauline", "Penelope", "Philomena",
+        "Phoebe", "Pippa", "Polly", "Posy", "Priscilla", "Rachel", "Rae", "Ramona", "Raquel", "Reba", "Rebecca",
+        "Regina", "Rhoda", "Rosanna", "Rosie", "Roxanne", "Ruthie", "Sadie", "Sallie", "Salome", "Selma", "Serena",
+        "Sibyl", "Sophia", "Sophie", "Sue", "Susanna", "Susie", "Tabitha", "Teresa", "Tess", "Tessa", "Thea",
+        "Theodora", "Tillie", "Trudy", "Valerie", "Velma", "Veronica", "Vi", "Victoria", "Virginia", "Vivian",
+        "Willa", "Yvette", "Yvonne", "Zelma"
+      ]
+    },
+    // old English family names; the chain makes new ones in the same mould
+    "surname": {
+      "mode": "markov",
+      "samples": [
+        "Abernathy", "Ainsley", "Allard", "Ashby", "Atherton", "Bancroft", "Barlow", "Beckett", "Bellamy", "Blythe",
+        "Bramwell", "Brennick", "Calloway", "Carver", "Chadwick", "Colby", "Corrigan", "Crane", "Dalby", "Danforth",
+        "Darrow", "Dunmore", "Eldridge", "Ellery", "Everly", "Fairfax", "Farrow", "Fenn", "Fletcher", "Garland",
+        "Garrow", "Gaskell", "Granger", "Greaves", "Hadley", "Halloway", "Harrow", "Hartwell", "Hawkins", "Hollins",
+        "Holt", "Ingram", "Keane", "Kettering", "Kinsley", "Lacey", "Larkin", "Langley", "Leland", "Lockhart",
+        "Lowry", "Marlow", "Merriwether", "Morrow", "Nash", "Norwood", "Oakes", "Pembrook", "Penhallow", "Prescott",
+        "Radcliffe", "Ramsey", "Redmayne", "Rook", "Rowley", "Sallow", "Selwyn", "Shepley", "Sinclair", "Stanton",
+        "Strand", "Sutton", "Talbot", "Thorne", "Tolliver", "Tremaine", "Underhill", "Vance", "Varley", "Wakefield",
+        "Warrick", "Waverly", "Whitlock", "Winslow", "Wolcott", "Yardley", "Brack", "Everett", "Fairweather",
+        "Gilliam", "Hobb", "Jessop", "Kemble", "Mabry", "Orrick", "Pell", "Quimby", "Ridley", "Tanner", "Upton",
+        "Wexley", "Smith", "Baker", "Cooper", "Miller", "Thatcher", "Wright", "Taylor", "Mason", "Archer", "Hunter",
+        "Shepherd", "Carpenter", "Chandler", "Brewer", "Pendragon", "Shakespeare", "Chaucer", "Drake", "Raleigh",
+        "Cromwell", "Plantagenet", "Tudor", "Lancaster", "Percy", "Neville", "Mortimer", "Beaufort", "Howard",
+        "Stanley", "Wells", "Byrd", "Farrell", "Kramer", "McCormick", "Wagner", "David", "Pennington", "Hansen",
+        "Brennan", "Roberts", "Morse", "Hensley", "Horton", "Luna", "Conley", "Sykes", "Grimes", "Whitley",
+        "Abbott", "Atkins", "Bailey", "Barker", "Bennett", "Bishop", "Boyd", "Bradley", "Brooks", "Burke", "Burns",
+        "Caldwell", "Carroll", "Chambers", "Cobb", "Coleman", "Collins", "Crawford", "Cummings", "Daniels",
+        "Dawson", "Dixon", "Doyle", "Duncan", "Ellis", "Ferguson", "Fisher", "Fleming", "Foster", "Garrett",
+        "Gibbs", "Gibson", "Graham", "Griffin", "Hale", "Hammond", "Hardy", "Harper", "Hayes", "Hicks", "Hodges",
+        "Holland", "Hopkins", "Hughes", "Jennings", "Keller", "Kennedy", "Lawson", "Lowe", "Lynch", "Malone",
+        "Manning", "Marsh", "McAllister", "McBride", "Mercer", "Moody", "Morgan", "Murphy", "Nolan", "Owens",
+        "Parsons", "Payne", "Peck", "Pierce", "Porter", "Quinn", "Reed", "Reeves", "Riley", "Rhodes", "Sawyer",
+        "Shaw", "Sharp", "Simmons", "Sloan", "Spencer", "Stokes", "Sullivan", "Tate", "Thornton", "Tucker",
+        "Turner", "Wade", "Walsh", "Ward", "Watkins", "Webb", "Weber", "Whitaker", "Wilkins", "Yates", "Young"
+      ],
+      "markov": { "maxLength": 11 }
+    },
+    // English toponym halves: a landscape word and a settlement ending (Oak + field)
+    "compoundSurname": {
+      "mode": "compound",
+      "prefixes": [
+        "Ash", "Black", "Bright", "Brook", "Cold", "Copper", "Fair", "Green", "Gray", "Hart", "Hay", "Hollow",
+        "Iron", "Long", "Marsh", "Mill", "Oak", "Red", "Ridge", "Rush", "Stone", "Thorn", "Wester", "White", "Wind",
+        "Wolf", "Cross", "Dun", "Elm", "Fen", "Holly", "Kings", "Moor", "Bram", "Haw", "Lark", "Rook", "Salt",
+        "Sedge", "Willow"
+      ],
+      "suffixes": [
+        "barrow", "bourne", "brook", "bury", "cliff", "combe", "dale", "field", "ford", "gate", "hall", "ham",
+        "hill", "hurst", "ley", "low", "mere", "moor", "ridge", "stead", "thorne", "ton", "well", "wick", "wood",
+        "worth", "more", "by", "stone"
+      ]
+    },
+    // towns and cities of Ilia a person might say they're "of"; inheritors swap in their own
+    "place": {
+      "mode": "pick",
+      "samples": [
+        "Avon", "Noctus", "Tarraktur", "Reliqa", "Kintalla",
+        "Whistlefen", "Greenspan", "Fairpoint", "Elgenward", "Arden", "Dalgrange", "Tramere",
+        "Mornrise", "Penkirk", "Trest", "Bristad", "Iverness", "Belhoff", "Dale"
+      ]
+    }
+  }
+}

@@ -1,0 +1,89 @@
+// The native peoples of the Ophidian Isles.
+// Sound: a Pacific blend that leans Māori: ng and wh as single sounds, open syllables that end on a
+// vowel, long vowels written with a macron (never doubled), and the "Te" particle. Occasional glottal
+// stops (') between vowels and hyphens between syllables keep it from reading as any one real language.
+// The samples are mostly real names from across Polynesia, leaning Māori: people, famous figures,
+// chiefly lines, gods and heroes, with a few invented ones. The chain recombines them into island
+// names of its own. A few outside sounds (l, b, f, s, v, z) turn up now and then, on purpose.
+// Given names aren't split by gender, so only "Any" is offered.
+{
+  "id": "shackles-islander",
+  "markov": {
+    "order": 3,
+    "fallbackOrder": 2,
+    "minLength": 3,
+    "maxLength": 11,
+    // ng and wh are single sounds; the glottal stop is a letter of its own (hyphens and macron vowels
+    // are single characters already)
+    "digraphs": ["ng", "wh", "'"],
+    // ā, ē, ī, ō and ū count as vowels
+    // a generated name is rejected if it matches any of these
+    "banPatterns": [
+      "(?!ng|wh)[^aeiouāēīōū'-][^aeiouāēīōū'-]", // two consonants together other than ng and wh
+      "[^aeiouāēīōū]$", // ending on anything but a vowel
+      "'[^aeiouāēīōū]", // a glottal stop before a consonant
+      "[^aeiouāēīōū]'", // a glottal stop after a consonant
+      "^'", // opening on a glottal stop
+      "'.*'", // two glottal stops, so they stay occasional
+      "[^aeiouāēīōū]-", // a hyphen after a consonant (Te-Roa, Taka-tahi are fine)
+      "-[aeiouāēīōū]", // a hyphen before a vowel
+      "^-", // opening on a hyphen
+      "-.*-", // two hyphens
+      "[aeiouāēīōū]{4}", // four vowels in a row
+      "([^aeiouāēīōū])\\1", // a doubled consonant
+      "[aā]{2}|[eē]{2}|[iī]{2}|[oō]{2}|[uū]{2}" // a doubled vowel, or a vowel next to its own long form: a long vowel takes a macron
+    ]
+  },
+  // family names often carry the "Te" particle themselves (Te-Kanawa), so no template adds it
+  "templates": [
+    { "weight": 4, "pattern": "{given} {surname}" },
+    { "weight": 2, "pattern": "{given} of {place}" },
+    { "weight": 1, "pattern": "{given} {given}" }
+  ],
+  "pools": {
+    "given": {
+      "mode": "markov",
+      "samples": [
+        "Anahera", "Anaru", "Ariki", "Aroha", "Ata", "Atarangi", "Atawhai", "Hemi", "Hine", "Hohepa", "Hone",
+        "Huhana", "Huia", "Hēnare", "Kahurangi", "Kaitoa", "Kataraina", "Kauri", "Kiri", "Kiritapu", "Kiwa", "Koa",
+        "Māta", "Mahina", "Manāki", "Manaia", "Manu", "Marama", "Mere", "Mikaere", "Miriama", "Moana", "Māia",
+        "Ngahuia", "Ngaio", "Ngaire", "Nikora", "Nīka", "Paora", "Patariki", "Petera", "Piripi", "Rangi",
+        "Rangimārie", "Roimata", "Ruiha", "Rāwiri", "Taine", "Tama", "Tamati", "TeRangi", "Teariki",
+        "Timoti", "Tipene", "Toa", "Tui", "Tāne", "Waimarie", "Whetū", "Wiremu", "Āta'ahua", "Āwhina", "Haumea",
+        "Kāne", "Pele", "Hina", "Nalani", "Tekehu", "Maia", "Onekaza", "Himui", "Mahuta", "Kana", "Aruihi", "Mairu",
+        "Hati", "Ruānu", "Ekenu", "Hurangi", "Kai", "Nairi", "Barunga", "Barati", "Atēpu", "Rau", "Toi", "Ka'ana",
+        "Ra'iti", "Tehani", "Nami", "Ngahere", "Ora", "Te-mari", "Te'ahu", "Waima", "Waihera", "Taka-tahi", "Wai'i",
+        "Wai'ahua", "Pati'i", "Kiri'i", "Ka-koa", "Ra-moana", "Ra-Wai", "Ka-Nui", "Roa", "Manaroa", "Te-Roa",
+        "Tangaroa",
+        // more real Hawaiian, Tahitian and Māori names, from the name datasets
+        "Haukea", "Haunani", "Hokulani", "Ikaika", "Iolana", "Kaimana", "Kaipo", "Kalani", "Kalea", "Kaleo", "Kanani",
+        "Kapena", "Kapono", "Kapua", "Kaulana", "Kawehi", "Keahi", "Keala", "Kealoha", "Keanu", "Kekoa", "Keone",
+        "Konani", "Lehua", "Leilani", "Leimomi", "Maeva", "Maile", "Makana", "Malie", "Maui", "Momi", "Nani", "Nikau",
+        "Noelani", "Pualani", "Puanani", "Uilani"
+      ]
+    },
+    // family names, chiefly lines and the names of gods and heroes from across Polynesia, leaning Māori
+    "surname": {
+      "mode": "markov",
+      "samples": [
+        "Ngata", "Parata", "Tamihana", "Pōmare", "Heke", "Hika", "Rangihau", "Tāwhiao", "Pōtatau", "Wahanui",
+        "Maihi", "Tirikatene", "Rātana", "Kereama", "Waititi", "Horomona", "Paewai", "Rewiti", "Tipoki", "Ngarimu",
+        "Tomoana", "Karaka", "Parekura", "Ruatapu", "Te-Kanawa", "Te-Heuheu", "Te-Whiti", "Te-Rauparaha", "Te-Kōti",
+        "Te-Wherowhero", "Te-Rangihaeata", "Kupe", "Paikea", "Uenuku", "Tāwhaki", "Rongomai", "Hotunui", "Tainui",
+        "Tamatekapua", "Rūaumoko", "Whiro", "Haumia", "Tūmatauenga", "Hinenuitepō", "Kamakau", "Kalakaua",
+        "Kamehameha", "Keawe", "Kanahele", "Kahananui", "Nāone", "Kekona", "Kanaloa", "Ka'ahumanu", "Ka'iulani",
+        "Ke'elikōlani", "Hi'iaka", "Kū'ula", "Tuilagi", "Tuiasosopo", "Malietoa", "Tupua", "Sapolu", "Tamasese",
+        "Fa'alogo", "Tupou", "Taufa", "Fifita", "Havili", "Ma'afu", "Tu'ipelehake", "Tetuanui"
+      ],
+      "markov": { "minLength": 4, "maxLength": 12 }
+    },
+    // Ophidian Isles places, in the map's own spellings, so a few (Wai Polo, Wai'ta Mala, Make-ahi)
+    // don't follow the rules above
+    "place": {
+      "mode": "pick",
+      "samples": [
+        "Wai Polo", "Rangu Kore", "Rangu Towa", "Make-ahi", "Wai'ta Mala", "Hasongo", "Nagahera", "Nagaboros"
+      ]
+    }
+  }
+}

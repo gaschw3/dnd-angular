@@ -26,7 +26,7 @@ import {
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = path.resolve(__dirname, '..');
 
-const DEFAULT_IN_PATH = path.join(ROOT_DIR, 'scripts', 'raw-input', 'feats.json');
+const DEFAULT_IN_PATH = path.join(ROOT_DIR, 'data', 'raw-input', 'feats.json');
 const DEFAULT_FEATS_OUT = path.join(ROOT_DIR, 'src', 'assets', 'data', '2026', 'feats.json');
 const DEFAULT_BOONS_OUT = path.join(ROOT_DIR, 'src', 'assets', 'data', '2026', 'epic-boons.json');
 

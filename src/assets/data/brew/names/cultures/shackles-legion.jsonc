@@ -1,0 +1,144 @@
+// Guerraton and its Legion of Illuminated Blood.
+// Sound: Castilian with an old Visigothic streak (Recaredo, Hermenegildo, Goswintha) for a
+// harder, older edge. Surnames mix -ez patronymics with old family and place names, often joined
+// with "y" or tied to an estate with "de".
+{
+  "id": "shackles-legion",
+  "markov": {
+    "order": 3,
+    "fallbackOrder": 2,
+    "minLength": 4,
+    "maxLength": 11,
+    // Spanish spellings kept whole: ll, rr, ch, qu, gu
+    "digraphs": ["ll", "rr", "ch", "qu", "gu"],
+    // a generated name is rejected if it matches any of these
+    "banPatterns": [
+      "[^aeiouáéíóúy]{3}(?<!ndr|str|ntr|mbr|ldr|nch|rch|nst|ngr|mpr|bst|rtr)", // three consonants that aren't a Spanish cluster
+      "^[^aeiouáéíóú]{2}(?<!^(?:br|cr|dr|fr|gr|pr|tr|bl|cl|fl|gl|pl|ch|ll))", // opening on two consonants other than these
+      "[^aeiouáéíóúlnrszdy]$", // ending on anything but a vowel or l, n, r, s, z, d or y, as Spanish words do
+      "([^aeiouáéíóú])\\1[^aeiouáéíóú]" // a doubled consonant (ll, rr) without a vowel after it
+    ]
+  },
+  "templates": [
+    { "weight": 4, "pattern": "{given} {surname}" },
+    { "weight": 2, "pattern": "{given} {surname} y {surname}" },
+    { "weight": 2, "pattern": "{given} {surname} de {place}" },
+    { "weight": 2, "pattern": "{title} {given} {surname}" },
+    { "weight": 1, "pattern": "{given} de {place}" },
+    { "weight": 3, "pattern": "{surname}", "kind": "surname" },
+    { "weight": 1, "pattern": "{surname} y {surname}", "kind": "surname" }
+  ],
+  "pools": {
+    "givenMasculine": {
+      "mode": "markov",
+      "samples": [
+        "Alonso", "Álvaro", "Amador", "Andrés", "Anselmo", "Baltasar", "Bartolomé", "Benito", "Bernardo", "Blas",
+        "Cristóbal", "Diego", "Domingo", "Esteban", "Fadrique", "Felipe", "Fernando", "Gaspar", "Gonzalo",
+        "Gregorio", "Hernán", "Hernando", "Ignacio", "Íñigo", "Jacinto", "Jaime", "Jerónimo", "Joaquín", "Jorge",
+        "Julián", "Leandro", "Lope", "Lorenzo", "Lucas", "Luis", "Manuel", "Marcos", "Martín", "Mateo", "Melchor",
+        "Miguel", "Nicolás", "Nuño", "Pedro", "Pelayo", "Rafael", "Ramiro", "Ramón", "Rodrigo", "Ruy", "Sancho",
+        "Santiago", "Sebastián", "Silvestre", "Tadeo", "Tello", "Tomás", "Urbano", "Vasco", "Vicente", "Ximeno",
+        "Ataulfo", "Leovigildo", "Recaredo", "Sisebuto", "Suintila", "Teudis", "Gundemaro", "Argimiro", "Froilán",
+        "Gotardo", "Hermenegildo", "Olmundo", "Wifredo", "Alarico", "Bermudo", "Fruela", "Gonzalvo", "Munio",
+        "Ordoño", "Osorio", "Vermudo", "Juan", "José", "Jesús", "Carlos", "Francisco", "Javier", "Ángel", "Antonio",
+        "Salvador", "Witiza", "Égica", "Ervigio", "Chindasvinto", "Recesvinto", "Atanagildo", "Liuva", "Sisenando",
+        "Amalarico", "Teodorico", "Eurico",
+        // more real Spanish names, from the name datasets
+        "Aarón", "Adalberto", "Adán", "Adelardo", "Agapito", "Albino", "Alejo", "Alfonso", "Amado", "Amancio",
+        "Amando", "Amílcar", "Anacleto", "Aníbal", "Antelmo", "Apolinar", "Aristides", "Atilio", "Augusto", "Aurelio",
+        "Baldo", "Balduino", "Baudelio", "Benigno", "Benjamín", "Bernardino", "Bonifacio", "Calisto", "Calixto",
+        "Candelario", "Cándido", "Casimiro", "Cayetano", "Cecilio", "Ceferino", "Celso", "César", "Ciríaco", "Cirino",
+        "Clemente", "Cleto", "Clímaco", "Cornelio", "Danilo", "Darío", "Dimas", "Dionisio", "Donato", "Eberardo",
+        "Edgardo", "Edmundo", "Efraín", "Elías", "Eliseo", "Eloy", "Elpidio", "Emigdio", "Emilio", "Enrique",
+        "Epifanio", "Espiridión", "Eustaquio", "Eutimio", "Evaristo", "Ezequiel", "Fabricio", "Faustino", "Fausto",
+        "Fermín", "Fidel", "Florencio", "Florentino", "Gabino", "Galo", "Geraldo", "Gerardo", "Germán", "Gerónimo",
+        "Glauco", "Graciano", "Guillermo", "Heraclio", "Heriberto", "Hipólito", "Ildefonso", "Isidoro", "Isidro",
+        "Ismael", "Jenaro", "Jordán", "Lázaro", "Leocadio", "Leopoldo", "Lino", "Lorencio", "Luciano", "Macario",
+        "Marcelino", "Marcelo", "Marcio", "Marco", "Marino", "Mauricio", "Maximiano", "Maximiliano", "Máximo",
+        "Moisés", "Natalio", "Natanael", "Nico", "Norberto", "Olegario", "Onofre", "Orfeo", "Pánfilo", "Pascual",
+        "Patricio", "Paulino", "Plácido", "Poncio", "Porfirio", "Primitivo", "Quirino", "Rainerio", "Raymundo",
+        "Remigio", "Reynaldo", "Rodolfo", "Rogelio", "Roque", "Rosendo", "Rufino", "Ruperto", "Sabas", "Santos",
+        "Severiano", "Severino", "Silvio", "Simón", "Sosimo", "Telmo", "Teodoro", "Teodosio", "Teófilo", "Tiburcio",
+        "Timoteo", "Toribio", "Tristán", "Valentín", "Valerio", "Velasco", "Víctor", "Victorino", "Vidal", "Vito",
+        "Yago"
+      ],
+      "markov": { "maxLength": 12 }
+    },
+    "givenFeminine": {
+      "mode": "markov",
+      "samples": [
+        "Aldonza", "Ángela", "Beatriz", "Blanca", "Brígida", "Catalina", "Constanza", "Dorotea", "Elvira",
+        "Esperanza", "Estefanía", "Eulalia", "Felipa", "Francisca", "Gracia", "Guiomar", "Inés", "Isabel", "Jimena",
+        "Juana", "Leonor", "Lucía", "Luisa", "Magdalena", "Marina", "Mencía", "Mercedes", "Olalla", "Paloma",
+        "Pilar", "Remedios", "Rosalía", "Sancha", "Serafina", "Teresa", "Urraca", "Violante", "Ximena", "Yolanda",
+        "Adosinda", "Berenguela", "Brunilda", "Florinda", "Gelvira", "Goswintha", "Hermesinda", "Ildara",
+        "Leodegunda", "Munia", "Onneca", "Sisenanda", "Teodosinda", "Usenda", "Aurora", "Clara", "Consuelo",
+        "Dolores", "Lorena", "Matilde", "Milagros", "Rosario", "Soledad", "Trinidad", "Valeria", "Ana", "Elvina",
+        "Fronilde", "Gontrodo", "Mayor", "Toda", "Velasquita", "María", "Concepción", "Inmaculada",
+        "Asunción", "Encarnación", "Socorro", "Visitación", "Carmen", "Guadalupe", "Lourdes", "Montserrat",
+        "Begoña", "Brunequilda", "Galsuinda", "Clotilde", "Egilona", "Amalia", "Elenda",
+        // more real Spanish names, from the name datasets
+        "Abigaíl", "Adela", "Adelaida", "Adelia", "Adora", "Adriana", "Agata", "Agustina", "Albina", "Alejandra",
+        "Amada", "Amanda", "Amarilis", "Amparo", "Anabel", "Anastasia", "Anselma", "Antonia", "Anunciación",
+        "Araceli", "Arcelia", "Armida", "Ascensión", "Azucena", "Bárbara", "Belén", "Benigna", "Bernarda", "Berta",
+        "Bienvenida", "Calista", "Camila", "Candela", "Candelaria", "Caridad", "Carla", "Carlota", "Carmelita",
+        "Carmina", "Cayetana", "Cecilia", "Celestina", "Clarisa", "Clementina", "Concha", "Conchita", "Consuela",
+        "Crescencia", "Custodia", "Desideria", "Diana", "Dionisia", "Domitila", "Dora", "Dulce", "Elena", "Eligia",
+        "Elisa", "Elodia", "Emelina", "Emilia", "Ercilia", "Esmeralda", "Estela", "Estrella", "Etelvina",
+        "Evangelina", "Evelia", "Fabiana", "Febe", "Felicia", "Feliciana", "Fidela", "Flavia", "Florencia",
+        "Florentina", "Fortunata", "Genoveva", "Georgina", "Gisela", "Gloria", "Graciana", "Graciela", "Herminia",
+        "Hilda", "Ignacia", "Ileana", "Iris", "Irma", "Isabela", "Isidora", "Jacinta", "Javiera", "Jesusa", "Jordana",
+        "Josefina", "Jovita", "Juliana", "Leocadia", "Leticia", "Lilia", "Liliana", "Lorenza", "Luciana", "Luisina",
+        "Macaria", "Malena", "Manuela", "Marcela", "Marcia", "Marianela", "Maribel", "Maricruz", "Marisa",
+        "Maristela", "Melania", "Micaela", "Miguela", "Mireya", "Modesta", "Narcisa", "Natalia", "Nicolasa", "Nieve",
+        "Nieves", "Noelia", "Octavia", "Ofelia", "Olimpia", "Oriana", "Pacífica", "Palmira", "Pastora", "Paulina",
+        "Perla", "Perlita", "Petrona", "Piedad", "Primitiva", "Prudencia", "Rafaela", "Raquel", "Rebeca", "Regina",
+        "Ricarda", "Roberta", "Rocío", "Rosalina", "Rosenda", "Rosita", "Roxana", "Ruperta", "Salud", "Sanchia",
+        "Saturnina", "Septima", "Sofía", "Soraya", "Tecla", "Teófila", "Tomasa", "Úrsula", "Valentina", "Victoria",
+        "Virginia", "Viviana", "Zaira"
+      ],
+      "markov": { "maxLength": 12 }
+    },
+    "surname": {
+      "mode": "markov",
+      "samples": [
+        "Álvarez", "Ansúrez", "Benítez", "Carrillo", "Castañeda", "Cisneros", "Contreras", "Dávila", "Delgado",
+        "Díaz", "Enríquez", "Escobar", "Espinosa", "Estrada", "Fajardo", "Fernández", "Figueroa", "Fonseca",
+        "Galíndez", "Gallego", "Garcés", "Godoy", "Gómez", "González", "Guzmán", "Henríquez", "Herrera", "Ibarra",
+        "Jiménez", "Lara", "Ledesma", "Loaysa", "López", "Lucero", "Maldonado", "Manrique", "Márquez", "Medina",
+        "Mejía", "Mendoza", "Montoya", "Moreno", "Muñiz", "Narváez", "Navarro", "Núñez", "Ocampo", "Olivares",
+        "Ordóñez", "Orozco", "Ortega", "Osorio", "Padilla", "Pacheco", "Peralta", "Pimentel", "Ponce", "Quiñones",
+        "Quintana", "Ramírez", "Rojas", "Ruiz", "Salazar", "Sandoval", "Sarmiento", "Sotomayor", "Suárez", "Téllez",
+        "Trujillo", "Ulloa", "Valdés", "Valdivia", "Vargas", "Velasco", "Velázquez", "Vélez", "Villalobos",
+        "Zamora", "Zapata", "Zúñiga", "Cortés", "Pizarro", "Balboa", "Cervantes", "Goya", "Torquemada", "Loyola",
+        "Borja", "Colón", "Coronado", "Soto", "Quevedo", "Calderón", "Murillo", "Zurbarán", "Alba", "Sidonia",
+        "Magallanes", "Quijano", "Benavides", "Aguirre", "Cavileno", "Caveres"
+      ],
+      "markov": { "maxLength": 12 }
+    },
+    // estates: a landform + an adjective (Torreseca, Montenegra), or a whole town name. Each whole name is
+    // as likely as one landform + adjective pair, so adding more wholes makes them come up more often.
+    "place": {
+      "mode": "compound",
+      "prefixes": [
+        "Val", "Monte", "Villa", "Torre", "Peña", "Castro", "Sierra", "Puerto", "Campo", "Fuente", "Pasa"
+      ],
+      "suffixes": [
+        "negra", "rubia", "sangre", "alta", "mora", "verde", "oscura", "hermosa", "dorada", "real", "seca", "fría",
+        "clara", "santa", "monte"
+      ],
+      "wholes": [
+        "Presidio", "Luijo", "Ávila", "León", "Cuenca"
+      ]
+    },
+    // the gendered title pools are picked to match the given name
+    "titleMasculine": {
+      "mode": "pick",
+      "samples": ["Don", "Padre", "Capitán", "Brother"]
+    },
+    "titleFeminine": {
+      "mode": "pick",
+      "samples": ["Doña", "Madre", "Capitaña", "Sister"]
+    }
+  }
+}

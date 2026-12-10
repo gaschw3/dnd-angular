@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Converts raw 5etools optional-features.json (plus 2024 Fighting Style & Dragonmark feats from
- * raw-input/feats.json and custom BREW entries like EX/SP from 2024/otherFeatures.json)
+ * data/raw-input/feats.json and custom BREW entries like EX/SP from 2024/otherFeatures.json)
  * into src/assets/data/2026/otherFeatures.json.
  *
  * - Picks latest edition (2024+ over 2014, skipping reprinted legacy entries & Plane Shift)
@@ -32,8 +32,8 @@ import {
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = path.resolve(__dirname, '..');
 
-const DEFAULT_OPT_IN = path.join(ROOT_DIR, 'scripts', 'raw-input', 'optional-features.json');
-const DEFAULT_FEATS_IN = path.join(ROOT_DIR, 'scripts', 'raw-input', 'feats.json');
+const DEFAULT_OPT_IN = path.join(ROOT_DIR, 'data', 'raw-input', 'optional-features.json');
+const DEFAULT_FEATS_IN = path.join(ROOT_DIR, 'data', 'raw-input', 'feats.json');
 const DEFAULT_OUT_PATH = path.join(ROOT_DIR, 'src', 'assets', 'data', '2026', 'otherFeatures.json');
 const DEFAULT_LEGACY_PATH = path.join(ROOT_DIR, 'src', 'assets', 'data', '2024', 'otherFeatures.json');
 

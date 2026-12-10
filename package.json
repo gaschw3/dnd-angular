@@ -16,6 +16,7 @@
     "convert:all": "npm run convert:classes && npm run convert:backgrounds && npm run convert:feats && npm run convert:optional-features && npm run convert:conditions && npm run convert:rules",
     "sort:json": "node scripts/sort-json.mjs",
     "build:map": "node scripts/build-map-tiles.mjs",
+    "preview:names": "node scripts/preview-names.mjs",
     "deploy": "npm run build:map && ng deploy --base-href=https://gaschw3.github.io/dnd-angular/"
   },
   "private": true,

@@ -16,6 +16,8 @@ import { Rule, RawRule, normalizeRule } from 'src/app/models/rule';
 import { MAP_ROOT, MapLocal, MapLocationsData, MapLocationsFile, MapRegion, flattenMapLocations } from 'src/app/models/map-location';
 import { GazetteerEntry, GazetteerIndexEntry, GazetteerRegionFile, gazetteerById } from 'src/app/models/gazetteer';
 import type { TreasureNames } from 'src/app/models/treasure';
+import { CompiledCulture, NameCultureFile, NameCultureIndexEntry, compileCulture } from 'src/app/models/name-generator';
+import { parseJsonc } from 'src/app/shared/helpers/jsonc';
 import { slugify } from 'src/app/shared/helpers/slug';
 
 const DATA_ROOT = 'assets/data';
@@ -26,6 +28,8 @@ const DATA_ROOT = 'assets/data';
 export class DndDataService {
   private http = inject(HttpClient);
   private cache = new Map<string, Observable<unknown>>();
+  // name packs compiled so far, shared so a base like Aerth Common compiles once for every pack built on it
+  private compiledNames = new Map<string, CompiledCulture>();
 
   getSpells(): Observable<Spell[]> {
     return this.cached('spells', () =>
@@ -152,6 +156,54 @@ export class DndDataService {
     return this.cached('treasure-names', () => this.getJson<TreasureNames>('brew/treasures.json'));
   }
 
+  // the name packs on offer; each pack's samples load only when it's picked
+  getNameCultureIndex(): Observable<NameCultureIndexEntry[]> {
+    return this.cached('name-index', () => this.getJson<NameCultureIndexEntry[]>('brew/names/index.json'));
+  }
+
+  // a pack ready to generate from, compiled once per session
+  getCompiledNameCulture(id: string): Observable<CompiledCulture> {
+    return this.cached(`name-compiled:${id}`, () =>
+      this.loadNameTree(id, new Set()).pipe(map(files => compileCulture(id, files, this.compiledNames)))
+    );
+  }
+
+  // undefined when the id isn't in the index
+  private getNameCulture(id: string): Observable<NameCultureFile | undefined> {
+    return this.cached(`name:${id}`, () =>
+      this.getNameCultureIndex().pipe(
+        switchMap(entries => {
+          const entry = entries.find(candidate => candidate.id === id);
+          return entry ? this.getJsonc<NameCultureFile>(`brew/names/${entry.file}`) : of(undefined);
+        })
+      )
+    );
+  }
+
+  // a pack's file and every base it builds on, by id; errors when one is missing
+  // `seen` stops shared bases loading twice and keeps a cycle from recursing forever (compileCulture reports it)
+  private loadNameTree(id: string, seen: Set<string>): Observable<Map<string, NameCultureFile>> {
+    if (seen.has(id)) {
+      return of(new Map());
+    }
+    seen.add(id);
+    return this.getNameCulture(id).pipe(
+      switchMap(file => {
+        if (!file) {
+          return throwError(() => new Error(`Unknown name pack "${id}"`));
+        }
+        const bases = file.bases ?? [];
+        const own = new Map([[id, file]]);
+        if (!bases.length) {
+          return of(own);
+        }
+        return forkJoin(bases.map(base => this.loadNameTree(base.id, seen))).pipe(
+          map(trees => new Map([...own, ...trees.flatMap(tree => [...tree])]))
+        );
+      })
+    );
+  }
+
   getMapLocations(): Observable<MapLocationsData> {
     return this.cached('map-locations', () =>
       this.getJson<MapLocationsFile>('brew/mapLocations.json').pipe(map(flattenMapLocations))
@@ -193,6 +245,11 @@ export class DndDataService {
 
   private getJson<T>(file: string): Observable<T> {
     return this.http.get<T>(`${DATA_ROOT}/${file}`);
+  }
+
+  // for hand-written data with comments (.jsonc); fetched as text so the server's content type doesn't matter
+  private getJsonc<T>(file: string): Observable<T> {
+    return this.http.get(`${DATA_ROOT}/${file}`, { responseType: 'text' }).pipe(map(text => parseJsonc(text) as T));
   }
 
   // a failed load is evicted so the next request retries; callers decide how to handle the error

@@ -1,0 +1,121 @@
+// The poleis of Arkhos.
+// Sound: classical Greek. Masculine names end in -os, -on, -es or -as; feminine in -a, -e or -is.
+// There are no family names: a person is named with their father or their home city, so this pack
+// has no Surname format.
+{
+  "id": "arkhos",
+  "markov": {
+    "order": 3,
+    "fallbackOrder": 2,
+    "minLength": 4,
+    "maxLength": 11,
+    // Greek letters spelled with two (ph, th, kh, ch, ps) and diphthongs (ou, ai, ei), kept whole
+    "digraphs": ["ph", "th", "kh", "ch", "ps", "ou", "ai", "ei"],
+    // a generated name is rejected if it matches any of these
+    "banPatterns": [
+      "[^aeiouy]{4}", // four consonants in a row
+      "[^aeiouyh]{3}(?<!ndr|str|ntr|mpr|mbr|nkl)", // three consonants (not counting h) other than ndr, str, ntr, mpr, mbr or nkl
+      "^[^aeiouy]{2}(?<!^(?:ph|th|kh|ch|rh|ps|kl|kr|gl|gr|dr|tr|pr|pl|st|br|bl|sk|sp|sm))", // opening on two consonants that aren't a Greek onset
+      "([^aeiouy])\\1[^aeiouy]" // a doubled consonant without a vowel after it
+    ]
+  },
+  // sons and daughters alike are named for their father, so both draw on {givenMasculine}
+  "templates": [
+    { "weight": 3, "pattern": "{given} of {place}" },
+    { "weight": 2, "pattern": "{given}, son of {givenMasculine}", "gender": "masculine" },
+    { "weight": 2, "pattern": "{given}, daughter of {givenMasculine}", "gender": "feminine" },
+    { "weight": 1, "pattern": "{given} {postepithet}" },
+    { "weight": 1, "pattern": "{preepithet} {given}" }
+  ],
+  "pools": {
+    "givenMasculine": {
+      "mode": "markov",
+      "samples": [
+        "Aeson", "Agathon", "Alexios", "Alkaios", "Amyntas", "Andronikos", "Antiphon", "Archelaos", "Aristeides",
+        "Ariston", "Arkadios", "Demetrios", "Diokles", "Dion", "Drakon", "Eirenaios", "Epaphros", "Euandros",
+        "Eudoxos", "Eumenes", "Euphranor", "Glaukos", "Hermippos", "Hieron", "Iason", "Kallias", "Kallikles",
+        "Kleon", "Kleomenes", "Kosmas", "Krates", "Kritias", "Kydias", "Leandros", "Leonidas", "Lykon", "Lysandros",
+        "Lysias", "Medon", "Meletios", "Menandros", "Myron", "Nikandros", "Nikias", "Nikodemos", "Olympios",
+        "Pausanias", "Periandros", "Phaidon", "Philon", "Philotas", "Phokion", "Polemon", "Polydoros", "Pyrrhos",
+        "Sostratos", "Stephanos", "Straton", "Theagenes", "Themistios", "Theodoros", "Theron", "Thrasyllos",
+        "Timaios", "Timon", "Xanthos", "Xenon", "Zenon", "Zopyros", "Agesilaos", "Damon", "Ekhemos", "Hipparchos",
+        "Kalchas", "Lamachos", "Menon", "Neoptolemos", "Onesimos", "Pammenes", "Aristokles", "Brasidas", "Dexippos",
+        "Euthydemos", "Hagnon", "Kleitos", "Melanthios", "Pheidias", "Sotiris", "Telamon", "Hektor", "Achilleus",
+        "Odysseus", "Menelaos", "Agamemnon", "Perikles", "Sokrates", "Platon", "Aristoteles", "Sophokles",
+        "Euripides", "Herakleitos", "Thales", "Pythagoras", "Themistokles", "Alkibiades", "Xenophon", "Diogenes",
+        "Isokrates", "Simonides", "Herodotos", "Thoukydides", "Hippokrates", "Archimedes", "Demosthenes",
+        "Epikouros", "Apollon", "Hermes", "Ares", "Dionysos", "Hephaistos", "Poseidon", "Kronos", "Prometheus",
+        "Hyperion", "Helios", "Perseus", "Theseus", "Orpheus", "Aias", "Patroklos", "Nestor", "Priamos", "Paris",
+        "Herakles", "Asklepios",
+        // more real ancient Greek and Greek myth names, from the name datasets
+        "Achaikos", "Adrastos", "Agapetos", "Agapios", "Akakios", "Alexandros", "Ambrosios", "Ampelios", "Anatolios",
+        "Anaxagoras", "Aniketos", "Antigonos", "Antiochos", "Aphrodisios", "Apollodoros", "Archippos", "Argyros",
+        "Aristarchos", "Aristophanes", "Arsenios", "Artemidoros", "Artemon", "Athanas", "Auxentios", "Basileios",
+        "Brontes", "Chares", "Chariton", "Chrysanthos", "Daidalos", "Dardanos", "Dareios", "Deimos", "Demokritos",
+        "Demon", "Diodotos", "Dionysios", "Endymion", "Epaphras", "Epaphroditos", "Epiphanes", "Erasmos", "Erebos",
+        "Eros", "Euaristos", "Eukleides", "Eusebios", "Eustathios", "Eustorgios", "Eutropios", "Eutychios", "Galenos",
+        "Gennadios", "Heliodoros", "Herakleides", "Hermolaos", "Herodion", "Heron", "Hesiodos", "Hesperos",
+        "Hilarion", "Homeros", "Hyakinthos", "Hypatos", "Iapetos", "Ikaros", "Kallikrates", "Kallistos", "Karpos",
+        "Kephalos", "Kerberos", "Kleopatros", "Kreios", "Kyriakos", "Kyrillos", "Laios", "Leontios", "Loukianos",
+        "Lydos", "Lykos", "Lysimachos", "Methodios", "Metrophanes", "Miltiades", "Minos", "Neophytos", "Niketas",
+        "Nikolaos", "Nikomachos", "Nikostratos", "Olympiodoros", "Onesiphoros", "Orestes", "Orion", "Ouranos",
+        "Pantaleon", "Paramonos", "Phaidros", "Philandros", "Philippos", "Philotheos", "Phobos", "Phoibos", "Phokas",
+        "Ploutarchos", "Plouton", "Polykarpos", "Porphyrios", "Praxiteles", "Prokopios", "Sarpedon", "Solon",
+        "Sophos", "Telesphoros", "Theodosios", "Theodotos", "Theokritos", "Theophanes", "Theophylaktos", "Timotheos",
+        "Tryphon", "Tychon", "Xenokrates", "Zenobios", "Zosimos"
+      ],
+      "markov": { "maxLength": 14 }
+    },
+    "givenFeminine": {
+      "mode": "markov",
+      "samples": [
+        "Agathe", "Aglaia", "Alkestis", "Althaia", "Anthousa", "Arete", "Aspasia", "Chloe", "Chrysanthe", "Daphne",
+        "Demetria", "Doris", "Eirene", "Eudokia", "Eunike", "Euphrosyne", "Eurydike", "Galene", "Glykera",
+        "Harmonia", "Helike", "Hermione", "Hesione", "Ianthe", "Ione", "Iphis", "Kallisto", "Kassandra", "Kleio",
+        "Korinna", "Kynna", "Lampito", "Leda", "Lysandra", "Lysistrate", "Melaina", "Melantho", "Melissa",
+        "Myrrhine", "Myrto", "Nikaia", "Nikarete", "Olympias", "Pelagia", "Phaidra", "Philinna", "Phoibe",
+        "Praxilla", "Rhode", "Stratonike", "Telesilla", "Thaleia", "Theano", "Theodora", "Thessalia", "Timandra",
+        "Xanthe", "Xenia", "Zoe", "Andromache", "Basilike", "Damaris", "Eudora", "Kalliope", "Kleobouline",
+        "Makaria", "Nausikaa", "Philomela", "Phryne", "Thalassa", "Tyro", "Agariste", "Chariklo", "Euanthe",
+        "Hegeso", "Kallirhoe", "Lykaste", "Neaira", "Theodote", "Kleopatra", "Sappho", "Penelope", "Helene",
+        "Andromeda", "Antigone", "Elektra", "Medeia", "Persephone", "Demeter", "Athena", "Artemis", "Hera",
+        "Aphrodite", "Hestia", "Ariadne", "Iokaste", "Hypatia", "Pandora", "Psyche", "Selene", "Gaia", "Rhea",
+        "Nike", "Hekate", "Kirke", "Kalypso", "Atalanta", "Hippolyte", "Danae", "Leto", "Niobe", "Kassiopeia",
+        // more real ancient Greek and Greek myth names, from the name datasets
+        "Adrasteia", "Aella", "Agaue", "Aigle", "Aikaterine", "Akantha", "Alexandra", "Alkippe", "Alkyone",
+        "Ambrosia", "Anastasia", "Antheia", "Antiope", "Aoide", "Aphrodisia", "Apollonia", "Arachne", "Arethousa",
+        "Aristomache", "Artemisia", "Astraia", "Athanasia", "Athenais", "Athene", "Berenike", "Briseis", "Charis",
+        "Chloris", "Chryseis", "Demostrate", "Despoina", "Eileithyia", "Elpis", "Eris", "Euadne", "Eudoxia",
+        "Eugeneia", "Eulalia", "Eumelia", "Eunomia", "Euphemia", "Euphrasia", "Eupraxia", "Euterpe", "Euthalia",
+        "Euthymia", "Eutropia", "Eutychia", "Gaiane", "Hagne", "Halkyone", "Hebe", "Hekabe", "Hemera", "Herais",
+        "Iole", "Iphigeneia", "Iris", "Isidora", "Ismene", "Kallistrate", "Kore", "Kynthia", "Lachesis", "Larisa",
+        "Ligeia", "Medousa", "Megaira", "Melete", "Melia", "Melitta", "Melpomene", "Menodora", "Metrodora", "Myrrine",
+        "Nemesis", "Nephele", "Nymphodora", "Oinone", "Ourania", "Parthenia", "Parthenope", "Phaenna", "Pherenike",
+        "Photine", "Phyllis", "Polymnia", "Polyxene", "Rheia", "Roxane", "Semele", "Sophia", "Sostrate", "Syntyche",
+        "Thais", "Theia", "Themis", "Theodosia", "Theokleia", "Theophania", "Theophila", "Timothea", "Tisiphone",
+        "Tryphaina", "Tryphosa", "Xanthippe", "Zenais", "Zenobia", "Zosime"
+      ],
+      "markov": { "maxLength": 12 }
+    },
+    "postepithet": {
+      "mode": "pick",
+      "samples": [
+        "the Elder", "the Younger", "the Bold", "the Just", "the Swift", "the Wise", "the Lame", "the Fair",
+        "the Silent", "the Seafarer", "the Spearman"
+      ]
+    },
+    "preepithet": {
+      "mode": "pick",
+      "samples": [
+        "Black-hearted", "Bronze-armored", "Silver-tongued", "Iron-fisted", "Golden-haired", "Wolf-fanged", "Eagle-eyed", "Swift-footed", "Stone-hearted", "Sea-born", "Storm-bringer", "Sun-crowned", "Moon-bathed", "Star-born", "Wine-dark"
+      ]
+    },
+    // the poleis and towns a person names as home
+    "place": {
+      "mode": "pick",
+      "samples": [
+        "Scythia", "Melos", "Pylea", "Themis", "Zodanii", "Olynthos", "Kydonia", "Megara"
+      ]
+    }
+  }
+}

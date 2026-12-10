@@ -25,7 +25,7 @@ import {
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = path.resolve(__dirname, '..');
 
-const DEFAULT_IN_PATH = path.join(ROOT_DIR, 'scripts', 'raw-input', 'conditionsdiseases.json');
+const DEFAULT_IN_PATH = path.join(ROOT_DIR, 'data', 'raw-input', 'conditionsdiseases.json');
 const DEFAULT_OUT_PATH = path.join(ROOT_DIR, 'src', 'assets', 'data', '2026', 'conditions.json');
 
 function convertEntry(rawEntry, kind) {

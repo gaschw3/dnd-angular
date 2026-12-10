@@ -1,0 +1,234 @@
+<div class="pb-3">
+  <h1 class="mb-3">Name Generator</h1>
+
+  <div class="row g-3">
+    <div class="col-xl-4">
+      <div class="card display-form-card">
+        <div class="card-body">
+          <h2 class="h5 mb-3">Settings</h2>
+
+          <label class="display-filter-label d-block mb-1" for="ng-pack">Culture</label>
+          <select id="ng-pack" class="form-select" (change)="setPack($any($event.target).value)">
+            @for (group of groups(); track group.label) {
+              <optgroup [label]="group.label">
+                @for (entry of group.entries; track entry.id) {
+                  <option [value]="entry.id" [selected]="entry.id === packId()">{{ entry.name }}</option>
+                }
+              </optgroup>
+            }
+          </select>
+          @if (packEntry(); as entry) {
+            <p class="ng-pack-note mt-2 mb-0">
+              {{ entry.description }}
+              @if (composedFrom().length) {
+                <span class="ng-composed">Built from {{ composedFrom().join(' and ') }}</span>
+              }
+            </p>
+          }
+
+          <label class="display-filter-label d-block mt-3 mb-1" for="ng-letters">Letters ({{ seedTarget() }})</label>
+          <div class="ng-letters-row">
+            <input
+              id="ng-letters"
+              type="text"
+              class="form-control"
+              placeholder="e.g. Mor, then Enter to reroll"
+              autocomplete="off"
+              spellcheck="false"
+              [attr.maxlength]="maxLetters"
+              [value]="letters()"
+              (input)="setLetters($any($event.target).value)"
+              (keydown.enter)="submitLetters()"
+            />
+            @if (letters()) {
+              <button type="button" class="btn display-icon-btn" title="Clear" aria-label="Clear the letters" (click)="clearLetters()">
+                <fa-icon [icon]="faXmark" aria-hidden="true" />
+              </button>
+            }
+          </div>
+          <div class="display-chip-row ng-letter-modes mt-2" role="group" aria-label="Where the letters go" [class.ng-dim]="!letters()">
+            @for (opt of letterModeOptions; track opt.value) {
+              <button
+                type="button"
+                class="display-chip-btn"
+                [class.active]="opt.value === letterMode()"
+                [attr.aria-pressed]="opt.value === letterMode()"
+                (click)="letterMode.set(opt.value)"
+              >
+                {{ opt.label }}
+              </button>
+            }
+          </div>
+
+          <div class="display-form-grid mt-3">
+            <span class="display-filter-label">Gender</span>
+            <div class="display-chip-row" role="group" aria-label="Gender">
+              @for (opt of genderOptions(); track opt.value) {
+                <button
+                  type="button"
+                  class="display-chip-btn"
+                  [class.active]="opt.value === selectedGender()"
+                  [attr.aria-pressed]="opt.value === selectedGender()"
+                  (click)="gender.set(opt.value)"
+                >
+                  {{ opt.label }}
+                </button>
+              }
+            </div>
+
+            <span class="display-filter-label">Format</span>
+            <div class="display-chip-row" role="group" aria-label="Format">
+              @for (opt of kindOptions(); track opt.value) {
+                <button
+                  type="button"
+                  class="display-chip-btn"
+                  [class.active]="opt.value === selectedKind()"
+                  [attr.aria-pressed]="opt.value === selectedKind()"
+                  (click)="kind.set(opt.value)"
+                >
+                  {{ opt.label }}
+                </button>
+              }
+            </div>
+
+            <span class="display-filter-label">Style</span>
+            <div
+              class="display-chip-row"
+              role="group"
+              aria-label="How closely names follow the samples"
+              [title]="styleApplies() ? 'How closely new names follow the real samples' : 'These names all come from fixed lists, so Style has no effect'"
+            >
+              @for (opt of creativityOptions; track opt.value) {
+                <button
+                  type="button"
+                  class="display-chip-btn"
+                  [class.active]="opt.value === creativity()"
+                  [attr.aria-pressed]="opt.value === creativity()"
+                  [disabled]="!styleApplies()"
+                  (click)="creativity.set(opt.value)"
+                >
+                  {{ opt.label }}
+                </button>
+              }
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-xl-8">
+      <div class="card mb-3">
+        <div class="card-body">
+          <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+            <div>
+              <h2 class="h5 mb-0">Names</h2>
+              @if (sourceLabel()) {
+                <small class="opacity-75">
+                  {{ sourceLabel() }}
+                  @if (letterNote()) {
+                    <span>· {{ letterNote() }}</span>
+                  }
+                </small>
+              }
+            </div>
+            <div class="d-flex flex-wrap gap-2">
+              <button type="button" class="btn btn-sm btn-primary d-inline-flex align-items-center gap-1" [disabled]="!ready()" (click)="generate()">
+                <fa-icon [icon]="faDice" aria-hidden="true" />
+                Generate
+              </button>
+              @if (names().length) {
+                <button type="button" class="btn btn-sm btn-success d-inline-flex align-items-center gap-1" (click)="copyAll()">
+                  <fa-icon [icon]="copiedAll() ? faCheck : faCopy" aria-hidden="true" />
+                  {{ copiedAll() ? 'Copied!' : 'Copy All' }}
+                </button>
+              }
+            </div>
+          </div>
+
+          @if (!ready()) {
+            <p class="opacity-75 mb-0">Loading names…</p>
+          } @else if (!names().length) {
+            <p class="opacity-75 mb-0">
+              @if (letterNote()) {
+                No names with a {{ letterNote() }}. Try fewer letters, or Contains.
+                <button type="button" class="btn btn-link display-clear-btn align-baseline" (click)="clearLetters()">Clear letters</button>
+              } @else {
+                No names to make with these settings.
+              }
+            </p>
+          } @else {
+            <ul class="ng-name-grid list-unstyled mb-0">
+              @for (entry of names(); track entry.name) {
+                <li class="ng-row display-result-row" [class.copied]="copiedName() === entry.name">
+                  <button
+                    type="button"
+                    class="ng-row-copy"
+                    [title]="copiedName() === entry.name ? 'Copied!' : 'Copy'"
+                    [attr.aria-label]="'Copy ' + entry.name"
+                    (click)="copyName(entry.name)"
+                  >
+                    <span class="ng-row-name">{{ entry.name }}</span>
+                    <fa-icon class="ng-row-copy-icon" [icon]="copiedName() === entry.name ? faCheck : faCopy" aria-hidden="true" />
+                  </button>
+                  <button
+                    type="button"
+                    class="btn display-icon-btn"
+                    [class.active]="isPinned(entry.name)"
+                    [title]="isPinned(entry.name) ? 'Unpin' : 'Pin'"
+                    [attr.aria-label]="(isPinned(entry.name) ? 'Unpin ' : 'Pin ') + entry.name"
+                    [attr.aria-pressed]="isPinned(entry.name)"
+                    (click)="togglePin(entry.name)"
+                  >
+                    <fa-icon [icon]="faThumbtack" aria-hidden="true" />
+                  </button>
+                </li>
+              }
+            </ul>
+          }
+        </div>
+      </div>
+
+      @if (pinned().length) {
+        <div class="card">
+          <div class="card-body">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+              <h2 class="h5 mb-0">Pinned</h2>
+              <div class="d-flex flex-wrap gap-2">
+                <button type="button" class="btn btn-sm btn-success d-inline-flex align-items-center gap-1" (click)="copyAllPinned()">
+                  <fa-icon [icon]="copiedPinned() ? faCheck : faCopy" aria-hidden="true" />
+                  {{ copiedPinned() ? 'Copied!' : 'Copy All' }}
+                </button>
+                <button type="button" class="btn btn-sm btn-warning d-inline-flex align-items-center gap-1" (click)="pinned.set([])">
+                  <fa-icon [icon]="faTrash" aria-hidden="true" />
+                  Clear
+                </button>
+              </div>
+            </div>
+            <ul class="ng-name-grid list-unstyled mb-0">
+              @for (pin of pinned(); track pin.pack + pin.name) {
+                <li class="ng-row display-result-row" [class.copied]="copiedName() === pin.name">
+                  <button
+                    type="button"
+                    class="ng-row-copy"
+                    [title]="copiedName() === pin.name ? 'Copied!' : 'Copy'"
+                    [attr.aria-label]="'Copy ' + pin.name"
+                    (click)="copyName(pin.name)"
+                  >
+                    <span class="ng-row-main">
+                      <span class="ng-row-name">{{ pin.name }}</span>
+                      <small class="ng-row-pack">{{ pin.pack }}</small>
+                    </span>
+                    <fa-icon class="ng-row-copy-icon" [icon]="copiedName() === pin.name ? faCheck : faCopy" aria-hidden="true" />
+                  </button>
+                  <button type="button" class="btn display-icon-btn" title="Remove" [attr.aria-label]="'Remove ' + pin.name" (click)="unpin(pin)">
+                    <fa-icon [icon]="faXmark" aria-hidden="true" />
+                  </button>
+                </li>
+              }
+            </ul>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</div>

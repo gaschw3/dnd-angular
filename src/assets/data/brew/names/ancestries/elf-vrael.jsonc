@@ -1,0 +1,87 @@
+// Elves of the Vraelorian Forest.
+// Sound: flowing and vowel-heavy, built on the "ae" diphthong and soft l, r and th. Masculine names
+// lean on -or, -ion, -ar and -il endings; feminine names on -iel, -ae, -ira, -elle and -ith.
+// The samples mix invented names with well-known elves from myth and fiction (Elrond, Arwen, Nimue).
+{
+  "id": "elf-vrael",
+  "markov": {
+    "order": 3,
+    "fallbackOrder": 2,
+    "minLength": 4,
+    "maxLength": 11,
+    // kept as one sound each, so "ae" and "th" are never split by the chain
+    "digraphs": ["ae", "th", "ll", "rh"],
+    // a generated name is rejected if it matches any of these
+    "banPatterns": [
+      "[^aeiouy]{4}", // four consonants in a row
+      "[^aeiouyh]{3}(?<!ndr|ldr|ntr)", // three consonants other than ndr, ldr or ntr (a run with an h, like "thr", is fine)
+      "([^aeiouy])\\1[^aeiouy]", // a doubled consonant without a vowel after it ("Liraelle", never "Thallr")
+      "^[^aeiouy]{2}(?<!^(?:th|rh|ph))" // opening on two consonants other than th, rh or ph
+    ]
+  },
+  // long-lived and lineage-proud: the house is part of the name more often than not
+  "templates": [
+    { "weight": 5, "pattern": "{given} {surname}" },
+    { "weight": 2, "pattern": "{given} of House {surname}" },
+    { "weight": 1, "pattern": "{given} {surname} the {epithet}" }
+  ],
+  "pools": {
+    "givenMasculine": {
+      "mode": "markov",
+      "samples": [
+        "Aelorin", "Aeravas", "Aldrion", "Alvanor", "Anorvel", "Arathel", "Ardaneth", "Arvanis", "Belanor",
+        "Caelion", "Caelthar", "Cirandor", "Daelvar", "Daerion", "Eldarin", "Elivas", "Elorvan", "Elthanor",
+        "Erevael", "Faelan", "Faelorin", "Galvarin", "Ilanthir", "Ilvaris", "Isilvar", "Ithrandel", "Kaelvor",
+        "Kelaris", "Lathrion", "Lhaeros", "Lorivar", "Maelion", "Maervas", "Mirathel", "Nelvaran", "Nithorin",
+        "Olvarin", "Orlathen", "Pelarion", "Quelvar", "Raethil", "Ravalion", "Rhovan", "Saelion", "Saervar",
+        "Selvarin", "Silvanor", "Sorivael", "Taeral", "Talvarion", "Thalvenor", "Thandril", "Thessarin",
+        "Tirvaneth", "Torvael", "Uthelion", "Vaelor", "Vaelthir", "Varandil", "Velthorn", "Vesarion", "Vireth",
+        "Yllanor", "Ylvaris", "Zaeron", "Aeltharis", "Calaestor", "Elanthor", "Faerel", "Haldarion", "Iolvar",
+        "Kethrien", "Lanthis", "Myrevar", "Orivas", "Phaelor", "Quarenthil", "Saelthar", "Thaelis", "Ulvarin",
+        "Aerandor", "Corivael", "Elvaron", "Ithilar", "Laeroth", "Naevor", "Rhaenor", "Sylvaran", "Thelvaris",
+        "Dwynen", "Elrond", "Eladamri", "Fingolfin", "Finrod", "Glorfindel", "Gildor", "Haldir", "Legolas", 
+        "Maeglin", "Oropher", "Olorin", "Oromis", "Evandar", "Vrael", "Beloth", "Eragon", "Thuvinor", "Vanir"
+      ]
+    },
+    "givenFeminine": {
+      "mode": "markov",
+      "samples": [
+        "Aelira", "Aerathiel", "Alathiel", "Alyndra", "Amarielle", "Anthaea", "Ariael", "Belaria", "Caelith",
+        "Caliandre", "Cirelle", "Daelia", "Eilanthe", "Elaria", "Elesthiel", "Elthaia", "Erivelle", "Faelina",
+        "Faenya", "Galathiel", "Ilanya", "Ilvaria", "Isilde", "Ithrielle", "Kaelyth", "Laeriel", "Lathiel",
+        "Liraelle", "Lisandre", "Lorilae", "Lysara", "Maelis", "Maeriel", "Mirael", "Mithrae", "Naelith", "Nerisse",
+        "Nimaelle", "Nolwae", "Olvaria", "Ophaene", "Pelaria", "Quilae", "Raelith", "Rhosael", "Saelira",
+        "Selanthe", "Seriel", "Silvaelle", "Sorae", "Sylvara", "Taelia", "Talaith", "Thaelia", "Thessalyn",
+        "Tirelle", "Uliria", "Vaelith", "Valiae", "Velaria", "Vesperae", "Viraelle", "Yllaria", "Ysmae", "Zaelia",
+        "Aerilyn", "Aistrae", "Caerith", "Elowae", "Ilmara", "Ishara", "Lirien", "Maelora", "Naerys", "Ondraea",
+        "Riavel", "Saevra", "Thalindra", "Vaelora", "Ysolae", "Aelinne", "Celaethe", "Iriselle", "Lumarae",
+        "Sareth", "Thiraen", "Arwen", "Ayara", "Luthien", "Melian", "Nimue", "Seraphine",
+        "Emmara", "Galadriel", "Lorien", "Arya", "Lifaen", "Faolin", "Izlanzadi", "Nuala"
+      ]
+    },
+    // house names, longer and grander than given names
+    "surname": {
+      "mode": "markov",
+      "samples": [
+        "Aelvaris", "Alorandar", "Amaranthil", "Arvanthe", "Caelendor", "Cirithen", "Daelvaran", "Eldrathil",
+        "Elvanthir", "Faelquessa", "Galanthor", "Ilvanesse", "Ithilvar", "Kaelandor", "Lirathiel", "Lorvaneth",
+        "Maelquinor", "Mirandael", "Naeliros", "Nelvarith", "Olvanthe", "Orlaneth", "Quessaril", "Raelandor",
+        "Saelvaris", "Selanthil", "Silvaneth", "Taelvarin", "Thalassir", "Thelvanor", "Tirandael", "Ulvanthe",
+        "Vaelquessa", "Valandor", "Velthariel", "Vesarandil", "Ylvanthe", "Zaelorin", "Amarvael", "Ardaleth",
+        "Belvaris", "Caerthil", "Daelmoren", "Faenvaris", "Ilvenor", "Laelandor", "Lirvanis", "Maervaleth",
+        "Nithanor", "Olorvael", "Quelorin", "Raethvanis", "Sarvaneth", "Thaelorin", "Uthandel", "Vaelorin",
+        "Yllanthil", "Aerunthe", "Caelvaris", "Elessandor", "Ithravel", "Lothiren", "Naevalis", "Sylvandor",
+        "Thirandel"
+      ],
+      "markov": { "maxLength": 12 }
+    },
+    // titles earned over a long life, used after the house ("... the Elder")
+    "epithet": {
+      "mode": "pick",
+      "samples": [
+        "Elder", "Younger", "Patient", "Wanderer", "Silent", "Fair", "Grey", "Wise", "Twice-Born", "Unhurried",
+        "Far-Seeing", "Last", "Lightfoot", "Bright", "Lorekeeper", "Starwatcher", "Unbowed"
+      ]
+    }
+  }
+}

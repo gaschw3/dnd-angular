@@ -27,7 +27,7 @@ import {
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = path.resolve(__dirname, '..');
 
-const DEFAULT_IN_PATH = path.join(ROOT_DIR, 'scripts', 'raw-input', 'variantrules.json');
+const DEFAULT_IN_PATH = path.join(ROOT_DIR, 'data', 'raw-input', 'variantrules.json');
 const DEFAULT_OUT_PATH = path.join(ROOT_DIR, 'src', 'assets', 'data', '2026', 'rules.json');
 
 // Higher priority wins when two classic entries share the exact same name

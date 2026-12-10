@@ -3,7 +3,7 @@
 
   <div class="row g-3">
     <div class="col-xl-4">
-      <div class="card tr-form-card mb-3">
+      <div class="card display-form-card mb-3">
         <div class="card-body">
           <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
             <h2 class="h5 mb-0">Treasure Trove</h2>
@@ -27,7 +27,7 @@
             </div>
           </div>
 
-          <div class="tr-form-grid">
+          <div class="display-form-grid">
             <span class="display-filter-label">Tier</span>
             <div class="display-chip-row" role="group" aria-label="Tier of play">
               @for (opt of tierOptions; track opt.tier.id) {
@@ -47,7 +47,7 @@
             <span class="display-filter-label">Dice</span>
             <div class="tr-split-wrap">
               <div class="tr-split">
-                <div class="tr-split-side">
+                <div class="tr-split-side display-result-row">
                   <span>Coins <span class="opacity-75">× {{ coinMultiplierText() }}</span></span>
                   <div class="tr-stepper">
                     <button
@@ -71,7 +71,7 @@
                     </button>
                   </div>
                 </div>
-                <div class="tr-split-side">
+                <div class="tr-split-side display-result-row">
                   <span>Items</span>
                   <div class="tr-stepper">
                     <button
@@ -117,7 +117,7 @@
         </div>
       </div>
 
-      <div class="card tr-form-card">
+      <div class="card display-form-card">
         <div class="card-body">
           <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
             <h2 class="h5 mb-0">Single Valuable</h2>
@@ -136,7 +136,7 @@
             </div>
           </div>
 
-          <div class="tr-form-grid">
+          <div class="display-form-grid">
             @for (kind of kinds; track kind) {
               <span class="display-filter-label">{{ kindInfo[kind].itemName }}</span>
               <div class="display-chip-row">
@@ -196,7 +196,7 @@
           @if (!hasResults()) {
             <p class="opacity-75 mb-0">Roll a trove single valuable, to see it here.</p>
           } @else {
-            <div class="tr-total mb-3">
+            <div class="tr-total display-result-row mb-3">
               <span class="tr-total-label">Total</span>
               <strong><span [class]="'text--' + totalDisplay().coin">{{ totalDisplay().text }}</span></strong>
               @if (coinRows().length && rows().length) {
@@ -210,7 +210,7 @@
             @if (coinViews().length) {
               <div class="mb-3">
                 @for (coin of coinViews(); track coin.row.id) {
-                  <div class="tr-row">
+                  <div class="tr-row display-result-row">
                     <div class="tr-row-main">
                       <span class="tr-row-name">Coins</span>
                       @if (showDetails()) {
@@ -222,10 +222,10 @@
                         <span [class]="'text--' + coin.totalDisplay.coin">{{ coin.totalDisplay.text }}</span>
                       </strong>
                       <div class="tr-row-actions">
-                        <button type="button" class="btn tr-icon-btn" title="Reroll coins" aria-label="Reroll coins" (click)="rerollCoins(coin.row)">
+                        <button type="button" class="btn display-icon-btn" title="Reroll coins" aria-label="Reroll coins" (click)="rerollCoins(coin.row)">
                           <fa-icon [icon]="faCoins" aria-hidden="true" />
                         </button>
-                        <button type="button" class="btn tr-icon-btn" title="Remove coins" aria-label="Remove coins" (click)="removeCoins(coin.row)">
+                        <button type="button" class="btn display-icon-btn" title="Remove coins" aria-label="Remove coins" (click)="removeCoins(coin.row)">
                           <fa-icon [icon]="faXmark" aria-hidden="true" />
                         </button>
                       </div>
@@ -245,7 +245,7 @@
                 </div>
 
                 @for (item of group.rows; track item.row.id) {
-                  <div class="tr-row">
+                  <div class="tr-row display-result-row">
                     <div class="tr-row-main">
                       <div class="d-flex flex-wrap align-items-center gap-1">
                         <span [class]="'item-rarity-pill item-rarity-' + item.raritySlug">{{ item.rarityLabel }}</span>
@@ -284,13 +284,13 @@
                         <span [class]="'text--' + item.valueDisplay.coin">{{ item.valueDisplay.text }}</span>
                       </strong>
                       <div class="tr-row-actions">
-                        <button type="button" class="btn tr-icon-btn" title="Reroll value" aria-label="Reroll value" (click)="rerollValue(item.row)">
+                        <button type="button" class="btn display-icon-btn" title="Reroll value" aria-label="Reroll value" (click)="rerollValue(item.row)">
                           <fa-icon [icon]="faCoins" aria-hidden="true" />
                         </button>
-                        <button type="button" class="btn tr-icon-btn" title="Reroll name" aria-label="Reroll name" (click)="rerollName(item.row)">
+                        <button type="button" class="btn display-icon-btn" title="Reroll name" aria-label="Reroll name" (click)="rerollName(item.row)">
                           <fa-icon [icon]="faShuffle" aria-hidden="true" />
                         </button>
-                        <button type="button" class="btn tr-icon-btn" title="Remove" aria-label="Remove" (click)="removeRow(item.row)">
+                        <button type="button" class="btn display-icon-btn" title="Remove" aria-label="Remove" (click)="removeRow(item.row)">
                           <fa-icon [icon]="faXmark" aria-hidden="true" />
                         </button>
                       </div>

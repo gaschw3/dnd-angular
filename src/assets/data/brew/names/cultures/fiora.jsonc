@@ -1,0 +1,150 @@
+// Fiora's merchant princes and guild families.
+// Sound: Italianate Renaissance. Given names end on a vowel; surnames are mostly plural family
+// names in -i (Frescobaldi, Capponi). A name is often tied to a father with "di" or a home city
+// with "da".
+{
+  "id": "fiora",
+  "markov": {
+    "order": 3,
+    "fallbackOrder": 2,
+    "minLength": 4,
+    "maxLength": 11,
+    // Italian spellings kept whole: gn, gl, ch, gh
+    "digraphs": ["gn", "gl", "ch", "gh"],
+    // accented vowels (à, è, é, ì, ò, ù) count as vowels in every rule
+    // a generated name is rejected if it matches any of these
+    "banPatterns": [
+      "[^aeiouàèéìòù]{3}(?<!str|ndr|ntr|mbr|mpr|nch|ngh|sch|rch|scr|spr|ttr|ppr|ccr|zzr|nst|rst|lbr|ngr|nfr|lfr)", // three consonants that aren't an Italian cluster (str, ndr, ntr ...)
+      "[^aeiouàèéìòù]$", // ending on a consonant
+      "^[^aeiouàèéìòù]{2}(?<!^(?:br|cr|dr|fr|gr|pr|tr|bl|cl|fl|gl|pl|st|sc|sp|ch|gh|gn|sf|sm|sl|sv))", // opening on two consonants other than these (br, cr, st, gn ...)
+      "([^aeiouàèéìòù])\\1[^aeiouàèéìòù]" // a doubled consonant (tt, zz, ll) without a vowel after it
+    ]
+  },
+  // "di" takes a father's name (so sons and daughters alike draw on {givenMasculine}), "da" a home city;
+  // titles only with the full family name
+  "templates": [
+    { "weight": 6, "pattern": "{given} {surname}" },
+    { "weight": 2, "pattern": "{given} di {givenMasculine}" },
+    { "weight": 1, "pattern": "{given} da {place}" },
+    { "weight": 1, "pattern": "{given} {surname} di {givenMasculine}" },
+    { "weight": 1, "pattern": "{given} {surname} da {place}" },
+    { "weight": 1, "pattern": "{title} {given} {surname}" }
+  ],
+  "pools": {
+    "givenMasculine": {
+      "mode": "markov",
+      "samples": [
+        "Alessandro", "Amadeo", "Angelo", "Antonio", "Arrigo", "Baldassare", "Bartolomeo", "Benedetto", "Bernardo",
+        "Carlo", "Cesare", "Corrado", "Cosimo", "Dante", "Domenico", "Donato", "Enzo", "Ercole", "Ettore",
+        "Fabrizio", "Federico", "Filippo", "Francesco", "Gaspare", "Giacomo", "Gianni", "Giovanni", "Girolamo",
+        "Giulio", "Guido", "Iacopo", "Leandro", "Leonardo", "Lorenzo", "Luca", "Ludovico", "Marcello", "Massimo",
+        "Matteo", "Maurizio", "Niccolò", "Orazio", "Ottavio", "Paolo", "Piero", "Raffaele", "Renzo", "Riccardo",
+        "Rinaldo", "Roberto", "Rocco", "Salvatore", "Sandro", "Sebastiano", "Silvio", "Taddeo", "Tancredi",
+        "Teodoro", "Tommaso", "Ugo", "Valerio", "Vincenzo", "Vittorio", "Alessio", "Aurelio", "Bastiano",
+        "Battista", "Benvenuto", "Cipriano", "Duccio", "Emilio", "Fiorenzo", "Galeazzo", "Gennaro", "Ilario",
+        "Lapo", "Lazzaro", "Manfredi", "Michele", "Nello", "Oreste", "Pandolfo", "Pietro", "Raniero", "Severino",
+        "Stefano", "Tiziano", "Agnolo", "Bindo", "Corso", "Gherardo", "Neri", "Uberto", "Michelangelo", "Raffaello",
+        "Galileo", "Giotto", "Donatello", "Marco", "Cristoforo", "Amerigo", "Giuliano", "Giuseppe", "Agostino",
+        "Bonaventura", "Pasquale", "Natale", "Cristiano", "Giorgio",
+        // more real Italian names, from the name datasets
+        "Abramo", "Achille", "Adalberto", "Adelardo", "Adriano", "Albano", "Alberico", "Aldo", "Alfonso", "Amando",
+        "Amato", "Ambrogio", "Amilcare", "Anacleto", "Anastasio", "Annibale", "Anselmo", "Antelmo", "Antonino",
+        "Ardito", "Arduino", "Arlotto", "Arnolfo", "Artemio", "Arturo", "Aureliano", "Baldovino", "Basilio",
+        "Beniamino", "Berardo", "Bernardino", "Biagio", "Bonaccorso", "Camillo", "Casimiro", "Celestino", "Ciriaco",
+        "Ciro", "Claudio", "Colombano", "Cornelio", "Cosma", "Crescenzo", "Daniele", "Demetrio", "Desiderio",
+        "Dionisio", "Durante", "Edoardo", "Egidio", "Eleuterio", "Elia", "Eliseo", "Elpidio", "Emidio", "Enrico",
+        "Erasmo", "Ermenegildo", "Eugenio", "Eusebio", "Eustachio", "Evaristo", "Fabiano", "Fausto", "Fedele",
+        "Felice", "Ferruccio", "Filiberto", "Firmino", "Flavio", "Frediano", "Fulvio", "Gallo", "Gastone",
+        "Gennarino", "Gerardo", "Gervasio", "Giacobbe", "Gilberto", "Gionata", "Giordano", "Giustino", "Graziano",
+        "Guerino", "Guglielmo", "Ippolito", "Isidoro", "Jacopo", "Lamberto", "Lelio", "Leonzio", "Leopoldo",
+        "Liborio", "Livio", "Lotario", "Lucio", "Manuele", "Marciano", "Mariano", "Marzio", "Mattia", "Modesto",
+        "Natanaele", "Nazario", "Nestore", "Nicodemo", "Nicomede", "Nicostrato", "Nunzio", "Oliviero", "Orfeo",
+        "Orsino", "Orso", "Ottaviano", "Ovidio", "Palmiro", "Paolino", "Patrizio", "Pellegrino", "Pompeo", "Ponzio",
+        "Prospero", "Prudenzio", "Quirino", "Remo", "Rolando", "Romeo", "Romolo", "Rufino", "Sabino", "Sansone",
+        "Saturnino", "Saverio", "Scevola", "Settimio", "Severo", "Silvano", "Sisto", "Teobaldo", "Teofilo", "Tito",
+        "Tullio", "Ulisse", "Urbano", "Vanni", "Vasco", "Vespasiano", "Vincente", "Vitale", "Vito", "Vittorino"
+      ]
+    },
+    "givenFeminine": {
+      "mode": "markov",
+      "samples": [
+        "Adriana", "Agnese", "Alessandra", "Allegra", "Angelica", "Beatrice", "Benedetta", "Bianca", "Camilla",
+        "Caterina", "Cecilia", "Chiara", "Clarice", "Costanza", "Donatella", "Elena", "Eleonora", "Elisabetta",
+        "Emilia", "Fiammetta", "Flavia", "Francesca", "Gemma", "Ginevra", "Giovanna", "Giulia", "Graziella",
+        "Ilaria", "Isabella", "Lavinia", "Lucia", "Lucrezia", "Ludovica", "Maddalena", "Marcella", "Margherita",
+        "Marta", "Mirella", "Nicoletta", "Olimpia", "Orsola", "Ottavia", "Paola", "Perpetua", "Raffaella", "Renata",
+        "Rosalba", "Sabina", "Serafina", "Simonetta", "Teodora", "Tommasa", "Valentina", "Vittoria", "Violante",
+        "Zita", "Bettina", "Bona", "Contessina", "Domenica", "Fiorella", "Gaia", "Ippolita", "Laudomia", "Livia",
+        "Nannina", "Oriana", "Pia", "Selvaggia", "Smeralda", "Tessa", "Umiliana", "Vanna", "Alfonsina", "Cassandra",
+        "Diamante", "Fiordaligi", "Lisabetta", "Nera", "Piccarda", "Tancia", "Maria", "Annunziata", "Assunta",
+        "Immacolata", "Concetta", "Addolorata", "Santina", "Laura", "Lisa", "Artemisia", "Giuditta", "Anna", "Rosa",
+        // more real Italian names, from the name datasets
+        "Adelaide", "Adele", "Adelina", "Agata", "Alberta", "Albina", "Amalia", "Ambra", "Amelia", "Anastasia",
+        "Angelina", "Annabella", "Annunciata", "Anselma", "Antonia", "Antonietta", "Antonina", "Arianna", "Armida",
+        "Augusta", "Aureliana", "Aurora", "Benigna", "Bernardetta", "Berta", "Bibiana", "Bruna", "Brunilda",
+        "Calogera", "Carmela", "Carmina", "Carola", "Celestina", "Cesarina", "Chiarina", "Clarissa", "Clementina",
+        "Clotilde", "Colomba", "Concettina", "Cornelia", "Corona", "Cristiana", "Crocetta", "Crocifissa", "Damiana",
+        "Delfina", "Desideria", "Diana", "Dionisia", "Domitilla", "Dora", "Dorotea", "Edvige", "Eloisa", "Elvira",
+        "Emanuela", "Emiliana", "Enrica", "Erminia", "Ernesta", "Ernestina", "Eugenia", "Eulalia", "Evelina", "Fabia",
+        "Fabiana", "Fausta", "Faustina", "Febe", "Ferdinanda", "Fernanda", "Filomena", "Fioralba", "Fiorenza",
+        "Flora", "Fortunata", "Franca", "Fulvia", "Gabriella", "Genoveffa", "Gerarda", "Germana", "Giacinta",
+        "Gianna", "Giannina", "Gilda", "Gioconda", "Gioia", "Giorgina", "Giuliana", "Giulietta", "Giuseppina",
+        "Grazia", "Graziana", "Imelda", "Irene", "Leandra", "Lelia", "Leonarda", "Letizia", "Liana", "Liboria",
+        "Lilia", "Liviana", "Lorenza", "Luce", "Luciana", "Lucilla", "Luigia", "Luisa", "Mariangela", "Marianna",
+        "Marietta", "Marzia", "Matilde", "Mattea", "Melania", "Michela", "Milena", "Mirabella", "Natalia", "Nerina",
+        "Noemi", "Nora", "Norina", "Ofelia", "Olivia", "Oria", "Orsina", "Palmira", "Paolina", "Pasqualina",
+        "Petronilla", "Piera", "Pietra", "Pietrina", "Priscilla", "Rachele", "Raimonda", "Regina", "Riccarda",
+        "Rosalia", "Rosalinda", "Rosangela", "Rosaria", "Rosina", "Salvatrice", "Santuzza", "Saveria", "Scilla",
+        "Sebastiana", "Severina", "Sibilla", "Silvestra", "Susanna", "Sveva", "Teofila", "Tonina", "Urbana",
+        "Valeria", "Vanda", "Veronica", "Viola", "Violetta", "Virginia"
+      ]
+    },
+    "surname": {
+      "mode": "markov",
+      "samples": [
+        "Accorsi", "Aldobrandi", "Alfieri", "Ammannati", "Baglioni", "Baldini", "Bellini", "Benedetti", "Bernardi",
+        "Bonetti", "Borsari", "Brancacci", "Calvani", "Capponi", "Caradossi", "Carrara", "Castellani", "Cavalcanti",
+        "Cerretani", "Colonna", "Contarini", "Corsini", "Dandolo", "Donati", "Falconieri", "Ferrante", "Fieschi",
+        "Foscari", "Frescobaldi", "Gaddi", "Gherardini", "Giustiniani", "Gondi", "Grimaldi", "Lanfranchi",
+        "Lombardi", "Malaspina", "Manfredi", "Marchetti", "Martelli", "Mocenigo", "Morosini", "Nerli", "Orsini",
+        "Pallavicini", "Pazzi", "Peruzzi", "Pitti", "Polani", "Rinuccini", "Ricasoli", "Ridolfi", "Rossetti",
+        "Ruspoli", "Salviati", "Sanseverino", "Soderini", "Spinola", "Strozzi", "Tornabuoni", "Trevisani", "Uberti",
+        "Ubaldini", "Valori", "Vettori", "Visconti", "Zeno", "Zorzi", "Albani", "Belcari", "Cambini", "Davanzati",
+        "Gualterotti", "Mazzinghi", "Nasi", "Pucci", "Rucellai", "Serristori", "Tedaldi", "Velluti", "Acciaioli",
+        "Bardi", "Guidotti", "Lippi", "Moretti", "Sassetti", "Medici", "Borgia", "Sforza", "Este", "Gonzaga",
+        "Montefeltro", "Malatesta", "Rovere", "Machiavelli", "Buonarroti", "Alighieri", "Boccaccio", "Petrarca",
+        "Vespucci", "Colombo", "Galilei", "Botticelli", "Gentileschi", "Borromeo", "Farnese", "Doria", "Chigi",
+        "Caetani", "Savelli"
+      ],
+      "markov": { "maxLength": 12 }
+    },
+    // Fiora isn't on the map yet, so its cities are invented: the chain learns from real Italian town
+    // names and makes new ones (da Sarenza, da Vicena)
+    "place": {
+      "mode": "markov",
+      "samples": [
+        "Arezzo", "Assisi", "Bergamo", "Brescia", "Cortona", "Cremona", "Faenza", "Ferrara", "Fiesole", "Gubbio",
+        "Imola", "Lucca", "Mantova", "Modena", "Montalcino", "Narni", "Orvieto", "Padova", "Parma", "Pavia",
+        "Perugia", "Piacenza", "Pienza", "Pisa", "Pistoia", "Prato", "Ravenna", "Rimini", "Siena", "Spoleto",
+        "Todi", "Trento", "Treviso", "Urbino", "Verona", "Vicenza", "Viterbo", "Volterra", "Amalfi", "Ancona",
+        "Benevento", "Capua", "Cesena", "Chieti", "Como", "Cosenza", "Foligno", "Gaeta", "Lodi", "Lecce", "Matera",
+        "Messina", "Novara", "Otranto", "Rieti", "Salerno", "Sorrento", "Sutri", "Taranto", "Terni", "Tivoli",
+        "Varese", "Vercelli", "Asolo", "Bassano", "Chiusi", "Empoli", "Fano", "Lucera", "Melfi", "Nola", "Osimo",
+        "Pesaro", "Sarzana", "Trani", "Roma", "Firenze", "Venezia", "Napoli", "Milano", "Genova", "Bologna",
+        "Torino", "Vinci", "Palermo"
+      ],
+      "markov": { "minLength": 4, "maxLength": 10 }
+    },
+    // the gendered title pools are picked to match the given name
+    "titleMasculine": {
+      "mode": "pick",
+      "samples": ["Messer", "Ser", "Don", "Conte", "Maestro"]
+    },
+    "titleFeminine": {
+      "mode": "pick",
+      "samples": [
+        "Madonna", "Monna", "Donna", "Contessa", "Maestra"
+      ]
+    }
+  }
+}

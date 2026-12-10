@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
-import { resolve } from 'node:path';
+import { relative, resolve } from 'node:path';
 
 import { MAX_ZOOM, WORLD_HEIGHT, WORLD_WIDTH } from 'src/app/controllers/hexmap/map-config';
 import { DndClass } from 'src/app/models/dnd-class';
@@ -13,6 +13,10 @@ import {
   flattenMapLocations,
   mapEntryId
 } from 'src/app/models/map-location';
+import { NAME_KINDS, NameCultureFile, NameCultureIndexEntry, availableKinds, compileCulture, generateNames, mulberry32 } from 'src/app/models/name-generator';
+import { poolForToken, templateTokens } from 'src/app/models/name-generator/culture';
+import { usableTemplates } from 'src/app/models/name-generator/generate';
+import { parseJsonc } from 'src/app/shared/helpers/jsonc';
 import { spellSchool } from 'src/app/models/spell';
 import { crXpMap } from './helpers/monster/experienceMaps';
 import { mergeBrewSubclasses } from './services/dnd-data.service';
@@ -294,5 +298,137 @@ describe('JSON data asset integrity', () => {
         }
       }
     }
+  });
+
+  describe('brew/names packs', () => {
+    const namesRoot = resolve(process.cwd(), 'src/assets/data/brew/names');
+    const index: NameCultureIndexEntry[] = readJson('brew/names/index.json');
+    const readPack = (file: string) => parseJsonc(readFileSync(resolve(namesRoot, file), 'utf8')) as NameCultureFile;
+    const files = new Map<string, NameCultureFile>(index.map(entry => [entry.id, readPack(entry.file)]));
+
+    const dataFiles = (dir: string): string[] =>
+      readdirSync(dir, { withFileTypes: true }).flatMap(item =>
+        item.isDirectory() ? dataFiles(resolve(dir, item.name)) : /\.jsonc?$/.test(item.name) ? [resolve(dir, item.name)] : []
+      );
+
+    it('indexes every pack file once, under its own id', () => {
+      const ids = index.map(entry => entry.id);
+      expect(new Set(ids).size, 'duplicate ids in index.json').toBe(ids.length);
+      const indexed = new Set(index.map(entry => entry.file));
+      const onDisk = dataFiles(namesRoot)
+        .map(path => relative(namesRoot, path).replace(/\\/g, '/'))
+        .filter(path => path !== 'index.json');
+      expect(onDisk.filter(path => !indexed.has(path)), 'pack files missing from index.json').toEqual([]);
+      for (const entry of index) {
+        expect(existsSync(resolve(namesRoot, entry.file)), entry.file).toBe(true);
+        expect(entry.file, `${entry.id}: pack files are .jsonc`).toMatch(/\.jsonc$/);
+        expect(files.get(entry.id)!.id, entry.file).toBe(entry.id);
+        // the display name lives in index.json only, so the two can't drift apart
+        expect('name' in files.get(entry.id)!, `${entry.file}: name belongs in index.json`).toBe(false);
+        expect(entry.name.trim().length, entry.id).toBeGreaterThan(0);
+        expect(entry.description.trim().length, entry.id).toBeGreaterThan(0);
+      }
+    });
+
+    it('builds every pack from bases that exist, without cycles', () => {
+      for (const file of files.values()) {
+        for (const base of file.bases ?? []) {
+          expect(files.has(base.id), `${file.id} base "${base.id}"`).toBe(true);
+          expect(base.weight === undefined || base.weight > 0, `${file.id} base "${base.id}" weight`).toBe(true);
+        }
+      }
+      const memo = new Map();
+      for (const id of files.keys()) {
+        expect(() => compileCulture(id, files, memo), id).not.toThrow();
+      }
+    });
+
+    it('lists each sample, prefix and suffix once per pool', () => {
+      for (const file of files.values()) {
+        for (const [name, pool] of Object.entries(file.pools ?? {})) {
+          for (const list of [pool?.samples, pool?.prefixes, pool?.middles, pool?.suffixes, pool?.wholes]) {
+            const lower = (list ?? []).map(item => item.toLowerCase());
+            const repeats = lower.filter((item, i) => lower.indexOf(item) !== i);
+            expect(repeats, `${file.id}.${name} repeats`).toEqual([]);
+          }
+        }
+      }
+    });
+
+    // a misspelt option (the old single "banPattern", say) would be silently ignored
+    it('uses only known markov options, and states baseWeight when appending templates', () => {
+      const known = ['order', 'fallbackOrder', 'minLength', 'maxLength', 'digraphs', 'banPatterns', 'requireVowel', 'allowTrainingRate'];
+      for (const file of files.values()) {
+        const optionSets = [file.markov, ...Object.values(file.pools ?? {}).map(pool => pool?.markov)];
+        for (const options of optionSets) {
+          expect(Object.keys(options ?? {}).filter(key => !known.includes(key)), `${file.id} markov options`).toEqual([]);
+        }
+        if (file.templateMode === 'append') {
+          expect(file.baseWeight, `${file.id}: say how much the inherited templates weigh`).toBeGreaterThan(0);
+        }
+      }
+    });
+
+    // a broken ban rule (say a \1 pointing at the wrong group) quietly rejects most names, so most of a
+    // pack's own samples should pass its rules; a few real outliers are fine
+    it('accepts most of each pack\'s own samples under its ban rules', () => {
+      for (const file of files.values()) {
+        for (const [name, pool] of Object.entries(file.pools ?? {})) {
+          if (pool?.mode !== 'markov') {
+            continue;
+          }
+          const samples = pool.samples ?? [];
+          const rules = [...(file.markov?.banPatterns ?? []), ...(pool.markov?.banPatterns ?? [])];
+          const trips = rules
+            .map(rule => ({ rule, rejected: samples.filter(sample => new RegExp(rule, 'i').test(sample)) }))
+            .filter(trip => trip.rejected.length);
+          const rejected = new Set(trips.flatMap(trip => trip.rejected));
+          const report = trips.map(trip => `/${trip.rule}/ rejects ${trip.rejected.join(', ')}`).join('; ');
+          expect(rejected.size, `${file.id}.${name}: ${report}`).toBeLessThanOrEqual(samples.length * 0.1);
+        }
+      }
+    });
+
+    it('only uses pools each pack has in its templates', () => {
+      const memo = new Map();
+      for (const entry of index) {
+        const culture = compileCulture(entry.id, files, memo);
+        for (const template of culture.templates) {
+          for (const token of templateTokens(template.pattern)) {
+            if (token === 'place') {
+              continue;
+            }
+            const gender = template.gender === 'any' ? undefined : template.gender;
+            const found =
+              !!poolForToken(culture.pools, token, gender) ||
+              (['masculine', 'feminine', 'neutral'] as const).some(candidate => !!poolForToken(culture.pools, token, candidate));
+            expect(found, `${entry.id}: "${template.pattern}" uses {${token}}`).toBe(true);
+          }
+        }
+        // a pack's own {place} template needs a place pool, or it's dead weight (one inherited from a base
+        // is just left out, e.g. Common's in Ketrix, which drops the place pool)
+        const ownTemplates = files.get(entry.id)!.templates ?? [];
+        for (const template of ownTemplates.filter(t => templateTokens(t.pattern).includes('place'))) {
+          expect(culture.pools.has('place'), `${entry.id}: "${template.pattern}" has no places`).toBe(true);
+        }
+        expect(usableTemplates(culture, 'full', 'any').length, `${entry.id} full names`).toBeGreaterThan(0);
+      }
+    });
+
+    it('generates 30 different names of every kind from every visible pack', () => {
+      const memo = new Map();
+      for (const entry of index.filter(candidate => !candidate.hidden)) {
+        const culture = compileCulture(entry.id, files, memo);
+        for (const kind of NAME_KINDS.filter(candidate => availableKinds(culture).includes(candidate))) {
+          const names = generateNames(culture, { count: 30, kind, rng: mulberry32(1234) }).map(name => name.name);
+          expect(names.length, `${entry.id} ${kind}`).toBe(30);
+          expect(new Set(names).size, `${entry.id} ${kind}`).toBe(30);
+          for (const name of names) {
+            expect(name.trim(), `${entry.id} ${kind}`).toBe(name);
+            expect(name, `${entry.id} ${kind}`).not.toMatch(/\{|\}|\s{2}/);
+          }
+        }
+      }
+    });
   });
 });

@@ -27,8 +27,8 @@ import {
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = path.resolve(__dirname, '..');
 
-const DEFAULT_IN_PATH = path.join(ROOT_DIR, 'scripts', 'raw-input', 'background.json');
-const DEFAULT_FLUFF_PATH = path.join(ROOT_DIR, 'scripts', 'raw-input', 'fluff-background.json');
+const DEFAULT_IN_PATH = path.join(ROOT_DIR, 'data', 'raw-input', 'background.json');
+const DEFAULT_FLUFF_PATH = path.join(ROOT_DIR, 'data', 'raw-input', 'fluff-background.json');
 const DEFAULT_OUT_PATH = path.join(ROOT_DIR, 'src', 'assets', 'data', '2026', 'backgrounds.json');
 const DEFAULT_LEGACY_PATH = path.join(ROOT_DIR, 'src', 'assets', 'data', '2024', 'background-small.json');
 const IMG_BASE_URL = 'https://5e.tools/img/';

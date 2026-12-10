@@ -1,0 +1,48 @@
+// Ketrix: Ilian names shaded by infernal tongues, plus the pact-names of its arcane nobility.
+// Mostly Common with some Infernal. "chain" mixes the letter chains themselves, so most names start out
+// Ilian and pick up an infernal sound or two (Vexara, Sabinisen) rather than alternating between the two packs.
+{
+  "id": "ketrix",
+  "bases": [{ "id": "common", "weight": 0.65 }, { "id": "infernal", "weight": 0.35 }],
+  "blendMode": "chain",
+  // Common's and Infernal's templates stay, sharing baseWeight beside these, so Ketrix forms are a
+  // minority flavour of full names. Infernal's lone virtue names come along now and then, which suits
+  // the cabals. Common's "{given} of {place}" drops out, as Ketrix has no places (see "place" below).
+  "templateMode": "append",
+  "baseWeight": 10,
+  "templates": [
+    { "weight": 3, "pattern": "{given} {pactName}" },
+    { "weight": 2, "pattern": "{title} {given} {surname}" },
+    { "weight": 1, "pattern": "{title} {given} {pactName}" },
+    { "weight": 4, "pattern": "{pactName}", "kind": "surname" }
+  ],
+  "pools": {
+    // surnames taken on with a pact: something burnt or bloody + something bound or sworn
+    "pactName": {
+      "mode": "compound",
+      "prefixes": [
+        "Ash", "Brim", "Cinder", "Ember", "Hex", "Sable", "Thorn", "Blood", "Crimson", "Scarlet", "Gall", "Bane",
+        "Grim", "Hollow", "Night", "Soot", "Wither", "Rue", "Gloam", "Dread", "Vesper", "Char", "Red", "Coal"
+      ],
+      "suffixes": [
+        "bane", "brand", "sworn", "mark", "oath", "ward", "crown", "vane", "mourne", "grave", "fell", "hallow",
+        "coil", "thorn", "veil", "more", "binder", "seal"
+      ]
+    },
+    // the gendered title pools are picked to match the given name
+    "titleMasculine": {
+      "mode": "pick",
+      "samples": [
+        "Lord", "Magister", "Archon", "Brother", "Master"
+      ]
+    },
+    "titleFeminine": {
+      "mode": "pick",
+      "samples": [
+        "Lady", "Magistra", "Archon", "Sister", "Mistress"
+      ]
+    },
+    // no places: null drops the "place" pool inherited from Common, so its "{given} of {place}" drops out too
+    "place": null
+  }
+}

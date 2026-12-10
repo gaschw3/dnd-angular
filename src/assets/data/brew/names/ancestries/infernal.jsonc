@@ -1,0 +1,83 @@
+// Tieflings and other infernal-blooded folk; also a base that Ketrix blends in.
+// Sound: harsh and sibilant, heavy on z, x, th, zh and kh. Masculine names end hard (-oth, -ex, -rak,
+// -ul); feminine names hiss (-ssa, -ira, -ith, -ra). Surnames have a decadent, Latinate drawl
+// (-vane, -morre, -reth).
+// Virtue names are a fixed list, used as they are and never generated.
+{
+  "id": "infernal",
+  "markov": {
+    "order": 3,
+    "fallbackOrder": 2,
+    "minLength": 4,
+    "maxLength": 10,
+    // infernal sounds kept whole so the chain treats each as one letter
+    "digraphs": ["zh", "kh", "th", "sh", "ch"],
+    // a generated name is rejected if it matches any of these
+    "banPatterns": [
+      "[^aeiouy]{4}", // four consonants in a row
+      "^[^aeiouy]{3}", // opening on three consonants
+      "([^aeiouy])\\1[^aeiouy]" // a doubled consonant without a vowel after it
+    ]
+  },
+  // a virtue name can stand alone, follow an infernal name, or be the given name outright
+  "templates": [
+    { "weight": 4, "pattern": "{given} {surname}" },
+    { "weight": 2, "pattern": "{virtue}" },
+    { "weight": 1, "pattern": "{given} {virtue}" },
+    { "weight": 3, "pattern": "{given}", "kind": "given" },
+    { "weight": 2, "pattern": "{virtue}", "kind": "given" }
+  ],
+  "pools": {
+    "givenMasculine": {
+      "mode": "markov",
+      "samples": [
+        "Azrakh", "Baalzor", "Belzeth", "Charvex", "Dravoth", "Esrakhar", "Gazrel", "Haddrax", "Ishmazar", "Ixthar",
+        "Jarrozh", "Kazmir", "Kesrath", "Malcharoth", "Mazzrek", "Molvex", "Morrozh", "Naxarius", "Nazrek",
+        "Orrith", "Ozvalis", "Pharzul", "Raxis", "Sabraxas", "Sarvoth", "Sethrak", "Skorvas", "Tharzus", "Thessrak",
+        "Urzhal", "Vaszrael", "Vexil", "Xaphor", "Xerath", "Yzrakel", "Zalthor", "Zarvex", "Zephrax", "Zhemos",
+        "Zoroth", "Abraxar", "Belkoth", "Caivex", "Dagrith", "Ezrevan", "Graxus", "Hezrin", "Kalthrax", "Lazrem",
+        "Mephrin", "Orzhul", "Pazrek", "Quazrith", "Rhazmor", "Szarvek", "Tzimek", "Valzhar", "Vorrax", "Xalcer",
+        "Zerrith", "Ashkar", "Bazzith", "Corvex", "Drazhil", "Esrath", "Fazzur", "Halvex", "Izrakh", "Kazrith",
+        "Lothrax", "Morvex", "Nazzar", "Ozrith", "Rasthar", "Saphrax", "Toxar", "Uzziel", "Akhzar", "Mordrex",
+        "Sezrel", "Velkhar"
+      ]
+    },
+    "givenFeminine": {
+      "mode": "markov",
+      "samples": [
+        "Aszira", "Belzara", "Carvessa", "Dravira", "Ezrissa", "Ghazira", "Hesthra", "Ixara", "Jezzith",
+        "Kazrielle", "Kesra", "Lilthra", "Malvessa", "Mazrith", "Morrissa", "Naszra", "Nyxara", "Ozrassa",
+        "Phaszra", "Raxia", "Sabrisza", "Sarvessa", "Sethra", "Skyra", "Thessra", "Urzhara", "Valeska", "Vexira",
+        "Xaphira", "Xerra", "Yzra", "Zalvessa", "Zarissa", "Zephira", "Zhemra", "Zoryth", "Bazria", "Charissa",
+        "Drazhia", "Esthra", "Falzara", "Grisza", "Hazrith", "Ilvexa", "Kalthira", "Lazria", "Mephira", "Nazrielle",
+        "Orzha", "Pazzira", "Quessra", "Rhazia", "Szira", "Tzivra", "Vasra", "Vorrissa", "Xalvia", "Zerrah",
+        "Ashira", "Corvessa", "Ezvara", "Halzira", "Izzara", "Lothra", "Mezzara", "Nyrrith", "Ozvira", "Rasza",
+        "Sephra", "Thazra", "Uzzira", "Velvexa", "Yzrith", "Akhzara", "Morvessa", "Sezrah"
+      ]
+    },
+    "surname": {
+      "mode": "markov",
+      "samples": [
+        "Vasthrane", "Morvane", "Kesrathi", "Zalvarre", "Thessmorr", "Drachvane", "Ixmoreth", "Sarvasse",
+        "Halzareth", "Corvaxis", "Malvanne", "Nazreth", "Orzhane", "Pharzane", "Rathvos", "Sabrane", "Skorrath",
+        "Tzevane", "Ulvarre", "Vexmorre", "Zharnath", "Abrezzi", "Belvasse", "Calzarre", "Dravosse", "Ezmareth",
+        "Gharveth", "Haszrane", "Izvarre", "Kalmorreth", "Lazvane", "Mezzarra", "Nythrane", "Ozmorr", "Pazreth",
+        "Rhasvane", "Sazmorre", "Thazzar", "Uzrath", "Vaskarre", "Xalmoreth", "Yzvanne", "Zaszreth", "Ashmordan",
+        "Crovane", "Drezzar", "Esvanne", "Faszor", "Graveth", "Hezmarra", "Kelvasse", "Lothmorr", "Morvessar",
+        "Nazvarre", "Orvath", "Szelmorre", "Vorzane", "Zhaveth"
+      ],
+      "markov": { "maxLength": 11 }
+    },
+    // the names tieflings choose for themselves: virtues, vices, moods and omens
+    "virtue": {
+      "mode": "pick",
+      "samples": [
+        "Solace", "Penance", "Vigil", "Mercy", "Temperance", "Wrath", "Ruin", "Sacrifice", "Tenacity", "Wander",
+        "Ash", "Requiem", "Quietus", "Malice", "Prudence", "Patience", "Clemency", "Valor", "Verity", "Zeal",
+        "Grace", "Lament", "Spite", "Reverie", "Hollow", "Errant", "Cinder", "Avarice", "Candor", "Folly", "Vesper",
+        "Silence", "Thorn", "Omen", "Ember", "Resolve", "Penitence", "Yearning", "Sorrowsong", "Dirge", "Vow",
+        "Absolution", "Rapture", "Envy"
+      ]
+    }
+  }
+}

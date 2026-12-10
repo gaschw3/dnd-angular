@@ -4,14 +4,14 @@
  * expected by the dnd-angular app (matching src/assets/data/2024/classes.json).
  *
  * Defaults:
- *   Input dir:   scripts/raw-input/classes
+ *   Input dir:   data/raw-input/classes
  *   Output dir:  src/assets/data/2026/classes
  *   Legacy data: src/assets/data/2024/classes.json (used to carry over fluff & custom subclass tables)
  *
  * Usage:
  *   node scripts/convert-classes.mjs
  *   node scripts/convert-classes.mjs fighter.json
- *   node scripts/convert-classes.mjs --in scripts/raw-input/classes --out src/assets/data/2026/classes
+ *   node scripts/convert-classes.mjs --in data/raw-input/classes --out src/assets/data/2026/classes
  *   node scripts/convert-classes.mjs --no-merge
  */
 
@@ -23,7 +23,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const ROOT_DIR = path.resolve(__dirname, '..');
 
-const DEFAULT_IN_DIR = path.join(ROOT_DIR, 'scripts', 'raw-input', 'classes');
+const DEFAULT_IN_DIR = path.join(ROOT_DIR, 'data', 'raw-input', 'classes');
 const DEFAULT_OUT_DIR = path.join(ROOT_DIR, 'src', 'assets', 'data', '2026', 'classes');
 const DEFAULT_LEGACY_PATH = path.join(ROOT_DIR, 'src', 'assets', 'data', '2024', 'classes.json');
 

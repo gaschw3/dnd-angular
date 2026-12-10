@@ -168,6 +168,50 @@
   }
 }
 
+// Shared tool-page pieces (Hoard Builder, Name Generator): a settings card whose labels sit beside their
+// controls, result rows, and the small icon actions on those rows
+.display-form-card .card-body {
+  container-type: inline-size;
+}
+
+.display-form-grid {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+}
+
+// in a narrow settings card the labels go above their controls instead
+@container (max-width: 22rem) {
+  .display-form-grid {
+    grid-template-columns: 1fr;
+    gap: 0.35rem;
+  }
+
+  .display-form-grid > .display-filter-label:not(:first-child) {
+    margin-top: 0.4rem;
+  }
+}
+
+.display-result-row {
+  border-radius: 0.35rem;
+  background-color: var(--theme-input-bg, rgba(0, 0, 0, 0.15));
+  border: 1px solid var(--theme-input-border, rgba(255, 255, 255, 0.12));
+}
+
+.btn.display-icon-btn {
+  padding: 0.3rem 0.5rem;
+  color: var(--theme-text-color);
+  opacity: 0.65;
+
+  &:hover,
+  &:focus-visible,
+  &.active {
+    opacity: 1;
+    color: var(--theme-primary);
+  }
+}
+
 // Shared quick-filter bar, multi-select dropdown, and sticky detail pane
 .display-filter-stack {
   display: flex;

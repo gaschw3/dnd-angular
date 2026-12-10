@@ -1,11 +1,3 @@
-.tr-split-side,
-.tr-row,
-.tr-total {
-  border-radius: 0.35rem;
-  background-color: var(--theme-input-bg, rgba(0, 0, 0, 0.15));
-  border: 1px solid var(--theme-input-border, rgba(255, 255, 255, 0.12));
-}
-
 // stacked until there's room for both side by side, which goes by the card's width rather than the window's
 .tr-split {
   display: grid;
@@ -42,30 +34,6 @@
 .tr-stepper-value {
   min-width: 1.2rem;
   text-align: center;
-}
-
-// labels down the side, their chips or controls beside them
-.tr-form-grid {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  align-items: center;
-  gap: 0.5rem 0.75rem;
-}
-
-// in a narrow card the labels go above their chips instead
-.tr-form-card .card-body {
-  container-type: inline-size;
-}
-
-@container (max-width: 22rem) {
-  .tr-form-grid {
-    grid-template-columns: 1fr;
-    gap: 0.35rem;
-  }
-
-  .tr-form-grid > .display-filter-label:not(:first-child) {
-    margin-top: 0.4rem;
-  }
 }
 
 // the dice boxes query their own width to decide whether to stack
@@ -182,16 +150,4 @@
 .tr-row-actions {
   display: flex;
   gap: 0.1rem;
-}
-
-.tr-icon-btn {
-  padding: 0.15rem 0.4rem;
-  color: var(--theme-text-color);
-  opacity: 0.65;
-
-  &:hover,
-  &:focus-visible {
-    opacity: 1;
-    color: var(--theme-primary);
-  }
 }
