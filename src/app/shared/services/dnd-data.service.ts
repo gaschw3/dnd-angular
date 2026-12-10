@@ -15,6 +15,7 @@ import { Condition, RawCondition, normalizeCondition } from 'src/app/models/cond
 import { Rule, RawRule, normalizeRule } from 'src/app/models/rule';
 import { MAP_ROOT, MapLocal, MapLocationsData, MapLocationsFile, MapRegion, flattenMapLocations } from 'src/app/models/map-location';
 import { GazetteerEntry, GazetteerIndexEntry, GazetteerRegionFile, gazetteerById } from 'src/app/models/gazetteer';
+import type { TreasureNames } from 'src/app/models/treasure';
 import { slugify } from 'src/app/shared/helpers/slug';
 
 const DATA_ROOT = 'assets/data';
@@ -144,6 +145,11 @@ export class DndDataService {
         map(rules => rules.map(normalizeRule).sort((a, b) => a.name.localeCompare(b.name)))
       )
     );
+  }
+
+  // flavour names for rolled valuables, by kind and rarity
+  getTreasureNames(): Observable<TreasureNames> {
+    return this.cached('treasure-names', () => this.getJson<TreasureNames>('brew/treasures.json'));
   }
 
   getMapLocations(): Observable<MapLocationsData> {

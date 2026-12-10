@@ -115,7 +115,8 @@
   }
 }
 
-.display-action-btn {
+// .btn in the selector so it wins over Bootstrap, which loads after the site styles
+.btn.display-action-btn {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;

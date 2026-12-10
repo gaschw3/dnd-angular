@@ -1,4 +1,4 @@
-<div class="home-page mx-auto">
+<div class="home-page">
   <section class="d-flex flex-column gap-3 mb-4" aria-labelledby="home-heading">
     <h1 id="home-heading" class="mb-0">EotCC 5e Home</h1>
 
@@ -111,108 +111,114 @@
     }
   </div>
 
-  <section class="mb-4" aria-labelledby="home-atlas-heading">
-    <div class="home-section-head">
-      <h2 id="home-atlas-heading" class="mb-0">Atlas of Aerth</h2>
-      <a class="home-section-link small d-inline-flex align-items-center gap-1" routerLink="/map">
-        <fa-icon [icon]="faMapLocationDot" aria-hidden="true" />
-        <span>Open world map</span>
-        <fa-icon [icon]="faArrowRight" aria-hidden="true" />
-      </a>
-    </div>
-    @if (featuredPlace(); as place) {
-      <div class="card">
-        <div class="card-body">
-          <div class="d-flex align-items-start justify-content-between gap-2 mb-2">
-            <div>
-              <div class="home-kicker small">Featured place</div>
-              <h3 class="mb-0">
-                <a class="home-spotlight-name" [routerLink]="['/map', place.id]">
-                  {{ place.name }}
-                </a>
-              </h3>
-              <div class="home-muted small">{{ place.subtitle }}</div>
-            </div>
-            @if (featuredPool().length > 1) {
-              <button
-                type="button"
-                class="btn btn-sm display-action-btn flex-shrink-0"
-                (click)="shufflePlace()"
-                title="Show another place on Aerth"
-                aria-label="Show another place on Aerth"
-              >
-                <fa-icon [icon]="faShuffle" aria-hidden="true" />
-                <span>Another</span>
-              </button>
-            }
-          </div>
-
-          <p class="home-spotlight-summary mb-2" [innerHTML]="place.summary | richText"></p>
-
-          @if (place.facts.length) {
-            <div class="d-flex flex-wrap gap-2 mb-2">
-              @for (fact of place.facts; track fact[0]) {
-                <span class="display-meta-pill">
-                  <span class="display-meta-label">{{ fact[0] }}</span>
-                  <span class="display-meta-value" [innerHTML]="fact[1] | richText"></span>
-                </span>
+  <!-- the map spotlight and the planar portal sit side by side on wide screens -->
+  <div class="row g-4">
+    <section class="col-xl-9 d-flex flex-column" aria-labelledby="home-atlas-heading">
+      <div class="home-section-head">
+        <h2 id="home-atlas-heading" class="mb-0">Atlas of Aerth</h2>
+        <a class="home-section-link small d-inline-flex align-items-center gap-1" routerLink="/map">
+          <fa-icon [icon]="faMapLocationDot" aria-hidden="true" />
+          <span>Open world map</span>
+          <fa-icon [icon]="faArrowRight" aria-hidden="true" />
+        </a>
+      </div>
+      @if (featuredPlace(); as place) {
+        <div class="card flex-grow-1">
+          <div class="card-body">
+            <div class="d-flex align-items-start justify-content-between gap-2 mb-2">
+              <div>
+                <div class="home-kicker small">Featured place</div>
+                <h3 class="mb-0">
+                  <a class="home-spotlight-name" [routerLink]="['/map', place.id]">
+                    {{ place.name }}
+                  </a>
+                </h3>
+                <div class="home-muted small">{{ place.subtitle }}</div>
+              </div>
+              @if (featuredPool().length > 1) {
+                <button
+                  type="button"
+                  class="btn btn-sm display-action-btn flex-shrink-0"
+                  (click)="shufflePlace()"
+                  title="Show another place on Aerth"
+                  aria-label="Show another place on Aerth"
+                >
+                  <fa-icon [icon]="faShuffle" aria-hidden="true" />
+                  <span>Another</span>
+                </button>
               }
             </div>
-          }
 
-          <a class="btn btn-sm home-cta d-inline-flex align-items-center gap-2 mt-1" [routerLink]="['/map', place.id]">
-            <fa-icon [icon]="faMapLocationDot" aria-hidden="true" />
-            <span>View {{ place.name }} on the map</span>
-          </a>
+            <p class="home-spotlight-summary mb-2" [innerHTML]="place.summary | richText"></p>
+
+            @if (place.facts.length) {
+              <div class="d-flex flex-wrap gap-2 mb-2">
+                @for (fact of place.facts; track fact[0]) {
+                  <span class="display-meta-pill">
+                    <span class="display-meta-label">{{ fact[0] }}</span>
+                    <span class="display-meta-value" [innerHTML]="fact[1] | richText"></span>
+                  </span>
+                }
+              </div>
+            }
+
+            <a class="btn btn-sm home-cta d-inline-flex align-items-center gap-2 mt-1" [routerLink]="['/map', place.id]">
+              <fa-icon [icon]="faMapLocationDot" aria-hidden="true" />
+              <span>View {{ place.name }} on the map</span>
+            </a>
+          </div>
         </div>
-      </div>
-    }
-  </section>
+      }
+    </section>
 
-  <section aria-label="Planar Portal (site theme)">
-    <div class="card">
-      <div class="card-body home-portal-bar d-flex flex-wrap align-items-center gap-2">
-        <label class="fw-semibold d-inline-flex align-items-center gap-2 mb-0" for="home-theme-select">
+    <section class="col-xl-3 d-flex flex-column" aria-labelledby="home-portal-heading">
+      <div class="home-section-head">
+        <h2 id="home-portal-heading" class="mb-0 d-inline-flex align-items-center gap-2">
           <fa-icon class="home-accent-icon" [icon]="faSuperpowers" animation="spin" aria-hidden="true" />
           <span>Planar Portal</span>
-        </label>
-        <select
-          class="form-select form-select-sm home-portal-select"
-          id="home-theme-select"
-          #homeThemeSelect
-          [value]="themeService.theme()"
-          (change)="themeService.setTheme(homeThemeSelect.value)"
-        >
-          @for (dest of themeService.destinations; track dest.id) {
-            <option [value]="dest.id" [selected]="dest.id === themeService.theme()">{{ dest.label }}</option>
-          }
-        </select>
-        <button
-          type="button"
-          class="btn btn-sm display-action-btn"
-          id="home-plane-shift"
-          (click)="themeService.shuffleTheme()"
-          title="Jump to a random plane"
-        >
-          <fa-icon [icon]="faShuffle" aria-hidden="true" />
-          <span>Plane Shift</span>
-        </button>
-        @if (themeService.hasParticles()) {
-          <div class="form-check form-switch m-0 ms-sm-auto">
-            <input
-              type="checkbox"
-              class="form-check-input"
-              id="home-particles"
-              #homeParticlesToggle
-              [checked]="themeService.particles()"
-              (change)="themeService.setParticles(homeParticlesToggle.checked)"
-            />
-            <label class="form-check-label" for="home-particles">
-              Use Occultum<sup><a class="text--op internal-link" href="./items/occultum-op">?</a></sup>
-            </label>
-          </div>
-        }
+        </h2>
       </div>
-    </div>
-  </section>
+      <div class="card flex-grow-1">
+        <div class="card-body home-portal-bar d-flex flex-wrap flex-xl-column justify-content-xl-center align-items-center align-items-xl-stretch gap-2">
+          <label class="visually-hidden" for="home-theme-select">Site theme</label>
+          <select
+            class="form-select home-portal-select"
+            id="home-theme-select"
+            #homeThemeSelect
+            [value]="themeService.theme()"
+            (change)="themeService.setTheme(homeThemeSelect.value)"
+          >
+            @for (dest of themeService.destinations; track dest.id) {
+              <option [value]="dest.id" [selected]="dest.id === themeService.theme()">{{ dest.label }}</option>
+            }
+          </select>
+          <button
+            type="button"
+            class="btn display-action-btn align-self-xl-start"
+            id="home-plane-shift"
+            (click)="themeService.shuffleTheme()"
+            title="Jump to a random plane"
+          >
+            <fa-icon [icon]="faShuffle" aria-hidden="true" />
+            <span>Plane Shift</span>
+          </button>
+          @if (themeService.hasParticles()) {
+            <div class="form-check form-switch m-0 ms-sm-auto ms-xl-0">
+              <input
+                type="checkbox"
+                class="form-check-input"
+                id="home-particles"
+                #homeParticlesToggle
+                [checked]="themeService.particles()"
+                (change)="themeService.setParticles(homeParticlesToggle.checked)"
+              />
+              <label class="form-check-label" for="home-particles">
+                Use Occultum<sup><a class="text--op internal-link" href="./items/occultum-op">?</a></sup>
+              </label>
+            </div>
+          }
+        </div>
+      </div>
+    </section>
+  </div>
 </div>

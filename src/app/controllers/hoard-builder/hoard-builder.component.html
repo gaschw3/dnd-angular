@@ -1,0 +1,307 @@
+<div class="pb-3">
+  <h1 class="mb-3">Hoard Builder</h1>
+
+  <div class="row g-3">
+    <div class="col-xl-4">
+      <div class="card tr-form-card mb-3">
+        <div class="card-body">
+          <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+            <h2 class="h5 mb-0">Treasure Trove</h2>
+            <div class="btn-group">
+              <button type="button" class="btn btn-primary d-inline-flex align-items-center gap-2" [disabled]="!ready()" (click)="rollHoard()">
+                <fa-icon [icon]="faDice" aria-hidden="true" />
+                Roll Trove
+              </button>
+              @if (hasResults()) {
+                <button
+                  type="button"
+                  class="btn btn-primary"
+                  [disabled]="!ready()"
+                  title="Add another trove to the current haul"
+                  aria-label="Add another trove to the current haul"
+                  (click)="addHoard()"
+                >
+                  <fa-icon [icon]="faPlus" aria-hidden="true" />
+                </button>
+              }
+            </div>
+          </div>
+
+          <div class="tr-form-grid">
+            <span class="display-filter-label">Tier</span>
+            <div class="display-chip-row" role="group" aria-label="Tier of play">
+              @for (opt of tierOptions; track opt.tier.id) {
+                <button
+                  type="button"
+                  class="display-chip-btn"
+                  [class.active]="opt.tier.id === tier().id"
+                  [attr.aria-pressed]="opt.tier.id === tier().id"
+                  [title]="opt.title"
+                  (click)="setTier(opt.tier)"
+                >
+                  {{ opt.label }}
+                </button>
+              }
+            </div>
+
+            <span class="display-filter-label">Dice</span>
+            <div class="tr-split-wrap">
+              <div class="tr-split">
+                <div class="tr-split-side">
+                  <span>Coins <span class="opacity-75">× {{ coinMultiplierText() }}</span></span>
+                  <div class="tr-stepper">
+                    <button
+                      type="button"
+                      class="btn btn-sm btn-primary display-step-btn"
+                      [disabled]="coinDice() <= 0"
+                      (click)="stepCoinDice(-1)"
+                      aria-label="One fewer die for coins"
+                    >
+                      <fa-icon [icon]="faMinus" aria-hidden="true" />
+                    </button>
+                    <strong class="tr-stepper-value">{{ coinDice() }}</strong>
+                    <button
+                      type="button"
+                      class="btn btn-sm btn-primary display-step-btn"
+                      [disabled]="coinDice() >= tier().troveDice"
+                      (click)="stepCoinDice(1)"
+                      aria-label="One more die for coins"
+                    >
+                      <fa-icon [icon]="faPlus" aria-hidden="true" />
+                    </button>
+                  </div>
+                </div>
+                <div class="tr-split-side">
+                  <span>Items</span>
+                  <div class="tr-stepper">
+                    <button
+                      type="button"
+                      class="btn btn-sm btn-primary display-step-btn"
+                      [disabled]="itemDiceCount() <= 0"
+                      (click)="stepCoinDice(1)"
+                      aria-label="One fewer die for items"
+                    >
+                      <fa-icon [icon]="faMinus" aria-hidden="true" />
+                    </button>
+                    <strong class="tr-stepper-value">{{ itemDiceCount() }}</strong>
+                    <button
+                      type="button"
+                      class="btn btn-sm btn-primary display-step-btn"
+                      [disabled]="itemDiceCount() >= tier().troveDice"
+                      (click)="stepCoinDice(-1)"
+                      aria-label="One more die for items"
+                    >
+                      <fa-icon [icon]="faPlus" aria-hidden="true" />
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <span class="display-filter-label">Mix</span>
+            <div class="display-chip-row" role="group" aria-label="Trove mix">
+              @for (item of styles; track item.id) {
+                <button
+                  type="button"
+                  class="display-chip-btn"
+                  [class.active]="item.id === style().id"
+                  [attr.aria-pressed]="item.id === style().id"
+                  [title]="item.name"
+                  (click)="setStyle(item)"
+                >
+                  {{ item.shortName }}
+                </button>
+              }
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card tr-form-card">
+        <div class="card-body">
+          <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+            <h2 class="h5 mb-0">Single Valuable</h2>
+            <div class="display-chip-row" role="group" aria-label="Quality">
+              @for (opt of qualityOptions; track opt.quality) {
+                <button
+                  type="button"
+                  class="display-chip-btn"
+                  [class.active]="singleQuality() === opt.quality"
+                  [attr.aria-pressed]="singleQuality() === opt.quality"
+                  (click)="singleQuality.set(opt.quality)"
+                >
+                  {{ opt.label }}
+                </button>
+              }
+            </div>
+          </div>
+
+          <div class="tr-form-grid">
+            @for (kind of kinds; track kind) {
+              <span class="display-filter-label">{{ kindInfo[kind].itemName }}</span>
+              <div class="display-chip-row">
+                @for (opt of rarityOptions; track opt.rarity) {
+                  <button
+                    type="button"
+                    class="display-chip-btn tr-rarity-chip"
+                    [attr.data-rarity]="opt.slug"
+                    [disabled]="!ready()"
+                    [title]="opt.label"
+                    [attr.aria-label]="'Roll ' + opt.label.toLowerCase() + ' ' + kindInfo[kind].singular.toLowerCase()"
+                    (click)="rollSingle(kind, opt.rarity)"
+                  >
+                    {{ opt.letter }}
+                  </button>
+                }
+              </div>
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-xl-8">
+      <div class="card">
+        <div class="card-body">
+          <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+            <div>
+              <h2 class="h5 mb-0">Haul</h2>
+              @if (summaryText(); as text) {
+                <small class="opacity-75">{{ text }}</small>
+              }
+            </div>
+            @if (hasResults()) {
+              <div class="d-flex flex-wrap align-items-center gap-2">
+                <button
+                  type="button"
+                  class="display-chip-btn"
+                  [class.active]="showDetails()"
+                  [attr.aria-pressed]="showDetails()"
+                  (click)="toggleDetails()"
+                >
+                  Roll Details
+                </button>
+                <button type="button" class="btn btn-sm btn-success d-inline-flex align-items-center gap-1" (click)="copyResults()">
+                  <fa-icon [icon]="copied() ? faCheck : faCopy" aria-hidden="true" />
+                  {{ copied() ? 'Copied!' : 'Copy' }}
+                </button>
+                <button type="button" class="btn btn-sm btn-warning d-inline-flex align-items-center gap-1" (click)="clear()">
+                  <fa-icon [icon]="faRotateLeft" aria-hidden="true" />
+                  Clear
+                </button>
+              </div>
+            }
+          </div>
+
+          @if (!hasResults()) {
+            <p class="opacity-75 mb-0">Roll a trove single valuable, to see it here.</p>
+          } @else {
+            <div class="tr-total mb-3">
+              <span class="tr-total-label">Total</span>
+              <strong><span [class]="'text--' + totalDisplay().coin">{{ totalDisplay().text }}</span></strong>
+              @if (coinRows().length && rows().length) {
+                <small class="opacity-75">
+                  <span [class]="'text--' + coinsTotalDisplay().coin">{{ coinsTotalDisplay().text }}</span> in coins +
+                  <span [class]="'text--' + itemsTotalDisplay().coin">{{ itemsTotalDisplay().text }}</span> in valuables
+                </small>
+              }
+            </div>
+
+            @if (coinViews().length) {
+              <div class="mb-3">
+                @for (coin of coinViews(); track coin.row.id) {
+                  <div class="tr-row">
+                    <div class="tr-row-main">
+                      <span class="tr-row-name">Coins</span>
+                      @if (showDetails()) {
+                        <small class="tr-row-working">{{ coin.working }}</small>
+                      }
+                    </div>
+                    <div class="tr-row-side">
+                      <strong class="tr-row-value" [title]="coin.working">
+                        <span [class]="'text--' + coin.totalDisplay.coin">{{ coin.totalDisplay.text }}</span>
+                      </strong>
+                      <div class="tr-row-actions">
+                        <button type="button" class="btn tr-icon-btn" title="Reroll coins" aria-label="Reroll coins" (click)="rerollCoins(coin.row)">
+                          <fa-icon [icon]="faCoins" aria-hidden="true" />
+                        </button>
+                        <button type="button" class="btn tr-icon-btn" title="Remove coins" aria-label="Remove coins" (click)="removeCoins(coin.row)">
+                          <fa-icon [icon]="faXmark" aria-hidden="true" />
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                }
+              </div>
+            }
+
+            @for (group of groups(); track group.kind) {
+              <div class="tr-group">
+                <div class="tr-group-header">
+                  <span>{{ group.title }}</span>
+                  <small class="opacity-75">
+                    {{ group.rows.length }} · <span [class]="'text--' + group.totalDisplay.coin">{{ group.totalDisplay.text }}</span>
+                  </small>
+                </div>
+
+                @for (item of group.rows; track item.row.id) {
+                  <div class="tr-row">
+                    <div class="tr-row-main">
+                      <div class="d-flex flex-wrap align-items-center gap-1">
+                        <span [class]="'item-rarity-pill item-rarity-' + item.raritySlug">{{ item.rarityLabel }}</span>
+                        @if (item.qualityLabel) {
+                          <span [class]="'item-rarity-pill tr-quality tr-quality-' + item.row.quality">{{ item.qualityLabel }}</span>
+                        }
+                        <span class="tr-row-name">{{ item.nameLabel }}</span>
+                      </div>
+                      @if (showDetails()) {
+                        <small class="tr-row-working">
+                          {{ item.formulaText }} → {{ item.working }}
+                          @if (item.troveDiceText) {
+                            <span class="tr-row-trove">({{ item.troveDiceText }})</span>
+                          }
+                        </small>
+                      }
+                      @if (item.appraisals; as appraisal) {
+                        <div class="tr-appraisals">
+                          <span title="Loose: the appraiser doesn't know this kind of object">
+                            <small>Loose</small>
+                            @for (seg of appraisal.loose; track $index) {<span [class]="seg.coin ? 'text--' + seg.coin : ''">{{ seg.text }}</span>}
+                          </span>
+                          <span title="Average: the appraiser knows the object but has no relevant skill">
+                            <small>Avg</small>
+                            <span [class]="'text--' + appraisal.average.coin">{{ appraisal.average.text }}</span>
+                          </span>
+                          <span title="Tight: the appraiser has a relevant skill">
+                            <small>Tight</small>
+                            @for (seg of appraisal.tight; track $index) {<span [class]="seg.coin ? 'text--' + seg.coin : ''">{{ seg.text }}</span>}
+                          </span>
+                        </div>
+                      }
+                    </div>
+                    <div class="tr-row-side">
+                      <strong class="tr-row-value" [title]="item.workingTooltip">
+                        <span [class]="'text--' + item.valueDisplay.coin">{{ item.valueDisplay.text }}</span>
+                      </strong>
+                      <div class="tr-row-actions">
+                        <button type="button" class="btn tr-icon-btn" title="Reroll value" aria-label="Reroll value" (click)="rerollValue(item.row)">
+                          <fa-icon [icon]="faCoins" aria-hidden="true" />
+                        </button>
+                        <button type="button" class="btn tr-icon-btn" title="Reroll name" aria-label="Reroll name" (click)="rerollName(item.row)">
+                          <fa-icon [icon]="faShuffle" aria-hidden="true" />
+                        </button>
+                        <button type="button" class="btn tr-icon-btn" title="Remove" aria-label="Remove" (click)="removeRow(item.row)">
+                          <fa-icon [icon]="faXmark" aria-hidden="true" />
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                }
+              </div>
+            }
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

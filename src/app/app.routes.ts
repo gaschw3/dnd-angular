@@ -28,6 +28,8 @@ const loadCharacterBuilder = () =>
   import('./controllers/character-builder/character-builder.component').then(m => m.CharacterBuilderComponent);
 const loadEncounterBuilder = () =>
   import('./controllers/encounter-builder/encounter-builder.component').then(m => m.EncounterBuilderComponent);
+const loadHoardBuilder = () =>
+  import('./controllers/hoard-builder/hoard-builder.component').then(m => m.HoardBuilderComponent);
 const loadHexmap = () =>
   import('./controllers/hexmap/hexmap.component').then(m => m.HexmapComponent);
 
@@ -66,6 +68,7 @@ export const routes: Routes = [
   { path: 'rules/:ruleName', loadComponent: loadRules },
   { path: 'character-builder', title: 'Character Builder', loadComponent: loadCharacterBuilder },
   { path: 'encounter-builder', title: 'Encounter Builder', loadComponent: loadEncounterBuilder },
+  { path: 'hoard-builder', title: 'Hoard Builder', loadComponent: loadHoardBuilder },
   // fullBleed: the page fills the window below the navbar, so the shell drops Occultum and the theme's side decorations
   // the map sets its own title from the place in view
   { matcher: mapMatcher, loadComponent: loadHexmap, data: { fullBleed: true } },

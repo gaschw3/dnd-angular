@@ -1,0 +1,197 @@
+.tr-split-side,
+.tr-row,
+.tr-total {
+  border-radius: 0.35rem;
+  background-color: var(--theme-input-bg, rgba(0, 0, 0, 0.15));
+  border: 1px solid var(--theme-input-border, rgba(255, 255, 255, 0.12));
+}
+
+// stacked until there's room for both side by side, which goes by the card's width rather than the window's
+.tr-split {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.4rem;
+}
+
+@container (min-width: 26rem) {
+  .tr-split {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.tr-split-side {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  min-height: 2.6rem;
+  padding: 0.3rem 0.6rem;
+}
+
+.tr-stepper {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+
+  .display-step-btn {
+    width: 1.85rem;
+    height: 1.85rem;
+  }
+}
+
+.tr-stepper-value {
+  min-width: 1.2rem;
+  text-align: center;
+}
+
+// labels down the side, their chips or controls beside them
+.tr-form-grid {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+}
+
+// in a narrow card the labels go above their chips instead
+.tr-form-card .card-body {
+  container-type: inline-size;
+}
+
+@container (max-width: 22rem) {
+  .tr-form-grid {
+    grid-template-columns: 1fr;
+    gap: 0.35rem;
+  }
+
+  .tr-form-grid > .display-filter-label:not(:first-child) {
+    margin-top: 0.4rem;
+  }
+}
+
+// the dice boxes query their own width to decide whether to stack
+.tr-split-wrap {
+  container-type: inline-size;
+}
+
+.tr-rarity-chip {
+  min-width: 2.4rem;
+  justify-content: center;
+  font-weight: 600;
+}
+
+.tr-total {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.75rem;
+  padding: 0.5rem 0.75rem;
+  border-color: var(--theme-primary);
+}
+
+.tr-total-label {
+  font-weight: 600;
+}
+
+.tr-group {
+  margin-bottom: 1rem;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.tr-group-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 0.35rem;
+  padding-bottom: 0.2rem;
+  border-bottom: 1px solid var(--theme-input-border, rgba(255, 255, 255, 0.18));
+  font-weight: 600;
+}
+
+.tr-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.45rem 0.6rem;
+
+  & + & {
+    margin-top: 0.35rem;
+  }
+}
+
+.tr-row-main {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 0;
+}
+
+.tr-row-name {
+  font-weight: 600;
+}
+
+.tr-row-working {
+  opacity: 0.75;
+}
+
+.tr-row-trove {
+  white-space: nowrap;
+}
+
+.tr-appraisals {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15rem 0.9rem;
+
+  small {
+    opacity: 0.7;
+    margin-right: 0.15rem;
+  }
+}
+
+// the item-rarity-pill shape, outlined instead of filled
+.item-rarity-pill.tr-quality {
+  background-color: transparent;
+  border: 1px solid currentColor;
+}
+
+.tr-quality-superior {
+  color: var(--change-buff);
+}
+
+.tr-quality-inferior {
+  color: var(--change-nerf);
+}
+
+.tr-row-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.25rem;
+  flex-shrink: 0;
+}
+
+.tr-row-value {
+  white-space: nowrap;
+}
+
+.tr-row-actions {
+  display: flex;
+  gap: 0.1rem;
+}
+
+.tr-icon-btn {
+  padding: 0.15rem 0.4rem;
+  color: var(--theme-text-color);
+  opacity: 0.65;
+
+  &:hover,
+  &:focus-visible {
+    opacity: 1;
+    color: var(--theme-primary);
+  }
+}
