@@ -996,7 +996,7 @@
               "Yes"
             ],
             [
-              "{@item Weapon of Warning}",
+              "{@item Warning (enchantment)|Weapon of Warning}",
               "Yes"
             ]
           ]
@@ -1080,7 +1080,7 @@
               "Yes"
             ],
             [
-              "{@item Flame Tongue}",
+              "{@item Flametongued (enchantment)|Flame Tongue}",
               "Yes"
             ],
             [
@@ -2179,7 +2179,7 @@
       "header": 1,
       "entries": [
         "Your tinkering has borne you a companion, a {@creature Steel Defender}. You determine the defender's appearance and whether it has two legs or four; your choices don't affect the defender's game statistics.",
-        "The {@creature Steel Defender|defender} is {@rule Friendly [Attitude]|Friendly} to you and your allies and obeys you. It vanishes if you die.",
+        "The {@creature Steel Defender|defender} is Friendly to you and your allies and obeys you. It vanishes if you die.",
         {
           "type": "entries",
           "name": "The Defender in Combat",
@@ -2311,7 +2311,7 @@
           "type": "entries",
           "name": "Scroll Crafting",
           "entries": [
-            "When you scribe a {@item Spell Scroll} using the crafting rules in the Player's Handbook, the amount of time required to craft it is halved."
+            "When you scribe a {@item Spell Scroll (Leveled)|Spell Scroll} using the crafting rules in the Player's Handbook, the amount of time required to craft it is halved."
           ]
         }
       ]
@@ -2581,7 +2581,7 @@
       "header": 1,
       "entries": [
         "Using {@item Tinker's Tools} or another type of {@item Artisan's Tools} with which you have proficiency, you can take a {@action Magic} action to create a {@creature Reanimated Companion} through the power of necromancy and science. The companion manifests in an unoccupied space within 5 feet of you. You determine the companion's appearance; your choices don't affect the companion's game statistics.",
-        "The companion is {@rule Friendly [Attitude]|Friendly} to you and your allies and obeys you. It lasts until you finish a {@rule Long Rest} or until you take a {@action Magic} action to dismiss it early, at which point it harmlessly collapses into a pile of viscera. It immediately drops to 0 {@rule Hit Points} and dies (triggering its Death Burst trait) if you die.",
+        "The companion is Friendly to you and your allies and obeys you. It lasts until you finish a {@rule Long Rest} or until you take a {@action Magic} action to dismiss it early, at which point it harmlessly collapses into a pile of viscera. It immediately drops to 0 {@rule Hit Points} and dies (triggering its Death Burst trait) if you die.",
         "Once you create a companion, you can't do so again until you finish a {@rule Long Rest} or expend a spell slot to create one. You can have only one companion at a time and can't create one while your companion is present.",
         {
           "type": "entries",

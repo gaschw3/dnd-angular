@@ -1,0 +1,332 @@
+{
+  "The Shackles": {
+    "summary": "A contested tropical archipelago caught between rival pirate fleets, Pallian trading interests, the vampiric Legion of {@place Guerraton}, and the Isles' own native peoples.",
+    "facts": {
+      "Major Factions": "Freebooters, Marauders, East Trading Company, Legion of Illuminated Blood",
+      "Largest Settlement": "{@place Bilgebarrow}",
+      "Waters": "{@place Outer Sea}, {@place Inner Sea}, {@place Unending Ocean}"
+    },
+    "entries": [
+      "Scattered across warm, treacherous seas, the Shackles are home to overlapping empires, corsair havens, and older ruins left behind by vanished dwarven and naga civilizations. Today the archipelago is a powder keg of competing ambitions: Northern Freebooters sailing out of {@place Corsair Landing}, Southern Marauders entrenched in {@place Grimhold}, Pallian Company factors operating from {@place New Pallia}, and the crusading Legion pushing north from {@place Guerraton} and {@place Legion's Landing}."
+    ]
+  },
+  "Grimhold": {
+    "summary": "Southern pirate territory claimed by the Marauders of the Grim Fleet, built atop abandoned dwarven strongholds and old naga isles.",
+    "facts": {
+      "Faction": "Marauders (Grim Fleet)",
+      "Hub": "{@place Feldiad}",
+      "Strongholds": "{@place Gloomspur} & {@place Ebonhawk (Vol Trangnarn)|Ebonhawk}"
+    },
+    "entries": [
+      "When the split between Freebooters and Marauders drove the Marauders south in 2761, they fortified the abandoned dwarven and naga islands of Grimhold. From {@place Ebonhawk (Vol Trangnarn)|Ebonhawk}, {@place Gloomspur}, and the lawless port of {@place Feldiad}, the Grim Fleet runs slaving voyages and dark-market trade across the southern seas."
+    ]
+  },
+  "Corsair Landing": {
+    "summary": "Northern pirate waters dominated by the Freebooters of the Fathom Fleet, anchored by the floating sprawl of {@place Bilgebarrow}.",
+    "facts": {
+      "Faction": "Freebooters (Fathom Fleet)",
+      "Hub": "{@place Bilgebarrow}",
+      "Outpost": "{@place Fort Ghostfire}"
+    },
+    "entries": [
+      "Descended from Free Cities refugees who fled to the Isles generations ago and later joined by dispossessed Pallian nobles after the Empire's collapse, the Freebooters hold sway across Corsair Landing. Their ships raid Company lanes from {@place Bilgebarrow} and {@place Fort Ghostfire}, resisting both Pallian tariffs and the Marauders to the south."
+    ]
+  },
+  "New Pallia": {
+    "summary": "Northern holdings of the Pallian Republic and its powerful East Trading Company, the chief mercantile power in the Shackles.",
+    "facts": {
+      "Faction": "East Trading Company",
+      "Presence": "Chartered trade hubs, plantations, and Company garrisons"
+    },
+    "entries": [
+      "Though the old Pallian Empire fell in 2760, the trading company chartered under its banner outlived the crown and remains a dominant force in the hemisphere. Operating out of northern ports and fortified outposts across New Pallia, Ajax, and Mictlan, Company Yellowjackets enforce strict tariffs and guard valuable trade routes against corsair raids."
+    ]
+  },
+  "Guerraton": {
+    "summary": "Landmass to the southeast ruled by the Church of Illuminated Blood and its vampiric Legion.",
+    "facts": {
+      "Government": "Church of Illuminated Blood",
+      "Military": "The Legion",
+      "Campaign": "Expanding north into {@place The Shackles}"
+    },
+    "entries": [
+      "After two centuries of civil war on the mainland, the Church of Illuminated Blood emerged as Guerraton's undisputed ruler in 2755, its priesthood and elite soldiery transformed by the gift of vampirism. What began as a holy crusade to reclaim a lost relic from the Isles has hardened into a campaign of conquest."
+    ]
+  },
+  "Legion's Landing": {
+    "summary": "First foothold established by the Legion of {@place Guerraton} in the Shackles, where their initial invasion was broken by island watershapers.",
+    "entries": [
+      "Established in 2758 as the staging beachhead for the Legion's first push into the archipelago, Legion's Landing saw the invaders' vanguard decimated by native watershapers. With {@place Ozama, the First Fort} reoccupied in 2798, the region has once again become a focal point of the renewed invasion."
+    ]
+  },
+  "Ophidian Isles": {
+    "summary": "Central island chain steeped in the legacy of the ancient Tolmec naga civilization and guarded by fiercely independent islanders.",
+    "facts": {
+      "Heritage": "Ancient Naga ruins",
+      "Notable Sites": "{@place Whitewall}, {@place Manta Taka}, {@place Nagaboros}",
+      "Defenders": "Watershapers' Guild"
+    },
+    "entries": [
+      "Once the heart of an ascendant naga civilization before humans overthrew their empire centuries ago, the Ophidian Isles are dotted with ancient stonework, taboo ruins like {@place Manta Taka}, and dense jungle islands such as {@place Nagaboros}. Reinvigorated in 2785 under Archmage Liliani, the Watershapers' Guild gives the islanders the strength to contest both Company and Legion incursions."
+    ]
+  },
+  "Vulkaan's Teeth": {
+    "summary": "A treacherous volcanic chain along the southern edge of {@place The Shackles}, wrapped in legends of a vanished city and endless storms.",
+    "facts": {
+      "Hazards": "Volcanic activity & unending violent storms"
+    }
+  },
+  "Bilgebarrow": {
+    "summary": "The largest settlement in {@place The Shackles}, a sprawling lagoon city of lashed ship hulls and home to the archipelago's biggest black market.",
+    "facts": {
+      "Faction": "Freebooters (Fathom Fleet)",
+      "Government": "Pirate Council & the Bilge King"
+    },
+    "entries": [
+      "Built from generations of lashed-together hulls anchored inside a sheltered lagoon, Bilgebarrow is the bustling capital of the Freebooter corsairs. Almost anything can be bought or fenced along its creaking boardwalks, provided a captain stays on the right side of the Pirate Council and the Bilge King."
+    ]
+  },
+  "Feldiad": {
+    "summary": "The rotten heart of the Southern Marauders is lawless even by corsair standards. Outsiders without a mark of belonging rarely last long.",
+    "facts": {
+      "Faction": "Marauders (Grim Fleet)",
+      "Entry": "Requires a 'mark of belonging' (tattoo, badge, or bribe)",
+      "Markets": "Alchemists, necromancers, and slavers"
+    },
+    "entries": [
+      "Even seasoned pirates tread carefully in Feldiad. Entering the port without a recognized mark of belonging - a crew tattoo, syndicate badge, or hefty bribe - invites immediate trouble. Behind its guarded docks, unscrupulous alchemists, necromancers, and slavers peddle potent, illicit wares to anyone ruthless enough to pay."
+    ]
+  },
+  "Gloomspur": {
+    "summary": "A forbidding Marauder stronghold in {@place Grimhold} that emits erratic pulses of radiant energy, keeping the vampiric Legion at bay.",
+    "facts": {
+      "Faction": "Marauders (Grim Fleet)",
+      "Region": "{@place Grimhold}"
+    }
+  },
+  "Ebonhawk (Vol Trangnarn)": {
+    "summary": "An abandoned dwarven fortress reclaimed by slaver-pirates in 2761 as a fortified Marauder encampment.",
+    "facts": {
+      "Faction": "Marauders (Grim Fleet)",
+      "Origin": "Abandoned dwarven fort"
+    },
+    "entries": [
+      "Nobody quite knows why the dwarves abandoned Vol Trangnarn generations ago. After the Marauders were driven south in 2761, slaver crews seized the empty stonework and renamed it Ebonhawk, turning its thick walls into a defensive stronghold and a hub for the southern slave trade with {@place Guerraton}."
+    ]
+  },
+  "Durheim": {
+    "summary": "An ancient dwarven farming settlement in {@place Grimhold}, known for strange livestock and valuable crafting components.",
+    "facts": {
+      "Region": "{@place Grimhold}",
+      "Exports": "Unusual beasts & crafting materials"
+    }
+  },
+  "Vulkaan's Hand": {
+    "summary": "A seismically volatile expanse of geysers, boiling hot springs, and volcanic vents in pirate waters, occasionally used by smugglers.",
+    "facts": {
+      "Terrain": "Geysers, hot springs, and active volcano"
+    }
+  },
+  "Fort Ghostfire": {
+    "summary": "A former Pallian fortress seized by Captain Adaline as a Freebooter staging point, famous for a battery of guns firing invisible flames.",
+    "facts": {
+      "Commander": "Captain Adaline (Freebooters)",
+      "Status": "Under ETC blockade"
+    },
+    "entries": [
+      "Once a Pallian garrison, Fort Ghostfire now flies Freebooter colours under the young Captain Adaline. Its notorious cannon battery fires invisible arcane fire that has kept Company ships at arm's length, though an active blockade encircles the fort's approaches."
+    ]
+  },
+  "Bright Island Observatory": {
+    "summary": "An isolated island observatory whose strange instruments gaze downward into an Undersea rather than up at the stars."
+  },
+  "Oasis": {
+    "summary": "A seemingly uninhabited jungle island with a strange giant tree growing at its heart."
+  },
+  "Whitewall": {
+    "summary": "An enormously high wall of whitestone left behind from an older age, rumoured to serve as the lair of a {@creature Roc}."
+  },
+  "Stalker's Isle": {
+    "summary": "An uninhabited island in the {@place Ophidian Isles} given a wide berth by sailors, said to be the domain of a monstrous hunter."
+  },
+  "Manta Taka": {
+    "summary": "This shunned ruin in the {@place Ophidian Isles} associated with abandoned ancient magic.",
+    "facts": {
+      "Translation": "Forbidden Isle"
+    }
+  },
+  "Nagaboros": {
+    "summary": "A remote jungle island in the {@place Ophidian Isles}.",
+    "facts": {
+      "Translation": "Jungle Far"
+    }
+  },
+  "Ozama, the First Fort": {
+    "summary": "A Legion stronghold near {@place Legion's Landing}, reoccupied in 2798 as the Church of Illuminated Blood renewed its invasion of the Isles."
+  },
+  "Langosta": {
+    "summary": "A small island completely covered in mossry rock that is unusually smooth and slippery."
+  },
+  "Isle of Flowers": {
+    "summary": "An uncannily flat expanse of flowering meadows dotted with old ruins, where every attempt at settlement has vanished without a trace."
+  },
+  "Mysterious Isle": {
+    "summary": "A rumoured island of {@place The Shackles} that sailors have reported finding in multiple unrelated locations."
+  },
+  "Ingeitum": {
+    "summary": "The ruined remnants of an ancient dwarven city in {@place Grimhold} that once forged adamantine. Arcane construct still patrol the shores and don't allow docking or entrace into the foundry."
+  },
+  "Sangreal": {
+    "summary": "A little-known site of strange magic in the southern reaches, tied to the Legion of {@place Guerraton}."
+  },
+  "Black Mire": {
+    "summary": "A marsh in {@place Grimhold} where Marauders dump bodies. Superstitious corsairs swear something in the bog puts the dead to use.",
+    "facts": {
+      "Terrain": "Fetid swamp",
+      "Rumour": "Swamp witch trading dark magic for corpses"
+    }
+  },
+  "Worm Reach": {
+    "summary": "A festering mangrove swamp in {@place Grimhold} tainted by mutagenic waters and prowled by blood-drawn swamp worms.",
+    "facts": {
+      "Terrain": "Mangrove",
+      "Hazards": "Mutagenic water, {@creature Otyugh|otyughs}, {@creature Grick|gricks}"
+    },
+    "entries": [
+      "Few crews linger near Worm Reach longer than they must. Drinking from its stagnant channels twists flesh in unpredictable ways, and a single drop of spilled blood draws lurking monsters."
+    ]
+  },
+  "Iron Howl (Vol Nurim)": {
+    "summary": "An ancient dwarven forge retrofitted into a floating drydock for warships, offering the finest refitting in {@place Grimhold}.",
+    "facts": {
+      "Operators": "Crazed slaver-mages & devils",
+      "Specialty": "Warship outfitting & drydock"
+    },
+    "entries": [
+      "Once the dwarven forge of Vol Nurim, Iron Howl now floats as the premier warship yard in the archipelago. Captains willing to deal with its unstable slaver-mages and their infernal charges can buy hull plating and refits unmatched anywhere else in {@place The Shackles}."
+    ]
+  },
+  "Serpent's Grave": {
+    "summary": "The colossal skeletal remains of a sea monster whose towering ribs form a natural fortress, now used as a corsair hideout.",
+    "facts": {
+      "Faction": "Marauders (Grim Fleet)"
+    }
+  },
+  "Rangu Kore": {
+    "summary": "A miniaturized perpetual hurricane churns without end over the waters near this research outpost turned town.",
+    "facts": {
+      "Translation": "Eternal Storm",
+      "Hazard": "Permanent hurricane"
+    }
+  },
+  "Nagahera": {
+    "summary": "A dense jungle island in the {@place Ophidian Isles}.",
+    "facts": {
+      "Translation": "Jungle Near"
+    }
+  },
+  "Wai'ta Mala": {
+    "summary": "A mist-shrouded island of black sand where low tide exposes hundreds of skeletal hands and nightly apparitions reenact their deaths.",
+    "facts": {
+      "Translation": "Water'Under Souls",
+      "Landmark": "Ruined tower with a burning flame"
+    },
+    "entries": [
+      "Shrouded in stubborn sea mist, Wai'ta Mala is shunned by superstitious crews. As the tide ebbs across its black beaches, skeletal hands jut from the wet sand, and after dusk spectral figures replay their final moments beneath the steady flame of a ruined tower."
+    ]
+  },
+  "Wai Polo": {
+    "summary": "An island ringed by a low-tide reef and centred on an adamantine basin that remains brimming with water regardless of the tide.",
+    "facts": {
+      "Translation": "Water Hungry",
+      "Landmark": "Tide-defying adamant basin"
+    }
+  },
+  "Vama's Maw": {
+    "summary": "A coastal settlement beside a perpetually boiling bay said to shelter Vama, a slumbering sea serpent revered by a local sect.",
+    "facts": {
+      "Feature": "Boiling bay"
+    }
+  },
+  "Make-ahi": {
+    "summary": "A scorched isle of sharp obsidian sands and petrified flame trees that once belonged to the Serpent Sun sect.",
+    "facts": {
+      "Translation": "Deadfire",
+      "Landmark": "Undying sacred flame at the isle's heart"
+    },
+    "entries": [
+      "All that remains of the ancient Serpent Sun sect on Make-ahi are black glass beaches and groves of petrified flame trees. Sailors still speak of the cradle at the island's core, where a sacred fire supposedly burns without dying."
+    ]
+  },
+  "Wai'ta Hiss": {
+    "summary": "A chain of tiny, razor-reefed islets where waves resonate in eerie melodies and sirens lure ships to their doom.",
+    "facts": {
+      "Translation": "Water'Under Song",
+      "Hazards": "Sirens & razor-sharp reefs"
+    }
+  },
+  "Rangu Towa": {
+    "summary": "Known as 'Sudden Storm,' a newly established island settlement repeatedly battered by violent, abrupt lightning squalls.",
+    "facts": {
+      "Region": "{@place Ophidian Isles}",
+      "Translation": "Sudden Storm",
+      "Hazard": "Sudden, violent lightning storms"
+    }
+  },
+  "Three Sisters": {
+    "summary": "Home base of the Watershapers' Guild and seat of Archmage Liliani, whose mages also maintain chapters across {@place New Pallia} and travel widely.",
+    "facts": {
+      "Faction": "Watershapers' Guild",
+      "Leader": "Archmage Liliani"
+    },
+    "entries": [
+      "Though the Watershapers' Guild keeps numerous bases in {@place The Shackles}, they have officially been subsumed into {@place New Pallia}, the Three Sisters serve as the guild's home base and the seat of Archmage Liliani. Reinvigorated under her leadership in 2785, the guild gives the islanders a crucial foothold against Corsair and Legion ambitions."
+    ]
+  },
+  "Keelhaul": {
+    "summary": "A harsh Freebooter settlement carved into the cliffs flanking a treacherous strait. Keelhaul is miserable to live in, but nearly impregnable.",
+    "facts": {
+      "Faction": "Freebooters (Fathom Fleet)",
+      "Terrain": "Sea cliffs along a dangerous strait"
+    }
+  },
+  "Shipwreck Shoals": {
+    "summary": "A jagged reef where dozens of wrecks rise and fall with the tide, used by Freebooter corsairs as makeshift docks, taverns, and watch posts.",
+    "facts": {
+      "Faction": "Freebooters (Fathom Fleet)",
+      "Navigation": "Treacherous without a local pilot"
+    },
+    "entries": [
+      "Only captains with a seasoned local pilot dare thread the razor-sharp reefs of Shipwreck Shoals. Between the shifting tides, Freebooter crews have lashed plankways and lanterns across the semi-submerged hulks to turn the graveyard into a sprawl of piers, taverns, and lookouts."
+    ]
+  },
+  "Marrow's End": {
+    "summary": "A former Company penal colony turned Freebooter safe-haven, notorious for its fighting ring where captured Legionnaires duel for their freedom.",
+    "facts": {
+      "Attraction": "Legionnaire fighting ring"
+    }
+  },
+  "Last Cast": {
+    "summary": "An eerily still, sheltered cove in {@place Corsair Landing} where the Weave itself is broken and no spell can be cast.",
+    "facts": {
+      "Phenomenon": "Dead-magic zone (spells fail)",
+      "Feature": "Sheltered, motionless water"
+    }
+  },
+  "High & Dry": {
+    "summary": "A Freebooter settlement in {@place Corsair Landing}. One of the only corsair settlements in the region that is inland and doesn't have a large dock or harbor.",
+    "facts": {
+      "Faction": "Freebooters (Fathom Fleet)"
+    }
+  },
+  "The Silk Siren": {
+    "summary": "A lavish roaming market barge that sails between the islands of {@place The Shackles}, peddling exotic fabrics, opium, and propaganda.",
+    "facts": {
+      "Type": "Roaming market barge",
+      "Venue": "The Gilded Cage (high-stakes VIP lounge)"
+    },
+    "entries": [
+      "Rarely anchored in one bay for long, the Silk Siren drifts across the archipelago as a floating bazaar of contraband luxuries and political broadsheets. Below its silken awnings lies the Gilded Cage, an exclusive lounge where indebted and addicted nobles routinely gamble away entire estates."
+    ]
+  }
+}

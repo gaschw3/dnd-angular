@@ -1,0 +1,1 @@
+function a(e,t=5e3){if(typeof requestIdleCallback==`function`){let n=requestIdleCallback(()=>e(),{timeout:t});return()=>cancelIdleCallback(n)}let l=setTimeout(e,2e3);return()=>clearTimeout(l)}export{a as t};

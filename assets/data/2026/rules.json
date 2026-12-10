@@ -1,0 +1,3807 @@
+[
+  {
+    "name": "Ability Check",
+    "source": "PHB'24",
+    "page": 360,
+    "ruleType": "C",
+    "edition": "2024",
+    "entries": [
+      "An ability check is a {@rule D20 Test} that represents using one of the six abilities—or a specific skill associated with an ability—to overcome a challenge."
+    ]
+  },
+  {
+    "name": "Attack Roll",
+    "source": "PHB'24",
+    "page": 361,
+    "ruleType": "C",
+    "entries": [
+      "An attack roll is a {@rule D20 Test} that represents making an attack with a weapon, an {@rule Unarmed Strike}, or a spell."
+    ]
+  },
+  {
+    "name": "Armor Class",
+    "source": "PHB'24",
+    "page": 361,
+    "ruleType": "C",
+    "entries": [
+      "An Armor Class (AC) is the target number for an attack roll. AC represents how difficult it is to hit a target.",
+      "Your base AC calculation is 10 plus your Dexterity modifier. If a rule gives you another base AC calculation, you choose which calculation to use; you can't use more than one."
+    ]
+  },
+  {
+    "name": "Action",
+    "source": "PHB'24",
+    "page": 360,
+    "ruleType": "C",
+    "edition": "2024",
+    "entries": [
+      "On your turn, you can take one action. Choose which action to take from those below or from the special actions provided by your features. These actions are defined elsewhere in this glossary:",
+      {
+        "type": "list",
+        "style": "list-hang-notitle",
+        "items": [
+          "{@action Attack}",
+          "{@action Dodge}",
+          "{@action Dash}",
+          "{@action Help}",
+          "{@action Disengage}",
+          "{@action Hide}",
+          "{@action Influence}",
+          "{@action Magic}",
+          "{@action Ready}",
+          "{@action Search}",
+          "{@action Study}",
+          "{@action Utilize}"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Adamant",
+    "source": "BREW",
+    "page": 78,
+    "ruleType": "O",
+    "entries": [
+      "Adamantine is an ultrahard metal found in meteorites and extraordinary mineral veins. The metal can be used to craft armor or weapons be specialized smiths.",
+      "Armor made of adamantine are are supernaturally effective at stopping damage. Whenever you are wearing {@item Adamantine|adamantine armor}, any {@rule Critical Hit} becomes a normal hit.",
+      "Melee weapons and ammunition made of or coated with adamantine are unusually effective at breaking objects. Whenever an {@item Adamantine|adamantine weapon} or piece of {@item Adamantine|adamantine ammunition} hits an object, the hit is a critical hit."
+    ]
+  },
+  {
+    "name": "Advantage",
+    "source": "PHB'24",
+    "page": 360,
+    "ruleType": "C",
+    "edition": "2024",
+    "entries": [
+      "If you have Advantage on a {@rule D20 Test}, roll two d20s, and use the higher roll. A roll can't be affected by more than one Advantage, and Advantage and {@rule Disadvantage} on the same roll cancel each other."
+    ]
+  },
+  {
+    "name": "Alignment",
+    "source": "PHB'24",
+    "page": 360,
+    "ruleType": "C",
+    "edition": "2024",
+    "entries": [
+      "A creature's alignment broadly describes its ethical attitudes and ideals. Alignment is a combination of two factors: one identifies morality (good, evil, or neutral), and the other describes attitudes toward order (lawful, chaotic, or neutral). These factors allow for nine possible combinations, such as Lawful Good or Neutral Evil."
+    ]
+  },
+  {
+    "name": "Area of Effect",
+    "source": "PHB'24",
+    "page": 361,
+    "ruleType": "C",
+    "edition": "2024",
+    "entries": [
+      "The descriptions of many spells and other features specify that they have an area of effect, which typically has one of six shapes. These shapes are defined elsewhere in this glossary:",
+      {
+        "type": "list",
+        "style": "list-hang-notitle",
+        "items": [
+          "{@rule Cone [Area of Effect]|Cone}",
+          "{@rule Cube [Area of Effect]|Cube}",
+          "{@rule Cylinder [Area of Effect]|Cylinder}",
+          "{@rule Emanation [Area of Effect]|Emanation}",
+          "{@rule Line [Area of Effect]|Line}",
+          "{@rule Sphere [Area of Effect]|Sphere}"
+        ]
+      },
+      "An area of effect has a point of origin, a location from which the effect's energy erupts. The rules for each shape specify how to position its point of origin. If all straight lines extending from the point of origin to a location in the area of effect are blocked, that location isn't included in the area of effect. To block a line, an obstruction must provide {@rule Cover|Total Cover}.",
+      "If the creator of an area of effect places it at an unseen point and an obstruction—such as a wall—is between the creator and that point, the point of origin comes into being on the near side of the obstruction."
+    ]
+  },
+  {
+    "name": "Attunement",
+    "source": "PHB'24",
+    "page": 361,
+    "ruleType": "C",
+    "edition": "2024",
+    "entries": [
+      "Some magic items require a creature to form a bond—called Attunement—with them before the creature can use an item's magical properties. A creature can have Attunement with no more than three magic items at a time."
+    ]
+  },
+  {
+    "name": "Bonus Action",
+    "source": "PHB'24",
+    "page": 362,
+    "ruleType": "C",
+    "edition": "2024",
+    "entries": [
+      "A Bonus Action is a special action that you can take on the same turn that you take an action. You can't take more than one Bonus Action on a turn, and you have a Bonus Action to take only if a rule explicitly says so."
+    ]
+  },
+  {
+    "name": "Bright Light",
+    "source": "PHB'24",
+    "page": 362,
+    "ruleType": "C",
+    "edition": "2024",
+    "entries": [
+      "Bright Light is normal illumination."
+    ]
+  },
+  {
+    "name": "Burrow Speed",
+    "source": "PHB'24",
+    "page": 362,
+    "ruleType": "C",
+    "edition": "2024",
+    "entries": [
+      "A creature that has a Burrow Speed can use that speed to move through sand, earth, mud, or ice. The creature can't burrow through solid rock unless the creature has a trait that allows it to do so."
+    ]
+  },
+  {
+    "name": "Cantrip",
+    "source": "PHB'24",
+    "page": 362,
+    "ruleType": "C",
+    "edition": "2024",
+    "entries": [
+      "A cantrip is a level 0 spell, which is cast without a spell slot."
+    ]
+  },
+  {
+    "name": "Challenge Rating",
+    "source": "PHB'24",
+    "page": 363,
+    "srd52": true,
+    "basicRules2024": true,
+    "ruleType": "C",
+    "entries": [
+      "Challenge Rating (CR) summarizes the threat a monster poses to a group of four characters. Compare a monster's CR to the characters' level. If the CR is higher, the monster is likely a danger. If the CR is lower, the monster likely poses little threat. But circumstances and the number of characters can significantly alter how threatening a monster is in actual play."
+    ]
+  },
+  {
+    "name": "Climb Speed",
+    "source": "PHB'24",
+    "page": 363,
+    "ruleType": "C",
+    "edition": "2024",
+    "entries": [
+      "A Climb Speed can be used in place of {@rule Speed} to traverse a vertical surface without expending the extra movement normally associated with climbing."
+    ]
+  },
+  {
+    "name": "Climbing",
+    "source": "PHB'24",
+    "page": 363,
+    "ruleType": "C",
+    "edition": "2024",
+    "entries": [
+      "While you're climbing, each foot of movement costs 1 extra foot (2 extra feet in {@rule Difficult Terrain|difficult terrain}). You ignore this extra cost if you have a {@rule Climb Speed} and use it to climb. At the DM's option, climbing a slippery surface or one with few handholds might require a successful {@dc 15} Strength ({@skill Athletics}) check."
+    ]
+  },
+  {
+    "name": "Condition",
+    "source": "PHB'24",
+    "page": 363,
+    "ruleType": "C",
+    "edition": "2024",
+    "entries": [
+      "A condition is a temporary game state. The definition of a condition says how it affects its recipient, and various rules define how to end a condition. This glossary defines these conditions:",
+      {
+        "type": "list",
+        "style": "list-hang-notitle",
+        "items": [
+          "{@condition Blinded}",
+          "{@condition Charmed}",
+          "{@condition Dazed}",
+          "{@condition Deafened}",
+          "{@condition Exhaustion}",
+          "{@condition Frightened}",
+          "{@condition Grappled}",
+          "{@condition Incapacitated}",
+          "{@condition Invisible}",
+          "{@condition Paralyzed}",
+          "{@condition Petrified}",
+          "{@condition Poisoned}",
+          "{@condition Prone}",
+          "{@condition Restrained}",
+          "{@condition Stunned}",
+          "{@condition Unconscious}"
+        ]
+      },
+      "A condition doesn't stack with itself; a recipient either has a condition or doesn't. The {@condition Exhaustion} condition is an exception to that rule."
+    ]
+  },
+  {
+    "name": "Cone [Area of Effect]",
+    "source": "PHB'24",
+    "page": 364,
+    "ruleType": "C",
+    "edition": "2024",
+    "entries": [
+      "A Cone is an area of effect that extends in straight lines from a point of origin in a direction its creator chooses. A Cone's width at any point along its length is equal to that point's distance from the point of origin. For example, a Cone is 15 feet wide at a point along its length that is 15 feet from the point of origin. The effect that creates a Cone specifies its maximum length.",
+      "A Cone's point of origin isn't included in the area of effect unless its creator decides otherwise."
+    ]
+  },
+  {
+    "name": "Cover",
+    "source": "PHB'24",
+    "page": 364,
+    "ruleType": "C",
+    "edition": "2024",
+    "entries": [
+      "Cover provides a degree of protection to a target behind it. There are three degrees of cover, each of which provides a different benefit to a target: Half Cover (+2 bonus to AC and Dexterity saving throws), Three-Quarters Cover (+5 bonus to AC and Dexterity {@rule Saving Throw|saving throws}), and Total Cover (can't be targeted directly). If behind more than one degree of cover, a target benefits only from the most protective degree."
+    ]
+  },
+  {
+    "name": "Crawling",
+    "source": "PHB'24",
+    "page": 364,
+    "ruleType": "C",
+    "edition": "2024",
+    "entries": [
+      "While you're crawling, each foot of movement costs 1 extra foot (2 extra feet in {@rule Difficult Terrain|difficult terrain})."
+    ]
+  },
+  {
+    "name": "Critical Hit",
+    "source": "PHB'24",
+    "page": 364,
+    "ruleType": "C",
+    "edition": "2024",
+    "entries": [
+      "If you roll a 20 on the {@dice d20} for an attack roll, you score a Critical Hit, and the attack hits regardless of any modifiers or the target's AC. A Critical Hit lets you roll extra dice for the attack's damage against the target. Roll all of the attack's damage dice twice and add them together. Then add any relevant modifiers."
+    ]
+  },
+  {
+    "name": "Cube [Area of Effect]",
+    "source": "PHB'24",
+    "page": 364,
+    "ruleType": "C",
+    "edition": "2024",
+    "entries": [
+      "A Cube is an area of effect that extends in straight lines from a point of origin located anywhere on a face of the Cube. The effect that creates a Cube specifies its size, which is the length of each side. A Cube's point of origin isn't included in the area of effect unless its creator decides otherwise."
+    ]
+  },
+  {
+    "name": "Curses",
+    "source": "PHB'24",
+    "page": 364,
+    "ruleType": "C",
+    "edition": "2024",
+    "entries": [
+      "Some game effects curse a creature or an object. The effect that confers a curse defines what the curse does. Curses can be removed by the {@spell Remove Curse} and {@spell Greater Restoration} spells or other magic that explicitly ends curses."
+    ]
+  },
+  {
+    "name": "Cylinder [Area of Effect]",
+    "source": "PHB'24",
+    "page": 364,
+    "ruleType": "C",
+    "edition": "2024",
+    "entries": [
+      "A Cylinder is an area of effect that extends in straight lines from a point of origin located at the center of the circular top or bottom of the Cylinder. The effect that creates a Cylinder specifies the radius of the Cylinder's base and the Cylinder's height.",
+      "A Cylinder's point of origin is included in the area of effect."
+    ]
+  },
+  {
+    "name": "D20 Test",
+    "source": "PHB'24",
+    "page": 364,
+    "ruleType": "C",
+    "edition": "2024",
+    "entries": [
+      "D20 Tests encompass the three main d20 rolls of the game: {@rule Ability Check|ability checks}, {@rule Attack Roll|attack rolls}, and {@rule Saving Throw|saving throws}. If something in the game affects D20 Tests, it affects all three of these rolls. The DM determines whether a D20 Test is warranted in a given circumstance."
+    ]
+  },
+  {
+    "name": "Damage Threshold",
+    "source": "PHB'24",
+    "page": 364,
+    "ruleType": "C",
+    "edition": "2024",
+    "entries": [
+      "A creature or an object that has a damage threshold has {@rule Immunity} to all damage unless it takes an amount of damage from a single attack or effect equal to or greater than its damage threshold, in which case it takes that entire instance of damage. Any damage that fails to meet or exceed the damage threshold is superficial and doesn't reduce {@rule Hit Points}. For example, if an object has a damage threshold of 10, the object takes no damage if 9 damage is dealt to it, since that damage fails to exceed the threshold. If the same object is dealt 11 damage, it takes all of that damage."
+    ]
+  },
+  {
+    "name": "Damage Types",
+    "source": "PHB'24",
+    "page": 365,
+    "ruleType": "C",
+    "edition": "2024",
+    "entries": [
+      "Attacks and other harmful effects deal different types of damage. Damage types have no rules of their own, but other rules, such as Resistance, rely on the types. The Damage Types table offers examples to help a DM assign a type to a new effect.",
+      {
+        "type": "table",
+        "caption": "Damage Types",
+        "colLabels": [
+          "Type",
+          "Examples"
+        ],
+        "colStyles": [
+          "col-3",
+          "col-9"
+        ],
+        "rows": [
+          [
+            "Acid",
+            "Corrosive liquids, digestive enzymes"
+          ],
+          [
+            "Bludgeoning",
+            "Blunt objects, constriction, falling"
+          ],
+          [
+            "Cold",
+            "Freezing water, icy blasts"
+          ],
+          [
+            "Fire",
+            "Flames, unbearable heat"
+          ],
+          [
+            "Force",
+            "Pure magical energy"
+          ],
+          [
+            "Lightning",
+            "Electricity"
+          ],
+          [
+            "Necrotic",
+            "Life-draining energy"
+          ],
+          [
+            "Piercing",
+            "Fangs, puncturing objects"
+          ],
+          [
+            "Poison",
+            "Toxic gas, venom"
+          ],
+          [
+            "Psychic",
+            "Mind-rending energy"
+          ],
+          [
+            "Radiant",
+            "Holy energy, searing radiation"
+          ],
+          [
+            "Slashing",
+            "Claws, cutting objects"
+          ],
+          [
+            "Thunder",
+            "Concussive sound"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Darkness",
+    "source": "PHB'24",
+    "page": 365,
+    "ruleType": "C",
+    "edition": "2024",
+    "entries": [
+      "An area of Darkness is {@rule Heavily Obscured}."
+    ]
+  },
+  {
+    "name": "Dead",
+    "source": "PHB'24",
+    "page": 365,
+    "ruleType": "C",
+    "edition": "2024",
+    "entries": [
+      "A dead creature has no {@rule Hit Points} and can't regain them unless it is first revived by magic such as the {@spell Raise Dead} or {@spell Revivify} spell. When such a spell is cast, the spirit knows who is casting it and can refuse. The spirit of a dead creature has left the body and departed for the Outer Planes, and reviving the creature requires calling the spirit back.",
+      "If the creature returns to life, the revival effect determines the creature's current {@rule Hit Points}. Unless otherwise stated, the creature returns to life with any {@rule Condition|conditions}, magical contagions, or curses that were affecting it at death if the durations of those effects are still ongoing. If the creature died with any {@condition Exhaustion} levels, it returns with 1 fewer level. If the creature had {@rule Attunement} to one or more magic items, it is no longer attuned to them."
+    ]
+  },
+  {
+    "name": "Death Saving Throw",
+    "source": "PHB'24",
+    "page": 365,
+    "srd52": true,
+    "basicRules2024": true,
+    "ruleType": "C",
+    "entries": [
+      "A character must make a Death Saving Throw (also called a Death Save) if they start their turn with 0 {@variantrule Hit Points}."
+    ]
+  },
+  {
+    "name": "Difficult Terrain",
+    "source": "PHB'24",
+    "page": 366,
+    "ruleType": "C",
+    "edition": "2024",
+    "entries": [
+      "If a space is Difficult Terrain, every foot of movement in that space costs 1 extra foot. For example, moving 5 feet through Difficult Terrain costs 10 feet of movement. Difficult Terrain isn't cumulative; either a space is Difficult Terrain or it isn't.",
+      "A space is Difficult Terrain if the space contains any of the following or something similar:",
+      {
+        "type": "list",
+        "items": [
+          "A creature that isn't Tiny or your ally",
+          "Furniture that is sized for creatures of your size or larger",
+          "Heavy snow, ice, rubble, or undergrowth",
+          "Liquid that's between shin- and waist-deep",
+          "A narrow opening sized for a creature one size smaller than you",
+          "A slope of 20 degrees or more"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Dim Light",
+    "source": "PHB'24",
+    "page": 366,
+    "ruleType": "C",
+    "edition": "2024",
+    "entries": [
+      "An area with Dim Light is {@rule Lightly Obscured}."
+    ]
+  },
+  {
+    "name": "Disadvantage",
+    "source": "PHB'24",
+    "page": 366,
+    "ruleType": "C",
+    "edition": "2024",
+    "entries": [
+      "If you have Disadvantage on a {@rule D20 Test}, roll two d20s and use the lower roll. A roll can't be affected by more than one Disadvantage, and {@rule Advantage} and Disadvantage on the same roll cancel each other."
+    ]
+  },
+  {
+    "name": "Downtime Activity: Buying a Magic Item",
+    "source": "XGE",
+    "page": 126,
+    "ruleType": "VO",
+    "edition": "2014",
+    "entries": [
+      "Purchasing a magic item requires time and money to seek out and contact people willing to sell items. Even then, there is no guarantee a seller will have the items a character desires.",
+      {
+        "type": "entries",
+        "name": "Resources",
+        "entries": [
+          "Finding magic items to purchase requires at least one workweek of effort and 100 gp in expenses. Spending more time and money increases your chance of finding a high-quality item."
+        ]
+      },
+      {
+        "type": "entries",
+        "name": "Resolution",
+        "entries": [
+          "A character seeking to buy a magic item makes a Charisma ({@skill Persuasion}) check to determine the quality of the seller found. The character gains a +1 bonus on the check for every workweek beyond the first that is spent seeking a seller and a +1 bonus for every additional 100 gp spent on the search, up to a maximum bonus of +10. The monetary cost includes a wealthy lifestyle, for a buyer must impress potential business partners.",
+          "As shown on the Buying Magic Items table, the total of the check dictates which table in the Dungeon Master's Guide to roll on to determine which items are on the market. Or you can roll for items from any table associated with a lower total on the Buying Magic Items table. As a further option to reflect the availability of items in your campaign, you can apply a -10 penalty for low magic campaigns or a +10 bonus for high magic campaigns. Furthermore, you can double magic item costs in low magic campaigns.",
+          "Using the Magic Item Price table, you then assign prices to the available items, based on their rarity. Halve the price of any consumable item, such as a potion or a scroll, when using the table to determine an asking price.",
+          "You have final say in determining which items are for sale and their final price, no matter what the tables say.",
+          "If the characters seek a specific magic item, first decide if it's an item you want to allow in your game. If so, include the desired item among the items for sale on a check total of 10 or higher if the item is common, 15 or higher if it is uncommon, 20 or higher if it is rare, 25 or higher if it is very rare, and 30 or higher if it is legendary."
+        ]
+      },
+      {
+        "type": "table",
+        "caption": "Buying Magic Items",
+        "colLabels": [
+          "Check Total",
+          "Items Acquired"
+        ],
+        "colStyles": [
+          "col-2 text-center",
+          "col-10"
+        ],
+        "rows": [
+          [
+            "1–5",
+            "Roll {@dice 1d6} times on Magic Item Table A."
+          ],
+          [
+            "6–10",
+            "Roll {@dice 1d4} times on Magic Item Table B."
+          ],
+          [
+            "11–15",
+            "Roll {@dice 1d4} times on Magic Item Table C."
+          ],
+          [
+            "16–20",
+            "Roll {@dice 1d4} times on Magic Item Table D."
+          ],
+          [
+            "21–25",
+            "Roll {@dice 1d4} times on Magic Item Table E."
+          ],
+          [
+            "26–30",
+            "Roll {@dice 1d4} times on Magic Item Table F."
+          ],
+          [
+            "31–35",
+            "Roll {@dice 1d4} times on Magic Item Table G."
+          ],
+          [
+            "36–40",
+            "Roll {@dice 1d4} times on Magic Item Table H."
+          ],
+          [
+            "41+",
+            "Roll {@dice 1d4} times on Magic Item Table I."
+          ]
+        ]
+      },
+      {
+        "type": "table",
+        "caption": "Magic Item Price",
+        "colLabels": [
+          "Rarity",
+          "Asking Price*"
+        ],
+        "colStyles": [
+          "col-5",
+          "col-7 text-right"
+        ],
+        "rows": [
+          [
+            "Common",
+            "({@dice 1d6 + 1}) × 10 gp"
+          ],
+          [
+            "Uncommon",
+            "{@dice 1d6 × 100} gp"
+          ],
+          [
+            "Rare",
+            "{@dice 2d10 × 1,000} gp"
+          ],
+          [
+            "Very rare",
+            "({@dice 1d4 + 1}) × 10,000 gp"
+          ],
+          [
+            "Legendary",
+            "{@dice 2d6 × 25,000} gp"
+          ]
+        ]
+      },
+      {
+        "type": "entries",
+        "name": "Complications",
+        "entries": [
+          "The magic item trade is fraught with peril. The large sums of money involved and the power offered by magic items attract thieves, con artists, and other villains. If you want to make things more interesting for the characters, roll on the Magic Item Purchase Complications table or invent your own complication.",
+          {
+            "type": "table",
+            "caption": "Magic Item Purchase Complications",
+            "colLabels": [
+              "d12",
+              "Complication"
+            ],
+            "colStyles": [
+              "col-2 text-center",
+              "col-10"
+            ],
+            "rows": [
+              [
+                "1",
+                "The item is a fake, planted by an enemy.*"
+              ],
+              [
+                "2",
+                "The item is stolen by the party's enemies.*"
+              ],
+              [
+                "3",
+                "The item is cursed by a god."
+              ],
+              [
+                "4",
+                "The item's original owner will kill to reclaim it; the party's enemies spread news of its sale.*"
+              ],
+              [
+                "5",
+                "The item is at the center of a dark prophecy."
+              ],
+              [
+                "6",
+                "The seller is murdered before the sale.*"
+              ],
+              [
+                "7",
+                "The seller is a devil looking to make a bargain."
+              ],
+              [
+                "8",
+                "The item is the key to freeing an evil entity."
+              ],
+              [
+                "9",
+                "A third party bids on the item, doubling its price.*"
+              ],
+              [
+                "10",
+                "The item is an enslaved, intelligent entity."
+              ],
+              [
+                "11",
+                "The item is tied to a cult."
+              ],
+              [
+                "12",
+                "The party's enemies spread rumors that the item is an artifact of evil.*"
+              ]
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Downtime Activity: Carousing",
+    "source": "XGE",
+    "page": 127,
+    "ruleType": "VO",
+    "edition": "2014",
+    "entries": [
+      "Carousing is a default downtime activity for many characters. Between adventures, who doesn't want to relax with a few drinks and a group of friends at a tavern?",
+      {
+        "type": "entries",
+        "name": "Resources",
+        "entries": [
+          "Carousing covers a workweek of fine food, strong drink, and socializing. A character can attempt to carouse among lower-, middle-, or upper-class folk. A character can carouse with the lower class for 10 gp to cover expenses, or 50 gp for the middle class. Carousing with the upper class requires 250 gp for the workweek and access to the local nobility.",
+          "A character with the noble background can mingle with the upper class, but other characters can do so only if you judge that the character has made sufficient contacts. Alternatively, a character might use a {@item disguise kit} and the {@skill Deception} skill to pass as a noble visiting from a distant city."
+        ]
+      },
+      {
+        "type": "entries",
+        "name": "Resolution",
+        "entries": [
+          "After a workweek of carousing, a character stands to make contacts within the selected social class. The character makes a Charisma ({@skill Persuasion}) check using the Carousing table.",
+          {
+            "type": "table",
+            "caption": "Carousing",
+            "colLabels": [
+              "Check Total",
+              "Result"
+            ],
+            "colStyles": [
+              "col-2 text-center",
+              "col-10"
+            ],
+            "rows": [
+              [
+                "1–5",
+                "Character has made a hostile contact."
+              ],
+              [
+                "6–10",
+                "Character has made no new contacts."
+              ],
+              [
+                "11–15",
+                "Character has made an allied contact."
+              ],
+              [
+                "16–20",
+                "Character has made two allied contacts."
+              ],
+              [
+                "21+",
+                "Character has made three allied contacts."
+              ]
+            ]
+          },
+          "Contacts are NPCs who now share a bond with the character. Each one either owes the character a favor or has some reason to bear a grudge. A hostile contact works against the character, placing obstacles but stopping short of committing a crime or a violent act. Allied contacts are friends who will render aid to the character, but not at the risk of their lives.",
+          "Lower-class contacts include criminals, laborers, mercenaries, the town guard, and any other folk who normally frequent the cheapest taverns in town.",
+          "Middle-class contacts include guild members, spellcasters, town officials, and other folk who frequent well-kept establishments.",
+          "Upper-class contacts are nobles and their personal servants. Carousing with such folk covers formal banquets, state dinners, and the like.",
+          "Once a contact has helped or hindered a character, the character needs to carouse again to get back into the NPC's good graces. A contact provides help once, not help for life. The contact remains friendly, which can influence roleplaying and how the characters interact with them, but doesn't come with a guarantee of help.",
+          "You can assign specific NPCs as contacts. You might decide that the barkeep at the Wretched Gorgon and a guard stationed at the western gate are the character's allied contacts. Assigning specific NPCs gives the players concrete options. It brings the campaign to life and seeds the area with NPCs that the characters care about. On the other hand, it can prove difficult to track and might render a contact useless if that character doesn't come into play.",
+          "Alternatively, you can allow the player to make an NPC into a contact on the spot, after carousing. When the characters are in the area in which they caroused, a player can expend an allied contact and designate an NPC they meet as a contact, assuming the NPC is of the correct social class based on how the character caroused. The player should provide a reasonable explanation for this relationship and work it into the game.",
+          "Using a mix of the two approaches is a good idea, since it gives you the added depth of specific contacts while giving players the freedom to ensure that the contacts they accumulate are useful.",
+          "The same process can apply to hostile contacts. You can give the characters a specific NPC they should avoid, or you might introduce one at an inopportune or dramatic moment.",
+          "At any time, a character can have a maximum number of unspecified allied contacts equal to 1 + the character's Charisma modifier (minimum of 1). Specific, named contacts don't count toward this limit—only ones that can be used at any time to declare an NPC as a contact."
+        ]
+      },
+      {
+        "type": "entries",
+        "name": "Complications",
+        "entries": [
+          "Characters who carouse risk bar brawls, accumulating a cloud of nasty rumors, and building a bad reputation around town. As a rule of thumb, a character has a 10% chance of triggering a complication for each workweek of carousing.",
+          {
+            "type": "table",
+            "caption": "Lower-Class Carousing Complications",
+            "colLabels": [
+              "d8",
+              "Complication"
+            ],
+            "colStyles": [
+              "col-2 text-center",
+              "col-10"
+            ],
+            "rows": [
+              [
+                "1",
+                "A pickpocket lifts {@dice 1d10 × 5} gp from you.*"
+              ],
+              [
+                "2",
+                "A bar brawl leaves you with a scar.*"
+              ],
+              [
+                "3",
+                "You have fuzzy memories of doing something very, very illegal, but can't remember exactly what."
+              ],
+              [
+                "4",
+                "You are banned from a tavern after some obnoxious behavior.*"
+              ],
+              [
+                "5",
+                "After a few drinks, you swore in the town square to pursue a dangerous quest."
+              ],
+              [
+                "6",
+                "Surprise! You're married."
+              ],
+              [
+                "7",
+                "Streaking naked through the streets seemed like a great idea at the time."
+              ],
+              [
+                "8",
+                "Everyone is calling you by some weird, embarrassing nickname, like Puddle Drinker or Bench Slayer, and no one will say why.*"
+              ]
+            ]
+          },
+          {
+            "type": "table",
+            "caption": "Middle-Class Carousing Complications",
+            "colLabels": [
+              "d8",
+              "Complication"
+            ],
+            "colStyles": [
+              "col-2 text-center",
+              "col-10"
+            ],
+            "rows": [
+              [
+                "1",
+                "You accidentally insulted a guild master, and only a public apology will let you do business with the guild again.*"
+              ],
+              [
+                "2",
+                "You swore to complete some quest on behalf of a temple or a guild."
+              ],
+              [
+                "3",
+                "A social gaffe has made you the talk of the town.*"
+              ],
+              [
+                "4",
+                "A particularly obnoxious person has taken an intense romantic interest in you.*"
+              ],
+              [
+                "5",
+                "You have made a foe out of a local spellcaster.*"
+              ],
+              [
+                "6",
+                "You have been recruited to help run a local festival, play, or similar event."
+              ],
+              [
+                "7",
+                "You made a drunken toast that scandalized the locals."
+              ],
+              [
+                "8",
+                "You spent an additional 100 gp trying to impress people."
+              ]
+            ]
+          },
+          {
+            "type": "table",
+            "caption": "Upper-Class Carousing Complications",
+            "colLabels": [
+              "d8",
+              "Complication"
+            ],
+            "colStyles": [
+              "col-2 text-center",
+              "col-10"
+            ],
+            "rows": [
+              [
+                "1",
+                "A pushy noble family wants to marry off one of their scions to you.*"
+              ],
+              [
+                "2",
+                "You tripped and fell during a dance, and people can't stop talking about it."
+              ],
+              [
+                "3",
+                "You have agreed to take on a noble's debts."
+              ],
+              [
+                "4",
+                "You have been challenged to a joust by a knight.*"
+              ],
+              [
+                "5",
+                "You have made a foe out of a local noble.*"
+              ],
+              [
+                "6",
+                "A boring noble insists you visit each day and listen to long, tedious theories of magic."
+              ],
+              [
+                "7",
+                "You have become the target of a variety of embarrassing rumors.*"
+              ],
+              [
+                "8",
+                "You spent an additional 500 gp trying to impress people."
+              ]
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Downtime Activity: Crafting an Item",
+    "source": "XGE",
+    "page": 128,
+    "ruleType": "VO",
+    "edition": "2014",
+    "entries": [
+      "A character who has the time, the money, and the needed tools can use downtime to craft armor, weapons, clothing, or other kinds of nonmagical gear.",
+      {
+        "type": "entries",
+        "name": "Resources and Resolution",
+        "entries": [
+          "In addition to the appropriate tools for the item to be crafted, a character needs raw materials worth half of the item's selling cost. To determine how many workweeks it takes to create an item, divide its gold piece cost by 50. A character can complete multiple items in a workweek if the items' combined cost is 50 gp or lower. Items that cost more than 50 gp can be completed over longer periods of time, as long as the work in progress is stored in a safe location.",
+          "Multiple characters can combine their efforts. Divide the time needed to create an item by the number of characters working on it. Use your judgment when determining how many characters can collaborate on an item. A particularly tiny item, like a ring, might allow only one or two workers, whereas a large, complex item might allow four or more workers.",
+          "A character needs to be proficient with the tools needed to craft an item and have access to the appropriate equipment. Everyone who collaborates needs to have the appropriate tool proficiency. You need to make any judgment calls regarding whether a character has the correct equipment. The following table provides some examples.",
+          {
+            "type": "table",
+            "colLabels": [
+              "Proficiency",
+              "Items"
+            ],
+            "colStyles": [
+              "col-6",
+              "col-6"
+            ],
+            "rows": [
+              [
+                "{@item Herbalism kit}",
+                "Antitoxin, {@item potion of healing}"
+              ],
+              [
+                "{@item Leatherworker's tools}",
+                "Leather armor, boots"
+              ],
+              [
+                "{@item Smith's tools}",
+                "Armor, weapons"
+              ],
+              [
+                "{@item Weaver's tools}",
+                "Cloaks, robes"
+              ]
+            ]
+          },
+          "If all the above requirements are met, the result of the process is an item of the desired sort. A character can sell an item crafted in this way at its listed price."
+        ]
+      },
+      {
+        "type": "entries",
+        "name": "Crafting Magic Items",
+        "entries": [
+          "Creating a magic item requires more than just time, effort, and materials. It is a long-term process that involves one or more adventures to track down rare materials and the lore needed to create the item.",
+          "Potions of healing and spell scrolls are exceptions to the following rules. For more information, see \"Brewing Potions of Healing\" later in this section and the \"Scribing a {@item Spell Scroll (Leveled)|Spell Scroll}\" section, below.",
+          "To start with, a character needs a formula for a magic item in order to create it. The formula is like a recipe. It lists the materials needed and steps required to make the item.",
+          "An item invariably requires an exotic material to complete it. This material can range from the skin of a yeti to a vial of water taken from a whirlpool on the Elemental Plane of Water. Finding that material should take place as part of an adventure.",
+          "The Magic Item Ingredients table suggests the challenge rating of a creature that the characters need to face to acquire the materials for an item. Note that facing a creature does not necessarily mean that the characters must collect items from its corpse. Rather, the creature might guard a location or a resource that the characters need access to.",
+          {
+            "type": "table",
+            "caption": "Magic Item Ingredients",
+            "colLabels": [
+              "Item Rarity",
+              "CR Range"
+            ],
+            "colStyles": [
+              "col-6",
+              "col-6 text-center"
+            ],
+            "rows": [
+              [
+                "Common",
+                "1–3"
+              ],
+              [
+                "Uncommon",
+                "4–8"
+              ],
+              [
+                "Rare",
+                "9–12"
+              ],
+              [
+                "Very rare",
+                "13–18"
+              ],
+              [
+                "Legendary",
+                "19+"
+              ]
+            ]
+          },
+          "If appropriate, pick a monster or a location that is a thematic fit for the item to be crafted. For example, creating {@item Mariner's (enchantment)|mariner's armor} might require the essence of a water weird. Crafting a {@item staff of charming} might require the cooperation of a specific arcanaloth, who will help only if the characters complete a task for it. Making a {@item staff of power} might hinge on acquiring a piece of an ancient stone that was once touched by the god of magic—a stone now guarded by a suspicious androsphinx.",
+          "In addition to facing a specific creature, creating an item comes with a gold piece cost covering other materials, tools, and so on, based on the item's rarity. Those values, as well as the time a character needs to work in order to complete the item, are shown on the Magic Item Crafting Time and Cost table. Halve the listed price and creation time for any consumable items.",
+          {
+            "type": "table",
+            "caption": "Magic Item Crafting Time and Cost",
+            "colLabels": [
+              "Item Rarity",
+              "Workweeks*",
+              "Cost*"
+            ],
+            "colStyles": [
+              "col-4",
+              "col-4 text-center",
+              "col-4 text-right"
+            ],
+            "rows": [
+              [
+                "Common",
+                "1",
+                "50 gp"
+              ],
+              [
+                "Uncommon",
+                "2",
+                "200 gp"
+              ],
+              [
+                "Rare",
+                "10",
+                "2,000 gp"
+              ],
+              [
+                "Very rare",
+                "25",
+                "20,000 gp"
+              ],
+              [
+                "Legendary",
+                "50",
+                "100,000 gp"
+              ]
+            ]
+          },
+          "To complete a magic item, a character also needs whatever tool proficiency is appropriate, as for crafting a nonmagical object, or proficiency in the {@skill Arcana} skill.",
+          "If all the above requirements are met, the result of the process is a magic item of the desired sort."
+        ]
+      },
+      {
+        "type": "entries",
+        "name": "Complications",
+        "entries": [
+          "Most of the complications involved in creating something, especially a magic item, are linked to the difficulty in finding rare ingredients or components needed to complete the work. The complications a character might face as byproducts of the creation process are most interesting when the characters are working on a magic item: there's a 10% chance for every five workweeks spent on crafting an item that a complication occurs. The Crafting Complications table provides examples of what might happen.",
+          {
+            "type": "table",
+            "caption": "Crafting Complications",
+            "colLabels": [
+              "d6",
+              "Complication"
+            ],
+            "colStyles": [
+              "col-2 text-center",
+              "col-10"
+            ],
+            "rows": [
+              [
+                "1",
+                "Rumors swirl that what you're working on is unstable and a threat to the community.*"
+              ],
+              [
+                "2",
+                "Your tools are stolen, forcing you to buy new ones.*"
+              ],
+              [
+                "3",
+                "A local wizard shows keen interest in your work and insists on observing you."
+              ],
+              [
+                "4",
+                "A powerful noble offers a hefty price for your work and is not interested in hearing no for an answer.*"
+              ],
+              [
+                "5",
+                "A dwarf clan accuses you of stealing its secret lore to fuel your work.*"
+              ],
+              [
+                "6",
+                "A competitor spreads rumors that your work is shoddy and prone to failure.*"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "type": "entries",
+        "name": "Brewing Potions of Healing",
+        "entries": [
+          "Potions of healing fall into a special category for item crafting, separate from other magic items. A character who has proficiency with the {@item herbalism kit} can create these potions. The times and costs for doing so are summarized on the {@item Potion of Healing} Creation table.",
+          {
+            "type": "table",
+            "caption": "Potion of Healing Creation",
+            "colLabels": [
+              "Type",
+              "Time",
+              "Cost"
+            ],
+            "colStyles": [
+              "col-4",
+              "col-4",
+              "col-4 text-right"
+            ],
+            "rows": [
+              [
+                "Healing",
+                "1 day",
+                "25 gp"
+              ],
+              [
+                "Greater healing",
+                "1 workweek",
+                "100 gp"
+              ],
+              [
+                "Superior healing",
+                "3 workweeks",
+                "1,000 gp"
+              ],
+              [
+                "Supreme healing",
+                "4 workweeks",
+                "10,000 gp"
+              ]
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Downtime Activity: Crime",
+    "source": "XGE",
+    "page": 130,
+    "ruleType": "VO",
+    "edition": "2014",
+    "entries": [
+      "Sometimes it pays to be bad. This activity gives a character the chance to make some extra cash, at the risk of arrest.",
+      {
+        "type": "entries",
+        "name": "Resources",
+        "entries": [
+          "A character must spend one week and at least 25 gp gathering information on potential targets before committing the intended crime."
+        ]
+      },
+      {
+        "type": "entries",
+        "name": "Resolution",
+        "entries": [
+          "The character must make a series of checks, with the DC for all the checks chosen by the character according to the amount of profit sought from the crime.",
+          "The chosen DC can be 10, 15, 20, or 25. Successful completion of the crime yields a number of gold pieces, as shown on the Loot Value table.",
+          "To attempt a crime, the character makes three checks: Dexterity ({@skill Stealth}), Dexterity using {@item thieves' tools}, and the player's choice of Intelligence ({@skill Investigation}), Wisdom ({@skill Perception}), or Charisma ({@skill Deception}).",
+          "If none of the checks are successful, the character is caught and jailed. The character must pay a fine equal to the profit the crime would have earned and must spend one week in jail for each 25 gp of the fine.",
+          "If only one check is successful, the heist fails but the character escapes.",
+          "If two checks are successful, the heist is a partial success, netting the character half the payout.",
+          "If all three checks are successful, the character earns the full value of the loot.",
+          {
+            "type": "table",
+            "caption": "Loot Value",
+            "colLabels": [
+              "DC",
+              "Value"
+            ],
+            "colStyles": [
+              "col-2 text-center",
+              "col-10"
+            ],
+            "rows": [
+              [
+                "10",
+                "50 gp, robbery of a struggling merchant"
+              ],
+              [
+                "15",
+                "100 gp, robbery of a prosperous merchant"
+              ],
+              [
+                "20",
+                "200 gp, robbery of a noble"
+              ],
+              [
+                "25",
+                "1,000 gp, robbery of one of the richest figures in town"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "type": "entries",
+        "name": "Complications",
+        "entries": [
+          "A life of crime is filled with complications. Roll on the Crime Complications table (or create a complication of your own) if the character succeeds on only one check. If the character's rival is involved in crime or law enforcement, a complication ensues if the character succeeds on only two checks.",
+          {
+            "type": "table",
+            "caption": "Crime Complications",
+            "colLabels": [
+              "d8",
+              "Complication"
+            ],
+            "colStyles": [
+              "col-2 text-center",
+              "col-10"
+            ],
+            "rows": [
+              [
+                "1",
+                "A bounty equal to your earnings is offered for information about your crime.*"
+              ],
+              [
+                "2",
+                "An unknown person contacts you, threatening to reveal your crime if you don't render a service.*"
+              ],
+              [
+                "3",
+                "Your victim is financially ruined by your crime."
+              ],
+              [
+                "4",
+                "Someone who knows of your crime has been arrested on an unrelated matter.*"
+              ],
+              [
+                "5",
+                "Your loot is a single, easily identified item that you can't fence in this region."
+              ],
+              [
+                "6",
+                "You robbed someone who was under a local crime lord's protection, and who now wants revenge."
+              ],
+              [
+                "7",
+                "Your victim calls in a favor from a guard, doubling the efforts to solve the case."
+              ],
+              [
+                "8",
+                "Your victim asks one of your adventuring companions to solve the crime."
+              ]
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Downtime Activity: Gambling",
+    "source": "XGE",
+    "page": 130,
+    "ruleType": "VO",
+    "edition": "2014",
+    "entries": [
+      "Games of chance are a way to make a fortune—and perhaps a better way to lose one.",
+      {
+        "type": "entries",
+        "name": "Resources",
+        "entries": [
+          "This activity requires one workweek of effort plus a stake of at least 10 gp, to a maximum of 1,000 gp or more, as you see fit."
+        ]
+      },
+      {
+        "type": "entries",
+        "name": "Resolution",
+        "entries": [
+          "The character must make a series of checks, with a DC determined at random based on the quality of the competition that the character runs into. Part of the risk of gambling is that one never knows who might end up sitting across the table.",
+          "The character makes three checks: Wisdom ({@skill Insight}), Charisma ({@skill Deception}), and Charisma ({@skill Intimidation}). If the character has proficiency with an appropriate {@item gaming set}, that tool proficiency can replace the relevant skill in any of the checks. The DC for each of the checks is {@dice 5 + 2d10}; generate a separate DC for each one. Consult the Gambling Results table to see how the character did.",
+          {
+            "type": "table",
+            "caption": "Gambling Results",
+            "colLabels": [
+              "Result",
+              "Value"
+            ],
+            "colStyles": [
+              "col-5",
+              "col-7"
+            ],
+            "rows": [
+              [
+                "0 successes",
+                "Lose all the money you bet, and accrue a debt equal to that amount."
+              ],
+              [
+                "1 success",
+                "Lose half the money you bet."
+              ],
+              [
+                "2 successes",
+                "Gain the amount you bet plus half again more."
+              ],
+              [
+                "3 successes",
+                "Gain double the amount you bet."
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "type": "entries",
+        "name": "Complications",
+        "entries": [
+          "Gambling tends to attract unsavory individuals. The potential complications involved come from run-ins with the law and associations with various criminals tied to the activity. Every workweek spent gambling brings a 10% chance of a complication, examples of which are on the Gambling Complications table.",
+          {
+            "type": "table",
+            "caption": "Gambling Complications",
+            "colLabels": [
+              "d6",
+              "Complication"
+            ],
+            "colStyles": [
+              "col-2 text-center",
+              "col-10"
+            ],
+            "rows": [
+              [
+                "1",
+                "You are accused of cheating. You decide whether you actually did cheat or were framed.*"
+              ],
+              [
+                "2",
+                "The town guards raid the gambling hall and throw you in jail.*"
+              ],
+              [
+                "3",
+                "A noble in town loses badly to you and loudly vows to get revenge.*"
+              ],
+              [
+                "4",
+                "You won a sum from a low-ranking member of a thieves' guild, and the guild wants its money back."
+              ],
+              [
+                "5",
+                "A local crime boss insists you start frequenting the boss's gambling parlor and no others."
+              ],
+              [
+                "6",
+                "A high-stakes gambler comes to town and insists that you take part in a game."
+              ]
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Downtime Activity: Performing Sacred Rites",
+    "source": "DMG",
+    "page": 129,
+    "ruleType": "O",
+    "edition": "2014",
+    "entries": [
+      "A pious character can spend time between adventures performing sacred rites in a temple affiliated with a god he or she reveres. Between rites, the character spends time in meditation and prayer.",
+      "A character who is a priest in the temple can lead these rites, which might include weddings, funerals, and ordinations. A layperson can offer sacrifices in a temple or assist a priest with a rite.",
+      "A character who spends at least 10 days performing sacred rites gains Inspiration (described in chapter 4 of the Player's Handbook) at the start of each day for the next {@dice 2d6} days."
+    ]
+  },
+  {
+    "name": "Downtime Activity: Pit Fighting",
+    "source": "XGE",
+    "page": 131,
+    "ruleType": "VO",
+    "edition": "2014",
+    "entries": [
+      "Pit fighting includes boxing, wrestling, and other nonlethal forms of combat in an organized setting with predetermined matches. If you want to introduce competitive fighting in a battle-to-the-death situation, the standard combat rules apply to that sort of activity.",
+      {
+        "type": "entries",
+        "name": "Resources",
+        "entries": [
+          "Engaging in this activity requires one workweek of effort from a character."
+        ]
+      },
+      {
+        "type": "entries",
+        "name": "Resolution",
+        "entries": [
+          "The character must make a series of checks, with a DC determined at random based on the quality of the opposition that the character runs into. A big part of the challenge in pit fighting lies in the unknown nature of a character's opponents.",
+          "The character makes three checks: Strength ({@skill Athletics}), Dexterity ({@skill Acrobatics}), and a special Constitution check that has a bonus equal to a roll of the character's largest Hit Die (this roll doesn't spend that die). If desired, the character can replace one of these skill checks with an attack roll using one of the character's weapons. The DC for each of the checks is {@dice 5 + 2d10}; generate a separate DC for each one. Consult the Pit Fighting Results table to see how the character did.",
+          {
+            "type": "table",
+            "caption": "Pit Fighting Results",
+            "colLabels": [
+              "Result",
+              "Value"
+            ],
+            "colStyles": [
+              "col-5",
+              "col-7"
+            ],
+            "rows": [
+              [
+                "0 successes",
+                "Lose your bouts, earning nothing."
+              ],
+              [
+                "1 success",
+                "Win 50 gp."
+              ],
+              [
+                "2 successes",
+                "Win 100 gp."
+              ],
+              [
+                "3 successes",
+                "Win 200 gp."
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "type": "entries",
+        "name": "Complications",
+        "entries": [
+          "Characters involved in pit fighting must deal with their opponents, the people who bet on matches, and the matches' promoters. Every workweek spent pit fighting brings a 10% chance of a complication, examples of which are on the Pit Fighting Complications table.",
+          {
+            "type": "table",
+            "caption": "Pit Fighting Complications",
+            "colLabels": [
+              "d6",
+              "Complication"
+            ],
+            "colStyles": [
+              "col-2 text-center",
+              "col-10"
+            ],
+            "rows": [
+              [
+                "1",
+                "An opponent swears to take revenge on you.*"
+              ],
+              [
+                "2",
+                "A crime boss approaches you and offers to pay you to intentionally lose a few matches.*"
+              ],
+              [
+                "3",
+                "You defeat a popular local champion, drawing the crowd's ire."
+              ],
+              [
+                "4",
+                "You defeat a noble's servant, drawing the wrath of the noble's house.*"
+              ],
+              [
+                "5",
+                "You are accused of cheating. Whether the allegation is true or not, your reputation is tarnished.*"
+              ],
+              [
+                "6",
+                "You accidentally deliver a near-fatal wound to a foe."
+              ]
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Downtime Activity: Relaxation",
+    "source": "XGE",
+    "page": 131,
+    "ruleType": "VO",
+    "edition": "2014",
+    "entries": [
+      "Sometimes the best thing to do between adventures is relax. Whether a character wants a hard-earned vacation or needs to recover from injuries, relaxation is the ideal option for adventurers who need a break. This option is also ideal for players who don't want to make use of the downtime system.",
+      {
+        "type": "entries",
+        "name": "Resources",
+        "entries": [
+          "Relaxation requires one week. A character needs to maintain at least a modest lifestyle while relaxing to gain the benefit of the activity."
+        ]
+      },
+      {
+        "type": "entries",
+        "name": "Resolution",
+        "entries": [
+          "Characters who maintain at least a modest lifestyle while relaxing gain several benefits. While relaxing, a character gains advantage on saving throws to recover from long-acting diseases and poisons. In addition, at the end of the week, a character can end one effect that keeps the character from regaining hit points, or can restore one ability score that has been reduced to less than its normal value. This benefit cannot be used if the harmful effect was caused by a spell or some other magical effect with an ongoing duration."
+        ]
+      },
+      {
+        "type": "entries",
+        "name": "Complications",
+        "entries": [
+          "Relaxation rarely comes with complications. If you want to make life complicated for the characters, introduce an action or an event connected to a rival."
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Downtime Activity: Religious Service",
+    "source": "XGE",
+    "page": 131,
+    "ruleType": "VO",
+    "edition": "2014",
+    "entries": [
+      "Characters with a religious bent might want to spend downtime in service to a temple, either by attending rites or by proselytizing in the community. Someone who undertakes this activity has a chance of winning the favor of the temple's leaders.",
+      {
+        "type": "entries",
+        "name": "Resources",
+        "entries": [
+          "Performing religious service requires access to, and often attendance at, a temple whose beliefs and ethos align with the character's. If such a place is available, the activity takes one workweek of time but involves no gold piece expenditure."
+        ]
+      },
+      {
+        "type": "entries",
+        "name": "Resolution",
+        "entries": [
+          "At the end of the required time, the character chooses to make either an Intelligence ({@skill Religion}) check or a Charisma ({@skill Persuasion}) check. The total of the check determines the benefits of service, as shown on the Religious Service table.",
+          {
+            "type": "table",
+            "caption": "Religious Service",
+            "colLabels": [
+              "Check Total",
+              "Result"
+            ],
+            "colStyles": [
+              "col-2 text-center",
+              "col-10"
+            ],
+            "rows": [
+              [
+                "1–10",
+                "No effect. Your efforts fail to make a lasting impression."
+              ],
+              [
+                "11–20",
+                "You earn one favor."
+              ],
+              [
+                "21+",
+                "You earn two favors."
+              ]
+            ]
+          },
+          "A favor, in broad terms, is a promise of future assistance from a representative of the temple. It can be expended to ask the temple for help in dealing with a specific problem, for general political or social support, or to reduce the cost of cleric spellcasting by 50 percent. A favor could also take the form of a deity's intervention, such as an omen, a vision, or a minor miracle provided at a key moment. This latter sort of favor is expended by the DM, who also determines its nature.",
+          "Favors earned need not be expended immediately, but only a certain number can be stored up. A character can have a maximum number of unused favors equal to 1 + the character's Charisma modifier (minimum of one unused favor)."
+        ]
+      },
+      {
+        "type": "entries",
+        "name": "Complications",
+        "entries": [
+          "Temples can be labyrinths of political and social scheming. Even the best-intentioned sect can fall prone to rivalries. A character who serves a temple risks becoming embroiled in such struggles. Every workweek spent in religious service brings a 10% chance of a complication, examples of which are on the Religious Service Complications table.",
+          {
+            "type": "table",
+            "caption": "Religious Service Complications",
+            "colLabels": [
+              "d6",
+              "Complication"
+            ],
+            "colStyles": [
+              "col-2 text-center",
+              "col-10"
+            ],
+            "rows": [
+              [
+                "1",
+                "You have offended a priest through your words or actions.*"
+              ],
+              [
+                "2",
+                "Blasphemy is still blasphemy, even if you did it by accident."
+              ],
+              [
+                "3",
+                "A secret sect in the temple offers you membership."
+              ],
+              [
+                "4",
+                "Another temple tries to recruit you as a spy.*"
+              ],
+              [
+                "5",
+                "The temple elders implore you to take up a holy quest."
+              ],
+              [
+                "6",
+                "You accidentally discover that an important person in the temple is a fiend worshiper."
+              ]
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Downtime Activity: Research",
+    "source": "XGE",
+    "page": 132,
+    "ruleType": "VO",
+    "edition": "2014",
+    "entries": [
+      "Forewarned is forearmed. The research downtime activity allows a character to delve into lore concerning a monster, a location, a magic item, or some other particular topic.",
+      {
+        "type": "entries",
+        "name": "Resources",
+        "entries": [
+          "Typically, a character needs access to a library or a sage to conduct research. Assuming such access is available, conducting research requires one workweek of effort and at least 50 gp spent on materials, bribes, gifts, and other expenses."
+        ]
+      },
+      {
+        "type": "entries",
+        "name": "Resolution",
+        "entries": [
+          "The character declares the focus of the research—a specific person, place, or thing. After one workweek, the character makes an Intelligence check with a +1 bonus per 50 gp spent beyond the initial 50 gp, to a maximum of +6. In addition, a character who has access to a particularly well-stocked library or knowledgeable sages gains advantage on this check. Determine how much lore a character learns using the Research Outcomes table.",
+          {
+            "type": "table",
+            "caption": "Research Outcomes",
+            "colLabels": [
+              "Check Total",
+              "Outcome"
+            ],
+            "colStyles": [
+              "col-2 text-center",
+              "col-10"
+            ],
+            "rows": [
+              [
+                "1–5",
+                "No effect."
+              ],
+              [
+                "6–10",
+                "You learn one piece of lore."
+              ],
+              [
+                "11–20",
+                "You learn two pieces of lore."
+              ],
+              [
+                "21+",
+                "You learn three pieces of lore."
+              ]
+            ]
+          },
+          "Each piece of lore is the equivalent of one true statement about a person, place, or thing. Examples include knowledge of a creature's resistances, the password needed to enter a sealed dungeon level, the spells commonly prepared by an order of wizards, and so on.",
+          "As DM, you are the final arbiter concerning exactly what a character learns. For a monster or an NPC, you can reveal elements of statistics or personality. For a location, you can reveal secrets about it, such as a hidden entrance, the answer to a riddle, or the nature of a creature that guards the place."
+        ]
+      },
+      {
+        "type": "entries",
+        "name": "Complications",
+        "entries": [
+          "The greatest risk in research is uncovering false information. Not all lore is accurate or truthful, and a rival with a scholarly bent might try to lead the character astray, especially if the object of the research is known to the rival. The rival might plant false information, bribe sages to give bad advice, or steal key tomes needed to find the truth.",
+          "In addition, a character might run into other complications during research. Every workweek spent in research brings a 10% chance of a complication, examples of which are on the Research Complications table.",
+          {
+            "type": "table",
+            "caption": "Research Complications",
+            "colLabels": [
+              "d6",
+              "Complication"
+            ],
+            "colStyles": [
+              "col-2 text-center",
+              "col-10"
+            ],
+            "rows": [
+              [
+                "1",
+                "You accidentally damage a rare book."
+              ],
+              [
+                "2",
+                "You offend a sage, who demands an extravagant gift.*"
+              ],
+              [
+                "3",
+                "If you had known that book was cursed, you never would have opened it."
+              ],
+              [
+                "4",
+                "A sage becomes obsessed with convincing you of a number of strange theories about reality.*"
+              ],
+              [
+                "5",
+                "Your actions cause you to be banned from a library until you make reparations.*"
+              ],
+              [
+                "6",
+                "You uncovered useful lore, but only by promising to complete a dangerous task in return."
+              ]
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Downtime Activity: Scribing a Spell Scroll",
+    "source": "XGE",
+    "page": 133,
+    "ruleType": "VO",
+    "edition": "2014",
+    "entries": [
+      "With time and patience, a spellcaster can transfer a spell to a scroll, creating a {@item Spell Scroll (Leveled)|spell scroll}.",
+      {
+        "type": "entries",
+        "name": "Resources",
+        "entries": [
+          "Scribing a {@item Spell Scroll (Leveled)|spell scroll} takes an amount of time and money related to the level of the spell the character wants to scribe, as shown in the {@item Spell Scroll (Leveled)|Spell Scroll} Costs table. In addition, the character must have proficiency in the {@skill Arcana} skill and must provide any material components required for the casting of the spell. Moreover, the character must have the spell prepared, or it must be among the character's known spells, in order to scribe a scroll of that spell.",
+          "If the scribed spell is a cantrip, the version on the scroll works as if the caster were 1st level.",
+          {
+            "type": "table",
+            "caption": "Spell Scroll Costs",
+            "colLabels": [
+              "Spell Level",
+              "Time",
+              "Cost"
+            ],
+            "colStyles": [
+              "col-4 text-center",
+              "col-4",
+              "col-4 text-right"
+            ],
+            "rows": [
+              [
+                "Cantrip",
+                "1 day",
+                "15 gp"
+              ],
+              [
+                "1st",
+                "1 day",
+                "25 gp"
+              ],
+              [
+                "2nd",
+                "3 days",
+                "250 gp"
+              ],
+              [
+                "3rd",
+                "1 workweek",
+                "500 gp"
+              ],
+              [
+                "4th",
+                "2 workweeks",
+                "2,500 gp"
+              ],
+              [
+                "5th",
+                "4 workweeks",
+                "5,000 gp"
+              ],
+              [
+                "6th",
+                "8 workweeks",
+                "15,000 gp"
+              ],
+              [
+                "7th",
+                "16 workweeks",
+                "25,000 gp"
+              ],
+              [
+                "8th",
+                "32 workweeks",
+                "50,000 gp"
+              ],
+              [
+                "9th",
+                "48 workweeks",
+                "250,000 gp"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "type": "entries",
+        "name": "Complications",
+        "entries": [
+          "Crafting a {@item Spell Scroll (Leveled)|spell scroll} is a solitary task, unlikely to attract much attention. The complications that arise are more likely to involve the preparation needed for the activity. Every workweek spent scribing brings a 10% chance of a complication, examples of which are on the Scribe a Scroll Complications table.",
+          {
+            "type": "table",
+            "caption": "Scribe a Scroll Complications",
+            "colLabels": [
+              "d6",
+              "Complication"
+            ],
+            "colStyles": [
+              "col-2 text-center",
+              "col-10"
+            ],
+            "rows": [
+              [
+                "1",
+                "You bought up the last of the rare ink used to craft scrolls, angering a wizard in town."
+              ],
+              [
+                "2",
+                "The priest of a temple of good accuses you of trafficking in dark magic.*"
+              ],
+              [
+                "3",
+                "A wizard eager to collect one of your spells in a book presses you to sell the scroll."
+              ],
+              [
+                "4",
+                "Due to a strange error in creating the scroll, it is instead a random spell of the same level."
+              ],
+              [
+                "5",
+                "The rare parchment you bought for your scroll has a barely visible map on it."
+              ],
+              [
+                "6",
+                "A thief attempts to break into your workroom.*"
+              ]
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Downtime Activity: Selling a Magic Item",
+    "source": "XGE",
+    "page": 133,
+    "ruleType": "VO",
+    "edition": "2014",
+    "entries": [
+      "Selling a magic item is by no means an easy task. Con artists and thieves are always looking out for an easy score, and there's no guarantee that a character will receive a good offer even if a legitimate buyer is found.",
+      {
+        "type": "entries",
+        "name": "Resources",
+        "entries": [
+          "A character can find a buyer for one magic item by spending one workweek and 25 gp, which is used to spread word of the desired sale. A character must pick one item at a time to sell."
+        ]
+      },
+      {
+        "type": "entries",
+        "name": "Resolution",
+        "entries": [
+          "A character who wants to sell an item must make a Charisma ({@skill Persuasion}) check to determine what kind of offer comes in. The character can always opt not to sell, instead forfeiting the workweek of effort and trying again later. Use the Magic Item Base Prices and Magic Item Offer tables to determine the sale price.",
+          {
+            "type": "table",
+            "caption": "Magic Item Base Prices",
+            "colLabels": [
+              "Rarity",
+              "Base Price*"
+            ],
+            "colStyles": [
+              "col-2 text-center",
+              "col-10"
+            ],
+            "rows": [
+              [
+                "Common",
+                "100 gp"
+              ],
+              [
+                "Uncommon",
+                "400 gp"
+              ],
+              [
+                "Rare",
+                "4,000 gp"
+              ],
+              [
+                "Very rare",
+                "40,000 gp"
+              ],
+              [
+                "Legendary",
+                "200,000 gp"
+              ]
+            ]
+          },
+          {
+            "type": "table",
+            "caption": "Magic Item Offer",
+            "colLabels": [
+              "Check Total",
+              "Offer"
+            ],
+            "colStyles": [
+              "col-2 text-center",
+              "col-10"
+            ],
+            "rows": [
+              [
+                "1–10",
+                "50% of base price"
+              ],
+              [
+                "11–20",
+                "100% of base price"
+              ],
+              [
+                "21+",
+                "150% of base price"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "type": "entries",
+        "name": "Complications",
+        "entries": [
+          "The main risk in selling a magic item lies in attracting thieves and anyone else who wants the item but doesn't want to pay for it. Other folk might try to undermine a deal in order to bolster their own business or seek to discredit the character as a legitimate seller. Every workweek spent trying to sell an item brings a 10% chance of a complication, examples of which are on the Magic Item Sale Complications table.",
+          {
+            "type": "table",
+            "caption": "Magic Item Sale Complications",
+            "colLabels": [
+              "d6",
+              "Complication"
+            ],
+            "colStyles": [
+              "col-2 text-center",
+              "col-10"
+            ],
+            "rows": [
+              [
+                "1",
+                "Your enemy secretly arranges to buy the item to use it against you.*"
+              ],
+              [
+                "2",
+                "A thieves' guild, alerted to the sale, attempts to steal your item.*"
+              ],
+              [
+                "3",
+                "A foe circulates rumors that your item is a fake.*"
+              ],
+              [
+                "4",
+                "A sorcerer claims your item as a birthright and demands you hand it over."
+              ],
+              [
+                "5",
+                "Your item's previous owner, or surviving allies of the owner, vow to retake the item by force."
+              ],
+              [
+                "6",
+                "The buyer is murdered before the sale is finalized.*"
+              ]
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Downtime Activity: Training",
+    "source": "XGE",
+    "page": 134,
+    "ruleType": "VO",
+    "edition": "2014",
+    "entries": [
+      "Given enough free time and the services of an instructor, a character can learn a language or pick up proficiency with a tool.",
+      {
+        "type": "entries",
+        "name": "Resources",
+        "entries": [
+          "Receiving training in a language or tool typically takes at least ten workweeks, but this time is reduced by a number of workweeks equal to the character's Intelligence modifier (an Intelligence penalty doesn't increase the time needed). Training costs 25 gp per workweek."
+        ]
+      },
+      {
+        "type": "entries",
+        "name": "Complications",
+        "entries": [
+          "Complications that arise while training typically involve the teacher. Every ten workweeks spent in training brings a 10% chance of a complication, examples of which are on the Training Complications table.",
+          {
+            "type": "table",
+            "caption": "Training Complications",
+            "colLabels": [
+              "d6",
+              "Complication"
+            ],
+            "colStyles": [
+              "col-2 text-center",
+              "col-10"
+            ],
+            "rows": [
+              [
+                "1",
+                "Your instructor disappears, forcing you to spend one workweek finding a new one.*"
+              ],
+              [
+                "2",
+                "Your teacher instructs you in rare, archaic methods, which draw comments from others."
+              ],
+              [
+                "3",
+                "Your teacher is a spy sent to learn your plans.*"
+              ],
+              [
+                "4",
+                "Your teacher is a wanted criminal."
+              ],
+              [
+                "5",
+                "Your teacher is a cruel taskmaster."
+              ],
+              [
+                "6",
+                "Your teacher asks for help dealing with a threat."
+              ]
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Downtime Activity: Work",
+    "source": "XGE",
+    "page": 134,
+    "ruleType": "VO",
+    "edition": "2014",
+    "entries": [
+      "When all else fails, an adventurer can turn to an honest trade to earn a living. This activity represents a character's attempt to find temporary work, the quality and wages of which are difficult to predict.",
+      {
+        "type": "entries",
+        "name": "Resources",
+        "entries": [
+          "Performing a job requires one workweek of effort."
+        ]
+      },
+      {
+        "type": "entries",
+        "name": "Resolution",
+        "entries": [
+          "To determine how much money a character earns, the character makes an ability check: Strength ({@skill Athletics}), Dexterity ({@skill Acrobatics}), Intelligence using a set of tools, Charisma ({@skill Performance}), or Charisma using a {@item musical instrument}. Consult the Wages table to see how much money is generated according to the total of the check.",
+          {
+            "type": "table",
+            "caption": "Wages",
+            "colLabels": [
+              "Check Total",
+              "Earnings"
+            ],
+            "colStyles": [
+              "col-2 text-center",
+              "col-10"
+            ],
+            "rows": [
+              [
+                "9 or lower",
+                "Poor lifestyle for the week"
+              ],
+              [
+                "10–14",
+                "Modest lifestyle for the week"
+              ],
+              [
+                "15–20",
+                "Comfortable lifestyle for the week"
+              ],
+              [
+                "21+",
+                "Comfortable lifestyle for the week + 25 gp"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "type": "entries",
+        "name": "Complications",
+        "entries": [
+          "Ordinary work is rarely filled with significant complications. Still, the Work Complications table can add some difficulties to a worker's life. Each workweek of activity brings a 10% chance that a character encounters a complication.",
+          {
+            "type": "table",
+            "caption": "Work Complications",
+            "colLabels": [
+              "d6",
+              "Complication"
+            ],
+            "colStyles": [
+              "col-2 text-center",
+              "col-10"
+            ],
+            "rows": [
+              [
+                "1",
+                "A difficult customer or a fight with a coworker reduces the wages you earn by one category.*"
+              ],
+              [
+                "2",
+                "Your employer's financial difficulties result in your not being paid.*"
+              ],
+              [
+                "3",
+                "A coworker with ties to an important family in town takes a dislike to you.*"
+              ],
+              [
+                "4",
+                "Your employer is involved with a dark cult or a criminal enterprise."
+              ],
+              [
+                "5",
+                "A crime ring targets your business for extortion.*"
+              ],
+              [
+                "6",
+                "You gain a reputation for laziness (unjustified or not, as you choose), giving you disadvantage on checks made for this downtime activity for the next six workweeks you devote to it.*"
+              ]
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Downtime Revisited",
+    "source": "XGE",
+    "page": 123,
+    "ruleType": "VO",
+    "edition": "2014",
+    "entries": [
+      "It's possible for the characters to start a campaign at 1st level, dive into an epic story, and reach 10th level and beyond in a short amount of game time. Although that pace works fine for many campaigns, some DMs prefer a campaign story with pauses built into it—times when adventurers are not going on adventures. The downtime rules given in this section can be used as alternatives to the approach in the Downtime Activities and the Downtime Activities, or you can use the material here to inspire the creation of your own options.",
+      "By engaging the characters in downtime activities that take weeks or even months to complete, you can give your campaign a longer time line—one in which events in the world play out over years. Wars begin and end, tyrants come and go, and royal lines rise and fall over the course of the story that you and the characters tell.",
+      "Downtime rules also provide ways for characters to spend—or be relieved of—the monetary treasure they amass on their adventures.",
+      "The system presented here consists of two elements. First, it introduces the concept of rivals. Second, it details a number of downtime activities that characters can undertake.",
+      {
+        "type": "entries",
+        "name": "Rivals",
+        "entries": [
+          "Rivals are NPCs who oppose the characters and make their presence felt whenever the characters are engaging in downtime. A rival might be a villain you have featured in past adventures or plan to use in the future. Rivals can also include good or neutral folk who are at odds with the characters, whether because they have opposing goals or they simply dislike one another. The cultist of Orcus whose plans the characters have foiled, the ambitious merchant prince who wants to rule the city with an iron fist, and the nosy high priest of Helm who is convinced the characters are up to no good are all examples of rivals.",
+          "A rival's agenda changes over time. Though the characters engage in downtime only between adventures, their rivals rarely rest, continuing to spin plots and work against the characters even when the characters are off doing something else.",
+          {
+            "type": "entries",
+            "name": "Creating a Rival",
+            "entries": [
+              "In essence, a rival is a somewhat specialized NPC. You can use chapter 4 of the Dungeon Master's Guide to build a new NPC for this purpose, or pick one from your current cast of supporting characters and embellish that NPC as described below.",
+              "It's possible for the characters to have two or three rivals at a time, each with a separate agenda. At least one should be a villain, but the others might be neutral or good; conflicts with those rivals might be social or political, rather than manifesting as direct attacks.",
+              "The best rivals have a connection with their adversaries on a personal level. Find links in the characters' backstories or the events of recent adventures that explain what sparked the rival's actions. The best trouble to put the characters in is trouble they created for themselves.",
+              {
+                "type": "table",
+                "caption": "Rival",
+                "colLabels": [
+                  "d20",
+                  "Rival"
+                ],
+                "colStyles": [
+                  "col-2 text-center",
+                  "col-10"
+                ],
+                "rows": [
+                  [
+                    "1",
+                    "Tax collector who is convinced the characters are dodging fees"
+                  ],
+                  [
+                    "2",
+                    "Politician who is concerned that the characters are causing more trouble than they solve"
+                  ],
+                  [
+                    "3",
+                    "High priest who worries the characters are diminishing the temple's prestige"
+                  ],
+                  [
+                    "4",
+                    "Wizard who blames the characters for some recent troubles"
+                  ],
+                  [
+                    "5",
+                    "Rival adventuring party"
+                  ],
+                  [
+                    "6",
+                    "Bard who loves a scandal enough to spark one"
+                  ],
+                  [
+                    "7",
+                    "Childhood rival or member of a rival clan"
+                  ],
+                  [
+                    "8",
+                    "Scorned sibling or parent"
+                  ],
+                  [
+                    "9",
+                    "Merchant who blames the characters for any business woes"
+                  ],
+                  [
+                    "10",
+                    "Newcomer out to make a mark on the world"
+                  ],
+                  [
+                    "11",
+                    "Sibling or ally of defeated enemy"
+                  ],
+                  [
+                    "12",
+                    "Official seeking to restore a tarnished reputation"
+                  ],
+                  [
+                    "13",
+                    "Deadly foe disguised as a social rival"
+                  ],
+                  [
+                    "14",
+                    "Fiend seeking to tempt the characters to evil"
+                  ],
+                  [
+                    "15",
+                    "Spurned romantic interest"
+                  ],
+                  [
+                    "16",
+                    "Political opportunist seeking a scapegoat"
+                  ],
+                  [
+                    "17",
+                    "Traitorous noble looking to foment a revolution"
+                  ],
+                  [
+                    "18",
+                    "Would-be tyrant who brooks no opposition"
+                  ],
+                  [
+                    "19",
+                    "Exiled noble looking for revenge"
+                  ],
+                  [
+                    "20",
+                    "Corrupt official worried that recent misdeeds will be revealed"
+                  ]
+                ]
+              },
+              "To add the right amount of detail to a rival you want to create, give some thought to what that NPC is trying to accomplish and what resources and methods the rival can bring to bear against the characters.",
+              {
+                "type": "entries",
+                "name": "Goals",
+                "entries": [
+                  "An effective rival has a clear reason for interfering with the characters' lives. Think about what the rival wants, how and why the characters stand in the way, and how the conflict could be resolved. Ideally, a rival's goal directly involves the characters or something they care about."
+                ]
+              },
+              {
+                "type": "entries",
+                "name": "Assets",
+                "entries": [
+                  "Think about the resources the rival can marshal. Does the character have enough money to pay bribes or to hire a small gang of mercenaries? Does the rival hold sway over any guilds, temples, or other groups? Make a list of the rival's assets, and consider how they can be used."
+                ]
+              },
+              {
+                "type": "entries",
+                "name": "Plans",
+                "entries": [
+                  "The foundation of a rival's presence in the campaign is the actions the rival takes or the events that occur as a result of that character's goals. Each time you resolve one or more workweeks of downtime, pick one of the ways a rival's plans might be advanced and introduce it into play.",
+                  "Think about how a rival might operate in order to bring specific plans to fruition, and jot down three or four kinds of actions the rival might undertake. Some of these might be versions of the downtime activities described later in this section, but these are more often efforts that are specific to the rival.",
+                  "A rival's action might be a direct attack, such as an assassination attempt, that you play out during a session. Or it might be a background activity that you describe as altering the campaign in some way. For example, a rival who wants to increase the prestige of the temple of a war god might hold a festival with drink, food, and gladiatorial games. Even if the characters aren't directly involved, the event becomes the talk of the town.",
+                  "Some elements of a rival's plans might involve events in the world that aren't under the rival's control. Whether such an event can be easily anticipated or not, the rival's plans might include contingencies for taking advantage of such happenings."
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "entries",
+        "name": "Downtime Activities",
+        "entries": [
+          "Downtime activities are tasks that usually take a workweek (5 days) or longer to perform. These tasks can include buying or creating magic items, pulling off crimes, and working at a job. A character selects a downtime activity from among those available and pays the cost of that activity in time and money. You, as DM, then follow the rules for the activity to resolve it, informing the player of the results and any complications that ensue.",
+          "Consider handling downtime away from the game table. For example, you could have the players pick their downtime activities at the end of a session, and then communicate about them by email or text, until you next see them in person.",
+          {
+            "type": "entries",
+            "name": "Resolving Activities",
+            "entries": [
+              "The description of each activity tells you how to resolve it. Many activities require an ability check, so be sure to note the character's relevant ability modifiers. Follow the steps in the activity, and determine the results.",
+              "Most downtime activities require a workweek (5 days) to complete. Some activities require days, weeks (7 days), or months (30 days). A character must spend at least 8 hours of each day engaged in the downtime activity for that day to count toward the activity's completion.",
+              "The days of an activity don't need to be consecutive; you can spread them over a longer period of time than is required for the activity. But that period of time should be no more than twice as long as the required time; otherwise you should introduce extra complications (see below) and possibly double the activity's costs to represent the inefficiency of the character's progress."
+            ]
+          },
+          {
+            "type": "entries",
+            "name": "Complications",
+            "entries": [
+              "The description of each activity includes a discussion of complications you can throw at the characters. The consequences of a complication might spawn entire adventures, introduce NPCs to vex the party, or give the characters headaches or advantages in any number of other ways.",
+              "Each of these sections has a table that offers possible complications. You can roll to determine a complication randomly, pick one from the table, or devise one of your own, and then share it with the player."
+            ]
+          }
+        ]
+      },
+      {
+        "type": "entries",
+        "name": "Example Downtime Activities",
+        "entries": [
+          "The following activities are suitable for any character who can afford to pursue them. As DM, you have the final say on which activities are available to the characters. The activities you allow might depend on the nature of the area where the characters are located. For example, you might disallow the creation of magic items or decide that the characters are in a town that is too isolated from major markets for them to buy such items.",
+          "See the following entries for details:",
+          {
+            "type": "list",
+            "items": [
+              "{@rule Downtime Activity: Buying a Magic Item|Buying a Magic Item}",
+              "{@rule Downtime Activity: Carousing|Carousing}",
+              "{@rule Downtime Activity: Crafting an Item|Crafting an Item}",
+              "{@rule Downtime Activity: Crime|Crime}",
+              "{@rule Downtime Activity: Gambling|Gambling}",
+              "{@rule Downtime Activity: Pit Fighting|Pit Fighting}",
+              "{@rule Downtime Activity: Relaxation|Relaxation}",
+              "{@rule Downtime Activity: Religious Service|Religious Service}",
+              "{@rule Downtime Activity: Research|Research}",
+              "{@rule Downtime Activity: Scribing a Spell Scroll|Scribing a Spell Scroll}",
+              "{@rule Downtime Activity: Selling a Magic Item|Selling a Magic Item}",
+              "{@rule Downtime Activity: Training|Training}",
+              "{@rule Downtime Activity: Work|Work}"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Emanation [Area of Effect]",
+    "source": "PHB'24",
+    "page": 366,
+    "ruleType": "C",
+    "edition": "2024",
+    "entries": [
+      "An Emanation is an area of effect that extends in straight lines from a creature or an object in all directions. The effect that creates an Emanation specifies the distance it extends.",
+      "An Emanation moves with the creature or object that is its origin unless it is an instantaneous or a stationary effect.",
+      "An Emanation's origin (creature or object) isn't included in the area of effect unless its creator decides otherwise."
+    ]
+  },
+  {
+    "name": "Expertise",
+    "source": "PHB'24",
+    "page": 367,
+    "ruleType": "C",
+    "edition": "2024",
+    "entries": [
+      "Expertise is a feature that enhances your use of a skill proficiency. When you make an ability check with a skill proficiency in which you have Expertise, your {@rule Proficiency|Proficiency Bonus} is doubled for that check unless the bonus is doubled by another feature.",
+      "If you gain Expertise, you gain it in one {@rule skill} in which you have proficiency. You can't have Expertise in the same skill proficiency more than once."
+    ]
+  },
+  {
+    "name": "Feats",
+    "source": "PHB",
+    "page": 165,
+    "ruleType": "O",
+    "edition": "2014",
+    "entries": [
+      "A feat represents a talent or an area of expertise that gives a character special capabilities. It embodies training, experience, and abilities beyond what a class provides.",
+      "At certain levels, your class gives you the Ability Score Improvement feature. Using the optional feats rule, you can forgo taking that feature to take a feat of your choice instead. You can take each feat only once, unless the feat's description says otherwise.",
+      "You must meet any prerequisite specified in a feat to take that feat. If you ever lose a feat's prerequisite, you can't use that feat until you regain the prerequisite. For example, the Grappler feat requires you to have a Strength of 13 or higher. If your Strength is reduced below 13 somehow—perhaps by a withering curse—you can't benefit from the Grappler feat until your Strength is restored.",
+      "See the {@feat |Feats section} for more information."
+    ]
+  },
+  {
+    "name": "Fly Speed",
+    "source": "PHB'24",
+    "page": 367,
+    "ruleType": "C",
+    "edition": "2024",
+    "entries": [
+      "A Fly Speed can be used to travel through the air. While you have a Fly Speed, you can stay aloft until you land, fall, or die."
+    ]
+  },
+  {
+    "name": "Flying",
+    "source": "PHB'24",
+    "page": 367,
+    "ruleType": "C",
+    "edition": "2024",
+    "entries": [
+      "A variety of effects allow a creature to fly. While flying, you fall if you have the {@condition Incapacitated} or {@condition Prone} condition or your {@rule Fly Speed} is reduced to 0. You can stay aloft in those circumstances if you can hover."
+    ]
+  },
+  {
+    "name": "Heavily Obscured",
+    "source": "PHB'24",
+    "page": 368,
+    "ruleType": "C",
+    "edition": "2024",
+    "entries": [
+      "You have the {@condition Blinded} condition while trying to see something in a Heavily Obscured space."
+    ]
+  },
+  {
+    "name": "Heroic Inspiration",
+    "source": "PHB'24",
+    "page": 368,
+    "ruleType": "C",
+    "edition": "2024",
+    "entries": [
+      "If you have Heroic Inspiration, you can expend it to reroll any die immediately after rolling it, and you must use the new roll.",
+      "If you gain Heroic Inspiration but already have it, it's lost unless you give it to a PC who lacks it."
+    ]
+  },
+  {
+    "name": "High Jump",
+    "source": "PHB'24",
+    "page": 368,
+    "ruleType": "C",
+    "edition": "2024",
+    "entries": [
+      "When you make a High Jump, you leap into the air a number of feet equal to 3 plus your Strength modifier (minimum of 0 feet) if you move at least 10 feet on foot immediately before the jump. When you make a standing High Jump, you can jump only half that distance. Either way, each foot of the jump costs a foot of movement.",
+      "You can extend your arms half your height above yourself during the jump. Thus, you can reach a distance equal to the height of the jump plus 1½ times your height."
+    ]
+  },
+  {
+    "name": "Hit Point Dice",
+    "source": "PHB'24",
+    "page": 368,
+    "ruleType": "C",
+    "edition": "2024",
+    "entries": [
+      "Hit Point Dice, or Hit Dice for short, help determine a character's Hit Point maximum, as explained in chapter 2. Most monsters also have Hit Dice. A creature can spend Hit Dice during a {@rule Short Rest} to regain {@rule Hit Points}."
+    ]
+  },
+  {
+    "name": "Hit Points",
+    "source": "PHB'24",
+    "page": 368,
+    "ruleType": "C",
+    "edition": "2024",
+    "entries": [
+      "Hit Points (HP) are a measure of how difficult it is to kill or destroy a creature or an object. Damage reduces Hit Points, and healing restores them. You can't have more Hit Points than your Hit Point maximum, and you can't have less than 0."
+    ]
+  },
+  {
+    "name": "Hover",
+    "source": "PHB'24",
+    "page": 368,
+    "ruleType": "C",
+    "edition": "2024",
+    "entries": [
+      "Some creatures can hover, as noted in their stat blocks, and some spells and other effects grant the ability to hover. Hovering while {@rule Flying|flying} prevents you from falling in certain circumstances."
+    ]
+  },
+  {
+    "name": "Illusions",
+    "source": "PHB'24",
+    "page": 369,
+    "ruleType": "C",
+    "edition": "2024",
+    "entries": [
+      "Spells and other effects sometimes create magical illusions. Such an effect defines what the illusion does and which senses or mental faculties it deceives.",
+      "If an illusion manifests in space, the illusion is insubstantial and weightless, yet it seems to be affected by the environment as if the illusion were real unless the effect that created it specifies otherwise. For example, a visual illusion of a creature casts shadows and reflections, and wind appears to affect the illusory creature. Similarly, an audible illusion echoes in an echoey space."
+    ]
+  },
+  {
+    "name": "Immunity",
+    "source": "PHB'24",
+    "page": 369,
+    "ruleType": "C",
+    "edition": "2024",
+    "entries": [
+      "If you have Immunity to a {@rule Damage Types|damage type} or a {@rule Condition|condition}, it doesn't affect you in any way."
+    ]
+  },
+  {
+    "name": "Improvised Weapons",
+    "source": "PHB'24",
+    "page": 369,
+    "ruleType": "C",
+    "edition": "2024",
+    "entries": [
+      "An improvised weapon is an object wielded as a makeshift weapon, such as broken glass, a table leg, or a frying pan. A Simple or Martial weapon also counts as an improvised weapon if it's wielded in a way contrary to its design; if you use a Ranged weapon to make a melee attack or throw a Melee weapon that lacks the Thrown property, the weapon counts as an improvised weapon. An improvised weapon follows the rules below.",
+      {
+        "type": "entries",
+        "name": "Proficiency",
+        "entries": [
+          "Don't add your {@rule Proficiency|Proficiency Bonus} to attack rolls with an improvised weapon."
+        ]
+      },
+      {
+        "type": "entries",
+        "name": "Damage",
+        "entries": [
+          "On a hit, the weapon deals {@damage 1d4} damage of a type the DM thinks is appropriate for the object."
+        ]
+      },
+      {
+        "type": "entries",
+        "name": "Range",
+        "entries": [
+          "If you throw the weapon, it has a normal range of 20 feet and a long range of 60 feet."
+        ]
+      },
+      {
+        "type": "entries",
+        "name": "Weapon Equivalents",
+        "entries": [
+          "If an improvised weapon resembles a Simple or Martial weapon, the DM may say it functions as that weapon and uses that weapon's rules. For example, the DM could treat a table leg as a {@item Club}."
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Initiative",
+    "source": "PHB'24",
+    "page": 369,
+    "ruleType": "C",
+    "edition": "2024",
+    "entries": [
+      "Initiative determines the order of turns during combat. The combat rules in chapter 1 explain how to roll Initiative.",
+      "Sometimes a DM might have combatants use their Initiative scores instead of rolling Initiative. Your Initiative score equals 10 plus your Dexterity modifier. If you have {@rule Advantage} on Initiative rolls, increase your Initiative score by 5. If you have {@rule Disadvantage} on those rolls, decrease that score by 5."
+    ]
+  },
+  {
+    "name": "Jumping",
+    "source": "PHB'24",
+    "page": 370,
+    "ruleType": "C",
+    "edition": "2024",
+    "entries": [
+      "When you jump, you make either a {@rule Long Jump} (horizontal) or a {@rule High Jump} (vertical)."
+    ]
+  },
+  {
+    "name": "Knocking Out a Creature",
+    "source": "PHB'24",
+    "page": 370,
+    "ruleType": "C",
+    "edition": "2024",
+    "entries": [
+      "When you would reduce a creature to 0 {@rule Hit Points} with a melee attack, you can instead reduce the creature to 1 Hit Point. The creature then has the {@condition Unconscious} condition and starts a {@rule Short Rest}.",
+      "The creature remains Unconscious until it regains any {@rule Hit Points} or until someone uses an action to administer first aid to it, which requires a successful {@dc 10} Wisdom ({@skill Medicine}) check."
+    ]
+  },
+  {
+    "name": "Lightly Obscured",
+    "source": "PHB'24",
+    "page": 370,
+    "ruleType": "C",
+    "edition": "2024",
+    "entries": [
+      "You have {@rule Disadvantage} on Wisdom ({@skill Perception}) checks to see something in a Lightly Obscured space."
+    ]
+  },
+  {
+    "name": "Line [Area of Effect]",
+    "source": "PHB'24",
+    "page": 370,
+    "ruleType": "C",
+    "edition": "2024",
+    "entries": [
+      "A Line is an area of effect that extends from a point of origin in a straight path along its length and covers an area defined by its width. The effect that creates a Line specifies its length and width.",
+      "A Line's point of origin isn't included in the area of effect unless its creator decides otherwise."
+    ]
+  },
+  {
+    "name": "Long Jump",
+    "source": "PHB'24",
+    "page": 370,
+    "ruleType": "C",
+    "edition": "2024",
+    "entries": [
+      "When you make a Long Jump, you leap horizontally a number of feet up to your Strength score if you move at least 10 feet immediately before the jump. When you make a standing Long Jump, you can leap only half that distance. Either way, each foot you jump costs a foot of movement.",
+      "If you land in {@rule Difficult Terrain|difficult terrain}, you must succeed on a {@dc 10} Dexterity ({@skill Acrobatics}) check or have the {@condition Prone} condition.",
+      "This Long Jump rule assumes that the height of the jump doesn't matter, such as a jump across a stream or chasm. At your DM's option, you must succeed on a {@dc 10} Strength ({@skill Athletics}) check to clear a low obstacle (no taller than a quarter of the jump's distance), such as a hedge or low wall. Otherwise, you hit the obstacle."
+    ]
+  },
+  {
+    "name": "Long Rest",
+    "source": "PHB'24",
+    "page": 370,
+    "ruleType": "C",
+    "edition": "2024",
+    "entries": [
+      "A Long Rest is a period of extended downtime—at least 8 hours—available to any creature. During a Long Rest, you sleep for at least 6 hours and perform no more than 2 hours of light activity, such as reading, talking, eating, or standing watch.",
+      "During sleep, you have the {@condition Unconscious} condition. After you finish a Long Rest, you must wait at least 16 hours before starting another one.",
+      {
+        "type": "entries",
+        "name": "Benefits of the Rest",
+        "entries": [
+          "To start a Long Rest, you must have at least 1 {@rule Hit Points|Hit Point}. When you finish the rest, you gain the following benefits:"
+        ]
+      },
+      {
+        "type": "list",
+        "style": "list-hang-notitle",
+        "items": [
+          {
+            "type": "item",
+            "name": "Regain All HP",
+            "entries": [
+              "You regain all lost {@rule Hit Points} and all spent {@rule Hit Point Dice}. If your Hit Point maximum was reduced, it returns to normal."
+            ]
+          },
+          {
+            "type": "item",
+            "name": "Ability Scores Restored",
+            "entries": [
+              "If any of your ability scores were reduced, they return to normal."
+            ]
+          },
+          {
+            "type": "item",
+            "name": "Exhaustion Reduced",
+            "entries": [
+              "If you have the {@condition Exhaustion} condition, its level decreases by 1."
+            ]
+          },
+          {
+            "type": "item",
+            "name": "Special Feature",
+            "entries": [
+              "Some features are recharged by a Long Rest. If you have such a feature, it recharges in the way specified in its description."
+            ]
+          }
+        ]
+      },
+      {
+        "type": "entries",
+        "name": "Interrupting the Rest",
+        "entries": [
+          "A Long Rest is stopped by the following interruptions:"
+        ]
+      },
+      {
+        "type": "list",
+        "items": [
+          "Rolling {@rule Initiative}",
+          "Casting a spell other than a cantrip",
+          "Taking any damage.",
+          "1 hour of walking or other physical exertion."
+        ]
+      },
+      "If you rested at least 1 hour before the interruption you gain the benefits of a {@rule Short Rest}.",
+      "You can resume a Long Rest immediately after an interruption. If you do so, the rest requires 1 additional hour per interruption to finish."
+    ]
+  },
+  {
+    "name": "Magical Effect",
+    "source": "PHB'24",
+    "page": 371,
+    "ruleType": "C",
+    "edition": "2024",
+    "entries": [
+      "An effect is magical if it is created by a spell, a magic item, or a phenomenon that a rule labels as magical."
+    ]
+  },
+  {
+    "name": "Mixing Potions",
+    "source": "DMG",
+    "page": 140,
+    "ruleType": "V",
+    "edition": "2014",
+    "entries": [
+      "A character might drink one potion while still under the effects of another, or pour several potions into a single container. The strange ingredients used in creating potions can result in unpredictable interactions.",
+      "When a character mixes two potions together, you can roll on the Potion Miscibility table. If more than two are combined, roll again for each subsequent potion, combining the results. Unless the effects are immediately obvious, reveal them only when they become evident.",
+      {
+        "type": "table",
+        "caption": "Potion Miscibility",
+        "colLabels": [
+          "d100",
+          "Result"
+        ],
+        "colStyles": [
+          "col-2 text-center no-wrap",
+          "col-10"
+        ],
+        "rows": [
+          [
+            "01",
+            "The mixture creates a magical explosion, dealing {@damage 6d10} force damage to the mixer and {@damage 1d10} force damage to each creature within 5 feet of the mixer."
+          ],
+          [
+            "02-08",
+            "The mixture becomes an ingested poison of the DM's choice."
+          ],
+          [
+            "09-15",
+            "Both potions lose their effects."
+          ],
+          [
+            "16-25",
+            "One potion loses its effect."
+          ],
+          [
+            "26-35",
+            "Both potions work, but with their numerical effects and durations halved. A potion has no effect if it can't be halved in this way."
+          ],
+          [
+            "36-90",
+            "Both potions work normally."
+          ],
+          [
+            "91-99",
+            "The numerical effects and duration of one potion are doubled. If neither potion has anything to double in this way, they work normally."
+          ],
+          [
+            "00",
+            "Only one potion works, but its effect is permanent. Choose the simplest effect to make permanent, or the one that seems the most fun. For example, a {@item potion of healing} might increase the drinker's hit point maximum by 4, or {@item oil of etherealness} might permanently trap the user in the Ethereal Plane. At your discretion, an appropriate spell, such as {@spell dispel magic} or {@spell remove curse}, might end this lasting effect."
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Monster",
+    "source": "PHB'24",
+    "page": 371,
+    "ruleType": "C",
+    "edition": "2024",
+    "entries": [
+      "A monster is a creature controlled by the DM, even if the creature is benevolent."
+    ]
+  },
+  {
+    "name": "Passive Perception",
+    "source": "PHB'24",
+    "page": 372,
+    "ruleType": "C",
+    "edition": "2024",
+    "entries": [
+      "Passive Perception is a score that reflects a creature's general awareness of its surroundings. The DM uses this score when determining whether a creature notices something without consciously making a Wisdom ({@skill Perception}) check.",
+      "A creature's Passive Perception equals 10 plus the creature's Wisdom ({@skill Perception}) check bonus. If the creature has {@rule Advantage} on such checks, increase the score by 5. If the creature has {@rule Disadvantage} on them, decrease the score by 5. For example, a level 1 character with a Wisdom of 15 and proficiency in Perception has a Passive Perception of 14 ({@dice 10 + 2 + 2}). If that character has {@rule Advantage} on Wisdom ({@skill Perception}) checks, the score becomes {@dice 10 + 2 + 2 + 5|19}."
+    ]
+  },
+  {
+    "name": "Planar Effects",
+    "source": "DMG",
+    "page": 50,
+    "ruleType": "O",
+    "edition": "2014",
+    "entries": [
+      "When adventurers travel to other planes of existence, they undertake a legendary journey that might force them to face supernatural guardians and undergo various ordeals. You can choose to add effects to any or all of the planes, to better represent their uniqueness. The effects listed below apply to the default cosmological arrangement presented in the Player's Handbook, and are individually optional.",
+      {
+        "type": "entries",
+        "name": "Feywild: Feywild Magic",
+        "entries": [
+          "Tales speak of children kidnapped by fey creatures and spirited away to the Feywild, only to return to their parents years later without having aged a day, and with no memories of their captors or the realm they came from. Likewise, adventurers who return from an excursion to the Feywild are often alarmed to discover upon their return that time flows differently on the Plane of Faerie, and that the memories of their visit are hazy. You can use these optional rules to reflect the strange magic that suffuses the plane.",
+          {
+            "type": "entries",
+            "name": "Memory Loss",
+            "entries": [
+              "A creature that leaves the Feywild must make a {@dc 10} Wisdom saving throw. Fey creatures automatically succeed on the saving throw, as do any creatures, like elves, that have the Fey Ancestry trait. A creature that fails the saving throw remembers nothing from its time spent in the Feywild. On a successful save, the creature's memories remain intact but are a little hazy. Any spell that can end a curse can restore the creature's lost memories."
+            ]
+          },
+          {
+            "type": "entries",
+            "name": "Time Warp",
+            "entries": [
+              "While time seems to pass normally in the Feywild, characters might spend a day there and realize, upon leaving the plane, that less or more time has elapsed everywhere else in the multiverse.",
+              "Whenever a creature or group of creatures leaves the Feywild after spending at least 1 day on that plane, you can choose a time change that works best for your campaign, if any, or roll on the Feywild Time Warp table. A {@spell wish} spell can be used to remove the effect on up to ten creatures. Some powerful fey have the ability to grant such wishes and might do so if the beneficiaries agree to subject themselves to a {@spell geas} spell and complete a quest after the {@spell wish} spell is cast.",
+              {
+                "type": "table",
+                "caption": "Feywild Time Warp",
+                "colLabels": [
+                  "d20",
+                  "Result"
+                ],
+                "colStyles": [
+                  "col-2 text-center no-wrap",
+                  "col-10"
+                ],
+                "rows": [
+                  [
+                    "1-2",
+                    "Days become minutes"
+                  ],
+                  [
+                    "3-6",
+                    "Days become hours"
+                  ],
+                  [
+                    "7-13",
+                    "No change"
+                  ],
+                  [
+                    "14-17",
+                    "Days become weeks"
+                  ],
+                  [
+                    "18-19",
+                    "Days become months"
+                  ],
+                  [
+                    "20",
+                    "Days become years"
+                  ]
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "entries",
+        "name": "Shadowfell: Shadowfell Despair",
+        "entries": [
+          "A melancholic atmosphere pervades the Shadowfell. Extended forays to this plane can afflict characters with despair, as reflected in this optional rule.",
+          "When you deem it appropriate, though usually not more than once per day, you can require a character not native to the Shadowfell to make a {@dc 10} Wisdom saving throw. On a failure, the character is affected by despair. Roll a {@dice d6} to determine the effects, using the Shadowfell Despair table. You can substitute different despair effects of your own creation.",
+          {
+            "type": "table",
+            "caption": "Shadowfell Despair",
+            "colLabels": [
+              "d6",
+              "Effect"
+            ],
+            "colStyles": [
+              "col-2 text-center no-wrap",
+              "col-10"
+            ],
+            "rows": [
+              [
+                "1-3",
+                "{@b Apathy.} The character has disadvantage on death saving throws and on Dexterity checks for initiative, and gains the following flaw: \"I don't believe I can make a difference to anyone or anything.\""
+              ],
+              [
+                "4-5",
+                "{@b Dread.} The character has disadvantage on all saving throws and gains the following flaw: \"I am convinced that this place is going to kill me.\""
+              ],
+              [
+                "6",
+                "{@b Madness.} The character has disadvantage on ability checks and saving throws that use Intelligence, Wisdom, or Charisma, and gains the following flaw: \"I can't tell what's real anymore.\""
+              ]
+            ]
+          },
+          "If a character is already suffering a despair effect and fails the saving throw, the new despair effect replaces the old one. After finishing a long rest, a character can attempt to overcome the despair with a {@dc 15} Wisdom saving throw. (The DC is higher because it's harder to shake off despair once it has taken hold.) On a successful save, the despair effect ends for that character.",
+          "A {@spell calm emotions} spell removes despair, as does any spell or other magical effect that removes a curse."
+        ]
+      },
+      {
+        "type": "entries",
+        "name": "Outer Planes: Psychic Dissonance",
+        "entries": [
+          "Each of the Outer Planes emanates a psychic dissonance that affects visitors of an incompatible alignment—good creatures on the Lower Planes, evil ones on the Upper Planes—if they spend too much time on the plane. You can reflect this dissonance with this optional rule. At the end of a long rest spent on an incompatible plane, a visitor must make a {@dc 10} Constitution saving throw. On a failed save, the creature gains one level of {@condition exhaustion}. Incompatibility between lawful and chaotic alignments doesn't have the same effect, so Mechanus and Limbo lack this quality."
+        ]
+      },
+      {
+        "type": "entries",
+        "name": "Mount Celestia: Blessed Beneficence",
+        "entries": [
+          "In contrast to the dissonance experienced by evil creatures here, good creatures are literally blessed by the pervasive beneficence of the plane. Creatures of good alignment gain the benefit of the {@spell bless} spell as long as they remain on the plane. In addition, finishing a long rest on the plane grants a good creature the benefit of a {@spell lesser restoration} spell."
+        ]
+      },
+      {
+        "type": "entries",
+        "name": "Bytopia: Pervasive Goodwill",
+        "entries": [
+          "At the end of each long rest taken on this plane, a visitor that is neither lawful good nor neutral good must make a {@dc 10} Wisdom saving throw. On a failed save, the creature's alignment changes to lawful good or neutral good (whichever is closer to the creature's current alignment). The change becomes permanent if the creature doesn't leave the plane within {@dice 1d4} days. Otherwise, the creature's alignment reverts to normal after one day spent on a plane other than Bytopia. Casting the {@spell dispel evil and good} spell on the creature also restores its original alignment."
+        ]
+      },
+      {
+        "type": "entries",
+        "name": "Elysium: Overwhelming Joy",
+        "entries": [
+          "Visitors spending any time on this plane risk becoming trapped by overwhelming sensations of contentment and happiness. At the end of each long rest taken on this plane, a visitor must make a {@dc 10} Wisdom saving throw. On a failed save, the creature is unwilling to leave the plane before taking another long rest. After three failed saving throws, the creature never willingly leaves the plane and, if forcibly removed, does everything in its power to return to the plane. A {@spell dispel evil and good} spell removes this effect from the creature."
+        ]
+      },
+      {
+        "type": "entries",
+        "name": "The Beastlands: Hunter's Paradise",
+        "entries": [
+          "Visitors to the Beastlands find their hunting and stalking capabilities improved, and characters have advantage on Wisdom ({@skill Animal Handling}), Wisdom ({@skill Perception}), and Wisdom ({@skill Survival}) checks while there."
+        ]
+      },
+      {
+        "type": "entries",
+        "name": "The Beastlands: Beast Transformation",
+        "entries": [
+          "Whenever a visitor slays a beast native to the plane, the slayer must succeed on a {@dc 10} Charisma saving throw or become transformed (as the {@spell polymorph} spell) into the type of beast that was slain. In this form, the creature retains its intelligence and ability to speak. At the end of each long rest, the polymorphed creature can repeat the saving throw. On a successful saving throw, the creature returns to its true form. After three failed saving throws. the transformation can be undone only by a {@spell remove curse} spell or similar magic. "
+        ]
+      },
+      {
+        "type": "entries",
+        "name": "Arborea: Intense Yearning",
+        "entries": [
+          "Keep track of how many days a visitor spends on Arborea. When the visitor leaves, it must make a Charisma saving throw against a DC of 5, plus 1 for each day spent on the plane. On a failed save, the creature becomes afflicted with a yearning to return to Arborea. As long as the effect persists the creature has disadvantage on ability checks. At the end of each long rest, the creature can repeat the saving throw, ending the effect on a success. A {@spell dispel evil and good} spell removes this effect from the creature."
+        ]
+      },
+      {
+        "type": "entries",
+        "name": "Ysgard: Immortal Wrath",
+        "entries": [
+          "Ysgard is the home of slain heroes who wage eternal battle on fields of glory. Any creature, other than a construct or undead, that is killed by an attack or a spell while on Ysgard is restored to life at dawn the next day. The creature has all its hit points restored, and all conditions and afflictions it suffered before its death are removed."
+        ]
+      },
+      {
+        "type": "entries",
+        "name": "Limbo: Power of the Mind",
+        "entries": [
+          "As an action, a creature on Limbo can make an Intelligence check to mentally move an object on the plane that it can see within 30 feet of it. The DC depends on the object's size: {@dc 5} for Tiny, {@dc 10} for Small, {@dc 15} for Medium, {@dc 20} for Large, and {@dc 25} for Huge or larger. On a successful check, the creature moves the object 5 feet plus 1 foot for every point by which it beat the DC.",
+          "A creature can also use an action to make an Intelligence check to alter a nonmagical object that isn't being worn or carried. The same rules for distance apply, and the DC is based on the object's size: {@dc 10} for Tiny, {@dc 15} for Small, {@dc 20} for Medium, and {@dc 25} for Large or larger. On a success, the creature changes the object into another nonliving form of the same size, such as turning a boulder into a ball of fire.",
+          "Finally, a creature can use an action to make an Intelligence check to stabilize a spherical area centered on the creature. The DC depends on the radius of the sphere. The base DC is 5 for a 10-foot-radius sphere; each additional 10 feet added to the radius increases the DC by 5. On a successful check, the creature prevents the area from being altered by the plane for 24 hours, or until the creature uses this ability again."
+        ]
+      },
+      {
+        "type": "entries",
+        "name": "Pandemonium: Mad Winds",
+        "entries": [
+          "A visitor must make a {@dc 10} Wisdom saving throw after each hour spent among the howling winds. On a failed save, the creature gains one level of {@condition exhaustion}. A creature that reaches six levels of {@condition exhaustion} while on this plane doesn't die. Instead, the creature gains a random form of indefinite madness, as described in chapter 8, \"Running the Game.\" Finishing a long rest doesn't reduce a creature's {@condition exhaustion} level unless the creature can somehow escape the maddening winds."
+        ]
+      },
+      {
+        "type": "entries",
+        "name": "The Abyss: Abyssal Corruption",
+        "entries": [
+          "A non-evil visitor that finishes a long rest in the Abyss must make a {@dc 10} Charisma saving throw. On a failure, the creature becomes corrupted. Refer to the Abyssal Corruption table to determine the effects of this corruption. You can substitute different corruption effects of your own creation.",
+          "After finishing a long rest, a corrupted creature can make a {@dc 15} Charisma saving throw. On a successful save, the corruption effect ends. A {@spell dispel evil and good} spell or any magic that removes a curse also ends the effect.",
+          "If a corrupted creature doesn't leave the plane within {@dice 1d4 + 2} days, its alignment changes to chaotic evil. Casting the {@spell dispel evil and good} spell on the creature restores its original alignment.",
+          {
+            "type": "table",
+            "caption": "Abyssal Corruption",
+            "colLabels": [
+              "d10",
+              "Result"
+            ],
+            "colStyles": [
+              "col-2 text-center no-wrap",
+              "col-10"
+            ],
+            "rows": [
+              [
+                "1-4",
+                "{@b Treachery.} The character gains the following flaw: \"I can only achieve my goals by making sure that my companions don't achieve theirs.\""
+              ],
+              [
+                "5-7",
+                "{@b Bloodlust.} The character gains the following flaw: \"I enjoy killing for its own sake, and once I start, it's hard to stop.\""
+              ],
+              [
+                "8-9",
+                "{@b Mad Ambition.} The character gains the following flaw: \"I am destined to rule the Abyss, and my companions are tools to that end.\""
+              ],
+              [
+                "10",
+                "{@b Demonic Possession.} The character is possessed by a demonic entity until freed by {@spell dispel evil and good} or similar magic. Whenever the possessed character rolls a 1 on an attack roll, ability check, or saving throw, the demon takes control of the character and determines the character's behavior. At the end of each of the possessed character's turns, he or she can make a {@dc 15} Charisma saving throw. On a success, the character regains control until he or she rolls another 1."
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "type": "entries",
+        "name": "Carceri: Prison Plane",
+        "entries": [
+          "No one can leave Carceri easily. Magical efforts to leave the plane by any spell other than a wish simply fail.",
+          "Portals and gates that open onto the plane become one-way only. Secret ways out of the plane exist, but they are hidden and well guarded by traps and deadly monsters"
+        ]
+      },
+      {
+        "type": "entries",
+        "name": "Hades: Vile Transformation",
+        "entries": [
+          "At the end of each long rest taken on the plane, a visitor must make a {@dc 10} Wisdom saving throw. On a failed save, the creature gains one level of {@condition exhaustion}, which can't be removed while the creature remains in Hades. If the creature reaches six levels of {@condition exhaustion}, it doesn't die. Instead, the creature permanently transforms into a larva, whereupon all levels of {@condition exhaustion} afflicting the creature are removed.",
+          "A larva is a miserable fiend that retains the facial features of its previous form but has the body of a fat worm. A larva has only a few faint memories of its previous life and the statistics in the Larva stat block. Hades is crawling with larvae. Night hags, liches, and rakshasas harvest them for use in vile rituals. Other fiends like to feed on them."
+        ]
+      },
+      {
+        "type": "entries",
+        "name": "Gehenna: Cruel Hindrance",
+        "entries": [
+          "The plane's cruel nature makes it difficult for visitors to help one another. Whenever a visitor casts a spell with a beneficial effect, including a spell that restores hit points or removes a condition, the caster must first make a {@dc 10} Charisma saving throw. On a failed save, the spell fails, the spell slot is expended, and the action is wasted."
+        ]
+      },
+      {
+        "type": "entries",
+        "name": "The Nine Hells: Pervasive Evil",
+        "entries": [
+          "Evil pervades the Nine Hells, and visitors to this plane feel its influence. At the end of each long rest taken on this plane, a visitor that isn't evil must make a {@dc 10} Wisdom saving throw. On a failed save, the creature's alignment changes to lawful evil. The change becomes permanent if the creature doesn't leave the plane within {@dice 1d4} days. Otherwise, the creature's alignment reverts to normal after one day spent on a plane other than the Nine Hells. Casting the {@spell dispel evil and good} spell on the creature also restores its original alignment."
+        ]
+      },
+      {
+        "type": "entries",
+        "name": "Acheron: Bloodlust",
+        "entries": [
+          "Acheron rewards a creature for harming other creatures by imbuing that creature with the strength to keep fighting. While on Acheron, a creature gains temporary hit points equal to half its hit point maximum whenever it reduces a hostile creature to 0 hit points."
+        ]
+      },
+      {
+        "type": "entries",
+        "name": "Mechanus: Law of Averages",
+        "entries": [
+          "While on Mechanus, creatures always use the average damage result for attacks and spells. For example, an attack that normally deals {@damage 1d10 + 5} damage always deals 10 damage on Mechanus."
+        ]
+      },
+      {
+        "type": "entries",
+        "name": "Mechanus: Imposing Order",
+        "entries": [
+          "At the end of each long rest taken on this plane, a visitor that isn't lawful neutral must make a {@dc 10} Wisdom saving throw. On a failed save, the creature's alignment changes to lawful neutral. The creature's alignment reverts to normal after one day spent on a plane other than Mechanus. Casting the {@spell dispel evil and good} spell on the creature also restores its original alignment."
+        ]
+      },
+      {
+        "type": "entries",
+        "name": "Arcadia: Planar Vitality",
+        "entries": [
+          "While on this plane, creatures can't be {@condition frightened} or {@condition poisoned}, and they are immune to disease and poisons."
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Proficiency",
+    "source": "PHB'24",
+    "page": 372,
+    "ruleType": "C",
+    "edition": "2024",
+    "entries": [
+      "If you have proficiency with something, you can add your Proficiency Bonus to any {@rule D20 Test} you make using that thing. A creature might have proficiency in a skill or {@rule Saving Throw|saving throw} or with a weapon or tool."
+    ]
+  },
+  {
+    "name": "Prophet's Gambit",
+    "source": "CoS",
+    "page": 243,
+    "ruleType": "O",
+    "edition": "2014",
+    "entries": [
+      "{@i Game Designed by Sean Goodison, for 3–5 players, using the Tarokka Deck.}",
+      {
+        "type": "entries",
+        "name": "How To Play",
+        "entries": [
+          {
+            "type": "list",
+            "items": [
+              "Separate out the High Deck cards, marked with the Crown symbol. Shuffle them, and place this deck to one side.",
+              "Choose a Dealer to shuffle the remaining cards, called the Common Deck. The person to the Dealer's left then draws a card from this deck and places it face-up in the centre of the table. This is the Focus card.",
+              "The Dealer then places one card per player face-down around the Focus. These are the player's Fate cards. Players may look at their own Fate card at any time.",
+              "Each player is then dealt 6 cards and the Common Deck is placed within easy reach of all players. Discarded cards should be placed face-up, next to the Common Deck.",
+              "The goal of the game is to refine your hand down to 3 cards, which will be combined with the hidden Fate cards and shared Focus card to make the best hand possible."
+            ]
+          },
+          {
+            "type": "list",
+            "items": [
+              "Each player selects one card from their hand, these are all played face-up simultaneously."
+            ]
+          },
+          {
+            "type": "list",
+            "items": [
+              "The player with the highest numbered card in front of them may discard their Fate card and replace it with a new card from the deck. They then take the first turn this round.",
+              "Each player takes a turn (moving clockwise) to {@b Play} one card from their hand, covering their previously played card, or discard a card to {@b Risk} activating the top card of the High Deck.",
+              {
+                "type": "item",
+                "name": "Play:",
+                "entries": [
+                  "If the card is a Master (an unnumbered Common Deck card) or has a number lower than that of the player to their right then the current player may draw a new card from the Common Deck before discarding one from their hand."
+                ]
+              },
+              {
+                "type": "item",
+                "name": "Risk:",
+                "entries": [
+                  "Each card in the High Deck triggers a different special ability which is resolved immediately before being discarded. These abilities are detailed in the section titled 'High Deck Rules'."
+                ]
+              },
+              "Once each player has had one turn a new round begins."
+            ]
+          },
+          "Round 2 is the same as the first.",
+          {
+            "type": "list",
+            "items": [
+              "After the second round the player who has the highest numbered card showing decides whether to 'kill' (discard) or 'save' (keep) the Focus card. If it is killed then the Focus card is out of play and players' final hands will now only be four-cards strong."
+            ]
+          },
+          {
+            "type": "list",
+            "items": [
+              "Finally, players reveal their hand of cards and Fate cards. The player with the best combination of cards using their hand, Fate, and possibly Focus cards is the winner."
+            ]
+          }
+        ]
+      },
+      {
+        "type": "entries",
+        "name": "Ties",
+        "entries": [
+          "In the case of two players being tied for anything the player closest to the dealer clockwise wins."
+        ]
+      },
+      {
+        "type": "entries",
+        "name": "Order of Winning Hands (Strongest to Weakest)",
+        "entries": [
+          {
+            "type": "list",
+            "items": [
+              "Family (Five cards of the same suit, in numerical order)",
+              "Circle (four of a kind)",
+              "Fortune (a triple and a pair)",
+              "Village (five cards in numerical order)",
+              "Guild (five cards of one suit)",
+              "A triple",
+              "Two pairs",
+              "A pair",
+              "High card"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "entries",
+        "name": "High Deck Rules",
+        "entries": [
+          "Revealing cards from the High Deck is risky as there's no telling what chaos you might unleash.",
+          {
+            "type": "list",
+            "style": "list-no-bullets",
+            "items": [
+              {
+                "type": "item",
+                "name": "Artifact",
+                "entries": [
+                  "Swap your Fate card with the Focus card."
+                ]
+              },
+              {
+                "type": "item",
+                "name": "Beast",
+                "entries": [
+                  "Each player discards a card, then draws a card from the Common Deck."
+                ]
+              },
+              {
+                "type": "item",
+                "name": "Broken One",
+                "entries": [
+                  "Discard all the remaining cards in your hand. Then draw a new card from the Common Deck for each one discarded."
+                ]
+              },
+              {
+                "type": "item",
+                "name": "Darklord",
+                "entries": [
+                  "Choose another player. Look at their hand of cards and choose one for them to discard. Then they draw a card from the Common Deck."
+                ]
+              },
+              {
+                "type": "item",
+                "name": "Donjon",
+                "entries": [
+                  "Each player must discard cards until they have three left in their hand. The game immediately advances to the Reveal."
+                ]
+              },
+              {
+                "type": "item",
+                "name": "Executioner",
+                "entries": [
+                  "Keep this card on the table in front of you. Regardless of who wins the execution you decide whether to kill or save the Focus card."
+                ]
+              },
+              {
+                "type": "item",
+                "name": "Mists",
+                "entries": [
+                  "Rotate the Fate cards one player clockwise."
+                ]
+              },
+              {
+                "type": "item",
+                "name": "Ghost",
+                "entries": [
+                  "Take a card from the discard pile, then discard a card."
+                ]
+              },
+              {
+                "type": "item",
+                "name": "Horseman",
+                "entries": [
+                  "Draw two cards from the Common Deck and then discard two cards."
+                ]
+              },
+              {
+                "type": "item",
+                "name": "Innocent",
+                "entries": [
+                  "Keep this card on the table in front of you. You and your cards can't be affected by any future High Deck cards."
+                ]
+              },
+              {
+                "type": "item",
+                "name": "Marionette",
+                "entries": [
+                  "Choose another player who hasn't had a turn this round. That player must either play their highest or lowest numbered card, as directed by you."
+                ]
+              },
+              {
+                "type": "item",
+                "name": "Raven",
+                "entries": [
+                  "Each player chooses a card from their hand and passes it to the player on their left."
+                ]
+              },
+              {
+                "type": "item",
+                "name": "Seer",
+                "entries": [
+                  "Look at all player's Fate cards once."
+                ]
+              },
+              {
+                "type": "item",
+                "name": "Tempter",
+                "entries": [
+                  "Choose a card from your hand and a random card from another player's hand to swap."
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Reach",
+    "source": "PHB'24",
+    "page": 372,
+    "ruleType": "C",
+    "edition": "2024",
+    "entries": [
+      "A creature has a reach of 5 feet unless a rule says otherwise."
+    ]
+  },
+  {
+    "name": "Reaction",
+    "source": "PHB'24",
+    "page": 372,
+    "ruleType": "C",
+    "edition": "2024",
+    "entries": [
+      "A Reaction is a special action taken in response to a trigger defined in the Reaction's description. You can take a Reaction on another creature's turn, and if you take it on your turn, you can do so even if you also take an action, a {@rule Bonus Action}, or both. Once you take a Reaction, you can't take another one until the start of your next turn. The {@action Opportunity Attack} is a Reaction available to all creatures."
+    ]
+  },
+  {
+    "name": "Resistance",
+    "source": "PHB'24",
+    "page": 373,
+    "ruleType": "C",
+    "edition": "2024",
+    "entries": [
+      "If you have Resistance to a {@rule Damage Types|damage type}, damage of that type is halved against you (round down). Resistance is applied only once to an instance of damage."
+    ]
+  },
+  {
+    "name": "Ritual",
+    "source": "PHB'24",
+    "page": 373,
+    "ruleType": "C",
+    "edition": "2024",
+    "entries": [
+      "If you have a spell prepared that has the Ritual tag, you can cast that spell as a Ritual. The Ritual version of a spell takes 10 minutes longer to cast than normal. It also doesn't expend a spell slot, which means the ritual version of a spell can't be cast at a higher level."
+    ]
+  },
+  {
+    "name": "Save",
+    "source": "PHB'24",
+    "page": 373,
+    "ruleType": "C",
+    "edition": "2024",
+    "entries": [
+      "Save is another name for a {@rule Saving Throw|saving throw}."
+    ]
+  },
+  {
+    "name": "Saving Throw",
+    "source": "PHB'24",
+    "page": 373,
+    "ruleType": "C",
+    "edition": "2024",
+    "entries": [
+      "A saving throw—also called a save—represents an attempt to avoid or resist a threat. You normally make a saving throw only when a rule requires you to do so, but you can decide to fail the save without rolling. The result of a save is detailed in the effect that allowed it. If a target is forced to make a save and lacks the ability score used by it, the target automatically fails."
+    ]
+  },
+  {
+    "name": "Shape-Shifting",
+    "source": "PHB'24",
+    "page": 373,
+    "ruleType": "C",
+    "edition": "2024",
+    "entries": [
+      "If an effect, such as Wild Shape or the {@spell Polymorph} spell, lets you shape-shift, its description specifies what happens to you. Unless that description says otherwise, any ongoing effects on you—{@rule Condition|conditions}, spells, curses, and the like—carry over from one form to the other. You revert to your true form if you die."
+    ]
+  },
+  {
+    "name": "Short Rest",
+    "source": "PHB'24",
+    "page": 373,
+    "ruleType": "C",
+    "edition": "2024",
+    "entries": [
+      "A Short Rest is a 1-hour period of downtime, during which a creature does nothing more strenuous than reading, talking, eating, or standing watch. To start a Short Rest, you must have at least 1 {@rule Hit Points|Hit Point}.",
+      {
+        "type": "entries",
+        "name": "Benefits of the Rest",
+        "entries": [
+          "When you finish the rest, you gain the following benefits:"
+        ]
+      },
+      {
+        "type": "list",
+        "style": "list-hang-notitle",
+        "items": [
+          {
+            "type": "item",
+            "name": "Spend Hit Point Dice",
+            "entries": [
+              "You can spend one or more of your {@rule Hit Point Dice} to regain {@rule Hit Points}. For each {@rule Hit Point Dice|Hit Point Die} you spend in this way, roll the die and add your Constitution modifier to it. You regain {@rule Hit Points} equal to the total (minimum of 1 Hit Point). You can decide to spend an additional {@rule Hit Point Dice|Hit Point Die} after each roll."
+            ]
+          },
+          {
+            "type": "item",
+            "name": "Special Feature",
+            "entries": [
+              "Some features are recharged by a Short Rest. If you have such a feature, it recharges in the way specified in its description."
+            ]
+          }
+        ]
+      },
+      {
+        "type": "entries",
+        "name": "Interrupting the Rest",
+        "entries": [
+          "A Short Rest is stopped by the following interruptions:"
+        ]
+      },
+      {
+        "type": "list",
+        "items": [
+          "Rolling {@rule Initiative}",
+          "Casting a spell other than a cantrip",
+          "Taking any damage"
+        ]
+      },
+      "An interrupted Short Rest confers no benefits."
+    ]
+  },
+  {
+    "name": "Simultaneous Effects",
+    "source": "PHB'24",
+    "page": 374,
+    "ruleType": "C",
+    "edition": "2024",
+    "entries": [
+      "If two or more things happen at the same time on a turn, the person at the game table—player or DM whose turn it is decides the order in which those things happen. For example, if two effects occur at the start of a character's turn, the player decides which of the effects happens first."
+    ]
+  },
+  {
+    "name": "Size",
+    "source": "PHB'24",
+    "page": 374,
+    "ruleType": "C",
+    "edition": "2024",
+    "entries": [
+      "A creature or an object belongs to a size category: Tiny, Small, Medium, Large, Huge, or Gargantuan. A creature's size determines how much space the creature occupies in combat. An object's size affects its {@rule Hit Points}."
+    ]
+  },
+  {
+    "name": "Skill",
+    "source": "PHB'24",
+    "page": 374,
+    "ruleType": "C",
+    "edition": "2024",
+    "entries": [
+      "A skill is an Skill List associated with an ability check. If you have proficiency in a skill, you can add your {@rule Proficiency|Proficiency Bonus} when you make an ability check associated with that skill."
+    ]
+  },
+  {
+    "name": "Speed",
+    "source": "PHB'24",
+    "page": 374,
+    "ruleType": "C",
+    "edition": "2024",
+    "entries": [
+      "A creature has a Speed, which is the distance in feet the creature can cover when it moves on its turn.",
+      {
+        "type": "entries",
+        "name": "Special Speeds",
+        "entries": [
+          "Some creatures have special speeds, such as a {@rule Burrow Speed}, {@rule Climb Speed}, {@rule Fly Speed}, or {@rule Swim Speed}, each of which is defined in this glossary. If you have more than one speed, choose which one to use when you move; you can switch between the speeds during your move. Whenever you switch, subtract the distance already moved from the new speed. The result determines how much farther you can move. If the result is 0 or less, you can't use the new speed during the current move. For example, if you have a Speed of 30 and a {@rule Fly Speed} of 40, you could fly 10 feet, walk 10 feet, and leap into the air to fly 20 feet more."
+        ]
+      },
+      {
+        "type": "entries",
+        "name": "Changes to Your Speeds",
+        "entries": [
+          "If an effect increases or decreases your Speed for a time, any special speed you have increases or decreases by an equal amount for the same duration. For example, if your Speed is reduced to 0 and you have a {@rule Climb Speed}, your {@rule Climb Speed} is also reduced to 0. Similarly, if your Speed is halved and you have a {@rule Fly Speed}, your {@rule Fly Speed} is also halved."
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Spell Points",
+    "source": "DMG",
+    "page": 288,
+    "ruleType": "V",
+    "edition": "2014",
+    "entries": [
+      "One way to modify how a class feels is to change how it uses its spells. With this variant system, a character who has the Spellcasting feature uses spell points instead spell slots to fuel spells. Spell points give a caster more flexibility, at the cost of greater complexity.",
+      "In this variant, each spell has a point cost based on its level. The Spell Point Cost table summarizes the cost in spell points of slots from 1st to 9th level. Cantrips don't require slots and therefore don't require spell points.",
+      "Instead of gaining a number of spell slots to cast your spells from the Spellcasting feature, you gain a pool of spell points instead. You expend a number of spell points to create a spell slot of a given level, and then use that slot to cast a spell. You can't reduce your spell points total to less than 0, and you regain all spent spell points when you finish a long rest.",
+      "Spells of 6th level and higher are particularly taxing to cast. You can use spell points to create one slot of each level of 6th or higher. You can't create another slot of the same level until you finish a long rest.",
+      "The number of spell points you have to spend is based on your level as a spellcaster, as shown in the Spell Points by Level table. Your level also determines the maximum-level spell slot you can create. Even though you might have enough points to create a slot above this maximum, you can't do so.",
+      "The Spell Points by Level table applies to {@class bard|bards}, {@class cleric|clerics}, {@class druid|druids}, {@class sorcerer|sorcerers}, and {@class wizard|wizards}. For a {@class paladin} or {@class ranger}, halve the character's level in that class and then consult the table. For a {@class fighter|fighter (Eldritch Knight)} or {@class rogue|rogue (Arcane Trickster)}, divide the character's level in that class by three.",
+      "This system can be applied to monsters that cast spells using spell slots, but it isn't recommended that you do so. Tracking spell point expenditures for a monster can be a hassle.",
+      {
+        "type": "table",
+        "caption": "Spell Point Cost",
+        "colLabels": [
+          "Spell Level",
+          "Point Cost"
+        ],
+        "colStyles": [
+          "col-6 text-center",
+          "col-6 text-center"
+        ],
+        "rows": [
+          [
+            "1st",
+            2
+          ],
+          [
+            "2nd",
+            3
+          ],
+          [
+            "3rd",
+            5
+          ],
+          [
+            "4th",
+            6
+          ],
+          [
+            "5th",
+            7
+          ],
+          [
+            "6th",
+            9
+          ],
+          [
+            "7th",
+            10
+          ],
+          [
+            "8th",
+            11
+          ],
+          [
+            "9th",
+            13
+          ]
+        ]
+      },
+      {
+        "type": "table",
+        "caption": "Spell Points by Level",
+        "colLabels": [
+          "Class Level",
+          "Spell Points",
+          "Max Spell Level"
+        ],
+        "colStyles": [
+          "col-4 text-center",
+          "col-4 text-center",
+          "col-4 text-center"
+        ],
+        "rows": [
+          [
+            "1st",
+            4,
+            "1st"
+          ],
+          [
+            "2nd",
+            6,
+            "1st"
+          ],
+          [
+            "3rd",
+            14,
+            "2nd"
+          ],
+          [
+            "4th",
+            17,
+            "2nd"
+          ],
+          [
+            "5th",
+            27,
+            "3rd"
+          ],
+          [
+            "6th",
+            32,
+            "3rd"
+          ],
+          [
+            "7th",
+            38,
+            "4th"
+          ],
+          [
+            "8th",
+            44,
+            "4th"
+          ],
+          [
+            "9th",
+            57,
+            "5th"
+          ],
+          [
+            "10th",
+            64,
+            "5th"
+          ],
+          [
+            "11th",
+            73,
+            "6th"
+          ],
+          [
+            "12th",
+            73,
+            "6th"
+          ],
+          [
+            "13th",
+            83,
+            "7th"
+          ],
+          [
+            "14th",
+            83,
+            "7th"
+          ],
+          [
+            "15th",
+            94,
+            "8th"
+          ],
+          [
+            "16th",
+            94,
+            "8th"
+          ],
+          [
+            "17th",
+            107,
+            "9th"
+          ],
+          [
+            "18th",
+            114,
+            "9th"
+          ],
+          [
+            "19th",
+            123,
+            "9th"
+          ],
+          [
+            "20th",
+            133,
+            "9th"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Spellcasting Focus",
+    "source": "PHB'24",
+    "page": 374,
+    "ruleType": "C",
+    "edition": "2024",
+    "entries": [
+      "A Spellcasting Focus is an object that certain creatures can use in place of a spell's Material components if those materials aren't consumed by the spell and don't have a cost specified. Some classes allow its members to use certain types of Spellcasting Focuses."
+    ]
+  },
+  {
+    "name": "Sphere [Area of Effect]",
+    "source": "PHB'24",
+    "page": 374,
+    "ruleType": "C",
+    "edition": "2024",
+    "entries": [
+      "A Sphere is an area of effect that extends in straight lines from a point of origin outward in all directions. The effect that creates a Sphere specifies the distance it extends as the radius of the Sphere.",
+      "A Sphere's point of origin is included in the Sphere's area of effect."
+    ]
+  },
+  {
+    "name": "Stable",
+    "source": "PHB'24",
+    "page": 374,
+    "ruleType": "C",
+    "edition": "2024",
+    "entries": [
+      "A creature is Stable if it has 0 {@rule Hit Points} but isn't required to make {@rule Death Saving Throw|Death Saving Throws}."
+    ]
+  },
+  {
+    "name": "Swim Speed",
+    "source": "PHB'24",
+    "page": 376,
+    "ruleType": "C",
+    "edition": "2024",
+    "entries": [
+      "A Swim Speed can be used to swim without expending the extra movement normally associated with swimming."
+    ]
+  },
+  {
+    "name": "Swimming",
+    "source": "PHB'24",
+    "page": 376,
+    "ruleType": "C",
+    "edition": "2024",
+    "entries": [
+      "While you're swimming, each foot of movement costs 1 extra foot (2 extra feet in {@rule Difficult Terrain|difficult terrain}). You ignore this extra cost if you have a {@rule Swim Speed} and use it to swim. At the DM's option, moving any distance in rough water might require a successful {@dc 15} Strength ({@skill Athletics}) check."
+    ]
+  },
+  {
+    "name": "Telepathy",
+    "source": "PHB'24",
+    "page": 376,
+    "ruleType": "C",
+    "edition": "2024",
+    "entries": [
+      "Telepathy is a magical ability that allows a creature to communicate mentally with another creature within a specified range. Unless a rule states otherwise, the contacted creature doesn't need to share a language with the telepath to understand this communication, but the contacted creature must be able to understand at least one language or be telepathic itself to understand.",
+      "A telepath doesn't need to see a contacted creature, and the telepath can start or end the telepathic contact at any time (no action required). Telepathic contact can't be initiated and is immediately broken if either the telepath or the other creature has the {@condition Incapacitated} condition. Telepathic contact is also broken if the contacted creature is no longer within the telepathy's range or if the telepath contacts a different creature within range.",
+      "A creature without telepathy can receive telepathic messages but can't initiate a telepathic conversation. Once a telepathic conversation starts, the non-telepath can communicate mentally to the telepath until the telepathic connection ends."
+    ]
+  },
+  {
+    "name": "Teleportation",
+    "source": "PHB'24",
+    "page": 376,
+    "ruleType": "C",
+    "edition": "2024",
+    "entries": [
+      "Teleportation is a special kind of magical transportation. If you teleport, you disappear and reappear elsewhere instantly, without moving through the intervening space. This transportation doesn't expend movement unless a rule tells you otherwise, and teleportation never provokes {@action Opportunity Attack|Opportunity Attacks}.",
+      "When you teleport, all the equipment you're wearing and carrying teleports with you. If you're touching another creature when you teleport, that creature doesn't teleport with you unless the teleportation effect says otherwise.",
+      "If the destination space of your teleportation is occupied by another creature or blocked by a solid obstacle, you instead appear in the nearest unoccupied space of your choice.",
+      "The description of a teleportation effect tells you if you must see the teleportation's destination."
+    ]
+  },
+  {
+    "name": "Temporary Hit Points",
+    "source": "PHB'24",
+    "page": 376,
+    "ruleType": "C",
+    "edition": "2024",
+    "entries": [
+      "Temporary Hit Points are granted by certain effects and act as a buffer against losing real {@rule Hit Points}."
+    ]
+  },
+  {
+    "name": "Unarmed Strike",
+    "source": "PHB'24",
+    "page": 377,
+    "ruleType": "C",
+    "edition": "2024",
+    "entries": [
+      "Instead of using a weapon to make a melee attack, you can use a punch, kick, head-butt, or similar forceful blow. In game terms, this is an Unarmed Strike—a melee attack that involves you using your body to damage, grapple, or shove a target within 5 feet of you.",
+      "Whenever you use your Unarmed Strike, choose one of the following options for its effect.",
+      {
+        "type": "entries",
+        "name": "Damage",
+        "entries": [
+          "You make an attack roll against the target. Your bonus to the roll equals your Strength modifier plus your {@rule Proficiency|Proficiency Bonus}. On a hit, the target takes Bludgeoning damage equal to 1 plus your Strength modifier."
+        ]
+      },
+      {
+        "type": "entries",
+        "name": "Grapple",
+        "entries": [
+          "The target must succeed on a Strength or Dexterity {@rule Saving Throw|saving throw} (it chooses which), or it has the {@condition Grappled} condition. The DC for the {@rule Saving Throw|saving throw} and any escape attempts equals 8 plus your Strength modifier and {@rule Proficiency|Proficiency Bonus}. This grapple is possible only if the target is no more than one size larger than you and if you have a hand free to grab it."
+        ]
+      },
+      {
+        "type": "entries",
+        "name": "Shove",
+        "entries": [
+          "The target must succeed on a Strength or Dexterity {@rule Saving Throw|saving throw} (it chooses which), or you either push it 5 feet away or cause it to have the {@condition Prone} condition. The DC for the {@rule Saving Throw|saving throw} equals 8 plus your Strength modifier and {@rule Proficiency|Proficiency Bonus}. This shove is possible only if the target is no more than one size larger than you."
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Vulnerability",
+    "source": "PHB'24",
+    "page": 377,
+    "ruleType": "C",
+    "edition": "2024",
+    "entries": [
+      "If you have Vulnerability to a {@rule Damage Types|damage type}, damage of that type is doubled against you. Vulnerability is applied only once to an instance of damage."
+    ]
+  },
+  {
+    "name": "Weapon Mastery Properties",
+    "source": "PHB'24",
+    "page": 214,
+    "ruleType": "C",
+    "edition": "2024",
+    "entries": [
+      "Each weapon has a mastery property, which is usable only by a character who has a feature, such as Weapon Mastery, that unlocks the property for the character. The properties are defined below.",
+      {
+        "type": "entries",
+        "name": "Cleave",
+        "entries": [
+          "If you hit a creature with a melee attack roll using this weapon, you can make a melee attack roll with the weapon against a second creature within 5 feet of the first that is also within your reach. On a hit, the second creature takes the weapon's damage, but don't add your ability modifier to that damage unless that modifier is negative. You can make this extra attack only once per turn.",
+          "{@i Weapons:} {@item Greataxe}, {@item Halberd}"
+        ]
+      },
+      {
+        "type": "entries",
+        "name": "Graze",
+        "entries": [
+          "If your attack roll with this weapon misses a creature, you can deal damage to that creature equal to the ability modifier you used to make the attack roll. This damage is the same type dealt by the weapon, and the damage can be increased only by increasing the ability modifier.",
+          "{@i Weapons:} {@item Glaive}, {@item Greatsword}"
+        ]
+      },
+      {
+        "type": "entries",
+        "name": "Nick",
+        "entries": [
+          "When you make the extra attack of the {@rule Weapon Properties|Light} property, you can make it as part of the Attack action instead of as a Bonus Action. You can make this extra attack only once per turn.",
+          "{@i Weapons:} {@item Dagger}, {@item Light Hammer}, {@item Scimitar}, {@item Sickle}"
+        ]
+      },
+      {
+        "type": "entries",
+        "name": "Push",
+        "entries": [
+          "If you hit a creature with this weapon, you can push the creature up to 10 feet straight away from yourself if it is Large or smaller.",
+          "{@i Weapons:} {@item Greatclub}, {@item Heavy Crossbow}, {@item Pike}, {@item Warhammer}"
+        ]
+      },
+      {
+        "type": "entries",
+        "name": "Sap",
+        "entries": [
+          "If you hit a creature with this weapon, that creature has {@rule Disadvantage} on its next attack roll before the start of your next turn.",
+          "{@i Weapons:} {@item Flail}, {@item Longsword}, {@item Mace}, {@item Morningstar}, {@item Spear}, {@item War Pick}"
+        ]
+      },
+      {
+        "type": "entries",
+        "name": "Slow",
+        "entries": [
+          "If you hit a creature with this weapon and deal damage to it, you can reduce its Speed by 10 feet until the start of your next turn. If the creature is hit more than once by weapons that have this property, the Speed reduction doesn't exceed 10 feet.",
+          "{@i Weapons:} {@item Club}, {@item Javelin}, {@item Light Crossbow}, {@item Longbow}, {@item Sling}, {@item Whip}"
+        ]
+      },
+      {
+        "type": "entries",
+        "name": "Topple",
+        "entries": [
+          "If you hit a creature with this weapon, you can force the creature to make a Constitution saving throw ({@dc 8} plus the ability modifier used to make the attack roll and your Proficiency Bonus). On a failed save, the creature has the {@condition Prone} condition.",
+          "{@i Weapons:} {@item Battleaxe}, {@item Lance}, {@item Maul}, {@item Quarterstaff}, {@item Trident}"
+        ]
+      },
+      {
+        "type": "entries",
+        "name": "Vex",
+        "entries": [
+          "If you hit a creature with this weapon and deal damage to the creature, you have {@rule Advantage} on your next attack roll against that creature before the end of your next turn.",
+          "{@i Weapons:} {@item Blowgun}, {@item Dart}, {@item Hand Crossbow}, {@item Handaxe}, {@item Pistol}, {@item Psychic Blade}, {@item Rapier}, {@item Shortbow}, {@item Shortsword}"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Weapon Properties",
+    "source": "PHB'24",
+    "page": 213,
+    "ruleType": "C",
+    "edition": "2024",
+    "entries": [
+      "Many weapons have special properties related to their use, as shown in the Weapons table. The properties are defined below.",
+      {
+        "type": "entries",
+        "name": "Ammunition",
+        "entries": [
+          "You can make a ranged attack with a weapon that has the Ammunition property only if you have ammunition to fire. Each attack expends one piece of ammunition. Drawing the ammunition is part of the attack (you need a free hand to load a one-handed weapon).",
+          "{@i Weapons:} {@item Blowgun}, {@item Hand Crossbow}, {@item Heavy Crossbow}, {@item Light Crossbow}, {@item Longbow}, {@item Pistol}, {@item Shortbow}, {@item Sling}"
+        ]
+      },
+      {
+        "type": "entries",
+        "name": "Finesse",
+        "entries": [
+          "When making an attack with a Finesse weapon, use your choice of your Strength or Dexterity modifier for the attack and damage rolls.",
+          "{@i Weapons:} {@item Dagger}, {@item Dart}, {@item Psychic Blade}, {@item Rapier}, {@item Scimitar}, {@item Shortsword}, {@item Whip}"
+        ]
+      },
+      {
+        "type": "entries",
+        "name": "Heavy",
+        "entries": [
+          "You have {@rule Disadvantage} on attack rolls with a Heavy weapon if it's a Melee weapon and your Strength score isn't at least 13 or if it's a Ranged weapon and your Dexterity score isn't at least 13.",
+          "{@i Weapons:} {@item Glaive}, {@item Greataxe}, {@item Greatsword}, {@item Halberd}, {@item Heavy Crossbow}, {@item Lance}, {@item Longbow}, {@item Maul}, {@item Pike}"
+        ]
+      },
+      {
+        "type": "entries",
+        "name": "Light",
+        "entries": [
+          "When you take the Attack action on your turn and attack with a Light weapon, you can make one extra attack as a {@rule Bonus Action} later on the same turn. That extra attack must be made with a different Light weapon, and you don't add your ability modifier to the extra attack's damage.",
+          "{@i Weapons:} {@item Club}, {@item Dagger}, {@item Hand Crossbow}, {@item Handaxe}, {@item Light Hammer}, {@item Scimitar}, {@item Shortsword}, {@item Sickle}"
+        ]
+      },
+      {
+        "type": "entries",
+        "name": "Loading",
+        "entries": [
+          "You can fire only one piece of ammunition from a Loading weapon when you use an action, a {@rule Bonus Action}, or a {@rule Reaction} to fire it, regardless of the number of attacks you can normally make.",
+          "{@i Weapons:} {@item Blowgun}, {@item Hand Crossbow}, {@item Heavy Crossbow}, {@item Light Crossbow}, {@item Pistol}"
+        ]
+      },
+      {
+        "type": "entries",
+        "name": "Range",
+        "entries": [
+          "A weapon that can be used to make a ranged attack lists two numbers. The first is the weapon's normal range, and the second indicates the weapon's maximum range. When attacking a target beyond normal range, you have {@rule Disadvantage|disadvantage} on the attack roll. You can't attack a target beyond the weapon's long range.",
+          "{@i Weapons:} {@item Blowgun}, {@item Dart}, {@item Hand Crossbow}, {@item Heavy Crossbow}, {@item Light Crossbow}, {@item Longbow}, {@item Pistol}, {@item Shortbow}, {@item Sling}"
+        ]
+      },
+      {
+        "type": "entries",
+        "name": "Reach",
+        "entries": [
+          "A Reach weapon adds 5 feet to your reach when you attack with it, as well as when determining your reach for Opportunity Attacks with it.",
+          "{@i Weapons:} {@item Glaive}, {@item Halberd}, {@item Lance}, {@item Pike}, {@item Whip}"
+        ]
+      },
+      {
+        "type": "entries",
+        "name": "Thrown",
+        "entries": [
+          "If a weapon has the Thrown property, you can throw the weapon to make a ranged attack, and you can draw that weapon as part of the attack.",
+          "{@i Weapons:} {@item Dagger}, {@item Dart}, {@item Handaxe}, {@item Javelin}, {@item Light Hammer}, {@item Psychic Blade}, {@item Spear}, {@item Trident}"
+        ]
+      },
+      {
+        "type": "entries",
+        "name": "Two-Handed",
+        "entries": [
+          "A Two-Handed weapon requires two hands when you attack with it.",
+          "{@i Weapons:} {@item Glaive}, {@item Greataxe}, {@item Greatclub}, {@item Greatsword}, {@item Halberd}, {@item Heavy Crossbow}, {@item Light Crossbow}, {@item Longbow}, {@item Maul}, {@item Pike}, {@item Shortbow}"
+        ]
+      },
+      {
+        "type": "entries",
+        "name": "Versatile",
+        "entries": [
+          "A Versatile weapon can be used with one or two hands. A damage value in parentheses appears with the property. The weapon deals that damage when used with two hands to make a melee attack.",
+          "{@i Weapons:} {@item Battleaxe}, {@item Longsword}, {@item Quarterstaff}, {@item Spear}, {@item Trident}, {@item War Pick}, {@item Warhammer}"
+        ]
+      }
+    ]
+  }
+]

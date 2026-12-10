@@ -3653,7 +3653,7 @@
         "name": "Magic Weapon",
         "type": "entries",
         "entries": [
-          "The <em>Axe of the Dwarvish Lords</em> is a magic weapon that grants a +3 bonus to attack and damage rolls made with it. The axe also functions as a {@item belt of dwarvenkind}, a {@item dwarven thrower}, and a {@item sword of sharpness}."
+          "The <em>Axe of the Dwarvish Lords</em> is a magic weapon that grants a +3 bonus to attack and damage rolls made with it. The axe also functions as a {@item belt of dwarvenkind}, a {@item dwarven thrower}, and a {@item Sharpness (enchantment)|sword of sharpness}."
         ]
       },
       {
@@ -7053,7 +7053,7 @@
       "You can use an action to place this 1-inch metal cube on the ground and speak its command word. The cube rapidly grows into a fortress that remains until you use an action to speak the command word that dismisses it, which works only if the fortress is empty.",
       "The fortress is a square tower, 20 feet on a side and 30 feet high, with arrow slits on all sides and a battlement atop it. Its interior is divided into two floors. with a ladder running along one wall to connect them. The ladder ends at a trapdoor leading to the roof. When activated, the tower has a small door on the side facing you. The door opens only at your command, which you can speak as a bonus action. It is immune to the {@spell knock} spell and similar magic, such as that of a {@item chime of opening}.",
       "Each creature in the area where the fortress appears must make a DC 15 Dexterity saving throw, taking 10d10 bludgeoning damage on a failed save, or half as much damage on a successful one. In either case, the creature is pushed to an unoccupied space outside but next to the fortress. Objects in the area that aren't being worn or carried take this damage and are pushed automatically.",
-      "The tower is made of adamantine, and its magic prevents it from being tipped over. The roof, the door, and the walls each have 100 hit points, immunity to damage from nonmagical weapons excluding siege weapons, and resistance to all other damage. Only a {@spell wish} spell can repair the fortress (this use of the spell counts as replicating a spell of 8th level or lower). Each casting of {@spell wish} causes the roof, the door, or one wall to regain 50 hit points."
+      "The tower is made of {@item adamantine}, and its magic prevents it from being tipped over. The roof, the door, and the walls each have 100 hit points, immunity to damage from nonmagical weapons excluding siege weapons, and resistance to all other damage. Only a {@spell wish} spell can repair the fortress (this use of the spell counts as replicating a spell of 8th level or lower). Each casting of {@spell wish} causes the roof, the door, or one wall to regain 50 hit points."
     ],
     "lootTables": [
       "Magic Item Table G"
@@ -13336,7 +13336,7 @@
           ],
           [
             "2",
-            "{@spell chaos bolt}"
+            "{@spell prismatic bolt}"
           ],
           [
             "3",
@@ -13801,7 +13801,7 @@
           [
             "17-18",
             "Smiting",
-            "{@spell Branding smite}"
+            "{@spell Shining smite}"
           ],
           [
             "19",
@@ -13821,7 +13821,7 @@
       "cure wounds",
       "lesser restoration",
       "greater restoration",
-      "branding smite",
+      "shining smite",
       "planar ally",
       "wind walk"
     ],
@@ -22497,7 +22497,7 @@
     "entries": [
       "Held in the dungeon of White Plume Mountain, this trident is an exquisite weapon engraved with images of waves, shells, and sea creatures. Although you must worship a god of the sea to attune to this weapon, Wave happily accepts new converts.",
       "You gain a +3 bonus to attack and damage rolls made with this magic weapon. If you score a critical hit with it, the target takes extra necrotic damage equal to half its hit point maximum.",
-      "The weapon also functions as a {@item trident of fish command} and a {@item weapon of warning}. It can confer the benefit of a {@item cap of water breathing} while you hold it, and you can use it as a {@item cube of force} by choosing the effect, instead of pressing cube sides to select it.",
+      "The weapon also functions as a {@item trident of fish command} and a {@item Warning (enchantment)|weapon of warning}. It can confer the benefit of a {@item cap of water breathing} while you hold it, and you can use it as a {@item cube of force} by choosing the effect, instead of pressing cube sides to select it.",
       {
         "name": "Sentience",
         "type": "entries",
@@ -23639,6 +23639,18 @@
     ]
   },
   {
+    "name": "Sharpness (enchantment)",
+    "source": "BREW",
+    "type": "WEN",
+    "reqAttune": true,
+    "rarity": "very rare",
+    "weight": 0,
+    "entries": [
+      "When you attack an object with this magic weapon and hit, maximize your weapon damage dice against the target.",
+      "When you attack a creature with this weapon and roll a 20 on the d20 for the attack roll, that target takes an extra 14 Slashing damage and gains 1 {@condition Exhaustion} level."
+    ]
+  },
+  {
     "name": "Sojourner's (enchantment)",
     "source": "BREW",
     "type": "WEN",
@@ -23646,6 +23658,31 @@
     "weight": -1,
     "entries": [
       "A poem, story, or map that describes a long-forgotten treasure that will make this weapon more powerful is etched on its surface."
+    ]
+  },
+  {
+    "name": "Warning (enchantment)",
+    "source": "BREW",
+    "type": "WEN",
+    "reqAttune": true,
+    "rarity": "uncommon",
+    "weight": 0,
+    "entries": [
+      "As long as this weapon is within your reach and you are attuned to it, you and allies within 30 feet of you gain the following benefits.",
+      {
+        "type": "entries",
+        "name": "Alarm",
+        "entries": [
+          "The weapon magically awakens each subject who is sleeping naturally when combat begins. This benefit doesn't wake a subject from magically induced sleep."
+        ]
+      },
+      {
+        "type": "entries",
+        "name": "Supernatural Readiness",
+        "entries": [
+          "Each subject has {@rule Advantage} on its {@rule Initiative} rolls."
+        ]
+      }
     ]
   },
   {
@@ -23682,17 +23719,17 @@
     ]
   },
   {
-    "name": "Adamantine (enchantment)",
+    "name": "Adamantine",
     "source": "BREW",
     "type": "AEN",
     "rarity": "rare",
     "weight": 10,
     "entries": [
-      "Adamantine is a magical metal and is one of the hardest substances in existence. It can be crafted into any kind of metal armor. Armor crafted from adamantine will turn critical hits into regular hits."
+      "Adamantine is a magical metal and is one of the hardest substances in existence. It can be crafted into any kind of metal armor. Armor crafted from adamantine will turn critical hits into regular hits. Weapons or ammunition crafted from adamantine always score critial hits against objects."
     ]
   },
   {
-    "name": "Mithril (enchantment)",
+    "name": "Mithril",
     "source": "BREW",
     "type": "AEN",
     "rarity": "rare",
