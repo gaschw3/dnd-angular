@@ -1,1 +1,0 @@
-import{t as A}from"./chunk-OtSLJtQX.js";import{zt as CI}from"./main-3374B43W.js";var s=(()=>{class t{transform(r){return A(r)}static{this.ɵfac=function(n){return new(n||t)}}static{this.ɵpipe=CI({name:`richText`,type:t,pure:!0})}}return t})();export{s as t};
