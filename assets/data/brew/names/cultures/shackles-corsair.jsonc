@@ -1,0 +1,54 @@
+// Freebooters and Marauders of the Shackles.
+// Given names and plain surnames come from Aerth Common unchanged; this pack only adds pirate
+// nicknames and sea-born surnames, and replaces Common's full-name and surname templates.
+{
+  "id": "shackles-corsair",
+  "bases": [{ "id": "common" }],
+  // replaces Common's full-name and surname templates; given names still use Common's
+  "templates": [
+    { "weight": 3, "pattern": "{given} '{epithet}' {surname}" },
+    { "weight": 2, "pattern": "{epithet} {given}" },
+    { "weight": 3, "pattern": "{given} {nauticalSurname}" },
+    { "weight": 1, "pattern": "Captain {given} {nauticalSurname}" },
+    { "weight": 1, "pattern": "{given} of {place}" },
+    { "weight": 2, "pattern": "{nauticalSurname}", "kind": "surname" },
+    { "weight": 1, "pattern": "{surname}", "kind": "surname" }
+  ],
+  "pools": {
+    // used both quoted mid-name (Lina 'Gallows' Sey) and in front (Lucky Sybina), so each must read
+    // well both ways
+    "epithet": {
+      "mode": "pick",
+      "samples": [
+        "Red", "Bloody", "Salty", "One-Eye", "Mad", "Black", "Lucky", "Gallows", "Silver", "Barnacle", "Squall",
+        "Powder", "Rum", "Cutlass", "Deadeye", "Grim", "Long", "Iron", "Bilge", "Crow", "Cutthroat", "Dagger",
+        "Driftwood", "Gull", "Hook", "Jolly", "Kraken", "Lantern", "Nine-Fingers", "Old", "Peg", "Quick", "Rattle",
+        "Scurvy", "Shark", "Smiling", "Splinter", "Stormy", "Sweet", "Tar", "Twice-Hanged", "Whistling", "Widow",
+        "Brass", "Dandy", "Ghost", "Hangman", "Mutiny", "Gentle", "Sunburnt", "Tidewater", "Crooked", "Patch",
+        "Fishbone", "Weasel", "Lowtide", "Calico", "Gentleman", "Blackheart", "Bones"
+      ]
+    },
+    // a sea or ship word + a body part or sailor's trade (Saltbeard, Galewake)
+    "nauticalSurname": {
+      "mode": "compound",
+      "prefixes": [
+        "Salt", "Brine", "Black", "Gale", "Storm", "Tide", "Wave", "Gull", "Anchor", "Keel", "Mast", "Rum", "Tar",
+        "Wreck", "Reef", "Kraken", "Shark", "Squall", "Sea", "Drift", "Fathom", "Bilge", "Sail", "Coral", "Pearl",
+        "Grog", "Gun", "Plank", "Cannon", "Hull"
+      ],
+      "suffixes": [
+        "beard", "water", "wake", "hook", "line", "rope", "sworn", "tooth", "eye", "heart", "spray", "bones",
+        "deck", "wind", "blood", "jaw", "crow", "ward", "rigger", "wright", "flag", "lock", "runner"
+      ],
+      "wholes": [
+        "Storm", "Morgan", "Drake", "Sparrow", "Silver", "Flint", "Rackham", "Roberts"
+      ]
+    },
+    "place": {
+      "mode": "pick",
+      "samples": [
+        "the Freebooters", "the Marauders", "Bilgebarrow"
+      ]
+    }
+  }
+}

@@ -1,0 +1,1 @@
+function r(e){return e.normalize(`NFKD`).replace(/[̀-ͯ]/g,``)}function t(e){return r(String(e??``).replace(/<[^>]*>/g,``)).toLowerCase().replace(/['’]/g,``).replace(/[^a-z0-9]+/g,`-`).replace(/^-+|-+$/g,``)}export{t as n,r as t};

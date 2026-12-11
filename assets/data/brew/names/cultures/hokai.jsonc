@@ -1,0 +1,85 @@
+// Hokai and its capital Shizomi.
+// Sound: Japanese. Every syllable is a consonant and a vowel, or a closing n; the family name comes
+// first.
+{
+  "id": "hokai",
+  "markov": {
+    "order": 3,
+    "fallbackOrder": 2,
+    "minLength": 3,
+    "maxLength": 9,
+    // sounds written with two letters, kept whole so the chain builds whole syllables
+    "digraphs": ["sh", "ch", "ts", "ky", "ry", "ny", "hy", "my", "gy"],
+    // a generated name is rejected if it matches any of these
+    "banPatterns": [
+      "(?!sh|ch|ts|[kgrnhbpmj]y|n[bcdfghjkmprstwz]|kk|tt|ss|pp)[^aeiou\\W][^aeiou\\W]", // two consonants together other than sh, ch, ts, a consonant + y (ky, ry ...), n + a consonant, or kk, tt, ss, pp
+      "[^aeioun]$", // ending on anything but a vowel or n
+      "nn$", // ending on -nn
+      "^n[^aeiouy]" // opening on n + a consonant
+    ]
+  },
+  // family name first; the Given and Surname formats come from the pools directly
+  "templates": [
+    { "weight": 1, "pattern": "{surname} {given}" }
+  ],
+  "pools": {
+    "givenMasculine": {
+      "mode": "markov",
+      "samples": [
+        "Akihiro", "Akira", "Daichi", "Daisuke", "Eiji", "Fumio", "Goro", "Hajime", "Haruki", "Haruto", "Hayato",
+        "Hideaki", "Hikaru", "Hiroshi", "Hisashi", "Ichiro", "Isamu", "Jiro", "Kaito", "Kazuki", "Kazuo", "Keiji",
+        "Kenji", "Kenta", "Kichiro", "Kohei", "Koji", "Kosuke", "Makoto", "Masaru", "Minoru", "Naoki", "Noboru",
+        "Osamu", "Raiden", "Renji", "Riku", "Ryota", "Ryuji", "Satoru", "Shigeru", "Shinji", "Shota", "Shun",
+        "Sora", "Susumu", "Tadashi", "Takeshi", "Takumi", "Taro", "Tetsuya", "Toshiro", "Tsubasa", "Yasuo",
+        "Yoshiro", "Yusuke", "Yuto", "Atsushi", "Genji", "Hachiro", "Iori", "Kaname", "Kotaro", "Masato", "Michio",
+        "Nobu", "Seiji", "Shiro", "Sota", "Takeru", "Tomoya", "Yuji", "Zenjiro", "Arata", "Ginjiro", "Haruo",
+        "Ikki", "Jinpachi", "Kyosuke", "Manabu", "Rokuro", "Sanosuke", "Tatsuo", "Yoshiaki", "Kenshin", "Musashi",
+        "Nobunaga", "Hideyoshi", "Ieyasu", "Yukimura", "Masamune", "Hanzo", "Benkei", "Yoshitsune", "Hachiman",
+        "Susanoo", "Izanagi", "Tsukuyomi", "Hiro", "Ryu", "Kintaro", "Momotaro",
+        // more real Japanese names, from the name datasets
+        "Akio", "Ayumu", "Daiki", "Hayate", "Hideki", "Hiraku", "Hiroki", "Hiroto", "Itsuki", "Juro", "Katashi",
+        "Katsu", "Katsuo", "Katsuro", "Kenichi", "Kiyoshi", "Koki", "Kota", "Kuro", "Noburu", "Nobuyuki", "Nori",
+        "Rikuto", "Ryo", "Ryoichi", "Saburo", "Shichiro", "Shin", "Sho", "Shohei", "Soma", "Taichi", "Taiki",
+        "Takahiro", "Takashi", "Takehiko", "Takuma", "Takuya", "Yamato", "Yori", "Yota", "Yudai", "Yuma", "Yuta"
+      ]
+    },
+    "givenFeminine": {
+      "mode": "markov",
+      "samples": [
+        "Aiko", "Akane", "Akemi", "Asuka", "Ayaka", "Ayame", "Chiharu", "Chika", "Chiyo", "Emi", "Fumiko", "Hana",
+        "Hanako", "Haruka", "Hikari", "Hinata", "Hiromi", "Hotaru", "Izumi", "Kaede", "Kana", "Kaori", "Kasumi",
+        "Kazumi", "Keiko", "Kiyoko", "Kohana", "Kumiko", "Mariko", "Masako", "Mayumi", "Megumi", "Michiko",
+        "Midori", "Mika", "Miki", "Minami", "Misaki", "Mitsuko", "Miyu", "Momoko", "Nanami", "Naomi", "Natsuki",
+        "Noriko", "Reiko", "Sachiko", "Sakura", "Saori", "Satsuki", "Sayuri", "Setsuko", "Shiori", "Shizuka",
+        "Suzume", "Takako", "Tamaki", "Tomoe", "Tomoko", "Tsubaki", "Wakana", "Yoshiko", "Yuka", "Yukiko", "Yumi",
+        "Yuna", "Kiku", "Sumire", "Natsu", "Akiko", "Chinatsu", "Hisako", "Isuzu", "Kyoko", "Mitsuki", "Ryoko",
+        "Shinobu", "Umeko", "Yayoi", "Amaterasu", "Izanami", "Inari", "Benten", "Kannon", "Murasaki", "Himiko",
+        "Kaguya", "Otohime", "Sakuya", "Yuki", "Haruhi", "Ume",
+        // more real Japanese names, from the name datasets
+        "Aimi", "Airi", "Atsuko", "Aya", "Ayako", "Ayane", "Ayano", "Chihiro", "Chikako", "Chiyoko", "Choko",
+        "Etsuko", "Hanae", "Haruko", "Haruna", "Hina", "Hiroko", "Hitomi", "Honoka", "Hoshi", "Hoshiko", "Junko",
+        "Kanon", "Kazue", "Kazuko", "Kimiko", "Koharu", "Kokoro", "Kotone", "Mami", "Manami", "Masami", "Masuyo",
+        "Mayu", "Miku", "Minako", "Mio", "Miu", "Miyako", "Mizuki", "Momoka", "Moriko", "Nanako", "Naoko", "Natsuko",
+        "Natsumi", "Ran", "Rei", "Riko", "Saki", "Sakurako", "Satomi", "Sayaka", "Shinju", "Sumiko", "Suzu", "Tamiko",
+        "Tomiko", "Tomomi", "Tsukiko", "Yoko", "Yua", "Yui", "Yuina", "Yuko", "Yumiko", "Yuzuki"
+      ]
+    },
+    "surname": {
+      "mode": "markov",
+      "samples": [
+        "Aoki", "Arai", "Endo", "Fujii", "Fujiwara", "Fukuda", "Goto", "Hamada", "Hara", "Hasegawa", "Hayashi",
+        "Honda", "Hoshino", "Ikeda", "Imai", "Inoue", "Ishida", "Ishikawa", "Iwasaki", "Kaneko", "Kato",
+        "Kawaguchi", "Kikuchi", "Kimura", "Kobayashi", "Kondo", "Kubo", "Kudo", "Maeda", "Maruyama", "Matsuda",
+        "Matsumoto", "Miyamoto", "Mori", "Morita", "Murakami", "Nakamura", "Nakano", "Nishida", "Noguchi", "Ogawa",
+        "Okada", "Okamoto", "Saito", "Sakamoto", "Sasaki", "Shimizu", "Suzuki", "Tachibana", "Takahashi", "Takeda",
+        "Tanaka", "Taniguchi", "Ueda", "Uchida", "Wada", "Watanabe", "Yamada", "Yamaguchi", "Yamamoto", "Yamashita",
+        "Yasuda", "Yoshida", "Akiyama", "Arakawa", "Chiba", "Fukushima", "Hirano", "Hosokawa", "Ichikawa",
+        "Kageyama", "Kurosawa", "Mizuno", "Nagata", "Ozawa", "Sugimoto", "Tsuchiya", "Umeda", "Yanagi", "Yoshikawa",
+        "Asano", "Hattori", "Kamiya", "Nishimura", "Shibata", "Tsukamoto", "Oda", "Tokugawa", "Toyotomi", "Uesugi",
+        "Date", "Sanada", "Minamoto", "Taira", "Ashikaga", "Hojo", "Urashima", "Akechi", "Shimazu", "Imagawa",
+        "Fuma"
+      ],
+      "markov": { "maxLength": 11 }
+    }
+  }
+}

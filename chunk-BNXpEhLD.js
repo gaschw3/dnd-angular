@@ -1,1 +1,0 @@
-import{n as le}from"./chunk-DiKXpcLv.js";import"./chunk-CYpRIUdR.js";import"./main-VXGNVUPP.js";export{le as DetailHeaderComponent};

@@ -1,0 +1,72 @@
+// Dwarves of the Metal Thanes.
+// Sound: short, hard and Norse-flavoured. Masculine names end in -grim, -rik, -vald, -dur and the
+// like; feminine names in -a, -dis, -run and -hild.
+// Clan names are compounds of a metal, stone or forge word and a body or craft word (Ironbraid,
+// Granitehewer). They are deliberately not the seven great houses of the Thanes, which are left
+// unnamed here.
+{
+  "id": "dwarf-thanes",
+  "markov": {
+    "order": 3,
+    "fallbackOrder": 2,
+    "minLength": 4,
+    "maxLength": 9,
+    // a generated name is rejected if it matches any of these
+    "banPatterns": [
+      "[^aeiouy]{4}", // four consonants in a row
+      "^[^aeiouy]{3}", // opening on three consonants
+      "([^aeiouy])\\1[^aeiouy]" // a doubled consonant without a vowel after it
+    ]
+  },
+  // patronymics add -sson or -sdottir to a generated parent's name (Varroksson, Ketildsdottir)
+  "templates": [
+    { "weight": 6, "pattern": "{given} {clan}" },
+    { "weight": 2, "pattern": "{given} {givenMasculine}sson", "gender": "masculine" },
+    { "weight": 2, "pattern": "{given} {givenFeminine}sdottir", "gender": "feminine" },
+    { "weight": 1, "pattern": "{given} of Clan {clan}" },
+    { "weight": 1, "pattern": "{clan}", "kind": "surname" }
+  ],
+  "pools": {
+    "givenMasculine": {
+      "mode": "markov",
+      "samples": [
+        "Agrim", "Aldrok", "Arnvald", "Balgrim", "Bardrik", "Belgar", "Bofrik", "Bolverk", "Brandar", "Bruni",
+        "Dorvik", "Draknar", "Dulgrim", "Durgan", "Edrun", "Faldrin", "Falgar", "Fenrik", "Gamlin", "Gharrok",
+        "Gormund", "Grimvald", "Grundar", "Gunnvar", "Haldor", "Hargrim", "Hjalmar", "Horvik", "Hrolgar", "Ivgar",
+        "Jorvund", "Kaldrek", "Karrum", "Kelmund", "Kharbek", "Kordrin", "Krundar", "Lodvar", "Magnir", "Mordrek",
+        "Nalgrim", "Norbek", "Oddvar", "Olgrim", "Orvald", "Ragnor", "Rakki", "Ruddrik", "Skaldin", "Snorvik",
+        "Stigar", "Storrik", "Sunnar", "Thalgrim", "Thjorn", "Thrandur", "Torgal", "Torvund", "Tulgar", "Ulgrim",
+        "Ulvrek", "Vagnar", "Valdrik", "Vigmund", "Volgrim", "Yngvar", "Bramdur", "Gelmir", "Haddrin", "Holgar",
+        "Jarngrim", "Korgun", "Mundar", "Ostrik", "Rodvar", "Skarn", "Tholvar", "Varrok", "Brodgar", "Dagrim",
+        "Hemrik", "Orgrim", "Thurvak", "Thorin", "Thrain", "Oin", "Gloin", "Balin", "Dwalin", "Fili", "Bifur",
+        "Bofur", "Bombur", "Barrowin", "Breunor", "Dain", "Torbran"
+      ]
+    },
+    "givenFeminine": {
+      "mode": "markov",
+      "samples": [
+        "Agna", "Aldis", "Asgerd", "Bera", "Bodvild", "Borgna", "Brynja", "Dagny", "Dalla", "Disa", "Eidra",
+        "Embla", "Finna", "Frida", "Geira", "Gerdrun", "Gudrid", "Gunnhild", "Hallveig", "Helga", "Herdis",
+        "Hildra", "Hjordis", "Ingra", "Jorunn", "Kadrun", "Katla", "Kelda", "Ketilda", "Lofna", "Magna", "Nanna",
+        "Odda", "Ragna", "Ranveig", "Rikka", "Runa", "Sigrun", "Solveig", "Svala", "Thora", "Thordis", "Thrudra",
+        "Torgerd", "Tova", "Ulfa", "Unna", "Valdis", "Vigdis", "Yrsa", "Bolda", "Dagrun", "Erna", "Grima", "Hulda",
+        "Ingrid", "Jarna", "Kolla", "Malda", "Nordis", "Orma", "Rangrid", "Sefa", "Steina", "Tyra", "Vala", "Hedda",
+        "Isgerd", "Arnhild", "Brenna", "Dorna", "Gilda", "Hrefna", "Kalda", "Morna", "Ostra", "Signy", "Torva",
+        "Dori", "Nori", "Kili", "Magda"
+      ]
+    },
+    // every prefix pairs with every suffix; a pair that repeats itself (Hammerhammer) is skipped
+    "clan": {
+      "mode": "compound",
+      "prefixes": [
+        "Iron", "Steel", "Copper", "Bronze", "Silver", "Gold", "Stone", "Granite", "Flint", "Coal", "Ember",
+        "Anvil", "Hammer", "Forge", "Deep", "Under", "Grey", "Black", "Red", "Ore", "Rune", "Bellows", "Slag",
+        "Cinder", "Gem", "Garnet", "Basalt", "Marble", "Rock", "Ash", "Tin", "Lode"
+      ],
+      "suffixes": [
+        "beard", "brow", "fist", "hand", "helm", "shield", "mantle", "forge", "delve", "vein", "brand", "hammer",
+        "axe", "heart", "back", "braid", "grip", "hewer", "born", "mane", "tongue", "shoulder", "master"
+      ]
+    }
+  }
+}

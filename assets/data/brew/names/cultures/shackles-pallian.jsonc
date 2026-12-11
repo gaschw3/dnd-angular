@@ -1,0 +1,18 @@
+// The Pallian Republic's people in the Shackles: Company factors, planters and their families.
+// Sound: an Ilian and Fioran mix, leaning Ilian. Each name part comes whole from one pack, so a name
+// mixes the two at the seams (Hubert di Lorenzo, Lorenzo Hartwell) rather than inside a word.
+// No pools of its own: everything is inherited.
+{
+  "id": "shackles-pallian",
+  "bases": [{ "id": "common", "weight": 0.6 }, { "id": "fiora", "weight": 0.4 }],
+  // the inherited Common and Fiora templates stay, sharing baseWeight beside these. Merchant houses
+  // double-barrel two surnames, and East Trading Company men are titled Factor.
+  "templateMode": "append",
+  "baseWeight": 10,
+  "templates": [
+    { "weight": 3, "pattern": "{given} {surname}-{surname}" },
+    { "weight": 2, "pattern": "Factor {given} {surname}" },
+    { "weight": 1, "pattern": "{given} {surname} of the Company" },
+    { "weight": 3, "pattern": "{surname}-{surname}", "kind": "surname" }
+  ]
+}

@@ -1,1 +1,0 @@
-import{t as A}from"./chunk-Bd0g6WmY.js";import{vr as vI}from"./main-VXGNVUPP.js";var s=(()=>{class t{transform(r){return A(r)}static{this.ɵfac=function(n){return new(n||t)}}static{this.ɵpipe=vI({name:`richText`,type:t,pure:!0})}}return t})();export{s as t};

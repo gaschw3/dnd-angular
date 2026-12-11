@@ -1,0 +1,193 @@
+// Pfennig, the grim remnant of a fallen noble kingdom.
+// Sound: old and strange. Arthurian names worn down and respelled (Bedwyr, Medraut, Gwenivar, Myrrodin)
+// beside Welsh, Breton, Cornish and Irish legend and the paladins of the old chansons. Knights are
+// known by their deeds, their orders and their blades as much as their families.
+// Real and legendary names are fine as samples; the chain respells them into Pfennig's own.
+{
+  "id": "pfennig",
+  "markov": {
+    "order": 3,
+    "fallbackOrder": 2,
+    "minLength": 4,
+    "maxLength": 10,
+    // old names come through unchanged fairly often, which suits a kingdom living on its past
+    "allowTrainingRate": 0.3,
+    // Welsh pairs read as single sounds
+    "digraphs": ["ll", "dd", "ff", "ch", "th", "rh", "gw"],
+    // w and y count as vowels, as in Bedwyr and Myrrodin
+    // a generated name is rejected if it matches any of these
+    "banPatterns": [
+      "[^aeiouwy]{4}", // four consonants in a row
+      "^[^aeiouwy]{3}", // opening on three consonants
+      "[^aeiouwy]w$" // a w straight after a consonant at the end (Conw)
+    ]
+  },
+  // Knights go by deed (the Dark Star), by order and office (Blade of Briars), by house (Pendragon) or
+  // by father: ad is "son of", ap "daughter of". Names run on without commas, as in the old lists.
+  "templates": [
+    { "weight": 3, "pattern": "{given} {house}" },
+    { "weight": 3, "pattern": "{given} the {epithet}" },
+    { "weight": 3, "pattern": "{given} {role} of {domain}" },
+    { "weight": 2, "pattern": "{given} ad {givenMasculine}", "gender": "masculine" },
+    { "weight": 2, "pattern": "{given} ap {givenMasculine}", "gender": "feminine" },
+    { "weight": 1, "pattern": "{given} of {domain}" },
+    { "weight": 2, "pattern": "{given} of {place}" },
+    { "weight": 1, "pattern": "{given} {title}" },
+    { "weight": 1, "pattern": "{given} Bearer of {blade}" },
+    { "weight": 3, "pattern": "{house}", "kind": "surname" },
+    { "weight": 1, "pattern": "ap {givenMasculine}", "kind": "surname" }
+  ],
+  "pools": {
+    "givenMasculine": {
+      "mode": "markov",
+      "samples": [
+        "Espen", "Godfrey", "Percival", "Bedwyr", "Medraut", "Omri", "Gavan", "Galeas", "Myrrodin", "Artos",
+        "Uther", "Gawain", "Gwalchmai", "Gareth", "Gaheris", "Agravain", "Lancelot", "Galahad", "Bors", "Lionel",
+        "Ector", "Cai", "Bedivere", "Lamorak", "Pellinore", "Pelles", "Pellam", "Tristan", "Drustan", "March",
+        "Palamedes", "Dinadan", "Safir", "Yvain", "Owain", "Urien", "Gorlois", "Balin", "Balan", "Garlon",
+        "Accolon", "Meleagant", "Bercilak", "Peredur", "Geraint", "Erec", "Culhwch", "Mabon", "Pryderi", "Pwyll",
+        "Manawydan", "Bran", "Efnisien", "Gwydion", "Lleu", "Gronw", "Taliesin", "Myrddin", "Emrys",
+        "Vortigern", "Ambrosius", "Cadwallon", "Caradoc", "Cynon", "Dagonet", "Elyan", "Galehaut", "Hoel",
+        "Lucan", "Madoc", "Mordred", "Morholt", "Pelleas", "Rience", "Sagramore", "Brunor", "Gwyn", "Gwythyr",
+        "Lludd", "Arawn", "Hafgan", "Teyrnon", "Menw", "Fionn", "Fergus", "Conall", "Lugh", "Nuada", "Diarmuid",
+        "Ossian", "Cormac", "Naoise", "Roland", "Olivier", "Ganelon", "Ogier", "Turpin", "Naimon", "Fierabras",
+        "Renaud", "Astolfo", "Gideon", "Lothar", "Aldous", "Edric",
+        // real Old English and Norman names
+        "Achard", "Baldric", "Cenric", "Crispian", "Dederick", "Eadric",
+        "Ethelred", "Godwin", "Hamnet", "Hamon", "Hopkin",
+        "Larkin", "Leofwine", "Nichol", "Osgar", "Osmund", "Oswald", "Oswin",
+        "Randel", "Rayner", "Stace", "Wilkin", "Wulfric", "Wybert", "Wymond",
+        // real Welsh, Cornish, Breton and Irish names
+        "Aled", "Alun", "Alwyn", "Amis", "Arwyn", "Awstin",
+        "Berwyn", "Bleddyn", "Brynmor", "Cadell", "Cadfael", "Cadfan", "Cadoc",
+        "Cadogan", "Caerwyn", "Caradog", "Carwyn", "Celyn", "Cledwyn", "Colwyn", "Conlach",
+        "Dafydd", "Dagda", "Daveth", "Delwyn", "Deniel", "Dewydd", "Diarmit",
+        "Dilwyn", "Drystan", "Dylan", "Emyr", "Erwann",
+        "Geralt", "Gethin", "Glendower",
+        "Glyndwr", "Guiscard", "Gwenneg",
+        "Gwillym", "Gwynfor", "Gwynn", "Hector", "Hedwyn",
+        "Iago", "Iestyn", "Ieuan", "Ilar", "Iolyn", "Iorwerth", "Islwyn", "Ithel", "Jago",
+        "Jowan", "Judoc", "Leolin", "Llew", "Llyr", "Llywelyn",
+        "Lugaid", "Lugos", "Madog", "Maldwyn", "Medrod",
+        "Merfyn", "Merlin", "Madred", "Mostyn", "Nuadha",
+        "Peter", "Pierrick", "Piran", "Rheinallt", "Rhydderch",
+        "Rhys", "Stefan", "Talfryn", "Tancred", "Taranis", "Tegid", "Trahaearn", "Traherne", "Trefor",
+        "Trystan", "Uthyr", "Winoc", "Wischard", "Wynfor"
+      ]
+    },
+    "givenFeminine": {
+      "mode": "markov",
+      "samples": [
+        "Marika", "Morgain", "Gwenivar", "Nimue", "Renalla", "Miquella", "Melania", "Guinevere", "Gwenhwyfar",
+        "Igraine", "Ygerna", "Morgause", "Morgana", "Elaine", "Enid", "Isolde", "Iseult", "Brangaine", "Lynette",
+        "Lunete", "Laudine", "Ragnelle", "Dindrane", "Blanchefleur", "Viviane", "Niniane", "Clarissant", "Kundry",
+        "Repanse", "Sigune", "Orgeluse", "Arnive", "Rhiannon", "Branwen", "Arianrhod", "Blodeuwedd", "Cerridwen",
+        "Creiddylad", "Olwen", "Goewin", "Cigfa", "Modron", "Gwenllian", "Angharad", "Morfudd", "Tegau",
+        "Essyllt", "Elen", "Luned", "Dwynwen", "Ceinwen", "Nest", "Deirdre", "Etain", "Niamh", "Grainne", "Emer",
+        "Fand", "Macha", "Medb", "Brigid", "Scathach", "Aife", "Alarune", "Aude", "Bradamante", "Marfisa",
+        "Angelica", "Galiene", "Elisena", "Oriana", "Esclarmonde", "Melusine", "Ettard", "Lyonors", "Sebile",
+        "Tristana",
+        // real Old English and medieval English names
+        "Aldreda", "Elfleda", "Eppie", "Ermintrude", "Etheldreda", "Ethelinda",
+        "Euphemia", "Gytha", "Meggy", "Melicent", "Meriel", "Permelia",
+        "Pleasance", "Rohese", "Royse", "Tacey", "Temperance",
+        // real Welsh, Cornish, Breton and Irish names
+        "Aalis", "Aderyn", "Aerona", "Aeronwen", "Aeronwy", "Afanen", "Andraste", "Annick", "Anwen",
+        "Aoife", "Aranrhod", "Bethan", "Betrys", "Blejan", "Blodeuyn", "Briallen", "Brighid", "Brigit",
+        "Carys", "Cateline", "Catrin", "Ceridwen", "Cerridwyn", "Cerys", "Daireann", "Delyth",
+        "Deryn", "Dilwen", "Eiluned", "Eilwen", "Eirlys", "Eirwen", "Elain",
+        "Eleri", "Elin", "Elowen", "Epona",
+        "Gaenor", "Guenevere", "Gwendolen", "Gwendolyn", "Gwenfrewi", "Gwenith",
+        "Gladus", "Gladys", "Gwyneira", "Gwyneth", "Isolda",
+        "Jehanne", "Katell", "Lewella", "Mabyn", "Maela", "Maeve", "Mair",
+        "Mairwen", "Mared", "Marged", "Meinir", "Meinwen", "Meiriona", "Melisende",
+        "Merryn", "Morgaine", "Morgen", "Morrigan", "Morwen", "Morwenna",
+        "Nessa", "Nerys", "Nesta", "Nolwenn", "Rhian", "Rhianon", "Rhonwen", "Rhosyn", "Rhoslyn", "Roslyn",
+        "Seren", "Siobhan", "Sinead", "Siwan", "Ysolt"
+      ]
+    },
+    // houses: the old great names, and Cornish and Breton lines (Tre, Pol, Pen and Ker) built new
+    "house": {
+      "mode": "compound",
+      "prefixes": ["Tre", "Pol", "Pen", "Ker", "Caer", "Llan", "Bryn", "Mor", "Dun"],
+      "suffixes": [
+        "dragon", "mayne", "glase", "hallow", "dennis", "rose", "garth", "wyn", "gwyn", "aron", "venna", "wartha",
+        "lowen", "dreth", "veddan", "goss", "myrr"
+      ],
+      "wholes": [
+        "Pendragon", "du Lac", "le Fay", "de Gaunes", "de Ganis", "de Galis", "le Noir", "le Blanc", "de Maris",
+        "Tremayne", "Trelawney", "Polglase", "Penhallow", "Pendennis", "Penrose", "Polwhele", "Tregarthen",
+        "Trevelyan", "Kernow", "Dalmyrr"
+      ]
+    },
+    // deed-names: an adjective and a thing (the Dark Star), or a name earned whole (the Blood Handed)
+    "epithet": {
+      "mode": "compound",
+      "prefixes": [
+        "Dark", "Unborn", "Pale", "Hollow", "Weeping", "Iron", "Grey", "Last", "Black", "White", "Red", "Green",
+        "Silent", "Sleeping", "Burning", "Broken", "Crownless", "Fallen", "Drowned", "Thorned"
+      ],
+      "middles": [" "],
+      "suffixes": [
+        "Star", "Hand", "Knight", "Moon", "Crown", "Thorn", "Wolf", "Hound", "Lance", "Rose", "Tower", "Wyrm",
+        "Spear", "Shield", "Heart", "Grail", "Raven", "Sword"
+      ],
+      "wholes": [
+        "Traitor", "Blood Handed", "Fair", "Faithless", "Twice-Born", "Unbidden", "Oathbreaker", "Kinslayer",
+        "Lame", "Unready", "Undying", "Forsworn", "Grail-Blind", "Moon-Touched", "Ever-Sleeping", "Ill-Starred"
+      ]
+    },
+    // offices in an order (Blade of Briars, Witch of the Wilds), picked to match the given name
+    "roleMasculine": {
+      "mode": "pick",
+      "samples": [
+        "Blade", "Knight", "Lord", "Hound", "Lance", "Warden", "Champion", "Wolf", "Shield", "Seer", "Herald",
+        "Spear", "Crow", "Fang", "Wizard"
+      ]
+    },
+    "roleFeminine": {
+      "mode": "pick",
+      "samples": [
+        "Witch", "Lady", "Dahlia", "Rose", "Blade", "Knight", "Warden", "Maid", "Seer", "Lance", "Thorn", "Crow",
+        "Lily", "Swan", "Sorceress"
+      ]
+    },
+    // the wilds, orders and oaths a knight is sworn to
+    "domain": {
+      "mode": "pick",
+      "samples": [
+        "the Wilds", "Briars", "the Lake", "the Golden Order", "the Hollow Hills", "the Thorn", "the Mere",
+        "the Barrow", "the Red Branch", "the White Hart", "the Weeping Tower",
+        "the Long Night", "the Last Light", "the Sunken Bell", "the Fallen Star", "the Dahlia", "Briar and Bone",
+        "the Grey Wood", "the Drowned Isles", "the Silver Hand", "the Pale Court", "Ash and Ember"
+      ]
+    },
+    // grand titles that stand on their own (Myrrodin Archmage Eternal)
+    "title": {
+      "mode": "pick",
+      "samples": [
+        "Archmage Eternal", "Knight Errant", "Grand Warden", "Keeper of the Tower",
+        "Last of Seven", "Thrice-Crowned", "Hierophant of the Lake", "Voice of the Barrow"
+      ]
+    },
+    // named blades: the chain respells the old ones into new (Areadbhar, Fragarach, Rhongomiant)
+    "blade": {
+      "mode": "markov",
+      "samples": [
+        "Areadbhar", "Fragarach", "Rhongomiant", "Caladbog", "Crewennan", "Arondight", "Failnaught",
+        "Hauteclere", "Excalibur", "Caliburn", "Clarent", "Carnwennan", "Galatine", "Secace", "Seure",
+        "Marmyadose", "Durendal", "Joyeuse", "Almace", "Curtana", "Courtain", "Dyrnwyn", "Caladbolg",
+        "Moralltach", "Beagalltach", "Hrunting", "Naegling", "Tyrfing", "Balmung", "Mimung", "Sauvagine",
+        "Precieuse", "Merveilleuse", "Gramr", "Lúin", "Rhongomyniad", "Prydwen"
+      ],
+      "markov": { "minLength": 5, "maxLength": 12, "allowTrainingRate": 0.5 }
+    },
+    // places a Pfennig knight is "of"
+    "place": {
+      "mode": "pick",
+      "samples": [
+        "Grymforge", "Lock Dalmyrr", "Camlann Swamp", "Wyrmbarrow", "Margosh", "the Academy of Royal Dahlia"
+      ]
+    }
+  }
+}
