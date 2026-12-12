@@ -41,6 +41,8 @@ Just because I'll probably forget:
 
 `npm run deploy` rebuilds the map images (`npm run build:map`) and then runs `ng deploy --base-href="https://gaschw3.github.io/dnd-angular/"` (base-href is required like this, it doesn't work per the cli-githubpage docs)
 
+If you're on Windows, don't run `ng deploy`, it fails because there are so many map tiles. The npm script runs `scripts/batch-git-rm.cjs` to get around it.
+
 The map images are git-ignored and built from the source art listed in `scripts/map-sources.json`, so deploy from a machine that has that art.
 
 Should update within a few minutes to most recent version.
