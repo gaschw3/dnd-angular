@@ -129,6 +129,8 @@
   <main id="main-content" class="container-fluid" [class.bookmarks-open]="bookmarks.isOpen()" tabindex="-1">
     <router-outlet></router-outlet>
   </main>
+  <!-- not deferred, so it can't miss the service worker's message -->
+  <app-update-banner />
   <!-- keep these guys out of the first load until page idle or first use -->
   @defer (on idle; when quickSearch.isOpen()) {
     <app-quick-search />

@@ -17,6 +17,7 @@ import { QuickSearchService } from './shared/quick-search/quick-search.service';
 import { ScrollTopComponent } from './shared/scroll-top/scroll-top.component';
 import { BookmarksService } from './shared/services/bookmarks.service';
 import { ThemeService } from './shared/services/theme.service';
+import { UpdateBannerComponent } from './shared/update-banner/update-banner.component';
 
 // index.html has the gtag id
 declare const gtag: ((command: 'event', name: 'page_view', params: { page_path: string; page_location: string }) => void) | undefined;
@@ -36,7 +37,8 @@ const SCROLL_OFFSET_PX = 80;
     BookmarksTrayComponent,
     DiceTrayComponent,
     HoverCardComponent,
-    BookshelfComponent
+    BookshelfComponent,
+    UpdateBannerComponent
   ],
   selector: 'app-root',
   templateUrl: './app.component.html',

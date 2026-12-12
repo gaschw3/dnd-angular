@@ -1,0 +1,34 @@
+// under the navbar on small screens, where the dice tray and scroll button fill the bottom edge; between them on large ones,
+// starting right of center to keep off the list pages' pager.
+// z-index sits above the map but below the navbar, so the open mobile menu covers it
+.update-banner {
+  position: fixed;
+  top: calc(56px + var(--theme-nav-overhang, 0px) + 0.75rem);
+  left: 50%;
+  z-index: 1015;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 0.5rem 0.5rem 1rem;
+  border: 1px solid var(--theme-input-border, rgba(127, 127, 127, 0.4));
+  border-radius: 0.5rem;
+  background-color: var(--theme-card-color);
+  color: var(--theme-text-color);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+  white-space: nowrap;
+
+  @media (min-width: 992px) {
+    top: auto;
+    bottom: 1.25rem;
+    left: 52%;
+    transform: none;
+  }
+}
+
+.update-banner-close {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  padding: 0.25rem 0.5rem;
+}

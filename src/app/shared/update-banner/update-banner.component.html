@@ -1,0 +1,12 @@
+<!-- the status wrapper is always on the page so screen readers notice the banner arriving in it -->
+<div role="status">
+  @if (updateReady()) {
+    <div class="update-banner">
+      <span>Update available</span>
+      <button type="button" class="btn btn-sm btn-primary" (click)="reload()">Reload</button>
+      <button type="button" class="update-banner-close" aria-label="Dismiss update notice" (click)="dismiss()">
+        <fa-icon [icon]="faXmark" aria-hidden="true" />
+      </button>
+    </div>
+  }
+</div>
