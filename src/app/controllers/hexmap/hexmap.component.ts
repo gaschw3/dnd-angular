@@ -1,14 +1,15 @@
-import { AfterViewInit, ChangeDetectionStrategy, Component, DestroyRef, ElementRef, computed, effect, inject, isDevMode, signal, viewChild } from '@angular/core';
+import { AfterViewInit, Component, DestroyRef, ElementRef, computed, effect, inject, isDevMode, signal, viewChild } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Title } from '@angular/platform-browser';
 import { ActivatedRoute, NavigationEnd, Router } from '@angular/router';
 import * as L from 'leaflet';
 import { IconComponent } from 'src/app/shared/icon/icon.component';
 import { faArrowLeft } from '@fortawesome/free-solid-svg-icons';
-import { filter, forkJoin, startWith } from 'rxjs';
+import { filter, firstValueFrom, forkJoin, startWith } from 'rxjs';
 
 import { GazetteerEntry, hasMoreToRead } from 'src/app/models/gazetteer';
 import { MAP_LABEL_KINDS, MAP_PLACE_KINDS, MAP_ROOT, MapLabelKind, MapLocal, MapLocationsData, MapPlaceKind, MapRegion, mapEntryId } from 'src/app/models/map-location';
+import { loadGoogleFonts } from 'src/app/shared/helpers/google-fonts';
 import { whenIdle } from 'src/app/shared/helpers/idle';
 import { prefersReducedMotion } from 'src/app/shared/helpers/motion';
 import { pageTitle } from 'src/app/shared/helpers/navigation';
@@ -30,6 +31,8 @@ import { LeavingMap, MapView, hidePane, showPane, transitionMaps } from './map-t
 
 // lazy stylesheet bundling leaflet.css, _map-labels.scss, _map-controls.scss, and _map-effects.scss
 const MAP_CSS = 'map.css';
+// the label fonts, on every theme
+const MAP_FONTS = ['Cinzel:wght@400..700', 'Fondamento', 'IM+Fell+English:ital@0;1'];
 
 // how long the ring marking a linked place stays up
 const HIGHLIGHT_MS = 2200;
@@ -71,8 +74,7 @@ const LOCAL_OVERLAYS: OverlaySpec[] = [
   imports: [IconComponent, MapAlignComponent, MapPlaceCardComponent, MapRulerComponent, MapSearchComponent],
   selector: 'app-hexmap',
   templateUrl: './hexmap.component.html',
-  styleUrls: ['./hexmap.component.scss'],
-  changeDetection: ChangeDetectionStrategy.OnPush
+  styleUrls: ['./hexmap.component.scss']
 })
 export class HexmapComponent implements AfterViewInit {
   readonly faArrowLeft = faArrowLeft;
@@ -112,6 +114,8 @@ export class HexmapComponent implements AfterViewInit {
   private route = inject(ActivatedRoute);
   private router = inject(Router);
   private title = inject(Title);
+  // settles once the font stylesheet has loaded or failed; the map doesn't wait for it
+  private readonly mapFonts = firstValueFrom(loadGoogleFonts(MAP_FONTS)).catch(() => undefined);
   private mapData?: MapLocationsData;
   // places that don't stay put (the Mysterious Isle, ships), and the active map's hook for moving their pins
   private movers: Mover[] = [];
@@ -919,8 +923,8 @@ export class HexmapComponent implements AfterViewInit {
     this.refreshLabels = update;
     map.on('moveend overlayadd overlayremove', () => update());
     update();
-    // re-measure once async web fonts finish swapping in
-    document.fonts?.ready.then(() => {
+    // re-measure once async web fonts finish swapping in; document.fonts only knows about them after their stylesheet
+    this.mapFonts.then(() => document.fonts?.ready).then(() => {
       if (!destroyed()) {
         clearLabelBoxes(painted);
         update(true);
