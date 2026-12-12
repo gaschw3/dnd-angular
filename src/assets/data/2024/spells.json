@@ -1031,7 +1031,7 @@
       "source": "PHB'24",
       "page": 242,
       "level": 2,
-      "school": "A",
+      "school": "N",
       "time": [
         {
           "number": 1,
@@ -1054,7 +1054,14 @@
         }
       ],
       "entries": [
-        "You tap into your life force to heal yourself. Roll one or two of your unexpended {@variantrule Hit Point Dice}, and regain a number of {@variantrule Hit Points} equal to the roll's total plus your spellcasting ability modifier. Those dice are then expended."
+        "You tap into your life force to heal yourself. Roll one or two of your unexpended {@variantrule Hit Point Dice}, and regain a number of {@variantrule Hit Points} equal to the roll's total plus your spellcasting ability modifier. Those dice are then expended.",
+        {
+          "type": "inset",
+          "name": "3rd Ecumenical Spell Council of Capital",
+          "entries": [
+            "It's right there in the spellform: the caster draws on their own life force. Healing magic is Necromantic in nature, even when Wizards do it."
+          ]
+        }
       ],
       "entriesHigherLevel": [
         {
@@ -1193,7 +1200,7 @@
       "source": "PHB'24",
       "page": 243,
       "level": 9,
-      "school": "N",
+      "school": "C",
       "time": [
         {
           "number": 1,
@@ -1229,7 +1236,14 @@
         "A target's astral form resembles its body in almost every way, replicating its game statistics and possessions. The principal difference is the addition of a silvery cord that trails from between the shoulder blades of the astral form. The cord fades from view after 1 foot. If the cord is cut—which happens only when an effect states that it does so—the target's body and astral form both die.",
         "A target's astral form can travel through the Astral Plane. The moment an astral form leaves that plane, the target's body and possessions travel along the silver cord, causing the target to re-enter its body on the new plane.",
         "Any damage or other effects that apply to an astral form have no effect on the target's body and vice versa. If a target's body or astral form drops to 0 {@variantrule Hit Points}, the spell ends for that target. The spell ends for all the targets if you take a {@action Magic} action to dismiss it.",
-        "When the spell ends for a target who isn't dead, the target reappears in its body and exits the state of suspended animation."
+        "When the spell ends for a target who isn't dead, the target reappears in its body and exits the state of suspended animation.",
+        {
+          "type": "inset",
+          "name": "Notes from the Most Recent Magisterial Conclave",
+          "entries": [
+            "Leaving one's body behind looks alarmingly like death, hence the old classification, but no vital energy is affected. Planar travel is in the realm of Conjuration."
+          ]
+        }
       ],
       "conditionInflict": [
         "unconscious"
@@ -1852,7 +1866,7 @@
       "source": "PHB'24",
       "page": 245,
       "level": 3,
-      "school": "A",
+      "school": "N",
       "time": [
         {
           "number": 1,
@@ -5524,7 +5538,7 @@
       "source": "PHB'24",
       "page": 258,
       "level": 1,
-      "school": "T",
+      "school": "C",
       "time": [
         {
           "number": 1,
@@ -5568,6 +5582,13 @@
                 "You destroy up to 10 gallons of water in an open container within range. Alternatively, you destroy fog in a 30-foot Cube within range."
               ]
             }
+          ]
+        },
+        {
+          "type": "inset",
+          "name": "Notes from the Most Recent Magisterial Conclave",
+          "entries": [
+            "Unlike food, water does have a plane of its own. This spell simply summons water from the Plane of Water or returns it there, which is Conjuration in both directions."
           ]
         }
       ],
@@ -7268,7 +7289,7 @@
       "source": "PHB'24",
       "page": 265,
       "level": 1,
-      "school": "T",
+      "school": "V",
       "time": [
         {
           "number": 1,
@@ -7295,7 +7316,14 @@
         }
       ],
       "entries": [
-        "The target takes an extra {@damage 2d8} Radiant damage from the attack. The damage increases by {@dice 1d8} if the target is a Fiend or an Undead."
+        "The target takes an extra {@damage 2d8} Radiant damage from the attack. The damage increases by {@dice 1d8} if the target is a Fiend or an Undead.",
+        {
+          "type": "inset",
+          "name": "3rd Ecumenical Spell Council of Capital",
+          "entries": [
+            "Moved to Evocation in curricula to sit with divine favor, though this spell and others like it are more properly classified as 'Divinitus' magic and fall outside the normal bounds of categorization."
+          ]
+        }
       ],
       "entriesHigherLevel": [
         {
@@ -7641,7 +7669,7 @@
       "source": "PHB'24",
       "page": 266,
       "level": 2,
-      "school": "T",
+      "school": "V",
       "time": [
         {
           "number": 1,
@@ -7670,7 +7698,14 @@
         }
       ],
       "entries": [
-        "You touch one willing creature, and choose Acid, Cold, Fire, Lightning, or Poison. Until the spell ends, the target can take a {@action Magic} action to exhale a 15-foot Cone. Each creature in that area makes a Dexterity saving throw, taking {@damage 3d6} damage of the chosen type on a failed save or half as much damage on a successful one."
+        "You touch one willing creature, and choose Acid, Cold, Fire, Lightning, or Poison. Until the spell ends, the target can take a {@action Magic} action to exhale a 15-foot Cone. Each creature in that area makes a Dexterity saving throw, taking {@damage 3d6} damage of the chosen type on a failed save or half as much damage on a successful one.",
+        {
+          "type": "inset",
+          "name": "Notes from the Most Recent Magisterial Conclave",
+          "entries": [
+            "No draconic organs are grown by the target, despite what students keep asking. As with elemental weapon, attaching the effect takes some small amount of other magic, but the effects themselves are Evocation."
+          ]
+        }
       ],
       "entriesHigherLevel": [
         {
@@ -7891,7 +7926,7 @@
       "source": "PHB'24",
       "page": 267,
       "level": 8,
-      "school": "T",
+      "school": "V",
       "time": [
         {
           "number": 1,
@@ -7937,6 +7972,13 @@
           "entries": [
             "The tremor deals 50 Bludgeoning damage to any structure in contact with the ground in the area when you cast the spell and at the end of each of your turns until the spell ends. If a structure drops to 0 {@variantrule Hit Points}, it collapses.",
             "A creature within a distance from a collapsing structure equal to half the structure's height makes a Dexterity saving throw. On a failed save, the creature takes {@damage 12d6} Bludgeoning damage, has the {@condition Prone} condition, and is buried in the rubble, requiring a DC 20 Strength ({@skill Athletics}) check as an action to escape. On a successful save, the creature takes half as much damage only."
+          ]
+        },
+        {
+          "type": "inset",
+          "name": "Notes from the Most Recent Magisterial Conclave",
+          "entries": [
+            "No earth is Transmuted here, only shaken very hard. The fissures are a consequence of the force applied, not a property of the spellform."
           ]
         }
       ],
@@ -8981,7 +9023,7 @@
       "source": "PHB'24",
       "page": 271,
       "level": 1,
-      "school": "N",
+      "school": "A",
       "time": [
         {
           "number": 1,
@@ -9005,7 +9047,14 @@
         }
       ],
       "entries": [
-        "You gain {@dice 2d4 + 4} {@variantrule Temporary Hit Points}."
+        "You gain {@dice 2d4 + 4} {@variantrule Temporary Hit Points}.",
+        {
+          "type": "inset",
+          "name": "3rd Ecumenical Spell Council of Capital",
+          "entries": [
+            "The name gives it away. No vitality is actually bestowed, only a shield of Temporary Hit Points that passes for it, and shielding is Abjuration."
+          ]
+        }
       ],
       "entriesHigherLevel": [
         {
@@ -11140,7 +11189,7 @@
       "source": "PHB'24",
       "page": 280,
       "level": 1,
-      "school": "C",
+      "school": "T",
       "time": [
         {
           "number": 1,
@@ -11169,7 +11218,14 @@
       ],
       "entries": [
         "You infuse the components used in the spell's casting with magic for the duration. A creature can take a {@variantrule Bonus Action} to eat one. Eating a fruit restores 1 {@variantrule Hit Points|Hit Point}. If a creature eats 10 infused fruits, the magic combines to provide enough nourishment to sustain a creature for one day.",
-        "Uneaten fruit disappear when the spell ends."
+        "Uneaten fruit disappear when the spell ends.",
+        {
+          "type": "inset",
+          "name": "Notes from the Most Recent Magisterial Conclave",
+          "entries": [
+            "See heroes' feast. Making food magical is Transmutation, even when the food is very small."
+          ]
+        }
       ],
       "miscTags": [
         "HL"
@@ -14359,7 +14415,7 @@
       "source": "PHB'24",
       "page": 292,
       "level": 3,
-      "school": "T",
+      "school": "V",
       "time": [
         {
           "number": 1,
@@ -14384,7 +14440,14 @@
       ],
       "entries": [
         "As your attack hits or misses the target, the weapon or ammunition you're using transforms into a lightning bolt. Instead of taking any damage or other effects from the attack, the target takes {@damage 3d12} Lightning damage on a hit or half as much damage on a miss. Each creature within 15 feet of the target then makes a Dexterity saving throw, taking {@damage 3d12} Lightning damage on a failed save or half as much damage on a successful one.",
-        "The weapon or ammunition then returns to its normal form."
+        "The weapon or ammunition then returns to its normal form.",
+        {
+          "type": "inset",
+          "name": "Notes from the Most Recent Magisterial Conclave",
+          "entries": [
+            "The arrow returns entirely unharmed, which should have been the first clue. It only carries the lightning, and lightning is Evocation."
+          ]
+        }
       ],
       "entriesHigherLevel": [
         {
@@ -16547,7 +16610,7 @@
       "source": "PHB'24",
       "page": 300,
       "level": 4,
-      "school": "C",
+      "school": "V",
       "time": [
         {
           "number": 1,
@@ -16579,7 +16642,14 @@
         "You conjure a phantom watchdog in an unoccupied space that you can see within range. The hound remains for the duration or until the two of you are more than 300 feet apart from each other.",
         "No one but you can see the hound, and it is intangible and invulnerable. When a Small or larger creature comes within 30 feet of it without first speaking the password that you specify when you cast this spell, the hound starts barking loudly. The hound has {@sense Truesight} with a range of 30 feet.",
         "At the start of each of your turns, the hound move up to 30 feet and attempts to bite one enemy. That enemy must succeed on a Dexterity saving throw or take {@damage 4d8} Force damage.",
-        "On your later turns, you can take a {@action Magic} action to move the hound up to 30 feet."
+        "On your later turns, you can take a {@action Magic} action to move the hound up to 30 feet.",
+        {
+          "type": "inset",
+          "name": "Notes from the Most Recent Magisterial Conclave",
+          "entries": [
+            "Like phantom steed, this is a force construct in the shape of an animal. No actual hounds are Conjured, faithful or otherwise."
+          ]
+        }
       ],
       "damageInflict": [
         "force"
@@ -18884,7 +18954,7 @@
       "source": "PHB'24",
       "page": 310,
       "level": 2,
-      "school": "A",
+      "school": "T",
       "time": [
         {
           "number": 1,
@@ -18911,7 +18981,14 @@
         }
       ],
       "entries": [
-        "You touch a creature and end the {@condition Poisoned} condition on it. For the duration, the target has {@variantrule Advantage} on saving throws to avoid or end the {@condition Poisoned} condition, and it has {@variantrule Resistance} to Poison damage."
+        "You touch a creature and end the {@condition Poisoned} condition on it. For the duration, the target has {@variantrule Advantage} on saving throws to avoid or end the {@condition Poisoned} condition, and it has {@variantrule Resistance} to Poison damage.",
+        {
+          "type": "inset",
+          "name": "Notes from the Most Recent Magisterial Conclave",
+          "entries": [
+            "The resistance granted might be argued as Abjuration, but the larger effect is the purification of the body. As with aura of purity, that is Transmutation."
+          ]
+        }
       ],
       "damageResist": [
         "poison"
@@ -19686,7 +19763,7 @@
       "source": "PHB'24",
       "page": 312,
       "level": 7,
-      "school": "T",
+      "school": "V",
       "time": [
         {
           "number": 1,
@@ -19717,7 +19794,14 @@
       ],
       "entries": [
         "This spell reverses gravity in a 50-foot-radius, 100-foot high Cylinder centered on a point within range. All creatures and objects in that area that aren't anchored to the ground fall upward and reach the top of the Cylinder. A creature can make a Dexterity saving throw to grab a fixed object it can reach, thus avoiding the fall upward.",
-        "If a ceiling or an anchored object is encountered in this upward fall, creatures and objects strike it just as they would during a downward fall. If an affected creature or object reaches the Cylinder's top without striking anything, it hovers there for the duration. When the spell ends, affected objects and creatures fall downward."
+        "If a ceiling or an anchored object is encountered in this upward fall, creatures and objects strike it just as they would during a downward fall. If an affected creature or object reaches the Cylinder's top without striking anything, it hovers there for the duration. When the spell ends, affected objects and creatures fall downward.",
+        {
+          "type": "inset",
+          "name": "Notes from the Most Recent Magisterial Conclave",
+          "entries": [
+            "Gravity is a force, and force is Evocation. Turning it upside down for everyone in the room is not that different from an extremely ambitious feather fall."
+          ]
+        }
       ],
       "savingThrow": [
         "dexterity"
@@ -20757,7 +20841,7 @@
       "source": "PHB'24",
       "page": 316,
       "level": 2,
-      "school": "T",
+      "school": "V",
       "time": [
         {
           "number": 1,
@@ -20785,7 +20869,14 @@
         }
       ],
       "entries": [
-        "The target hit by the strike takes an extra {@damage 2d6} Radiant damage from the attack. Until the spell ends, the target sheds {@variantrule Bright Light} in a 5-foot radius, attack rolls against it have {@variantrule Advantage}, and it can't benefit from the {@condition Invisible} condition."
+        "The target hit by the strike takes an extra {@damage 2d6} Radiant damage from the attack. Until the spell ends, the target sheds {@variantrule Bright Light} in a 5-foot radius, attack rolls against it have {@variantrule Advantage}, and it can't benefit from the {@condition Invisible} condition.",
+        {
+          "type": "inset",
+          "name": "3rd Ecumenical Spell Council of Capital",
+          "entries": [
+            "Moved to Evocation in curricula to sit with the other radiant smites, though this spell and others like it are more properly classified as 'Divinitus' magic and fall outside the normal bounds of categorization."
+          ]
+        }
       ],
       "entriesHigherLevel": [
         {
@@ -21012,7 +21103,7 @@
       "source": "PHB'24",
       "page": 317,
       "level": 7,
-      "school": "I",
+      "school": "T",
       "time": [
         {
           "number": 12,
@@ -21046,7 +21137,14 @@
         "You create a simulacrum of one Beast or Humanoid that is within 10 feet of you for the entire casting of the spell. You finish the casting by touching both the creature and a pile of ice or snow that is the same size as that creature, and the pile turns into the simulacrum, which is a creature. It uses the game statistics of the original creature at the time of casting, except it is a Construct, its {@variantrule Hit Points|Hit Point} maximum is half as much, and it can't cast this spell.",
         "The simulacrum is Friendly to you and creatures you designate. It obeys your commands and acts on your turn in combat. The simulacrum can't gain levels, and it can't take Short or Long Rests.",
         "If the simulacrum takes damage, the only way to restore its {@variantrule Hit Points} is to repair it as you take a {@variantrule Long Rest}, during which you expend components worth 100 GP per {@variantrule Hit Points|Hit Point} restored. The simulacrum must stay within 5 feet of you for the repair.",
-        "The simulacrum lasts until it drops to 0 {@variantrule Hit Points}, at which point it reverts to snow and melts away. If you cast this spell again, any simulacrum you created with this spell is instantly destroyed."
+        "The simulacrum lasts until it drops to 0 {@variantrule Hit Points}, at which point it reverts to snow and melts away. If you cast this spell again, any simulacrum you created with this spell is instantly destroyed.",
+        {
+          "type": "inset",
+          "name": "Notes from the Most Recent Magisterial Conclave",
+          "entries": [
+            "Though some illusion is involved in the setup and ongoing 'realness' of the construct, this is snow Transmuted into a body, and it goes back to being snow when the spell ends."
+          ]
+        }
       ],
       "affectsCreatureType": [
         "beast",
@@ -22222,7 +22320,7 @@
       "source": "PHB'24",
       "page": 320,
       "level": 9,
-      "school": "T",
+      "school": "V",
       "time": [
         {
           "number": 1,
@@ -24286,7 +24384,7 @@
       "source": "PHB'24",
       "page": 334,
       "level": 9,
-      "school": "T",
+      "school": "D",
       "time": [
         {
           "number": 1,
@@ -24309,7 +24407,14 @@
       ],
       "entries": [
         "You briefly stop the flow of time for everyone but yourself. No time passes for other creatures, while you take {@dice 1d4 + 1} turns in a row, during which you can use actions and move as normal.",
-        "This spell ends if one of the actions you use during this period, or any effects that you create during it, affects a creature other than you or an object being worn or carried by someone other than you. In addition, the spell ends if you move to a place more than 1,000 feet from the location where you cast it."
+        "This spell ends if one of the actions you use during this period, or any effects that you create during it, affects a creature other than you or an object being worn or carried by someone other than you. In addition, the spell ends if you move to a place more than 1,000 feet from the location where you cast it.",
+        {
+          "type": "inset",
+          "name": "Notes from the Most Recent Magisterial Conclave",
+          "entries": [
+            "Arguments about the proper school for time magic are ongoing, and loud. Divination is the closest fit."
+          ]
+        }
       ]
     },
     {
@@ -24902,7 +25007,7 @@
       "source": "PHB'24",
       "page": 336,
       "level": 1,
-      "school": "C",
+      "school": "V",
       "time": [
         {
           "number": 1,
@@ -24936,7 +25041,14 @@
       "entries": [
         "This spell creates an {@condition Invisible}, mindless, shapeless, Medium force that performs simple tasks at your command until the spell ends. The servant springs into existence in an unoccupied space on the ground within range. It has AC 10, 1 {@variantrule Hit Points|Hit Point}, and a Strength of 2, and it can't attack. If it drops to 0 {@variantrule Hit Points}, the spell ends.",
         "Once on each of your turns as a {@variantrule Bonus Action}, you can mentally command the servant to move up to 15 feet and interact with an object. The servant can perform simple tasks that a human could do, such as fetching things, cleaning, mending, folding clothes, lighting fires, serving food, and pouring drinks. Once you give the command, the servant performs the task to the best of its ability until it completes the task, then waits for your next command.",
-        "If you command the servant to perform a task that would move it more than 60 feet away from you, the spell ends."
+        "If you command the servant to perform a task that would move it more than 60 feet away from you, the spell ends.",
+        {
+          "type": "inset",
+          "name": "Notes from the Most Recent Magisterial Conclave",
+          "entries": [
+            "No one is being summoned, which is why no one has ever received a complaint from the servant. It is a force construct in the manner of mage hand, with a broader list of chores."
+          ]
+        }
       ],
       "miscTags": [
         "SMN",
@@ -29755,7 +29867,7 @@
       "name": "Time Dilate",
       "source": "BREW",
       "level": 9,
-      "school": "V",
+      "school": "D",
       "subschools": [
         "time"
       ],
@@ -29790,6 +29902,13 @@
           "name": "Caius' Notes: Time and Time Again",
           "entries": [
             "A common mistake of new chronomancers is actually trying to stop time. Interacting with an entity not passing through Time while you are causes tears in the Weave and interrupts the spell. This better version really only stretches time, but does it so strongly that it {@i feels} stopped."
+          ]
+        },
+        {
+          "type": "inset",
+          "name": "Notes from the Most Recent Magisterial Conclave",
+          "entries": [
+            "As with time stop, Chronomancy falls outside the normal bounds of categorization. It is listed under Divination as the closest fit until the arguments conclude, should they ever do so."
           ]
         }
       ],
@@ -30589,7 +30708,7 @@
       "name": "Fling",
       "source": "BREW",
       "level": 2,
-      "school": "T",
+      "school": "V",
       "subschools": [
         "gravity"
       ],
@@ -30623,6 +30742,13 @@
           "name": "Caius' Notes: Graviturgy",
           "entries": [
             "Gravity as a separate controllable force was only put forth around the time of the Shuriman conquest, but developments since then have shown that even energy of only the First and Second Circles can create simple manipulations of this great force."
+          ]
+        },
+        {
+          "type": "inset",
+          "name": "Notes from the Most Recent Magisterial Conclave",
+          "entries": [
+            "As with feather fall and levitate, the target is not changed in any way, only thrown. Gravity is the realm of Evocation."
           ]
         }
       ],
@@ -30713,7 +30839,7 @@
       "name": "Time Slip",
       "source": "BREW",
       "level": 2,
-      "school": "T",
+      "school": "D",
       "subschools": [
         "time"
       ],
@@ -30756,6 +30882,13 @@
           "name": "Caius' Notes: Chronomancy",
           "entries": [
             "Long agreed upon as the most powerful and most dangerous realm of magic, playing with time is not for the faint of heart (and even the strong of heart die early, as a rule), but a colleague named Tayse insists that providing a few lower circle spellforms to up-and-comers {@i should} reduce paradox angel incidents moving forward."
+          ]
+        },
+        {
+          "type": "inset",
+          "name": "Notes from the Most Recent Magisterial Conclave",
+          "entries": [
+            "As with time stop, Chronomancy falls outside the normal bounds of categorization. It is listed under Divination as the closest fit until the arguments conclude, should they ever do so."
           ]
         }
       ],
@@ -31237,7 +31370,7 @@
       "name": "Rock Sling",
       "source": "BREW",
       "level": 2,
-      "school": "T",
+      "school": "V",
       "subschools": [
         "gravity"
       ],
@@ -31514,7 +31647,7 @@
       "name": "Backfire",
       "source": "BREW",
       "level": 2,
-      "school": "E",
+      "school": "A",
       "subschools": [
         "mesmerism"
       ],
@@ -32315,7 +32448,7 @@
       "name": "Defile Healing",
       "source": "BREW",
       "level": 6,
-      "school": "A",
+      "school": "N",
       "subschools": [
         "mechanicus"
       ],
@@ -32349,6 +32482,13 @@
           "name": "Caius' Notes: Machines for the Machine God",
           "entries": [
             "Another grotesque entry from the recent Machine Invasion. This spellform is somewhat similar to {@spell Counterspell} but the fascinating command they had of biotic processes led to the discovery of a way to invert vivification instead of just cancelling it."
+          ]
+        },
+        {
+          "type": "inset",
+          "name": "3rd Ecumenical Spell Council of Capital",
+          "entries": [
+            "Though it resembles counterspell, the magic itself is left intact. It's the vital energy that gets inverted, and vital energy, positive or negative, is the realm of Necromancy."
           ]
         }
       ],
@@ -32437,7 +32577,7 @@
       "name": "Dryad's Kiss",
       "source": "BREW",
       "level": 3,
-      "school": "C",
+      "school": "T",
       "time": [
         {
           "number": 1,
@@ -32808,7 +32948,7 @@
       "name": "Time Jaunt",
       "source": "BREW",
       "level": 7,
-      "school": "T",
+      "school": "D",
       "subschools": [
         "time"
       ],
@@ -32854,6 +32994,13 @@
           "name": "Caius' Notes: Time Raveling",
           "entries": [
             "One of Tayse's favorites that he so graciously lent me for recreation here. A subtle, but powerful effect, as temporal magic tends to be. Also a joy to experience and an introduction to un-motion sickness caused by higher Circle time magic."
+          ]
+        },
+        {
+          "type": "inset",
+          "name": "Notes from the Most Recent Magisterial Conclave",
+          "entries": [
+            "As with time stop, Chronomancy falls outside the normal bounds of categorization. It is listed under Divination as the closest fit until the arguments conclude, should they ever do so."
           ]
         }
       ],
@@ -33017,7 +33164,7 @@
       "source": "XGE",
       "page": 152,
       "level": 0,
-      "school": "T",
+      "school": "V",
       "time": [
         {
           "number": 1,
@@ -33057,7 +33204,14 @@
             "You cause simple shapes—such as the vague form of a creature, an inanimate object, or a location—to appear within the flames and animate as you like. The shapes last for 1 hour."
           ]
         },
-        "If you cast this spell multiple times, you can have up to three non-instantaneous effects created by it active at a time, and you can dismiss such an effect as a {@action Magic} action."
+        "If you cast this spell multiple times, you can have up to three non-instantaneous effects created by it active at a time, and you can dismiss such an effect as a {@action Magic} action.",
+        {
+          "type": "inset",
+          "name": "Notes from the Most Recent Magisterial Conclave",
+          "entries": [
+            "Fire is heat energy, so growing, shrinking, or snuffing it is simply Evocation, expressive or suppressive."
+          ]
+        }
       ],
       "miscTags": [
         "SGT"
@@ -33142,7 +33296,7 @@
         "Choose a point you can see on the ground within range. A fountain of churned earth and stone erupts in a 20-foot {@rule Cube [Area of Effect]|Cube} centered on that point. Each creature in that area makes a Dexterity saving throw, taking {@damage 3d12} Bludgeoning damage on a failed save or half as much damage on a successful one. Additionally, the ground in that area becomes {@rule Difficult Terrain} until cleared. Each 5-foot-square portion of the area requires at least 1 minute to clear by hand.",
         {
           "type": "inset",
-          "name": "3rd Ecumenical Spell Council of Capital",
+          "name": "Notes from the Most Recent Magisterial Conclave",
           "entries": [
             "Nothing is being transmuted by this spell, force is simply being applied underground, resulting in a localized eruption."
           ]
@@ -33211,7 +33365,7 @@
         },
         {
           "type": "inset",
-          "name": "3rd Ecumenical Spell Council of Capital",
+          "name": "Notes from the Most Recent Magisterial Conclave",
           "entries": [
             "Air magic of non-poison varieties (eg. cloudkill, stinking cloud) is performed with evocation and force energy, not by transmuting."
           ]
@@ -33233,7 +33387,7 @@
       "name": "Haywire",
       "source": "BREW",
       "level": 3,
-      "school": "E",
+      "school": "A",
       "time": [
         {
           "number": 1,
@@ -33538,7 +33692,7 @@
       "source": "XGE",
       "page": 160,
       "level": 5,
-      "school": "V",
+      "school": "C",
       "time": [
         {
           "number": 1,
@@ -33568,7 +33722,14 @@
         }
       ],
       "entries": [
-        "A swirling mass of 5-foot-deep water appears in a 30-foot-radius circle centered on a point you can see within range. The point must be on the ground or in a body of water. Until the spell ends, that area is {@rule Difficult Terrain}, and any creature that starts its turn there must succeed on a Strength saving throw or take {@damage 6d6} Bludgeoning damage and be pulled 10 feet toward the center."
+        "A swirling mass of 5-foot-deep water appears in a 30-foot-radius circle centered on a point you can see within range. The point must be on the ground or in a body of water. Until the spell ends, that area is {@rule Difficult Terrain}, and any creature that starts its turn there must succeed on a Strength saving throw or take {@damage 6d6} Bludgeoning damage and be pulled 10 feet toward the center.",
+        {
+          "type": "inset",
+          "name": "Notes from the Most Recent Magisterial Conclave",
+          "entries": [
+            "Control water pushes around water that is already there. This spell has to make its own first, and as with create or destroy water, that is Conjuration."
+          ]
+        }
       ],
       "damageInflict": [
         "bludgeoning"
@@ -33679,9 +33840,9 @@
         "You create six tiny meteors in your space. They float in the air and orbit you for the duration. When you cast the spell—and as a {@rule Bonus Action} on each of your later turns—you can expend one or two of the meteors, sending them streaking toward a point or points you choose within 120 feet of you. Once a meteor reaches its destination or impacts against a solid surface, the meteor explodes. Each creature within 5 feet of the point where the meteor explodes makes a Dexterity saving throw, taking {@damage 2d6} Fire damage on a failed save or half as much damage on a successful one.",
         {
           "type": "inset",
-          "name": "3rd Ecumenical Spell Council of Capital",
+          "name": "Notes from the Most Recent Magisterial Conclave",
           "entries": [
-            "No change was made here but a name change was requested. This spell in no way deals with chronomancy - the council has submitted 'Melf's tiny meteors' for consideration"
+            "No change was made here but a name change was requested. This spell in no way deals with chronomancy - the Conclave has submitted 'Melf's miniature meteors' for consideration"
           ]
         }
       ],
@@ -33763,7 +33924,7 @@
       "source": "XGE",
       "page": 163,
       "level": 2,
-      "school": "T",
+      "school": "V",
       "time": [
         {
           "number": 1,
@@ -33814,6 +33975,13 @@
           "name": "Caius' Notes: Bring Your Own Spark",
           "entries": [
             "Requiring an existing torch just to set off a bit of flash-powder was always absurd. This revised form supplies its own ignition, rewards you with a larger burst if you feed it an existing flame, and guarantees a brief flash-blind right at the epicenter."
+          ]
+        },
+        {
+          "type": "inset",
+          "name": "Notes from the Most Recent Magisterial Conclave",
+          "entries": [
+            "Light, heat, and a loud bang. The smoke alone might be argued as Transmutation, but it is only what's left over once the Evocation is finished."
           ]
         }
       ],
@@ -33881,7 +34049,7 @@
       "source": "XGE",
       "page": 164,
       "level": 0,
-      "school": "T",
+      "school": "V",
       "time": [
         {
           "number": 1,
@@ -33921,7 +34089,14 @@
             "You freeze the water, provided that there are no creatures in it. The water unfreezes in 1 hour."
           ]
         },
-        "If you cast this spell multiple times, you can have no more than two of its non-instantaneous effects active at a time, and you can dismiss such an effect as a {@action Magic} action."
+        "If you cast this spell multiple times, you can have no more than two of its non-instantaneous effects active at a time, and you can dismiss such an effect as a {@action Magic} action.",
+        {
+          "type": "inset",
+          "name": "Notes from the Most Recent Magisterial Conclave",
+          "entries": [
+            "A cantrip-sized control water and classified to match: the water is pushed by force or frozen by drawing out heat, not changed directly."
+          ]
+        }
       ],
       "miscTags": [
         "SGT"
@@ -34403,9 +34578,9 @@
         },
         {
           "type": "inset",
-          "name": "3rd Ecumenical Spell Council of Capital",
+          "name": "Notes from the Most Recent Magisterial Conclave",
           "entries": [
-            "Pushing objects is an application of evocation. Obvious corollaries might be drawn to Thunderwave, where a spellform is altered to not involve concussive force."
+            "Pushing objects is an application of evocation. Obvious corollaries might be drawn to Thunderwave, where extra spellform area is devoted to compressed concussive blast."
           ]
         }
       ],
@@ -34498,7 +34673,7 @@
       "name": "Burning Stride",
       "source": "BREW",
       "level": 2,
-      "school": "T",
+      "school": "V",
       "time": [
         {
           "number": 1,
@@ -34533,6 +34708,13 @@
           "name": "Caius' Notes: Skirmisher's Flame",
           "entries": [
             "The original Third Circle {@i Ashardalon's Stride} based on the Great Wyrm's wings was developed with the wrong audience in mind. Compressing the spellform down to the Second Circle lets <s>stupid</s> brave frontliners cast it instead of risking a valuable caster."
+          ]
+        },
+        {
+          "type": "inset",
+          "name": "Notes from the Most Recent Magisterial Conclave",
+          "entries": [
+            "The legs are not Transmuted to be any faster. The caster is propelled by ongoing explosions erupting beneath their feet."
           ]
         }
       ],
@@ -34591,7 +34773,7 @@
         },
         {
           "type": "inset",
-          "name": "3rd Ecumenical Spell Council of Capital",
+          "name": "Notes from the Most Recent Magisterial Conclave",
           "entries": [
             "Planar travel and short range teleportation are both in the realm of conjuration."
           ]
@@ -35006,7 +35188,7 @@
       "name": "Dust Cyclone",
       "source": "BREW",
       "level": 2,
-      "school": "C",
+      "school": "V",
       "time": [
         {
           "number": 1,
@@ -35049,7 +35231,7 @@
         },
         {
           "type": "inset",
-          "name": "3rd Ecumenical Spell Council of Capital",
+          "name": "Notes from the Most Recent Magisterial Conclave",
           "entries": [
             "Like other spells dealing with air currents, this spell utilizes evocation force magic."
           ]
@@ -35182,7 +35364,7 @@
         },
         {
           "type": "inset",
-          "name": "3rd Ecumenical Spell Council of Capital",
+          "name": "Notes from the Most Recent Magisterial Conclave",
           "entries": [
             "So clearly an evocation effect. What did scholars even think was being transmuted here?"
           ]
