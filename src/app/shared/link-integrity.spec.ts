@@ -110,7 +110,6 @@ function findBrokenLinks(): string[] {
 
 // tags that intentionally render as plain text (no page to link to yet)
 const TEXT_ONLY_TAGS = new Set([
-  'action',
   'book',
   'classFeature',
   'filter',

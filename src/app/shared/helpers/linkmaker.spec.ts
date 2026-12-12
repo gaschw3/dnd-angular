@@ -44,10 +44,12 @@ describe('transformLinks', () => {
     expect(transformLinks('{@variantrule Difficult Terrain}')).toBe(
       '<a class="internal-link" href="./rules/difficult-terrain">Difficult Terrain</a>'
     );
+    expect(transformLinks('{@action opportunity attack|Opportunity Attacks}')).toBe(
+      '<a class="internal-link" href="./rules/opportunity-attack">Opportunity Attacks</a>'
+    );
   });
 
   it('render non-routed tags as plain text or formatted labels', () => {
-    expect(transformLinks('{@action Dodge}')).toBe('Dodge');
     expect(transformLinks('{@skill Stealth}')).toBe('Stealth');
   });
 

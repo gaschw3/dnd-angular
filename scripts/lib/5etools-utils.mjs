@@ -209,8 +209,12 @@ function convertSingleTag(tag, rawBody, ctx) {
       return parts[4] || parts[0];
     }
 
+    // {@book shown text|source|chapter|heading}
     case 'book':
-    case 'adventure':
+    case 'adventure': {
+      return parts[0];
+    }
+
     case 'card': {
       return parts[3] || parts[0];
     }

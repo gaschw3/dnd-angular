@@ -1,15 +1,18 @@
 #!/usr/bin/env node
 /**
- * Converts raw 5etools variantrules.json into:
- *   - src/assets/data/2026/rules.json (2024 Core Rules Glossary + Optional/Variant rules)
+ * Adds rules from raw 5etools variantrules.json and actions.json to:
+ *   - src/assets/data/2026/rules.json (2024 Core Rules Glossary + Optional/Variant rules + 2024 actions)
  *
  * - Picks latest edition (2024+ over 2014, skipping reprinted legacy entries & Plane Shift)
  * - Resolves classic-vs-classic duplicates by preferring newer supplements (e.g. XGE/TCE over PHB/DMG/ESK)
  *   and skipping entries reprinted by another included rule
- * - The output is curated by hand afterwards, so an existing file is only overwritten with --force
+ * - rules.json is curated by hand, so rules already in it are never changed or removed
+ * - known-rules.json lists every rule this script has seen. A known rule that isn't in rules.json was
+ *   deleted on purpose and stays gone; only rules that aren't known yet are added
+ * - To bring back a deleted rule, or redo one from the raw data, remove it from both files and run this again
  *
  * Usage:
- *   node scripts/convert-rules.mjs [--force]
+ *   node scripts/convert-rules.mjs
  */
 
 import fs from 'node:fs';
@@ -18,7 +21,6 @@ import { fileURLToPath } from 'node:url';
 import {
   EXCLUDED_SOURCES,
   is2024Entry,
-  isCuratedOutput,
   normalizeSource,
   selectLatestEntries,
   transformEntries
@@ -28,6 +30,8 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = path.resolve(__dirname, '..');
 
 const DEFAULT_IN_PATH = path.join(ROOT_DIR, 'data', 'raw-input', 'variantrules.json');
+const ACTIONS_IN_PATH = path.join(ROOT_DIR, 'data', 'raw-input', 'actions.json');
+const KNOWN_PATH = path.join(__dirname, 'known-rules.json');
 const DEFAULT_OUT_PATH = path.join(ROOT_DIR, 'src', 'assets', 'data', '2026', 'rules.json');
 
 // Higher priority wins when two classic entries share the exact same name
@@ -72,35 +76,47 @@ function convertRule(rawRule) {
     name: rawRule.name,
     source: normalizeSource(rawRule.source),
     ...(rawRule.page !== undefined ? { page: rawRule.page } : {}),
-    // the app only knows C/O/V/VO; untyped rules are treated as Optional
+    // the app only knows C/A/O/V/VO; untyped rules are treated as Optional
     ruleType: rawRule.ruleType || 'O',
     edition: is2024Entry(rawRule) ? '2024' : '2014',
     entries: transformEntries(rawRule.entries, { entryName: rawRule.name })
   };
 }
 
+const readJson = file => JSON.parse(fs.readFileSync(file, 'utf8'));
+const writeJson = (file, data) => fs.writeFileSync(file, JSON.stringify(data, null, 2) + '\n', 'utf8');
+
 function main() {
-  if (isCuratedOutput(DEFAULT_OUT_PATH)) {
-    return;
+  const actions = selectLatestEntries(readJson(ACTIONS_IN_PATH).action, { only2024: true });
+  const converted = [
+    ...dedupeClassicRules(readJson(DEFAULT_IN_PATH).variantrule || []),
+    ...actions.map(action => ({ ...action, ruleType: 'A' }))
+  ].map(convertRule);
+
+  const rules = readJson(DEFAULT_OUT_PATH);
+  const known = readJson(KNOWN_PATH);
+  const current = new Set(rules.map(rule => rule.name));
+  const handled = new Set([...current, ...known]);
+  const added = converted.filter(rule => !handled.has(rule.name));
+
+  // the curated file isn't strictly sorted, so slot new rules in without moving the others
+  for (const rule of added) {
+    const next = rules.findIndex(other => other.name.localeCompare(rule.name) > 0);
+    rules.splice(next === -1 ? rules.length : next, 0, rule);
   }
 
-  const raw = JSON.parse(fs.readFileSync(DEFAULT_IN_PATH, 'utf8'));
-  const selected = dedupeClassicRules(raw.variantrule || []);
-  const converted = selected.map(convertRule);
+  if (added.length) {
+    writeJson(DEFAULT_OUT_PATH, rules);
+  }
+  const nowKnown = [...new Set([...known, ...converted.map(rule => rule.name)])].sort((a, b) => a.localeCompare(b));
+  if (nowKnown.length !== known.length) {
+    writeJson(KNOWN_PATH, nowKnown);
+  }
 
-  converted.sort((a, b) => a.name.localeCompare(b.name));
-
-  fs.mkdirSync(path.dirname(DEFAULT_OUT_PATH), { recursive: true });
-  fs.writeFileSync(DEFAULT_OUT_PATH, JSON.stringify(converted, null, 2) + '\n', 'utf8');
-
-  const counts = converted.reduce((acc, item) => {
-    acc[item.ruleType] = (acc[item.ruleType] || 0) + 1;
-    return acc;
-  }, {});
-
+  const deleted = converted.filter(rule => handled.has(rule.name) && !current.has(rule.name)).length;
   console.log(
-    `Converted rules -> ${path.relative(ROOT_DIR, DEFAULT_OUT_PATH)}: ` +
-      `${converted.length} total (${JSON.stringify(counts)})`
+    `${path.relative(ROOT_DIR, DEFAULT_OUT_PATH)}: kept ${current.size}, ` +
+      `left out ${deleted} deleted, added ${added.length}${added.length ? `: ${added.map(rule => rule.name).join(', ')}` : ''}`
   );
 }
 

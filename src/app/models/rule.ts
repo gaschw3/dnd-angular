@@ -3,10 +3,11 @@ import { buildSearchText, extractEntryText, toPlainSearchText } from 'src/app/sh
 import { ChangeType, normalizeChangeType } from './change';
 import { Entry } from './entry';
 
-export type RuleTypeCode = 'C' | 'O' | 'V' | 'VO';
+export type RuleTypeCode = 'C' | 'A' | 'O' | 'V' | 'VO';
 
 export const ruleTypeLabel: Readonly<Record<RuleTypeCode, string>> = {
   C: 'Core',
+  A: 'Action',
   O: 'Optional',
   V: 'Variant',
   VO: 'Variant Optional'
