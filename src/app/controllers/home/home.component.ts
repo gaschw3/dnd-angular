@@ -4,6 +4,7 @@ import { Params, RouterModule } from '@angular/router';
 import { catchError, forkJoin, map, of } from 'rxjs';
 import {
   faArrowRight,
+  faBook,
   faBookOpen,
   faBrain,
   faBurst,
@@ -24,6 +25,7 @@ import type { IconDefinition } from '@fortawesome/free-solid-svg-icons';
 import { faSuperpowers } from '@fortawesome/free-brands-svg-icons';
 
 import { Condition } from 'src/app/models/condition';
+import { BookshelfComponent } from 'src/app/shared/eggs/bookshelf/bookshelf.component';
 import { GazetteerEntry } from 'src/app/models/gazetteer';
 import { DEFAULT_PLACE_TYPE, MapLocationsData, mapEntryId, mapKindLabel } from 'src/app/models/map-location';
 import { RichTextPipe } from 'src/app/pipes/rich-text.pipe';
@@ -184,7 +186,7 @@ function buildFeaturedPlaces(
 }
 
 @Component({
-  imports: [RouterModule, IconComponent, RichTextPipe],
+  imports: [RouterModule, IconComponent, RichTextPipe, BookshelfComponent],
   selector: 'app-home',
   templateUrl: './home.component.html',
   styleUrls: ['./home.component.scss'],
@@ -192,6 +194,7 @@ function buildFeaturedPlaces(
 })
 export class HomeComponent {
   readonly faSearch = faSearch;
+  readonly faBook = faBook;
   readonly faThumbtack = faThumbtack;
   readonly faDragon = faDragon;
   readonly faUser = faUser;

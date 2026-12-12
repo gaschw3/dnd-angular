@@ -1,6 +1,17 @@
 <div class="home-page">
-  <section class="d-flex flex-column gap-3 mb-4" aria-labelledby="home-heading">
+  <section class="d-flex flex-column gap-3 mb-4 position-relative" aria-labelledby="home-heading">
     <h1 id="home-heading" class="mb-0">EotCC 5e Home</h1>
+
+    <!-- easter egg: shared/eggs/bookshelf loads on first click; on large screens it hides bottom-right all the time -->
+    <div class="home-bookshelf d-lg-none">
+      @defer (on interaction) {
+        <app-bookshelf />
+      } @placeholder {
+        <button type="button" class="egg-book-btn" aria-label="Pull a book off the shelf">
+          <fa-icon [icon]="faBook" />
+        </button>
+      }
+    </div>
 
     <button type="button" class="home-search-trigger d-flex align-items-center justify-content-between gap-2 w-100" (click)="quickSearch.open()" aria-label="Open Global Search">
       <span class="home-search-leading d-flex align-items-center gap-2">

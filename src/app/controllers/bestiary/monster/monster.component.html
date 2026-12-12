@@ -77,16 +77,22 @@
             <div class="monster-prop-line"><strong>Skills:</strong> {{ m.skillsText }}</div>
           }
           @if (m.vulnerableText) {
-            <div class="monster-prop-line"><strong>Damage Vulnerabilities:</strong> <span [innerHtml]="m.vulnerableText | richText"></span></div>
+            <div class="monster-prop-line"><strong>Damage Vulnerabilities: </strong><span [innerHtml]="m.vulnerableText | richText"></span></div>
           }
           @if (m.resistText) {
-            <div class="monster-prop-line"><strong>Damage Resistances:</strong> <span [innerHtml]="m.resistText | richText"></span></div>
+            <div class="monster-prop-line"><strong>Damage Resistances: </strong><span [innerHtml]="m.resistText | richText"></span></div>
           }
           @if (m.immuneText) {
-            <div class="monster-prop-line"><strong>Damage Immunities:</strong> <span [innerHtml]="m.immuneText | richText"></span></div>
+            <div class="monster-prop-line"><strong>Damage Immunities: </strong><span [innerHtml]="m.immuneText | richText"></span></div>
+          }
+          @if (m.conditionImmuneText) {
+            <div class="monster-prop-line"><strong>Condition Immunities: </strong><span [innerHtml]="m.conditionImmuneText | richText"></span></div>
+          }
+          @if (m.senses?.length) {
+            <div class="monster-prop-line"><strong>Senses:</strong> {{ m.senses.join(', ') }}</div>
           }
           @if (m.languages?.length) {
-            <div class="monster-prop-line"><strong>Languages:</strong> <span [innerHtml]="m.languages.join(', ') | richText"></span></div>
+            <div class="monster-prop-line"><strong>Languages: </strong><span [innerHtml]="m.languages.join(', ') | richText"></span></div>
           }
         </div>
 

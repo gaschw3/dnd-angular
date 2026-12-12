@@ -44,3 +44,9 @@ Just because I'll probably forget:
 The map images are git-ignored and built from the source art listed in `scripts/map-sources.json`, so deploy from a machine that has that art.
 
 Should update within a few minutes to most recent version.
+
+## Service Worker
+Production builds include a service worker (`ngsw-config.json`) that saves the compendium on first visit (map tiles are only saved once they've been viewed)
+
+- After a deploy, you'll see the old version once more while the new one downloads, then get it on next page load.
+- Doesn't effect local servers

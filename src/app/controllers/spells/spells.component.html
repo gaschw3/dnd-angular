@@ -165,7 +165,8 @@
     </div>
   }
 
-  <div id="spell-detail-pane" class="col-xl-6 display-detail-pane">
+  <div class="col-xl-6 display-detail-pane">
+    <div class="display-detail-anchor d-xl-none"></div>
     @if (spells.selected(); as spell) {
       <app-spell [spell]="spell" />
     } @else {

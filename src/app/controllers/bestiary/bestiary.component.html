@@ -51,7 +51,8 @@
     </div>
   }
 
-  <div id="monster-detail-pane" class="col-xl-6 display-detail-pane">
+  <div class="col-xl-6 display-detail-pane">
+    <div class="display-detail-anchor d-xl-none"></div>
     @if (monsters.selected(); as monster) {
       <app-monster [monster]="monster" />
     } @else {

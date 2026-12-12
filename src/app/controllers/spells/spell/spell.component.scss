@@ -29,3 +29,21 @@
   border-top: 1px solid var(--theme-input-border, rgba(255, 255, 255, 0.15));
   opacity: 0.60;
 }
+
+// Caius' faint mark on spells that can be cast
+// sits at the top left of the name but doesn't take up any space in the row
+.spell-cast-mark {
+  order: -1;
+  align-self: flex-start;
+  width: 0;
+  margin-right: -0.55rem;
+  translate: -0.5rem 0.2rem;
+  font-size: 0.75rem;
+  opacity: var(--caius-mark-opacity);
+  cursor: default;
+  transition: opacity 0.25s ease;
+
+  &:hover {
+    opacity: var(--caius-mark-hover-opacity);
+  }
+}

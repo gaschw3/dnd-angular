@@ -1,0 +1,3636 @@
+// looks for the easter eggs in src/app/shared/eggs; built as its own eggs.css (angular.json) and loaded on the first cast,
+// along with the code that adds these classes
+
+.egg-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  pointer-events: none;
+  animation: egg-fade-in 0.6s ease-out both;
+}
+
+// Light: a warm glow over the page
+.egg-light {
+  background:
+    radial-gradient(circle at 50% 24%, rgba(255, 244, 200, 0.34), rgba(255, 214, 140, 0.18) 34%, rgba(255, 190, 90, 0.06) 62%, transparent 86%),
+    radial-gradient(ellipse 90% 50% at 50% 0%, rgba(255, 238, 185, 0.16), transparent 70%);
+  mix-blend-mode: screen;
+  animation: egg-fade-in 0.8s ease-out both, egg-breathe 4.5s ease-in-out infinite alternate;
+}
+
+// Darkness: everything but a small circle around the cursor
+.egg-darkness {
+  background: radial-gradient(
+    circle at var(--egg-x, 50%) var(--egg-y, 50%),
+    transparent 0,
+    rgba(0, 0, 0, 0.04) 90px,
+    rgba(3, 4, 10, 0.45) 145px,
+    rgba(2, 2, 6, 0.92) 200px,
+    rgba(0, 0, 0, 0.98) 250px
+  );
+}
+
+// Fireball: one bright flash
+.egg-fireball {
+  background:
+    radial-gradient(circle at 50% 55%, rgba(255, 252, 230, 0.98), rgba(255, 210, 110, 0.85) 18%, rgba(255, 110, 20, 0.65) 42%, rgba(160, 25, 0, 0.28) 68%, transparent 85%);
+  mix-blend-mode: screen;
+  animation: egg-boom 0.95s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+// Dancing Lights: motes that trail the cursor
+// --egg-size enlarges them on bigger screens (scaled about their own middle, so whatever offset they have from the cursor holds)
+.egg-mote {
+  --egg-size: 1;
+
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 2000;
+  width: 14px;
+  height: 14px;
+  margin: -7px 0 0 -7px;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(circle, #fffef5 0, #ffe38a 28%, rgba(255, 195, 75, 0.45) 55%, rgba(255, 180, 60, 0) 76%);
+  box-shadow: 0 0 12px 3px rgba(255, 224, 130, 0.65), 0 0 28px 10px rgba(255, 190, 70, 0.28);
+  mix-blend-mode: screen;
+  animation: egg-fade-in 0.6s ease-out both, egg-mote-pulse 1.6s ease-in-out infinite alternate;
+
+  scale: var(--egg-size);
+
+  @media (min-width: 992px) {
+    --egg-size: 1.4;
+  }
+}
+
+// Prestidigitation: a sparkling wipe sweeps colour across the headings
+// text-fill rather than color, so icons inside headings (which use currentColor) don't vanish
+.egg-tint :is(h1, h2, h3) {
+  background-image: linear-gradient(
+    100deg,
+    hsl(var(--egg-hue, 280) 85% 65%) 0 40%,
+    #fff 46%,
+    hsl(var(--egg-hue, 280) 85% 80%) 50%,
+    currentColor 56%
+  );
+  background-size: 260% 100%;
+  background-position: 0 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: egg-wipe 1.4s ease-out both;
+}
+
+// Thaumaturgy and Fireball: the page shakes
+.egg-tremor main {
+  animation: egg-shake 0.12s linear infinite;
+}
+
+// Levitate, Invisibility and Enlarge/Reduce act on the spell's own card
+.egg-levitate {
+  animation: egg-levitate 2.4s ease-in-out infinite;
+}
+
+.egg-invisible {
+  opacity: 0.06;
+  transition: opacity 1.2s ease;
+
+  &:hover {
+    opacity: 0.5;
+  }
+}
+
+// Greater Invisibility: the whole site, with no peeking on hover since the cursor is always somewhere on it
+// (spell effects are added to the body, outside app-root, so they still show)
+.egg-greater-invisible app-root {
+  opacity: 0.06;
+  transition: opacity 1.2s ease;
+}
+
+.egg-enlarge,
+.egg-reduce {
+  transition: transform 0.8s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+.egg-enlarge {
+  transform: scale(1.06);
+}
+
+.egg-reduce {
+  transform: scale(0.9);
+}
+
+// Produce Flame: a single, snappier mote with a flame's colours
+.egg-flame {
+  width: 18px;
+  height: 24px;
+  margin: -17px 0 0 -9px;
+  border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%;
+  background:
+    radial-gradient(ellipse 46% 52% at 50% 72%, #fffef0 0, #ffe078 45%, transparent 78%),
+    radial-gradient(circle at 50% 66%, #ffb830 0, #ff6218 46%, rgba(220, 35, 0, 0.25) 68%, transparent 82%);
+  box-shadow: 0 0 16px 4px rgba(255, 165, 55, 0.65), 0 0 34px 12px rgba(255, 95, 20, 0.32);
+  transform-origin: 50% 80%;
+  animation: egg-fade-in 0.45s ease-out both, egg-flame-dance 0.7s ease-in-out infinite alternate;
+}
+
+// Plane Shift: a violet flash hides the change of theme
+.egg-plane-shift {
+  background:
+    radial-gradient(circle at 50% 50%, rgba(255, 245, 255, 0.98), rgba(205, 155, 255, 0.85) 22%, rgba(130, 60, 245, 0.6) 48%, rgba(35, 0, 85, 0.3) 74%, transparent 90%);
+  mix-blend-mode: screen;
+  animation: egg-boom 0.95s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+// Dispel Magic: a quick pale ripple as everything ends
+.egg-dispel {
+  background: radial-gradient(
+    circle at 50% 50%,
+    transparent 26%,
+    rgba(190, 225, 255, 0.16) 36%,
+    rgba(235, 248, 255, 0.65) 44%,
+    rgba(170, 215, 255, 0.25) 48%,
+    transparent 56%
+  );
+  mix-blend-mode: screen;
+  animation: egg-ripple 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+// Augury and Vicious Mockery: words over the middle of the page
+.egg-words {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  background: radial-gradient(ellipse 68% 42% at center, rgba(4, 4, 12, 0.56), rgba(4, 4, 12, 0.18) 52%, transparent 76%);
+  color: #f6dc8d;
+  font-family: Georgia, 'Times New Roman', serif;
+  text-align: center;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.92), 0 0 22px rgba(243, 210, 122, 0.52), 0 0 48px rgba(243, 210, 122, 0.24);
+  animation: egg-words-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.egg-augury {
+  font-size: clamp(2.5rem, 8vw, 5rem);
+  letter-spacing: 0.1em;
+}
+
+.egg-mockery {
+  font-size: clamp(1.25rem, 3.5vw, 2.25rem);
+  font-style: italic;
+  // the enchantment school's magenta, lightened for the text
+  color: #ffa3ef;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.92), 0 0 24px rgba(223, 67, 215, 0.55);
+}
+
+// Suggestion: the same, in an enchanter's purple
+.egg-suggestion {
+  font-size: clamp(1.25rem, 3.5vw, 2.25rem);
+  font-style: italic;
+  color: #d4b3ff;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.92), 0 0 24px rgba(165, 105, 255, 0.55);
+}
+
+// Earthquake: a much harder shake than Thaumaturgy's
+.egg-quake main {
+  animation: egg-quake 0.16s linear infinite;
+}
+
+// Expeditious Retreat: the page dashes off before going back
+.egg-retreat main {
+  animation: egg-retreat 0.35s ease-in both;
+}
+
+// Reverse Gravity and Fall: effect-kit's turnPage sets the angle, origin and transition
+main.egg-turned {
+  transform: rotate(var(--egg-turn, 180deg));
+}
+
+// Hypnotic Pattern: colours slowly cycle
+.egg-hypnotic main {
+  animation: egg-hue 5s linear infinite;
+}
+
+// Time Stop: colour drains, animations freeze, and nothing can be clicked
+.egg-time-stop main {
+  filter: grayscale(1) contrast(1.1);
+  pointer-events: none;
+  transition: filter 0.4s ease;
+
+  *,
+  *::before,
+  *::after {
+    animation-play-state: paused !important;
+  }
+}
+
+// Faerie Fire: the card is outlined in violet, blue or green light
+.egg-faerie-fire {
+  box-shadow:
+    0 0 0 1px var(--egg-faerie),
+    0 0 18px 2px var(--egg-faerie),
+    0 0 42px 8px color-mix(in srgb, var(--egg-faerie) 45%, transparent),
+    inset 0 0 24px color-mix(in srgb, var(--egg-faerie) 20%, transparent);
+  animation: egg-faerie 1.8s ease-in-out infinite alternate;
+}
+
+// Mirror Image: see-through copies of the card, laid over it and drifting apart
+.egg-mirror-image {
+  z-index: 1500;
+  margin: 0;
+  opacity: 0.3;
+  pointer-events: none;
+  animation: egg-fade-in 0.6s ease-out both, egg-mirror 2.8s ease-in-out infinite alternate;
+}
+
+// Disintegrate: the card crumbles to dust, then slowly reforms
+// the mask is a grid of dots whose radius shrinks to nothing
+@property --egg-grain {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 4px;
+}
+
+.egg-disintegrate {
+  mask-image: radial-gradient(circle, #000 var(--egg-grain), transparent calc(var(--egg-grain) + 1px));
+  mask-size: 5px 5px;
+  animation: egg-crumble 6s ease-in-out both;
+}
+
+// Banishment: the card vanishes in a puff, then pops back
+.egg-banished {
+  animation: egg-poof 6s ease-in-out both;
+}
+
+// glyph motes take their shape from a character rather than the round glow
+.egg-hand,
+.egg-dagger,
+.egg-weapon {
+  width: auto;
+  height: auto;
+  margin: -0.8em 0 0 -0.5em;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  mix-blend-mode: normal;
+  font-size: 1.6rem;
+  line-height: 1;
+
+  &::before {
+    display: block;
+  }
+}
+
+// Mage Hand: a ghostly hand follows the pointer
+.egg-hand::before {
+  content: '✋';
+  opacity: 0.72;
+  filter: grayscale(1) sepia(1) hue-rotate(172deg) saturate(2.6) brightness(1.35) drop-shadow(0 0 8px rgba(130, 215, 255, 0.9))
+    drop-shadow(0 0 18px rgba(90, 175, 255, 0.45));
+}
+
+// Cloud of Daggers: little spinning blades around the pointer
+.egg-dagger {
+  font-size: 1.15rem;
+
+  &::before {
+    content: '🗡';
+    filter: grayscale(0.4) brightness(1.15) drop-shadow(0 0 5px rgba(210, 232, 255, 0.85));
+    animation: egg-spin 0.55s linear infinite;
+  }
+}
+
+// Spiritual Weapon: a ghostly blade hovering beside the pointer
+.egg-weapon {
+  margin: -1.4em 0 0 0.6em;
+  font-size: 2rem;
+
+  &::before {
+    content: '🗡️';
+    opacity: 0.88;
+    filter: sepia(0.45) saturate(1.4) brightness(1.2) drop-shadow(0 0 8px rgba(255, 235, 150, 0.95))
+      drop-shadow(0 0 20px rgba(255, 200, 90, 0.5));
+    animation: egg-float 1.8s ease-in-out infinite;
+  }
+}
+
+// Shocking Grasp: crackling sparks
+.egg-spark {
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  background: #ffffff;
+  box-shadow: 0 0 8px 3px rgba(180, 228, 255, 0.95), 0 0 20px 6px rgba(90, 175, 255, 0.65);
+  animation: egg-fade-in 0.15s ease-out both, egg-crackle 0.09s steps(2) infinite;
+}
+
+// Starry Wisp: one cool, twinkling star
+.egg-star {
+  background: radial-gradient(circle, #fff 0, #e0eeff 28%, rgba(160, 195, 255, 0) 72%);
+  box-shadow: 0 0 12px 3px rgba(210, 230, 255, 0.75), 0 0 26px 8px rgba(145, 185, 255, 0.35);
+  animation: egg-fade-in 0.6s ease-out both, egg-twinkle 1.1s ease-in-out infinite alternate;
+
+  // slender 4-point star flare
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    background: linear-gradient(90deg, transparent, rgba(235, 246, 255, 0.95), transparent);
+    transform: translate(-50%, -50%);
+  }
+
+  &::before {
+    width: 28px;
+    height: 1.5px;
+  }
+
+  &::after {
+    width: 1.5px;
+    height: 28px;
+    background: linear-gradient(180deg, transparent, rgba(235, 246, 255, 0.95), transparent);
+  }
+}
+
+// Spirit Guardians: pale gold spirits circling wide
+.egg-guardian {
+  width: 12px;
+  height: 12px;
+  margin: -6px 0 0 -6px;
+  background: radial-gradient(circle, #ffffff 0, #fff0b8 32%, rgba(255, 220, 120, 0.35) 56%, rgba(255, 220, 120, 0) 76%);
+  box-shadow: 0 0 14px 4px rgba(255, 235, 165, 0.68), 0 0 28px 10px rgba(255, 210, 110, 0.28);
+}
+
+// Druidcraft, Friends, Healing Word, Sleep and Hideous Laughter: things that drift down or float up
+.egg-particles {
+  overflow: hidden;
+}
+
+.egg-particle {
+  position: absolute;
+  top: -2.5rem;
+  font-size: 1.3rem;
+  animation-name: egg-fall;
+  animation-timing-function: linear;
+  animation-fill-mode: both;
+}
+
+.egg-rise .egg-particle {
+  top: auto;
+  bottom: -2.5rem;
+  animation-name: egg-rise;
+}
+
+.egg-hearts .egg-particle {
+  color: #ff7eb6;
+  text-shadow: 0 0 8px rgba(255, 126, 182, 0.7);
+}
+
+.egg-sparkles .egg-particle {
+  color: #8dffb0;
+  text-shadow: 0 0 8px rgba(120, 255, 160, 0.8);
+}
+
+.egg-zzz .egg-particle {
+  color: #cfd8ff;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-style: italic;
+}
+
+.egg-laughter .egg-particle {
+  color: #ffe066;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-weight: 700;
+}
+
+// Fire Bolt, Magic Missile and Chromatic Orb: things that fly, and the bursts where they land
+// the head of each projectile sits on the point it's flying through
+.egg-projectile,
+.egg-impact {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 2001;
+  pointer-events: none;
+}
+
+.egg-fire-bolt {
+  width: 58px;
+  height: 10px;
+  margin: -5px 0 0 -58px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, rgba(255, 70, 10, 0.35) 35%, #ff8a20 72%, #fff8d4 94%, #fff);
+  filter: drop-shadow(0 0 10px rgba(255, 130, 35, 0.72)) drop-shadow(0 0 20px rgba(255, 75, 15, 0.32));
+  mix-blend-mode: screen;
+}
+
+// Ray of Frost: a long, pale streak of cold light
+.egg-frost-ray {
+  width: 90px;
+  height: 7px;
+  margin: -3.5px 0 0 -90px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, rgba(120, 200, 255, 0.35) 30%, #9fdcff 70%, #e8f8ff 92%, #fff);
+  filter: drop-shadow(0 0 9px rgba(140, 215, 255, 0.7)) drop-shadow(0 0 19px rgba(90, 170, 255, 0.3));
+  mix-blend-mode: screen;
+}
+
+.egg-missile {
+  width: 44px;
+  height: 6px;
+  margin: -3px 0 0 -44px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, rgba(145, 105, 255, 0.35) 36%, #c29dff 74%, #fff);
+  filter: drop-shadow(0 0 9px rgba(185, 145, 255, 0.8)) drop-shadow(0 0 17px rgba(135, 90, 255, 0.35));
+  mix-blend-mode: screen;
+}
+
+.egg-orb {
+  width: 28px;
+  height: 28px;
+  margin: -14px 0 0 -14px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 34%, #fff 0%, rgba(255, 255, 255, 0.9) 16%, var(--egg-orb) 48%, transparent 74%);
+  box-shadow: 0 0 16px 4px var(--egg-orb), 0 0 32px 10px color-mix(in srgb, var(--egg-orb) 45%, transparent);
+  mix-blend-mode: screen;
+}
+
+.egg-impact {
+  width: 96px;
+  height: 96px;
+  margin: -48px 0 0 -48px;
+  border-radius: 50%;
+  mix-blend-mode: screen;
+  animation: egg-burst 0.62s cubic-bezier(0.14, 0.85, 0.3, 1) both;
+}
+
+.egg-fire-burst {
+  background: radial-gradient(
+    circle,
+    #fffef2 0%,
+    #ffe07d 22%,
+    rgba(255, 115, 25, 0.82) 44%,
+    rgba(255, 175, 80, 0.35) 58%,
+    rgba(255, 60, 0, 0) 74%
+  );
+}
+
+.egg-missile-burst {
+  width: 56px;
+  height: 56px;
+  margin: -28px 0 0 -28px;
+  background: radial-gradient(circle, #fff 0%, #d4b8ff 28%, rgba(165, 120, 255, 0.55) 48%, rgba(150, 110, 255, 0) 72%);
+}
+
+.egg-orb-burst {
+  width: 150px;
+  height: 150px;
+  margin: -75px 0 0 -75px;
+  background: radial-gradient(circle, #fff 0%, var(--egg-orb) 30%, color-mix(in srgb, var(--egg-orb) 45%, transparent) 52%, transparent 74%);
+}
+
+// Lightning Bolt, Call Lightning and Shatter: lines drawn over the screen
+.egg-lightning svg,
+.egg-shatter svg {
+  width: 100%;
+  height: 100%;
+}
+
+.egg-lightning {
+  animation: egg-lightning-flash 0.72s ease-out both;
+
+  polyline {
+    fill: none;
+    stroke: #f8fcff;
+    stroke-width: 3.5;
+    stroke-linecap: round;
+    stroke-linejoin: bevel;
+    filter: drop-shadow(0 0 5px #b8deff) drop-shadow(0 0 16px #6fb6ff) drop-shadow(0 0 32px rgba(90, 170, 255, 0.65));
+  }
+}
+
+.egg-lightning-flash {
+  background: radial-gradient(circle at 50% 35%, rgba(235, 246, 255, 0.55), rgba(190, 220, 255, 0.28) 60%, rgba(160, 200, 255, 0.14));
+  mix-blend-mode: screen;
+  animation: egg-lightning-flash 0.5s ease-out both;
+}
+
+.egg-shatter polyline {
+  fill: none;
+  stroke: rgba(245, 252, 255, 0.9);
+  stroke-width: 1.5;
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
+  filter: drop-shadow(0 0 2px rgba(0, 0, 0, 0.85)) drop-shadow(0 0 5px rgba(210, 238, 255, 0.45));
+  animation: egg-crack 0.35s ease-out forwards;
+}
+
+// screen-wide washes
+.egg-alarm {
+  background: radial-gradient(ellipse at center, transparent 58%, rgba(220, 30, 30, 0.24) 86%, rgba(255, 50, 50, 0.48));
+  box-shadow: inset 0 0 0 2px rgba(255, 75, 75, 0.75), inset 0 0 80px rgba(255, 35, 35, 0.38);
+  animation: egg-fade-in 0.2s ease-out both, egg-pulse 0.55s ease-in-out infinite alternate;
+}
+
+.egg-bless {
+  background:
+    radial-gradient(circle at 50% 32%, rgba(255, 240, 185, 0.24), rgba(255, 210, 110, 0.08) 54%, transparent 82%),
+    radial-gradient(ellipse at center, transparent 58%, rgba(255, 215, 120, 0.16));
+  box-shadow: inset 0 0 90px rgba(255, 215, 120, 0.22);
+  mix-blend-mode: screen;
+  animation: egg-fade-in 0.8s ease-out both, egg-breathe 3.6s ease-in-out infinite alternate;
+}
+
+.egg-bane {
+  background: radial-gradient(ellipse at center, transparent 36%, rgba(65, 12, 95, 0.38) 76%, rgba(30, 0, 48, 0.68));
+  box-shadow: inset 0 0 130px rgba(55, 0, 80, 0.58);
+  animation: egg-fade-in 0.9s ease-out both, egg-breathe 4s ease-in-out infinite alternate;
+}
+
+.egg-burning-hands {
+  background:
+    radial-gradient(ellipse 38% 58% at 50% 108%, rgba(255, 252, 220, 0.96), rgba(255, 175, 55, 0.8) 32%, rgba(225, 55, 10, 0.35) 60%, transparent 82%),
+    radial-gradient(ellipse 68% 74% at 50% 114%, rgba(255, 130, 25, 0.58), rgba(185, 30, 0, 0.26) 52%, transparent 78%);
+  mix-blend-mode: screen;
+  transform-origin: 50% 100%;
+  animation: egg-surge-up 1.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.egg-color-spray {
+  background:
+    radial-gradient(circle at 50% 55%, rgba(255, 255, 255, 0.9), transparent 36%),
+    conic-gradient(from 18deg at 50% 55%, #ff5c77, #ffb357, #fff078, #63ffa0, #59d8ff, #8a73ff, #ff6ce4, #ff5c77);
+  mask-image: radial-gradient(circle at 50% 55%, #000 18%, rgba(0, 0, 0, 0.72) 56%, transparent 92%);
+  mix-blend-mode: screen;
+  animation: egg-color-spray 1.15s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.egg-entangle {
+  background: radial-gradient(ellipse at center, transparent 55%, rgba(40, 110, 30, 0.55) 80%, rgba(20, 70, 15, 0.85));
+  box-shadow: inset 0 0 50px rgba(30, 90, 20, 0.6);
+  animation: egg-fade-in 2.5s ease-out both;
+}
+
+// Entangle's vines and Eldritch Rift's tentacles grow in from the edges
+.egg-vines svg {
+  width: 100%;
+  height: 100%;
+}
+
+.egg-vines polyline {
+  fill: none;
+  stroke: #3d7a26;
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 3000;
+  stroke-dashoffset: 3000;
+  filter: drop-shadow(0 0 3px rgba(10, 40, 5, 0.8));
+  animation: egg-crack 2.6s ease-out forwards;
+
+  &:nth-child(3n) {
+    stroke: #64a83a;
+    stroke-width: 3;
+    animation-duration: 3.2s;
+  }
+
+  &:nth-child(4n + 1) {
+    animation-delay: 0.4s;
+  }
+}
+
+.egg-tentacles polyline {
+  stroke: #4b2470;
+  stroke-width: 10;
+  filter: drop-shadow(0 0 6px rgba(150, 255, 120, 0.45));
+  animation: egg-crack 2s ease-out forwards, egg-writhe 1.4s ease-in-out infinite alternate;
+
+  &:nth-child(3n) {
+    stroke: #6a3596;
+    stroke-width: 6;
+  }
+}
+
+// Fog Cloud, and Stinking Cloud tinted a sickly yellow-green
+.egg-fog {
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 65% 55% at 18% 28%, rgba(210, 216, 222, 0.52), transparent 62%),
+    radial-gradient(ellipse 70% 60% at 78% 62%, rgba(196, 202, 210, 0.48), transparent 65%),
+    radial-gradient(ellipse 60% 55% at 44% 86%, rgba(216, 220, 226, 0.42), transparent 60%),
+    rgba(165, 172, 180, 0.22);
+  background-size: 180% 180%;
+  animation: egg-fade-in 2s ease-out both, egg-drift 9s ease-in-out infinite alternate;
+
+  // a second, softer veil drifting the other way for depth
+  &::before {
+    content: '';
+    position: absolute;
+    inset: -12%;
+    background:
+      radial-gradient(ellipse 55% 48% at 72% 24%, rgba(226, 230, 236, 0.44), transparent 60%),
+      radial-gradient(ellipse 60% 52% at 24% 72%, rgba(202, 208, 216, 0.42), transparent 62%);
+    background-size: 170% 170%;
+    filter: blur(18px);
+    animation: egg-drift-reverse 12s ease-in-out infinite alternate;
+  }
+}
+
+.egg-stinking {
+  filter: sepia(0.85) hue-rotate(52deg) saturate(2.35) brightness(0.96);
+}
+
+.egg-frost {
+  background:
+    radial-gradient(ellipse at center, transparent 48%, rgba(180, 226, 255, 0.28) 72%, rgba(225, 246, 255, 0.72) 94%, rgba(242, 252, 255, 0.88)),
+    linear-gradient(135deg, rgba(235, 250, 255, 0.14), transparent 30%, transparent 70%, rgba(200, 235, 255, 0.18));
+  box-shadow: inset 0 0 70px rgba(195, 235, 255, 0.58), inset 0 0 18px rgba(240, 252, 255, 0.45);
+  animation: egg-fade-in 1.2s ease-out both;
+}
+
+.egg-thunderwave {
+  background: radial-gradient(
+    circle,
+    transparent 26%,
+    rgba(180, 215, 255, 0.2) 35%,
+    rgba(230, 244, 255, 0.72) 41%,
+    rgba(170, 210, 255, 0.25) 46%,
+    transparent 54%
+  );
+  mix-blend-mode: screen;
+  animation: egg-ripple 0.78s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+// Moonbeam: a silver column down to the pointer
+.egg-moonbeam {
+  background:
+    radial-gradient(ellipse 95px 36px at var(--egg-x, 50%) var(--egg-y, 50%), rgba(248, 252, 255, 0.55), rgba(205, 225, 255, 0.22) 48%, transparent 78%),
+    linear-gradient(
+      90deg,
+      transparent calc(var(--egg-x, 50%) - 105px),
+      rgba(185, 210, 255, 0.14) calc(var(--egg-x, 50%) - 48px),
+      rgba(225, 238, 255, 0.38) calc(var(--egg-x, 50%) - 14px),
+      rgba(248, 252, 255, 0.62) var(--egg-x, 50%),
+      rgba(225, 238, 255, 0.38) calc(var(--egg-x, 50%) + 14px),
+      rgba(185, 210, 255, 0.14) calc(var(--egg-x, 50%) + 48px),
+      transparent calc(var(--egg-x, 50%) + 105px)
+    ),
+    radial-gradient(ellipse 140px 26vh at var(--egg-x, 50%) 0%, rgba(235, 245, 255, 0.35), transparent 75%);
+  mask-image: linear-gradient(180deg, #000 0, #000 calc(var(--egg-y, 50%) - 10px), transparent calc(var(--egg-y, 50%) + 38px));
+  mix-blend-mode: screen;
+  animation: egg-fade-in 0.7s ease-out both, egg-breathe 3.2s ease-in-out infinite alternate;
+}
+
+// words: Message and Dissonant Whispers murmur in a corner, the rest take the middle
+.egg-whisper {
+  align-items: flex-end;
+  justify-content: flex-end;
+  padding: 0 2rem 5rem;
+  background: none;
+  color: #dcd3ff;
+  font-size: 1.1rem;
+  font-style: italic;
+}
+
+.egg-dissonant {
+  color: #c9a0ff;
+  letter-spacing: 0.15em;
+}
+
+.egg-sending {
+  padding: 2rem max(2rem, calc(50vw - 20rem));
+  color: #e8e1ff;
+  font-size: clamp(1.1rem, 2.6vw, 1.6rem);
+  line-height: 1.4;
+}
+
+.egg-command {
+  color: #ffd978;
+  font-size: clamp(3rem, 10vw, 6rem);
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-shadow: 0 4px 16px rgba(0, 0, 0, 0.92), 0 0 26px rgba(255, 210, 105, 0.65), 0 0 56px rgba(255, 175, 60, 0.35);
+  animation: egg-command-in 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.egg-guidance,
+.egg-heal {
+  font-size: clamp(2rem, 6vw, 3.5rem);
+}
+
+.egg-guidance {
+  color: #ffe9a8;
+}
+
+.egg-heal {
+  color: #8dffb0;
+  text-shadow: 0 0 6px rgba(0, 0, 0, 0.9), 0 0 30px rgba(120, 255, 160, 0.5);
+}
+
+// the whole page
+.egg-darkvision main {
+  filter: grayscale(1) sepia(0.5) hue-rotate(60deg) saturate(1.6) brightness(1.05);
+  transition: filter 0.8s ease;
+}
+
+// Detect Magic (violet) and Detect Otherworldly Influence (red): links glow, and so do the things hidden on purpose,
+// the feathers on castable spells, the Caius chip and the bookshelf's book icon
+// the icons are SVG, which text-shadow doesn't reach, so they glow with a drop-shadow instead
+// (`main` in the selectors keeps them ahead of the pages' own styles for those things; the book is outside main on large screens)
+.egg-detect-magic {
+  --egg-aura: 170 130 255;
+}
+
+.egg-detect-otherworldly {
+  --egg-aura: 255 90 90;
+}
+
+// and Detect Evil and Good in gold, Detect Poison and Disease in green
+.egg-detect-evil {
+  --egg-aura: 255 215 110;
+}
+
+.egg-detect-poison {
+  --egg-aura: 140 255 90;
+}
+
+:is(.egg-detect-magic, .egg-detect-otherworldly, .egg-detect-evil, .egg-detect-poison) {
+  main a {
+    text-shadow: 0 0 8px rgb(var(--egg-aura) / 0.95);
+    animation: egg-aura 1.4s ease-in-out infinite alternate;
+  }
+
+  main .spell-cast-mark {
+    opacity: 1;
+    filter: drop-shadow(0 0 6px rgb(var(--egg-aura) / 0.95));
+    animation: egg-aura-icon 1.4s ease-in-out infinite alternate;
+  }
+}
+
+// only Detect Magic finds the Caius chip and the bookshelf's book
+.egg-detect-magic {
+  :is(main .spell-caius-chip, .egg-book-btn) {
+    opacity: 1;
+    filter: drop-shadow(0 0 6px rgb(var(--egg-aura) / 0.95));
+    animation: egg-aura-icon 1.4s ease-in-out infinite alternate;
+  }
+
+  main .spell-caius-chip {
+    border-color: rgb(var(--egg-aura) / 0.8);
+  }
+}
+
+// See Invisibility: the things kept hidden on purpose show themselves
+.egg-see-invisible {
+  :is(.spell-caius-chip, .egg-book-btn, .spell-cast-mark) {
+    opacity: 0.95 !important;
+    filter: drop-shadow(0 0 6px rgba(190, 160, 255, 0.95));
+  }
+
+  :is(.egg-invisible, &.egg-greater-invisible app-root) {
+    opacity: 0.65;
+  }
+}
+
+.egg-friends :is(h1, h2, h3) {
+  color: #ff8fc4 !important;
+  transition: color 0.6s ease;
+}
+
+// Sleep: one animation over the whole effect, drifting off, staying under, then waking
+.egg-asleep main {
+  animation: egg-sleep 12s ease-in-out both;
+}
+
+// woken early by the mouse
+.egg-waking main {
+  animation: egg-wake 1s ease-out both;
+}
+
+// Toll the Dead: the colour drains slowly as the bell rings, then slowly returns
+// one animation over the whole effect, so it has faded back before the class comes off
+.egg-tolled main {
+  animation: egg-toll 3s ease-in-out both;
+}
+
+.egg-laughing main {
+  animation: egg-giggle 0.35s ease-in-out infinite alternate;
+}
+
+.egg-grovel main {
+  transform-origin: 50% 100%;
+  animation: egg-grovel 2.5s ease-in-out both;
+}
+
+// Fear: the lean comes from spell-effects, away from the pointer
+.egg-afraid main {
+  translate: var(--egg-lean, 0) 0;
+  transition: translate 0.5s ease-out;
+  animation: egg-shake 0.1s linear infinite;
+}
+
+// the spell's card
+.egg-blink {
+  animation: egg-blink 6s steps(1) both;
+}
+
+.egg-gaseous {
+  opacity: 0.48;
+  filter: blur(1.5px);
+  box-shadow: 0 0 36px 10px rgba(215, 225, 235, 0.28), inset 0 0 30px rgba(220, 230, 240, 0.22);
+  transition: opacity 1s ease, filter 1s ease, box-shadow 1s ease;
+  animation: egg-waver 3s ease-in-out infinite alternate;
+}
+
+.egg-fly {
+  animation: egg-fly 3s ease-in-out infinite;
+}
+
+.egg-feather-fall {
+  animation: egg-feather 6s ease-in-out both;
+}
+
+.egg-shielded {
+  box-shadow:
+    0 0 0 1px rgba(165, 215, 255, 0.92),
+    0 0 20px 4px rgba(105, 185, 255, 0.52),
+    0 0 44px 10px rgba(75, 155, 255, 0.24),
+    inset 0 0 34px rgba(130, 200, 255, 0.22);
+  animation: egg-shield 2.2s ease-in-out infinite alternate;
+}
+
+.egg-misty-step {
+  animation: egg-misty 6s ease-in-out both;
+}
+
+.egg-gust {
+  animation: egg-gust 3s ease-in-out both;
+}
+
+.egg-heat {
+  animation: egg-heat 8s ease-in both;
+}
+
+.egg-shoved {
+  animation: egg-shove 0.7s cubic-bezier(0.2, 0.8, 0.3, 1) both;
+}
+
+.egg-hit {
+  animation: egg-shake 0.08s linear 3;
+}
+
+// Minor Illusion: the fake row in the table
+.egg-illusion {
+  font-style: italic;
+  animation: egg-fade-in 0.6s ease-out both, egg-flicker 1.4s ease-in-out infinite alternate;
+}
+
+// homebrew spells
+
+// Brilliance: a much brighter Light
+.egg-brilliance {
+  background:
+    radial-gradient(circle at 50% 24%, rgba(255, 252, 235, 0.62), rgba(255, 232, 165, 0.24) 48%, rgba(255, 215, 135, 0.08) 82%, transparent),
+    radial-gradient(ellipse 100% 60% at 50% 0%, rgba(255, 248, 220, 0.28), transparent 72%);
+}
+
+// Eldritch Rift: Entangle's creeping edges, in eldritch purple
+.egg-eldritch {
+  filter: hue-rotate(150deg) saturate(1.4);
+}
+
+// Holy Flame: a column of fire down to the pointer
+.egg-holy-flame {
+  background:
+    radial-gradient(ellipse 110px 42px at var(--egg-x, 50%) var(--egg-y, 50%), rgba(255, 248, 210, 0.65), rgba(255, 160, 45, 0.32) 48%, transparent 78%),
+    linear-gradient(
+      90deg,
+      transparent calc(var(--egg-x, 50%) - 110px),
+      rgba(255, 115, 20, 0.18) calc(var(--egg-x, 50%) - 52px),
+      rgba(255, 185, 65, 0.44) calc(var(--egg-x, 50%) - 18px),
+      rgba(255, 248, 210, 0.72) var(--egg-x, 50%),
+      rgba(255, 185, 65, 0.44) calc(var(--egg-x, 50%) + 18px),
+      rgba(255, 115, 20, 0.18) calc(var(--egg-x, 50%) + 52px),
+      transparent calc(var(--egg-x, 50%) + 110px)
+    ),
+    radial-gradient(ellipse 150px 24vh at var(--egg-x, 50%) 0%, rgba(255, 170, 50, 0.35), transparent 75%);
+  mask-image: linear-gradient(180deg, #000 0, #000 calc(var(--egg-y, 50%) - 10px), transparent calc(var(--egg-y, 50%) + 40px));
+  mix-blend-mode: screen;
+  animation: egg-fade-in 0.5s ease-out both, egg-flame-breathe 1.6s ease-in-out infinite alternate;
+}
+
+// Caius' Searing Stream: a band of flame across the screen at the pointer's height
+.egg-searing-stream {
+  background: linear-gradient(
+    180deg,
+    transparent calc(var(--egg-y, 50%) - 64px),
+    rgba(255, 75, 10, 0.28) calc(var(--egg-y, 50%) - 30px),
+    rgba(255, 145, 25, 0.72) calc(var(--egg-y, 50%) - 10px),
+    rgba(255, 252, 220, 0.98) var(--egg-y, 50%),
+    rgba(255, 145, 25, 0.72) calc(var(--egg-y, 50%) + 10px),
+    rgba(255, 75, 10, 0.28) calc(var(--egg-y, 50%) + 30px),
+    transparent calc(var(--egg-y, 50%) + 64px)
+  );
+  mix-blend-mode: screen;
+  animation: egg-stream-sweep 1.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+// Great Wave: a wall of water sweeps across
+.egg-great-wave {
+  // deep teal-blue water, lightening towards a line of foam on the leading (right) edge, with faint ripples
+  background:
+    repeating-linear-gradient(100deg, rgba(200, 235, 245, 0.07) 0 3px, transparent 3px 18px),
+    linear-gradient(
+      90deg,
+      rgba(6, 50, 90, 0.4),
+      rgba(10, 75, 120, 0.55) 35%,
+      rgba(20, 105, 150, 0.55) 60%,
+      rgba(80, 165, 195, 0.5) 69%,
+      rgba(225, 242, 245, 0.6) 72%,
+      rgba(140, 200, 220, 0.3) 76%
+    );
+  // soft edges, and the page behind blurs a little, as if seen through the water
+  mask-image: linear-gradient(90deg, transparent 6%, #000 24%, #000 74%, transparent 80%);
+  backdrop-filter: blur(2px);
+  animation: egg-wave 2.6s cubic-bezier(0.32, 0.04, 0.35, 1) both;
+}
+
+// Tempest and Consult the Storm: the sky darkens (rain and lightning are added on top)
+.egg-storm {
+  background: linear-gradient(180deg, rgba(10, 15, 30, 0.65), rgba(20, 30, 50, 0.35));
+  animation: egg-fade-in 1.2s ease-out both;
+}
+
+.egg-rain .egg-particle {
+  color: rgba(180, 212, 255, 0.52);
+  font-size: 1.05rem;
+  scale: 0.7 2.2;
+  text-shadow: 0 0 4px rgba(160, 200, 255, 0.35);
+  animation-name: egg-rain;
+}
+
+.egg-snow .egg-particle {
+  color: #f4faff;
+  text-shadow: 0 0 8px rgba(190, 228, 255, 0.9);
+}
+
+.egg-embers .egg-particle {
+  color: #ffd070;
+  text-shadow: 0 0 10px #ff601a, 0 0 3px #fff6c8;
+  font-size: 0.95rem;
+}
+
+.egg-bubbles .egg-particle {
+  color: rgba(205, 238, 255, 0.85);
+  text-shadow: 0 0 8px rgba(150, 220, 255, 0.55);
+  font-size: 1.5rem;
+}
+
+// Crackle: three bolts, one after another
+.egg-crackle {
+  animation: egg-fade-in 0.1s ease-out both;
+
+  polyline {
+    animation: egg-flash 0.5s ease-out both;
+
+    &:nth-child(2) {
+      animation-delay: 0.3s;
+    }
+
+    &:nth-child(3) {
+      animation-delay: 0.6s;
+    }
+  }
+}
+
+// Lightning Tendril: a thin arc from the card to the pointer
+.egg-tendril polyline {
+  stroke-width: 2;
+}
+
+// Dimensional Slash and Iron Wind Strike: bright tears drawn across the screen
+.egg-slash svg {
+  width: 100%;
+  height: 100%;
+}
+
+.egg-slash polyline {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
+  filter: drop-shadow(0 0 6px #d2a4ff) drop-shadow(0 0 18px #7a3dff);
+  animation: egg-crack 0.22s ease-out forwards, egg-slash-fade 1.5s ease-out both;
+}
+
+.egg-iron-wind polyline {
+  filter: drop-shadow(0 0 4px #cfe6ff);
+
+  @for $slash from 2 through 5 {
+    &:nth-child(#{$slash}) {
+      animation-delay: #{($slash - 1) * 0.12}s;
+    }
+  }
+}
+
+// projectiles
+.egg-illusory {
+  animation: egg-fade-out 0.7s ease-in both;
+}
+
+.egg-night-shard {
+  width: 48px;
+  height: 8px;
+  margin: -4px 0 0 -48px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, rgba(85, 40, 175, 0.55) 42%, rgba(215, 195, 255, 0.95) 92%, #fff);
+  filter: drop-shadow(0 0 11px rgba(105, 55, 210, 0.55));
+}
+
+.egg-shuriken,
+.egg-barb {
+  margin: -0.6em 0 0 -0.6em;
+  font-size: 1.6rem;
+  line-height: 1;
+
+  &::before {
+    display: block;
+  }
+}
+
+.egg-shuriken::before {
+  content: '✦';
+  color: #eef9ff;
+  text-shadow: 0 0 8px #8ad8ff, 0 0 18px rgba(110, 205, 255, 0.65);
+  animation: egg-spin 0.3s linear infinite;
+}
+
+.egg-barb::before {
+  content: '🗡';
+  filter: hue-rotate(85deg) saturate(1.4) drop-shadow(0 0 7px rgba(120, 255, 90, 0.9));
+  rotate: 45deg;
+}
+
+.egg-quarrel {
+  width: 56px;
+  height: 4px;
+  margin: -2px 0 0 -56px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, rgba(100, 240, 80, 0.45) 38%, #7aff66 76%, #f0ffe4);
+  filter: drop-shadow(0 0 9px rgba(110, 255, 90, 0.65));
+  mix-blend-mode: screen;
+}
+
+.egg-drain {
+  width: 30px;
+  height: 30px;
+  margin: -15px 0 0 -15px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 150, 150, 0.95), rgba(220, 30, 55, 0.72) 40%, rgba(120, 0, 25, 0.25) 62%, transparent 76%);
+  box-shadow: 0 0 18px 6px rgba(210, 25, 50, 0.48);
+}
+
+.egg-snowball {
+  width: 22px;
+  height: 22px;
+  margin: -11px 0 0 -11px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 30%, #fff 0%, #e4f3ff 52%, #a2c8eb 100%);
+  box-shadow: 0 0 14px 3px rgba(205, 236, 255, 0.78), inset -3px -3px 6px rgba(115, 165, 215, 0.5);
+}
+
+.egg-prismatic {
+  --egg-orb: #ff6bd5;
+
+  animation: egg-hue 0.5s linear infinite;
+}
+
+.egg-acid-burst {
+  background: radial-gradient(circle, #f4ffe8 0%, #82ff6e 32%, rgba(70, 215, 45, 0.42) 54%, rgba(60, 200, 40, 0) 74%);
+}
+
+.egg-frost-burst {
+  background: radial-gradient(circle, #fff 0%, #c6ecff 28%, rgba(135, 212, 255, 0.48) 52%, rgba(120, 200, 255, 0) 74%);
+}
+
+.egg-night-burst {
+  mix-blend-mode: normal;
+  background: radial-gradient(circle, rgba(225, 205, 255, 0.95), rgba(105, 50, 195, 0.7) 36%, rgba(40, 12, 85, 0.3) 58%, transparent 74%);
+}
+
+.egg-snow-burst {
+  width: 126px;
+  height: 126px;
+  margin: -63px 0 0 -63px;
+  background: radial-gradient(circle, #fff 0%, rgba(225, 244, 255, 0.82) 32%, rgba(185, 225, 255, 0.25) 56%, transparent 74%);
+}
+
+.egg-poof {
+  width: 66px;
+  height: 66px;
+  margin: -33px 0 0 -33px;
+  mix-blend-mode: normal;
+  background: radial-gradient(circle, rgba(240, 240, 248, 0.85), rgba(205, 208, 222, 0.35) 48%, transparent 72%);
+}
+
+// sparks flung outward from a burst
+.egg-spark-bit {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  margin: -4px 0 0 -4px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff 0%, var(--egg-spark) 48%, transparent 100%);
+  box-shadow: 0 0 10px 2px var(--egg-spark);
+  mix-blend-mode: screen;
+  animation: egg-spark-fly 1.1s cubic-bezier(0.12, 0.82, 0.3, 1) both;
+}
+
+// Scintillating Spray, Sorcerous Burst and the prismatic orbs: bigger, solid sparks in full colour that hold until the end of their flight
+.egg-vivid-sparks .egg-spark-bit {
+  width: 12px;
+  height: 12px;
+  margin: -6px 0 0 -6px;
+  background: radial-gradient(circle, #fff 0 18%, var(--egg-spark) 34%);
+  box-shadow: 0 0 12px 3px var(--egg-spark);
+  mix-blend-mode: normal;
+  animation-name: egg-spark-fly-vivid;
+}
+
+// motes
+.egg-swift::before {
+  content: '🗡️';
+  filter: saturate(1.2) brightness(1.25) drop-shadow(0 0 10px rgba(140, 210, 255, 1)) drop-shadow(0 0 3px #fff);
+}
+
+.egg-dust {
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  mix-blend-mode: normal;
+  background: radial-gradient(circle, rgba(215, 188, 148, 0.9), rgba(165, 132, 92, 0.35) 60%, transparent 100%);
+  box-shadow: 0 0 8px 2px rgba(170, 140, 100, 0.3);
+}
+
+// Sky Omen: Caius' feather, huge and faint, high over the page
+.egg-sky-omen {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 8vh;
+  animation: egg-fade-in 2.5s ease-out both;
+
+  svg {
+    width: 45vmin;
+    height: 45vmin;
+    fill: rgba(243, 210, 122, 0.22);
+    filter: drop-shadow(0 0 30px rgba(243, 210, 122, 0.55));
+  }
+}
+
+// Wristpocket: the cursor is up your sleeve
+.egg-pocketed,
+.egg-pocketed * {
+  cursor: none !important;
+}
+
+// Haywire: the page glitches
+.egg-haywire main {
+  text-shadow: -2px 0 rgba(255, 0, 80, 0.7), 2px 0 rgba(0, 220, 255, 0.7);
+  animation: egg-glitch 0.3s steps(2) infinite;
+}
+
+// the spell's card
+.egg-become-fire {
+  box-shadow:
+    0 0 0 1px rgba(255, 175, 75, 0.95),
+    0 0 24px 6px rgba(255, 110, 20, 0.58),
+    0 0 48px 14px rgba(235, 55, 10, 0.28),
+    inset 0 0 32px rgba(255, 130, 30, 0.24);
+  animation: egg-fire-flicker 0.55s ease-in-out infinite alternate;
+}
+
+.egg-become-stone {
+  translate: 0 4px;
+  box-shadow: inset 0 0 36px rgba(30, 32, 36, 0.45), 0 6px 18px rgba(0, 0, 0, 0.35) !important;
+  filter: grayscale(1) contrast(1.22) brightness(0.84);
+  transition: filter 0.8s ease, translate 0.8s ease, box-shadow 0.8s ease;
+}
+
+.egg-become-water {
+  box-shadow:
+    0 0 0 1px rgba(130, 200, 255, 0.72),
+    inset 0 0 54px rgba(55, 150, 255, 0.4),
+    0 0 24px 6px rgba(55, 150, 255, 0.36);
+  animation: egg-waver 2.2s ease-in-out infinite alternate;
+}
+
+.egg-become-wind {
+  opacity: 0.6;
+  transition: opacity 0.8s ease;
+  animation: egg-breeze 2.4s ease-in-out infinite alternate;
+}
+
+// Caius' Earthen Embrace: the card sinks a little into the ground
+.egg-sunk {
+  translate: 0 18px;
+  mask-image: linear-gradient(#000 82%, transparent 96%);
+  transition: translate 0.6s ease-out;
+}
+
+.egg-flung {
+  animation: egg-fling 2.6s ease-in both;
+}
+
+.egg-pushed {
+  animation: egg-push 1.8s cubic-bezier(0.2, 0.8, 0.3, 1) both;
+}
+
+// Play Dead and Definitely Not Dead: the card keels over, then pops back
+.egg-dead {
+  transform-origin: 0 100%;
+  animation: egg-keel 5s ease-in-out both;
+}
+
+// marks: one thing pinned to a point on the screen; a box of no size, so whatever's in it is centred on the point
+.egg-mark {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 2001;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 0;
+  height: 0;
+  line-height: 1;
+  white-space: nowrap;
+  pointer-events: none;
+  animation: egg-fade-in 0.4s ease-out both;
+}
+
+// Charm Person: glyphs that rise and spread from the cursor
+.egg-floater {
+  position: absolute;
+  margin: -0.6em 0 0 -0.4em;
+  font-size: 1.4rem;
+  animation: egg-float-up 1.8s ease-out both;
+}
+
+.egg-hearts .egg-floater {
+  color: #ff7eb6;
+  text-shadow: 0 0 8px rgba(255, 126, 182, 0.7);
+}
+
+// Hex, Hunter's Mark and Glyph of Warding: a mark in a slowly turning ring
+.egg-sigil {
+  color: var(--egg-sigil);
+  font-size: 2.6rem;
+  text-shadow: 0 0 12px var(--egg-sigil);
+  animation: egg-sigil-in 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+  }
+
+  &::before {
+    width: 108px;
+    height: 108px;
+    border: 1.5px dashed var(--egg-sigil);
+    box-shadow: 0 0 14px var(--egg-sigil), inset 0 0 14px color-mix(in srgb, var(--egg-sigil) 65%, transparent);
+    opacity: 0.85;
+    animation: egg-spin 9s linear infinite;
+  }
+
+  // fine outer arcane ring turning gently the other way
+  &::after {
+    width: 124px;
+    height: 124px;
+    border: 1px solid color-mix(in srgb, var(--egg-sigil) 55%, transparent);
+    box-shadow: 0 0 18px color-mix(in srgb, var(--egg-sigil) 45%, transparent);
+    opacity: 0.7;
+    animation: egg-spin-reverse 14s linear infinite;
+  }
+}
+
+.egg-sigil svg {
+  flex: none;
+  width: 56px;
+  height: 56px;
+  fill: var(--egg-sigil);
+  filter: drop-shadow(0 0 8px var(--egg-sigil));
+}
+
+.egg-hex {
+  --egg-sigil: #c58bff;
+}
+
+.egg-hunters-mark {
+  --egg-sigil: #7dff9a;
+}
+
+// Glyph of Warding: white, and the evocation glyph a little smaller inside its ring
+.egg-glyph {
+  --egg-sigil: #ffffff;
+
+  svg {
+    width: 50px;
+    height: 50px;
+  }
+}
+
+// True Strike: a crosshair closes in on the card
+.egg-crosshair {
+  animation: egg-lock-on 1.5s ease-out both;
+
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+  }
+
+  &::before {
+    width: 90px;
+    height: 90px;
+    border: 2px solid rgba(255, 90, 90, 0.9);
+    border-radius: 50%;
+    box-shadow: 0 0 10px rgba(255, 80, 80, 0.6);
+  }
+
+  &::after {
+    width: 130px;
+    height: 130px;
+    background:
+      linear-gradient(rgba(255, 90, 90, 0.9), rgba(255, 90, 90, 0.9)) center / 2px 100% no-repeat,
+      linear-gradient(rgba(255, 90, 90, 0.9), rgba(255, 90, 90, 0.9)) center / 100% 2px no-repeat;
+    mask-image: radial-gradient(circle, transparent 14px, #000 15px);
+  }
+}
+
+// Chill Touch: a ghostly hand reaching up from below the screen
+.egg-chill-hand {
+  font-size: 4.5rem;
+  filter: grayscale(1) sepia(1) hue-rotate(185deg) saturate(2.4) brightness(1.25) drop-shadow(0 0 12px rgba(140, 215, 255, 0.95))
+    drop-shadow(0 0 28px rgba(110, 140, 255, 0.55));
+  animation: egg-reach 2.4s ease-in-out both;
+}
+
+// Bigby's Hand: a giant hand slides in beside the card and flicks it
+.egg-bigby {
+  font-size: 9rem;
+  filter: grayscale(1) sepia(1) hue-rotate(174deg) saturate(2.5) brightness(1.32) drop-shadow(0 0 16px rgba(140, 210, 255, 0.95))
+    drop-shadow(0 0 36px rgba(90, 165, 255, 0.55));
+  animation: egg-bigby 1.6s ease-in-out both;
+}
+
+.egg-mouth {
+  font-size: 4rem;
+  filter: drop-shadow(0 0 10px rgba(255, 130, 165, 0.72)) drop-shadow(0 0 24px rgba(220, 90, 140, 0.35));
+  animation: egg-fade-in 0.4s ease-out both, egg-talk 0.28s ease-in-out infinite alternate;
+}
+
+.egg-skull {
+  font-size: 4rem;
+  filter: drop-shadow(0 0 12px rgba(160, 255, 200, 0.72)) drop-shadow(0 0 28px rgba(90, 210, 155, 0.35));
+  animation: egg-fade-in 0.6s ease-out both, egg-talk 0.32s ease-in-out infinite alternate;
+}
+
+// Poison Spray: a green puff over the card
+.egg-poison-cloud {
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(8px);
+  }
+
+  &::before {
+    width: 240px;
+    height: 175px;
+    background: radial-gradient(ellipse, rgba(165, 235, 65, 0.62), rgba(95, 175, 30, 0.36) 46%, transparent 74%);
+    animation: egg-puff 2.2s ease-out both;
+  }
+
+  &::after {
+    width: 190px;
+    height: 150px;
+    background: radial-gradient(ellipse, rgba(205, 250, 95, 0.45), rgba(110, 190, 35, 0.25) 48%, transparent 74%);
+    animation: egg-puff-alt 2.2s 0.12s ease-out both;
+  }
+}
+
+// Phantasmal Killer: a hooded figure just behind the cursor whenever it stops
+.egg-killer {
+  // hide fallback glyph text so it doesn't sit over the artwork
+  font-size: 0;
+  color: transparent;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+  animation: none;
+
+  &::before {
+    content: '';
+    position: absolute;
+    width: 150px;
+    height: 150px;
+    background: url(./images/sneak-attack.webp) center / contain no-repeat;
+    // the art has a pale haze around it, which would show as a square on dark themes
+    mask-image: radial-gradient(circle, #000 38%, transparent 68%);
+    filter: drop-shadow(0 0 18px rgba(125, 65, 185, 0.55));
+  }
+
+  &.egg-lurking {
+    opacity: 0.72;
+  }
+}
+
+// beams: Eldritch Blast and Ray of Sickness
+.egg-beam,
+.egg-smite,
+.egg-spikes,
+.egg-prismatic-spray {
+  svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  polyline {
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+}
+
+.egg-beam {
+  animation: egg-flash 0.7s ease-out both;
+}
+
+.egg-eldritch-beam polyline {
+  stroke: #e7d4ff;
+  stroke-width: 7;
+  filter: drop-shadow(0 0 8px #9b5cff) drop-shadow(0 0 20px #6a1bff);
+}
+
+.egg-scorching-beam polyline {
+  stroke: #ffd27a;
+  stroke-width: 7;
+  filter: drop-shadow(0 0 8px #ff7a1a) drop-shadow(0 0 20px #e04000);
+}
+
+.egg-sickly-beam polyline {
+  stroke: #d8ff9a;
+  stroke-width: 6;
+  filter: drop-shadow(0 0 8px #7ad13a) drop-shadow(0 0 18px #4f9a1a);
+}
+
+// the smites: a shaft of light from above in each one's colour
+.egg-smite {
+  mix-blend-mode: screen;
+  transform-origin: 50% 0%;
+  animation: egg-smite-strike 0.62s cubic-bezier(0.16, 1, 0.3, 1) both;
+
+  polyline {
+    stroke: #fff;
+    stroke-width: 12;
+    filter: drop-shadow(0 0 6px var(--egg-smite)) drop-shadow(0 0 16px var(--egg-smite)) drop-shadow(0 0 34px var(--egg-smite));
+  }
+}
+
+.egg-smite-burst {
+  width: 160px;
+  height: 160px;
+  margin: -80px 0 0 -80px;
+  background: radial-gradient(circle, #fff, var(--egg-smite) 35%, transparent 70%);
+}
+
+.egg-smite-divine {
+  --egg-smite: #ffe27a;
+}
+
+.egg-smite-searing {
+  --egg-smite: #ff7a1a;
+}
+
+.egg-smite-thunderous {
+  --egg-smite: #9fd0ff;
+}
+
+.egg-smite-wrathful {
+  --egg-smite: #c2304f;
+}
+
+.egg-smite-shining {
+  --egg-smite: #fff6c8;
+}
+
+.egg-smite-blinding {
+  --egg-smite: #ffffff;
+}
+
+.egg-smite-staggering {
+  --egg-smite: #c58bff;
+}
+
+.egg-smite-banishing {
+  --egg-smite: #8fe3ff;
+}
+
+.egg-blinding {
+  background: rgba(255, 255, 255, 0.85);
+  animation: egg-flash 1.2s ease-out both;
+}
+
+// Wrathful Smite: dread creeps in at the edges
+.egg-dread {
+  background: radial-gradient(ellipse at center, transparent 40%, rgba(90, 0, 20, 0.55));
+  animation: egg-fade-in 0.4s ease-out both;
+}
+
+// Chain Lightning: each jump a moment after the last
+.egg-chain {
+  animation: egg-flash 1s ease-out both;
+
+  polyline {
+    animation: egg-fade-in 0.01s both;
+
+    &:nth-child(2) {
+      animation-delay: 0.15s;
+    }
+
+    &:nth-child(3) {
+      animation-delay: 0.3s;
+    }
+  }
+}
+
+// Witch Bolt: stays lit while it lasts, instead of flashing
+.egg-lightning.egg-witch-bolt {
+  animation: egg-fade-in 0.15s ease-out both;
+
+  polyline {
+    stroke-width: 3;
+  }
+}
+
+// Arms of Hadar and Evard's Black Tentacles: black tentacles with a violet sheen
+.egg-tentacles.egg-hadar polyline {
+  stroke: #160a1f;
+  filter: drop-shadow(0 0 6px rgba(160, 80, 255, 0.7));
+
+  &:nth-child(3n) {
+    stroke: #2a1240;
+  }
+}
+
+// Thorn Whip: one quick lash
+.egg-vines.egg-whip polyline {
+  stroke-width: 4;
+  animation-duration: 0.45s;
+  animation-delay: 0s;
+}
+
+// Spike Growth: two rows of thorns pushed up from the bottom
+.egg-spikes polyline {
+  fill: rgba(60, 90, 30, 0.85);
+  stroke: #2c4a14;
+  stroke-width: 1.5;
+  stroke-linejoin: miter;
+  animation: egg-spikes-grow 0.8s ease-out both;
+
+  &:nth-child(2) {
+    fill: rgba(90, 120, 40, 0.9);
+    animation-delay: 0.25s;
+  }
+}
+
+// Prismatic Spray: seven bands, one of each colour
+.egg-prismatic-spray {
+  animation: egg-flash 1.2s ease-out both;
+
+  // each band is a wedge, filled, so its edges meet the next one's
+  polyline {
+    stroke: none;
+    opacity: 0.75;
+
+    @each $index, $colour in (1: #ff4d4d, 2: #ff9f40, 3: #ffe066, 4: #6dff5a, 5: #4dc3ff, 6: #6b6bff, 7: #c58bff) {
+      &:nth-child(#{$index}) {
+        fill: $colour;
+        animation: egg-fade-in 0.01s #{($index - 1) * 0.06}s both;
+      }
+    }
+  }
+}
+
+// projectiles
+// glows are drop-shadows rather than box-shadows, so they fade out along each one's see-through tail
+// (a box-shadow rings the whole box, leaving the tail as a dark gap trailing the bright head)
+// Hail of Thorns: long, thin thorns
+.egg-thorn {
+  width: 80px;
+  height: 3px;
+  margin: -1.5px 0 0 -80px;
+  border-radius: 0 50% 50% 0;
+  background: linear-gradient(90deg, rgba(110, 140, 50, 0), #6f8f34 40%, #c9e08a);
+  filter: drop-shadow(0 0 3px rgba(140, 190, 70, 0.6));
+}
+
+// Conjure Barrage: long silver-steel bolts
+.egg-barrage-bolt {
+  width: 96px;
+  height: 3px;
+  margin: -1.5px 0 0 -96px;
+  border-radius: 0 50% 50% 0;
+  background: linear-gradient(90deg, rgba(190, 210, 235, 0), rgba(185, 205, 230, 0.75) 42%, #eef6ff 92%, #fff);
+  filter: drop-shadow(0 0 4px rgba(170, 210, 255, 0.65));
+}
+
+.egg-sacred-flame,
+.egg-guiding-bolt {
+  width: 66px;
+  height: 14px;
+  margin: -7px 0 0 -66px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, rgba(255, 225, 120, 0.38) 35%, #ffe996 72%, #fff);
+  filter: drop-shadow(0 0 14px rgba(255, 225, 125, 0.68)) drop-shadow(0 0 24px rgba(255, 195, 85, 0.3));
+  mix-blend-mode: screen;
+}
+
+.egg-guiding-bolt {
+  background: linear-gradient(90deg, transparent, rgba(205, 228, 255, 0.38) 35%, #f0f6ff 72%, #fff);
+  filter: drop-shadow(0 0 15px rgba(225, 240, 255, 0.78)) drop-shadow(0 0 27px rgba(175, 210, 255, 0.36));
+}
+
+.egg-ice-knife {
+  width: 44px;
+  height: 11px;
+  margin: -5.5px 0 0 -44px;
+  background: linear-gradient(90deg, rgba(160, 225, 255, 0.2), #c8eeff 52%, #ffffff 92%);
+  clip-path: polygon(0 50%, 68% 0, 100% 50%, 68% 100%);
+  filter: drop-shadow(0 0 7px rgba(145, 220, 255, 0.92)) drop-shadow(0 0 14px rgba(100, 195, 255, 0.55));
+}
+
+.egg-arrow {
+  width: 58px;
+  height: 3px;
+  margin: -1.5px 0 0 -58px;
+  background: linear-gradient(90deg, #d8b57c 0 18%, #8a6a3a 18% 90%, #eef7ff 90%);
+  box-shadow: 0 0 10px 2px rgba(160, 215, 255, 0.85), 0 0 20px rgba(110, 185, 255, 0.45);
+}
+
+.egg-rocket {
+  width: 5px;
+  height: 5px;
+  margin: -2.5px 0 0 -2.5px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 10px 3px rgba(255, 236, 185, 0.9), -14px 0 12px rgba(255, 195, 110, 0.65), -26px 0 16px rgba(255, 140, 50, 0.35);
+  mix-blend-mode: screen;
+}
+
+// bursts
+.egg-radiant-burst {
+  width: 130px;
+  height: 130px;
+  margin: -65px 0 0 -65px;
+  background: radial-gradient(circle, #fff 0%, #ffea9c 26%, rgba(255, 220, 120, 0.45) 50%, rgba(255, 220, 120, 0) 74%);
+}
+
+.egg-big-burst {
+  width: 240px;
+  height: 240px;
+  margin: -120px 0 0 -120px;
+}
+
+.egg-wound-burst {
+  mix-blend-mode: normal;
+  background: radial-gradient(circle, rgba(255, 115, 115, 0.92), rgba(110, 0, 35, 0.65) 40%, transparent 72%);
+}
+
+// Word of Radiance: a ring of light from the cursor
+.egg-radiant-ring {
+  width: 310px;
+  height: 310px;
+  margin: -155px 0 0 -155px;
+  background: radial-gradient(
+    circle,
+    transparent 40%,
+    rgba(255, 235, 155, 0.25) 48%,
+    rgba(255, 248, 200, 0.95) 54%,
+    rgba(255, 220, 120, 0.35) 59%,
+    transparent 67%
+  );
+}
+
+// Shape Water: a ripple where you click
+.egg-ripple {
+  width: 168px;
+  height: 168px;
+  margin: -84px 0 0 -84px;
+  border: 2px solid rgba(175, 224, 255, 0.82);
+  box-shadow:
+    0 0 12px rgba(120, 195, 255, 0.55),
+    inset 0 0 12px rgba(145, 210, 255, 0.42),
+    0 0 0 6px rgba(175, 224, 255, 0.14);
+}
+
+// motes
+.egg-sphere {
+  width: 42px;
+  height: 42px;
+  margin: -21px 0 0 -21px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 42% 38%, #fffef2 0%, #ffe078 24%, #ff821c 52%, rgba(215, 40, 0, 0.55) 72%, transparent 86%);
+  box-shadow: 0 0 24px 8px rgba(255, 145, 40, 0.72), 0 0 54px 20px rgba(255, 85, 15, 0.36);
+  animation: egg-fade-in 0.5s ease-out both, egg-mote-pulse 1.1s ease-in-out infinite alternate;
+}
+
+.egg-meteor {
+  width: 11px;
+  height: 11px;
+  margin: -5.5px 0 0 -5.5px;
+  background: radial-gradient(circle, #fffce6, #ffa236 42%, rgba(255, 65, 0, 0) 76%);
+  box-shadow: 0 0 12px 4px rgba(255, 125, 35, 0.75), 0 0 24px 8px rgba(255, 75, 15, 0.32);
+}
+
+// Tenser's Floating Disk: just under the cursor
+.egg-disk {
+  width: 76px;
+  height: 20px;
+  margin: 28px 0 0 -38px;
+  border: 1px solid rgba(210, 232, 255, 0.78);
+  background: radial-gradient(ellipse at 50% 42%, rgba(235, 245, 255, 0.78), rgba(145, 192, 255, 0.42) 55%, rgba(105, 160, 245, 0.18) 85%);
+  box-shadow:
+    inset 0 2px 6px rgba(255, 255, 255, 0.65),
+    0 4px 18px 3px rgba(135, 185, 255, 0.5),
+    0 0 26px 6px rgba(120, 175, 255, 0.25);
+}
+
+// Insect Plague: dark brown flies, with a slightly lighter brown rim so they show on dark themes too
+.egg-bug {
+  width: 5px;
+  height: 5px;
+  margin: -2.5px 0 0 -2.5px;
+  mix-blend-mode: normal;
+  background: #3f2812;
+  box-shadow: 0 0 0 1px rgba(140, 105, 62, 0.9);
+  animation: egg-fade-in 0.3s ease-out both;
+}
+
+.egg-crown,
+.egg-eye {
+  width: auto;
+  height: auto;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  mix-blend-mode: normal;
+  line-height: 1;
+
+  &::before {
+    display: block;
+  }
+}
+
+// Stoke Fury: the Marked condition's eye, in red, over the cursor
+.egg-fury {
+  width: 44px;
+  height: 44px;
+  margin: -70px 0 0 -22px;
+  border-radius: 0;
+  background: #ff3b3b;
+  box-shadow: none;
+  mix-blend-mode: normal;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cpath d='M182.4 89.85c-60.9-.06-118.49 21.35-161.74 66.05v28.3C70.62 121 146.3 98.56 225.6 112.3c-76.8-.7-151.72 30.3-204.94 93.4v30.6C70.71 164.8 146.8 129.9 225.4 130.8 127.5 152.7 55.35 209.6 21.97 287 83.23 356.4 186.2 404.9 269.4 419.2c81.5 13 164 2.3 225.5-37.6v-22.7c-57.1 42.1-139.7 55-222.5 41.8-9.3-1.4-18.6-3.3-27.9-5.4 90.4 10.6 183.5-8.2 250.4-59.7v-24.2c-45.2 39.6-107.3 61.3-173 66.3 55.1-13.2 110.3-41.8 164.7-85.1l7-5.6c-13.5-18.4-28.5-37.4-41.9-52.3C392.7 159.5 315.6 112 239 95.88c-16.7-3.51-33.4-5.5-49.9-5.94-2.3 0-4.7-.1-6.7-.1zm78.9 48.45c7.3 8.6 13.3 18 18.3 27.9-13 4.9-22.3 17.5-22.3 32.2 0 19 15.4 34.4 34.4 34.4 2 0 3.9-.2 5.8-.5 4.9 54.4-10.4 111.3-36.2 145.4-43.7-59.2-50.7-172.4 0-239.4zm-46 13.2c-41.6 17.8-70.8 59.2-70.8 107.4 0 46.5 27 86.6 66.3 105.4-44.1-6.8-87.5-24.7-129.93-54.2-7.73-22.9-9.04-45.8-2.83-68.8 41.96-49.5 88.66-79.8 137.26-89.8zm117.2 14.8c34.6 15.7 69.3 41.7 103.4 79 5.1 20.8 4.2 41.5-2 62.3-37.1 24.2-74.1 41-110.7 50.5 33-20.6 55-57.3 55-99.2-4.7-37.1-21.4-73.3-45.7-92.6z'/%3E%3C/svg%3E") center / contain no-repeat;
+  filter: drop-shadow(0 0 8px rgba(255, 60, 60, 0.9));
+}
+
+// Crown of Madness: a crown over the cursor
+.egg-crown {
+  margin: -3.2em 0 0 -0.5em;
+  font-size: 1.6rem;
+
+  &::before {
+    content: '👑';
+    filter: hue-rotate(265deg) saturate(1.45) brightness(1.1) drop-shadow(0 0 8px rgba(205, 85, 255, 0.9))
+      drop-shadow(0 0 18px rgba(155, 45, 255, 0.45));
+    animation: egg-float 1.8s ease-in-out infinite;
+  }
+}
+
+.egg-eye {
+  margin: -0.6em 0 0 -0.6em;
+  font-size: 1.8rem;
+
+  &::before {
+    content: '👁️';
+    opacity: 0.82;
+    filter: hue-rotate(15deg) brightness(1.15) drop-shadow(0 0 8px rgba(155, 205, 255, 0.95))
+      drop-shadow(0 0 18px rgba(125, 165, 255, 0.5));
+    animation: egg-float 2.4s ease-in-out infinite;
+  }
+}
+
+// particles
+.egg-berries .egg-particle {
+  font-size: 1.6rem;
+}
+
+.egg-sleet .egg-particle {
+  color: rgba(220, 240, 255, 0.85);
+}
+
+.egg-hail .egg-particle {
+  color: #e8f6ff;
+  font-size: 0.9rem;
+  animation-name: egg-rain;
+}
+
+.egg-earth .egg-particle {
+  color: #8a6a44;
+  font-size: 1.1rem;
+}
+
+// screen-wide
+.egg-thunderclap {
+  background: radial-gradient(
+    circle,
+    transparent 18%,
+    rgba(185, 218, 255, 0.25) 26%,
+    rgba(238, 248, 255, 0.85) 32%,
+    rgba(175, 212, 255, 0.3) 38%,
+    transparent 48%
+  );
+  mix-blend-mode: screen;
+  animation: egg-ripple 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.egg-flame-strike {
+  background:
+    linear-gradient(
+      90deg,
+      transparent calc(var(--egg-x, 50%) - 120px),
+      rgba(255, 85, 15, 0.28) calc(var(--egg-x, 50%) - 58px),
+      rgba(255, 150, 35, 0.72) calc(var(--egg-x, 50%) - 20px),
+      rgba(255, 252, 224, 0.98) var(--egg-x, 50%),
+      rgba(255, 150, 35, 0.72) calc(var(--egg-x, 50%) + 20px),
+      rgba(255, 85, 15, 0.28) calc(var(--egg-x, 50%) + 58px),
+      transparent calc(var(--egg-x, 50%) + 120px)
+    );
+  mix-blend-mode: screen;
+  animation: egg-pillar-drop 1.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.egg-sunbeam {
+  background:
+    radial-gradient(ellipse 105px 38px at var(--egg-x, 50%) var(--egg-y, 50%), rgba(255, 254, 236, 0.65), rgba(255, 225, 130, 0.28) 48%, transparent 78%),
+    linear-gradient(
+      90deg,
+      transparent calc(var(--egg-x, 50%) - 115px),
+      rgba(255, 215, 105, 0.16) calc(var(--egg-x, 50%) - 50px),
+      rgba(255, 236, 158, 0.44) calc(var(--egg-x, 50%) - 16px),
+      rgba(255, 254, 236, 0.72) var(--egg-x, 50%),
+      rgba(255, 236, 158, 0.44) calc(var(--egg-x, 50%) + 16px),
+      rgba(255, 215, 105, 0.16) calc(var(--egg-x, 50%) + 50px),
+      transparent calc(var(--egg-x, 50%) + 115px)
+    ),
+    radial-gradient(ellipse 160px 26vh at var(--egg-x, 50%) 0%, rgba(255, 246, 200, 0.4), transparent 75%);
+  mask-image: linear-gradient(180deg, #000 0, #000 calc(var(--egg-y, 50%) - 10px), transparent calc(var(--egg-y, 50%) + 40px));
+  mix-blend-mode: screen;
+  animation: egg-fade-in 0.6s ease-out both, egg-breathe 2.6s ease-in-out infinite alternate;
+}
+
+.egg-sunburst {
+  background: radial-gradient(
+    circle at 50% 50%,
+    #fff 0%,
+    rgba(255, 246, 200, 0.96) 18%,
+    rgba(255, 205, 95, 0.6) 46%,
+    rgba(255, 155, 45, 0.2) 70%,
+    transparent 88%
+  );
+  mix-blend-mode: screen;
+  animation: egg-boom 1.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+// Cone of Cold: a wedge of frost from the corner toward the card
+.egg-cone-of-cold {
+  background: conic-gradient(
+    from calc(var(--egg-angle) - 24deg) at var(--egg-x) var(--egg-y),
+    transparent 0deg,
+    rgba(200, 238, 255, 0.62) 5deg,
+    rgba(240, 252, 255, 0.85) 24deg,
+    rgba(200, 238, 255, 0.62) 43deg,
+    transparent 48deg
+  );
+  mask-image: radial-gradient(circle at var(--egg-x) var(--egg-y), #000 10%, rgba(0, 0, 0, 0.85) 55%, transparent 92%);
+  mix-blend-mode: screen;
+  transform-origin: var(--egg-x) var(--egg-y);
+  animation: egg-cone-blast 1.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.egg-wall-of-fire {
+  background:
+    radial-gradient(ellipse 24% 16vh at 14% 100%, rgba(255, 225, 130, 0.72), rgba(255, 105, 20, 0.38) 52%, transparent 80%),
+    radial-gradient(ellipse 28% 19vh at 42% 100%, rgba(255, 235, 150, 0.76), rgba(255, 110, 20, 0.42) 50%, transparent 80%),
+    radial-gradient(ellipse 26% 17vh at 72% 100%, rgba(255, 225, 130, 0.72), rgba(255, 100, 15, 0.38) 52%, transparent 80%),
+    radial-gradient(ellipse 22% 15vh at 94% 100%, rgba(255, 215, 115, 0.68), rgba(255, 95, 15, 0.35) 52%, transparent 80%),
+    linear-gradient(0deg, rgba(255, 242, 185, 0.86), rgba(255, 120, 20, 0.68) 6vh, rgba(195, 38, 0, 0.32) 15vh, transparent 24vh);
+  background-size: 115% 100%, 115% 100%, 115% 100%, 115% 100%, 100% 100%;
+  mix-blend-mode: screen;
+  animation: egg-fade-in 0.6s ease-out both, egg-wall-flame 0.9s ease-in-out infinite alternate;
+}
+
+// Hunger of Hadar: a sphere of blackness around the cursor
+.egg-hunger {
+  background: radial-gradient(
+    circle at var(--egg-x, 50%) var(--egg-y, 50%),
+    rgba(2, 0, 6, 0.98) 0,
+    rgba(6, 0, 14, 0.95) 175px,
+    rgba(65, 18, 115, 0.68) 205px,
+    rgba(115, 45, 175, 0.25) 235px,
+    transparent 285px
+  );
+}
+
+// Silence: a muffled grey bubble around the cursor
+.egg-silence {
+  background: radial-gradient(
+    circle at var(--egg-x, 50%) var(--egg-y, 50%),
+    rgba(190, 200, 215, 0.05) 0,
+    rgba(190, 200, 215, 0.08) 170px,
+    rgba(220, 228, 240, 0.42) 184px,
+    rgba(255, 255, 255, 0.62) 189px,
+    rgba(180, 195, 215, 0.2) 195px,
+    transparent 205px
+  );
+  backdrop-filter: grayscale(1) blur(1.5px) brightness(0.92);
+  mask-image: radial-gradient(circle at var(--egg-x, 50%) var(--egg-y, 50%), #000 190px, transparent 202px);
+}
+
+// Enthrall: a spotlight on the card, everything else dimmed
+.egg-spotlight {
+  position: absolute;
+  border-radius: 0.75rem;
+  box-shadow:
+    inset 0 0 24px rgba(255, 232, 165, 0.22),
+    0 0 0 1px rgba(255, 232, 165, 0.35),
+    0 0 42px 18px rgba(0, 0, 0, 0.62),
+    0 0 0 200vmax rgba(0, 0, 0, 0.62);
+}
+
+.egg-kill {
+  color: #ff4d4d;
+}
+
+// Rope Trick: a rope from the top of the screen down to the card
+.egg-rope {
+  background:
+    repeating-linear-gradient(
+        135deg,
+        rgba(90, 62, 28, 0.55) 0 3px,
+        transparent 3px 6px
+      )
+      calc(var(--egg-x) - 3px) 0 / 6px var(--egg-y) no-repeat,
+    linear-gradient(
+        90deg,
+        transparent calc(var(--egg-x) - 3px),
+        #8a6536 calc(var(--egg-x) - 3px),
+        #dfc088 var(--egg-x),
+        #75532a calc(var(--egg-x) + 3px),
+        transparent calc(var(--egg-x) + 3px)
+      )
+      top / 100% var(--egg-y) no-repeat;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.45));
+  animation: egg-rope 4.5s ease-in-out both;
+}
+
+// Spider Climb: a spider drops on a thread, waits, and climbs back up
+.egg-spider {
+  &::before,
+  &::after {
+    position: absolute;
+    top: 0;
+    left: var(--egg-x);
+  }
+
+  &::before {
+    content: '🕷️';
+    margin-left: -0.5em;
+    font-size: 2rem;
+    filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.45));
+    animation: egg-spider 5s ease-in-out both;
+  }
+
+  &::after {
+    content: '';
+    width: 1px;
+    height: 45vh;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.2), rgba(240, 245, 255, 0.75) 55%, rgba(255, 255, 255, 0.55));
+    box-shadow: 0 0 4px rgba(255, 255, 255, 0.35);
+    transform-origin: top;
+    animation: egg-thread 5s ease-in-out both;
+  }
+}
+
+// Major Image: a dragon's shadow sweeps across the whole page in one pass
+.egg-major-image::before {
+  content: '';
+  position: absolute;
+  top: 30vh;
+  left: 0;
+  width: min(55vw, 720px);
+  aspect-ratio: 600 / 581;
+  background: url(./images/dragon-flyover.svg) center / contain no-repeat;
+  // the art is seen from above with its head up, so turn it to lead with the head, rising a little as it goes
+  rotate: -86deg;
+  opacity: 0.8;
+  // a very dark blue glow, like a shadow cast through deep water
+  filter: drop-shadow(0 0 2px rgba(10, 20, 70, 0.9)) drop-shadow(0 0 20px rgba(8, 16, 60, 0.85));
+  animation: egg-fly-across 2.6s linear both;
+}
+
+// Shillelagh: a quarterstaff, turning about its grip
+.egg-staff {
+  position: absolute;
+  bottom: 0;
+  left: -6px;
+  width: 12px;
+  height: 230px;
+  border-radius: 6px 6px 4px 4px;
+  background: linear-gradient(90deg, #4a2e14, #8a5a2e 45%, #5a3a1c);
+  transform-origin: 50% 100%;
+  animation: egg-staff-glow 0.6s ease-out 0.2s both, egg-staff-swing 1.6s cubic-bezier(0.6, 0, 0.4, 1) both;
+
+  // the knotted head
+  &::before {
+    content: '';
+    position: absolute;
+    top: -16px;
+    left: 50%;
+    width: 26px;
+    height: 32px;
+    margin-left: -13px;
+    border-radius: 45% 45% 40% 40%;
+    background: radial-gradient(circle at 40% 35%, #a8743e, #5a3a1c 70%);
+  }
+
+  // a sprig sprouting near the head
+  &::after {
+    content: '🌿';
+    position: absolute;
+    top: 34px;
+    left: 4px;
+    font-size: 1.2rem;
+    rotate: 20deg;
+    animation: egg-sprout 0.5s ease-out 0.4s both;
+  }
+}
+
+// Antimagic Field: the feathers on castable spells go dark
+.egg-antimagic .spell-cast-mark {
+  opacity: 0 !important;
+  transition: opacity 0.4s ease;
+}
+
+// the whole page
+.egg-mind-sliver main {
+  animation: egg-sliver 0.9s ease-out both;
+}
+
+.egg-mind-spike main {
+  animation: egg-sliver 0.7s ease-out both, egg-glitch 0.15s steps(2) 4;
+}
+
+.egg-parched main {
+  animation: egg-parch 4s ease-in-out both;
+}
+
+.egg-tilted main {
+  animation: egg-tilt 6s ease-in-out both;
+}
+
+.egg-confused main {
+  animation: egg-confuse 4s ease-in-out both;
+}
+
+// Otto's Irresistible Dance and Animate Objects: things on the page bob and hop
+.egg-dancing main :is(.card, h1, h2, .badge, .btn) {
+  animation: egg-dance 0.8s ease-in-out infinite alternate;
+
+  &:nth-child(2n) {
+    animation-delay: -0.4s;
+  }
+}
+
+.egg-animated main :is(.btn, .badge, button, .page-link) {
+  animation: egg-hop 0.5s ease-in-out infinite alternate;
+
+  &:nth-child(3n + 1) {
+    animation-delay: -0.15s;
+  }
+
+  &:nth-child(3n + 2) {
+    animation-delay: -0.3s;
+  }
+}
+
+// Disguise Self: the borrowed name shimmers into place
+.egg-disguised {
+  animation: egg-disguise 0.6s ease-out both;
+}
+
+// the spell's card
+// a still glow on the card needs !important: the themes set the card's shadow with stronger selectors, later on
+// (the animated glows don't, since an animation outranks them anyway)
+.egg-chilled {
+  animation: egg-chill 3s ease-in-out both;
+}
+
+.egg-rimed {
+  box-shadow:
+    inset 0 0 34px rgba(175, 228, 255, 0.52),
+    0 0 0 1px rgba(215, 244, 255, 0.88),
+    0 0 22px 4px rgba(140, 215, 255, 0.48),
+    0 0 44px 10px rgba(110, 190, 255, 0.22) !important;
+  filter: saturate(0.82) brightness(1.06);
+  transition: box-shadow 0.6s ease, filter 0.6s ease;
+}
+
+.egg-rebuked {
+  animation: egg-rebuke 1.8s ease-out both;
+}
+
+.egg-withered {
+  animation: egg-wither 3.5s ease-in-out both;
+}
+
+.egg-jump {
+  animation: egg-jump 1.2s ease-in-out both;
+}
+
+.egg-glimmer {
+  animation: egg-glimmer 1.4s ease-in-out infinite alternate;
+}
+
+.egg-stagger {
+  animation: egg-stagger 1.6s ease-in-out both;
+}
+
+.egg-heroic {
+  box-shadow:
+    0 0 0 1px rgba(255, 224, 130, 0.95),
+    0 0 24px 5px rgba(255, 211, 107, 0.52),
+    0 0 48px 12px rgba(255, 190, 75, 0.24),
+    inset 0 0 28px rgba(255, 225, 140, 0.18) !important;
+  transition: box-shadow 0.6s ease;
+}
+
+.egg-queasy {
+  animation: egg-queasy 3s ease-in-out both;
+}
+
+.egg-sanctuary {
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 245, 0.85),
+    0 0 32px 8px rgba(255, 252, 232, 0.45),
+    0 0 60px 18px rgba(255, 245, 210, 0.22),
+    inset 0 0 30px rgba(255, 255, 240, 0.18) !important;
+  transition: box-shadow 0.6s ease;
+}
+
+.egg-held {
+  box-shadow:
+    0 0 0 1px rgba(210, 165, 255, 0.92),
+    0 0 24px 5px rgba(170, 120, 255, 0.55),
+    0 0 48px 12px rgba(135, 85, 235, 0.26),
+    inset 0 0 28px rgba(175, 125, 255, 0.2) !important;
+  filter: saturate(0.4) brightness(0.95);
+  transition: box-shadow 0.4s ease, filter 0.4s ease;
+  animation: egg-shake 0.08s linear 4;
+}
+
+.egg-barkskin {
+  box-shadow:
+    inset 0 0 0 2px rgba(118, 82, 46, 0.9),
+    inset 0 0 44px rgba(110, 75, 40, 0.5),
+    0 0 0 1px rgba(62, 42, 23, 0.9),
+    0 6px 18px rgba(40, 25, 12, 0.35) !important;
+  filter: sepia(0.35) contrast(1.06);
+  transition: box-shadow 0.6s ease, filter 0.6s ease;
+}
+
+// Spare the Dying
+.egg-heartbeat {
+  animation: egg-heartbeat 1.05s ease-in-out infinite;
+}
+
+// Rope Trick: the card climbs out of sight, then drops back
+.egg-rope-trick {
+  animation: egg-rope-trick 3.8s ease-in-out both;
+}
+
+// Telekinesis: the card can be picked up
+.egg-telekinetic {
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+  box-shadow:
+    0 0 0 1px rgba(155, 230, 255, 0.9),
+    0 0 24px 5px rgba(120, 220, 255, 0.48),
+    0 0 48px 12px rgba(85, 190, 255, 0.22),
+    inset 0 0 24px rgba(130, 220, 255, 0.16) !important;
+
+  &:active {
+    cursor: grabbing;
+  }
+}
+
+// Continual Flame: a small flame in the middle of the card (or the screen's corner, cast from elsewhere)
+.egg-continual-flame {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 5;
+  width: 18px;
+  height: 24px;
+  margin: -12px 0 0 -9px;
+  border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 46% 52% at 50% 72%, #fffef0 0, #ffe078 45%, transparent 78%),
+    radial-gradient(circle at 50% 66%, #ffb830 0, #ff6218 46%, rgba(220, 35, 0, 0.25) 68%, transparent 82%);
+  box-shadow: 0 0 16px 4px rgba(255, 165, 55, 0.65), 0 0 34px 12px rgba(255, 95, 20, 0.32);
+  mix-blend-mode: screen;
+  transform-origin: 50% 80%;
+  animation: egg-fade-in 0.6s ease-out both, egg-flame-dance 0.75s ease-in-out infinite alternate;
+}
+
+.egg-continual-corner {
+  position: fixed;
+  top: auto;
+  bottom: 5rem;
+  left: 1.5rem;
+  z-index: 2000;
+  margin: 0;
+}
+
+// the detail pane scrolls on its own (_display.scss), which clips glows and spawns scrollbars whenever a card tilts,
+// jumps or is dragged; while a spell effect is acting on it, let it overflow freely (.theme-container clips horizontally)
+@media (min-width: 1200px) {
+  .display-detail-pane:has(.card[class*='egg-']),
+  :is(.egg-dancing, .egg-animated) .display-detail-pane {
+    overflow: visible;
+  }
+}
+
+@keyframes egg-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes egg-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes egg-flash {
+  0% {
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes egg-wipe {
+  from {
+    background-position: 100% 0;
+  }
+}
+
+@keyframes egg-flicker {
+  to {
+    opacity: 0.6;
+  }
+}
+
+@keyframes egg-shake {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  25% {
+    transform: translate(-2px, 1px);
+  }
+  75% {
+    transform: translate(2px, -1px);
+  }
+}
+
+@keyframes egg-quake {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(0);
+  }
+  25% {
+    transform: translate(-7px, 3px) rotate(-0.4deg);
+  }
+  50% {
+    transform: translate(5px, -4px) rotate(0.3deg);
+  }
+  75% {
+    transform: translate(6px, 4px) rotate(-0.2deg);
+  }
+}
+
+@keyframes egg-retreat {
+  to {
+    opacity: 0;
+    transform: translateX(-60vw) skewX(12deg);
+  }
+}
+
+@keyframes egg-ripple {
+  from {
+    opacity: 1;
+    transform: scale(0.25);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.85);
+  }
+}
+
+@keyframes egg-hue {
+  to {
+    filter: hue-rotate(360deg) saturate(1.6);
+  }
+}
+
+@keyframes egg-faerie {
+  to {
+    box-shadow:
+      0 0 0 1px var(--egg-faerie),
+      0 0 28px 6px var(--egg-faerie),
+      0 0 56px 14px color-mix(in srgb, var(--egg-faerie) 55%, transparent),
+      inset 0 0 32px color-mix(in srgb, var(--egg-faerie) 26%, transparent);
+  }
+}
+
+@keyframes egg-mirror {
+  from {
+    transform: translateX(calc(var(--egg-side) * 12px));
+  }
+  to {
+    transform: translateX(calc(var(--egg-side) * 36px)) translateY(-6px);
+  }
+}
+
+@keyframes egg-crumble {
+  0%,
+  100% {
+    --egg-grain: 4px;
+  }
+  35%,
+  75% {
+    --egg-grain: 0px;
+    filter: sepia(0.8) brightness(0.9) blur(1px);
+    transform: translateY(14px);
+  }
+}
+
+@keyframes egg-poof {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+    filter: none;
+  }
+  4%,
+  94% {
+    opacity: 0.9;
+    transform: scale(1.03);
+    filter: brightness(1.7) blur(2px);
+  }
+  9%,
+  89% {
+    opacity: 0;
+    transform: scale(0.68);
+    filter: brightness(1.8) blur(10px);
+  }
+}
+
+@keyframes egg-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes egg-spin-reverse {
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+@keyframes egg-crackle {
+  50% {
+    opacity: 0.35;
+    scale: calc(1.7 * var(--egg-size));
+  }
+}
+
+@keyframes egg-twinkle {
+  to {
+    opacity: 0.55;
+    scale: calc(0.75 * var(--egg-size));
+  }
+}
+
+@keyframes egg-fall {
+  from {
+    opacity: 0;
+    transform: translate(0, 0) rotate(0);
+  }
+  10% {
+    opacity: 1;
+  }
+  86% {
+    opacity: 0.9;
+  }
+  to {
+    opacity: 0;
+    transform: translate(var(--egg-drift, 40px), 110vh) rotate(300deg);
+  }
+}
+
+@keyframes egg-rise {
+  from {
+    opacity: 0;
+    transform: translate(0, 0);
+  }
+  15% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: translate(var(--egg-drift, 0), -60vh);
+  }
+}
+
+@keyframes egg-burst {
+  from {
+    opacity: 1;
+    scale: 0.25;
+  }
+  to {
+    opacity: 0;
+    scale: 1.55;
+  }
+}
+
+@keyframes egg-toll {
+  0%,
+  100% {
+    filter: none;
+  }
+  35%,
+  55% {
+    filter: grayscale(0.7) brightness(0.75);
+  }
+}
+
+@keyframes egg-writhe {
+  from {
+    translate: -4px 3px;
+  }
+  to {
+    translate: 4px -3px;
+  }
+}
+
+@keyframes egg-crack {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes egg-pulse {
+  to {
+    opacity: 0.35;
+  }
+}
+
+@keyframes egg-drift {
+  to {
+    background-position: 100% 60%;
+  }
+}
+
+@keyframes egg-aura {
+  to {
+    text-shadow: 0 0 14px rgb(var(--egg-aura)), 0 0 2px #fff;
+  }
+}
+
+@keyframes egg-aura-icon {
+  to {
+    filter: drop-shadow(0 0 12px rgb(var(--egg-aura))) drop-shadow(0 0 2px #fff);
+  }
+}
+
+@keyframes egg-giggle {
+  from {
+    transform: rotate(-0.6deg) translateY(1px);
+  }
+  to {
+    transform: rotate(0.6deg) translateY(-1px);
+  }
+}
+
+@keyframes egg-grovel {
+  0%,
+  100% {
+    transform: none;
+  }
+  20%,
+  80% {
+    transform: perspective(900px) rotateX(28deg) translateY(30px) scale(0.96);
+  }
+}
+
+@keyframes egg-blink {
+  0%,
+  14%,
+  38%,
+  58%,
+  80%,
+  93% {
+    opacity: 1;
+  }
+  8%,
+  30%,
+  52%,
+  71%,
+  88% {
+    opacity: 0;
+  }
+}
+
+@keyframes egg-waver {
+  from {
+    transform: skewX(-2deg) translateY(-3px);
+  }
+  to {
+    transform: skewX(2deg) translateY(3px);
+  }
+}
+
+@keyframes egg-fly {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0);
+  }
+  25% {
+    transform: translateY(-28px) rotate(-1deg);
+    filter: drop-shadow(0 24px 16px rgba(0, 0, 0, 0.25));
+  }
+  75% {
+    transform: translateY(-14px) rotate(1deg);
+    filter: drop-shadow(0 14px 10px rgba(0, 0, 0, 0.18));
+  }
+}
+
+@keyframes egg-feather {
+  0%,
+  100% {
+    transform: none;
+  }
+  12% {
+    transform: translate(0, -28px) rotate(-2deg);
+  }
+  32% {
+    transform: translate(20px, -4px) rotate(2deg);
+  }
+  52% {
+    transform: translate(-16px, 22px) rotate(-2deg);
+  }
+  72% {
+    transform: translate(12px, 38px) rotate(1.2deg);
+  }
+  88% {
+    transform: translate(-4px, 16px) rotate(-0.5deg);
+  }
+}
+
+@keyframes egg-shield {
+  to {
+    box-shadow:
+      0 0 0 1px rgba(140, 200, 255, 0.65),
+      0 0 14px 2px rgba(95, 175, 255, 0.34),
+      0 0 30px 6px rgba(75, 155, 255, 0.14),
+      inset 0 0 20px rgba(125, 195, 255, 0.14);
+  }
+}
+
+@keyframes egg-misty {
+  0%,
+  100% {
+    opacity: 1;
+    filter: none;
+    translate: 0 0;
+  }
+  7%,
+  94% {
+    opacity: 0;
+    filter: brightness(1.35) saturate(0.5) blur(10px);
+    translate: 0 0;
+  }
+  12% {
+    opacity: 0;
+    filter: brightness(1.35) saturate(0.5) blur(10px);
+    translate: 48px 0;
+  }
+  20%,
+  88% {
+    opacity: 1;
+    filter: none;
+    translate: 48px 0;
+  }
+}
+
+@keyframes egg-gust {
+  0%,
+  100% {
+    transform: none;
+  }
+  15%,
+  70% {
+    transform: translateX(40px) skewX(-8deg);
+  }
+  40% {
+    transform: translateX(55px) skewX(-11deg);
+  }
+}
+
+@keyframes egg-heat {
+  from {
+    box-shadow: 0 0 0 1px rgba(255, 140, 40, 0.3);
+  }
+  40% {
+    box-shadow: 0 0 0 2px #ff9a3c, 0 0 24px 6px rgba(255, 120, 30, 0.5);
+  }
+  to {
+    box-shadow: 0 0 0 3px #ff3b1f, 0 0 40px 12px rgba(255, 40, 10, 0.6), inset 0 0 40px rgba(255, 60, 20, 0.25);
+  }
+}
+
+@keyframes egg-shove {
+  0%,
+  100% {
+    translate: 0 0;
+    scale: 1;
+  }
+  25% {
+    translate: 0 -12px;
+    scale: 0.96;
+  }
+}
+
+@keyframes egg-wave {
+  0% {
+    transform: translateX(-110%) scaleY(0.96);
+  }
+  50% {
+    transform: translateX(0%) scaleY(1.04);
+  }
+  100% {
+    transform: translateX(110%) scaleY(0.96);
+  }
+}
+
+@keyframes egg-rain {
+  from {
+    opacity: 0;
+    transform: translate(0, 0) rotate(8deg);
+  }
+  10% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0.4;
+    transform: translate(-40px, 110vh) rotate(8deg);
+  }
+}
+
+@keyframes egg-spark-fly {
+  from {
+    opacity: 1;
+    transform: translate(0, 0) scale(1.15);
+  }
+  to {
+    opacity: 0;
+    transform: translate(var(--egg-dx), var(--egg-dy)) scale(0.15);
+  }
+}
+
+@keyframes egg-spark-fly-vivid {
+  from {
+    transform: translate(0, 0) scale(1.2);
+  }
+  75% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: translate(var(--egg-dx), var(--egg-dy)) scale(0.4);
+  }
+}
+
+@keyframes egg-sleep {
+  0%,
+  100% {
+    filter: none;
+  }
+  20%,
+  85% {
+    filter: brightness(0.45) saturate(0.6);
+  }
+}
+
+@keyframes egg-wake {
+  from {
+    filter: brightness(0.45) saturate(0.6);
+  }
+  to {
+    filter: none;
+  }
+}
+
+@keyframes egg-staff-glow {
+  from {
+    filter: none;
+  }
+  to {
+    filter: drop-shadow(0 0 8px #7dff9a) drop-shadow(0 0 20px rgba(63, 209, 58, 0.7));
+  }
+}
+
+// a slow wind-up, then the swing down onto the card
+@keyframes egg-staff-swing {
+  0% {
+    rotate: 25deg;
+  }
+  55% {
+    rotate: 42deg;
+  }
+  90% {
+    rotate: -52deg;
+  }
+  100% {
+    rotate: -48deg;
+  }
+}
+
+@keyframes egg-sprout {
+  from {
+    opacity: 0;
+    scale: 0.2;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+@keyframes egg-glitch {
+  0% {
+    transform: translate(0, 0);
+    filter: none;
+  }
+  25% {
+    transform: translate(-3px, 1px);
+    filter: hue-rotate(90deg);
+  }
+  50% {
+    transform: translate(2px, -2px);
+    filter: none;
+  }
+  75% {
+    transform: translate(1px, 2px) skewX(2deg);
+    filter: hue-rotate(-90deg) saturate(2);
+  }
+}
+
+@keyframes egg-fire-flicker {
+  to {
+    box-shadow:
+      0 0 0 1px rgba(255, 200, 100, 0.9),
+      0 0 34px 10px rgba(255, 80, 15, 0.5),
+      0 0 60px 18px rgba(235, 50, 10, 0.22),
+      inset 0 0 40px rgba(255, 110, 25, 0.3);
+  }
+}
+
+@keyframes egg-breeze {
+  from {
+    transform: translate(-6px, -2px) skewX(1deg);
+  }
+  to {
+    transform: translate(6px, 2px) skewX(-1deg);
+  }
+}
+
+@keyframes egg-fling {
+  0%,
+  100% {
+    transform: none;
+  }
+  30%,
+  55% {
+    transform: translate(40vw, -130vh) rotate(35deg);
+  }
+  56% {
+    transform: translate(0, -130vh) rotate(-12deg);
+  }
+  85% {
+    transform: translate(0, 12px) rotate(1deg);
+  }
+}
+
+@keyframes egg-push {
+  0%,
+  100% {
+    transform: none;
+  }
+  20%,
+  70% {
+    transform: translateX(var(--egg-push, 70px));
+  }
+}
+
+@keyframes egg-keel {
+  0%,
+  100% {
+    transform: none;
+    filter: none;
+  }
+  15% {
+    transform: rotate(-4deg);
+  }
+  25%,
+  80% {
+    transform: rotate(8deg) translateY(24px);
+    filter: grayscale(1) brightness(0.8);
+  }
+  91% {
+    transform: rotate(-1.5deg) translateY(-8px);
+    filter: none;
+  }
+}
+
+@keyframes egg-float-up {
+  from {
+    opacity: 0;
+    transform: translate(0, 0);
+  }
+  15% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: translate(var(--egg-dx), -180px);
+  }
+}
+
+@keyframes egg-sigil-in {
+  from {
+    opacity: 0;
+    scale: 0.2;
+  }
+}
+
+@keyframes egg-lock-on {
+  from {
+    opacity: 0;
+    scale: 2.4;
+    rotate: -90deg;
+  }
+  55% {
+    opacity: 1;
+    scale: 1;
+    rotate: 0deg;
+  }
+  70% {
+    scale: 0.85;
+  }
+  to {
+    opacity: 0;
+    scale: 1;
+  }
+}
+
+@keyframes egg-reach {
+  0%,
+  100% {
+    opacity: 0;
+    transform: translateY(5rem);
+  }
+  35%,
+  70% {
+    opacity: 0.75;
+    transform: translateY(var(--egg-reach));
+  }
+}
+
+@keyframes egg-bigby {
+  0% {
+    opacity: 0;
+    transform: translateX(-60vw);
+  }
+  30% {
+    opacity: 0.7;
+    transform: translateX(0);
+  }
+  38% {
+    transform: translateX(30px);
+  }
+  70% {
+    opacity: 0.7;
+    transform: translateX(10px);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(-60vw);
+  }
+}
+
+@keyframes egg-talk {
+  to {
+    scale: 1 0.85;
+  }
+}
+
+@keyframes egg-puff {
+  from {
+    opacity: 0;
+    transform: scale(0.35);
+  }
+  22% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.48);
+  }
+}
+
+@keyframes egg-puff-alt {
+  from {
+    opacity: 0;
+    transform: translate(16px, -10px) scale(0.3);
+  }
+  24% {
+    opacity: 0.9;
+  }
+  to {
+    opacity: 0;
+    transform: translate(-18px, -24px) scale(1.55);
+  }
+}
+
+@keyframes egg-spikes-grow {
+  from {
+    translate: 0 70px;
+  }
+}
+
+@keyframes egg-rope {
+  from {
+    background-size: 6px 0, 100% 0;
+  }
+  12% {
+    background-size: 6px var(--egg-y), 100% var(--egg-y);
+  }
+}
+
+@keyframes egg-spider {
+  0%,
+  100% {
+    translate: 0 -3rem;
+  }
+  40%,
+  60% {
+    translate: 0 45vh;
+  }
+}
+
+@keyframes egg-thread {
+  0%,
+  100% {
+    scale: 1 0;
+  }
+  40%,
+  60% {
+    scale: 1 1;
+  }
+}
+
+@keyframes egg-fly-across {
+  from {
+    translate: 105vw 0;
+  }
+  to {
+    translate: calc(-1 * min(55vw, 720px) - 5vw) -20vh;
+  }
+}
+
+@keyframes egg-sliver {
+  20% {
+    filter: blur(0.6px);
+    text-shadow: -4px 0 rgba(200, 120, 255, 0.8), 4px 0 rgba(120, 200, 255, 0.8);
+  }
+}
+
+@keyframes egg-parch {
+  0%,
+  100% {
+    filter: none;
+  }
+  30%,
+  70% {
+    filter: sepia(0.7) saturate(0.6) brightness(1.05) contrast(1.1);
+  }
+}
+
+@keyframes egg-tilt {
+  0%,
+  100% {
+    rotate: 0deg;
+  }
+  15% {
+    rotate: 1.2deg;
+  }
+  40% {
+    rotate: -0.8deg;
+  }
+  65% {
+    rotate: 1.4deg;
+  }
+  85% {
+    rotate: -0.5deg;
+  }
+}
+
+@keyframes egg-confuse {
+  0%,
+  100% {
+    scale: 1 1;
+  }
+  12%,
+  88% {
+    scale: -1 1;
+  }
+}
+
+@keyframes egg-dance {
+  from {
+    translate: 0 0;
+    rotate: -2deg;
+  }
+  to {
+    translate: 0 -6px;
+    rotate: 2deg;
+  }
+}
+
+@keyframes egg-hop {
+  to {
+    translate: 0 -5px;
+    rotate: 4deg;
+  }
+}
+
+@keyframes egg-disguise {
+  from {
+    opacity: 0;
+    filter: blur(4px);
+  }
+}
+
+@keyframes egg-chill {
+  0%,
+  100% {
+    filter: none;
+    box-shadow: none;
+  }
+  20%,
+  75% {
+    filter: grayscale(0.7) brightness(0.85);
+    box-shadow: 0 0 24px rgba(140, 200, 255, 0.5);
+  }
+}
+
+@keyframes egg-rebuke {
+  15% {
+    box-shadow: 0 0 0 3px #ff7a1a, 0 0 40px 14px rgba(255, 80, 10, 0.7);
+  }
+}
+
+@keyframes egg-wither {
+  0%,
+  100% {
+    filter: none;
+  }
+  25%,
+  70% {
+    filter: grayscale(0.5) sepia(0.6) hue-rotate(230deg) brightness(0.75);
+  }
+}
+
+@keyframes egg-jump {
+  0%,
+  100% {
+    translate: 0 0;
+    scale: 1;
+  }
+  15% {
+    translate: 0 0;
+    scale: 1.03 0.94;
+  }
+  45% {
+    translate: 0 -90px;
+    scale: 0.97 1.05;
+  }
+  75% {
+    translate: 0 0;
+    scale: 1.05 0.93;
+  }
+  90% {
+    scale: 1;
+  }
+}
+
+@keyframes egg-glimmer {
+  from {
+    box-shadow: 0 0 0 1px rgba(255, 240, 180, 0.5), 0 0 12px rgba(255, 230, 150, 0.35);
+  }
+  to {
+    box-shadow: 0 0 0 2px rgba(255, 245, 200, 0.9), 0 0 28px 6px rgba(255, 230, 150, 0.6);
+  }
+}
+
+@keyframes egg-stagger {
+  0%,
+  100% {
+    rotate: 0deg;
+    translate: 0 0;
+  }
+  20% {
+    rotate: -3deg;
+    translate: -10px 0;
+  }
+  45% {
+    rotate: 2.5deg;
+    translate: 8px 4px;
+  }
+  70% {
+    rotate: -1.5deg;
+    translate: -4px 0;
+  }
+}
+
+@keyframes egg-queasy {
+  0%,
+  100% {
+    rotate: 0deg;
+    filter: none;
+  }
+  25% {
+    rotate: -1.5deg;
+    filter: sepia(0.3) hue-rotate(60deg) saturate(1.5);
+  }
+  50% {
+    rotate: 1.5deg;
+  }
+  75% {
+    rotate: -1deg;
+    filter: sepia(0.3) hue-rotate(60deg) saturate(1.5);
+  }
+}
+
+@keyframes egg-heartbeat {
+  0%,
+  44%,
+  100% {
+    scale: 1;
+    box-shadow: none;
+  }
+  10% {
+    scale: 1.022;
+    box-shadow: 0 0 28px 5px rgba(255, 80, 105, 0.55);
+  }
+  20% {
+    scale: 1.004;
+    box-shadow: 0 0 10px 2px rgba(255, 80, 105, 0.25);
+  }
+  29% {
+    scale: 1.015;
+    box-shadow: 0 0 20px 3px rgba(255, 80, 105, 0.42);
+  }
+}
+
+@keyframes egg-rope-trick {
+  0%,
+  100% {
+    opacity: 1;
+    translate: 0 0;
+  }
+  35% {
+    opacity: 1;
+    translate: 0 -110vh;
+  }
+  40%,
+  75% {
+    opacity: 0;
+    translate: 0 -110vh;
+  }
+  76% {
+    opacity: 1;
+  }
+  92% {
+    translate: 0 10px;
+  }
+}
+
+@keyframes egg-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes egg-levitate {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+    filter: drop-shadow(0 14px 12px rgba(0, 0, 0, 0.2));
+  }
+}
+
+@keyframes egg-breathe {
+  from {
+    opacity: 0.85;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes egg-flame-breathe {
+  from {
+    opacity: 0.82;
+    filter: brightness(0.96);
+  }
+  to {
+    opacity: 1;
+    filter: brightness(1.08);
+  }
+}
+
+@keyframes egg-boom {
+  0% {
+    opacity: 0;
+    transform: scale(0.75);
+  }
+  14% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.22);
+  }
+}
+
+@keyframes egg-surge-up {
+  0% {
+    opacity: 0;
+    transform: translateY(14%) scaleY(0.72);
+  }
+  18% {
+    opacity: 1;
+    transform: translateY(0) scaleY(1.04);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(0) scale(1.04, 1.18);
+  }
+}
+
+@keyframes egg-color-spray {
+  0% {
+    opacity: 0;
+    transform: scale(0.78) rotate(-10deg);
+  }
+  16% {
+    opacity: 0.92;
+    transform: scale(1.02) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.18) rotate(12deg);
+  }
+}
+
+@keyframes egg-drift-reverse {
+  from {
+    background-position: 100% 80%;
+  }
+  to {
+    background-position: 0% 10%;
+  }
+}
+
+@keyframes egg-stream-sweep {
+  0% {
+    opacity: 0;
+    clip-path: inset(0 100% 0 0);
+  }
+  18% {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+  }
+  100% {
+    opacity: 0;
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes egg-pillar-drop {
+  0% {
+    opacity: 0;
+    clip-path: inset(0 0 100% 0);
+  }
+  14% {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+  }
+  100% {
+    opacity: 0;
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes egg-cone-blast {
+  0% {
+    opacity: 0;
+    transform: scale(0.45);
+  }
+  16% {
+    opacity: 1;
+    transform: scale(1.02);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.12);
+  }
+}
+
+@keyframes egg-wall-flame {
+  from {
+    opacity: 0.84;
+    background-position: 0% 100%, 20% 100%, 40% 100%, 60% 100%, 0 0;
+  }
+  to {
+    opacity: 1;
+    background-position: 100% 100%, 80% 100%, 60% 100%, 40% 100%, 0 0;
+  }
+}
+
+@keyframes egg-mote-pulse {
+  from {
+    opacity: 0.72;
+    scale: calc(0.92 * var(--egg-size));
+  }
+  to {
+    opacity: 1;
+    scale: calc(1.08 * var(--egg-size));
+  }
+}
+
+@keyframes egg-flame-dance {
+  from {
+    transform: scale(0.94, 0.92) skewX(-3deg);
+    opacity: 0.86;
+  }
+  to {
+    transform: scale(1.04, 1.1) skewX(3deg);
+    opacity: 1;
+  }
+}
+
+@keyframes egg-words-in {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+    filter: none;
+  }
+}
+
+@keyframes egg-command-in {
+  from {
+    opacity: 0;
+    transform: scale(1.24);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+    filter: none;
+  }
+}
+
+@keyframes egg-lightning-flash {
+  0% {
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  18% {
+    opacity: 0.32;
+  }
+  28% {
+    opacity: 0.96;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes egg-slash-fade {
+  0%,
+  45% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes egg-smite-strike {
+  0% {
+    opacity: 0;
+    transform: scaleY(0.15);
+  }
+  18% {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scaleY(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .egg-vines polyline {
+    stroke-dashoffset: 0;
+    animation: none;
+  }
+
+  .egg-tremor main,
+  .egg-quake main,
+  .egg-retreat main,
+  .egg-hypnotic main,
+  .egg-levitate,
+  .egg-faerie-fire,
+  .egg-tint :is(h1, h2, h3),
+  .egg-laughing main,
+  .egg-grovel main,
+  .egg-afraid main,
+  .egg-fly,
+  .egg-gaseous,
+  .egg-feather-fall,
+  .egg-gust,
+  .egg-shoved,
+  .egg-hit,
+  .egg-staff,
+  .egg-shielded,
+  .egg-dagger::before,
+  .egg-weapon::before,
+  .egg-eye::before,
+  .egg-fog,
+  .egg-fog::before,
+  .egg-light,
+  .egg-bless,
+  .egg-bane,
+  .egg-moonbeam,
+  .egg-holy-flame,
+  .egg-sunbeam,
+  .egg-flame,
+  .egg-continual-flame,
+  .egg-haywire main,
+  .egg-become-fire,
+  .egg-become-water,
+  .egg-become-wind,
+  .egg-shuriken::before,
+  .egg-prismatic,
+  .egg-mind-spike main,
+  .egg-tilted main,
+  .egg-dancing main :is(.card, h1, h2, .badge, .btn),
+  .egg-animated main :is(.btn, .badge, button, .page-link),
+  .egg-heartbeat,
+  .egg-stagger,
+  .egg-queasy,
+  .egg-held,
+  .egg-sigil::before,
+  .egg-sigil::after,
+  .egg-mouth,
+  .egg-skull,
+  .egg-crown::before,
+  .egg-glimmer,
+  .egg-wall-of-fire {
+    animation: none;
+  }
+
+  .egg-words,
+  .egg-command {
+    animation: egg-fade-in 0.3s ease-out both;
+  }
+
+  // these fade rather than move, or are left out
+  .egg-jump,
+  .egg-rope-trick,
+  .egg-confused main {
+    animation: none;
+    opacity: 0.4;
+  }
+
+  .egg-chill-hand,
+  .egg-bigby,
+  .egg-major-image::before,
+  .egg-spider::before,
+  .egg-spider::after,
+  .egg-crosshair {
+    display: none;
+  }
+
+  // these fade instead of moving
+  .egg-flung,
+  .egg-pushed,
+  .egg-dead,
+  .egg-great-wave {
+    animation: none;
+    opacity: 0.4;
+  }
+
+  // flicker and vanish become a steady fade instead
+  .egg-blink,
+  .egg-misty-step {
+    animation: none;
+    opacity: 0.4;
+  }
+
+  .egg-hypnotic main {
+    filter: hue-rotate(120deg);
+  }
+
+  .egg-mirror-image {
+    animation: none;
+    transform: translateX(calc(var(--egg-side) * 24px));
+  }
+
+  // these two fade out and back rather than moving
+  .egg-disintegrate,
+  .egg-banished {
+    animation: none;
+    opacity: 0;
+    mask-image: none;
+  }
+}

@@ -12,6 +12,7 @@ import { MAP_LABEL_KINDS, MAP_PLACE_KINDS, MAP_ROOT, MapLabelKind, MapLocal, Map
 import { whenIdle } from 'src/app/shared/helpers/idle';
 import { prefersReducedMotion } from 'src/app/shared/helpers/motion';
 import { pageTitle } from 'src/app/shared/helpers/navigation';
+import { loadStylesheet } from 'src/app/shared/helpers/stylesheet';
 import { DndDataService } from 'src/app/shared/services/dnd-data.service';
 import { MapAlignComponent } from './map-align/map-align.component';
 import type { MapAlignTarget } from './map-align/map-align.component';
@@ -19,7 +20,7 @@ import { MAX_ZOOM, NATIVE_ZOOM, WORLD_MAX_ZOOM, ZOOM_SNAP } from './map-config';
 import { bindMapEffects } from './map-effects';
 import { WORLD_BOUNDS, WORLD_CRS, clampMapView, clampMapZoom, createPixelCrs, toLatLng, toLatLngBounds } from './map-geo';
 import { clearLabelBoxes, clearPlaceExtents, declutterPlaces, paintedLabel, place, showPaintedLabels, syncPaintedLabels, syncPlaces } from './map-labels';
-import { EMPTY_TILE, loadStylesheet, overlayLayersControl, regionTileLayer } from './map-layers';
+import { EMPTY_TILE, overlayLayersControl, regionTileLayer } from './map-layers';
 import { Mover, artBounds, moverArt, runMovers, startMovers, vanishAndMove, voyageRouteLayer } from './map-movers';
 import { MapPlaceCardComponent } from './map-place-card/map-place-card.component';
 import { MapRulerComponent } from './map-ruler/map-ruler.component';

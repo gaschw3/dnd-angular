@@ -76,6 +76,8 @@ export const routes: Routes = [
   // the map sets its own title from the place in view
   { matcher: mapMatcher, loadComponent: loadHexmap, data: { fullBleed: true } },
   { path: '404', title: 'Not Found', component: NotFoundComponent },
+  // give the 404 cave a 'real' address
+  { path: 'cave', title: 'An Unlighted Cave', component: NotFoundComponent },
   { path: '500', title: 'Server Error', component: ServerErrorComponent },
   { path: '**', title: 'Not Found', component: NotFoundComponent }
 ];

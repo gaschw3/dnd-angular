@@ -66,6 +66,11 @@
                 "input": "src/app/controllers/hexmap/map-styles.scss",
                 "bundleName": "map",
                 "inject": false
+              },
+              {
+                "input": "src/scss-theme/eggs.scss",
+                "bundleName": "eggs",
+                "inject": false
               }
             ],
             "scripts": []
@@ -96,8 +101,14 @@
                   "glob": "**/*",
                   "input": "src/.well-known",
                   "output": ".well-known"
+                },
+                {
+                  "glob": ".gitattributes",
+                  "input": "deploy",
+                  "output": "."
                 }
               ],
+              "serviceWorker": "ngsw-config.json",
               "optimization": {
                 "scripts": true,
                 "styles": {

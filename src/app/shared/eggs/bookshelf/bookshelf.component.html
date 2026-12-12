@@ -1,0 +1,22 @@
+<button
+  #shelf
+  type="button"
+  class="egg-book-btn"
+  aria-label="Pull a book off the shelf"
+  [attr.aria-expanded]="!!book()"
+  [attr.aria-controls]="cardId"
+  (click)="pull()"
+>
+  <fa-icon [icon]="faBook" />
+</button>
+@if (book(); as b) {
+  <div [id]="cardId" class="bookshelf-card card" aria-live="polite">
+    <div class="card-body">
+      <button type="button" class="btn btn-sm btn-link bookshelf-close" aria-label="Put the book back" (click)="close()">
+        <fa-icon [icon]="faXmark" />
+      </button>
+      <div class="bookshelf-title">{{ b.title }}</div>
+      <p class="bookshelf-blurb mb-0">{{ b.blurb }}</p>
+    </div>
+  </div>
+}

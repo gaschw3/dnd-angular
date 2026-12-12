@@ -1,0 +1,32 @@
+<div class="cave-prompt" [class.cave-lit]="lit()">
+  <div class="cave-titlebar" aria-hidden="true">~/unlighted-cave</div>
+  @if (lines().length) {
+    <div #log class="cave-log" aria-live="polite">
+      @for (line of lines(); track line.id) {
+        <p class="cave-line" [class.cave-input]="line.input">{{ line.input ? '> ' + line.text : line.text }}</p>
+      }
+    </div>
+  }
+  <form class="cave-form" (submit)="run($event)">
+    <span class="cave-caret" aria-hidden="true">&gt;</span>
+    <span class="cave-line-edit">
+      <!-- the real input is invisible on top of a mirror of its text, so the cursor can be a blinking underscore -->
+      <input
+        #field
+        id="cave-command"
+        name="command"
+        aria-label="Cave command"
+        class="cave-input-field"
+        autocomplete="off"
+        autocapitalize="off"
+        spellcheck="false"
+        (input)="typed.set(field.value)"
+        (keydown)="recall($event, field)"
+      />
+      <span class="cave-mirror" aria-hidden="true"
+        >{{ typed() }}<span class="cave-cursor">_</span
+        >@if (!typed() && !lines().length) {<span class="cave-hint"> try "help"</span>}</span
+      >
+    </span>
+  </form>
+</div>

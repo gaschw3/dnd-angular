@@ -2,7 +2,20 @@
   <div class="pb-4" [class]="'spell-school-' + schoolKey()">
     <div class="card">
       <div class="card-body">
-        <app-detail-header [title]="s.name" [source]="s.source" [change]="s.change" [changeNote]="s.changeNote" [strikethrough]="!!s.replaced">
+        <!-- easter egg: clicking a marked spell's name casts it (shared/eggs/spell-effects) -->
+        <app-detail-header
+          [title]="s.name"
+          [source]="s.source"
+          [change]="s.change"
+          [changeNote]="s.changeNote"
+          [strikethrough]="!!s.replaced"
+          (click)="onHeaderClick($event)"
+        >
+          @if (castable()) {
+            <sup detail-title-suffix class="spell-cast-mark">
+              <fa-icon [icon]="faFeatherPointed" />
+            </sup>
+          }
           <div detail-description>
             @if (s.replaced) {
               <p class="display-subtitle mb-1">

@@ -29,6 +29,7 @@ describe('Model normalizers', () => {
       save: { wis: '+4' },
       skill: { perception: '+4' },
       resist: ['cold', { resist: ['bludgeoning', 'piercing'], note: 'from nonmagical attacks' }],
+      conditionImmune: ['charmed', 'prone'],
       spellcasting: [{ name: 'Spellcasting (Psionics)', will: ['{@spells ray of frost}'] }],
       action: [
         { name: 'Breath Weapon {@recharge 5}', entries: ['{@atk mw} {@hit 6} to hit, {@h} {@damage 2d6} cold damage.'] }
@@ -45,6 +46,7 @@ describe('Model normalizers', () => {
     expect(monster.savesText).toBe('Wis +4');
     expect(monster.skillsText).toBe('Perception +4');
     expect(monster.resistText).toBe('cold; bludgeoning, piercing from nonmagical attacks');
+    expect(monster.conditionImmuneText).toBe('{@condition charmed}, {@condition prone}');
     expect(monster.isSpellcaster).toBe(true);
     expect(monster.isLegendary).toBe(false);
     expect(monster.searchText).toContain('melee weapon attack');

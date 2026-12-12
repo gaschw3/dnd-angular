@@ -95,7 +95,8 @@
     </div>
   }
 
-  <div id="feat-detail-pane" class="col-xl-6 display-detail-pane">
+  <div class="col-xl-6 display-detail-pane">
+    <div class="display-detail-anchor d-xl-none"></div>
     @if (feats.selected(); as feat) {
       <app-feat [feat]="feat" />
     } @else {

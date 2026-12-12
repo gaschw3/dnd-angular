@@ -31,6 +31,7 @@
 </div>
 
 @if (backgrounds.selected(); as background) {
+  <div class="display-detail-anchor d-xl-none"></div>
   <app-background [background]="background" />
 } @else {
   <div class="display-empty-state mt-3">

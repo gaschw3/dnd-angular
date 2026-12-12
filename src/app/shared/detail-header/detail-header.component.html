@@ -19,6 +19,7 @@
             [class.text-decoration-line-through]="strikethrough()"
           >{{ title() }}</h2>
         }
+        <ng-content select="[detail-title-suffix]" />
       </div>
       @if (subtitle()) {
         <p class="detail-header-subtitle mb-0">{{ subtitle() }}</p>

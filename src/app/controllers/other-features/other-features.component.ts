@@ -38,8 +38,7 @@ export class OtherFeaturesComponent {
     data: inject(DndDataService).getOtherFeatures(),
     param: 'feature',
     listTitle: 'Misc. Features',
-    basePath: '/other-features',
-    detailPaneId: 'feature-detail-pane'
+    basePath: '/other-features'
   });
 
   readonly filters = createQueryFilters({

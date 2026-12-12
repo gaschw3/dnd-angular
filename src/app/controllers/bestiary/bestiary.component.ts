@@ -31,8 +31,7 @@ export class BestiaryComponent {
     data: inject(DndDataService).getMonsters(),
     param: 'monsterName',
     listTitle: 'Bestiary',
-    basePath: '/bestiary',
-    detailPaneId: 'monster-detail-pane'
+    basePath: '/bestiary'
   });
 
   private readonly monsterFilters = createMonsterFilters();

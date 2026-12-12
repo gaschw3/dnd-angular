@@ -186,3 +186,15 @@
     border-top: 1px solid color-mix(in srgb, var(--theme-nav-text) 16%, transparent);
   }
 }
+
+// the bookshelf is tucked into the corner
+.pinned-bookshelf {
+  position: fixed;
+  right: 0.25rem;
+  bottom: 0.25rem;
+  z-index: 1029;
+
+  &:has(.bookshelf-card) {
+    z-index: 1031;
+  }
+}

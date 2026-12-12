@@ -98,7 +98,8 @@
     </div>
   }
 
-  <div id="item-detail-pane" class="col-xl-5 display-detail-pane">
+  <div class="col-xl-5 display-detail-pane">
+    <div class="display-detail-anchor d-xl-none"></div>
     @if (items.selected(); as item) {
       <app-item [item]="item" />
     } @else {

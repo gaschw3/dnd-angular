@@ -1,18 +1,26 @@
-import { Component, computed, input } from '@angular/core';
+import { Component, Injector, computed, inject, input } from '@angular/core';
+import { faFeatherPointed } from '@fortawesome/free-solid-svg-icons';
 import { Spell } from 'src/app/models/spell';
 import { DetailHeaderComponent } from 'src/app/shared/detail-header/detail-header.component';
+import { isCastable } from 'src/app/shared/eggs/castable-spells';
+import { IconComponent } from 'src/app/shared/icon/icon.component';
 import { EntryRendererComponent } from 'src/app/shared/entry-renderer/entry-renderer.component';
 import { ordinal } from 'src/app/shared/helpers/format.utils';
 import { RichTextPipe } from 'src/app/pipes/rich-text.pipe';
 
 @Component({
-  imports: [DetailHeaderComponent, EntryRendererComponent, RichTextPipe],
+  imports: [DetailHeaderComponent, EntryRendererComponent, IconComponent, RichTextPipe],
   selector: 'app-spell',
   templateUrl: './spell.component.html',
   styleUrls: ['./spell.component.scss']
 })
 export class SpellComponent {
   readonly spell = input.required<Spell>();
+  readonly faFeatherPointed = faFeatherPointed;
+  private readonly injector = inject(Injector);
+
+  // has an easter-egg effect; marked with a faint feather beside the name
+  readonly castable = computed(() => isCastable(this.spell().id));
 
   readonly schoolKey = computed(() => (this.spell().school?.name || '').toLowerCase());
 
@@ -28,4 +36,17 @@ export class SpellComponent {
     const base = (s.time || '').trim();
     return s.ritual ? `${base} or ritual` : base;
   });
+
+  // easter egg: clicking a castable spell's name (or feather) 'casts' in the app
+  onHeaderClick(event: MouseEvent): void {
+    const target = event.target instanceof Element ? event.target : null;
+    // ignore if some of the name is selected
+    if (!this.castable() || !target?.closest('.detail-header-title, .spell-cast-mark') || window.getSelection()?.toString()) {
+      return;
+    }
+    const id = this.spell().id;
+    import('src/app/shared/eggs/spell-effects')
+      .then(eggs => eggs.castSpell(id, this.injector, target))
+      .catch(() => undefined);
+  }
 }

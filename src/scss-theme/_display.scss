@@ -297,9 +297,11 @@
   }
 }
 
-.display-detail-pane {
+.display-detail-anchor {
   scroll-margin-top: 85px;
+}
 
+.display-detail-pane {
   @media (min-width: 1200px) {
     position: sticky;
     top: 70px;

@@ -46,7 +46,6 @@ export class ItemsComponent {
     param: 'itemName',
     listTitle: 'Items',
     basePath: '/items',
-    detailPaneId: 'item-detail-pane',
     titleOf: item => item.plainName
   });
 

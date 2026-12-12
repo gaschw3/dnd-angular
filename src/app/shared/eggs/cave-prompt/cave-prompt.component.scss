@@ -1,0 +1,117 @@
+// a little terminal window: phosphor text on near-black, whatever the theme
+:host {
+  display: block;
+}
+
+.cave-prompt {
+  --cave-text: #9fe3a4;
+  --cave-glow: rgba(159, 227, 164, 0.35);
+
+  max-width: 36rem;
+  margin: 1.5rem auto 0;
+  padding: 0 0.85rem 0.65rem;
+  border: 1px solid rgba(159, 227, 164, 0.35);
+  border-radius: 0.4rem;
+  background-color: #0b0e0b;
+  box-shadow: inset 0 0 2rem rgba(0, 0, 0, 0.6), 0 0.35rem 1.25rem rgba(0, 0, 0, 0.35);
+  color: var(--cave-text);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  text-align: left;
+  text-shadow: 0 0 4px var(--cave-glow);
+  cursor: text;
+  transition: border-color 1.2s ease, box-shadow 1.2s ease, color 1.2s ease;
+}
+
+// a torch turns the screen to warm amber and makes the box glow
+.cave-lit {
+  --cave-text: #ffc778;
+  --cave-glow: rgba(255, 170, 60, 0.45);
+
+  border-color: rgba(255, 170, 60, 0.5);
+  box-shadow: inset 0 0 2rem rgba(0, 0, 0, 0.6), 0 0 60px 10px rgba(255, 170, 60, 0.15);
+}
+
+.cave-titlebar {
+  margin: 0 -0.85rem 0.6rem;
+  padding: 0.25rem 0.85rem;
+  border-bottom: 1px solid rgba(159, 227, 164, 0.2);
+}
+
+.cave-log {
+  max-height: 16rem;
+  overflow-y: auto;
+  margin-bottom: 0.25rem;
+}
+
+.cave-line {
+  margin: 0 0 0.2rem;
+  opacity: 0.85;
+  white-space: pre-wrap;
+}
+
+.cave-input {
+  opacity: 0.55;
+}
+
+.cave-form {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+
+.cave-caret {
+  margin: 0;
+}
+
+.cave-line-edit {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+
+// the real input sits invisibly over the mirror, so typing, pasting and selecting still work
+.cave-input-field {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  padding: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: transparent;
+  font: inherit;
+  caret-color: transparent;
+}
+
+.cave-mirror {
+  display: block;
+  overflow: hidden;
+  white-space: pre;
+  pointer-events: none;
+}
+
+.cave-cursor {
+  opacity: 0.5;
+}
+
+// a nudge for first-timers, gone after the first command
+.cave-hint {
+  opacity: 0.4;
+}
+
+.cave-line-edit:focus-within .cave-cursor {
+  opacity: 1;
+  animation: cave-blink 1s steps(1) infinite;
+}
+
+@keyframes cave-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cave-line-edit:focus-within .cave-cursor {
+    animation: none;
+  }
+}

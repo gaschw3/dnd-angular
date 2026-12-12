@@ -63,8 +63,7 @@ export class SpellsComponent {
     data: inject(DndDataService).getSpells(),
     param: 'spellName',
     listTitle: 'Spells',
-    basePath: '/spells',
-    detailPaneId: 'spell-detail-pane'
+    basePath: '/spells'
   });
 
   readonly filters = createQueryFilters({

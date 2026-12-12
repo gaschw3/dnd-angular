@@ -1,9 +1,9 @@
-import { describe, it, expect, beforeEach, vi } from 'vitest';
+import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { Injector, runInInjectionContext } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { Title } from '@angular/platform-browser';
-import { ActivatedRoute, Router, convertToParamMap } from '@angular/router';
-import { BehaviorSubject, Observable, of, throwError } from 'rxjs';
+import { ActivatedRoute, NavigationEnd, Router, convertToParamMap } from '@angular/router';
+import { BehaviorSubject, Observable, Subject, of, throwError } from 'rxjs';
 
 import { pageTitle } from 'src/app/shared/helpers/navigation';
 import { createListDetail } from './list-detail';
@@ -16,6 +16,8 @@ interface Entry {
 describe('createListDetail', () => {
   let paramMap$: BehaviorSubject<ReturnType<typeof convertToParamMap>>;
   let navigate: ReturnType<typeof vi.fn>;
+  let events$: Subject<unknown>;
+  let navigationExtras: { replaceUrl?: boolean; info?: unknown };
 
   const create = (data: Observable<Entry[]>) =>
     runInInjectionContext(TestBed.inject(Injector), () =>
@@ -25,10 +27,12 @@ describe('createListDetail', () => {
   beforeEach(() => {
     paramMap$ = new BehaviorSubject(convertToParamMap({}));
     navigate = vi.fn().mockResolvedValue(true);
+    events$ = new Subject();
+    navigationExtras = {};
     TestBed.configureTestingModule({
       providers: [
         { provide: ActivatedRoute, useValue: { paramMap: paramMap$.asObservable() } },
-        { provide: Router, useValue: { navigate } }
+        { provide: Router, useValue: { navigate, events: events$, currentNavigation: () => ({ extras: navigationExtras }) } }
       ]
     });
   });
@@ -47,7 +51,63 @@ describe('createListDetail', () => {
   it('select() navigates to the entry while keeping the query params', () => {
     const spells = create(of([{ id: 'fireball', name: 'Fireball' }]));
     spells.select(spells.all()[0]);
-    expect(navigate).toHaveBeenCalledWith(['/spells', 'fireball'], { queryParamsHandling: 'preserve' });
+    expect(navigate).toHaveBeenCalledWith(['/spells', 'fireball'], expect.objectContaining({ queryParamsHandling: 'preserve' }));
+  });
+
+  describe('scrolling to the entry', () => {
+    const entries = [{ id: 'fireball', name: 'Fireball' }, { id: 'shield', name: 'Shield' }];
+    let anchor: HTMLElement;
+    let scrollIntoView: ReturnType<typeof vi.fn>;
+
+    const finishNavigation = (extras: typeof navigationExtras) => {
+      navigationExtras = extras;
+      events$.next(new NavigationEnd(1, '/spells/fireball', '/spells/fireball'));
+      TestBed.tick();
+    };
+
+    beforeEach(() => {
+      scrollIntoView = vi.fn();
+      anchor = document.createElement('div');
+      anchor.className = 'display-detail-anchor';
+      anchor.scrollIntoView = scrollIntoView as unknown as typeof anchor.scrollIntoView;
+      document.body.append(anchor);
+    });
+
+    afterEach(() => {
+      anchor.remove();
+    });
+
+    it('scrolls when a link opens an entry, but not for the bare list', () => {
+      create(of(entries));
+      TestBed.tick();
+      expect(scrollIntoView).not.toHaveBeenCalled();
+
+      paramMap$.next(convertToParamMap({ spellName: 'shield' }));
+      TestBed.tick();
+      expect(scrollIntoView).toHaveBeenCalledTimes(1);
+    });
+
+    it('scrolls once for a row tap, not again when the route catches up', () => {
+      const spells = create(of(entries));
+      spells.select(entries[0]);
+      paramMap$.next(convertToParamMap({ spellName: 'fireball' }));
+      finishNavigation(navigate.mock.calls[0][1]);
+      expect(scrollIntoView).toHaveBeenCalledTimes(1);
+      expect(scrollIntoView).toHaveBeenCalledWith({ behavior: 'smooth', block: 'start' });
+    });
+
+    it('scrolls again when the open entry is reopened, but not when a filter changes', () => {
+      paramMap$.next(convertToParamMap({ spellName: 'fireball' }));
+      create(of(entries));
+      TestBed.tick();
+      scrollIntoView.mockClear();
+
+      finishNavigation({ replaceUrl: true });
+      expect(scrollIntoView).not.toHaveBeenCalled();
+
+      finishNavigation({});
+      expect(scrollIntoView).toHaveBeenCalledTimes(1);
+    });
   });
 
   it("shows the error page when the page's own data fails to load", () => {

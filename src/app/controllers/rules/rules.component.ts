@@ -37,8 +37,7 @@ export class RulesComponent {
     data: inject(DndDataService).getRules(),
     param: 'ruleName',
     listTitle: 'Rules',
-    basePath: '/rules',
-    detailPaneId: 'rule-detail-pane'
+    basePath: '/rules'
   });
 
   readonly filters = createQueryFilters({

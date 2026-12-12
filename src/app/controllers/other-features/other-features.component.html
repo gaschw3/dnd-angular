@@ -85,7 +85,8 @@
     </div>
   }
 
-  <div id="feature-detail-pane" class="col-xl-6 display-detail-pane">
+  <div class="col-xl-6 display-detail-pane">
+    <div class="display-detail-anchor d-xl-none"></div>
     @if (features.selected(); as feature) {
       <app-feature [feature]="feature" />
     } @else {

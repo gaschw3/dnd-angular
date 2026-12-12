@@ -69,8 +69,7 @@ export class FeatsComponent {
     data: this.isEpicBoons ? this.dataService.getEpicBoons() : this.dataService.getFeats(),
     param: 'featName',
     listTitle: this.isEpicBoons ? 'Epic Boons' : 'Feats',
-    basePath: this.isEpicBoons ? '/epic-boons' : '/feats',
-    detailPaneId: 'feat-detail-pane'
+    basePath: this.isEpicBoons ? '/epic-boons' : '/feats'
   });
 
   readonly filters = createQueryFilters({

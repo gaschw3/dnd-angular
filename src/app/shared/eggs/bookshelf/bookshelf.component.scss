@@ -1,0 +1,60 @@
+:host {
+  position: relative;
+  display: inline-block;
+}
+
+.bookshelf-card {
+  position: absolute;
+  top: calc(100% + 0.35rem);
+  right: 0;
+  z-index: 50;
+  width: min(22rem, 85vw);
+  max-height: min(24rem, 70vh);
+  overflow-y: auto;
+  box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.35);
+  animation: bookshelf-open 0.25s ease-out;
+}
+
+:host(.bookshelf-pinned) .bookshelf-card {
+  top: auto;
+  bottom: calc(100% + 0.35rem);
+}
+
+.bookshelf-close {
+  position: absolute;
+  top: 0.25rem;
+  right: 0.25rem;
+  padding: 0.1rem 0.35rem;
+  color: var(--theme-text-color);
+  opacity: 0.6;
+
+  &:hover,
+  &:focus-visible {
+    opacity: 1;
+  }
+}
+
+.bookshelf-title {
+  padding-right: 1.5rem;
+  font-style: italic;
+  font-weight: 600;
+  margin-bottom: 0.4rem;
+  color: var(--theme-primary);
+}
+
+.bookshelf-blurb {
+  font-size: 0.9rem;
+}
+
+@keyframes bookshelf-open {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bookshelf-card {
+    animation: none;
+  }
+}

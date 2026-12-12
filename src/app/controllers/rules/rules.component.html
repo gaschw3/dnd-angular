@@ -85,7 +85,8 @@
     </div>
   }
 
-  <div id="rule-detail-pane" class="col-xl-6 display-detail-pane">
+  <div class="col-xl-6 display-detail-pane">
+    <div class="display-detail-anchor d-xl-none"></div>
     @if (rules.selected(); as rule) {
       <app-rule [rule]="rule" />
     } @else {

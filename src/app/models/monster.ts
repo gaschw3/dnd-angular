@@ -33,7 +33,7 @@ export interface RawMonster {
   skill?: Record<string, string>;
   senses?: string[];
   languages?: string[];
-  conditionImmune?: unknown[];
+  conditionImmune?: string[];
   immune?: DamageEntry[];
   resist?: DamageEntry[];
   vulnerable?: DamageEntry[];
@@ -61,6 +61,7 @@ export interface Monster extends Omit<RawMonster, 'size'> {
   skillsText: string;
   resistText: string;
   immuneText: string;
+  conditionImmuneText: string;
   vulnerableText: string;
   isLegendary: boolean;
   isSpellcaster: boolean;
@@ -117,6 +118,7 @@ export function normalizeMonster(raw: RawMonster): Monster {
   const resistText = formatMonsterDamageList(raw.resist);
   const immuneText = formatMonsterDamageList(raw.immune);
   const vulnerableText = formatMonsterDamageList(raw.vulnerable);
+  const conditionImmuneText = (raw.conditionImmune ?? []).map(name => `{@condition ${name}}`).join(', ');
   const typeTags = typeof raw.type !== 'object'
     ? ''
     : Array.isArray(raw.type.tags)
@@ -137,6 +139,7 @@ export function normalizeMonster(raw: RawMonster): Monster {
     skillsText,
     resistText,
     immuneText,
+    conditionImmuneText,
     vulnerableText,
     isLegendary: Array.isArray(raw.legendary) && raw.legendary.length > 0,
     isSpellcaster: Array.isArray(raw.spellcasting) && raw.spellcasting.length > 0,

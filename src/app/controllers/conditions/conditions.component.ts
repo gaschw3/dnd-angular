@@ -37,8 +37,7 @@ export class ConditionsComponent {
     data: inject(DndDataService).getConditions(),
     param: 'conditionName',
     listTitle: 'Conditions',
-    basePath: '/conditions',
-    detailPaneId: 'condition-detail-pane'
+    basePath: '/conditions'
   });
 
   readonly filters = createQueryFilters({

@@ -4,11 +4,12 @@ import { ViewportScroller } from '@angular/common';
 import { NavigationEnd, Router, RouterModule } from '@angular/router';
 import { filter } from 'rxjs/operators';
 import { IconComponent } from 'src/app/shared/icon/icon.component';
-import { faGear, faSearch, faThumbtack } from '@fortawesome/free-solid-svg-icons';
+import { faBook, faGear, faSearch, faThumbtack } from '@fortawesome/free-solid-svg-icons';
 import { faSuperpowers } from '@fortawesome/free-brands-svg-icons';
 
 import { ParticlesComponent } from './shared/particles/particles.component';
 import { BookmarksTrayComponent } from './shared/bookmarks-tray/bookmarks-tray.component';
+import { BookshelfComponent } from './shared/eggs/bookshelf/bookshelf.component';
 import { DiceTrayComponent } from './shared/dice/dice-tray.component';
 import { HoverCardComponent } from './shared/hover-card/hover-card.component';
 import { QuickSearchComponent } from './shared/quick-search/quick-search.component';
@@ -34,7 +35,8 @@ const SCROLL_OFFSET_PX = 80;
     QuickSearchComponent,
     BookmarksTrayComponent,
     DiceTrayComponent,
-    HoverCardComponent
+    HoverCardComponent,
+    BookshelfComponent
   ],
   selector: 'app-root',
   templateUrl: './app.component.html',
@@ -45,6 +47,7 @@ export class AppComponent {
   readonly faThumbtack = faThumbtack;
   readonly faGear = faGear;
   readonly faSuperpowers = faSuperpowers;
+  readonly faBook = faBook;
 
   readonly isNavbarCollapsed = signal(true);
   readonly openDropdown = signal<string | null>(null);

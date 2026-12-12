@@ -133,6 +133,31 @@ div:has(.entry-title p:only-child) {
   }
 }
 
+// how faint Caius' easter egg marks are (the spell feather, filter chip, and book)
+:root {
+  --caius-mark-opacity: 0.1;
+  --caius-mark-hover-opacity: 0.35;
+}
+
+.egg-book-btn {
+  padding: 0.15rem 0.35rem;
+  border: none;
+  background: transparent;
+  color: var(--theme-text-color);
+  opacity: var(--caius-mark-opacity);
+  transition: opacity 0.25s ease;
+
+  &:hover,
+  &:focus-visible {
+    opacity: var(--caius-mark-hover-opacity);
+  }
+
+  // fully visible while a book is open
+  &[aria-expanded='true'] {
+    opacity: 1;
+  }
+}
+
 // corner handle of the dev-only map align tool (map-align.component)
 .map-align-handle {
   background: #fff;

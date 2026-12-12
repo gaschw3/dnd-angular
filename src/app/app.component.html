@@ -145,4 +145,16 @@
     <app-dice-tray />
     <app-scroll-top />
   }
+  <!-- easter egg: shared/eggs/bookshelf, pinned to the corner on large screens -->
+  @if (!fullBleedPage()) {
+    <div class="pinned-bookshelf d-none d-lg-block">
+      @defer (on interaction) {
+        <app-bookshelf class="bookshelf-pinned" />
+      } @placeholder {
+        <button type="button" class="egg-book-btn" aria-label="Pull a book off the shelf">
+          <fa-icon [icon]="faBook" />
+        </button>
+      }
+    </div>
+  }
 </div>
