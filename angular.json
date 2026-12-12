@@ -101,11 +101,6 @@
                   "glob": "**/*",
                   "input": "src/.well-known",
                   "output": ".well-known"
-                },
-                {
-                  "glob": ".gitattributes",
-                  "input": "deploy",
-                  "output": "."
                 }
               ],
               "serviceWorker": "ngsw-config.json",
