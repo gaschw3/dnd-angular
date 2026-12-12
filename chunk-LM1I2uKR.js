@@ -1,1 +1,0 @@
-import{t as H}from"./chunk-DtJAcdDe.js";import"./chunk-D596sDQq.js";import"./chunk-B31ADFGC.js";import"./chunk-DqtZXDoV.js";import"./main-LHRSFEKM.js";export{H as AncestryComponent};

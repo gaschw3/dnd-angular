@@ -1,0 +1,90 @@
+[
+  {
+    "name": "Cleave",
+    "source": "PHB'24",
+    "page": 214,
+    "ruleType": "WM",
+    "edition": "2024",
+    "entries": [
+      "If you hit a creature with a melee attack roll using this weapon, you can make a melee attack roll with the weapon against a second creature within 5 feet of the first that is also within your reach. On a hit, the second creature takes the weapon's damage, but don't add your ability modifier to that damage unless that modifier is negative. You can make this extra attack only once per turn.",
+      "{@i Weapons:} {@item Greataxe}, {@item Halberd}"
+    ]
+  },
+  {
+    "name": "Graze",
+    "source": "PHB'24",
+    "page": 214,
+    "ruleType": "WM",
+    "edition": "2024",
+    "entries": [
+      "If your attack roll with this weapon misses a creature, you can deal damage to that creature equal to the ability modifier you used to make the attack roll. This damage is the same type dealt by the weapon, and the damage can be increased only by increasing the ability modifier.",
+      "{@i Weapons:} {@item Glaive}, {@item Greatsword}"
+    ]
+  },
+  {
+    "name": "Nick",
+    "source": "PHB'24",
+    "page": 214,
+    "ruleType": "WM",
+    "edition": "2024",
+    "entries": [
+      "When you make the extra attack of the {@rule Weapon Properties|Light} property, you can make it as part of the {@action Attack} action instead of as a {@rule Bonus Action}. You can make this extra attack only once per turn.",
+      "{@i Weapons:} {@item Dagger}, {@item Light Hammer}, {@item Scimitar}, {@item Sickle}"
+    ]
+  },
+  {
+    "name": "Push",
+    "source": "PHB'24",
+    "page": 214,
+    "ruleType": "WM",
+    "edition": "2024",
+    "entries": [
+      "If you hit a creature with this weapon, you can push the creature up to 10 feet straight away from yourself if it is Large or smaller.",
+      "{@i Weapons:} {@item Greatclub}, {@item Heavy Crossbow}, {@item Pike}, {@item Warhammer}"
+    ]
+  },
+  {
+    "name": "Sap",
+    "source": "PHB'24",
+    "page": 214,
+    "ruleType": "WM",
+    "edition": "2024",
+    "entries": [
+      "If you hit a creature with this weapon, that creature has {@rule Disadvantage} on its next attack roll before the start of your next turn.",
+      "{@i Weapons:} {@item Flail}, {@item Longsword}, {@item Mace}, {@item Morningstar}, {@item Spear}, {@item War Pick}"
+    ]
+  },
+  {
+    "name": "Slow",
+    "source": "PHB'24",
+    "page": 214,
+    "ruleType": "WM",
+    "edition": "2024",
+    "entries": [
+      "If you hit a creature with this weapon and deal damage to it, you can reduce its {@rule Speed} by 10 feet until the start of your next turn. If the creature is hit more than once by weapons that have this property, the {@rule Speed} reduction doesn't exceed 10 feet.",
+      "{@i Weapons:} {@item Club}, {@item Javelin}, {@item Light Crossbow}, {@item Longbow}, {@item Sling}, {@item Whip}"
+    ]
+  },
+  {
+    "name": "Topple",
+    "source": "PHB'24",
+    "page": 214,
+    "ruleType": "WM",
+    "edition": "2024",
+    "entries": [
+      "If you hit a creature with this weapon, you can force the creature to make a Constitution saving throw ({@dc 8} plus the ability modifier used to make the attack roll and your {@rule Proficiency|Proficiency Bonus}). On a failed save, the creature has the {@condition Prone} condition.",
+      "{@i Weapons:} {@item Battleaxe}, {@item Lance}, {@item Maul}, {@item Quarterstaff}, {@item Trident}"
+    ]
+  },
+  {
+    "name": "Vex",
+    "source": "PHB'24",
+    "page": 214,
+    "ruleType": "WM",
+    "edition": "2024",
+    "entries": [
+      "If you hit a creature with this weapon and deal damage to the creature, you have {@rule Advantage} on your next attack roll against that creature before the end of your next turn.",
+      "{@i Weapons:} {@item Blowgun}, {@item Dart}, {@item Hand Crossbow}, {@item Handaxe}, {@item Pistol}, {@item Psychic Blade}, {@item Rapier}, {@item Shortbow}, {@item Shortsword}"
+    ]
+  }
+]

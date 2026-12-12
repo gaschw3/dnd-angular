@@ -10,6 +10,30 @@
     ]
   },
   {
+    "name": "Attack",
+    "source": "PHB'24",
+    "page": 361,
+    "ruleType": "A",
+    "edition": "2024",
+    "entries": [
+      "When you take the Attack action, you can make one attack roll with a weapon or an {@rule Unarmed Strike}.",
+      {
+        "type": "entries",
+        "name": "Equipping and Unequipping Weapons",
+        "entries": [
+          "You can either equip or unequip one weapon when you make an attack as part of this action. You do so either before or after the attack. If you equip a weapon before an attack, you don't need to use it for that attack. Equipping a weapon includes drawing it from a sheath or picking it up. Unequipping a weapon includes sheathing, stowing, or dropping it."
+        ]
+      },
+      {
+        "type": "entries",
+        "name": "Moving Between Attacks",
+        "entries": [
+          "If you move on your turn and have a feature, such as Extra Attack, that gives you more than one attack as part of the Attack action, you can use some or all of that movement to move between those attacks."
+        ]
+      }
+    ]
+  },
+  {
     "name": "Attack Roll",
     "source": "PHB'24",
     "page": 361,
@@ -60,7 +84,7 @@
     "name": "Adamant",
     "source": "BREW",
     "page": 78,
-    "ruleType": "O",
+    "ruleType": "V",
     "entries": [
       "Adamantine is an ultrahard metal found in meteorites and extraordinary mineral veins. The metal can be used to craft armor or weapons be specialized smiths.",
       "Armor made of adamantine are are supernaturally effective at stopping damage. Whenever you are wearing {@item Adamantine|adamantine armor}, any {@rule Critical Hit} becomes a normal hit.",
@@ -404,6 +428,17 @@
     ]
   },
   {
+    "name": "Dash",
+    "source": "PHB'24",
+    "page": 365,
+    "ruleType": "A",
+    "edition": "2024",
+    "entries": [
+      "When you take the Dash action, you gain extra movement for the current turn. The increase equals your {@rule Speed} after applying any modifiers. With a {@rule Speed} of 30 feet, for example, you can move up to 60 feet on your turn if you Dash. If your {@rule Speed} of 30 feet is reduced to 15 feet, you can move up to 30 feet this turn if you Dash.",
+      "If you have a special speed, such as a {@rule Fly Speed} or {@rule Swim Speed}, you can use that speed instead of your {@rule Speed} when you take this action. You choose which speed to use each time you take it."
+    ]
+  },
+  {
     "name": "Dead",
     "source": "PHB'24",
     "page": 365,
@@ -468,10 +503,41 @@
     ]
   },
   {
+    "name": "Disengage",
+    "source": "PHB'24",
+    "page": 366,
+    "ruleType": "A",
+    "edition": "2024",
+    "entries": [
+      "If you take the Disengage action, your movement doesn't provoke {@action Opportunity Attack|Opportunity Attacks} for the rest of the current turn."
+    ]
+  },
+  {
+    "name": "Dodge",
+    "source": "PHB'24",
+    "page": 366,
+    "ruleType": "A",
+    "edition": "2024",
+    "entries": [
+      "If you take the Dodge action, you gain the following benefits: until the start of your next turn, any attack roll made against you has {@rule Disadvantage} if you can see the attacker, and you make Dexterity {@rule Saving Throw|saving throws} with {@rule Advantage}.",
+      "You lose these benefits if you have the {@condition Incapacitated} condition or if your {@rule Speed} is 0."
+    ]
+  },
+  {
+    "name": "Don or Doff a Shield",
+    "source": "PHB'24",
+    "page": 219,
+    "ruleType": "A",
+    "edition": "2024",
+    "entries": [
+      "A {@item Shield} can be donned or doffed as an action."
+    ]
+  },
+  {
     "name": "Downtime Activity: Buying a Magic Item",
     "source": "XGE",
     "page": 126,
-    "ruleType": "VO",
+    "ruleType": "V",
     "edition": "2014",
     "entries": [
       "Purchasing a magic item requires time and money to seek out and contact people willing to sell items. Even then, there is no guarantee a seller will have the items a character desires.",
@@ -652,7 +718,7 @@
     "name": "Downtime Activity: Carousing",
     "source": "XGE",
     "page": 127,
-    "ruleType": "VO",
+    "ruleType": "V",
     "edition": "2014",
     "entries": [
       "Carousing is a default downtime activity for many characters. Between adventures, who doesn't want to relax with a few drinks and a group of friends at a tavern?",
@@ -866,7 +932,7 @@
     "name": "Downtime Activity: Crafting an Item",
     "source": "XGE",
     "page": 128,
-    "ruleType": "VO",
+    "ruleType": "V",
     "edition": "2014",
     "entries": [
       "A character who has the time, the money, and the needed tools can use downtime to craft armor, weapons, clothing, or other kinds of nonmagical gear.",
@@ -1093,7 +1159,7 @@
     "name": "Downtime Activity: Crime",
     "source": "XGE",
     "page": 130,
-    "ruleType": "VO",
+    "ruleType": "V",
     "edition": "2014",
     "entries": [
       "Sometimes it pays to be bad. This activity gives a character the chance to make some extra cash, at the risk of arrest.",
@@ -1206,7 +1272,7 @@
     "name": "Downtime Activity: Gambling",
     "source": "XGE",
     "page": 130,
-    "ruleType": "VO",
+    "ruleType": "V",
     "edition": "2014",
     "entries": [
       "Games of chance are a way to make a fortune—and perhaps a better way to lose one.",
@@ -1306,7 +1372,7 @@
     "name": "Downtime Activity: Performing Sacred Rites",
     "source": "DMG",
     "page": 129,
-    "ruleType": "O",
+    "ruleType": "V",
     "edition": "2014",
     "entries": [
       "A pious character can spend time between adventures performing sacred rites in a temple affiliated with a god he or she reveres. Between rites, the character spends time in meditation and prayer.",
@@ -1318,7 +1384,7 @@
     "name": "Downtime Activity: Pit Fighting",
     "source": "XGE",
     "page": 131,
-    "ruleType": "VO",
+    "ruleType": "V",
     "edition": "2014",
     "entries": [
       "Pit fighting includes boxing, wrestling, and other nonlethal forms of combat in an organized setting with predetermined matches. If you want to introduce competitive fighting in a battle-to-the-death situation, the standard combat rules apply to that sort of activity.",
@@ -1418,7 +1484,7 @@
     "name": "Downtime Activity: Relaxation",
     "source": "XGE",
     "page": 131,
-    "ruleType": "VO",
+    "ruleType": "V",
     "edition": "2014",
     "entries": [
       "Sometimes the best thing to do between adventures is relax. Whether a character wants a hard-earned vacation or needs to recover from injuries, relaxation is the ideal option for adventurers who need a break. This option is also ideal for players who don't want to make use of the downtime system.",
@@ -1449,7 +1515,7 @@
     "name": "Downtime Activity: Religious Service",
     "source": "XGE",
     "page": 131,
-    "ruleType": "VO",
+    "ruleType": "V",
     "edition": "2014",
     "entries": [
       "Characters with a religious bent might want to spend downtime in service to a temple, either by attending rites or by proselytizing in the community. Someone who undertakes this activity has a chance of winning the favor of the temple's leaders.",
@@ -1546,7 +1612,7 @@
     "name": "Downtime Activity: Research",
     "source": "XGE",
     "page": 132,
-    "ruleType": "VO",
+    "ruleType": "V",
     "edition": "2014",
     "entries": [
       "Forewarned is forearmed. The research downtime activity allows a character to delve into lore concerning a monster, a location, a magic item, or some other particular topic.",
@@ -1648,7 +1714,7 @@
     "name": "Downtime Activity: Scribing a Spell Scroll",
     "source": "XGE",
     "page": 133,
-    "ruleType": "VO",
+    "ruleType": "V",
     "edition": "2014",
     "entries": [
       "With time and patience, a spellcaster can transfer a spell to a scroll, creating a {@item Spell Scroll (Leveled)|spell scroll}.",
@@ -1777,7 +1843,7 @@
     "name": "Downtime Activity: Selling a Magic Item",
     "source": "XGE",
     "page": 133,
-    "ruleType": "VO",
+    "ruleType": "V",
     "edition": "2014",
     "entries": [
       "Selling a magic item is by no means an easy task. Con artists and thieves are always looking out for an easy score, and there's no guarantee that a character will receive a good offer even if a legitimate buyer is found.",
@@ -1906,7 +1972,7 @@
     "name": "Downtime Activity: Training",
     "source": "XGE",
     "page": 134,
-    "ruleType": "VO",
+    "ruleType": "V",
     "edition": "2014",
     "entries": [
       "Given enough free time and the services of an instructor, a character can learn a language or pick up proficiency with a tool.",
@@ -1968,7 +2034,7 @@
     "name": "Downtime Activity: Work",
     "source": "XGE",
     "page": 134,
-    "ruleType": "VO",
+    "ruleType": "V",
     "edition": "2014",
     "entries": [
       "When all else fails, an adventurer can turn to an honest trade to earn a living. This activity represents a character's attempt to find temporary work, the quality and wages of which are difficult to predict.",
@@ -2067,7 +2133,7 @@
     "name": "Downtime Revisited",
     "source": "XGE",
     "page": 123,
-    "ruleType": "VO",
+    "ruleType": "V",
     "edition": "2014",
     "entries": [
       "It's possible for the characters to start a campaign at 1st level, dive into an epic story, and reach 10th level and beyond in a short amount of game time. Although that pace works fine for many campaigns, some DMs prefer a campaign story with pauses built into it—times when adventurers are not going on adventures. The downtime rules given in this section can be used as alternatives to the approach in the Downtime Activities and the Downtime Activities, or you can use the material here to inspire the creation of your own options.",
@@ -2290,7 +2356,7 @@
     "name": "Feats",
     "source": "PHB",
     "page": 165,
-    "ruleType": "O",
+    "ruleType": "V",
     "edition": "2014",
     "entries": [
       "A feat represents a talent or an area of expertise that gives a character special capabilities. It embodies training, experience, and abilities beyond what a class provides.",
@@ -2330,6 +2396,31 @@
     ]
   },
   {
+    "name": "Help",
+    "source": "PHB'24",
+    "page": 368,
+    "ruleType": "A",
+    "edition": "2024",
+    "entries": [
+      "When you take the Help action, you do one of the following.",
+      {
+        "type": "entries",
+        "name": "Assist an Ability Check",
+        "entries": [
+          "Choose one of your skill or tool proficiencies and one ally who is near enough for you to assist verbally or physically when they make an ability check. That ally has {@rule Advantage} on the next ability check they make with the chosen skill or tool. This benefit expires if the ally doesn't use it before the start of your next turn. The DM has final say on whether your assistance is possible."
+        ]
+      },
+      {
+        "type": "entries",
+        "name": "Assist an Attack Roll",
+        "entries": [
+          "You momentarily distract an enemy within 5 feet of you, giving {@rule Advantage} to the next attack roll by one of your allies against that enemy. This benefit expires at the start of your next turn."
+        ]
+      },
+      "{@i Additionally, the Help action may be used to stabilize a creature.}"
+    ]
+  },
+  {
     "name": "Heroic Inspiration",
     "source": "PHB'24",
     "page": 368,
@@ -2338,6 +2429,18 @@
     "entries": [
       "If you have Heroic Inspiration, you can expend it to reroll any die immediately after rolling it, and you must use the new roll.",
       "If you gain Heroic Inspiration but already have it, it's lost unless you give it to a PC who lacks it."
+    ]
+  },
+  {
+    "name": "Hide",
+    "source": "PHB'24",
+    "page": 368,
+    "ruleType": "A",
+    "edition": "2024",
+    "entries": [
+      "With the Hide action, you try to conceal yourself. To do so, you must succeed on a {@dc 15} Dexterity ({@skill Stealth}) check while you're {@rule Heavily Obscured} or behind {@rule Cover|Three-Quarters Cover or Total Cover}, and you must be out of any enemy's line of sight; if you can see a creature, you can discern whether it can see you.",
+      "On a successful check, you have the {@condition Invisible} condition while hidden. Make note of your check's total, which is the DC for a creature to find you with a Wisdom ({@skill Perception}) check.",
+      "You stop being hidden immediately after any of the following occurs: you make a sound louder than a whisper, an enemy finds you, you make an attack roll, or you cast a spell with a Verbal component."
     ]
   },
   {
@@ -2441,6 +2544,71 @@
     ]
   },
   {
+    "name": "Influence",
+    "source": "PHB'24",
+    "page": 369,
+    "ruleType": "A",
+    "edition": "2024",
+    "entries": [
+      "With the Influence action, you urge a monster to do something. Describe or roleplay how you're communicating with the monster. Are you trying to deceive, intimidate, amuse, or gently persuade? The DM then determines whether the monster feels willing, unwilling, or hesitant due to your interaction; this determination establishes whether an ability check is necessary, as explained below.",
+      {
+        "type": "entries",
+        "name": "Willing",
+        "entries": [
+          "If your urging aligns with the monster's desires, no ability check is necessary; the monster fulfills your request in a way it prefers."
+        ]
+      },
+      {
+        "type": "entries",
+        "name": "Unwilling",
+        "entries": [
+          "If your urging is repugnant to the monster or counter to its alignment, no ability check is necessary; it doesn't comply."
+        ]
+      },
+      {
+        "type": "entries",
+        "name": "Hesitant",
+        "entries": [
+          "If you urge the monster to do something that it is hesitant to do, you must make an ability check, which is affected by the monster's attitude: Indifferent, Friendly, or Hostile, each of which is defined in this glossary. The Influence Checks table suggests which ability check to make based on how you're interacting with the monster. The DM chooses the check, which has a default DC equal to 15 or the monster's Intelligence score, whichever is higher. On a successful check, the monster does as urged. On a failed check, you must wait 24 hours (or a duration set by the DM) before urging it in the same way again."
+        ]
+      },
+      {
+        "type": "table",
+        "caption": "Influence Checks",
+        "colLabels": [
+          "Ability Check",
+          "Interaction"
+        ],
+        "colStyles": [
+          "col-4",
+          "col-8"
+        ],
+        "rows": [
+          [
+            "Charisma ({@skill Deception})",
+            "Deceiving a monster that understands you"
+          ],
+          [
+            "Charisma ({@skill Intimidation})",
+            "Intimidating a monster"
+          ],
+          [
+            "Charisma ({@skill Performance})",
+            "Amusing a monster"
+          ],
+          [
+            "Charisma ({@skill Persuasion})",
+            "Persuading a monster that understands you"
+          ],
+          [
+            "Wisdom ({@skill Animal Handling})",
+            "Gently coaxing a Beast or Monstrosity"
+          ]
+        ]
+      }
+    ]
+  },
+  {
     "name": "Initiative",
     "source": "PHB'24",
     "page": 369,
@@ -2470,6 +2638,146 @@
     "entries": [
       "When you would reduce a creature to 0 {@rule Hit Points} with a melee attack, you can instead reduce the creature to 1 Hit Point. The creature then has the {@condition Unconscious} condition and starts a {@rule Short Rest}.",
       "The creature remains Unconscious until it regains any {@rule Hit Points} or until someone uses an action to administer first aid to it, which requires a successful {@dc 10} Wisdom ({@skill Medicine}) check."
+    ]
+  },
+  {
+    "name": "Languages",
+    "source": "PHB'24",
+    "page": 37,
+    "ruleType": "C",
+    "edition": "2024",
+    "aliases": [
+      "Abyssal",
+      "Celestial",
+      "Common",
+      "Deep Speech",
+      "Draconic",
+      "Druidic",
+      "Dwarvish",
+      "Elvish",
+      "Giant",
+      "Gnomish",
+      "Goblin",
+      "Halfling",
+      "Infernal",
+      "Orc",
+      "Primordial",
+      "Sylvan",
+      "Thieves' Cant",
+      "Undercommon",
+      "Sign Language",
+      "Aquan",
+      "Auran",
+      "Ignan",
+      "Terran"
+    ],
+    "entries": [
+      "The languages most creatures speak, and where each one comes from. Rare languages are either secret or come from other planes of existence.",
+      {
+        "type": "table",
+        "caption": "Standard Languages",
+        "colLabels": [
+          "Language",
+          "Origin"
+        ],
+        "colStyles": [
+          "col-5",
+          "col-7"
+        ],
+        "rows": [
+          [
+            "Common",
+            "Sigil"
+          ],
+          [
+            "Common Sign Language",
+            "Sigil"
+          ],
+          [
+            "Draconic",
+            "Dragons"
+          ],
+          [
+            "Dwarvish",
+            "Dwarves"
+          ],
+          [
+            "Elvish",
+            "Elves"
+          ],
+          [
+            "Giant",
+            "Giants"
+          ],
+          [
+            "Gnomish",
+            "Gnomes"
+          ],
+          [
+            "Goblin",
+            "Goblinoids"
+          ],
+          [
+            "Halfling",
+            "Halflings"
+          ],
+          [
+            "Orc",
+            "Orcs"
+          ]
+        ]
+      },
+      {
+        "type": "table",
+        "caption": "Rare Languages",
+        "colLabels": [
+          "Language",
+          "Origin"
+        ],
+        "colStyles": [
+          "col-5",
+          "col-7"
+        ],
+        "rows": [
+          [
+            "Abyssal",
+            "Demons of the Abyss"
+          ],
+          [
+            "Celestial",
+            "Celestials"
+          ],
+          [
+            "Deep Speech",
+            "Aberrations"
+          ],
+          [
+            "Druidic",
+            "Druidic circles"
+          ],
+          [
+            "Infernal",
+            "Devils of the Nine Hells"
+          ],
+          [
+            "Primordial (Aquan, Auran, Ignan, Terran)",
+            "Elementals"
+          ],
+          [
+            "Sylvan",
+            "The Feywild"
+          ],
+          [
+            "Thieves' Cant",
+            "Various criminal guilds"
+          ],
+          [
+            "Undercommon",
+            "The Underdark"
+          ]
+        ]
+      },
+      "Aquan, Auran, Ignan, and Terran are dialects of Primordial. Creatures that know one of them can communicate with those that know another."
     ]
   },
   {
@@ -2576,6 +2884,17 @@
     ]
   },
   {
+    "name": "Magic",
+    "source": "PHB'24",
+    "page": 371,
+    "ruleType": "A",
+    "edition": "2024",
+    "entries": [
+      "When you take the Magic action, you cast a spell that has a casting time of an action or use a feature or magic item that requires a Magic action to be activated.",
+      "If you cast a spell that has a casting time of 1 minute or longer, you must take the Magic action on each turn of that casting, and you must maintain {@status Concentration} while you do so. If your {@status Concentration} is broken, the spell fails, but you don't expend a spell slot."
+    ]
+  },
+  {
     "name": "Magical Effect",
     "source": "PHB'24",
     "page": 371,
@@ -2653,6 +2972,16 @@
     ]
   },
   {
+    "name": "Opportunity Attack",
+    "source": "PHB'24",
+    "page": 371,
+    "ruleType": "A",
+    "edition": "2024",
+    "entries": [
+      "You can make an Opportunity Attack when a creature that you can see leaves your reach using its action, its {@rule Bonus Action}, its {@rule Reaction}, or one of its speeds. To make the Opportunity Attack, take a {@rule Reaction} to make one melee attack with a weapon or an {@rule Unarmed Strike} against the provoking creature. The attack occurs right before the creature leaves your reach."
+    ]
+  },
+  {
     "name": "Passive Perception",
     "source": "PHB'24",
     "page": 372,
@@ -2667,7 +2996,7 @@
     "name": "Planar Effects",
     "source": "DMG",
     "page": 50,
-    "ruleType": "O",
+    "ruleType": "V",
     "edition": "2014",
     "entries": [
       "When adventurers travel to other planes of existence, they undertake a legendary journey that might force them to face supernatural guardians and undergo various ordeals. You can choose to add effects to any or all of the planes, to better represent their uniqueness. The effects listed below apply to the default cosmological arrangement presented in the Player's Handbook, and are individually optional.",
@@ -2952,7 +3281,7 @@
     "name": "Prophet's Gambit",
     "source": "CoS",
     "page": 243,
-    "ruleType": "O",
+    "ruleType": "V",
     "edition": "2014",
     "entries": [
       "{@i Game Designed by Sean Goodison, for 3–5 players, using the Tarokka Deck.}",
@@ -3174,6 +3503,19 @@
     ]
   },
   {
+    "name": "Ready",
+    "source": "PHB'24",
+    "page": 372,
+    "ruleType": "A",
+    "edition": "2024",
+    "entries": [
+      "You take the Ready action to wait for a particular circumstance before you act. To do so, you take this action on your turn, which lets you act by taking a {@rule Reaction} before the start of your next turn.",
+      "First, you decide what perceivable circumstance will trigger your {@rule Reaction}. Then, you choose the action you will take in response to that trigger, or you choose to move up to your {@rule Speed} in response to it. Examples include \"If the cultist steps on the trapdoor, I'll pull the lever that opens it,\" and \"If the zombie steps next to me, I move away.\"",
+      "When the trigger occurs, you can either take your {@rule Reaction} right after the trigger finishes or ignore the trigger.",
+      "When you Ready a spell, you cast it as normal (expending any resources used to cast it) but hold its energy, which you release with your {@rule Reaction} when the trigger occurs. To be readied, a spell must have a casting time of an action, and holding on to the spell's magic requires {@status Concentration}, which you can maintain up to the start of your next turn. If your {@status Concentration} is broken, the spell dissipates without taking effect."
+    ]
+  },
+  {
     "name": "Resistance",
     "source": "PHB'24",
     "page": 373,
@@ -3211,6 +3553,46 @@
     "edition": "2024",
     "entries": [
       "A saving throw—also called a save—represents an attempt to avoid or resist a threat. You normally make a saving throw only when a rule requires you to do so, but you can decide to fail the save without rolling. The result of a save is detailed in the effect that allowed it. If a target is forced to make a save and lacks the ability score used by it, the target automatically fails."
+    ]
+  },
+  {
+    "name": "Search",
+    "source": "PHB'24",
+    "page": 373,
+    "ruleType": "A",
+    "edition": "2024",
+    "entries": [
+      "When you take the Search action, you make a Wisdom check to discern something that isn't obvious. The Search table suggests which skills are applicable when you take this action, depending on what you're trying to detect.",
+      {
+        "type": "table",
+        "caption": "Search",
+        "colLabels": [
+          "Skill",
+          "Thing to Detect"
+        ],
+        "colStyles": [
+          "col-4",
+          "col-8"
+        ],
+        "rows": [
+          [
+            "{@skill Insight}",
+            "Creature's state of mind"
+          ],
+          [
+            "{@skill Medicine}",
+            "Creature's ailment or cause of death"
+          ],
+          [
+            "{@skill Perception}",
+            "Concealed creature or object"
+          ],
+          [
+            "{@skill Survival}",
+            "Tracks or food"
+          ]
+        ]
+      }
     ]
   },
   {
@@ -3303,7 +3685,41 @@
     "ruleType": "C",
     "edition": "2024",
     "entries": [
-      "A skill is an Skill List associated with an ability check. If you have proficiency in a skill, you can add your {@rule Proficiency|Proficiency Bonus} when you make an ability check associated with that skill."
+      "A skill is an area of specialization associated with an ability check. If you have proficiency in a skill, you can add your {@rule Proficiency|Proficiency Bonus} when you make an ability check associated with that skill.",
+      {
+        "type": "table",
+        "caption": "Skills",
+        "colLabels": [
+          "Ability",
+          "Skills"
+        ],
+        "colStyles": [
+          "col-3",
+          "col-9"
+        ],
+        "rows": [
+          [
+            "Strength",
+            "{@skill Athletics}"
+          ],
+          [
+            "Dexterity",
+            "{@skill Acrobatics}, {@skill Sleight of Hand}, {@skill Stealth}"
+          ],
+          [
+            "Intelligence",
+            "{@skill Arcana}, {@skill History}, {@skill Investigation}, {@skill Nature}, {@skill Religion}"
+          ],
+          [
+            "Wisdom",
+            "{@skill Animal Handling}, {@skill Insight}, {@skill Medicine}, {@skill Perception}, {@skill Survival}"
+          ],
+          [
+            "Charisma",
+            "{@skill Deception}, {@skill Intimidation}, {@skill Performance}, {@skill Persuasion}"
+          ]
+        ]
+      }
     ]
   },
   {
@@ -3544,6 +3960,51 @@
     ]
   },
   {
+    "name": "Study",
+    "source": "PHB'24",
+    "page": 375,
+    "ruleType": "A",
+    "edition": "2024",
+    "entries": [
+      "When you take the Study action, you make an Intelligence check to study your memory, a book, a clue, or another source of knowledge and call to mind an important piece of information about it.",
+      "The Areas of Knowledge table suggests which skills are applicable to various areas of knowledge.",
+      {
+        "type": "table",
+        "caption": "Areas of Knowledge",
+        "colLabels": [
+          "Skill",
+          "Areas"
+        ],
+        "colStyles": [
+          "col-3",
+          "col-9"
+        ],
+        "rows": [
+          [
+            "{@skill Arcana}",
+            "Spells, magic items, eldritch symbols, magical traditions, planes of existence, and certain creatures (Aberrations, Constructs, Elementals, Fey, and Monstrosities)"
+          ],
+          [
+            "{@skill History}",
+            "Historic events and people, ancient civilizations, wars, and certain creatures (Giants and Humanoids)"
+          ],
+          [
+            "{@skill Investigation}",
+            "Traps, ciphers, riddles, and gadgetry"
+          ],
+          [
+            "{@skill Nature}",
+            "Terrain, flora, weather, and certain creatures (Beasts, Dragons, Oozes, and Plants)"
+          ],
+          [
+            "{@skill Religion}",
+            "Deities, religious hierarchies and rites, holy symbols, cults, and certain creatures (Celestials, Fiends, and Undead)"
+          ]
+        ]
+      }
+    ]
+  },
+  {
     "name": "Swim Speed",
     "source": "PHB'24",
     "page": 376,
@@ -3599,6 +4060,16 @@
     ]
   },
   {
+    "name": "Two-Weapon Fighting",
+    "source": "PHB'24",
+    "page": 213,
+    "ruleType": "A",
+    "edition": "2024",
+    "entries": [
+      "When you take the {@action Attack} action on your turn and attack with a Light weapon, you can make one extra attack as a {@rule Bonus Action} later on the same turn. That extra attack must be made with a different Light weapon, and you don't add your ability modifier to the extra attack's damage unless that modifier is negative. For example, you can attack with a {@item Shortsword} in one hand and a {@item Dagger} in the other using the {@action Attack} action and a {@rule Bonus Action}, but you don't add your Strength or Dexterity modifier to the damage roll of the {@rule Bonus Action} unless that modifier is negative."
+    ]
+  },
+  {
     "name": "Unarmed Strike",
     "source": "PHB'24",
     "page": 377,
@@ -3631,6 +4102,16 @@
     ]
   },
   {
+    "name": "Utilize",
+    "source": "PHB'24",
+    "page": 377,
+    "ruleType": "A",
+    "edition": "2024",
+    "entries": [
+      "You normally interact with an object while doing something else, such as when you draw a sword as part of the {@action Attack} action. When an object requires an action for its use, you take the Utilize action."
+    ]
+  },
+  {
     "name": "Vulnerability",
     "source": "PHB'24",
     "page": 377,
@@ -3647,69 +4128,51 @@
     "ruleType": "C",
     "edition": "2024",
     "entries": [
-      "Each weapon has a mastery property, which is usable only by a character who has a feature, such as Weapon Mastery, that unlocks the property for the character. The properties are defined below.",
+      "Each weapon has a mastery property, which is usable only by a character who has a feature, such as Weapon Mastery, that unlocks the property for the character.",
       {
-        "type": "entries",
-        "name": "Cleave",
-        "entries": [
-          "If you hit a creature with a melee attack roll using this weapon, you can make a melee attack roll with the weapon against a second creature within 5 feet of the first that is also within your reach. On a hit, the second creature takes the weapon's damage, but don't add your ability modifier to that damage unless that modifier is negative. You can make this extra attack only once per turn.",
-          "{@i Weapons:} {@item Greataxe}, {@item Halberd}"
-        ]
-      },
-      {
-        "type": "entries",
-        "name": "Graze",
-        "entries": [
-          "If your attack roll with this weapon misses a creature, you can deal damage to that creature equal to the ability modifier you used to make the attack roll. This damage is the same type dealt by the weapon, and the damage can be increased only by increasing the ability modifier.",
-          "{@i Weapons:} {@item Glaive}, {@item Greatsword}"
-        ]
-      },
-      {
-        "type": "entries",
-        "name": "Nick",
-        "entries": [
-          "When you make the extra attack of the {@rule Weapon Properties|Light} property, you can make it as part of the Attack action instead of as a Bonus Action. You can make this extra attack only once per turn.",
-          "{@i Weapons:} {@item Dagger}, {@item Light Hammer}, {@item Scimitar}, {@item Sickle}"
-        ]
-      },
-      {
-        "type": "entries",
-        "name": "Push",
-        "entries": [
-          "If you hit a creature with this weapon, you can push the creature up to 10 feet straight away from yourself if it is Large or smaller.",
-          "{@i Weapons:} {@item Greatclub}, {@item Heavy Crossbow}, {@item Pike}, {@item Warhammer}"
-        ]
-      },
-      {
-        "type": "entries",
-        "name": "Sap",
-        "entries": [
-          "If you hit a creature with this weapon, that creature has {@rule Disadvantage} on its next attack roll before the start of your next turn.",
-          "{@i Weapons:} {@item Flail}, {@item Longsword}, {@item Mace}, {@item Morningstar}, {@item Spear}, {@item War Pick}"
-        ]
-      },
-      {
-        "type": "entries",
-        "name": "Slow",
-        "entries": [
-          "If you hit a creature with this weapon and deal damage to it, you can reduce its Speed by 10 feet until the start of your next turn. If the creature is hit more than once by weapons that have this property, the Speed reduction doesn't exceed 10 feet.",
-          "{@i Weapons:} {@item Club}, {@item Javelin}, {@item Light Crossbow}, {@item Longbow}, {@item Sling}, {@item Whip}"
-        ]
-      },
-      {
-        "type": "entries",
-        "name": "Topple",
-        "entries": [
-          "If you hit a creature with this weapon, you can force the creature to make a Constitution saving throw ({@dc 8} plus the ability modifier used to make the attack roll and your Proficiency Bonus). On a failed save, the creature has the {@condition Prone} condition.",
-          "{@i Weapons:} {@item Battleaxe}, {@item Lance}, {@item Maul}, {@item Quarterstaff}, {@item Trident}"
-        ]
-      },
-      {
-        "type": "entries",
-        "name": "Vex",
-        "entries": [
-          "If you hit a creature with this weapon and deal damage to the creature, you have {@rule Advantage} on your next attack roll against that creature before the end of your next turn.",
-          "{@i Weapons:} {@item Blowgun}, {@item Dart}, {@item Hand Crossbow}, {@item Handaxe}, {@item Pistol}, {@item Psychic Blade}, {@item Rapier}, {@item Shortbow}, {@item Shortsword}"
+        "type": "table",
+        "caption": "Weapon Masteries",
+        "colLabels": [
+          "Mastery",
+          "Weapons"
+        ],
+        "colStyles": [
+          "col-3",
+          "col-9"
+        ],
+        "rows": [
+          [
+            "{@itemMastery Cleave}",
+            "{@item Greataxe}, {@item Halberd}"
+          ],
+          [
+            "{@itemMastery Graze}",
+            "{@item Glaive}, {@item Greatsword}"
+          ],
+          [
+            "{@itemMastery Nick}",
+            "{@item Dagger}, {@item Light Hammer}, {@item Scimitar}, {@item Sickle}"
+          ],
+          [
+            "{@itemMastery Push}",
+            "{@item Greatclub}, {@item Heavy Crossbow}, {@item Pike}, {@item Warhammer}"
+          ],
+          [
+            "{@itemMastery Sap}",
+            "{@item Flail}, {@item Longsword}, {@item Mace}, {@item Morningstar}, {@item Spear}, {@item War Pick}"
+          ],
+          [
+            "{@itemMastery Slow}",
+            "{@item Club}, {@item Javelin}, {@item Light Crossbow}, {@item Longbow}, {@item Sling}, {@item Whip}"
+          ],
+          [
+            "{@itemMastery Topple}",
+            "{@item Battleaxe}, {@item Lance}, {@item Maul}, {@item Quarterstaff}, {@item Trident}"
+          ],
+          [
+            "{@itemMastery Vex}",
+            "{@item Blowgun}, {@item Dart}, {@item Hand Crossbow}, {@item Handaxe}, {@item Pistol}, {@item Psychic Blade}, {@item Rapier}, {@item Shortbow}, {@item Shortsword}"
+          ]
         ]
       }
     ]

@@ -1,1 +1,0 @@
-import{n as re}from"./chunk-B31ADFGC.js";import"./chunk-DqtZXDoV.js";import"./main-LHRSFEKM.js";export{re as DetailHeaderComponent};
