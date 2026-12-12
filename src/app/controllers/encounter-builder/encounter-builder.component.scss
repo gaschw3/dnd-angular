@@ -91,10 +91,9 @@
   justify-content: space-between;
   gap: 0.5rem;
   padding: 0.45rem 0.6rem;
-  border-left: 3px solid transparent;
 
   &.active {
-    border-left-color: var(--theme-primary, #62c462);
+    border-color: var(--theme-primary, #62c462);
   }
 }
 

@@ -1,5 +1,5 @@
 import { ViewportScroller } from '@angular/common';
-import { DestroyRef, Injector, Signal, afterNextRender, effect, inject, signal, untracked } from '@angular/core';
+import { DestroyRef, Injector, Signal, afterNextRender, computed, effect, inject, signal, untracked } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Title } from '@angular/platform-browser';
 import { ActivatedRoute, NavigationEnd, NavigationExtras, Router } from '@angular/router';
@@ -20,13 +20,14 @@ export interface ListDetailOptions<T> {
 
 export interface ListDetail<T> {
   readonly all: Signal<T[]>;
+  readonly hasChanges: Signal<boolean>; // any entry tagged as a buff, nerf or change
   readonly selected: Signal<T | undefined>;
   // also scrolls to the entry
   select(entry: T, commands?: unknown[], extras?: NavigationExtras): void;
 }
 
 // shared table + detail pane behaviour for compendium pages; call in an injection context
-export function createListDetail<T extends { id: string; name: string }>(options: ListDetailOptions<T>): ListDetail<T> {
+export function createListDetail<T extends { id: string; name: string; change?: unknown }>(options: ListDetailOptions<T>): ListDetail<T> {
   const route = inject(ActivatedRoute);
   const router = inject(Router);
   const title = inject(Title);
@@ -96,6 +97,7 @@ export function createListDetail<T extends { id: string; name: string }>(options
 
   return {
     all: all.asReadonly(),
+    hasChanges: computed(() => all().some(entry => entry.change)),
     selected: selected.asReadonly(),
     select(entry, commands = [options.basePath, entry.id], extras = { queryParamsHandling: 'preserve' }) {
       selected.set(entry);

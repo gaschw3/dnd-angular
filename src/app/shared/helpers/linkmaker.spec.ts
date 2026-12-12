@@ -47,10 +47,15 @@ describe('transformLinks', () => {
     expect(transformLinks('{@action opportunity attack|Opportunity Attacks}')).toBe(
       '<a class="internal-link" href="./rules/opportunity-attack">Opportunity Attacks</a>'
     );
+    expect(transformLinks('{@skill Sleight of Hand}')).toBe(
+      '<a class="internal-link" href="./rules/sleight-of-hand">Sleight of Hand</a>'
+    );
+    expect(transformLinks('{@sense darkvision}')).toBe('<a class="internal-link" href="./rules/darkvision">darkvision</a>');
+    expect(transformLinks('{@itemMastery Topple}')).toBe('<a class="internal-link" href="./rules/topple">Topple</a>');
   });
 
   it('render non-routed tags as plain text or formatted labels', () => {
-    expect(transformLinks('{@skill Stealth}')).toBe('Stealth');
+    expect(transformLinks('{@language Sylvan}')).toBe('Sylvan');
   });
 
   it('render dice tags as roll spans', () => {

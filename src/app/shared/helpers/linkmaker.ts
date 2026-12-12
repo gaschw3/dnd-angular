@@ -18,6 +18,9 @@ export const ROUTED_TAGS: Readonly<Record<string, string>> = {
   rule: 'rules',
   variantrule: 'rules',
   action: 'rules',
+  skill: 'rules',
+  sense: 'rules',
+  itemMastery: 'rules',
   place: 'map'
 };
 
@@ -51,7 +54,7 @@ const ATTACK_TYPES: Readonly<Record<string, string>> = {
   rs: 'Ranged Spell'
 };
 
-// any tag that isn't routed or formatted renders as its label (e.g. {@skill Stealth}, {@sense Darkvision})
+// any tag that isn't routed or formatted renders as its label (e.g. {@language Sylvan})
 export function isRenderedTag(tag: string): boolean {
   return tag in ROUTED_TAGS || FORMATTED_TAGS.has(tag);
 }

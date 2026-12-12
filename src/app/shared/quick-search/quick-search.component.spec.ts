@@ -9,6 +9,7 @@ import { DndDataService } from 'src/app/shared/services/dnd-data.service';
 import { emptyDataServiceMock } from 'src/app/shared/services/dnd-data.service.testing';
 import { DndClass } from 'src/app/models/dnd-class';
 import { Monster } from 'src/app/models/monster';
+import { normalizeRule } from 'src/app/models/rule';
 
 describe('QuickSearchComponent', () => {
   let component: QuickSearchComponent;
@@ -46,6 +47,8 @@ describe('QuickSearchComponent', () => {
     }
   ] as unknown as DndClass[];
 
+  const languagesRule = normalizeRule({ name: 'Languages', source: "PHB'24", ruleType: 'C', aliases: ['Infernal'] });
+
   beforeEach(async () => {
     localStorage.clear();
     navigateByUrl = vi.fn().mockResolvedValue(true);
@@ -56,7 +59,8 @@ describe('QuickSearchComponent', () => {
         {
           provide: DndDataService,
           useValue: emptyDataServiceMock({
-            getClasses: () => of(mockClasses)
+            getClasses: () => of(mockClasses),
+            getRules: () => of([languagesRule])
           })
         },
         {
@@ -97,6 +101,11 @@ describe('QuickSearchComponent', () => {
       'Path of the Berserker',
       'Path of Wild Magic'
     ]);
+  });
+
+  it('finds a rule by its aliases', () => {
+    component.onQueryChange('infernal');
+    expect(component.results().map(r => r.name)).toEqual(['Languages']);
   });
 
   it('navigates to the parent class with encoded subclass query param', () => {

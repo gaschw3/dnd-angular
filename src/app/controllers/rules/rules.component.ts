@@ -1,7 +1,7 @@
 import { Component, computed, inject } from '@angular/core';
 
 import { RuleComponent } from './rule/rule.component';
-import { Rule, ruleTypeLabel } from 'src/app/models/rule';
+import { Rule, RuleTypeCode } from 'src/app/models/rule';
 import { ChangeBadgeComponent } from 'src/app/shared/change-badge/change-badge.component';
 import { matchesPhrase, sourceColorClass } from 'src/app/shared/helpers/format.utils';
 import { createListDetail } from 'src/app/shared/list-page/list-detail';
@@ -15,8 +15,15 @@ import {
   ReferenceTableComponent
 } from 'src/app/shared/reference-table/reference-table.component';
 
-const RULE_TYPES = Object.entries(ruleTypeLabel).map(([key, label]) => ({ key, label }));
-const TYPE_FILTERS = ['all', ...RULE_TYPES.map(type => type.key)];
+const RULE_TYPES: readonly { key: RuleTypeCode; label: string }[] = [
+  { key: 'C', label: 'Core' },
+  { key: 'A', label: 'Actions' },
+  { key: 'SK', label: 'Skills' },
+  { key: 'SE', label: 'Senses' },
+  { key: 'WM', label: 'Weapon Masteries' },
+  { key: 'V', label: 'Variants' }
+];
+const TYPE_FILTERS: readonly string[] = ['all', ...RULE_TYPES.map(type => type.key)];
 
 @Component({
   imports: [

@@ -42,6 +42,18 @@ describe('DndDataService', () => {
     expect(names).toEqual(['Alert']);
   });
 
+  it('lists skills, senses and weapon masteries with the rules', () => {
+    let names: string[] = [];
+    service.getRules().subscribe(rules => (names = rules.map(rule => rule.name)));
+
+    http.expectOne('assets/data/2026/rules.json').flush([{ name: 'Cover', source: "PHB'24", ruleType: 'C' }]);
+    http.expectOne('assets/data/2026/skills.json').flush([{ name: 'Stealth', source: "PHB'24", ruleType: 'SK' }]);
+    http.expectOne('assets/data/2026/senses.json').flush([{ name: 'Blindsight', source: "PHB'24", ruleType: 'SE' }]);
+    http.expectOne('assets/data/2026/weaponMasteries.json').flush([{ name: 'Topple', source: "PHB'24", ruleType: 'WM' }]);
+
+    expect(names).toEqual(['Blindsight', 'Cover', 'Stealth', 'Topple']);
+  });
+
   it('treats the brew subclass file as optional', () => {
     let classCount = -1;
     service.getClasses().subscribe(classes => (classCount = classes.length));

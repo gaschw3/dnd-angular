@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Adds rules from raw 5etools variantrules.json and actions.json to:
- *   - src/assets/data/2026/rules.json (2024 Core Rules Glossary + Optional/Variant rules + 2024 actions)
+ *   - src/assets/data/2026/rules.json (2024 Core Rules Glossary + Variant rules + 2024 actions)
  *
  * - Picks latest edition (2024+ over 2014, skipping reprinted legacy entries & Plane Shift)
  * - Resolves classic-vs-classic duplicates by preferring newer supplements (e.g. XGE/TCE over PHB/DMG/ESK)
@@ -76,8 +76,8 @@ function convertRule(rawRule) {
     name: rawRule.name,
     source: normalizeSource(rawRule.source),
     ...(rawRule.page !== undefined ? { page: rawRule.page } : {}),
-    // the app only knows C/A/O/V/VO; untyped rules are treated as Optional
-    ruleType: rawRule.ruleType || 'O',
+    // optional, variant and untyped rules are all just Variant in the app
+    ruleType: rawRule.ruleType === 'C' || rawRule.ruleType === 'A' ? rawRule.ruleType : 'V',
     edition: is2024Entry(rawRule) ? '2024' : '2014',
     entries: transformEntries(rawRule.entries, { entryName: rawRule.name })
   };

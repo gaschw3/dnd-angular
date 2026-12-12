@@ -50,15 +50,17 @@
       >
         Ritual
       </button>
-      <button
-        type="button"
-        class="display-chip-btn"
-        [class.active]="filters.values.modified()"
-        [attr.aria-pressed]="filters.values.modified()"
-        (click)="filters.set('modified', !filters.values.modified())"
-      >
-        Modified
-      </button>
+      @if (spells.hasChanges() || filters.values.modified()) {
+        <button
+          type="button"
+          class="display-chip-btn"
+          [class.active]="filters.values.modified()"
+          [attr.aria-pressed]="filters.values.modified()"
+          (click)="filters.set('modified', !filters.values.modified())"
+        >
+          Modified
+        </button>
+      }
       @if (filters.active()) {
         <button
           type="button"

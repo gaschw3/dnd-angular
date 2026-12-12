@@ -12,6 +12,7 @@ import { createListDetail } from './list-detail';
 interface Entry {
   id: string;
   name: string;
+  change?: string;
 }
 
 describe('createListDetail', () => {
@@ -49,6 +50,11 @@ describe('createListDetail', () => {
     paramMap$.next(convertToParamMap({ spellName: 'shield' }));
     expect(spells.selected()?.name).toBe('Shield');
     expect(TestBed.inject(Title).getTitle()).toBe(pageTitle('Shield'));
+  });
+
+  it('knows whether any entry has a change tag', () => {
+    expect(create(of([{ id: 'fireball', name: 'Fireball' }])).hasChanges()).toBe(false);
+    expect(create(of([{ id: 'fireball', name: 'Fireball' }, { id: 'shield', name: 'Shield', change: 'nerf' }])).hasChanges()).toBe(true);
   });
 
   it('select() navigates to the entry while keeping the query params', () => {

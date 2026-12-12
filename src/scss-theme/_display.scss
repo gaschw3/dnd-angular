@@ -237,6 +237,11 @@
 
 .display-filter-group {
   gap: 0.4rem;
+
+  // no chips to show
+  &:empty {
+    display: none;
+  }
 }
 
 .display-filter-label {

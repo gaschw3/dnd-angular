@@ -176,7 +176,12 @@ describe('Model normalizers', () => {
     expect(rule.id).toBe('bonus-action');
     expect(rule.ruleType).toBe('C');
     expect(rule.ruleTypeLabel).toBe('Core');
+    expect(rule.subtitle).toBe('Core Rule');
     expect(rule.searchText).toContain('special action');
+
+    const skill = normalizeRule({ name: 'Stealth', source: "PHB'24", ruleType: 'SK', ability: 'Dexterity', entries: ['Escape notice.'] });
+    expect(skill.subtitle).toBe('Dexterity Skill');
+    expect(skill.searchText).toContain('dexterity');
   });
 
   it('builds plain-text full-text search index for Spells with inline tags stripped', () => {

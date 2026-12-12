@@ -17,9 +17,10 @@ import { NAME_KINDS, NameCultureFile, NameCultureIndexEntry, availableKinds, com
 import { poolForToken, templateTokens } from 'src/app/models/name-generator/culture';
 import { usableTemplates } from 'src/app/models/name-generator/generate';
 import { parseJsonc } from 'src/app/shared/helpers/jsonc';
+import { normalizeRule, ruleTypeLabel } from 'src/app/models/rule';
 import { spellSchool } from 'src/app/models/spell';
 import { crXpMap } from './helpers/monster/experienceMaps';
-import { mergeBrewSubclasses } from './services/dnd-data.service';
+import { RULE_FILES, mergeBrewSubclasses } from './services/dnd-data.service';
 
 const readJson = (relativePath: string): any => {
   const fullPath = resolve(process.cwd(), 'src/assets/data', relativePath);
@@ -132,7 +133,7 @@ describe('JSON data asset integrity', () => {
       '2026/backgrounds.json',
       '2026/otherFeatures.json',
       '2026/conditions.json',
-      '2026/rules.json'
+      ...RULE_FILES
     ];
     for (const file of files) {
       const list = readJson(file);
@@ -143,6 +144,15 @@ describe('JSON data asset integrity', () => {
         expect(item.name.trim().length).toBeGreaterThan(0);
       }
     }
+  });
+
+  it('gives every rule, skill, sense and weapon mastery a known type and its own page', () => {
+    const rules = RULE_FILES.flatMap(readJson).map(normalizeRule);
+    for (const rule of rules) {
+      expect(Object.keys(ruleTypeLabel), rule.name).toContain(rule.ruleType);
+    }
+    const ids = rules.map(rule => rule.id);
+    expect(ids.filter((id, index) => ids.indexOf(id) !== index)).toEqual([]);
   });
 
   it('validates brew/mapLocations.json places sit on their map', () => {

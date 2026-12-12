@@ -379,7 +379,8 @@ export class QuickSearchComponent {
                   `rule:${rule.id}`,
                   rule.name,
                   `/rules/${rule.id}`,
-                  withSource(rule.ruleTypeLabel, rule.source)
+                  withSource(rule.ruleTypeLabel, rule.source),
+                  [rule.ability, ...(rule.aliases ?? [])].filter(Boolean).join(' ')
                 )
               )
             )

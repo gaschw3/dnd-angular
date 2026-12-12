@@ -14,6 +14,7 @@ import { flattenMapLocations, mapEntryId } from 'src/app/models/map-location';
 import { normalizeRule } from 'src/app/models/rule';
 import { normalizeSpell } from 'src/app/models/spell';
 import { isRenderedTag, transformLinks } from './helpers/linkmaker';
+import { RULE_FILES } from './services/dnd-data.service';
 
 // Every {@tag} link should resolve to a real link
 // Known messed up targets are in 'known-broken-links.json'
@@ -41,7 +42,7 @@ function buildIdIndex(): Record<string, Set<string>> {
     ancestries: ids(readJson('2024/ancestry.json').map(normalizeAncestry)),
     'other-features': ids(readJson('2026/otherFeatures.json').filter(hasKnownFeatureType).map(normalizeOtherFeature)),
     conditions: ids(readJson('2026/conditions.json').map(normalizeCondition)),
-    rules: ids(readJson('2026/rules.json').map(normalizeRule)),
+    rules: ids(RULE_FILES.flatMap(readJson).map(normalizeRule)),
     map: new Set(mapEntryNames().map(mapEntryId))
   };
 }
@@ -65,7 +66,7 @@ function dataFiles(): string[] {
     '2026/backgrounds.json',
     '2026/otherFeatures.json',
     '2026/conditions.json',
-    '2026/rules.json',
+    ...RULE_FILES,
     '2026/classes/brew.json',
     ...gazetteerIndex.map(entry => `brew/gazetteer/${entry.file}`),
     ...classIndex.map(entry => `2026/classes/${entry.file}`)
@@ -114,15 +115,12 @@ const TEXT_ONLY_TAGS = new Set([
   'classFeature',
   'filter',
   'hitYourSpellAttack',
-  'itemMastery',
   'language',
   'note',
   'optfeature',
   'quickref',
   'scaledamage',
   'scaledice',
-  'sense',
-  'skill',
   'subclassFeature',
   'tip'
 ]);

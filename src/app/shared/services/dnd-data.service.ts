@@ -22,6 +22,8 @@ import { slugify } from 'src/app/shared/helpers/text';
 
 const DATA_ROOT = 'assets/data';
 
+export const RULE_FILES = ['2026/rules.json', '2026/skills.json', '2026/senses.json', '2026/weaponMasteries.json'];
+
 @Injectable({
   providedIn: 'root'
 })
@@ -143,10 +145,11 @@ export class DndDataService {
     );
   }
 
+  // the rules glossary, plus the skills, senses and weapon masteries listed with it
   getRules(): Observable<Rule[]> {
     return this.cached('rules', () =>
-      this.getJson<RawRule[]>('2026/rules.json').pipe(
-        map(rules => rules.map(normalizeRule).sort((a, b) => a.name.localeCompare(b.name)))
+      forkJoin(RULE_FILES.map(file => this.getJson<RawRule[]>(file))).pipe(
+        map(files => files.flat().map(normalizeRule).sort((a, b) => a.name.localeCompare(b.name)))
       )
     );
   }
