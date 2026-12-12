@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import { Component, computed, input } from '@angular/core';
 
 import { BRIEF_FACTS, GazetteerEntry } from 'src/app/models/gazetteer';
 import { RichTextPipe } from 'src/app/pipes/rich-text.pipe';
@@ -9,8 +9,7 @@ import { EntryRendererComponent } from 'src/app/shared/entry-renderer/entry-rend
   imports: [EntryRendererComponent, RichTextPipe],
   selector: 'app-gazetteer-entry',
   templateUrl: './gazetteer-entry.component.html',
-  styleUrls: ['./gazetteer-entry.component.scss'],
-  changeDetection: ChangeDetectionStrategy.OnPush
+  styleUrls: ['./gazetteer-entry.component.scss']
 })
 export class GazetteerEntryComponent {
   readonly entry = input.required<GazetteerEntry>();

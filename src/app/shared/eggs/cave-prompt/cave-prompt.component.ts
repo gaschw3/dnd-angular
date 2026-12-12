@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, DestroyRef, ElementRef, Injector, afterRenderEffect, inject, signal, viewChild } from '@angular/core';
+import { Component, DestroyRef, ElementRef, Injector, afterRenderEffect, inject, signal, viewChild } from '@angular/core';
 import { Router } from '@angular/router';
 
 import { rollDice } from 'src/app/shared/dice/dice';
@@ -55,7 +55,6 @@ interface Line {
   selector: 'app-cave-prompt',
   templateUrl: './cave-prompt.component.html',
   styleUrls: ['./cave-prompt.component.scss'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
   // clicking anywhere in the box puts you at the prompt; the input itself is the keyboard route
   host: { '(click)': 'focusPrompt()' }
 })

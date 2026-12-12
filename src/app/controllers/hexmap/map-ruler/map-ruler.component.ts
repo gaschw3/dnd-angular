@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, DestroyRef, computed, effect, inject, input, model, signal, untracked } from '@angular/core';
+import { Component, DestroyRef, computed, effect, inject, input, model, signal, untracked } from '@angular/core';
 import * as L from 'leaflet';
 import { faRotateLeft, faRuler, faTrash, faXmark } from '@fortawesome/free-solid-svg-icons';
 
@@ -26,8 +26,7 @@ interface Waypoint {
   imports: [IconComponent],
   selector: 'app-map-ruler',
   templateUrl: './map-ruler.component.html',
-  styleUrls: ['./map-ruler.component.scss'],
-  changeDetection: ChangeDetectionStrategy.OnPush
+  styleUrls: ['./map-ruler.component.scss']
 })
 export class MapRulerComponent {
   readonly faRuler = faRuler;

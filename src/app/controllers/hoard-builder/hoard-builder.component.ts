@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, DestroyRef, OnInit, computed, inject, signal } from '@angular/core';
+import { Component, DestroyRef, OnInit, computed, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Router } from '@angular/router';
 import { forkJoin } from 'rxjs';
@@ -138,8 +138,7 @@ const RARITY_LETTERS: Record<ValuableRarity, string> = {
   imports: [IconComponent],
   selector: 'app-hoard-builder',
   templateUrl: './hoard-builder.component.html',
-  styleUrls: ['./hoard-builder.component.scss'],
-  changeDetection: ChangeDetectionStrategy.OnPush
+  styleUrls: ['./hoard-builder.component.scss']
 })
 export class HoardBuilderComponent implements OnInit {
   readonly faCoins = faCoins;

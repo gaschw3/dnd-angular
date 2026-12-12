@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
+import { Component, computed, input, output } from '@angular/core';
 import { faBookOpen, faCrosshairs, faMap, faXmark } from '@fortawesome/free-solid-svg-icons';
 
 import { GazetteerEntry, hasMoreToRead } from 'src/app/models/gazetteer';
@@ -18,7 +18,6 @@ const REGION_PLACES_LIMIT = 8;
   selector: 'app-map-place-card',
   templateUrl: './map-place-card.component.html',
   styleUrls: ['./map-place-card.component.scss'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
   host: { role: 'complementary', '[attr.aria-label]': 'location().name', '[class.expanded]': 'expanded()' }
 })
 export class MapPlaceCardComponent {

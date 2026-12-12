@@ -1,4 +1,4 @@
-import { Component, ChangeDetectionStrategy, computed, input } from '@angular/core';
+import { Component, computed, input } from '@angular/core';
 import { ChangeType, normalizeChangeType } from 'src/app/models/change';
 import { toPlainSearchText } from 'src/app/shared/helpers/format.utils';
 
@@ -10,7 +10,6 @@ const CHANGE_META: Record<ChangeType, { symbol: string; label: string; badgeClas
 
 @Component({
   selector: 'app-change-badge',
-  changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     @if (meta(); as m) {
       @if (variant() === 'pill') {

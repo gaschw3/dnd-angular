@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, DestroyRef, OnInit, computed, effect, inject, signal } from '@angular/core';
+import { Component, DestroyRef, OnInit, computed, effect, inject, signal } from '@angular/core';
 import { takeUntilDestroyed, toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { Router } from '@angular/router';
 import { catchError, of, switchMap } from 'rxjs';
@@ -78,8 +78,7 @@ interface ChipOption<T> {
   imports: [IconComponent],
   selector: 'app-name-generator',
   templateUrl: './name-generator.component.html',
-  styleUrls: ['./name-generator.component.scss'],
-  changeDetection: ChangeDetectionStrategy.OnPush
+  styleUrls: ['./name-generator.component.scss']
 })
 export class NameGeneratorComponent implements OnInit {
   readonly faDice = faDice;

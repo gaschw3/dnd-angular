@@ -1,11 +1,10 @@
-import { ChangeDetectionStrategy, Component, HostListener, signal } from '@angular/core';
+import { Component, HostListener, signal } from '@angular/core';
 import { IconComponent } from 'src/app/shared/icon/icon.component';
 import { faChevronUp } from '@fortawesome/free-solid-svg-icons';
 
 @Component({
   selector: 'app-scroll-top',
   imports: [IconComponent],
-  changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     @if (visible()) {
       <button

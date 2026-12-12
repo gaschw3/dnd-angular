@@ -1,5 +1,5 @@
 import { HttpClient } from '@angular/common/http';
-import { ChangeDetectionStrategy, Component, ElementRef, afterNextRender, inject, signal, viewChild } from '@angular/core';
+import { Component, ElementRef, afterNextRender, inject, signal, viewChild } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { faBook, faXmark } from '@fortawesome/free-solid-svg-icons';
 
@@ -20,8 +20,7 @@ interface AerthBook {
   imports: [IconComponent],
   selector: 'app-bookshelf',
   templateUrl: './bookshelf.component.html',
-  styleUrls: ['./bookshelf.component.scss'],
-  changeDetection: ChangeDetectionStrategy.OnPush
+  styleUrls: ['./bookshelf.component.scss']
 })
 export class BookshelfComponent {
   private static nextId = 0;

@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import { Component, computed, input } from '@angular/core';
 import type { IconDefinition } from '@fortawesome/free-solid-svg-icons';
 
 // Renders Font Awesome icon definitions as inline SVG without the FA runtime (~110 kB off the initial bundle).
@@ -50,8 +50,7 @@ import type { IconDefinition } from '@fortawesome/free-solid-svg-icons';
         transform: rotate(360deg);
       }
     }
-  `,
-  changeDetection: ChangeDetectionStrategy.OnPush
+  `
 })
 export class IconComponent {
   readonly icon = input.required<IconDefinition>();

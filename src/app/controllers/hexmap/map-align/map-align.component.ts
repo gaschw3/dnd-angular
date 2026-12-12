@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, DestroyRef, inject, input, signal } from '@angular/core';
+import { Component, DestroyRef, inject, input, signal } from '@angular/core';
 import * as L from 'leaflet';
 
 import { MAP_ROOT, MapBounds, MapRegion } from 'src/app/models/map-location';
@@ -27,8 +27,7 @@ const round = (value: number) => Math.round(value * 10) / 10;
 @Component({
   selector: 'app-map-align',
   templateUrl: './map-align.component.html',
-  styleUrls: ['./map-align.component.scss'],
-  changeDetection: ChangeDetectionStrategy.OnPush
+  styleUrls: ['./map-align.component.scss']
 })
 export class MapAlignComponent {
   readonly target = input.required<MapAlignTarget>();

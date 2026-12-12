@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, DestroyRef, ElementRef, computed, inject, input, model, output, signal } from '@angular/core';
+import { Component, DestroyRef, ElementRef, computed, inject, input, model, output, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { faBookOpen, faLocationDot } from '@fortawesome/free-solid-svg-icons';
 
@@ -10,8 +10,7 @@ import { SearchableLocation, searchLocations } from '../map-search';
   imports: [FormsModule, IconComponent],
   selector: 'app-map-search',
   templateUrl: './map-search.component.html',
-  styleUrls: ['./map-search.component.scss'],
-  changeDetection: ChangeDetectionStrategy.OnPush
+  styleUrls: ['./map-search.component.scss']
 })
 export class MapSearchComponent {
   readonly faLocationDot = faLocationDot;

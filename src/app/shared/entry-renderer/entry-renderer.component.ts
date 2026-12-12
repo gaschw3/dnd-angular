@@ -1,4 +1,4 @@
-import { Component, ChangeDetectionStrategy, input } from '@angular/core';
+import { Component, input } from '@angular/core';
 import { Entry, EntryObject, TableCell, isEntryObject } from 'src/app/models/entry';
 import { RichTextPipe } from 'src/app/pipes/rich-text.pipe';
 
@@ -11,8 +11,7 @@ export type EntryParent = '' | 'entries';
 @Component({
   imports: [RichTextPipe],
   selector: 'app-entry-renderer',
-  templateUrl: './entry-renderer.component.html',
-  changeDetection: ChangeDetectionStrategy.OnPush
+  templateUrl: './entry-renderer.component.html'
 })
 export class EntryRendererComponent {
   readonly parent = input<EntryParent>('');
