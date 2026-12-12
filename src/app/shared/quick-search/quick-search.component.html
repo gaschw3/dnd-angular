@@ -55,16 +55,18 @@
                 <span class="qs-name">{{ item.name }}</span>
                 <span class="qs-sub">{{ item.subtitle }}</span>
               </div>
-              <button
-                type="button"
-                class="qs-pin-btn"
-                [class.pinned]="bookmarks.isBookmarked(item.route)"
-                (click)="toggleBookmark(item, $event)"
-                [attr.aria-label]="bookmarks.isBookmarked(item.route) ? 'Remove Pin' : 'Add to Pinned Pages'"
-                [title]="bookmarks.isBookmarked(item.route) ? 'Remove from Pinned Pages' : 'Add to Pinned Pages'"
-              >
-                <fa-icon [icon]="faThumbtack" aria-hidden="true" />
-              </button>
+              @if (!item.unpinnable) {
+                <button
+                  type="button"
+                  class="qs-pin-btn"
+                  [class.pinned]="bookmarks.isBookmarked(item.route)"
+                  (click)="toggleBookmark(item, $event)"
+                  [attr.aria-label]="bookmarks.isBookmarked(item.route) ? 'Remove Pin' : 'Add to Pinned Pages'"
+                  [title]="bookmarks.isBookmarked(item.route) ? 'Remove from Pinned Pages' : 'Add to Pinned Pages'"
+                >
+                  <fa-icon [icon]="faThumbtack" aria-hidden="true" />
+                </button>
+              }
             </div>
           }
           @if (loading()) {

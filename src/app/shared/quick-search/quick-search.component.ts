@@ -7,16 +7,21 @@ import { faSearch, faThumbtack } from '@fortawesome/free-solid-svg-icons';
 
 import { DndDataService } from 'src/app/shared/services/dnd-data.service';
 import { BookmarkCategory, BookmarksService } from 'src/app/shared/services/bookmarks.service';
+import { ClassFeature, DndClass } from 'src/app/models/dnd-class';
+import { featCategory } from 'src/app/models/feat';
+import { Item } from 'src/app/models/item';
+import { titleCase } from 'src/app/shared/helpers/format.utils';
 import { QuickSearchService } from './quick-search.service';
+import { SearchKeys, buildSearchKeys, searchEntries } from './search-match';
 
 interface SearchEntry {
   id: string;
   name: string;
-  shortName?: string;
   category: BookmarkCategory;
   route: string;
   subtitle: string;
-  searchText: string;
+  keys: SearchKeys;
+  unpinnable?: boolean; // pins ignore #anchors, so a class feature would pin its whole class
 }
 
 @Component({
@@ -57,32 +62,14 @@ export class QuickSearchComponent {
   ];
 
   readonly results = computed(() => {
-    const q = this.query().trim().toLowerCase();
     const cat = this.activeCategory();
     const all = this.entries();
 
     const filtered = cat === 'All' ? all : all.filter(entry => entry.category === cat);
-    if (!q) {
+    if (!this.query().trim()) {
       return filtered.slice(0, 25);
     }
-
-    const prefixMatches: SearchEntry[] = [];
-    const nameMatches: SearchEntry[] = [];
-    const otherMatches: SearchEntry[] = [];
-
-    for (const entry of filtered) {
-      const nameLower = entry.name.toLowerCase();
-      const shortLower = entry.shortName?.toLowerCase();
-      if (nameLower.startsWith(q) || shortLower?.startsWith(q)) {
-        prefixMatches.push(entry);
-      } else if (nameLower.includes(q) || shortLower?.includes(q)) {
-        nameMatches.push(entry);
-      } else if (entry.searchText.includes(q)) {
-        otherMatches.push(entry);
-      }
-    }
-
-    return [...prefixMatches, ...nameMatches, ...otherMatches].slice(0, 40);
+    return searchEntries(filtered, this.query()).slice(0, 40);
   });
 
   private dataService = inject(DndDataService);
@@ -230,8 +217,9 @@ export class QuickSearchComponent {
           data.getSpells().pipe(
             map(spells =>
               spells.map(spell => {
-                const levelText = Number(spell.level) === 0 ? 'Cantrip' : `Level ${spell.level}`;
-                const subtitle = withSource(`${levelText} ${spell.school?.name || ''}`.trim(), spell.source);
+                const school = spell.school?.name || '';
+                const label = Number(spell.level) === 0 ? `${school} Cantrip` : `Level ${spell.level} ${school}`;
+                const subtitle = withSource(label.trim(), spell.source);
                 return searchEntry('Spell', `spell:${spell.id}`, spell.name, `/spells/${spell.id}`, subtitle, spell.classes.join(' '));
               })
             )
@@ -244,18 +232,18 @@ export class QuickSearchComponent {
           data.getClasses().pipe(
             map(classes =>
               classes.flatMap(dndClass => [
-                searchEntry('Class', `class:${dndClass.id}`, dndClass.name, `/classes/${dndClass.id}`, withSource('Class', dndClass.source)),
-                ...(dndClass.subclass || []).map(subclass => ({
-                  ...searchEntry(
+                searchEntry('Class', `class:${dndClass.id}`, dndClass.name, `/classes/${dndClass.id}`, dndClass.source || ''),
+                ...(dndClass.subclass || []).map(subclass =>
+                  searchEntry(
                     'Subclass',
                     `subclass:${dndClass.id}:${subclass.shortName}`,
                     subclass.name || subclass.shortName,
                     `/classes/${dndClass.id}?subclass=${encodeURIComponent(subclass.shortName)}`,
-                    subclass.source ? `${dndClass.name} · ${subclass.source}` : dndClass.name,
-                    `${subclass.shortName} ${dndClass.subclassTitle || ''}`
-                  ),
-                  shortName: subclass.shortName
-                }))
+                    withSource(dndClass.name, subclass.source),
+                    dndClass.subclassTitle || '',
+                    subclass.shortName
+                  )
+                )
               ])
             )
           )
@@ -272,8 +260,7 @@ export class QuickSearchComponent {
                   `monster:${monster.id}`,
                   monster.name,
                   `/bestiary/${monster.id}`,
-                  withSource(`CR ${monster.cr}`, monster.source),
-                  `cr ${monster.cr}`
+                  withSource(`CR ${monster.cr}`, monster.source)
                 )
               )
             )
@@ -286,7 +273,7 @@ export class QuickSearchComponent {
           data.getItems().pipe(
             map(items =>
               items.map(item =>
-                searchEntry('Item', `item:${item.id}`, item.plainName, `/items/${item.id}`, withSource(item.rarity || 'item', item.source))
+                searchEntry('Item', `item:${item.id}`, item.plainName, `/items/${item.id}`, withSource(itemLabel(item), item.source))
               )
             )
           )
@@ -298,7 +285,7 @@ export class QuickSearchComponent {
           data.getFeats().pipe(
             map(feats =>
               feats.map(feat =>
-                searchEntry('Feat', `feat:${feat.id}`, feat.name, `/feats/${feat.id}`, withSource(feat.category || 'Feat', feat.source))
+                searchEntry('Feat', `feat:${feat.id}`, feat.name, `/feats/${feat.id}`, withSource(featCategory[feat.category] ?? '', feat.source))
               )
             )
           )
@@ -322,7 +309,7 @@ export class QuickSearchComponent {
           data.getAncestries().pipe(
             map(ancestries =>
               ancestries.map(ancestry =>
-                searchEntry('Ancestry', `ancestry:${ancestry.id}`, ancestry.name, `/ancestries/${ancestry.id}`, withSource('Ancestry', ancestry.source))
+                searchEntry('Ancestry', `ancestry:${ancestry.id}`, ancestry.name, `/ancestries/${ancestry.id}`, ancestry.source || '')
               )
             )
           )
@@ -339,11 +326,16 @@ export class QuickSearchComponent {
                   `bg:${background.id}`,
                   background.name,
                   `/backgrounds/${background.id}`,
-                  withSource(background.skill || 'Background', background.source)
+                  withSource(background.skill || '', background.source)
                 )
               )
             )
           )
+      },
+      {
+        key: 'class-features',
+        label: 'Class Features',
+        load: () => data.getClasses().pipe(map(classes => classes.flatMap(classFeatureEntries)))
       },
       {
         key: 'features',
@@ -352,7 +344,7 @@ export class QuickSearchComponent {
           data.getOtherFeatures().pipe(
             map(features =>
               features.map(feature =>
-                searchEntry('Feature', `feature:${feature.id}`, feature.name, `/other-features/${feature.id}`, withSource('Feature', feature.source))
+                searchEntry('Feature', `feature:${feature.id}`, feature.name, `/other-features/${feature.id}`, withSource(feature.typeLabel, feature.source))
               )
             )
           )
@@ -369,7 +361,7 @@ export class QuickSearchComponent {
                   `condition:${condition.id}`,
                   condition.name,
                   `/conditions/${condition.id}`,
-                  withSource(condition.typeLabel, condition.source)
+                  withSource(condition.type === 'condition' ? '' : condition.typeLabel, condition.source)
                 )
               )
             )
@@ -387,7 +379,7 @@ export class QuickSearchComponent {
                   `rule:${rule.id}`,
                   rule.name,
                   `/rules/${rule.id}`,
-                  withSource(`${rule.ruleTypeLabel} Rule`, rule.source)
+                  withSource(rule.ruleTypeLabel, rule.source)
                 )
               )
             )
@@ -403,7 +395,8 @@ function searchEntry(
   name: string,
   route: string,
   subtitle: string,
-  extraSearchText = ''
+  extraSearchText = '',
+  shortName = ''
 ): SearchEntry {
   return {
     id,
@@ -411,11 +404,44 @@ function searchEntry(
     category,
     route,
     subtitle,
-    searchText: `${name} ${subtitle} ${extraSearchText}`.toLowerCase()
+    keys: buildSearchKeys(name, `${subtitle} ${category} ${extraSearchText}`, shortName)
   };
 }
 
-// "Label · Source", or just the label when there is no source
+// opens class at the feature, with subclass picked if needed
+function classFeatureEntries(dndClass: DndClass): SearchEntry[] {
+  return [
+    // filter out subclass headers that just point ot subclasses
+    ...dndClass.classFeature.filter(feature => !feature.grantsSubclassFeature),
+    // filter out subclass into which are covered by the subclass itself
+    ...dndClass.subclassFeature.filter(feature => feature.header)
+  ].map(feature => classFeatureEntry(dndClass, feature));
+}
+
+function classFeatureEntry(dndClass: DndClass, feature: ClassFeature): SearchEntry {
+  const subclass = feature.subclassShortName;
+  const query = subclass ? `?subclass=${encodeURIComponent(subclass)}` : '';
+  const owner = [subclass, dndClass.name, feature.level].filter(Boolean).join(' '); // 'Rogue 2', 'Champion Fighter 3'
+  return {
+    ...searchEntry(
+      'Feature',
+      `class-feature:${dndClass.id}:${feature.id}`,
+      feature.name,
+      `/classes/${dndClass.id}${query}#${feature.id}`,
+      withSource(owner, feature.source),
+      `level ${feature.level} ${subclass} ${feature.level}` // so 'champion 3' is found as a phrase
+    ),
+    unpinnable: true
+  };
+}
+
+// 'Rare Wondrous Item', or just the type for mundane items
+function itemLabel(item: Item): string {
+  const rarity = item.raritySlug === 'other' ? '' : item.rarityLabel;
+  return [rarity, titleCase(item.typeLabel)].filter(Boolean).join(' ');
+}
+
+// 'Label · Source', or whichever of the two there is
 function withSource(label: string, source: string | undefined): string {
-  return source ? `${label} · ${source}` : label;
+  return [label, source].filter(Boolean).join(' · ');
 }

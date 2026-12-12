@@ -1,5 +1,6 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
-import { Injector, runInInjectionContext } from '@angular/core';
+import { ViewportScroller } from '@angular/common';
+import { Injector, runInInjectionContext, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { Title } from '@angular/platform-browser';
 import { ActivatedRoute, NavigationEnd, Router, convertToParamMap } from '@angular/router';
@@ -18,10 +19,11 @@ describe('createListDetail', () => {
   let navigate: ReturnType<typeof vi.fn>;
   let events$: Subject<unknown>;
   let navigationExtras: { replaceUrl?: boolean; info?: unknown };
+  let snapshot: { fragment: string | null };
 
-  const create = (data: Observable<Entry[]>) =>
+  const create = (data: Observable<Entry[]>, detailReady?: () => boolean) =>
     runInInjectionContext(TestBed.inject(Injector), () =>
-      createListDetail<Entry>({ data, param: 'spellName', listTitle: 'Spells', basePath: '/spells' })
+      createListDetail<Entry>({ data, param: 'spellName', listTitle: 'Spells', basePath: '/spells', detailReady })
     );
 
   beforeEach(() => {
@@ -29,9 +31,10 @@ describe('createListDetail', () => {
     navigate = vi.fn().mockResolvedValue(true);
     events$ = new Subject();
     navigationExtras = {};
+    snapshot = { fragment: null };
     TestBed.configureTestingModule({
       providers: [
-        { provide: ActivatedRoute, useValue: { paramMap: paramMap$.asObservable() } },
+        { provide: ActivatedRoute, useValue: { paramMap: paramMap$.asObservable(), snapshot } },
         { provide: Router, useValue: { navigate, events: events$, currentNavigation: () => ({ extras: navigationExtras }) } }
       ]
     });
@@ -106,6 +109,38 @@ describe('createListDetail', () => {
       expect(scrollIntoView).not.toHaveBeenCalled();
 
       finishNavigation({});
+      expect(scrollIntoView).toHaveBeenCalledTimes(1);
+    });
+
+    it('waits for a detail pane that loads its own data', () => {
+      const ready = signal(false);
+      paramMap$.next(convertToParamMap({ spellName: 'fireball' }));
+      create(of(entries), ready);
+      TestBed.tick();
+      expect(scrollIntoView).not.toHaveBeenCalled();
+
+      ready.set(true);
+      TestBed.tick();
+      expect(scrollIntoView).toHaveBeenCalledTimes(1);
+    });
+
+    it('goes to the part of the entry named in the link, but not on a row tap', () => {
+      const scrollToAnchor = vi.spyOn(TestBed.inject(ViewportScroller), 'scrollToAnchor').mockImplementation(() => undefined);
+      anchor.id = 'sneak-attack';
+      snapshot.fragment = 'sneak-attack';
+      paramMap$.next(convertToParamMap({ spellName: 'fireball' }));
+      const spells = create(of(entries));
+      TestBed.tick();
+      expect(scrollToAnchor).toHaveBeenCalledWith('sneak-attack', { behavior: 'instant' });
+      expect(scrollIntoView).not.toHaveBeenCalled();
+
+      // a jump within the open entry is the router's to scroll
+      finishNavigation({});
+      expect(scrollToAnchor).toHaveBeenCalledTimes(1);
+
+      spells.select(entries[1]);
+      TestBed.tick();
+      expect(scrollToAnchor).toHaveBeenCalledTimes(1);
       expect(scrollIntoView).toHaveBeenCalledTimes(1);
     });
   });

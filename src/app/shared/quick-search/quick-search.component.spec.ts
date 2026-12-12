@@ -23,6 +23,14 @@ describe('QuickSearchComponent', () => {
       subclass: [
         { name: 'Path of the Berserker', shortName: 'Berserker', source: "PHB'24" },
         { name: 'Path of Wild Magic', shortName: 'Wild Magic', source: 'TCE' }
+      ],
+      classFeature: [
+        { id: 'rage', name: 'Rage', level: 1, source: "PHB'24", subclassShortName: '' },
+        { id: 'barbarian-subclass', name: 'Barbarian Subclass', level: 3, source: "PHB'24", subclassShortName: '', grantsSubclassFeature: true }
+      ],
+      subclassFeature: [
+        { id: 'wild-magic-path-of-wild-magic', name: 'Path of Wild Magic', level: 3, source: 'TCE', subclassShortName: 'Wild Magic', header: 0 },
+        { id: 'wild-magic-wild-surge', name: 'Wild Surge', level: 3, source: 'TCE', subclassShortName: 'Wild Magic', header: 1 }
       ]
     },
     {
@@ -32,7 +40,9 @@ describe('QuickSearchComponent', () => {
       subclassTitle: 'Artificer Subclass',
       subclass: [
         { name: 'Battle Smith', shortName: 'Battle Smith', source: 'EFA' }
-      ]
+      ],
+      classFeature: [],
+      subclassFeature: []
     }
   ] as unknown as DndClass[];
 
@@ -98,6 +108,24 @@ describe('QuickSearchComponent', () => {
     expect(navigateByUrl).toHaveBeenCalledWith('/classes/barbarian?subclass=Wild%20Magic');
     expect(component.isOpen()).toBe(false);
     expect(component.query()).toBe('');
+  });
+
+  it('lists class and subclass features, without placeholders or subclass intros', () => {
+    component.setCategory('Feature');
+    expect(component.results().map(r => [r.name, r.subtitle, r.route])).toEqual([
+      ['Rage', "Barbarian 1 · PHB'24", '/classes/barbarian#rage'],
+      ['Wild Surge', 'Wild Magic Barbarian 3 · TCE', '/classes/barbarian?subclass=Wild%20Magic#wild-magic-wild-surge']
+    ]);
+  });
+
+  it('finds class features by class and level', () => {
+    component.onQueryChange('barbarian 1');
+    expect(component.results().map(r => r.name)).toEqual(['Rage']);
+  });
+
+  it('only offers pins for results with a page of their own', () => {
+    expect(component.results().find(r => r.name === 'Rage')?.unpinnable).toBe(true);
+    expect(component.results().find(r => r.name === 'Barbarian')?.unpinnable).toBeFalsy();
   });
 
   it('selects the active result when pressing Enter in the search input', () => {

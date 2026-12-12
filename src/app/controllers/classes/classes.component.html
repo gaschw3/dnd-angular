@@ -17,6 +17,7 @@
   }
 
   <div class="col-lg-9 col-xl-10" [class.class-loading]="classLoading()" [attr.aria-busy]="classLoading() || null">
+    <div class="display-detail-anchor d-lg-none"></div>
     @if (selectedClass(); as cls) {
       <div class="card mb-3">
         <div class="card-body">

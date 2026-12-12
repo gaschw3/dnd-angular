@@ -14,7 +14,7 @@ import { sourceColorClass } from 'src/app/shared/helpers/format.utils';
 import { whenIdle } from 'src/app/shared/helpers/idle';
 import { showServerError } from 'src/app/shared/helpers/navigation';
 import { classSvgMask } from 'src/app/shared/helpers/svg-icons';
-import { createListDetail } from 'src/app/shared/list-page/list-detail';
+import { ListDetail, createListDetail } from 'src/app/shared/list-page/list-detail';
 import { createQueryFilters, flagParam, listParam } from 'src/app/shared/list-page/query-filters';
 import { ClassSummary, DndDataService } from 'src/app/shared/services/dnd-data.service';
 import { ReferenceTableColumn, ReferenceTableComponent } from 'src/app/shared/reference-table/reference-table.component';
@@ -33,11 +33,12 @@ export class ClassesComponent {
   private readonly router = inject(Router);
 
   // the list only needs the index; the full class file loads once one is picked
-  readonly classes = createListDetail({
+  readonly classes: ListDetail<ClassSummary> = createListDetail({
     data: this.data.getClassIndex(),
     param: 'className',
     listTitle: 'Classes',
-    basePath: '/classes'
+    basePath: '/classes',
+    detailReady: () => this.settled()
   });
 
   // the previous class stays up while the next one loads, so the page doesn't flash
