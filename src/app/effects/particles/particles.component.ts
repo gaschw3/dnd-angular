@@ -3,7 +3,6 @@ import {
   DestroyRef,
   computed,
   ElementRef,
-  HostListener,
   effect,
   inject,
   input,
@@ -90,7 +89,7 @@ export class ParticlesComponent {
   private ctx: CanvasRenderingContext2D | null = null;
   private frontCtx: CanvasRenderingContext2D | null = null;
   private cursorCtx: CanvasRenderingContext2D | null = null;
-  private effects = new Map<string, ThemeEffect>();
+  private currentTheme = '';
   private current: ThemeEffect | null = null;
   private rafId: number | null = null;
   private themeTimer: ReturnType<typeof setTimeout> | null = null;
@@ -126,19 +125,47 @@ export class ParticlesComponent {
       });
     });
 
-    // attach pointer listeners directly rather than via @HostListener so mouse moves don't trigger Angular CD
-    const onPointerMove = (event: PointerEvent) => {
-      if (event.pointerType === 'mouse') {
-        this.current?.pointerMove?.(event.clientX, event.clientY);
-      }
-    };
-    const onPointerLeave = () => this.current?.pointerLeave?.();
-    window.addEventListener('pointermove', onPointerMove, { passive: true });
-    document.addEventListener('mouseleave', onPointerLeave);
+    // attach DOM listeners directly rather than via @HostListener so mouse moves, resizes, and tab switches don't trigger Angular CD
+    const ac = new AbortController();
+    const abortSignal = ac.signal;
+    window.addEventListener(
+      'pointermove',
+      (event: PointerEvent) => {
+        if (event.pointerType === 'mouse') {
+          this.current?.pointerMove?.(event.clientX, event.clientY);
+        }
+      },
+      { passive: true, signal: abortSignal }
+    );
+    document.addEventListener('mouseleave', () => this.current?.pointerLeave?.(), { signal: abortSignal });
+    window.addEventListener(
+      'resize',
+      () => {
+        if (this.resizeTimer !== null) {
+          clearTimeout(this.resizeTimer);
+        }
+        this.resizeTimer = setTimeout(() => {
+          this.resizeTimer = null;
+          this.resize();
+          this.startEffect(this.activeTheme());
+        }, RESIZE_DEBOUNCE_MS);
+      },
+      { passive: true, signal: abortSignal }
+    );
+    document.addEventListener(
+      'visibilitychange',
+      () => {
+        if (document.hidden) {
+          this.stopLoop();
+        } else if (this.current) {
+          this.startLoop();
+        }
+      },
+      { signal: abortSignal }
+    );
 
     this.destroyRef.onDestroy(() => {
-      window.removeEventListener('pointermove', onPointerMove);
-      document.removeEventListener('mouseleave', onPointerLeave);
+      ac.abort();
       document.documentElement.classList.remove('law-cursor');
       this.stopLoop();
       if (this.themeTimer !== null) {
@@ -147,33 +174,10 @@ export class ParticlesComponent {
       if (this.resizeTimer !== null) {
         clearTimeout(this.resizeTimer);
       }
-      for (const fx of this.effects.values()) {
-        fx.dispose?.();
-      }
-      this.effects.clear();
+      this.current?.dispose?.();
       this.current = null;
+      this.currentTheme = '';
     });
-  }
-
-  @HostListener('window:resize')
-  onResize(): void {
-    if (this.resizeTimer !== null) {
-      clearTimeout(this.resizeTimer);
-    }
-    this.resizeTimer = setTimeout(() => {
-      this.resizeTimer = null;
-      this.resize();
-      this.startEffect(this.activeTheme());
-    }, RESIZE_DEBOUNCE_MS);
-  }
-
-  @HostListener('document:visibilitychange')
-  onVisibilityChange(): void {
-    if (document.hidden) {
-      this.stopLoop();
-    } else if (this.current) {
-      this.startLoop();
-    }
   }
 
   // fade the current effect out, then swap in the new theme's effect (which fades back in via css)
@@ -196,20 +200,13 @@ export class ParticlesComponent {
     }, THEME_FADE_MS);
   }
 
-  // (re)starts the theme's effect for the current viewport, creating it the first time it's shown
+  // (re)starts the theme's effect for the current viewport, disposing the previous theme when switching
   private startEffect(theme: string): void {
-    let fx = this.effects.get(theme);
-    if (!fx) {
-      const create = this.effectFactories[theme];
-      fx = create?.();
-      if (fx) {
-        this.effects.set(theme, fx);
-      }
+    if (theme !== this.currentTheme) {
+      this.current?.dispose?.();
+      this.current = this.effectFactories[theme]?.() ?? null;
+      this.currentTheme = theme;
     }
-    if (this.current && this.current !== fx) {
-      this.current.dispose?.();
-    }
-    this.current = fx ?? null;
     if (!this.current) {
       this.stopLoop();
       this.ctx?.clearRect(0, 0, this.width, this.height);

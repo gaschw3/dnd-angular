@@ -1,4 +1,4 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, DestroyRef, computed, inject, signal } from '@angular/core';
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { EMPTY, catchError } from 'rxjs';
@@ -48,6 +48,8 @@ export class LoreComponent {
   private readonly data = inject(DndDataService);
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
+  private readonly destroyRef = inject(DestroyRef);
+  private querySyncTimer: ReturnType<typeof setTimeout> | undefined;
 
   readonly allEntries = toSignal(this.data.getLoreIndex(), { initialValue: [] as LoreSummary[] });
   readonly selectedCategory = signal<LoreCategory | 'all'>('all');
@@ -56,13 +58,17 @@ export class LoreComponent {
 
   constructor() {
     loadStylesheet('lore.css').pipe(catchError(() => EMPTY), takeUntilDestroyed()).subscribe();
-    this.route.queryParamMap.subscribe(params => {
+    this.destroyRef.onDestroy(() => clearTimeout(this.querySyncTimer));
+    this.route.queryParamMap.pipe(takeUntilDestroyed()).subscribe(params => {
       const cat = params.get('category');
       this.selectedCategory.set(
         cat && CATEGORY_ORDER.includes(cat as LoreCategory) ? (cat as LoreCategory) : 'all'
       );
       this.selectedTag.set(params.get('tag') || null);
-      this.query.set(params.get('q') || '');
+      const nextQ = params.get('q') || '';
+      if (nextQ !== this.query().trim()) {
+        this.query.set(nextQ);
+      }
     });
   }
 
@@ -95,36 +101,46 @@ export class LoreComponent {
       .map(([tag]) => tag);
   });
 
+  private readonly entryHaystacks = computed(
+    () =>
+      new Map(
+        this.allEntries().map(entry => [
+          entry.id,
+          [
+            entry.title,
+            entry.subtitle,
+            entry.excerpt,
+            entry.author,
+            entry.campaign,
+            entry.inWorldDate,
+            ...entry.tags,
+            ...(entry.aliases ?? []),
+            ...Object.values(entry.facts ?? {})
+          ]
+            .filter(Boolean)
+            .join(' ')
+            .toLowerCase()
+        ])
+      )
+  );
+
   readonly filteredEntries = computed(() => {
     const cat = this.selectedCategory();
-    const tag = this.selectedTag();
+    const tag = this.selectedTag()?.toLowerCase() ?? null;
     const q = this.query().trim().toLowerCase();
+    const haystacks = q ? this.entryHaystacks() : null;
 
     return this.allEntries().filter(entry => {
       if (cat !== 'all' && entry.category !== cat) {
         return false;
       }
-      if (tag && !entry.tags.some(t => t.toLowerCase() === tag.toLowerCase())) {
+      if (tag && !entry.tags.some(t => t.toLowerCase() === tag)) {
         return false;
       }
-      if (!q) {
+      if (!haystacks) {
         return true;
       }
-      const haystack = [
-        entry.title,
-        entry.subtitle,
-        entry.excerpt,
-        entry.author,
-        entry.campaign,
-        entry.inWorldDate,
-        ...entry.tags,
-        ...(entry.aliases ?? []),
-        ...Object.values(entry.facts ?? {})
-      ]
-        .filter(Boolean)
-        .join(' ')
-        .toLowerCase();
-      return haystack.includes(q);
+      return haystacks.get(entry.id)?.includes(q) ?? false;
     });
   });
 
@@ -159,7 +175,8 @@ export class LoreComponent {
 
   onQueryInput(value: string): void {
     this.query.set(value);
-    this.syncQuery();
+    clearTimeout(this.querySyncTimer);
+    this.querySyncTimer = setTimeout(() => this.syncQuery(), 200);
   }
 
   clearFilters(): void {
@@ -183,6 +200,7 @@ export class LoreComponent {
   }
 
   private syncQuery(): void {
+    clearTimeout(this.querySyncTimer);
     const queryParams: Record<string, string | null> = {
       category: this.selectedCategory() === 'all' ? null : this.selectedCategory(),
       tag: this.selectedTag(),

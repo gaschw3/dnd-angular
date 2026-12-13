@@ -166,10 +166,13 @@ function setupPeriodicEffect(
     const delay = initial ? randomDelay([2_000, delayRange[0]]) : randomDelay(delayRange);
     later(delay, () => {
       scheduled = false;
-      if (isPinVisible(entry, map)) {
-        trigger();
-        scheduleNext();
+      if (!isPinVisible(entry, map)) {
+        return;
       }
+      if (!document.hidden) {
+        trigger();
+      }
+      scheduleNext();
     });
   };
   return () => {
