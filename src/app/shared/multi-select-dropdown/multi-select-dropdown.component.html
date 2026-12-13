@@ -1,0 +1,65 @@
+<div class="multi-select-anchor">
+  <button
+    #trigger
+    type="button"
+    class="display-chip-btn multi-select-trigger"
+    [class.open]="isOpen()"
+    [class.has-selection]="selected().length > 0"
+    [attr.aria-expanded]="isOpen()"
+    [attr.aria-controls]="panelId"
+    (click)="toggleOpen()"
+  >
+    {{ selected().length ? addLabel() : emptyLabel() }}
+    <fa-icon class="multi-select-icon multi-select-chevron" [icon]="faChevronDown" />
+  </button>
+
+  @if (isOpen()) {
+    <div
+      class="multi-select-panel"
+      role="group"
+      [id]="panelId"
+      [class.align-end]="alignEnd()"
+      [attr.aria-label]="ariaLabel() || null"
+    >
+      <div [class.multi-select-groups]="grouping()">
+        @for (group of groups(); track group.name) {
+          @if (group.name) {
+            <span class="display-filter-label">{{ group.name }}</span>
+          }
+          <div class="display-chip-row">
+            @for (choice of group.choices; track choice.option) {
+              <button
+                type="button"
+                class="display-chip-btn"
+                [class.active]="selected().includes(choice.option)"
+                [attr.aria-pressed]="selected().includes(choice.option)"
+                (click)="toggled.emit(choice.option)"
+              >
+                {{ choice.label }}
+              </button>
+            }
+          </div>
+        }
+      </div>
+      <div class="multi-select-footer">
+        @if (selected().length) {
+          <button type="button" class="btn btn-sm btn-link display-clear-btn" (click)="clear()">Clear</button>
+        }
+        <button #doneButton type="button" class="btn btn-sm btn-link display-clear-btn ms-auto" (click)="close()">Done</button>
+      </div>
+    </div>
+  }
+</div>
+
+@for (option of selected(); track option) {
+  <button
+    type="button"
+    class="display-chip-btn active multi-select-chosen"
+    [attr.aria-label]="'Remove ' + option"
+    [title]="'Remove ' + option"
+    (click)="remove(option)"
+  >
+    {{ option }}
+    <fa-icon class="multi-select-icon" [icon]="faXmark" />
+  </button>
+}

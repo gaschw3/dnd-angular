@@ -1,13 +1,13 @@
-import { Component, computed, inject } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { IconComponent } from 'src/app/shared/icon/icon.component';
-import { faFeatherPointed } from '@fortawesome/free-solid-svg-icons';
+import { faChevronDown, faFeatherPointed } from '@fortawesome/free-solid-svg-icons';
 
+import { CASTING_OPTIONS, COMPONENT_OPTIONS, DAMAGE_TYPES, SCHOOL_OPTIONS, VERSUS_OPTIONS, createSpellFilters, subclassGroup, subclassParent } from './spell-filters';
 import { SpellComponent } from './spell/spell.component';
-import { Spell, spellSchool } from 'src/app/models/spell';
+import { Spell } from 'src/app/models/spell';
 import { ChangeBadgeComponent } from 'src/app/shared/change-badge/change-badge.component';
-import { capitalize, matchesPhrase, sourceColorClass, titleCase } from 'src/app/shared/helpers/format.utils';
+import { sourceColorClass, titleCase } from 'src/app/shared/helpers/format.utils';
 import { createListDetail } from 'src/app/shared/list-page/list-detail';
-import { createQueryFilters, flagParam, listParam, textParam } from 'src/app/shared/list-page/query-filters';
 import { MultiSelectDropdownComponent } from 'src/app/shared/multi-select-dropdown/multi-select-dropdown.component';
 import { FilterPanelComponent } from 'src/app/shared/filter-panel/filter-panel.component';
 import { SearchBarComponent } from 'src/app/shared/search-bar/search-bar.component';
@@ -20,23 +20,7 @@ import {
 
 const SPELL_LEVELS = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
 
-const SPELL_SCHOOLS = Object.values(spellSchool).map(school => ({
-  name: school.name,
-  key: school.name.toLowerCase(),
-  abbrev: school.abbrev
-}));
-
-const VALID_SCHOOL_KEYS = new Set(SPELL_SCHOOLS.map(school => school.key));
-
-const parseLevel = (part: string) => {
-  const level = Number(part);
-  return Number.isInteger(level) && level >= 0 && level <= 9 ? level : null;
-};
-
-const parseSchool = (part: string) => {
-  const key = part.toLowerCase();
-  return VALID_SCHOOL_KEYS.has(key) ? key : null;
-};
+const distinctSorted = (names: string[]) => [...new Set(names)].sort((left, right) => left.localeCompare(right));
 
 @Component({
   imports: [
@@ -54,10 +38,16 @@ const parseSchool = (part: string) => {
   styleUrls: ['./spells.component.scss']
 })
 export class SpellsComponent {
+  readonly faChevronDown = faChevronDown;
   readonly faFeatherPointed = faFeatherPointed;
 
   readonly spellLevels = SPELL_LEVELS;
-  readonly schoolOptions = SPELL_SCHOOLS;
+  readonly schoolOptions = SCHOOL_OPTIONS;
+  readonly castingOptions = CASTING_OPTIONS;
+  readonly damageTypes = DAMAGE_TYPES;
+  readonly versusOptions = VERSUS_OPTIONS;
+  readonly componentOptions = COMPONENT_OPTIONS;
+  readonly subclassGroup = subclassGroup;
 
   readonly spells = createListDetail({
     data: inject(DndDataService).getSpells(),
@@ -66,68 +56,36 @@ export class SpellsComponent {
     basePath: '/spells'
   });
 
-  readonly filters = createQueryFilters({
-    classes: listParam(capitalize),
-    levels: listParam(parseLevel, { sort: (left, right) => left - right }),
-    schools: listParam(parseSchool),
-    conc: flagParam(),
-    ritual: flagParam(),
-    modified: flagParam(),
-    caius: flagParam(),
-    name: textParam(),
-    text: textParam()
+  private readonly filterSet = createSpellFilters();
+  readonly filters = this.filterSet.filters;
+  readonly moreCount = this.filterSet.moreCount;
+  // starts open when the URL already has one of its filters
+  readonly moreOpen = signal(this.moreCount() > 0);
+
+  readonly availableClasses = computed(() => distinctSorted(this.spells.all().flatMap(spell => spell.classes)));
+  readonly availableSources = computed(() => distinctSorted(this.spells.all().map(spell => spell.source)));
+  readonly availableConditions = computed(() => distinctSorted(this.spells.all().flatMap(spell => spell.conditions)));
+
+  // narrowed to the chosen classes
+  readonly availableSubclasses = computed(() => {
+    const classes = this.filters.values.classes();
+    const subclasses = distinctSorted(this.spells.all().flatMap(spell => spell.subclasses));
+    return classes.length ? subclasses.filter(subclass => classes.includes(subclassParent(subclass))) : subclasses;
   });
 
-  readonly availableClasses = computed(() => {
-    const namesByKey = new Map<string, string>();
-    for (const spell of this.spells.all()) {
-      for (const rawClass of spell.classes) {
-        const className = rawClass.trim();
-        if (className && !namesByKey.has(className.toLowerCase())) {
-          namesByKey.set(className.toLowerCase(), capitalize(className));
-        }
-      }
-    }
-    return [...namesByKey.values()].sort((left, right) => left.localeCompare(right));
-  });
-
-  readonly filteredSpells = computed(() => {
-    const values = this.filters.values;
-    const levels = values.levels();
-    const schools = values.schools();
-    const classes = values.classes().map(className => className.toLowerCase());
-    const onlyConcentration = values.conc();
-    const onlyRitual = values.ritual();
-    const onlyModified = values.modified();
-    const onlyCaius = values.caius();
-    const nameTerm = values.name().trim().toLowerCase();
-    const fullText = values.text();
-
-    return this.spells.all().filter(
-      spell =>
-        (levels.length === 0 || levels.includes(Number(spell.level))) &&
-        (schools.length === 0 || schools.includes((spell.school?.name || '').toLowerCase())) &&
-        (classes.length === 0 || spell.classes.some(className => classes.includes(className.trim().toLowerCase()))) &&
-        (!onlyConcentration || spell.concentration) &&
-        (!onlyRitual || spell.ritual) &&
-        (!onlyModified || spell.change) &&
-        (!onlyCaius || spell.hasCaiusNotes) &&
-        (!nameTerm || spell.name.toLowerCase().includes(nameTerm)) &&
-        matchesPhrase(spell.searchText, fullText)
-    );
-  });
+  readonly filteredSpells = computed(() => this.filterSet.apply(this.spells.all()));
 
   readonly columns: ReferenceTableColumn<Spell>[] = [
     {
       key: 'name',
       label: 'Name',
-      width: '46%',
+      width: '52%',
       value: spell => spell.name
     },
     {
       key: 'level',
       label: 'Lvl',
-      width: '9%',
+      width: '10%',
       align: 'center',
       value: spell => spell.level,
       sortValue: spell => Number(spell.level) || 0
@@ -135,14 +93,15 @@ export class SpellsComponent {
     {
       key: 'time',
       label: 'Time',
-      width: '16%',
+      width: '17%',
       align: 'center',
-      value: spell => titleCase(spell.tableTime || '')
+      value: spell => titleCase(spell.tableTime || ''),
+      sortValue: spell => spell.timeSortValue
     },
     {
       key: 'school',
       label: 'School',
-      width: '17%',
+      width: '10%',
       align: 'center',
       value: spell => spell.school?.abbrev || spell.school?.name || '',
       sortValue: spell => spell.school?.name || ''
@@ -150,7 +109,7 @@ export class SpellsComponent {
     {
       key: 'source',
       label: 'Src',
-      width: '12%',
+      width: '10%',
       align: 'right',
       value: spell => spell.source || '',
       cellClass: spell => sourceColorClass(spell.source)

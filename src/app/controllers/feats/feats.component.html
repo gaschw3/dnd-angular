@@ -1,6 +1,6 @@
 <h1>{{ pageHeading }}</h1>
 
-<app-filter-panel [active]="filters.active()">
+<app-filter-panel [active]="filters.active()" (cleared)="filters.reset()">
   <div class="display-filter-row">
     @if (!isEpicBoons) {
       <div class="display-filter-group">

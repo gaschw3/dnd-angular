@@ -23,6 +23,14 @@
   font-weight: 600;
 }
 
+// sits over the toggle, just left of its chevron
+.btn.filter-panel-reset {
+  position: absolute;
+  inset-block: 0;
+  right: 2.25rem;
+  padding-inline: 0.75rem;
+}
+
 .filter-panel-chevron {
   transition: transform 0.2s ease;
 

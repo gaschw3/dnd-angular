@@ -27,7 +27,34 @@
 
 .spell-classes-footer {
   border-top: 1px solid var(--theme-input-border, rgba(255, 255, 255, 0.15));
-  opacity: 0.60;
+}
+
+.spell-list-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem;
+
+  strong {
+    opacity: 0.6;
+  }
+}
+
+.spell-list-link {
+  padding: 0.05rem 0.55rem;
+  border-radius: 999px;
+  border: 1px solid var(--theme-input-border, rgba(255, 255, 255, 0.2));
+  color: var(--theme-text-color);
+  text-decoration: none;
+  opacity: 0.7;
+  transition: opacity 0.15s ease, border-color 0.15s ease;
+
+  &:hover,
+  &:focus-visible {
+    opacity: 1;
+    border-color: var(--theme-primary);
+    color: var(--theme-text-link-color, var(--theme-text-color));
+  }
 }
 
 // Caius' faint mark on spells that can be cast

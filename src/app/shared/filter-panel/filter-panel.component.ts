@@ -1,4 +1,4 @@
-import { Component, input, signal } from '@angular/core';
+import { Component, input, output, signal } from '@angular/core';
 import { faChevronDown, faSliders } from '@fortawesome/free-solid-svg-icons';
 
 import { IconComponent } from 'src/app/shared/icon/icon.component';
@@ -15,6 +15,8 @@ let nextId = 0;
 export class FilterPanelComponent {
   readonly active = input(false); // flags the folded toggle when any filter is set
   readonly bodyClass = input('display-filter-stack');
+
+  readonly cleared = output(); // reset pressed while folded
 
   readonly open = signal(false);
   readonly bodyId = `filter-panel-${nextId++}`;

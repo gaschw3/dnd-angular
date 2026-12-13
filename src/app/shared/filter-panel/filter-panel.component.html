@@ -15,6 +15,12 @@
     </span>
     <fa-icon class="filter-panel-chevron" [class.collapsed]="!open()" [icon]="faChevronDown" />
   </button>
+  <!-- the open panel has its own reset -->
+  @if (active() && !open()) {
+    <button type="button" class="btn btn-sm btn-link display-clear-btn filter-panel-reset d-lg-none" (click)="cleared.emit()">
+      Reset
+    </button>
+  }
   <!-- d-none folds it below lg; d-lg-flex keeps it open from lg up -->
   <div [id]="bodyId" class="card-body py-2 px-3 d-lg-flex" [class]="bodyClass()" [class.d-none]="!open()">
     <ng-content />

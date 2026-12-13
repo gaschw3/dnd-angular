@@ -212,7 +212,7 @@
   }
 }
 
-// Shared quick-filter bar, multi-select dropdown, and sticky detail pane
+// Shared quick-filter bar and sticky detail pane
 .display-filter-stack {
   display: flex;
   flex-direction: column;
@@ -265,40 +265,6 @@
   &:hover {
     color: var(--theme-link-hover, var(--theme-primary));
     text-decoration: underline;
-  }
-}
-
-.display-filter-dropdown {
-  position: relative;
-}
-
-.display-filter-trigger {
-  min-width: 9.5rem;
-  max-width: 14rem;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  cursor: pointer;
-}
-
-.display-filter-menu {
-  min-width: 12rem;
-  max-height: 16rem;
-  overflow-y: auto;
-  z-index: 900;
-}
-
-.display-filter-option {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.25rem 0.45rem;
-  border-radius: 0.25rem;
-  cursor: pointer;
-  margin-bottom: 0;
-
-  &:hover {
-    background-color: var(--theme-table-hover, rgba(255, 255, 255, 0.08));
   }
 }
 

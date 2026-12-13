@@ -1,6 +1,6 @@
-<h1>D&D 5e Spells</h1>
+<h1 id="spell-list">D&D 5e Spells</h1>
 
-<app-filter-panel [active]="filters.active()">
+<app-filter-panel [active]="filters.active()" (cleared)="filters.reset()">
   <div class="display-filter-row">
     <div class="display-filter-group">
       <span class="display-filter-label">Class</span>
@@ -8,11 +8,28 @@
         [options]="availableClasses()"
         [selected]="filters.values.classes()"
         emptyLabel="All Classes"
-        pluralLabel="Classes"
+        addLabel="Add Class"
         ariaLabel="Filter by class"
         (toggled)="filters.toggle('classes', $event)"
+        (cleared)="filters.set('classes', [])"
       />
     </div>
+
+    @if (availableSubclasses().length) {
+      <div class="display-filter-group">
+        <span class="display-filter-label">Subclass</span>
+        <app-multi-select-dropdown
+          [options]="availableSubclasses()"
+          [selected]="filters.values.subclasses()"
+          emptyLabel="Any Subclass"
+          addLabel="Add Subclass"
+          [grouping]="subclassGroup"
+          ariaLabel="Filter by subclass spell list"
+          (toggled)="filters.toggle('subclasses', $event)"
+          (cleared)="filters.set('subclasses', [])"
+        />
+      </div>
+    }
 
     <div class="display-filter-group">
       <span class="display-filter-label">Level</span>
@@ -26,6 +43,45 @@
             (click)="filters.toggle('levels', lvl)"
           >
             {{ lvl }}
+          </button>
+        }
+      </div>
+    </div>
+  </div>
+
+  <div class="display-filter-row">
+    <div class="display-filter-group">
+      <span class="display-filter-label">School</span>
+      <div class="display-chip-row">
+        @for (school of schoolOptions; track school.key) {
+          <button
+            type="button"
+            class="display-chip-btn"
+            [attr.data-school]="school.key"
+            [class.active]="filters.values.schools().includes(school.key)"
+            [attr.aria-pressed]="filters.values.schools().includes(school.key)"
+            (click)="filters.toggle('schools', school.key)"
+          >
+            {{ school.name }}
+          </button>
+        }
+      </div>
+    </div>
+  </div>
+
+  <div class="display-filter-row">
+    <div class="display-filter-group">
+      <span class="display-filter-label">Casting Time</span>
+      <div class="display-chip-row">
+        @for (casting of castingOptions; track casting.key) {
+          <button
+            type="button"
+            class="display-chip-btn"
+            [class.active]="filters.values.time().includes(casting.key)"
+            [attr.aria-pressed]="filters.values.time().includes(casting.key)"
+            (click)="filters.toggle('time', casting.key)"
+          >
+            {{ casting.name }}
           </button>
         }
       </div>
@@ -61,6 +117,22 @@
           Modified
         </button>
       }
+    </div>
+
+    <div class="display-filter-group">
+      <button
+        type="button"
+        class="btn btn-sm btn-link display-clear-btn spell-more-toggle"
+        aria-controls="spell-more-filters"
+        [attr.aria-expanded]="moreOpen()"
+        (click)="moreOpen.set(!moreOpen())"
+      >
+        More Filters
+        @if (moreCount()) {
+          <span class="badge text-bg-success">{{ moreCount() }}</span>
+        }
+        <fa-icon class="spell-more-chevron" [class.collapsed]="!moreOpen()" [icon]="faChevronDown" />
+      </button>
       @if (filters.active()) {
         <button
           type="button"
@@ -86,20 +158,81 @@
     </button>
   </div>
 
-  <div class="display-filter-row">
+  <div id="spell-more-filters" class="display-filter-row spell-more-filters" [class.d-none]="!moreOpen()">
     <div class="display-filter-group">
-      <span class="display-filter-label">School</span>
+      <span class="display-filter-label">Damage</span>
+      <app-multi-select-dropdown
+        [options]="damageTypes"
+        [selected]="filters.values.damage()"
+        emptyLabel="Any Damage"
+        addLabel="Add Damage"
+        ariaLabel="Filter by damage type"
+        (toggled)="filters.toggle('damage', $event)"
+        (cleared)="filters.set('damage', [])"
+      />
+    </div>
+
+    <div class="display-filter-group">
+      <span class="display-filter-label">Condition</span>
+      <app-multi-select-dropdown
+        [options]="availableConditions()"
+        [selected]="filters.values.conditions()"
+        emptyLabel="Any Condition"
+        addLabel="Add Condition"
+        ariaLabel="Filter by inflicted condition"
+        (toggled)="filters.toggle('conditions', $event)"
+        (cleared)="filters.set('conditions', [])"
+      />
+    </div>
+
+    <div class="display-filter-group">
+      <span class="display-filter-label">Save / Attack</span>
       <div class="display-chip-row">
-        @for (school of schoolOptions; track school.key) {
+        @for (option of versusOptions; track option.key) {
           <button
             type="button"
             class="display-chip-btn"
-            [attr.data-school]="school.key"
-            [class.active]="filters.values.schools().includes(school.key)"
-            [attr.aria-pressed]="filters.values.schools().includes(school.key)"
-            (click)="filters.toggle('schools', school.key)"
+            [class.active]="filters.values.vs().includes(option.key)"
+            [attr.aria-pressed]="filters.values.vs().includes(option.key)"
+            [title]="option.title"
+            (click)="filters.toggle('vs', option.key)"
           >
-            {{ school.name }}
+            {{ option.name }}
+          </button>
+        }
+      </div>
+    </div>
+
+    <div class="display-filter-group">
+      <span class="display-filter-label">Components</span>
+      <div class="display-chip-row">
+        @for (option of componentOptions; track option.key) {
+          <button
+            type="button"
+            class="display-chip-btn"
+            [class.active]="filters.values.components().includes(option.key)"
+            [attr.aria-pressed]="filters.values.components().includes(option.key)"
+            [title]="option.title"
+            (click)="filters.toggle('components', option.key)"
+          >
+            {{ option.name }}
+          </button>
+        }
+      </div>
+    </div>
+
+    <div class="display-filter-group">
+      <span class="display-filter-label">Source</span>
+      <div class="display-chip-row">
+        @for (source of availableSources(); track source) {
+          <button
+            type="button"
+            class="display-chip-btn"
+            [class.active]="filters.values.sources().includes(source)"
+            [attr.aria-pressed]="filters.values.sources().includes(source)"
+            (click)="filters.toggle('sources', source)"
+          >
+            {{ source }}
           </button>
         }
       </div>

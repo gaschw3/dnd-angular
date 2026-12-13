@@ -16,6 +16,8 @@ import {
 import { NAME_KINDS, NameCultureFile, NameCultureIndexEntry, availableKinds, compileCulture, generateNames, mulberry32 } from 'src/app/models/name-generator';
 import { poolForToken, templateTokens } from 'src/app/models/name-generator/culture';
 import { usableTemplates } from 'src/app/models/name-generator/generate';
+import { DAMAGE_TYPES } from 'src/app/controllers/spells/spell-filters';
+import { capitalize, extractEntryText } from 'src/app/shared/helpers/format.utils';
 import { parseJsonc } from 'src/app/shared/helpers/jsonc';
 import { normalizeRule, ruleTypeLabel } from 'src/app/models/rule';
 import { spellSchool } from 'src/app/models/spell';
@@ -49,6 +51,42 @@ describe('JSON data asset integrity', () => {
       expect(validSchools.has(spell.school)).toBe(true);
       expect(spell.level).toBeDefined();
     }
+  });
+
+  // the filters and pills rely on these tags, so they have to keep up with edits to the text
+  it('keeps spell save, attack and damage tags in step with the spell text', () => {
+    // a stat block, 'other than', or the triggering damage decides the type
+    const typeNotInText = new Set(['Animate Objects', 'Expose Weakness', 'Absorb Elements']);
+    // not forced on a target: the DM's weather table
+    const environmentalSave = new Set(['Alter Weather']);
+
+    const problems: string[] = [];
+    for (const spell of readJson('2024/spells.json').spell) {
+      const text = extractEntryText([spell.entries.filter((entry: any) => entry.type !== 'inset'), spell.entriesHigherLevel]);
+      const check = (label: string, tagged: boolean, expected: boolean) => {
+        if (tagged !== expected) {
+          problems.push(`${spell.name}: ${label} is ${tagged ? 'tagged but not in the text' : 'in the text but not tagged'}`);
+        }
+      };
+
+      check('melee spell attack', !!spell.spellAttack?.includes('M'), /melee spell attack/i.test(text));
+      check('ranged spell attack', !!spell.spellAttack?.includes('R'), /ranged spell attack/i.test(text));
+      if (!environmentalSave.has(spell.name)) {
+        for (const ability of ['strength', 'dexterity', 'constitution', 'intelligence', 'wisdom', 'charisma']) {
+          const forced = new RegExp(`(makes?|on|with|or|fails) (a|an|another) (DC \\d+ |successful )?(\\w+ or )?${ability} (or \\w+ )?sav(e|ing throw)`, 'i');
+          check(`${ability} save`, !!spell.savingThrow?.includes(ability), forced.test(text));
+        }
+      }
+      for (const type of spell.damageInflict ?? []) {
+        check(`${type} damage`, true, typeNotInText.has(spell.name) || new RegExp(`\\b${type}\\b`, 'i').test(text));
+      }
+      for (const [, type] of text.matchAll(/\d+d\d+(?: [+-] \d+)? (\w+) damage/gi)) {
+        if (DAMAGE_TYPES.includes(capitalize(type.toLowerCase()))) {
+          check(`${type} damage`, !!spell.damageInflict?.includes(type.toLowerCase()), true);
+        }
+      }
+    }
+    expect(problems).toEqual([]);
   });
 
   it('validates 2026/classes/index.json and per-class entries', () => {

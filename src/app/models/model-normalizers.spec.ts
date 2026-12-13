@@ -5,7 +5,7 @@ import { RawItem, normalizeItem } from './item';
 import { hasKnownFeatureType, normalizeOtherFeature } from './other-feature';
 import { normalizeCondition } from './condition';
 import { normalizeRule } from './rule';
-import { normalizeSpell } from './spell';
+import { RawSpell, normalizeSpell } from './spell';
 import { RawClassFile, normalizeClass } from './dnd-class';
 import { normalizeFeat } from './feat';
 import { RawAncestry, normalizeAncestry } from './ancestry';
@@ -217,6 +217,71 @@ describe('Model normalizers', () => {
     expect(matchesPhrase(spell.searchText, 'fire damage')).toBe(true);
     expect(matchesPhrase(spell.searchText, 'fire   damage')).toBe(true);
     expect(matchesPhrase(spell.searchText, 'fire saving')).toBe(false);
+  });
+
+  describe('Spell casting details', () => {
+    const spell = (raw: Partial<RawSpell>) =>
+      normalizeSpell({
+        name: 'Test',
+        source: 'BREW',
+        level: 1,
+        school: 'V',
+        time: [{ number: 1, unit: 'action' }],
+        range: { type: 'point', distance: { type: 'self' } },
+        components: { v: true },
+        duration: [{ type: 'instant' }],
+        entries: [],
+        ...raw
+      });
+
+    it('describes areas that start from the caster', () => {
+      const range = (type: string, unit: string, amount?: number) => spell({ range: { type, distance: { type: unit, amount } } }).range;
+      expect(range('cone', 'feet', 15)).toBe('Self (15-foot cone)');
+      expect(range('radius', 'miles', 5)).toBe('Self (5-mile radius)');
+      expect(range('point', 'feet', 150)).toBe('150 feet');
+      expect(range('point', 'miles', 1)).toBe('1 mile');
+      expect(range('point', 'touch')).toBe('Touch');
+    });
+
+    it('keeps every casting time and its note', () => {
+      const plantGrowth = spell({
+        time: [
+          { number: 1, unit: 'action', note: 'Overgrowth' },
+          { number: 8, unit: 'hour', note: 'Enrichment' }
+        ]
+      });
+      expect(plantGrowth.time).toBe('1 action (Overgrowth) or 8 hours (Enrichment)');
+      expect(plantGrowth.tableTime).toBe('action*');
+      expect(plantGrowth.castingKinds).toEqual(['action', 'long']);
+    });
+
+    it('shortens minutes and hours for the table only', () => {
+      const ritual = spell({ time: [{ number: 10, unit: 'minute' }] });
+      expect(ritual.time).toBe('10 minutes');
+      expect(ritual.tableTime).toBe('10 min.');
+      expect(spell({ time: [{ number: 8, unit: 'hour' }] }).tableTime).toBe('8 hr.');
+    });
+
+    it('sorts casting times from quickest to longest', () => {
+      const sortValues = [
+        [1, 'action'],
+        [1, 'bonus'],
+        [1, 'reaction'],
+        [1, 'minute'],
+        [10, 'minute'],
+        [1, 'hour'],
+        [8, 'hour'],
+        [24, 'hour']
+      ].map(([number, unit]) => spell({ time: [{ number: number as number, unit: unit as string }] }).timeSortValue);
+      expect(sortValues).toEqual([...new Set(sortValues)].sort((left, right) => left - right));
+    });
+
+    it('flags costly and consumed materials', () => {
+      const material = (m: RawSpell['components'][string]) => spell({ components: { v: true, m } }).material;
+      expect(material({ text: 'a diamond worth 300+ GP', cost: 30000, consume: true })).toEqual({ costly: true, consumed: true });
+      expect(material({ text: 'a weapon worth 1+ CP', cost: 1 })).toEqual({ costly: false, consumed: false });
+      expect(material('a bit of fleece')).toEqual({ costly: false, consumed: false });
+    });
   });
 
   it('flags the class features that hand out subclass features', () => {

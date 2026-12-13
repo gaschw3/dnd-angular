@@ -636,9 +636,7 @@
         }
       ],
       "damageInflict": [
-        "bludgeoning",
-        "piercing",
-        "slashing"
+        "force"
       ],
       "miscTags": [
         "OBJ",
@@ -1723,6 +1721,9 @@
       ],
       "conditionInflict": [
         "incapacitated"
+      ],
+      "savingThrow": [
+        "charisma"
       ],
       "miscTags": [
         "AAD"
@@ -3245,7 +3246,7 @@
         "necrotic"
       ],
       "spellAttack": [
-        "R"
+        "M"
       ],
       "miscTags": [
         "SCL"
@@ -3769,7 +3770,8 @@
         "You launch a dazzling array of flashing, colorful light. Each creature in a 15-foot Cone originating from you must succeed on a Constitution saving throw or have the {@condition Blinded} condition until the end of your next turn. If a creature fails by 5 or more it also has the {@condition Incapacitated} condition until the end of your next turn."
       ],
       "conditionInflict": [
-        "blinded"
+        "blinded",
+        "incapacitated"
       ],
       "savingThrow": [
         "constitution"
@@ -4151,6 +4153,9 @@
       "entries": [
         "Each creature of your choice that you can see within range must succeed on a Wisdom saving throw or have the {@condition Charmed} condition until the spell ends.",
         "For the duration, you can take a {@variantrule Bonus Action} to designate a direction that is horizontal to you. Each {@condition Charmed} target must use as much of its movement as possible to move in that direction on its next turn, taking the safest route. After moving in this way, a target repeats the save, ending the spell on itself on a success."
+      ],
+      "conditionInflict": [
+        "charmed"
       ],
       "savingThrow": [
         "wisdom"
@@ -4691,6 +4696,9 @@
       ],
       "conditionInflict": [
         "frightened"
+      ],
+      "spellAttack": [
+        "M"
       ],
       "miscTags": [
         "SGT",
@@ -8051,7 +8059,6 @@
         "prone"
       ],
       "savingThrow": [
-        "constitution",
         "dexterity"
       ],
       "abilityCheck": [
@@ -8805,7 +8812,7 @@
         "restrained"
       ],
       "savingThrow": [
-        "dexterity"
+        "strength"
       ],
       "abilityCheck": [
         "strength"
@@ -8952,6 +8959,7 @@
       ],
       "conditionInflict": [
         "frightened",
+        "poisoned",
         "unconscious"
       ],
       "savingThrow": [
@@ -12007,9 +12015,6 @@
       "damageInflict": [
         "piercing"
       ],
-      "savingThrow": [
-        "dexterity"
-      ],
       "areaTags": [
         "S"
       ],
@@ -13808,8 +13813,8 @@
       "damageInflict": [
         "necrotic"
       ],
-      "savingThrow": [
-        "constitution"
+      "spellAttack": [
+        "M"
       ],
       "areaTags": [
         "ST"
@@ -17229,6 +17234,9 @@
       "damageInflict": [
         "cold"
       ],
+      "conditionInflict": [
+        "restrained"
+      ],
       "savingThrow": [
         "constitution"
       ],
@@ -17853,9 +17861,6 @@
       "entries": [
         "You and up to eight willing creatures who link hands in a circle are transported to a different plane of existence. You can specify a target destination in general terms, such as the City of Brass on the Elemental Plane of Fire or the palace of Dispater on the second level of the Nine Hells, and you appear in or near that destination, as determined by the DM.",
         "Alternatively, if you know the sigil sequence of a teleportation circle on another plane of existence, this spell can take you to that circle. If the teleportation circle is too small to hold all the creatures you transported, they appear in the closest unoccupied spaces next to the circle."
-      ],
-      "spellAttack": [
-        "M"
       ],
       "miscTags": [
         "PS",
@@ -20997,6 +21002,9 @@
           "17": "2d6"
         }
       },
+      "damageInflict": [
+        "force"
+      ],
       "miscTags": [
         "AAD",
         "SCL"
@@ -22343,6 +22351,9 @@
           ]
         }
       ],
+      "conditionInflict": [
+        "poisoned"
+      ],
       "savingThrow": [
         "constitution"
       ],
@@ -23561,9 +23572,7 @@
       ],
       "savingThrow": [
         "constitution",
-        "wisdom",
-        "charisma",
-        "intelligence"
+        "wisdom"
       ],
       "abilityCheck": [
         "wisdom"
@@ -23612,8 +23621,7 @@
         "psychic"
       ],
       "savingThrow": [
-        "intelligence",
-        "constitution"
+        "intelligence"
       ],
       "areaTags": [
         "S"
@@ -23659,7 +23667,10 @@
       "components": {
         "v": true,
         "s": true,
-        "m": "a gilded ladle worth 500 + GP"
+        "m": {
+          "text": "a gilded ladle worth 500+ GP",
+          "cost": 50000
+        }
       },
       "duration": [
         {
@@ -26799,6 +26810,12 @@
           ]
         }
       ],
+      "conditionInflict": [
+        "charmed"
+      ],
+      "savingThrow": [
+        "wisdom"
+      ],
       "fromClassList": [
         {
           "name": "Bard",
@@ -26955,6 +26972,9 @@
       "damageInflict": [
         "force"
       ],
+      "savingThrow": [
+        "dexterity"
+      ],
       "spellAttack": [
         "M"
       ],
@@ -27084,9 +27104,6 @@
             "Dug up this spell in a Mwongali Jungle Druid Grove. This is clearly the spell that has been perverted into {@spell Beast Sense} and a now defunct spellform for {@i Beast Bond}, and it is altogether more usable."
           ]
         }
-      ],
-      "conditionInflict": [
-        "charmed"
       ],
       "affectsCreatureType": [
         "beast"
@@ -27911,8 +27928,8 @@
       "damageInflict": [
         "necrotic"
       ],
-      "savingThrow": [
-        "constitution"
+      "spellAttack": [
+        "R"
       ],
       "miscTags": [
         "PRM",
@@ -28194,9 +28211,6 @@
       "damageInflict": [
         "force"
       ],
-      "spellAttack": [
-        "R"
-      ],
       "savingThrow": [
         "dexterity"
       ],
@@ -28434,9 +28448,6 @@
       ],
       "damageInflict": [
         "force"
-      ],
-      "conditionInflict": [
-        "prone"
       ],
       "fromClassList": [
         {
@@ -28679,6 +28690,13 @@
           "type": "entries"
         }
       ],
+      "conditionInflict": [
+        "charmed",
+        "frightened"
+      ],
+      "savingThrow": [
+        "wisdom"
+      ],
       "miscTags": [
         "SGT"
       ],
@@ -28909,9 +28927,6 @@
       "damageInflict": [
         "force"
       ],
-      "spellAttack": [
-        "M"
-      ],
       "miscTags": [
         "SGT",
         "TP"
@@ -29006,18 +29021,18 @@
         }
       ],
       "damageInflict": [
-        "acid",
         "bludgeoning",
-        "cold",
         "lightning",
         "thunder"
       ],
       "conditionInflict": [
-        "deafened"
+        "deafened",
+        "prone"
       ],
       "savingThrow": [
-        "constitution",
-        "dexterity"
+        "strength",
+        "dexterity",
+        "constitution"
       ],
       "miscTags": [
         "DFT",
@@ -29137,16 +29152,17 @@
         "necrotic"
       ],
       "conditionInflict": [
-        "frightened",
         "incapacitated",
-        "stunned",
-        "unconscious"
+        "restrained",
+        "stunned"
       ],
       "savingThrow": [
+        "strength",
+        "dexterity",
         "constitution",
+        "intelligence",
         "wisdom",
-        "charisma",
-        "intelligence"
+        "charisma"
       ],
       "abilityCheck": [
         "wisdom"
@@ -29442,16 +29458,10 @@
         }
       ],
       "damageInflict": [
-        "poison"
-      ],
-      "conditionInflict": [
-        "poisoned"
+        "necrotic"
       ],
       "spellAttack": [
         "R"
-      ],
-      "savingThrow": [
-        "constitution"
       ],
       "areaTags": [
         "ST"
@@ -29513,9 +29523,6 @@
             "A good introduction to \"Haste\" for martial fighters dabbling in spellcasting. Though true Mages can also learn to cast this spell, most elect to stay safely behind the front lines and leave this kind of chicanery to <s>fodder</s> defenders."
           ]
         }
-      ],
-      "conditionInflict": [
-        "incapacitated"
       ],
       "miscTags": [
         "ADV",
@@ -29596,7 +29603,7 @@
         }
       ],
       "damageInflict": [
-        "necrotic"
+        "psychic"
       ],
       "spellAttack": [
         "R"
@@ -29667,7 +29674,10 @@
         }
       ],
       "damageInflict": [
-        "force"
+        "psychic"
+      ],
+      "conditionInflict": [
+        "unconscious"
       ],
       "spellAttack": [
         "R"
@@ -30053,6 +30063,11 @@
         "psychic",
         "thunder"
       ],
+      "conditionInflict": [
+        "charmed",
+        "poisoned",
+        "prone"
+      ],
       "spellAttack": [
         "R"
       ],
@@ -30117,6 +30132,9 @@
             "As with time stop, Chronomancy falls outside the normal bounds of categorization. It is listed under Divination as the closest fit until the arguments conclude, should they ever do so."
           ]
         }
+      ],
+      "conditionInflict": [
+        "paralyzed"
       ],
       "fromClassList": [
         {
@@ -30817,6 +30835,9 @@
       "damageInflict": [
         "lightning"
       ],
+      "conditionInflict": [
+        "stunned"
+      ],
       "spellAttack": [
         "R"
       ],
@@ -30902,6 +30923,9 @@
         "bludgeoning",
         "piercing"
       ],
+      "conditionInflict": [
+        "prone"
+      ],
       "savingThrow": [
         "dexterity"
       ],
@@ -30973,6 +30997,9 @@
       "damageInflict": [
         "bludgeoning"
       ],
+      "conditionInflict": [
+        "prone"
+      ],
       "savingThrow": [
         "strength"
       ],
@@ -31024,6 +31051,9 @@
             "Long agreed upon as the most powerful and most dangerous realm of magic, playing with time is not for the faint of heart (and even the strong of heart die early, as a rule), but a colleague named Tayse insists that providing a few lower circle spellforms to up-and-comers {@i should} reduce paradox angel incidents moving forward."
           ]
         }
+      ],
+      "damageInflict": [
+        "force"
       ],
       "classes": {
         "fromClassList": [
@@ -31300,6 +31330,7 @@
         ]
       },
       "damageInflict": [
+        "acid",
         "piercing"
       ],
       "spellAttack": [
@@ -31565,8 +31596,8 @@
       "damageInflict": [
         "fire"
       ],
-      "spellAttack": [
-        "R"
+      "savingThrow": [
+        "constitution"
       ],
       "miscTags": [
         "SGT"
@@ -31690,6 +31721,9 @@
           ]
         }
       ],
+      "damageInflict": [
+        "slashing"
+      ],
       "classes": {
         "fromClassList": [
           {
@@ -31754,6 +31788,12 @@
             "The damage reduced increases by {@dice 1d10} for every 2 spell slot levels above 2, and you can summon one additional blade to make a counterattack."
           ]
         }
+      ],
+      "damageInflict": [
+        "slashing"
+      ],
+      "spellAttack": [
+        "R"
       ],
       "classes": {
         "fromClassList": [
@@ -31968,6 +32008,9 @@
             "The maximum damage increases by 10 for each spell slot level above 1."
           ]
         }
+      ],
+      "damageInflict": [
+        "psychic"
       ],
       "classes": {
         "fromClassList": [
@@ -32233,6 +32276,13 @@
             "The damage increases by {@dice 1d8} for each spell slot level above 1."
           ]
         }
+      ],
+      "damageInflict": [
+        "force",
+        "necrotic",
+        "psychic",
+        "radiant",
+        "thunder"
       ],
       "classes": {
         "fromClassList": [
@@ -32700,6 +32750,9 @@
       ],
       "damageInflict": [
         "necrotic"
+      ],
+      "savingThrow": [
+        "constitution"
       ],
       "classes": {
         "fromClassList": [
@@ -35532,6 +35585,18 @@
           ]
         }
       ],
+      "damageInflict": [
+        "acid",
+        "cold",
+        "fire",
+        "force",
+        "lightning",
+        "necrotic",
+        "poison",
+        "psychic",
+        "radiant",
+        "thunder"
+      ],
       "savingThrow": [
         "charisma"
       ],
@@ -35776,6 +35841,13 @@
             "The extra damage increases by {@damage 1d6} for each spell slot level above 1."
           ]
         }
+      ],
+      "damageInflict": [
+        "acid",
+        "cold",
+        "fire",
+        "lightning",
+        "thunder"
       ],
       "damageResist": [
         "acid",

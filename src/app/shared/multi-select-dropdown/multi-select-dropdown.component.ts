@@ -1,66 +1,103 @@
-import { Component, ElementRef, HostListener, computed, inject, input, output, signal } from '@angular/core';
+import { Component, ElementRef, HostListener, computed, inject, input, output, signal, viewChild } from '@angular/core';
+import { faChevronDown, faXmark } from '@fortawesome/free-solid-svg-icons';
 
-// the parent owns the selection; this only owns open/closed
+import { IconComponent } from 'src/app/shared/icon/icon.component';
+
+export interface OptionGroup {
+  group: string;
+  label: string; // the option's name under that group
+}
+
+let nextId = 0;
+
+// a panel of choices, with the chosen ones listed beside its trigger as removable chips
+// belongs inside a .display-filter-group; the parent owns the selection, this only owns open/closed
 @Component({
+  imports: [IconComponent],
   selector: 'app-multi-select-dropdown',
-  template: `
-    <div class="dropdown display-filter-dropdown" [class.show]="isOpen()">
-      <button
-        type="button"
-        class="form-select form-select-sm display-filter-trigger text-start"
-        [attr.aria-expanded]="isOpen()"
-        [attr.aria-label]="ariaLabel() || null"
-        aria-haspopup="true"
-        (click)="isOpen.set(!isOpen())"
-      >
-        {{ triggerLabel() }}
-      </button>
-      <div class="dropdown-menu display-filter-menu p-2" [class.show]="isOpen()">
-        @for (option of options(); track option) {
-          <label class="display-filter-option">
-            <input
-              type="checkbox"
-              class="form-check-input m-0"
-              [checked]="selected().includes(option)"
-              (change)="toggled.emit(option)"
-            />
-            <span>{{ option }}</span>
-          </label>
-        }
-      </div>
-    </div>
-  `
+  templateUrl: './multi-select-dropdown.component.html',
+  styleUrls: ['./multi-select-dropdown.component.scss']
 })
 export class MultiSelectDropdownComponent {
   readonly options = input.required<readonly string[]>();
   readonly selected = input.required<readonly string[]>();
   readonly emptyLabel = input('All'); // e.g. "All Classes"
-  readonly pluralLabel = input('Selected'); // e.g. "3 Classes"
+  readonly addLabel = input('Add'); // e.g. "Add Class"
   readonly ariaLabel = input('');
+  readonly grouping = input<((option: string) => OptionGroup) | undefined>(undefined); // splits the panel under headings
 
   readonly toggled = output<string>();
+  readonly cleared = output();
 
   readonly isOpen = signal(false);
+  readonly alignEnd = signal(false);
+  readonly panelId = `multi-select-panel-${nextId++}`;
 
-  readonly triggerLabel = computed(() => {
-    const selected = this.selected();
-    if (selected.length === 0) {
-      return this.emptyLabel();
+  readonly faChevronDown = faChevronDown;
+  readonly faXmark = faXmark;
+
+  readonly groups = computed(() => {
+    const grouping = this.grouping();
+    const choicesByGroup = new Map<string, { option: string; label: string }[]>();
+    for (const option of this.options()) {
+      const { group, label } = grouping?.(option) ?? { group: '', label: option };
+      let list = choicesByGroup.get(group);
+      if (!list) {
+        list = [];
+        choicesByGroup.set(group, list);
+      }
+      list.push({ option, label });
     }
-    return selected.length <= 2 ? selected.join(', ') : `${selected.length} ${this.pluralLabel()}`;
+    return [...choicesByGroup].map(([name, choices]) => ({ name, choices }));
   });
 
+  private readonly trigger = viewChild.required<ElementRef<HTMLButtonElement>>('trigger');
+  private readonly doneButton = viewChild<ElementRef<HTMLButtonElement>>('doneButton');
   private host = inject<ElementRef<HTMLElement>>(ElementRef);
+
+  toggleOpen(): void {
+    // opens towards the middle of the page so the panel stays on screen
+    this.alignEnd.set(this.trigger().nativeElement.getBoundingClientRect().left > window.innerWidth / 2);
+    this.isOpen.update(open => !open);
+  }
+
+  close(): void {
+    this.isOpen.set(false);
+    this.trigger().nativeElement.focus();
+  }
+
+  // the chip is about to disappear, so focus moves somewhere that stays
+  remove(option: string): void {
+    this.toggled.emit(option);
+    this.trigger().nativeElement.focus();
+  }
+
+  // the Clear button disappears once emptied, so move focus to Done
+  clear(): void {
+    this.cleared.emit();
+    this.doneButton()?.nativeElement.focus();
+  }
+
+  // only for Tab: a mouse press also moves focus, and closing then would shift the page before the click lands
+  @HostListener('document:keyup', ['$event'])
+  onKeyup(event: KeyboardEvent): void {
+    if (this.isOpen() && event.key === 'Tab' && !event.composedPath().includes(this.host.nativeElement)) {
+      this.isOpen.set(false);
+    }
+  }
 
   @HostListener('document:click', ['$event'])
   onDocumentClick(event: MouseEvent): void {
-    if (this.isOpen() && !this.host.nativeElement.contains(event.target as Node | null)) {
+    // the path still holds the host when the click removed its own button
+    if (this.isOpen() && !event.composedPath().includes(this.host.nativeElement)) {
       this.isOpen.set(false);
     }
   }
 
   @HostListener('document:keydown.escape')
   onEscape(): void {
-    this.isOpen.set(false);
+    if (this.isOpen()) {
+      this.close();
+    }
   }
 }

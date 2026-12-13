@@ -4,6 +4,26 @@
   padding-inline: 0.5rem;
 }
 
+.spell-more-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.spell-more-chevron {
+  font-size: 0.8em;
+  transition: transform 0.2s ease;
+
+  &.collapsed {
+    transform: rotate(-90deg);
+  }
+}
+
+.spell-more-filters {
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--theme-input-border, rgba(255, 255, 255, 0.2));
+}
+
 .spell-caius-chip {
   background-color: transparent;
   background-image: none;

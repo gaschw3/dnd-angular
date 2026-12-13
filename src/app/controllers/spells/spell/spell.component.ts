@@ -1,5 +1,6 @@
 import { Component, Injector, computed, inject, input } from '@angular/core';
-import { faFeatherPointed } from '@fortawesome/free-solid-svg-icons';
+import { faCoins, faFeatherPointed, faFireFlameCurved } from '@fortawesome/free-solid-svg-icons';
+import { RouterLink } from '@angular/router';
 import { Spell } from 'src/app/models/spell';
 import { DetailHeaderComponent } from 'src/app/shared/detail-header/detail-header.component';
 import { isCastable } from 'src/app/shared/eggs/castable-spells';
@@ -9,14 +10,16 @@ import { ordinal } from 'src/app/shared/helpers/format.utils';
 import { RichTextPipe } from 'src/app/pipes/rich-text.pipe';
 
 @Component({
-  imports: [DetailHeaderComponent, EntryRendererComponent, IconComponent, RichTextPipe],
+  imports: [DetailHeaderComponent, EntryRendererComponent, IconComponent, RichTextPipe, RouterLink],
   selector: 'app-spell',
   templateUrl: './spell.component.html',
   styleUrls: ['./spell.component.scss']
 })
 export class SpellComponent {
   readonly spell = input.required<Spell>();
+  readonly faCoins = faCoins;
   readonly faFeatherPointed = faFeatherPointed;
+  readonly faFireFlameCurved = faFireFlameCurved;
   private readonly injector = inject(Injector);
 
   // has an easter-egg effect; marked with a faint feather beside the name

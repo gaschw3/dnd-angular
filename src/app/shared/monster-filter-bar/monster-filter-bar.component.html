@@ -1,4 +1,4 @@
-<app-filter-panel bodyClass="display-quick-filters" [active]="filters().active()">
+<app-filter-panel bodyClass="display-quick-filters" [active]="filters().active()" (cleared)="filters().reset()">
   <div class="display-filter-group cr-range-group">
     <span class="display-filter-label">
       CR <span class="cr-range-readout">{{ crMinLabel() }} – {{ crMaxLabel() }}</span>
@@ -40,9 +40,10 @@
       [options]="availableTypes()"
       [selected]="filters().values.types()"
       emptyLabel="All Types"
-      pluralLabel="Types"
+      addLabel="Add Type"
       ariaLabel="Filter by creature type"
       (toggled)="filters().toggle('types', $event)"
+      (cleared)="filters().set('types', [])"
     />
   </div>
 

@@ -9,16 +9,16 @@ h1 .text--op,
 }
 
 .text--pp {
-  color: #a1dada !important;
+  color: var(--coin-pp) !important;
 }
 .text--gp {
-  color: #c5b100 !important;
+  color: var(--coin-gp) !important;
 }
 .text--sp {
-  color: #d1e1ff !important;
+  color: var(--coin-sp) !important;
 }
 .text--cp {
-  color: #91590f !important;
+  color: var(--coin-cp) !important;
 }
 
 // semantic colors
@@ -38,6 +38,12 @@ h1 .text--op,
   --change-buff: #62c462;
   --change-nerf: #ef6c6c;
   --change-modified: #e8d258;
+
+  // coins
+  --coin-pp: #a1dada;
+  --coin-gp: #c5b100;
+  --coin-sp: #d1e1ff;
+  --coin-cp: #91590f;
 
   // item rarity palette (None -> Grey -> Blue -> Green -> Yellow -> Orange -> Pink -> Purple)
   --rarity-common: #b8bfc6;
@@ -220,11 +226,10 @@ h1 .text--op,
   --change-buff: #1e7a34;
   --change-nerf: #b82828;
   --change-modified: #8c6200;
-
-  .text--pp { color: #196b6b !important; }
-  .text--gp { color: #826900 !important; }
-  .text--sp { color: #365780 !important; }
-  .text--cp { color: #7d4708 !important; }
+  --coin-pp: #196b6b;
+  --coin-gp: #826900;
+  --coin-sp: #365780;
+  --coin-cp: #7d4708;
 
   .color-abjuration { color: #7a5c00 !important; }
   .color-transmutation { color: #9c4a08 !important; }

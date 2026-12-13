@@ -34,6 +34,24 @@
                   <span class="display-meta-value">{{ schoolName }}</span>
                 </span>
               }
+              @if (s.saves.length) {
+                <span class="display-meta-pill">
+                  <span class="display-meta-label">Save</span>
+                  <span class="display-meta-value">{{ s.saves.join(', ') }}</span>
+                </span>
+              }
+              @if (s.attacks.length) {
+                <span class="display-meta-pill">
+                  <span class="display-meta-label">Attack</span>
+                  <span class="display-meta-value">{{ s.attacks.join(', ') }}</span>
+                </span>
+              }
+              @if (s.damageTypes.length) {
+                <span class="display-meta-pill">
+                  <span class="display-meta-label">Damage</span>
+                  <span class="display-meta-value">{{ s.damageTypes.join(', ') }}</span>
+                </span>
+              }
             </div>
           </div>
 
@@ -47,6 +65,16 @@
           </span>
           <span detail-meta class="display-meta-pill">
             <span class="display-meta-label">Components</span>
+            @if (s.material.costly) {
+              <span class="text--gp" title="Costly material">
+                <fa-icon [icon]="faCoins" /><span class="visually-hidden">Costly material</span>
+              </span>
+            }
+            @if (s.material.consumed) {
+              <span class="text--gp" title="Consumed by the spell">
+                <fa-icon [icon]="faFireFlameCurved" /><span class="visually-hidden">Consumed by the spell</span>
+              </span>
+            }
             <span class="display-meta-value">{{ s.components }}</span>
           </span>
           <span detail-meta class="display-meta-pill">
@@ -68,10 +96,32 @@
           @if (s.classes.length || s.subclasses.length) {
             <div class="spell-classes-footer mt-3 pt-2">
               @if (s.classes.length) {
-                <p class="mb-1"><strong>Classes: </strong><span [innerHtml]="s.classes.join(', ') | richText"></span></p>
+                <div class="spell-list-links mb-1">
+                  <strong>Classes:</strong>
+                  @for (className of s.classes; track className) {
+                    <a
+                      class="spell-list-link"
+                      [routerLink]="['/spells', s.id]"
+                      [queryParams]="{ classes: className }"
+                      fragment="spell-list"
+                      [title]="'Show all ' + className + ' spells'"
+                    >{{ className }}</a>
+                  }
+                </div>
               }
               @if (s.subclasses.length) {
-                <p class="mb-0"><strong>Subclasses: </strong><span [innerHtml]="s.subclasses.join(', ') | richText"></span></p>
+                <div class="spell-list-links">
+                  <strong>Subclasses:</strong>
+                  @for (subclass of s.subclasses; track subclass) {
+                    <a
+                      class="spell-list-link"
+                      [routerLink]="['/spells', s.id]"
+                      [queryParams]="{ subclasses: subclass }"
+                      fragment="spell-list"
+                      [title]="'Show all ' + subclass + ' spells'"
+                    >{{ subclass }}</a>
+                  }
+                </div>
               }
             </div>
           }

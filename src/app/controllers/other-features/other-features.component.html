@@ -1,6 +1,6 @@
 <h1>D&D 5e Features</h1>
 
-<app-filter-panel [active]="filters.active()">
+<app-filter-panel [active]="filters.active()" (cleared)="filters.reset()">
   <div class="display-filter-row">
     <div class="display-filter-group">
       <span class="display-filter-label">Type</span>
