@@ -34,6 +34,10 @@ const loadNameGenerator = () =>
   import('./controllers/name-generator/name-generator.component').then(m => m.NameGeneratorComponent);
 const loadHexmap = () =>
   import('./controllers/hexmap/hexmap.component').then(m => m.HexmapComponent);
+const loadLore = () =>
+  import('./controllers/lore/lore.component').then(m => m.LoreComponent);
+const loadLoreReader = () =>
+  import('./controllers/lore/lore-reader/lore-reader.component').then(m => m.LoreReaderComponent);
 
 // /map and /map/:place share one route so moving between places reuses the map rather than rebuilding it
 const mapMatcher: UrlMatcher = segments => {
@@ -72,6 +76,8 @@ export const routes: Routes = [
   { path: 'encounter-builder', title: 'Encounter Builder', loadComponent: loadEncounterBuilder },
   { path: 'hoard-builder', title: 'Hoard Builder', loadComponent: loadHoardBuilder },
   { path: 'name-generator', title: 'Name Generator', loadComponent: loadNameGenerator },
+  { path: 'lore', title: 'Lore', loadComponent: loadLore },
+  { path: 'lore/:slug', loadComponent: loadLoreReader },
   // fullBleed: the page fills the window below the navbar, so the shell drops Occultum and the theme's side decorations
   // the map sets its own title from the place in view
   { matcher: mapMatcher, loadComponent: loadHexmap, data: { fullBleed: true } },

@@ -10,6 +10,7 @@ import { BookmarkCategory, BookmarksService } from 'src/app/shared/services/book
 import { ClassFeature, DndClass } from 'src/app/models/dnd-class';
 import { featCategory } from 'src/app/models/feat';
 import { Item } from 'src/app/models/item';
+import { loreSubtitle } from 'src/app/models/lore';
 import { titleCase } from 'src/app/shared/helpers/format.utils';
 import { QuickSearchService } from './quick-search.service';
 import { SearchKeys, buildSearchKeys, searchEntries } from './search-match';
@@ -58,7 +59,8 @@ export class QuickSearchComponent {
     'Background',
     'Feature',
     'Condition',
-    'Rule'
+    'Rule',
+    'Lore'
   ];
 
   readonly results = computed(() => {
@@ -381,6 +383,25 @@ export class QuickSearchComponent {
                   `/rules/${rule.id}`,
                   withSource(rule.ruleTypeLabel, rule.source),
                   [rule.ability, ...(rule.aliases ?? [])].filter(Boolean).join(' ')
+                )
+              )
+            )
+          )
+      },
+      {
+        key: 'lore',
+        label: 'Lore',
+        load: () =>
+          data.getLoreIndex().pipe(
+            map(entries =>
+              entries.map(entry =>
+                searchEntry(
+                  'Lore',
+                  `lore:${entry.id}`,
+                  entry.title,
+                  `/lore/${entry.id}`,
+                  loreSubtitle(entry),
+                  [entry.campaign, entry.author, ...entry.tags, ...(entry.aliases ?? [])].filter(Boolean).join(' ')
                 )
               )
             )

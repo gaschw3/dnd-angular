@@ -1,0 +1,19 @@
+.lore-quote {
+  clear: both;
+  margin: 1.5rem 0 1.5rem 1.25rem;
+  padding: 0.2rem 0 0.2rem 1.1rem;
+  border-left: 2px solid var(--theme-primary);
+  --lore-nested-size: 1.03rem; // as large as the article's own text
+  font-style: italic;
+}
+
+.lore-quote-attrib {
+  margin-top: 0.5rem;
+  font-style: normal;
+  font-size: 0.86rem;
+  color: color-mix(in srgb, var(--theme-text-color) 78%, transparent);
+
+  &::before {
+    content: '— ';
+  }
+}

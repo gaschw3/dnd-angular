@@ -1,0 +1,77 @@
+.lore-map-inset {
+  clear: both;
+  margin: 1.4rem 0;
+  padding: 0.95rem 1.2rem;
+  border-radius: 0.55rem;
+  border: 1px solid color-mix(in srgb, var(--theme-primary) 32%, transparent);
+  background: color-mix(in srgb, var(--theme-surface-subtle) 65%, transparent);
+}
+
+.lore-map-inset-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  margin-bottom: 0.5rem;
+}
+
+.lore-map-inset-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--theme-header-font);
+  font-weight: 700;
+  font-size: 1.06rem;
+  color: var(--theme-header-color);
+}
+
+.lore-map-inset-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.26rem 0.72rem;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--theme-primary) 50%, transparent);
+  background: color-mix(in srgb, var(--theme-primary) 14%, transparent);
+  color: var(--theme-text-color);
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.15s ease, color 0.15s ease;
+
+  &:hover {
+    background: var(--theme-primary);
+    color: var(--theme-on-primary);
+  }
+}
+
+.lore-map-inset-summary {
+  margin: 0;
+  font-size: 0.96rem;
+}
+
+.lore-map-inset-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 1rem;
+  margin: 0.65rem 0 0;
+}
+
+.lore-map-inset-fact {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.35rem;
+  font-size: 0.82rem;
+
+  dt {
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    opacity: 0.72;
+    font-weight: 700;
+  }
+
+  dd {
+    margin: 0;
+  }
+}

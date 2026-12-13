@@ -1,0 +1,42 @@
+.lore-tabs {
+  clear: both;
+  margin: 1.45rem 0;
+  border: 1px solid color-mix(in srgb, var(--theme-text-color) 16%, transparent);
+  border-radius: 0.55rem;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--theme-surface-subtle) 35%, transparent);
+}
+
+.lore-tab-list {
+  display: flex;
+  flex-wrap: wrap;
+  border-bottom: 1px solid color-mix(in srgb, var(--theme-text-color) 14%, transparent);
+  background: color-mix(in srgb, var(--theme-surface-subtle) 80%, transparent);
+}
+
+.lore-tab {
+  padding: 0.55rem 1rem;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: color-mix(in srgb, var(--theme-text-color) 80%, transparent);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+
+  &:hover {
+    color: var(--theme-text-color);
+    background: color-mix(in srgb, var(--theme-primary) 8%, transparent);
+  }
+
+  &.is-active {
+    color: var(--theme-header-color);
+    border-bottom-color: var(--theme-primary);
+    background: color-mix(in srgb, var(--theme-primary) 12%, transparent);
+  }
+}
+
+.lore-tab-panel {
+  padding: 1rem 1.2rem;
+}

@@ -1,0 +1,243 @@
+@if (loading()) {
+  <div class="lore-state-card">
+    <p class="mb-0">Unrolling scroll…</p>
+  </div>
+} @else if (article(); as art) {
+  <article
+    [class]="'lore-reader lore-format-' + art.format + (art.motif ? ' lore-motif-' + art.motif : '')"
+  >
+    <nav class="lore-breadcrumb" aria-label="Breadcrumb">
+      <a class="lore-back-link" routerLink="/lore">
+        <fa-icon [icon]="faArrowLeft" aria-hidden="true" />
+        <span>Lore Archive</span>
+      </a>
+      <span class="lore-crumb-sep" aria-hidden="true">/</span>
+      <a class="lore-crumb-cat" routerLink="/lore" [queryParams]="{ category: art.category }">
+        {{ categoryLabels[art.category] }}
+      </a>
+      <button
+        type="button"
+        class="lore-pin-btn ms-auto"
+        [class.is-pinned]="isPinned()"
+        [attr.aria-pressed]="isPinned()"
+        (click)="togglePin()"
+      >
+        <fa-icon [icon]="faThumbtack" aria-hidden="true" />
+        <span>{{ isPinned() ? 'Pinned' : 'Pin' }}</span>
+      </button>
+    </nav>
+
+    <div class="lore-sheet card">
+      @if (art.hero; as hero) {
+        <figure class="lore-hero">
+          <button
+            type="button"
+            class="lore-hero-trigger"
+            (click)="openHeroLightbox()"
+            [attr.aria-label]="'Enlarge header image: ' + hero.alt"
+          >
+            <img
+              [src]="hero.src"
+              [alt]="hero.alt"
+              [style.object-position]="hero.position || 'center'"
+              [attr.width]="hero.width ?? null"
+              [attr.height]="hero.height ?? null"
+            />
+            <span class="lore-hero-zoom" aria-hidden="true">
+              <fa-icon [icon]="faExpand" />
+            </span>
+          </button>
+          @if (hero.caption) {
+            <figcaption class="lore-hero-caption" [innerHtml]="hero.caption | richText"></figcaption>
+          }
+        </figure>
+      }
+
+      <div class="lore-sheet-inner card-body">
+        <header class="lore-header">
+          <div class="lore-kicker-row">
+            <span class="lore-cat-pill">{{ categorySingular[art.category] }}</span>
+            @if (art.campaign) {
+              <span class="lore-meta-chip">
+                {{ art.campaign }}@if (art.session !== undefined) { · Session {{ art.session }}}
+              </span>
+            }
+            @if (art.inWorldDate) {
+              <span class="lore-meta-chip">{{ art.inWorldDate }}</span>
+            }
+          </div>
+
+          <h1 class="lore-title">{{ art.title }}</h1>
+
+          @if (art.subtitle) {
+            <p class="lore-subtitle">{{ art.subtitle }}</p>
+          }
+
+          <div class="lore-byline">
+            @if (art.author) {
+              <span class="lore-byline-item">
+                <fa-icon [icon]="faFeatherPointed" aria-hidden="true" />
+                <span>{{ art.author }}</span>
+              </span>
+            }
+            <span class="lore-byline-item">
+              <fa-icon [icon]="faClock" aria-hidden="true" />
+              <span>{{ art.readingMinutes }} min read</span>
+            </span>
+            @if (art.date) {
+              <span class="lore-byline-item">{{ art.date }}</span>
+            }
+          </div>
+
+          @if (art.tags.length) {
+            <div class="lore-tag-row">
+              @for (tag of art.tags; track tag) {
+                <a class="lore-tag" routerLink="/lore" [queryParams]="{ tag }">
+                  <fa-icon [icon]="faTag" aria-hidden="true" />
+                  <span>{{ tag }}</span>
+                </a>
+              }
+            </div>
+          }
+        </header>
+
+        <div class="lore-layout" [class.lore-layout-with-rail]="hasSidebar()">
+          <div class="lore-prose-col">
+            @if (art.summary) {
+              <p class="lore-lead" [innerHtml]="art.summary | richText"></p>
+            }
+
+            <app-lore-blocks [blocks]="art.blocks" />
+          </div>
+
+          @if (hasSidebar()) {
+            <aside class="lore-rail" aria-label="Article details and navigation">
+              @if (facts().length) {
+                <section class="lore-rail-box lore-infobox">
+                  <h2 class="lore-rail-heading">
+                    <fa-icon [icon]="faBookOpen" aria-hidden="true" />
+                    <span>At a Glance</span>
+                  </h2>
+                  <dl class="lore-facts-list">
+                    @for (fact of facts(); track fact[0]) {
+                      <div class="lore-fact-row">
+                        <dt>{{ fact[0] }}</dt>
+                        <dd [innerHtml]="fact[1] | richText"></dd>
+                      </div>
+                    }
+                  </dl>
+                </section>
+              }
+
+              @if (art.toc.length > 1) {
+                <nav class="lore-rail-box lore-toc" aria-label="Table of contents">
+                  <h2 class="lore-rail-heading">
+                    <fa-icon [icon]="faList" aria-hidden="true" />
+                    <span>On This Page</span>
+                  </h2>
+                  <ol class="lore-toc-list">
+                    @for (item of art.toc; track item.id) {
+                      <li [class]="'lore-toc-lvl-' + item.level">
+                        <a [href]="'#' + item.id" (click)="scrollToSection(item.id, $event)">{{ item.text }}</a>
+                      </li>
+                    }
+                  </ol>
+                </nav>
+              }
+
+              @if (art.mentionedPlaces.length) {
+                <section class="lore-rail-box">
+                  <h2 class="lore-rail-heading">
+                    <fa-icon [icon]="faCompass" aria-hidden="true" />
+                    <span>Places Mentioned</span>
+                  </h2>
+                  <div class="lore-rail-chips">
+                    @for (place of art.mentionedPlaces; track place.id) {
+                      <a class="lore-place-chip" [routerLink]="['/map', place.id]">
+                        <fa-icon [icon]="faLocationDot" aria-hidden="true" />
+                        <span>{{ place.name }}</span>
+                      </a>
+                    }
+                  </div>
+                </section>
+              }
+
+              @if (art.backlinks.length) {
+                <section class="lore-rail-box">
+                  <h2 class="lore-rail-heading">
+                    <fa-icon [icon]="faLink" aria-hidden="true" />
+                    <span>Referenced By</span>
+                  </h2>
+                  <ul class="lore-backlink-list">
+                    @for (ref of art.backlinks; track ref.id) {
+                      <li>
+                        <a [routerLink]="['/lore', ref.id]">{{ ref.title }}</a>
+                      </li>
+                    }
+                  </ul>
+                </section>
+              }
+            </aside>
+          }
+        </div>
+
+        @if (art.prev || art.next) {
+          <nav class="lore-seq-nav" aria-label="Adjacent entries">
+            @if (art.prev; as prev) {
+              <a class="lore-seq-card lore-seq-prev" [routerLink]="['/lore', prev.id]">
+                <span class="lore-seq-dir">
+                  <fa-icon [icon]="faChevronLeft" aria-hidden="true" />
+                  Previous
+                </span>
+                <span class="lore-seq-title">{{ prev.title }}</span>
+              </a>
+            } @else {
+              <span></span>
+            }
+            @if (art.next; as next) {
+              <a class="lore-seq-card lore-seq-next" [routerLink]="['/lore', next.id]">
+                <span class="lore-seq-dir">
+                  Next
+                  <fa-icon [icon]="faChevronRight" aria-hidden="true" />
+                </span>
+                <span class="lore-seq-title">{{ next.title }}</span>
+              </a>
+            }
+          </nav>
+        }
+      </div>
+    </div>
+  </article>
+} @else {
+  <div class="lore-state-card">
+    <h2>Lore Entry Not Found</h2>
+    <p>This scroll isn’t in the archive yet.</p>
+    <a class="btn btn-primary btn-sm" routerLink="/lore">Back to Lore Archive</a>
+  </div>
+}
+
+@if (lightbox(); as img) {
+  <div
+    class="lore-lightbox-backdrop"
+    role="dialog"
+    aria-modal="true"
+    [attr.aria-label]="img.alt || 'Image preview'"
+    (click)="onLightboxBackdropClick($event)"
+    (keydown.escape)="closeLightbox()"
+  >
+    <div class="lore-lightbox-frame" tabindex="-1">
+      <button
+        type="button"
+        class="lore-lightbox-close"
+        (click)="closeLightbox()"
+        aria-label="Close image preview"
+      >
+        <fa-icon [icon]="faXmark" aria-hidden="true" />
+      </button>
+      <img [src]="img.src" [alt]="img.alt" />
+      @if (img.caption) {
+        <p class="lore-lightbox-caption" [innerHtml]="img.caption | richText"></p>
+      }
+    </div>
+  </div>
+}

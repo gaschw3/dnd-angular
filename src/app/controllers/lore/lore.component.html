@@ -1,0 +1,209 @@
+<div class="lore-hub">
+  <header class="lore-hub-header">
+    <div>
+      <h1 class="mb-1">Lore &amp; Chronicles</h1>
+      <p class="lore-hub-lead mb-0">
+        Pantheons, campaign chronicles, regional histories, and in-world writings across Aerth.
+      </p>
+    </div>
+
+    <div class="lore-hub-search">
+      <div class="input-group input-group-sm">
+        <span class="input-group-text">
+          <fa-icon [icon]="faSearch" aria-hidden="true" />
+        </span>
+        <input
+          type="search"
+          class="form-control"
+          placeholder="Search deities, recaps, tags, authors…"
+          [value]="query()"
+          (input)="onQueryInput($any($event.target).value)"
+          aria-label="Search lore entries"
+        />
+        @if (query()) {
+          <button
+            type="button"
+            class="btn btn-outline-secondary"
+            (click)="onQueryInput('')"
+            aria-label="Clear search"
+          >
+            <fa-icon [icon]="faXmark" aria-hidden="true" />
+          </button>
+        }
+      </div>
+    </div>
+  </header>
+
+  <section class="lore-hub-controls" aria-label="Filter lore">
+    <div class="lore-cat-tabs" role="tablist" aria-label="Lore categories">
+      <button
+        type="button"
+        class="lore-cat-tab"
+        [class.is-active]="selectedCategory() === 'all'"
+        [attr.aria-pressed]="selectedCategory() === 'all'"
+        (click)="setCategory('all')"
+      >
+        <span>All</span>
+        <span class="lore-tab-count">{{ allEntries().length }}</span>
+      </button>
+      @for (cat of categoryOrder; track cat) {
+        <button
+          type="button"
+          class="lore-cat-tab"
+          [class.is-active]="selectedCategory() === cat"
+          [attr.aria-pressed]="selectedCategory() === cat"
+          (click)="setCategory(cat)"
+        >
+          <fa-icon [icon]="categoryIcon(cat)" aria-hidden="true" />
+          <span>{{ categoryLabels[cat] }}</span>
+          <span class="lore-tab-count">{{ categoryCounts()[cat] }}</span>
+        </button>
+      }
+    </div>
+
+    @if (allTags().length) {
+      <div class="lore-tag-bar">
+        <span class="lore-tag-bar-label">
+          <fa-icon [icon]="faTag" aria-hidden="true" />
+          Tags
+        </span>
+        <div class="lore-tag-chips">
+          @for (tag of allTags(); track tag) {
+            <button
+              type="button"
+              class="display-chip-btn"
+              [class.active]="selectedTag() === tag"
+              [attr.aria-pressed]="selectedTag() === tag"
+              (click)="toggleTag(tag)"
+            >
+              {{ tag }}
+            </button>
+          }
+          @if (hasActiveFilter()) {
+            <button type="button" class="btn btn-sm btn-link display-clear-btn" (click)="clearFilters()">
+              Reset
+            </button>
+          }
+        </div>
+      </div>
+    }
+  </section>
+
+  @if (featuredEntry(); as featured) {
+    <article
+      class="lore-featured card"
+      [class]="'lore-featured card lore-card-cat-' + featured.category + (featured.motif ? ' lore-card-motif-' + featured.motif : '')"
+    >
+      <a class="lore-featured-link" [routerLink]="['/lore', featured.id]">
+        <div class="lore-featured-media">
+          @if (featured.hero; as hero) {
+            <img [src]="hero.src" [alt]="hero.alt" [style.object-position]="hero.position || 'center'" />
+          } @else {
+            <div class="lore-card-emblem">
+              <fa-icon [icon]="categoryIcon(featured.category)" aria-hidden="true" />
+            </div>
+          }
+        </div>
+        <div class="lore-featured-body">
+          <div class="lore-card-kicker">
+            <span class="lore-card-pill">
+              <fa-icon [icon]="categoryIcon(featured.category)" aria-hidden="true" />
+              {{ categorySingular[featured.category] }}
+            </span>
+            @if (featured.campaign) {
+              <span class="lore-card-meta">
+                {{ featured.campaign }}@if (featured.session !== undefined) { · S{{ featured.session }}}
+              </span>
+            }
+            <span class="lore-card-meta ms-auto">
+              <fa-icon [icon]="faClock" aria-hidden="true" />
+              {{ featured.readingMinutes }} min
+            </span>
+          </div>
+          <h2 class="lore-featured-title">{{ featured.title }}</h2>
+          @if (featured.subtitle) {
+            <p class="lore-featured-sub">{{ featured.subtitle }}</p>
+          }
+          <p class="lore-featured-excerpt">{{ featured.excerpt }}</p>
+          @if (featured.tags.length) {
+            <div class="lore-card-tags">
+              @for (tag of featured.tags; track tag) {
+                <span class="lore-card-tag">{{ tag }}</span>
+              }
+            </div>
+          }
+        </div>
+      </a>
+    </article>
+  }
+
+  @if (gridEntries().length) {
+    <section class="lore-grid" aria-label="Lore entries">
+      @for (entry of gridEntries(); track entry.id) {
+        <article
+          [class]="'lore-card card lore-card-cat-' + entry.category + (entry.motif ? ' lore-card-motif-' + entry.motif : '')"
+        >
+          <a class="lore-card-link" [routerLink]="['/lore', entry.id]">
+            <div class="lore-card-media">
+              @if (entry.hero; as hero) {
+                <img
+                  [src]="hero.src"
+                  [alt]="hero.alt"
+                  [style.object-position]="hero.position || 'center'"
+                  loading="lazy"
+                />
+              } @else {
+                <div class="lore-card-emblem">
+                  <fa-icon [icon]="categoryIcon(entry.category)" aria-hidden="true" />
+                </div>
+              }
+            </div>
+            <div class="lore-card-body">
+              <div class="lore-card-kicker">
+                <span class="lore-card-pill">
+                  <fa-icon [icon]="categoryIcon(entry.category)" aria-hidden="true" />
+                  {{ categorySingular[entry.category] }}
+                </span>
+                @if (entry.campaign) {
+                  <span class="lore-card-meta">
+                    {{ entry.campaign }}@if (entry.session !== undefined) { · S{{ entry.session }}}
+                  </span>
+                }
+                <span class="lore-card-meta ms-auto">
+                  <fa-icon [icon]="faClock" aria-hidden="true" />
+                  {{ entry.readingMinutes }} min
+                </span>
+              </div>
+              <h2 class="lore-card-title">{{ entry.title }}</h2>
+              @if (entry.subtitle) {
+                <p class="lore-card-sub">{{ entry.subtitle }}</p>
+              }
+              <p class="lore-card-excerpt">{{ entry.excerpt }}</p>
+              <div class="lore-card-footer">
+                @if (entry.inWorldDate || entry.date) {
+                  <span class="lore-card-date">{{ entry.inWorldDate || entry.date }}</span>
+                }
+                @if (entry.tags.length) {
+                  <div class="lore-card-tags">
+                    @for (tag of entry.tags.slice(0, 3); track tag) {
+                      <span class="lore-card-tag">{{ tag }}</span>
+                    }
+                  </div>
+                }
+              </div>
+            </div>
+          </a>
+        </article>
+      }
+    </section>
+  } @else if (!featuredEntry()) {
+    <div class="lore-empty">
+      <p class="mb-2">No lore entries match those filters.</p>
+      @if (hasActiveFilter()) {
+        <button type="button" class="btn btn-sm btn-outline-primary" (click)="clearFilters()">
+          Show all entries
+        </button>
+      }
+    </div>
+  }
+</div>

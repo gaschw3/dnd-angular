@@ -23,6 +23,8 @@ export function emptyDataServiceMock(overrides: DataServiceMock = {}): DataServi
     getGazetteer: () => of(new Map()),
     getMapRegions: () => of([]),
     getMapLocals: () => of([]),
+    getLoreIndex: () => of([]),
+    getLoreArticle: () => of(undefined),
     ...overrides
   };
 }

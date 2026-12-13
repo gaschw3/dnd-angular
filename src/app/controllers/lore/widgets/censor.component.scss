@@ -1,0 +1,68 @@
+.lore-censor {
+  clear: both;
+  margin: 1.45rem 0;
+  padding: 0.9rem 1.15rem;
+  border-radius: 0.5rem;
+  border: 1px dashed color-mix(in srgb, #c44a4a 50%, var(--theme-text-color));
+  background: color-mix(in srgb, #141013 38%, var(--theme-surface-subtle));
+}
+
+.lore-censor-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.65rem;
+}
+
+.lore-censor-stamp {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: #e07a7a;
+}
+
+.lore-censor-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.22rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--theme-text-color) 28%, transparent);
+  background: transparent;
+  color: var(--theme-text-color);
+  font-size: 0.78rem;
+  cursor: pointer;
+
+  &:hover {
+    border-color: var(--theme-primary);
+    color: var(--theme-primary);
+  }
+}
+
+.lore-censor-reason {
+  margin: 0 0 0.55rem;
+  font-size: 0.84rem;
+  font-style: italic;
+  opacity: 0.78;
+}
+
+.lore-censor-content {
+  filter: blur(7px);
+  opacity: 0.35;
+  user-select: none;
+  pointer-events: none;
+  transition: filter 0.25s ease, opacity 0.25s ease;
+}
+
+.lore-censor.is-revealed .lore-censor-content {
+  filter: none;
+  opacity: 1;
+  user-select: text;
+  pointer-events: auto;
+}

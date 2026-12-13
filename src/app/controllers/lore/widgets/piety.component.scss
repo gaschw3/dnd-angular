@@ -1,0 +1,203 @@
+.lore-piety {
+  clear: both;
+  margin: 1.35rem 0;
+}
+
+.lore-piety-actions {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  margin-bottom: 1rem;
+
+  @media (min-width: 768px) {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.lore-piety-col {
+  padding: 1rem 1.15rem;
+  border-radius: 0.55rem;
+  border: 1px solid color-mix(in srgb, var(--theme-text-color) 14%, transparent);
+  background: color-mix(in srgb, var(--theme-surface-subtle) 55%, transparent);
+}
+
+.lore-piety-earn {
+  border-color: color-mix(in srgb, #4caf73 60%, transparent);
+
+  .lore-piety-badge {
+    background: #3d9960;
+  }
+}
+
+.lore-piety-lose {
+  border-color: color-mix(in srgb, #d45d5d 60%, transparent);
+
+  .lore-piety-badge {
+    background: #c44a4a;
+  }
+}
+
+.lore-piety-col-head {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-bottom: 0.65rem;
+  font-family: var(--theme-header-font);
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--theme-header-color);
+}
+
+.lore-piety-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  color: #fff;
+}
+
+.lore-piety-stepper {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.7rem 1rem;
+  margin-bottom: 0.9rem;
+  border-radius: 0.55rem;
+  border: 1px solid color-mix(in srgb, var(--theme-primary) 30%, transparent);
+  background: color-mix(in srgb, var(--theme-surface-subtle) 75%, transparent);
+}
+
+.lore-piety-stepper-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--theme-header-font);
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: var(--theme-header-color);
+}
+
+.lore-piety-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.lore-piety-pill {
+  padding: 0.25rem 0.72rem;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--theme-text-color) 24%, transparent);
+  background: transparent;
+  color: var(--theme-text-color);
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+
+  &.is-unlocked {
+    border-color: color-mix(in srgb, var(--theme-primary) 55%, transparent);
+    background: color-mix(in srgb, var(--theme-primary) 16%, transparent);
+  }
+
+  &.is-active {
+    border-color: var(--theme-primary);
+    background: var(--theme-primary);
+    color: var(--theme-on-primary);
+  }
+}
+
+.lore-piety-tiers {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.8rem;
+}
+
+.lore-piety-tier {
+  padding: 0.95rem 1.15rem;
+  border-radius: 0.55rem;
+  border: 1px solid color-mix(in srgb, var(--theme-text-color) 14%, transparent);
+  background: color-mix(in srgb, var(--theme-surface-subtle) 32%, transparent);
+  opacity: 0.62;
+  transition: opacity 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+
+  &:hover {
+    opacity: 0.92;
+  }
+
+  &.is-unlocked {
+    opacity: 1;
+    border-color: color-mix(in srgb, var(--theme-primary) 42%, transparent);
+    background: color-mix(in srgb, var(--theme-primary) 7%, var(--theme-surface-subtle));
+  }
+
+  &.is-selected {
+    border-color: var(--theme-primary);
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--theme-primary) 45%, transparent);
+  }
+}
+
+.lore-piety-tier-head {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0;
+  margin-bottom: 0.55rem;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.lore-piety-threshold {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.85rem;
+  padding: 0.22rem 0.55rem;
+  border-radius: 0.35rem;
+  background: color-mix(in srgb, var(--theme-primary) 20%, transparent);
+  color: var(--theme-primary);
+  font-weight: 700;
+  font-size: 0.84rem;
+}
+
+.lore-piety-tier.is-unlocked .lore-piety-threshold {
+  background: var(--theme-primary);
+  color: var(--theme-on-primary);
+}
+
+.lore-piety-tier-titles {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.lore-piety-tier-name {
+  display: block;
+  margin: 0;
+  font-family: var(--theme-header-font);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--theme-header-color);
+}
+
+.lore-piety-tier-sub {
+  display: block;
+  font-size: 0.8rem;
+  font-style: italic;
+  opacity: 0.78;
+}
+
+.lore-piety-status {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  opacity: 0.75;
+}

@@ -1,0 +1,5 @@
+// Styles for /lore and /lore/:slug, built as lore.css (angular.json) and loaded on first visit via loadStylesheet('lore.css').
+
+@use './lore.component.scss';
+@use './lore-reader/lore-reader.component.scss';
+@use './lore-blocks/lore-blocks.component.scss';

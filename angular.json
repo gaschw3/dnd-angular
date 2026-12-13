@@ -71,6 +71,11 @@
                 "input": "src/scss-theme/eggs.scss",
                 "bundleName": "eggs",
                 "inject": false
+              },
+              {
+                "input": "src/app/controllers/lore/lore-styles.scss",
+                "bundleName": "lore",
+                "inject": false
               }
             ],
             "scripts": []

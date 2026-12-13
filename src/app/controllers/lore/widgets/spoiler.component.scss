@@ -1,0 +1,37 @@
+.lore-spoiler {
+  clear: both;
+  margin: 1.25rem 0;
+  border: 1px solid color-mix(in srgb, var(--theme-text-color) 16%, transparent);
+  border-radius: 0.5rem;
+  background: color-mix(in srgb, var(--theme-surface-subtle) 45%, transparent);
+}
+
+.lore-spoiler-trigger {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  width: 100%;
+  padding: 0.65rem 1rem;
+  border: 0;
+  background: transparent;
+  color: var(--theme-header-color);
+  font-weight: 600;
+  font-size: 0.94rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.lore-spoiler-chevron {
+  font-size: 0.78rem;
+  transition: transform 0.2s ease;
+}
+
+.lore-spoiler.is-open .lore-spoiler-chevron {
+  transform: rotate(180deg);
+}
+
+.lore-spoiler-body {
+  padding: 0 1rem 0.9rem;
+  border-top: 1px solid color-mix(in srgb, var(--theme-text-color) 10%, transparent);
+  padding-top: 0.8rem;
+}

@@ -40,6 +40,8 @@
               }
             </div>
           </div>
+        } @else if (content.lore; as lore) {
+          <app-lore-preview [entry]="lore" />
         }
       } @placeholder {
         <div class="hover-card-loading">Loading…</div>
