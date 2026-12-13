@@ -1,38 +1,38 @@
 <h1>D&D 5e Ancestries</h1>
 
 <div class="row g-3 align-items-start">
-  @if (ancestries.all().length) {
-    <div class="col-lg-4 ancestries-table">
-      <app-search-bar
-        idPrefix="ancestry"
-        itemLabel="ancestries"
-        [name]="filters.values.name()"
-        [text]="filters.values.text()"
-        textPlaceholder="Full-text search (traits, resistances, darkvision...)"
-        (nameChange)="filters.set('name', $event)"
-        (textChange)="filters.set('text', $event)"
-      />
+  <div class="col-lg-4 ancestries-table">
+    <app-search-bar
+      idPrefix="ancestry"
+      itemLabel="ancestries"
+      [name]="filters.values.name()"
+      [text]="filters.values.text()"
+      textPlaceholder="Full-text search (traits, resistances, darkvision...)"
+      (nameChange)="filters.set('name', $event)"
+      (textChange)="filters.set('text', $event)"
+    />
 
-      <app-reference-table
-        tableId="tbl-ancestries"
-        [data]="filteredAncestries()"
-        [columns]="columns"
-        [rowKey]="rowKey"
-        [selectedKey]="ancestries.selected()?.id || null"
-        [pageSize]="20"
-        [pageSizeOptions]="[20, -1]"
-        itemLabel="ancestries"
-        defaultSortKey="name"
-        [syncUrl]="true"
-        (rowClick)="ancestries.select($event)"
-      />
-    </div>
-  }
+    <app-reference-table
+      tableId="tbl-ancestries"
+      [data]="filteredAncestries()"
+      [loading]="ancestries.loading()"
+      [columns]="columns"
+      [rowKey]="rowKey"
+      [rowLink]="ancestries.linkOf"
+      [selectedKey]="ancestries.selected()?.id || null"
+      [pageSize]="20"
+      [pageSizeOptions]="[20, -1]"
+      itemLabel="ancestries"
+      defaultSortKey="name"
+      [syncUrl]="true"
+      (rowClick)="ancestries.select($event)"
+    />
+  </div>
   <div class="col-lg-8">
     <div class="display-detail-anchor d-lg-none"></div>
     @if (ancestries.selected(); as ancestry) {
       <app-ancestry [ancestry]="ancestry" />
-    } @else {
+    } @else if (!ancestries.loading()) {
       <div class="display-empty-state">
         <div class="display-empty-title">Select an Ancestry</div>
         <p>Choose an ancestry from the list to view its size, speed, and traits.</p>

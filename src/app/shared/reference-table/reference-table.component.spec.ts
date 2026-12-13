@@ -1,7 +1,7 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { Component } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { ActivatedRoute, Params, Router } from '@angular/router';
+import { ActivatedRoute, Params, Router, provideRouter } from '@angular/router';
 import { BehaviorSubject } from 'rxjs';
 
 import {
@@ -119,6 +119,70 @@ describe('ReferenceTableComponent', () => {
     hostFixture.detectChanges();
     const pill = hostFixture.nativeElement.querySelector('.custom-pill') as HTMLElement | null;
     expect(pill?.textContent?.trim()).toBe('Fireball!');
+  });
+
+  it('renders sortable header buttons with aria-sort', () => {
+    const headers = fixture.nativeElement.querySelectorAll('thead th') as NodeListOf<HTMLTableCellElement>;
+    expect(headers[0].getAttribute('aria-sort')).toBe('ascending');
+    expect(headers[1].getAttribute('aria-sort')).toBe('none');
+
+    const levelBtn = headers[1].querySelector('button.ref-sort-btn') as HTMLButtonElement | null;
+    expect(levelBtn).not.toBeNull();
+    levelBtn!.click();
+    fixture.detectChanges();
+
+    expect(headers[0].getAttribute('aria-sort')).toBe('none');
+    expect(headers[1].getAttribute('aria-sort')).toBe('ascending');
+  });
+
+  it('renders a button in the primary cell when rowLink is not provided', () => {
+    const emitted: TestRow[] = [];
+    component.rowClick.subscribe(r => emitted.push(r));
+    const btn = fixture.nativeElement.querySelector('tbody button.ref-row-btn') as HTMLButtonElement | null;
+    expect(btn).not.toBeNull();
+    btn!.click();
+    expect(emitted.map(r => r.id)).toEqual(['acid-splash']);
+  });
+
+  it('shows a loading message and aria-busy when loading is true', () => {
+    fixture.componentRef.setInput('data', []);
+    fixture.componentRef.setInput('loading', true);
+    fixture.detectChanges();
+    const table = fixture.nativeElement.querySelector('table') as HTMLTableElement;
+    expect(table.getAttribute('aria-busy')).toBe('true');
+    expect(fixture.nativeElement.textContent).toContain('Loading items');
+  });
+});
+
+describe('ReferenceTableComponent rowLink', () => {
+  it('renders a real link in the primary cell and lets modified clicks pass through', async () => {
+    await TestBed.configureTestingModule({
+      imports: [ReferenceTableComponent],
+      providers: [provideRouter([])]
+    }).compileComponents();
+
+    const fixture = TestBed.createComponent(ReferenceTableComponent<TestRow>);
+    const emitted: TestRow[] = [];
+    fixture.componentInstance.rowClick.subscribe(r => emitted.push(r));
+    fixture.componentRef.setInput('data', [{ id: 'fireball', name: 'Fireball', level: 3, school: 'Evocation' }]);
+    fixture.componentRef.setInput('columns', [{ key: 'name', label: 'Name', value: (r: TestRow) => r.name }]);
+    fixture.componentRef.setInput('rowLink', (r: TestRow) => ['/spells', r.id]);
+    fixture.detectChanges();
+
+    const link = fixture.nativeElement.querySelector('tbody a.ref-row-link') as HTMLAnchorElement | null;
+    expect(link?.getAttribute('href')).toBe('/spells/fireball');
+
+    // Ctrl-click should let the browser open a new tab without emitting rowClick
+    const ctrlClick = new MouseEvent('click', { bubbles: true, cancelable: true, ctrlKey: true });
+    link!.dispatchEvent(ctrlClick);
+    expect(ctrlClick.defaultPrevented).toBe(false);
+    expect(emitted).toEqual([]);
+
+    // Plain left-click prevents default and emits rowClick once (no double fire from <tr>)
+    const plainClick = new MouseEvent('click', { bubbles: true, cancelable: true, button: 0 });
+    link!.dispatchEvent(plainClick);
+    expect(plainClick.defaultPrevented).toBe(true);
+    expect(emitted.map(r => r.id)).toEqual(['fireball']);
   });
 });
 

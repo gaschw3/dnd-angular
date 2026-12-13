@@ -7,13 +7,15 @@
 
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <script>
-      // paint the saved theme background (or the default) so you don't get a white flash on first load.
+      // apply the saved theme class (or the default) before first paint so themes.scss paints the background
       (function () {
-        var bootColors = { royal: '#120e15', light: '#f4f6f9', greek: '#1a120d', dark: '#272b30', forest: '#0e120e', ice: '#05080f', rainbow: '#1b1424', end: '#110d12', stars: '#0b0d24', axiom: '#0b141d' };
+        var themes = ['royal', 'light', 'greek', 'dark', 'forest', 'ice', 'rainbow', 'end', 'stars', 'axiom'];
         var theme = 'dark';
-        try { theme = localStorage.getItem('theme') || theme; } catch (e) {}
-        document.documentElement.style.setProperty('--boot-bg-color', bootColors[theme] || bootColors.dark);
-        if (bootColors[theme]) document.documentElement.classList.add('theme-' + theme);
+        try {
+          var saved = localStorage.getItem('theme');
+          if (saved && themes.indexOf(saved) !== -1) theme = saved;
+        } catch (e) {}
+        document.documentElement.classList.add('theme-' + theme);
       })();
     </script>
     <meta name="description" content="A personal reference site for Explorers of the Candle Cove (EotCC) D&D 5e games." />

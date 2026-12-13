@@ -13,7 +13,7 @@ import {
   untracked
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { NgTemplateOutlet } from '@angular/common';
+import { Location, NgTemplateOutlet } from '@angular/common';
 import { ActivatedRoute, Params, Router } from '@angular/router';
 import { IconComponent } from 'src/app/shared/icon/icon.component';
 import { IconDefinition } from '@fortawesome/free-solid-svg-icons';
@@ -65,6 +65,9 @@ export class ReferenceTableComponent<T = any> implements OnInit {
   readonly data = input<T[] | null>([]);
   readonly columns = input<ReferenceTableColumn<T>[]>([]);
   readonly rowKey = input<((row: T) => string) | undefined>(undefined);
+  readonly rowLink = input<((row: T) => string | readonly unknown[] | null) | undefined>(undefined);
+  readonly primaryKey = input<string | null>(null);
+  readonly loading = input(false);
   readonly selectedKey = input<string | null>(null);
   readonly paging = input(true);
   readonly pageSize = input(10);
@@ -87,12 +90,15 @@ export class ReferenceTableComponent<T = any> implements OnInit {
     return map;
   });
 
+  readonly primaryColumnKey = computed(() => this.primaryKey() ?? this.columns().find(c => !c.action)?.key ?? null);
+
   readonly sortKey = linkedSignal<string | null>(() => this.defaultSortKey());
   readonly sortDir = linkedSignal<'asc' | 'desc'>(() => this.defaultSortDir());
   readonly activePageSize = linkedSignal<number>(() => this.pageSize());
 
   private route = inject(ActivatedRoute, { optional: true });
   private router = inject(Router, { optional: true });
+  private location = inject(Location, { optional: true });
   private destroyRef = inject(DestroyRef);
 
   readonly sortedRows = computed<T[]>(() => {
@@ -239,6 +245,56 @@ export class ReferenceTableComponent<T = any> implements OnInit {
       classes.push(custom);
     }
     return classes.join(' ');
+  }
+
+  isSortable(col: ReferenceTableColumn<T>): boolean {
+    return col.sortable !== false && !col.action;
+  }
+
+  getAriaSort(col: ReferenceTableColumn<T>): 'ascending' | 'descending' | 'none' | null {
+    if (!this.isSortable(col)) {
+      return null;
+    }
+    if (this.sortKey() !== col.key) {
+      return 'none';
+    }
+    return this.sortDir() === 'asc' ? 'ascending' : 'descending';
+  }
+
+  getRowHref(row: T): string | null {
+    const link = this.rowLink()?.(row);
+    if (!link) {
+      return null;
+    }
+    const url = typeof link === 'string'
+      ? link
+      : this.router
+        ? this.router.serializeUrl(this.router.createUrlTree([...link]))
+        : link.join('/');
+    return this.location ? this.location.prepareExternalUrl(url) : url;
+  }
+
+  onRowClick(row: T, event: MouseEvent): void {
+    const target = event.target as HTMLElement | null;
+    if (target?.closest('a, button, input, select, textarea')) {
+      return;
+    }
+    this.rowClick.emit(row);
+  }
+
+  onRowLinkClick(row: T, event: MouseEvent): void {
+    event.stopPropagation();
+    // let modified clicks (new tab/window) follow the native link
+    if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) {
+      return;
+    }
+    event.preventDefault();
+    this.rowClick.emit(row);
+  }
+
+  onRowButtonClick(row: T, event: MouseEvent): void {
+    event.stopPropagation();
+    this.rowClick.emit(row);
   }
 
   onActionClick(col: ReferenceTableColumn<T>, row: T, event: MouseEvent): void {

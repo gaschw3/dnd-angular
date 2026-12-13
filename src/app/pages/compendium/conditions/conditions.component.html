@@ -54,44 +54,44 @@
 </app-filter-panel>
 
 <div class="row g-3 align-items-start">
-  @if (conditions.all().length) {
-    <div class="col-xl-6 conditions-table">
-      <app-search-bar
-        idPrefix="condition"
-        itemLabel="conditions"
-        [name]="filters.values.name()"
-        [text]="filters.values.text()"
-        textPlaceholder="Full-text search (effects, saving throws, source...)"
-        (nameChange)="filters.set('name', $event)"
-        (textChange)="filters.set('text', $event)"
-      />
+  <div class="col-xl-6 conditions-table">
+    <app-search-bar
+      idPrefix="condition"
+      itemLabel="conditions"
+      [name]="filters.values.name()"
+      [text]="filters.values.text()"
+      textPlaceholder="Full-text search (effects, saving throws, source...)"
+      (nameChange)="filters.set('name', $event)"
+      (textChange)="filters.set('text', $event)"
+    />
 
-      <app-reference-table
-        tableId="tbl-conditions"
-        [data]="shownConditions()"
-        [columns]="columns"
-        [rowKey]="rowKey"
-        [selectedKey]="conditions.selected()?.id || null"
-        [pageSize]="20"
-        [pageSizeOptions]="[20, -1]"
-        itemLabel="conditions"
-        defaultSortKey="name"
-        [syncUrl]="true"
-        (rowClick)="conditions.select($event)"
-      >
-        <ng-template appTableCell="name" let-condition>
-          <span>{{ condition.name }}</span>
-          <app-change-badge [change]="condition.change" [note]="condition.changeNote" />
-        </ng-template>
-      </app-reference-table>
-    </div>
-  }
+    <app-reference-table
+      tableId="tbl-conditions"
+      [data]="shownConditions()"
+      [loading]="conditions.loading()"
+      [columns]="columns"
+      [rowKey]="rowKey"
+      [rowLink]="conditions.linkOf"
+      [selectedKey]="conditions.selected()?.id || null"
+      [pageSize]="20"
+      [pageSizeOptions]="[20, -1]"
+      itemLabel="conditions"
+      defaultSortKey="name"
+      [syncUrl]="true"
+      (rowClick)="conditions.select($event)"
+    >
+      <ng-template appTableCell="name" let-condition>
+        <span>{{ condition.name }}</span>
+        <app-change-badge [change]="condition.change" [note]="condition.changeNote" />
+      </ng-template>
+    </app-reference-table>
+  </div>
 
   <div class="col-xl-6 display-detail-pane">
     <div class="display-detail-anchor d-xl-none"></div>
     @if (conditions.selected(); as condition) {
       <app-condition [condition]="condition" />
-    } @else {
+    } @else if (!conditions.loading()) {
       <div class="display-empty-state">
         <div class="display-empty-title">Select a Condition</div>
         <p>Choose a condition, status, or disease from the table to view its effects.</p>

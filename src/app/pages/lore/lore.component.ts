@@ -1,6 +1,6 @@
-import { Component, DestroyRef, computed, inject, signal } from '@angular/core';
+import { Component, computed, inject } from '@angular/core';
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
-import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { RouterLink } from '@angular/router';
 import { EMPTY, catchError } from 'rxjs';
 import {
   faBookOpen,
@@ -22,6 +22,7 @@ import {
 } from 'src/app/models/lore';
 import { IconComponent } from 'src/app/shared/icon/icon.component';
 import { loadStylesheet } from 'src/app/shared/helpers/stylesheet';
+import { choiceParam, createQueryFilters, textParam } from 'src/app/shared/list-page/query-filters';
 import { DndDataService } from 'src/app/shared/services/dnd-data.service';
 
 const CATEGORY_ORDER: readonly LoreCategory[] = ['deity', 'recap', 'essay', 'in-world'];
@@ -46,30 +47,20 @@ export class LoreComponent {
   readonly categorySingular = LORE_CATEGORY_SINGULAR;
 
   private readonly data = inject(DndDataService);
-  private readonly route = inject(ActivatedRoute);
-  private readonly router = inject(Router);
-  private readonly destroyRef = inject(DestroyRef);
-  private querySyncTimer: ReturnType<typeof setTimeout> | undefined;
 
   readonly allEntries = toSignal(this.data.getLoreIndex(), { initialValue: [] as LoreSummary[] });
-  readonly selectedCategory = signal<LoreCategory | 'all'>('all');
-  readonly selectedTag = signal<string | null>(null);
-  readonly query = signal('');
+  readonly filters = createQueryFilters({
+    category: choiceParam<LoreCategory | 'all'>(['all', ...CATEGORY_ORDER], 'all'),
+    tag: textParam(),
+    q: textParam()
+  });
+  readonly selectedCategory = this.filters.values.category;
+  readonly selectedTag = computed(() => this.filters.values.tag() || null);
+  readonly query = this.filters.values.q;
+  readonly hasActiveFilter = this.filters.active;
 
   constructor() {
     loadStylesheet('lore.css').pipe(catchError(() => EMPTY), takeUntilDestroyed()).subscribe();
-    this.destroyRef.onDestroy(() => clearTimeout(this.querySyncTimer));
-    this.route.queryParamMap.pipe(takeUntilDestroyed()).subscribe(params => {
-      const cat = params.get('category');
-      this.selectedCategory.set(
-        cat && CATEGORY_ORDER.includes(cat as LoreCategory) ? (cat as LoreCategory) : 'all'
-      );
-      this.selectedTag.set(params.get('tag') || null);
-      const nextQ = params.get('q') || '';
-      if (nextQ !== this.query().trim()) {
-        this.query.set(nextQ);
-      }
-    });
   }
 
   readonly categoryCounts = computed(() => {
@@ -144,10 +135,6 @@ export class LoreComponent {
     });
   });
 
-  readonly hasActiveFilter = computed(
-    () => this.selectedCategory() !== 'all' || this.selectedTag() !== null || this.query().trim().length > 0
-  );
-
   // Show the first entry as a wide editorial spotlight when browsing unfiltered with 2+ posts
   readonly featuredEntry = computed<LoreSummary | null>(() => {
     if (this.hasActiveFilter()) {
@@ -164,26 +151,19 @@ export class LoreComponent {
   });
 
   setCategory(cat: LoreCategory | 'all'): void {
-    this.selectedCategory.set(cat);
-    this.syncQuery();
+    this.filters.set('category', cat);
   }
 
   toggleTag(tag: string): void {
-    this.selectedTag.update(cur => (cur === tag ? null : tag));
-    this.syncQuery();
+    this.filters.set('tag', this.selectedTag() === tag ? '' : tag);
   }
 
   onQueryInput(value: string): void {
-    this.query.set(value);
-    clearTimeout(this.querySyncTimer);
-    this.querySyncTimer = setTimeout(() => this.syncQuery(), 200);
+    this.filters.set('q', value);
   }
 
   clearFilters(): void {
-    this.selectedCategory.set('all');
-    this.selectedTag.set(null);
-    this.query.set('');
-    this.syncQuery();
+    this.filters.reset();
   }
 
   categoryIcon(category: LoreCategory): IconDefinition {
@@ -197,20 +177,5 @@ export class LoreComponent {
       default:
         return this.faBookOpen;
     }
-  }
-
-  private syncQuery(): void {
-    clearTimeout(this.querySyncTimer);
-    const queryParams: Record<string, string | null> = {
-      category: this.selectedCategory() === 'all' ? null : this.selectedCategory(),
-      tag: this.selectedTag(),
-      q: this.query().trim() || null
-    };
-    this.router.navigate([], {
-      relativeTo: this.route,
-      queryParams,
-      queryParamsHandling: 'merge',
-      replaceUrl: true
-    });
   }
 }

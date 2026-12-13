@@ -12,9 +12,9 @@ body {
   margin: 0;
   min-height: 100%;
   min-width: auto !important;
-  // set by index.html to avoid white flash on first load
-  --bs-body-bg: var(--theme-bg-color, var(--boot-bg-color));
-  background-color: var(--theme-bg-color, var(--boot-bg-color)) !important;
+  // fallback matches .theme-dark in case the inline boot script is blocked
+  --bs-body-bg: var(--theme-bg-color, #272b30);
+  background-color: var(--theme-bg-color, #272b30) !important;
 }
 
 app-root {
@@ -69,7 +69,7 @@ app-root {
   }
 
   // nav, button, and outline links have their own chrome and don't need underlines
-  a:is(.btn, .nav-link, .navbar-brand, .dropdown-item, .list-group-item, .skip-link) {
+  a:is(.btn, .nav-link, .navbar-brand, .dropdown-item, .list-group-item, .skip-link, .ref-row-link) {
     text-decoration: none;
   }
 

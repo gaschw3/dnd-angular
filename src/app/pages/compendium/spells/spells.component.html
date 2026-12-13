@@ -253,58 +253,58 @@
 }
 
 <div class="row g-3 align-items-start">
-  @if (spells.all().length) {
-    <div class="col-xl-6 spell-table">
-      <app-search-bar
-        idPrefix="spell"
-        itemLabel="spells"
-        [name]="filters.values.name()"
-        [text]="filters.values.text()"
-        textPlaceholder="Full-text search (description, damage, components...)"
-        (nameChange)="filters.set('name', $event)"
-        (textChange)="filters.set('text', $event)"
-      />
+  <div class="col-xl-6 spell-table">
+    <app-search-bar
+      idPrefix="spell"
+      itemLabel="spells"
+      [name]="filters.values.name()"
+      [text]="filters.values.text()"
+      textPlaceholder="Full-text search (description, damage, components...)"
+      (nameChange)="filters.set('name', $event)"
+      (textChange)="filters.set('text', $event)"
+    />
 
-      <app-reference-table
-        tableId="tbl-spells"
-        [data]="filteredSpells()"
-        [columns]="columns"
-        [rowKey]="rowKey"
-        [selectedKey]="spells.selected()?.id || null"
-        [pageSize]="15"
-        [pageSizeOptions]="[15, 30, 60, -1]"
-        itemLabel="spells"
-        defaultSortKey="name"
-        [syncUrl]="true"
-        (rowClick)="spells.select($event)"
-      >
-        <ng-template appTableCell="name" let-spell>
-          <span [class.strikethrough]="spell.replaced">{{ spell.name }}</span>
-          @if (spell.concentration) {
-            <span class="spell-tag-badge" title="Concentration">C</span>
-          }
-          @if (spell.ritual) {
-            <span class="spell-tag-badge" title="Ritual">R</span>
-          }
-          <app-change-badge [change]="spell.change" [note]="spell.changeNote" />
-        </ng-template>
-        <ng-template appTableCell="school" let-spell>
-          @if (spell.school?.abbrev || spell.school?.name; as abbrev) {
-            <span
-              [class]="'spell-school-pill spell-pill-' + (spell.school?.name || '').toLowerCase()"
-              [title]="spell.school?.name || ''"
-            >{{ abbrev }}</span>
-          }
-        </ng-template>
-      </app-reference-table>
-    </div>
-  }
+    <app-reference-table
+      tableId="tbl-spells"
+      [data]="filteredSpells()"
+      [loading]="spells.loading()"
+      [columns]="columns"
+      [rowKey]="rowKey"
+      [rowLink]="spells.linkOf"
+      [selectedKey]="spells.selected()?.id || null"
+      [pageSize]="15"
+      [pageSizeOptions]="[15, 30, 60, -1]"
+      itemLabel="spells"
+      defaultSortKey="name"
+      [syncUrl]="true"
+      (rowClick)="spells.select($event)"
+    >
+      <ng-template appTableCell="name" let-spell>
+        <span [class.strikethrough]="spell.replaced">{{ spell.name }}</span>
+        @if (spell.concentration) {
+          <span class="spell-tag-badge" title="Concentration">C</span>
+        }
+        @if (spell.ritual) {
+          <span class="spell-tag-badge" title="Ritual">R</span>
+        }
+        <app-change-badge [change]="spell.change" [note]="spell.changeNote" />
+      </ng-template>
+      <ng-template appTableCell="school" let-spell>
+        @if (spell.school?.abbrev || spell.school?.name; as abbrev) {
+          <span
+            [class]="'spell-school-pill spell-pill-' + (spell.school?.name || '').toLowerCase()"
+            [title]="spell.school?.name || ''"
+          >{{ abbrev }}</span>
+        }
+      </ng-template>
+    </app-reference-table>
+  </div>
 
   <div class="col-xl-6 display-detail-pane">
     <div class="display-detail-anchor d-xl-none"></div>
     @if (spells.selected(); as spell) {
       <app-spell [spell]="spell" />
-    } @else {
+    } @else if (!spells.loading()) {
       <div class="display-empty-state">
         <div class="display-empty-title">Select a Spell</div>
         <p>Choose a spell from the table to view its casting time, range, components, and full description.</p>

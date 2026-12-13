@@ -12,6 +12,34 @@
   cursor: pointer;
 }
 
+.ref-sort-btn {
+  display: inline-flex;
+  align-items: center;
+  width: 100%;
+  justify-content: flex-start;
+  background: none;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  font: inherit;
+  text-align: inherit;
+  cursor: pointer;
+  border-radius: 0.15rem;
+
+  &:focus-visible {
+    outline: 2px solid var(--theme-primary);
+    outline-offset: 2px;
+  }
+}
+
+.ref-header-row th.text-center .ref-sort-btn {
+  justify-content: center;
+}
+
+.ref-header-row th.text-end .ref-sort-btn {
+  justify-content: flex-end;
+}
+
 .sort-indicator {
   font-size: 0.72em;
   opacity: 0.65;
@@ -20,6 +48,30 @@
 
 .ref-data-row {
   cursor: pointer;
+}
+
+.ref-row-link,
+.ref-row-btn {
+  color: inherit;
+  text-decoration: none;
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  text-align: inherit;
+  cursor: pointer;
+  border-radius: 0.15rem;
+
+  &:hover,
+  &:focus-visible {
+    color: inherit;
+    text-decoration: underline;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--theme-primary);
+    outline-offset: 2px;
+  }
 }
 
 .ref-table-footer {

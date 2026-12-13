@@ -52,57 +52,57 @@
 </app-filter-panel>
 
 <div class="row g-3 align-items-start">
-  @if (items.all().length) {
-    <div class="col-xl-7 item-table">
-      <app-search-bar
-        idPrefix="item"
-        itemLabel="items"
-        [name]="filters.values.name()"
-        [text]="filters.values.text()"
-        textPlaceholder="Full-text search (description, properties, type, source...)"
-        (nameChange)="filters.set('name', $event)"
-        (textChange)="filters.set('text', $event)"
-      />
+  <div class="col-xl-7 item-table">
+    <app-search-bar
+      idPrefix="item"
+      itemLabel="items"
+      [name]="filters.values.name()"
+      [text]="filters.values.text()"
+      textPlaceholder="Full-text search (description, properties, type, source...)"
+      (nameChange)="filters.set('name', $event)"
+      (textChange)="filters.set('text', $event)"
+    />
 
-      <app-reference-table
-        tableId="tbl-items"
-        [data]="filteredItems()"
-        [columns]="columns"
-        [rowKey]="rowKey"
-        [selectedKey]="items.selected()?.id || null"
-        [pageSize]="15"
-        [pageSizeOptions]="[15, 30, 60, -1]"
-        itemLabel="items"
-        defaultSortKey="name"
-        [syncUrl]="true"
-        (rowClick)="items.select($event)"
-      >
-        <ng-template appTableCell="name" let-item>
-          @if (item.hasHtmlName) {
-            <span [innerHTML]="item.name"></span>
-          } @else {
-            {{ item.name }}
-          }
-          @if (item.reqAttune) {
-            <span class="spell-tag-badge" title="Requires Attunement">A</span>
-          }
-        </ng-template>
-        <ng-template appTableCell="rarity" let-item>
-          @if (item.rarityLabel) {
-            <span [class]="'item-rarity-pill item-rarity-' + item.raritySlug">{{ item.rarityLabel }}</span>
-          } @else {
-            —
-          }
-        </ng-template>
-      </app-reference-table>
-    </div>
-  }
+    <app-reference-table
+      tableId="tbl-items"
+      [data]="filteredItems()"
+      [loading]="items.loading()"
+      [columns]="columns"
+      [rowKey]="rowKey"
+      [rowLink]="items.linkOf"
+      [selectedKey]="items.selected()?.id || null"
+      [pageSize]="15"
+      [pageSizeOptions]="[15, 30, 60, -1]"
+      itemLabel="items"
+      defaultSortKey="name"
+      [syncUrl]="true"
+      (rowClick)="items.select($event)"
+    >
+      <ng-template appTableCell="name" let-item>
+        @if (item.hasHtmlName) {
+          <span [innerHTML]="item.name"></span>
+        } @else {
+          {{ item.name }}
+        }
+        @if (item.reqAttune) {
+          <span class="spell-tag-badge" title="Requires Attunement">A</span>
+        }
+      </ng-template>
+      <ng-template appTableCell="rarity" let-item>
+        @if (item.rarityLabel) {
+          <span [class]="'item-rarity-pill item-rarity-' + item.raritySlug">{{ item.rarityLabel }}</span>
+        } @else {
+          —
+        }
+      </ng-template>
+    </app-reference-table>
+  </div>
 
   <div class="col-xl-5 display-detail-pane">
     <div class="display-detail-anchor d-xl-none"></div>
     @if (items.selected(); as item) {
       <app-item [item]="item" />
-    } @else {
+    } @else if (!items.loading()) {
       <div class="display-empty-state">
         <div class="display-empty-title">Select an Item</div>
         <p>Choose an item from the table to view its rarity, value, properties, and full description.</p>
