@@ -1,4 +1,4 @@
-import { Component, forwardRef, input, signal } from '@angular/core';
+import { Component, forwardRef, input } from '@angular/core';
 import { faChevronDown } from '@fortawesome/free-solid-svg-icons';
 
 import { LoreWidget } from 'src/app/models/lore';
@@ -11,23 +11,19 @@ import { LoreBlocksComponent } from '../lore-blocks/lore-blocks.component';
   selector: 'app-lore-spoiler',
   imports: [IconComponent, RichTextPipe, forwardRef(() => LoreBlocksComponent)],
   template: `
-    <div class="lore-spoiler" [class.is-open]="open()">
-      <button type="button" class="lore-spoiler-trigger" [attr.aria-expanded]="open()" (click)="open.set(!open())">
+    <details class="lore-spoiler">
+      <summary class="lore-spoiler-trigger">
         <fa-icon class="lore-spoiler-chevron" [icon]="faChevronDown" aria-hidden="true" />
         <span [innerHtml]="(widget().attrs['label'] || 'Reveal Hidden Lore') | richText"></span>
-      </button>
-      @if (open()) {
-        <div class="lore-spoiler-body">
-          <app-lore-blocks [blocks]="widget().body" [nested]="true" />
-        </div>
-      }
-    </div>
+      </summary>
+      <div class="lore-spoiler-body">
+        <app-lore-blocks [blocks]="widget().body" [nested]="true" />
+      </div>
+    </details>
   `,
   styleUrls: ['./spoiler.component.scss']
 })
 export class LoreSpoilerComponent {
   readonly widget = input.required<LoreWidget>();
-  readonly open = signal(false);
-
   readonly faChevronDown = faChevronDown;
 }

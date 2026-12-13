@@ -1,24 +1,12 @@
 @if (dndClass(); as cls) {
   <div class="row g-3 mt-1">
     <div class="col-lg-4">
-      <div class="card mb-3">
-        <button
-          type="button"
-          class="class-overview-toggle"
-          [attr.aria-expanded]="overviewExpanded()"
-          aria-controls="class-overview-body"
-          (click)="toggleOverview()"
-        >
+      <details class="card mb-3 class-overview" open>
+        <summary class="class-overview-toggle">
           <span class="class-overview-title">Class Overview</span>
-          <fa-icon
-            class="class-overview-chevron"
-            [class.collapsed]="!overviewExpanded()"
-            [icon]="faChevronDown"
-            aria-hidden="true"
-          />
-        </button>
-        @if (overviewExpanded()) {
-          <div id="class-overview-body" class="card-body class-overview-card pt-2">
+          <fa-icon class="class-overview-chevron" [icon]="faChevronDown" aria-hidden="true" />
+        </summary>
+        <div id="class-overview-body" class="card-body class-overview-card pt-2">
             <h3 class="display-section-heading">Hit Points</h3>
           <div class="class-stat-line"><strong>Hit Dice:</strong> {{ cls.hd }}</div>
           <div class="class-stat-line"><strong>HP at 1st Level:</strong> {{ cls.hpAtFirstLevel }}</div>
@@ -72,9 +60,8 @@
           @if (multi().proficiencies.skills) {
             <div class="class-stat-line"><strong>Skills:</strong> {{ multi().proficiencies.skills }}</div>
           }
-          </div>
-        }
-      </div>
+        </div>
+      </details>
 
       <div class="class-sticky-sidebar sticky-top">
         <app-subclass-picker

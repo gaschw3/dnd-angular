@@ -138,7 +138,7 @@
                   <ol class="lore-toc-list">
                     @for (item of art.toc; track item.id) {
                       <li [class]="'lore-toc-lvl-' + item.level">
-                        <a [href]="'#' + item.id" (click)="scrollToSection(item.id, $event)">{{ item.text }}</a>
+                        <a routerLink="./" [fragment]="item.id">{{ item.text }}</a>
                       </li>
                     }
                   </ol>
@@ -217,15 +217,16 @@
 }
 
 @if (lightbox(); as img) {
-  <div
-    class="lore-lightbox-backdrop"
-    role="dialog"
-    aria-modal="true"
+  <dialog
+    #lightboxDialog
+    class="lore-lightbox-dialog"
+    tabindex="-1"
     [attr.aria-label]="img.alt || 'Image preview'"
+    (cancel)="$event.preventDefault(); closeLightbox()"
+    (keydown.escape)="$event.preventDefault(); closeLightbox()"
     (click)="onLightboxBackdropClick($event)"
-    (keydown.escape)="closeLightbox()"
   >
-    <div class="lore-lightbox-frame" tabindex="-1">
+    <div class="lore-lightbox-frame">
       <button
         type="button"
         class="lore-lightbox-close"
@@ -239,5 +240,5 @@
         <p class="lore-lightbox-caption" [innerHtml]="img.caption | richText"></p>
       }
     </div>
-  </div>
+  </dialog>
 }

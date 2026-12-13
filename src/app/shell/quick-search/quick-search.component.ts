@@ -1,4 +1,4 @@
-import { Component, DestroyRef, ElementRef, HostListener, afterRenderEffect, computed, effect, inject, signal, untracked, viewChild } from '@angular/core';
+import { Component, DestroyRef, ElementRef, afterRenderEffect, computed, effect, inject, signal, untracked, viewChild } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Router } from '@angular/router';
 import { Observable, catchError, map, merge, of } from 'rxjs';
@@ -34,6 +34,7 @@ interface SearchEntry {
 export class QuickSearchComponent {
   readonly faSearch = faSearch;
   readonly faThumbtack = faThumbtack;
+  private readonly dialogEl = viewChild<ElementRef<HTMLDialogElement>>('dialogEl');
   private readonly searchInput = viewChild<ElementRef<HTMLInputElement>>('searchInput');
 
   private readonly search = inject(QuickSearchService);
@@ -87,8 +88,16 @@ export class QuickSearchComponent {
       }
     });
 
-    // focus the box each time the dialog opens (the input only exists while open)
+    // promote to the top layer and focus the input each time the dialog mounts
     afterRenderEffect(() => {
+      const dialog = this.dialogEl()?.nativeElement;
+      if (dialog && !dialog.open) {
+        if (typeof dialog.showModal === 'function') {
+          dialog.showModal();
+        } else {
+          dialog.setAttribute('open', '');
+        }
+      }
       const input = this.searchInput()?.nativeElement;
       input?.focus();
       input?.select();
@@ -96,16 +105,8 @@ export class QuickSearchComponent {
   }
 
   // Ctrl+G is handled by AppComponent, since this component isn't loaded until idle or first use
-  @HostListener('document:keydown', ['$event'])
   onKeydown(event: KeyboardEvent): void {
-    if (!this.isOpen()) {
-      return;
-    }
-
-    if (event.key === 'Escape') {
-      event.preventDefault();
-      this.close();
-    } else if (event.key === 'ArrowDown') {
+    if (event.key === 'ArrowDown') {
       event.preventDefault();
       const max = Math.max(0, this.results().length - 1);
       this.activeIndex.set(Math.min(max, this.activeIndex() + 1));

@@ -537,22 +537,23 @@
 }
 
 // Lightbox modal
-.lore-lightbox-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: 1200;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 1.5rem;
-  background: rgba(8, 10, 14, 0.86);
-  backdrop-filter: blur(4px);
+.lore-lightbox-dialog {
+  max-width: min(92vw, 76rem);
+  max-height: 90vh;
+  margin: auto;
+  padding: 0;
+  border: none;
+  background: transparent;
+  overflow: visible;
+
+  &::backdrop {
+    background: rgba(8, 10, 14, 0.86);
+    backdrop-filter: blur(4px);
+  }
 }
 
 .lore-lightbox-frame {
   position: relative;
-  max-width: min(92vw, 76rem);
-  max-height: 90vh;
   display: flex;
   flex-direction: column;
   align-items: center;

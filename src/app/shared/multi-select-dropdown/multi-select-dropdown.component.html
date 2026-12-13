@@ -28,11 +28,12 @@
           }
           <div class="display-chip-row">
             @for (choice of group.choices; track choice.option) {
+              @let active = selectedSet().has(choice.option);
               <button
                 type="button"
                 class="display-chip-btn"
-                [class.active]="selected().includes(choice.option)"
-                [attr.aria-pressed]="selected().includes(choice.option)"
+                [class.active]="active"
+                [attr.aria-pressed]="active"
                 (click)="toggled.emit(choice.option)"
               >
                 {{ choice.label }}

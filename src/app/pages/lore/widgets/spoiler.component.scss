@@ -19,6 +19,11 @@
   font-size: 0.94rem;
   text-align: left;
   cursor: pointer;
+  list-style: none;
+
+  &::-webkit-details-marker {
+    display: none;
+  }
 }
 
 .lore-spoiler-chevron {
@@ -26,7 +31,7 @@
   transition: transform 0.2s ease;
 }
 
-.lore-spoiler.is-open .lore-spoiler-chevron {
+.lore-spoiler[open] .lore-spoiler-chevron {
   transform: rotate(180deg);
 }
 

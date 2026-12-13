@@ -1,4 +1,4 @@
-import { Component, HostListener, computed, effect, inject, signal } from '@angular/core';
+import { Component, ElementRef, afterRenderEffect, computed, effect, inject, signal, viewChild } from '@angular/core';
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { Title } from '@angular/platform-browser';
 import { ActivatedRoute, RouterLink } from '@angular/router';
@@ -102,6 +102,8 @@ export class LoreReaderComponent {
     );
   });
 
+  private readonly lightboxDialog = viewChild<ElementRef<HTMLDialogElement>>('lightboxDialog');
+
   readonly isPinned = computed(() => {
     const art = this.article();
     return art ? this.bookmarks.isBookmarked(`/lore/${art.id}`) : false;
@@ -115,6 +117,17 @@ export class LoreReaderComponent {
         this.titleService.setTitle(`${art.title} · Lore`);
       } else if (!this.loading()) {
         this.titleService.setTitle('Entry Not Found · Lore');
+      }
+    });
+
+    afterRenderEffect(() => {
+      const dialog = this.lightboxDialog()?.nativeElement;
+      if (dialog && !dialog.open) {
+        if (typeof dialog.showModal === 'function') {
+          dialog.showModal();
+        } else {
+          dialog.setAttribute('open', '');
+        }
       }
     });
   }
@@ -151,22 +164,6 @@ export class LoreReaderComponent {
 
   onLightboxBackdropClick(event: MouseEvent): void {
     if (event.target === event.currentTarget) {
-      this.closeLightbox();
-    }
-  }
-
-  scrollToSection(id: string, event: Event): void {
-    event.preventDefault();
-    const target = document.getElementById(id);
-    if (target) {
-      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-  }
-
-  @HostListener('document:keydown.escape', ['$event'])
-  onEscape(event: Event): void {
-    if (this.lightbox()) {
-      event.preventDefault();
       this.closeLightbox();
     }
   }

@@ -2,6 +2,11 @@
 @use './form-icons' as *;
 
 
+html {
+  // keeps anchor targets and scrollIntoView clear of the sticky navbar
+  scroll-padding-top: 80px;
+}
+
 html,
 body {
   margin: 0;
