@@ -45,7 +45,7 @@ describe('ThemeService fonts', () => {
 
   it('matches the font used in each theme stylesheet', () => {
     for (const { id, font } of THEME_DESTINATIONS) {
-      const scss = readFileSync(join(process.cwd(), 'src/scss-theme/themes', `_${id}.scss`), 'utf8');
+      const scss = readFileSync(join(process.cwd(), 'src/styles/themes', `_${id}.scss`), 'utf8');
       const used = /--theme-header-font: "([^"]+)"/.exec(scss)?.[1];
       expect(font?.split(':')[0].replaceAll('+', ' ') ?? 'Segoe UI', id).toBe(used);
     }

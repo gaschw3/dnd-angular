@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { relative, resolve } from 'node:path';
 
-import { MAX_ZOOM, WORLD_HEIGHT, WORLD_WIDTH } from 'src/app/controllers/hexmap/map-config';
+import { MAX_ZOOM, WORLD_HEIGHT, WORLD_WIDTH } from 'src/app/pages/hexmap/map-config';
 import { normalizeClass } from 'src/app/models/dnd-class';
 import { GAZETTEER_FIELDS, GazetteerIndexEntry, GazetteerRegionFile } from 'src/app/models/gazetteer';
 import {
@@ -16,7 +16,7 @@ import {
 import { NAME_KINDS, NameCultureFile, NameCultureIndexEntry, availableKinds, compileCulture, generateNames, mulberry32 } from 'src/app/models/name-generator';
 import { poolForToken, templateTokens } from 'src/app/models/name-generator/culture';
 import { usableTemplates } from 'src/app/models/name-generator/generate';
-import { DAMAGE_TYPES } from 'src/app/controllers/spells/spell-filters';
+import { DAMAGE_TYPES } from 'src/app/pages/compendium/spells/spell-filters';
 import { capitalize, extractEntryText } from 'src/app/shared/helpers/format.utils';
 import { parseJsonc } from 'src/app/shared/helpers/jsonc';
 import { normalizeRule, ruleTypeLabel } from 'src/app/models/rule';

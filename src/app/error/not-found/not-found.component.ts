@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 
-import { CavePromptComponent } from 'src/app/shared/eggs/cave-prompt/cave-prompt.component';
+import { CavePromptComponent } from 'src/app/effects/eggs/cave-prompt/cave-prompt.component';
 
 @Component({
   imports: [CavePromptComponent],

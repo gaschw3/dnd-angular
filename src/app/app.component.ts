@@ -7,17 +7,17 @@ import { IconComponent } from 'src/app/shared/icon/icon.component';
 import { faBook, faGear, faSearch, faThumbtack } from '@fortawesome/free-solid-svg-icons';
 import { faSuperpowers } from '@fortawesome/free-brands-svg-icons';
 
-import { ParticlesComponent } from './shared/particles/particles.component';
-import { BookmarksTrayComponent } from './shared/bookmarks-tray/bookmarks-tray.component';
-import { BookshelfComponent } from './shared/eggs/bookshelf/bookshelf.component';
-import { DiceTrayComponent } from './shared/dice/dice-tray.component';
-import { HoverCardComponent } from './shared/hover-card/hover-card.component';
-import { QuickSearchComponent } from './shared/quick-search/quick-search.component';
-import { QuickSearchService } from './shared/quick-search/quick-search.service';
-import { ScrollTopComponent } from './shared/scroll-top/scroll-top.component';
+import { ParticlesComponent } from './effects/particles/particles.component';
+import { BookmarksTrayComponent } from './shell/bookmarks-tray/bookmarks-tray.component';
+import { BookshelfComponent } from './effects/eggs/bookshelf/bookshelf.component';
+import { DiceTrayComponent } from './shell/dice-tray/dice-tray.component';
+import { HoverCardComponent } from './shell/hover-card/hover-card.component';
+import { QuickSearchComponent } from './shell/quick-search/quick-search.component';
+import { QuickSearchService } from './shell/quick-search/quick-search.service';
+import { ScrollTopComponent } from './shell/scroll-top/scroll-top.component';
 import { BookmarksService } from './shared/services/bookmarks.service';
 import { ThemeService } from './shared/services/theme.service';
-import { UpdateBannerComponent } from './shared/update-banner/update-banner.component';
+import { UpdateBannerComponent } from './shell/update-banner/update-banner.component';
 
 // index.html has the gtag id
 declare const gtag: ((command: 'event', name: 'page_view', params: { page_path: string; page_location: string }) => void) | undefined;

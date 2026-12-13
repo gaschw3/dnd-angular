@@ -29,7 +29,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = path.resolve(__dirname, '..');
 const OUT_DIR = path.join(ROOT_DIR, 'src', 'assets', 'map');
 
-// shared with src/app/controllers/hexmap/map-config.ts
+// shared with src/app/pages/hexmap/map-config.ts
 const WORLD_SPEC_PATH = path.join(ROOT_DIR, 'src', 'app', 'controllers', 'hexmap', 'map-world.json');
 const {
   worldWidth: WORLD_WIDTH,
@@ -111,7 +111,7 @@ async function buildWorldTiles(cache) {
   const nativeZoom = Math.ceil(Math.log2(Math.max(width, height) / TILE_SIZE));
   if (width !== WORLD_WIDTH || height !== WORLD_HEIGHT || nativeZoom !== NATIVE_ZOOM) {
     throw new Error(
-      `World image is ${width}x${height} (native zoom ${nativeZoom}); update src/app/controllers/hexmap/map-world.json`
+      `World image is ${width}x${height} (native zoom ${nativeZoom}); update src/app/pages/hexmap/map-world.json`
     );
   }
 
