@@ -29,7 +29,7 @@ bootstrapApplication(AppComponent, {
 
     // easter egg for F12 openers. Only loaded once the page is idle
     whenIdle(() =>
-      import('./app/shared/eggs/console')
+      import('./app/effects/eggs/console')
         .then(eggs => eggs.installConsoleEggs(app.injector))
         .catch(() => undefined)
     );

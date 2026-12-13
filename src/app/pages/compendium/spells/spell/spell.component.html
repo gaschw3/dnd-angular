@@ -1,0 +1,132 @@
+@if (spell(); as s) {
+  <div class="pb-4" [class]="'spell-school-' + schoolKey()">
+    <div class="card">
+      <div class="card-body">
+        <!-- easter egg: clicking a marked spell's name casts it (effects/eggs/spell-effects) -->
+        <app-detail-header
+          [title]="s.name"
+          [source]="s.source"
+          [change]="s.change"
+          [changeNote]="s.changeNote"
+          [strikethrough]="!!s.replaced"
+          (click)="onHeaderClick($event)"
+        >
+          @if (castable()) {
+            <sup detail-title-suffix class="spell-cast-mark">
+              <fa-icon [icon]="faFeatherPointed" />
+            </sup>
+          }
+          <div detail-description>
+            @if (s.replaced) {
+              <p class="display-subtitle mb-1">
+                <strong>Replaced — See: </strong>
+                <span [innerHtml]="'{@spell ' + s.replaced + '}' | richText"></span>
+              </p>
+            }
+            <div class="display-header-pills">
+              <span class="display-meta-pill">
+                <span class="display-meta-label">Level</span>
+                <span class="display-meta-value">{{ levelLabel() }}</span>
+              </span>
+              @if (s.school?.name; as schoolName) {
+                <span class="display-meta-pill spell-meta-school">
+                  <span class="display-meta-label">School</span>
+                  <span class="display-meta-value">{{ schoolName }}</span>
+                </span>
+              }
+              @if (s.saves.length) {
+                <span class="display-meta-pill">
+                  <span class="display-meta-label">Save</span>
+                  <span class="display-meta-value">{{ s.saves.join(', ') }}</span>
+                </span>
+              }
+              @if (s.attacks.length) {
+                <span class="display-meta-pill">
+                  <span class="display-meta-label">Attack</span>
+                  <span class="display-meta-value">{{ s.attacks.join(', ') }}</span>
+                </span>
+              }
+              @if (s.damageTypes.length) {
+                <span class="display-meta-pill">
+                  <span class="display-meta-label">Damage</span>
+                  <span class="display-meta-value">{{ s.damageTypes.join(', ') }}</span>
+                </span>
+              }
+            </div>
+          </div>
+
+          <span detail-meta class="display-meta-pill">
+            <span class="display-meta-label">Casting Time</span>
+            <span class="display-meta-value">{{ castingTimeLabel() }}</span>
+          </span>
+          <span detail-meta class="display-meta-pill">
+            <span class="display-meta-label">Range</span>
+            <span class="display-meta-value">{{ s.range }}</span>
+          </span>
+          <span detail-meta class="display-meta-pill">
+            <span class="display-meta-label">Components</span>
+            @if (s.material.costly) {
+              <span class="text--gp" title="Costly material">
+                <fa-icon [icon]="faCoins" /><span class="visually-hidden">Costly material</span>
+              </span>
+            }
+            @if (s.material.consumed) {
+              <span class="text--gp" title="Consumed by the spell">
+                <fa-icon [icon]="faFireFlameCurved" /><span class="visually-hidden">Consumed by the spell</span>
+              </span>
+            }
+            <span class="display-meta-value">{{ s.components }}</span>
+          </span>
+          <span detail-meta class="display-meta-pill">
+            <span class="display-meta-label">Duration</span>
+            <span class="display-meta-value">{{ s.duration }}</span>
+          </span>
+        </app-detail-header>
+
+        <div class="feature-text">
+          <app-entry-renderer [entries]="s.entries" />
+
+          @if (s.higher) {
+            <div class="spell-higher-levels mt-3">
+              <p class="mb-1"><strong><em>{{ s.higher.name }}</em></strong></p>
+              <app-entry-renderer [entries]="s.higher.entries" />
+            </div>
+          }
+
+          @if (s.classes.length || s.subclasses.length) {
+            <div class="spell-classes-footer mt-3 pt-2">
+              @if (s.classes.length) {
+                <div class="spell-list-links mb-1">
+                  <strong>Classes:</strong>
+                  @for (className of s.classes; track className) {
+                    <a
+                      class="spell-list-link"
+                      [routerLink]="['/spells', s.id]"
+                      [queryParams]="{ classes: className }"
+                      fragment="spell-list"
+                      [title]="'Show all ' + className + ' spells'"
+                    >{{ className }}</a>
+                  }
+                </div>
+              }
+              @if (s.subclasses.length) {
+                <div class="spell-list-links">
+                  <strong>Subclasses:</strong>
+                  @for (subclass of s.subclasses; track subclass) {
+                    <a
+                      class="spell-list-link"
+                      [routerLink]="['/spells', s.id]"
+                      [queryParams]="{ subclasses: subclass }"
+                      fragment="spell-list"
+                      [title]="'Show all ' + subclass + ' spells'"
+                    >{{ subclass }}</a>
+                  }
+                </div>
+              }
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+}

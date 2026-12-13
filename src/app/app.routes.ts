@@ -3,37 +3,37 @@ import { NotFoundComponent } from './error/not-found/not-found.component';
 import { ServerErrorComponent } from './error/server-error/server-error.component';
 
 const loadHome = () =>
-  import('./controllers/home/home.component').then(m => m.HomeComponent);
+  import('./pages/home/home.component').then(m => m.HomeComponent);
 const loadClasses = () =>
-  import('./controllers/classes/classes.component').then(m => m.ClassesComponent);
+  import('./pages/compendium/classes/classes.component').then(m => m.ClassesComponent);
 const loadSpells = () =>
-  import('./controllers/spells/spells.component').then(m => m.SpellsComponent);
+  import('./pages/compendium/spells/spells.component').then(m => m.SpellsComponent);
 const loadBestiary = () =>
-  import('./controllers/bestiary/bestiary.component').then(m => m.BestiaryComponent);
+  import('./pages/compendium/bestiary/bestiary.component').then(m => m.BestiaryComponent);
 const loadBackgrounds = () =>
-  import('./controllers/backgrounds/backgrounds.component').then(m => m.BackgroundsComponent);
+  import('./pages/compendium/backgrounds/backgrounds.component').then(m => m.BackgroundsComponent);
 const loadAncestries = () =>
-  import('./controllers/ancestries/ancestries.component').then(m => m.AncestriesComponent);
+  import('./pages/compendium/ancestries/ancestries.component').then(m => m.AncestriesComponent);
 const loadFeats = () =>
-  import('./controllers/feats/feats.component').then(m => m.FeatsComponent);
+  import('./pages/compendium/feats/feats.component').then(m => m.FeatsComponent);
 const loadItems = () =>
-  import('./controllers/items/items.component').then(m => m.ItemsComponent);
+  import('./pages/compendium/items/items.component').then(m => m.ItemsComponent);
 const loadOtherFeatures = () =>
-  import('./controllers/other-features/other-features.component').then(m => m.OtherFeaturesComponent);
+  import('./pages/compendium/other-features/other-features.component').then(m => m.OtherFeaturesComponent);
 const loadConditions = () =>
-  import('./controllers/conditions/conditions.component').then(m => m.ConditionsComponent);
+  import('./pages/compendium/conditions/conditions.component').then(m => m.ConditionsComponent);
 const loadRules = () =>
-  import('./controllers/rules/rules.component').then(m => m.RulesComponent);
+  import('./pages/compendium/rules/rules.component').then(m => m.RulesComponent);
 const loadCharacterBuilder = () =>
-  import('./controllers/character-builder/character-builder.component').then(m => m.CharacterBuilderComponent);
+  import('./pages/tools/character-builder/character-builder.component').then(m => m.CharacterBuilderComponent);
 const loadEncounterBuilder = () =>
-  import('./controllers/encounter-builder/encounter-builder.component').then(m => m.EncounterBuilderComponent);
+  import('./pages/tools/encounter-builder/encounter-builder.component').then(m => m.EncounterBuilderComponent);
 const loadHoardBuilder = () =>
-  import('./controllers/hoard-builder/hoard-builder.component').then(m => m.HoardBuilderComponent);
+  import('./pages/tools/hoard-builder/hoard-builder.component').then(m => m.HoardBuilderComponent);
 const loadNameGenerator = () =>
-  import('./controllers/name-generator/name-generator.component').then(m => m.NameGeneratorComponent);
+  import('./pages/tools/name-generator/name-generator.component').then(m => m.NameGeneratorComponent);
 const loadHexmap = () =>
-  import('./controllers/hexmap/hexmap.component').then(m => m.HexmapComponent);
+  import('./pages/hexmap/hexmap.component').then(m => m.HexmapComponent);
 
 // /map and /map/:place share one route so moving between places reuses the map rather than rebuilding it
 const mapMatcher: UrlMatcher = segments => {

@@ -1,0 +1,13 @@
+// Planar Portal themes. Loaded after the base styles (see angular.json), so a theme's rules win any tie
+// with them. Each theme keeps its palette and all of its own styling in themes/_<key>.scss,
+// named for the theme's key like the Occultum effects.
+@use './themes/royal';
+@use './themes/light';
+@use './themes/greek';
+@use './themes/dark';
+@use './themes/forest';
+@use './themes/axiom';
+@use './themes/stars';
+@use './themes/ice';
+@use './themes/rainbow';
+@use './themes/end';
