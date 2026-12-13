@@ -1,6 +1,19 @@
 // localStorage can throw (privacy modes, blocked storage, full quota).
 // These helpers swallow that, so saved settings just last for the session instead.
 
+export const CHARACTER_STORAGE_KEY = 'eotcc_character_builder_v1';
+export const ENCOUNTERS_STORAGE_KEY = 'eotcc_encounters_v1';
+
+export interface StoredCharacterBuilderState {
+  totalPoints: number;
+  extendedRange: boolean;
+  freeformAsi: boolean;
+  backgroundId: string | null;
+  customOriginFeat: boolean;
+  originFeatId: string | null;
+  stats: { key: string; base: number; bonus: number }[];
+}
+
 export function readString(key: string): string | null {
   try {
     return localStorage.getItem(key);

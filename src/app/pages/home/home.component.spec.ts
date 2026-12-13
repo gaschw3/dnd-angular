@@ -105,7 +105,7 @@ describe('HomeComponent', () => {
 
     TestBed.resetTestingModule();
     localStorage.setItem('eotcc_encounters_v1', JSON.stringify([{ id: '1', name: 'Ambush' }]));
-    localStorage.setItem('eotcc_character_builder_v1', JSON.stringify({ name: 'Idri' }));
+    localStorage.setItem('eotcc_character_builder_v1', JSON.stringify({ backgroundId: 'acolyte-phb-24' }));
 
     const savedFixture = await createComponent();
     const bookmarks = TestBed.inject(BookmarksService);
@@ -115,7 +115,7 @@ describe('HomeComponent', () => {
     const barText = savedFixture.nativeElement.querySelector('.home-resume-bar')?.textContent ?? '';
     expect(barText).toContain('Pinned (1)');
     expect(barText).toContain('Saved Encounters (1)');
-    expect(barText).toContain('Character: Idri');
+    expect(barText).toContain('Character Draft');
   });
 
   it('excludes hidden places from the map spotlight and shuffles without repeating', async () => {

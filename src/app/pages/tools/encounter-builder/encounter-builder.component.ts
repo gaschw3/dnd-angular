@@ -25,7 +25,7 @@ import { sourceColorClass } from 'src/app/shared/helpers/format.utils';
 import { levelXp, levelXp2024 } from 'src/app/shared/helpers/monster/experienceMaps';
 import { getMonsterType, getSortCr, getXpByCr, translateAlignment, translateSize } from 'src/app/shared/helpers/monster/monster.utils';
 import { showServerError } from 'src/app/shared/helpers/navigation';
-import { readJson, writeJson } from 'src/app/shared/helpers/storage';
+import { ENCOUNTERS_STORAGE_KEY, readJson, writeJson } from 'src/app/shared/helpers/storage';
 import { SearchBarComponent } from 'src/app/shared/search-bar/search-bar.component';
 import { DndDataService } from 'src/app/shared/services/dnd-data.service';
 import {
@@ -34,7 +34,6 @@ import {
   ReferenceTableComponent
 } from 'src/app/shared/reference-table/reference-table.component';
 
-const ENCOUNTERS_STORAGE_KEY = 'eotcc_encounters_v1';
 const PARTY_STORAGE_KEY = 'eotcc_encounter_party_v1';
 
 type Ruleset = '2024' | '2014';

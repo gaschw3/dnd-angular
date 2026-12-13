@@ -6,12 +6,10 @@ import {
   TemplateRef,
   computed,
   contentChildren,
-  effect,
   inject,
   input,
   linkedSignal,
   output,
-  signal,
   untracked
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
@@ -21,6 +19,8 @@ import { IconComponent } from 'src/app/shared/icon/icon.component';
 import { IconDefinition } from '@fortawesome/free-solid-svg-icons';
 
 import { RichTextPipe } from 'src/app/pipes/rich-text.pipe';
+
+const SORT_COLLATOR = new Intl.Collator(undefined, { numeric: true, sensitivity: 'base' });
 
 export interface ReferenceTableAction<T> {
   icon: IconDefinition;
@@ -90,7 +90,6 @@ export class ReferenceTableComponent<T = any> implements OnInit {
   readonly sortKey = linkedSignal<string | null>(() => this.defaultSortKey());
   readonly sortDir = linkedSignal<'asc' | 'desc'>(() => this.defaultSortDir());
   readonly activePageSize = linkedSignal<number>(() => this.pageSize());
-  readonly currentPage = signal(1);
 
   private route = inject(ActivatedRoute, { optional: true });
   private router = inject(Router, { optional: true });
@@ -103,15 +102,41 @@ export class ReferenceTableComponent<T = any> implements OnInit {
       return rows;
     }
     const dir = this.sortDir() === 'asc' ? 1 : -1;
-    const sortValue = (row: T) => (sortCol.sortValue ?? sortCol.value)?.(row) ?? '';
-    return [...rows].sort((a, b) => {
-      const valA = sortValue(a);
-      const valB = sortValue(b);
-      if (typeof valA === 'number' && typeof valB === 'number') {
-        return (valA - valB) * dir;
+    const valueFn = sortCol.sortValue ?? sortCol.value;
+    const keyed = rows.map(row => ({ row, val: valueFn?.(row) ?? '' }));
+    keyed.sort((a, b) => {
+      if (typeof a.val === 'number' && typeof b.val === 'number') {
+        return (a.val - b.val) * dir;
       }
-      return String(valA).localeCompare(String(valB), undefined, { numeric: true, sensitivity: 'base' }) * dir;
+      return SORT_COLLATOR.compare(String(a.val), String(b.val)) * dir;
     });
+    return keyed.map(entry => entry.row);
+  });
+
+  // jump to the page containing selectedKey, or back to page 1 when the dataset or page size changes
+  readonly currentPage = linkedSignal<
+    { data: T[] | null; size: number; selected: string | null; keyFn: ((row: T) => string) | undefined; paging: boolean },
+    number
+  >({
+    source: () => ({
+      data: this.data(),
+      size: this.activePageSize(),
+      selected: this.selectedKey(),
+      keyFn: this.rowKey(),
+      paging: this.paging()
+    }),
+    computation: (src, previous) => {
+      const dataOrSizeChanged =
+        !previous || previous.source.data !== src.data || previous.source.size !== src.size;
+      if (src.paging && src.size > 0 && src.selected && src.keyFn) {
+        const rows = untracked(() => this.sortedRows());
+        const idx = rows.findIndex(row => src.keyFn!(row) === src.selected);
+        if (idx !== -1) {
+          return Math.floor(idx / src.size) + 1;
+        }
+      }
+      return dataOrSizeChanged ? 1 : previous.value;
+    }
   });
 
   private readonly pagingActive = computed(() => this.paging() && this.activePageSize() > 0);
@@ -157,35 +182,6 @@ export class ReferenceTableComponent<T = any> implements OnInit {
     return this.pagingActive() ? Math.min(this.page() * this.activePageSize(), len) : len;
   });
 
-  constructor() {
-    // back to page 1 when the rows (e.g. after filtering) or page size change
-    effect(() => {
-      this.data();
-      this.activePageSize();
-      this.currentPage.set(1);
-    });
-
-    // jump to the page containing selectedKey when selection or dataset changes
-    effect(() => {
-      const selected = this.selectedKey();
-      const keyFn = this.rowKey();
-      const size = this.activePageSize();
-      this.data();
-      if (!this.paging() || size <= 0 || !selected || !keyFn) {
-        return;
-      }
-      const rows = untracked(() => this.sortedRows());
-      const idx = rows.findIndex(row => keyFn(row) === selected);
-      if (idx === -1) {
-        return;
-      }
-      const targetPage = Math.floor(idx / size) + 1;
-      if (targetPage !== untracked(() => this.currentPage())) {
-        this.currentPage.set(targetPage);
-      }
-    });
-  }
-
   ngOnInit(): void {
     if (!this.syncUrl() || !this.route) {
       return;
@@ -210,7 +206,10 @@ export class ReferenceTableComponent<T = any> implements OnInit {
 
   onPageSizeChange(size: number): void {
     this.activePageSize.set(Number(size));
-    this.currentPage.set(1);
+  }
+
+  trackRow(row: T, index: number): string | number {
+    return this.rowKey()?.(row) ?? index;
   }
 
   goToPage(page: number): void {

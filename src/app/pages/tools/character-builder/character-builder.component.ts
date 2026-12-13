@@ -15,7 +15,12 @@ import { Feat } from 'src/app/models/feat';
 import { createCopyFeedback } from 'src/app/shared/helpers/clipboard';
 import { abilityModifier, formatAbilityModifier } from 'src/app/shared/helpers/format.utils';
 import { showServerError } from 'src/app/shared/helpers/navigation';
-import { readJson, writeJson } from 'src/app/shared/helpers/storage';
+import {
+  CHARACTER_STORAGE_KEY,
+  StoredCharacterBuilderState,
+  readJson,
+  writeJson
+} from 'src/app/shared/helpers/storage';
 import { DndDataService } from 'src/app/shared/services/dnd-data.service';
 
 export type StatKey = 'str' | 'dex' | 'con' | 'int' | 'wis' | 'cha';
@@ -27,17 +32,7 @@ export interface AbilityStat {
   bonus: number;
 }
 
-interface StoredCharacterBuilderState {
-  totalPoints: number;
-  extendedRange: boolean;
-  freeformAsi: boolean;
-  backgroundId: string | null;
-  customOriginFeat: boolean;
-  originFeatId: string | null;
-  stats: { key: StatKey; base: number; bonus: number }[];
-}
-
-const STORAGE_KEY = 'eotcc_character_builder_v1';
+const STORAGE_KEY = CHARACTER_STORAGE_KEY;
 
 const ABILITY_NAME_TO_KEY: Record<string, StatKey> = {
   strength: 'str',

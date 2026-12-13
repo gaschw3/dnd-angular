@@ -91,6 +91,9 @@ export class BookmarksService {
 
   readonly items = this._items.asReadonly();
   readonly count = computed(() => this._items().length);
+  private readonly normalizedRoutes = computed(
+    () => new Set(this._items().map(item => normalizeBookmarkRoute(item.route)))
+  );
 
   close(): void {
     this.isOpen.set(false);
@@ -105,8 +108,7 @@ export class BookmarksService {
   }
 
   isBookmarked(route: string): boolean {
-    const target = normalizeBookmarkRoute(route);
-    return this._items().some(item => normalizeBookmarkRoute(item.route) === target);
+    return this.normalizedRoutes().has(normalizeBookmarkRoute(route));
   }
 
   toggle(item: BookmarkItem): void {
