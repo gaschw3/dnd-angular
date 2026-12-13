@@ -12,7 +12,7 @@ import { ItemComponent } from 'src/app/pages/compendium/items/item/item.componen
 import { FeatureComponent } from 'src/app/pages/compendium/other-features/feature/feature.component';
 import { RuleComponent } from 'src/app/pages/compendium/rules/rule/rule.component';
 import { SpellComponent } from 'src/app/pages/compendium/spells/spell/spell.component';
-import { LorePreviewComponent } from 'src/app/controllers/lore/lore-preview/lore-preview.component';
+import { LorePreviewComponent } from 'src/app/pages/lore/lore-preview/lore-preview.component';
 import { DetailHeaderComponent } from 'src/app/shared/detail-header/detail-header.component';
 import { GazetteerEntryComponent } from 'src/app/shared/gazetteer-entry/gazetteer-entry.component';
 import type { Ancestry } from 'src/app/models/ancestry';

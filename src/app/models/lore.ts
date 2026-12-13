@@ -60,7 +60,7 @@ export interface LoreSection {
   body: LoreBlock[];
 }
 
-// a :::kind{attrs} block; each kind has its own component in controllers/lore/widgets
+// a :::kind{attrs} block; each kind has its own component in pages/lore/widgets
 export interface LoreWidget {
   type: 'widget';
   kind: string;

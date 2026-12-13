@@ -496,8 +496,8 @@
     bottom: 0;
     height: 12px;
     background-color: color-mix(in srgb, var(--theme-primary) 72%, transparent);
-    -webkit-mask-image: url('../../../../scss-theme/images/arkhos/meander-rule.svg');
-    mask-image: url('../../../../scss-theme/images/arkhos/meander-rule.svg');
+    -webkit-mask-image: url('../../../../styles/images/arkhos/meander-rule.svg');
+    mask-image: url('../../../../styles/images/arkhos/meander-rule.svg');
     -webkit-mask-repeat: repeat-x;
     mask-repeat: repeat-x;
     -webkit-mask-size: auto 100%;

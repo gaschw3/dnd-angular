@@ -272,7 +272,7 @@ You can cast {@spell silence} once per long rest.
 
 ## Making a New Widget
 
-1. Copy a small one from `src/app/controllers/lore/widgets/`, such as `spoiler.component.ts` and its `.scss`.
+1. Copy a small one from `src/app/pages/lore/widgets/`, such as `spoiler.component.ts` and its `.scss`.
 2. Add it to the imports and the `@switch` in `lore-blocks.component`.
 3. Write `:::your-widget` in a post.
 

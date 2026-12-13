@@ -35,9 +35,9 @@ const loadNameGenerator = () =>
 const loadHexmap = () =>
   import('./pages/hexmap/hexmap.component').then(m => m.HexmapComponent);
 const loadLore = () =>
-  import('./controllers/lore/lore.component').then(m => m.LoreComponent);
+  import('./pages/lore/lore.component').then(m => m.LoreComponent);
 const loadLoreReader = () =>
-  import('./controllers/lore/lore-reader/lore-reader.component').then(m => m.LoreReaderComponent);
+  import('./pages/lore/lore-reader/lore-reader.component').then(m => m.LoreReaderComponent);
 
 // /map and /map/:place share one route so moving between places reuses the map rather than rebuilding it
 const mapMatcher: UrlMatcher = segments => {
