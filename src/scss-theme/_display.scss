@@ -362,7 +362,6 @@ $change-variants: (
 .spell-pill-necromancy {
   color: var(--school-necromancy-rim);
   border: 1px solid color-mix(in srgb, var(--school-necromancy-rim) 75%, transparent);
-  box-shadow: 0 0 5px color-mix(in srgb, var(--school-necromancy-rim) 22%, transparent);
 }
 
 // Color-coded filter chips for Spells school and Items rarity
@@ -409,9 +408,7 @@ $change-variants: (
   &.active {
     background-color: var(--school-necromancy);
     border-color: var(--school-necromancy-rim);
-    box-shadow:
-      0 0 0 1px color-mix(in srgb, var(--school-necromancy-rim) 70%, transparent),
-      0 0 8px color-mix(in srgb, var(--school-necromancy-rim) 30%, transparent);
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--school-necromancy-rim) 70%, transparent);
     color: var(--school-necromancy-rim);
   }
 }

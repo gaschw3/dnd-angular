@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { Params, RouterModule } from '@angular/router';
 import { catchError, forkJoin, map, of } from 'rxjs';
@@ -189,8 +189,7 @@ function buildFeaturedPlaces(
   imports: [RouterModule, IconComponent, RichTextPipe, BookshelfComponent],
   selector: 'app-home',
   templateUrl: './home.component.html',
-  styleUrls: ['./home.component.scss'],
-  changeDetection: ChangeDetectionStrategy.OnPush
+  styleUrls: ['./home.component.scss']
 })
 export class HomeComponent {
   readonly faSearch = faSearch;

@@ -2,9 +2,15 @@
   padding-bottom: 2.5rem;
 }
 
+.home-hero {
+  --hero-pad-top: 1.5rem;
+  padding-block: var(--hero-pad-top) 0.25rem;
+}
+
+// level with the heading, which is centered and leaves this corner free
 .home-bookshelf {
   position: absolute;
-  top: 0;
+  top: var(--hero-pad-top);
   right: 0;
 }
 
@@ -23,48 +29,69 @@
   letter-spacing: 0.05em;
 }
 
-.home-search-trigger,
 .home-card-icon,
 .home-pill {
   background: var(--theme-input-bg);
   border: 1px solid var(--theme-input-border);
 }
 
+// narrower than the cards, so search doesn't read as just another row of the grid
 .home-search-trigger {
-  min-width: 0;
+  max-width: 46rem;
+  padding: 0;
   overflow: hidden;
-  padding: 0.75rem 1rem;
-  border-radius: 0.65rem;
+  border: 2px solid var(--theme-primary);
+  border-radius: 0.75rem;
+  background: var(--theme-input-bg);
   color: var(--theme-text-color);
+  font-size: 1.15rem;
   text-align: left;
-  cursor: pointer;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+
+  &:focus-visible {
+    outline: 2px solid var(--theme-primary);
+    outline-offset: 3px;
+  }
 
   &:is(:hover, :focus-visible) {
-    border-color: var(--theme-primary);
-    box-shadow: 0 0 0 2px color-mix(in srgb, var(--theme-primary) 24%, transparent);
-    outline: none;
+    .home-search-prompt {
+      opacity: 0.9;
+    }
+
+    .home-search-go {
+      filter: brightness(1.08);
+    }
   }
 }
 
-.home-search-leading {
+.home-search-prompt {
   flex: 1 1 auto;
   min-width: 0;
-  overflow: hidden;
-  opacity: 0.82;
-
-  fa-icon {
-    flex-shrink: 0;
-  }
+  padding: 0.9rem 1.15rem;
+  opacity: 0.72;
+  transition: opacity 0.15s ease;
 }
 
 .home-search-kbd {
   flex-shrink: 0;
+  margin-right: 0.9rem;
   background: var(--theme-surface-subtle);
   color: var(--theme-surface-subtle-text);
   border: 1px solid var(--theme-input-border);
+  font-size: 0.8rem;
   font-weight: 600;
+}
+
+.home-search-go {
+  flex-shrink: 0;
+  padding-inline: 1.25rem;
+  background: var(--theme-primary);
+  color: var(--theme-on-primary);
+  font-weight: 600;
+  transition: filter 0.15s ease;
+}
+
+.home-divider {
+  margin-block: 1.75rem;
 }
 
 // every section below the hero opens with the same heading row, with an optional link on the right
@@ -249,6 +276,15 @@
 
 // phones: two columns of conditions instead of one long list, and tighter lookup cards
 @media (max-width: 575.98px) {
+  .home-hero {
+    --hero-pad-top: 0.5rem;
+    padding-bottom: 0;
+  }
+
+  .home-divider {
+    margin-block: 1.25rem;
+  }
+
   .home-classes-grid,
   .home-conditions-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));

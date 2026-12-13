@@ -1,7 +1,6 @@
 .monster-token-avatar {
   object-fit: contain;
-  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--theme-primary) 75%, transparent))
-    drop-shadow(0 2px 4px rgba(0, 0, 0, 0.35));
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.35));
 }
 
 $token-sizes: (

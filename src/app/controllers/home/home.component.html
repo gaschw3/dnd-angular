@@ -1,6 +1,6 @@
 <div class="home-page">
-  <section class="d-flex flex-column gap-3 mb-4 position-relative" aria-labelledby="home-heading">
-    <h1 id="home-heading" class="mb-0">EotCC 5e Home</h1>
+  <section class="home-hero d-flex flex-column gap-3 position-relative" aria-labelledby="home-heading">
+    <h1 id="home-heading" class="mb-0 align-self-center text-center">EotCC 5e Home</h1>
 
     <!-- easter egg: shared/eggs/bookshelf loads on first click; on large screens it hides bottom-right all the time -->
     <div class="home-bookshelf d-lg-none">
@@ -13,16 +13,17 @@
       }
     </div>
 
-    <button type="button" class="home-search-trigger d-flex align-items-center justify-content-between gap-2 w-100" (click)="quickSearch.open()" aria-label="Open Global Search">
-      <span class="home-search-leading d-flex align-items-center gap-2">
-        <fa-icon class="home-accent-icon" [icon]="faSearch" aria-hidden="true" />
-        <span class="text-truncate">Search spells, classes, subclasses, monsters, items, feats...</span>
+    <button type="button" class="home-search-trigger d-flex align-items-stretch w-100 mx-auto" (click)="quickSearch.open()" aria-label="Open Global Search">
+      <span class="home-search-prompt text-truncate">Search spells, monsters, items, rules...</span>
+      <kbd class="home-search-kbd align-self-center d-none d-sm-inline">Ctrl+G</kbd>
+      <span class="home-search-go d-flex align-items-center gap-2">
+        <fa-icon [icon]="faSearch" aria-hidden="true" />
+        <span class="d-none d-sm-inline">Search</span>
       </span>
-      <kbd class="home-search-kbd d-none d-sm-inline">Ctrl+G</kbd>
     </button>
 
     @if (hasResumeItems()) {
-      <div class="home-resume-bar d-flex flex-wrap align-items-center gap-2" aria-label="Session shortcuts">
+      <div class="home-resume-bar d-flex flex-wrap align-items-center justify-content-center gap-2" aria-label="Session shortcuts">
         <span class="home-kicker small">Saved:</span>
         @if (bookmarks.count() > 0) {
           <button type="button" class="display-chip-btn" (click)="bookmarks.toggleOpen()">
@@ -45,6 +46,8 @@
       </div>
     }
   </section>
+
+  <hr class="home-divider">
 
   <section class="mb-4" aria-label="Quick lookup">
     <div class="row g-3">
