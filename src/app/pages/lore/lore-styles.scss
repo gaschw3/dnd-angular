@@ -1,4 +1,5 @@
 // Styles for /lore and /lore/:slug, built as lore.css (angular.json) and loaded on first visit via loadStylesheet('lore.css').
+// These are global, so link classes need the a. prefix (a.lore-card-link) to beat ".theme-container a" in overrides.scss.
 
 @use './lore.component.scss';
 @use './lore-reader/lore-reader.component.scss';

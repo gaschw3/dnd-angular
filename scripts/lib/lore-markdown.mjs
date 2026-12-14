@@ -6,7 +6,7 @@
  *   > [!tone] Title                  an Obsidian callout, same as :::callout{tone title}
  *   > [!quote] Name                  same as :::quote{by}
  *   [[Target|label]], {@tag Name}    links
- *   :::sidenote[…]:::, [^1]          notes, printed under the paragraph that refers to them
+ *   :::sidenote[…]:::, [^1]          margin notes, aligned in the sidebar rail with back-links
  *   ==[secret]==                     click-to-reveal text
  *
  * Widget kinds aren't known here. A new one only needs a component and a @case in lore-blocks.component.html.
@@ -81,25 +81,16 @@ export function createLoreMarkdown(hooks, { alternateFigures = false } = {}) {
   const headingIds = new Map();
   const toc = [];
   let noteCount = 0;
-  let pendingNotes = [];
+  const notes = [];
   let nextSide = 'left';
 
   const inline = text => md.parseInline(text);
 
+  // Angular's sanitizer drops id and data-*, so notes pair with their markers by value
   function addNote(text) {
     const number = ++noteCount;
-    pendingNotes.push({ number, html: inline(text.trim()) });
-    return `<sup class="lore-sidenote-ref" role="button" tabindex="0" title="Note ${number}" value="${number}">${number}</sup>`;
-  }
-
-  // Angular's sanitizer drops id and data-*, so notes pair with their markers by value
-  function takeNotes() {
-    const notes = pendingNotes.map(note =>
-      `<div class="lore-sidenote" value="${note.number}">` +
-      `<span class="lore-sidenote-num">${note.number}</span><span>${note.html}</span></div>`
-    );
-    pendingNotes = [];
-    return notes.length ? `<aside class="lore-sidenotes" aria-label="Margin notes">${notes.join('')}</aside>\n` : '';
+    notes.push({ number, html: inline(text.trim()) });
+    return `<sup class="lore-sidenote-ref" role="button" tabindex="0" title="Jump to note ${number}" aria-label="Note ${number}" value="${number}">${number}</sup>`;
   }
 
   const inlineSyntax = (name, marker, pattern, render) => ({
@@ -205,10 +196,10 @@ export function createLoreMarkdown(hooks, { alternateFigures = false } = {}) {
         return `<h${level}>${this.parser.parseInline(tokens)}</h${level}>\n`;
       },
       paragraph({ tokens }) {
-        return `<p>${this.parser.parseInline(tokens)}</p>\n${takeNotes()}`;
+        return `<p>${this.parser.parseInline(tokens)}</p>\n`;
       },
       listitem({ tokens }) {
-        return `<li>${this.parser.parse(tokens)}${takeNotes()}</li>\n`;
+        return `<li>${this.parser.parse(tokens)}</li>\n`;
       },
       // the sanitizer drops <input>
       checkbox: ({ checked }) => (checked ? '☑ ' : '☐ '),
@@ -239,7 +230,7 @@ export function createLoreMarkdown(hooks, { alternateFigures = false } = {}) {
 
   // attributes are plain strings unless they contain a link, {@tag}, emphasis or code
   const inlineAttrs = attrs =>
-    Object.fromEntries(Object.entries(attrs).map(([key, value]) => [key, /\[\[|\{@|[*`]/.test(value) ? inline(value) : value]));
+    Object.fromEntries(Object.entries(attrs).map(([key, value]) => [key, /\[\[|\{@|[*`]|\[[^\]]+\]\(/.test(value) ? inline(value) : value]));
 
   function figureAlign(requested) {
     if (requested !== 'alternate' && (requested || !alternateFigures)) {
@@ -267,7 +258,7 @@ export function createLoreMarkdown(hooks, { alternateFigures = false } = {}) {
     let chunk = [];
 
     const flush = () => {
-      const html = (md.parser(chunk) + takeNotes()).trim();
+      const html = md.parser(chunk).trim();
       const [heading] = chunk;
       chunk = [];
       if (!html) {
@@ -340,7 +331,7 @@ export function createLoreMarkdown(hooks, { alternateFigures = false } = {}) {
         Object.assign(token.attrs, src ? await hooks.processImage(src) : {}, place ? { place: hooks.resolvePlace(place) } : {});
       }
     }));
-    return { blocks: toBlocks(tokens, true), toc };
+    return { blocks: toBlocks(tokens, true), toc, notes };
   }
 
   return { compile, inline };

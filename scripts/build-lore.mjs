@@ -12,7 +12,9 @@
  *     --drafts   include posts marked draft: true
  *     --watch    include drafts, and rebuild whenever something in src/content/lore/ changes
  *
- * A post is <slug>.md, or <slug>/<slug>.md with its images beside it. Names starting with _ or . are skipped.
+ * Every .md file is a post, whatever it's called, in folders of any depth. Its file name is its address, so
+ * recaps/pfennig/S2, the Tree.md is /lore/s2-the-tree; if that's taken, its folder goes in front: /lore/pfennig-s2-the-tree.
+ * Files and folders starting with _ or . are skipped.
  * The Markdown itself is handled in lib/lore-markdown.mjs; widget-sampler.md shows everything a post can use.
  */
 
@@ -67,25 +69,32 @@ function loadMapPlaces() {
   return places;
 }
 
-function readPosts() {
-  return fs.readdirSync(CONTENT_DIR, { withFileTypes: true })
-    .filter(entry => !/^[._]/.test(entry.name))
-    .map(entry => entry.isDirectory()
-      ? { slug: slugify(entry.name), file: path.join(CONTENT_DIR, entry.name, `${entry.name}.md`) }
-      : { slug: slugify(path.parse(entry.name).name), file: path.join(CONTENT_DIR, entry.name) })
-    .filter(({ file }) => file.endsWith('.md') && postExists(file))
-    .map(readPost)
-    .filter(post => DRAFTS || !post.meta.draft)
-    .sort((a, b) => a.slug.localeCompare(b.slug));
+// the file name, with folders added in front (then a number at the end) until it's an address no other post has
+function slugFor(file, taken) {
+  const { dir, name } = path.parse(file);
+  const folders = dir.split(path.sep);
+  let slug = slugify(name);
+  while (folders.length && (!slug || taken.has(slug))) {
+    slug = slugify(`${folders.pop()} ${slug}`);
+  }
+  slug ||= 'post';
+  let unique = slug;
+  for (let n = 2; taken.has(unique); n++) {
+    unique = `${slug}-${n}`;
+  }
+  taken.add(unique);
+  return unique;
 }
 
-// a folder's post has to share its name, which is easy to miss when renaming one
-function postExists(file) {
-  const exists = fs.existsSync(file);
-  if (!exists) {
-    console.warn(`[lore] skipped a folder with no post in it: expected ${path.relative(ROOT_DIR, file)}`);
-  }
-  return exists;
+function readPosts() {
+  // index.json is the list of posts
+  const taken = new Set(['index']);
+  return fs.readdirSync(CONTENT_DIR, { recursive: true })
+    .filter(file => /\.md$/i.test(file) && !/(?:^|[\\/])[._]/.test(file))
+    .sort()
+    .map(file => readPost({ slug: slugFor(file, taken), file: path.join(CONTENT_DIR, file) }))
+    .filter(post => DRAFTS || !post.meta.draft)
+    .sort((a, b) => a.slug.localeCompare(b.slug));
 }
 
 function readPost({ slug, file }) {
@@ -93,7 +102,7 @@ function readPost({ slug, file }) {
   const [, frontmatter = '', body] = /^(?:---\n([\s\S]*?)\n---(?:\n|$))?([\s\S]*)$/.exec(text);
   try {
     const meta = parseYaml(frontmatter) ?? {};
-    return { slug, file, meta, title: String(meta.title ?? slug), body: body.trimStart() };
+    return { slug, file, meta, title: String(meta.title ?? path.parse(file).name), body: body.trimStart() };
   } catch (error) {
     throw new Error(`${path.relative(ROOT_DIR, file)} frontmatter: ${error.message}`, { cause: error });
   }
@@ -172,7 +181,7 @@ async function compilePost(post, { postsByName, mapPlaces, outputs }) {
     },
     // another post, then a place on the map, then plain text until that entry is written
     resolveWikilink(target, label) {
-      const id = slugify(target);
+      const id = nameKey(target);
       const linked = postsByName.get(id);
       if (linked) {
         linkPost(linked.slug);
@@ -191,7 +200,7 @@ async function compilePost(post, { postsByName, mapPlaces, outputs }) {
     warn(`unknown category "${meta.category}", using essay`);
   }
 
-  const { blocks, toc } = await markdown.compile(post.body, title);
+  const { blocks, toc, notes } = await markdown.compile(post.body, title);
   const inline = value => (value ? markdown.inline(String(value)) : undefined);
   const text = value => (value === undefined || value === null ? undefined : String(value));
   const facts = Object.entries(meta.facts ?? {}).map(([name, value]) => [name, markdown.inline(String(value))]);
@@ -202,7 +211,7 @@ async function compilePost(post, { postsByName, mapPlaces, outputs }) {
     caption: inline(meta.heroCaption),
     position: text(meta.heroPosition)
   };
-  const wordCount = blockText(blocks).split(/\s+/).filter(Boolean).length;
+  const wordCount = [blockText(blocks), ...notes.map(note => plainText(note.html))].join(' ').split(/\s+/).filter(Boolean).length;
 
   // in watch mode this would repeat on every save
   if (unwritten.size && !WATCH) {
@@ -235,7 +244,8 @@ async function compilePost(post, { postsByName, mapPlaces, outputs }) {
     mentionedLore: [...links],
     backlinks: [],
     toc,
-    blocks
+    blocks,
+    notes: notes.length ? notes : undefined
   };
 }
 
@@ -292,11 +302,34 @@ function removeStale(outputs) {
   }
 }
 
+// how [[wikilinks]] match names: like addresses, or as typed when there's no a-z or 0-9 to make one from
+function nameKey(name) {
+  return slugify(name) || String(name).trim().toLowerCase();
+}
+
+// what a [[wikilink]] can call a post: its address, file name, title or aliases. Addresses win when two posts
+// share a name
+function indexByName(posts) {
+  const postsByName = new Map();
+  const add = (name, post) => {
+    const key = nameKey(name);
+    const other = postsByName.get(key);
+    if (!other) {
+      postsByName.set(key, post);
+    } else if (other !== post) {
+      console.warn(`[lore] two posts are called "${name}", [[${name}]] goes to the first: ${path.relative(CONTENT_DIR, other.file)} and ${path.relative(CONTENT_DIR, post.file)}`);
+    }
+  };
+  posts.forEach(post => add(post.slug, post));
+  for (const post of posts) {
+    new Set([path.parse(post.file).name, post.title, post.meta.aliases ?? []].flat()).forEach(name => add(name, post));
+  }
+  return postsByName;
+}
+
 async function build() {
   const posts = readPosts();
-  const postsByName = new Map(posts.flatMap(post =>
-    [post.slug, post.title, post.meta.aliases ?? []].flat().map(name => [slugify(name), post])
-  ));
+  const postsByName = indexByName(posts);
   const outputs = new Set();
   const context = { postsByName, mapPlaces: loadMapPlaces(), outputs };
 
@@ -314,7 +347,7 @@ async function build() {
   for (const article of articles) {
     writeJson(article.id, article);
   }
-  writeJson('index', articles.sort(byListOrder).map(({ blocks, toc, prev, next, ...summary }) => summary));
+  writeJson('index', articles.sort(byListOrder).map(({ blocks, notes, toc, prev, next, ...summary }) => summary));
   removeStale(outputs);
   console.log(`[lore] Built ${articles.length} posts`);
 }

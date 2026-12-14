@@ -4,7 +4,7 @@ subtitle: Goose Still at Large
 category: in-world
 draft: true
 format: broadsheet
-date: 2026-12-13
+date: 2026-12-10
 inWorldDate: Morning Edition
 author: The Fairpoint Crier
 summary: "`format: broadsheet` centers the header between double rules and puts the title in capitals. Good for newspapers, notices and proclamations."

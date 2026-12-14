@@ -8,11 +8,11 @@ draft: true
 format: article
 # optional: arkhos, royal, pfennig, astral
 motif: astral
-date: 2026-12-12
+date: 2026-12-10
 inWorldDate: The Ides of Testing
 author: The Archivist
 summary: One of each widget, next to the Markdown that makes it. Copy whatever looks fun into a real post.
-hero: ./eos-god-of-the-sun/eos-sun-plate.svg
+hero: ./deities/arkhos/eos-god-of-the-sun/eos-sun-plate.svg
 heroCaption: "`hero`, `heroAlt`, `heroCaption` and `heroPosition` set this picture."
 heroPosition: center 40%
 tags:
@@ -47,7 +47,7 @@ This is a normal post with `draft: true` at the top, so you'll only see it local
 
 Inside a table, write the `|` in a link as `\|`, same as in Obsidian.
 
-Notes can be written in place:::sidenote[Like this one, with a link to [[Mornrise]].]::: or as a footnote.[^1] Either way they print under the paragraph.
+Notes can be written in place:::sidenote[Like this one, with a link to [[Mornrise]].]::: or as a footnote.[^1] Either way they appear in the side margin alongside the text, with click-to-jump links.
 
 [^1]: Written as `[^1]` in the text and `[^1]: …` anywhere else in the post.
 
@@ -98,21 +98,21 @@ A table is rollable when its first header is a die and its first column is rolls
 
 ## Figures
 
-:::figure{src="./S2-the-blighted-tree/hawthorn-tower.svg" alt="A tower with a dead tree growing out of it" align="right" frame="plate"}
+:::figure{src="./blog/sting.png" alt="A softly glowing mythril sword." credit="[Nino Is](https://www.instagram.com/is.nino/)" align="right" frame="plate"}
 `align="right" frame="plate"`
 :::
 
 ```md
-:::figure{src="./tower.png" alt="A tower" align="right" frame="plate"}
+:::figure{src="./tower.png" alt="A tower" credit='"Original Title" by [Artist](https://example.com)' align="right" frame="plate"}
 The caption.
 :::
 ```
 
-`align` is left, right, center, wide, full, or alternate, which switches sides each time. `frame` is bevel, plate, parchment, engraving or clean. Text wraps around left and right figures until the next heading.
+`credit` adds an optional second attribution line (supports Markdown links and `{@tag}`s; wrap in single quotes if the title has double quotes). `align` is left, right, center, wide, full, or alternate, which switches sides each time. `frame` is bevel, plate, parchment, engraving or clean. Text wraps around left and right figures until the next heading.
 
 A Markdown image on its own line is a figure too:
 
-![A tower with a dead tree growing out of it](./S2-the-blighted-tree/hawthorn-tower.svg "`![alt](tower.png \"the caption\")`")
+![A tower with a dead tree growing out of it](./blog/sting.png "`![alt](tower.png \"the caption\")`")
 
 ## Quotes
 

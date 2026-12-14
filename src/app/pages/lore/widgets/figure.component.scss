@@ -126,9 +126,21 @@
 }
 
 .lore-figcaption {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
   margin-top: 0.5rem;
   font-size: 0.86rem;
   line-height: 1.45;
   color: color-mix(in srgb, var(--theme-text-color) 78%, transparent);
+}
+
+.lore-figcaption-text {
   font-style: italic;
+}
+
+.lore-figcaption-credit {
+  font-size: 0.78rem;
+  line-height: 1.35;
+  color: color-mix(in srgb, var(--theme-text-color) 58%, transparent);
 }

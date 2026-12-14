@@ -47,6 +47,11 @@ export interface LoreTocItem {
   text: string;
 }
 
+export interface LoreNote {
+  number: number;
+  html: string;
+}
+
 // compiled Markdown, still holding {@tag}s for RichTextPipe; id is the heading it starts with, if any
 export interface LoreHtml {
   type: 'html';
@@ -100,6 +105,7 @@ export interface LoreSummary {
 export interface LoreArticle extends LoreSummary {
   toc: LoreTocItem[];
   blocks: LoreBlock[];
+  notes?: LoreNote[];
   prev?: LoreNavLink;
   next?: LoreNavLink;
 }
@@ -117,4 +123,55 @@ export function loreSubtitle(entry: LoreSummary): string {
     parts.push(entry.inWorldDate);
   }
   return parts.join(' · ');
+}
+
+export interface LorePublishedDate {
+  label: string;
+  full: string;
+}
+
+const ISO_DATE_RE = /^(\d{4})-(\d{2})-(\d{2})$/;
+const SHORT_DATE_FMT = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+const FULL_DATE_FMT = new Intl.DateTimeFormat('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+const MS_PER_DAY = 86_400_000;
+
+// Recent posts (< 30 days) show relative "Posted: ... ago"; older or future posts show the formatted publish date.
+export function formatLoreDate(date?: string, now: Date = new Date()): LorePublishedDate | null {
+  const trimmed = date?.trim();
+  if (!trimmed) {
+    return null;
+  }
+
+  const match = ISO_DATE_RE.exec(trimmed);
+  if (!match) {
+    return { label: trimmed, full: trimmed };
+  }
+
+  const year = Number(match[1]);
+  const month = Number(match[2]);
+  const day = Number(match[3]);
+  const localDate = new Date(year, month - 1, day);
+  if (localDate.getFullYear() !== year || localDate.getMonth() !== month - 1 || localDate.getDate() !== day) {
+    return { label: trimmed, full: trimmed };
+  }
+
+  const full = FULL_DATE_FMT.format(localDate);
+  const todayUtc = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+  const dateUtc = Date.UTC(year, month - 1, day);
+  const diffDays = Math.round((todayUtc - dateUtc) / MS_PER_DAY);
+
+  if (diffDays === 0) {
+    return { label: 'Posted today', full };
+  }
+  if (diffDays === 1) {
+    return { label: 'Posted: 1 day ago', full };
+  }
+  if (diffDays > 1 && diffDays < 7) {
+    return { label: `Posted: ${diffDays} days ago`, full };
+  }
+  if (diffDays >= 7 && diffDays < 30) {
+    const weeks = Math.floor(diffDays / 7);
+    return { label: `Posted: ${weeks} ${weeks === 1 ? 'week' : 'weeks'} ago`, full };
+  }
+  return { label: SHORT_DATE_FMT.format(localDate), full };
 }

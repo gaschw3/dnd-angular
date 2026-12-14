@@ -4,7 +4,7 @@ subtitle: The Small God of Lost Keys
 category: deity
 draft: true
 format: shrine
-date: 2026-12-13
+date: 2026-12-10
 author: A Grateful Locksmith
 summary: "`format: shrine` centers the header and opens the text with a drop cap. Good for gods, and [[Eos]] uses it for real."
 tags:

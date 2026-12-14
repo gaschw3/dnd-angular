@@ -1,8 +1,12 @@
 .lore-letter {
   clear: both;
   margin: 1.6rem 0;
+  perspective: 900px;
+  perspective-origin: center top;
   --seal-color: #9e2a2b; // red
   --stamp-color: color-mix(in srgb, var(--seal-color) 88%, #fff);
+  --sheet-border: color-mix(in srgb, var(--seal-color) 48%, color-mix(in srgb, var(--theme-text-color) 20%, transparent));
+  --sheet-bg: color-mix(in srgb, #e8d5b0 8%, var(--theme-surface-subtle));
 
   &.lore-seal-orange {
     --seal-color: #b85a1e;
@@ -34,7 +38,7 @@
   }
 }
 
-.lore-letter-envelope {
+.lore-letter-header {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -42,9 +46,16 @@
   gap: 1rem;
   padding: 1.25rem 1.5rem;
   border-radius: 0.55rem;
-  border: 1px solid color-mix(in srgb, var(--seal-color) 42%, color-mix(in srgb, var(--theme-text-color) 20%, transparent));
-  background: color-mix(in srgb, #d4b886 10%, var(--theme-surface-subtle));
+  border: 1px solid var(--sheet-border);
+  background: var(--sheet-bg);
   box-shadow: 0 8px 22px rgba(0, 0, 0, 0.22);
+  transition: border-radius 0.2s ease, box-shadow 0.2s ease;
+}
+
+.lore-letter.is-open .lore-letter-header {
+  border-radius: 0.55rem 0.55rem 0 0;
+  border-bottom: 1px dashed color-mix(in srgb, var(--theme-text-color) 24%, transparent);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.14);
 }
 
 .lore-envelope-meta {
@@ -91,7 +102,7 @@
   -webkit-tap-highlight-color: transparent;
   // a lit upper edge on the wax, then its shadow on the paper
   filter: drop-shadow(0 -1px 0 color-mix(in srgb, var(--seal-color) 65%, #fff)) drop-shadow(0 3px 4px rgba(0, 0, 0, 0.45));
-  transition: transform 0.16s ease;
+  transition: transform 0.28s ease, opacity 0.28s ease;
 
   fa-icon {
     --fa-width: 1em;
@@ -131,6 +142,17 @@
     transform: rotate(-6deg) scale(1.05);
   }
 
+  &.is-broken {
+    opacity: 0.72;
+    transform: rotate(-10deg) scale(0.94);
+
+    &:hover,
+    &:focus-visible {
+      opacity: 1;
+      transform: rotate(-4deg) scale(1);
+    }
+  }
+
   // no ring, which browsers can also show on a click; the keyboard gets the tilt and a brighter stamp
   &:focus-visible {
     outline: none;
@@ -141,53 +163,90 @@
   }
 }
 
-.lore-letter-sheet {
-  padding: 1.35rem 1.6rem;
-  border-radius: 0.45rem;
-  border: 1px solid color-mix(in srgb, var(--seal-color) 65%, transparent);
-  background: color-mix(in srgb, #e8d5b0 8%, var(--theme-surface-subtle));
-  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.2);
-  animation: lore-unfold 0.25s ease-out;
+.lore-letter-fold-wrap {
+  display: grid;
+  grid-template-rows: 1fr;
+  border-radius: 0 0 0.55rem 0.55rem;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.2);
+
+  &:first-child {
+    border-radius: 0.55rem;
+  }
 }
 
-.lore-letter-header {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-  padding-bottom: 0.75rem;
-  margin-bottom: 1rem;
-  border-bottom: 1px dashed color-mix(in srgb, var(--theme-text-color) 24%, transparent);
-  font-size: 0.88rem;
+.lore-letter-fold-clip {
+  min-height: 0;
+  overflow: hidden;
+  perspective: 1200px;
+  perspective-origin: center top;
+  // horizontal breathing room only; zero vertical padding so 0fr collapses to an exact 0px
+  padding: 0 24px;
+  margin: 0 -24px;
 }
 
-.lore-letter-meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem 1.25rem;
+.lore-letter.is-unfolding {
+  .lore-letter-fold-wrap {
+    animation: lore-height-open 0.78s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .lore-letter-fold {
+    animation: lore-accordion-open 0.78s cubic-bezier(0.22, 1, 0.36, 1) both;
+
+    &::before {
+      animation: lore-pleats-relax 0.78s ease-out both;
+    }
+  }
 }
 
-.lore-letter-date {
-  font-style: italic;
-  opacity: 0.8;
+.lore-letter.is-closing {
+  .lore-letter-fold-wrap {
+    animation: lore-height-close 0.55s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  }
+
+  .lore-letter-fold {
+    animation: lore-accordion-close 0.55s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+
+    &::before {
+      animation: lore-pleats-relax 0.55s ease-in reverse forwards;
+    }
+  }
 }
 
-.lore-letter-refold {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  padding: 0.22rem 0.65rem;
-  border-radius: 999px;
-  border: 1px solid color-mix(in srgb, var(--theme-text-color) 25%, transparent);
-  background: transparent;
-  color: var(--theme-text-color);
-  font-size: 0.78rem;
-  cursor: pointer;
+.lore-letter-fold {
+  position: relative;
+  padding: 1.25rem 1.5rem 1.35rem;
+  border: 1px solid var(--sheet-border);
+  border-top: 0;
+  border-radius: 0 0 0.55rem 0.55rem;
+  background: var(--sheet-bg);
+  transform-origin: top center;
+  backface-visibility: hidden;
 
-  &:hover {
-    border-color: var(--theme-primary);
-    color: var(--theme-primary);
+  // unsealed letter with no header gets a full border and rounded corners
+  .lore-letter-fold-wrap:first-child & {
+    padding-top: 1.35rem;
+    border-top: 1px solid var(--sheet-border);
+    border-radius: 0.55rem;
+  }
+
+  // alternating accordion pleat shadows that relax as the letter unfolds and re-crease as it closes
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0.34) 0%,
+      rgba(255, 255, 255, 0.08) 17%,
+      rgba(0, 0, 0, 0.26) 33%,
+      rgba(255, 255, 255, 0.1) 50%,
+      rgba(0, 0, 0, 0.24) 67%,
+      rgba(255, 255, 255, 0.08) 84%,
+      rgba(0, 0, 0, 0.18) 100%
+    );
+    opacity: 0;
   }
 }
 
@@ -204,13 +263,62 @@
   color: var(--theme-header-color);
 }
 
-@keyframes lore-unfold {
+@keyframes lore-height-open {
   0% {
-    opacity: 0;
-    transform: translateY(-6px);
+    grid-template-rows: 0fr;
+    box-shadow: 0 0 0 rgba(0, 0, 0, 0);
   }
   100% {
+    grid-template-rows: 1fr;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.2);
+  }
+}
+
+@keyframes lore-height-close {
+  0% {
+    grid-template-rows: 1fr;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.2);
+  }
+  100% {
+    grid-template-rows: 0fr;
+    box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+  }
+}
+
+@keyframes lore-accordion-open {
+  0% {
+    transform: rotateX(22deg) scaleY(0.86);
+  }
+  100% {
+    transform: rotateX(0deg) scaleY(1);
+  }
+}
+
+@keyframes lore-accordion-close {
+  0% {
+    transform: rotateX(0deg) scaleY(1);
+  }
+  100% {
+    transform: rotateX(22deg) scaleY(0.86);
+  }
+}
+
+@keyframes lore-pleats-relax {
+  0% {
     opacity: 1;
-    transform: translateY(0);
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lore-letter.is-unfolding .lore-letter-fold-wrap,
+  .lore-letter.is-unfolding .lore-letter-fold,
+  .lore-letter.is-unfolding .lore-letter-fold::before,
+  .lore-letter.is-closing .lore-letter-fold-wrap,
+  .lore-letter.is-closing .lore-letter-fold,
+  .lore-letter.is-closing .lore-letter-fold::before {
+    animation: none;
   }
 }

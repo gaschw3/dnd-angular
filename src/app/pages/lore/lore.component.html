@@ -1,7 +1,7 @@
 <div class="lore-hub">
   <header class="lore-hub-header">
     <div>
-      <h1 class="mb-1">Lore &amp; Chronicles</h1>
+      <h1 class="mb-1">Chronicles</h1>
       <p class="lore-hub-lead mb-0">
         Pantheons, campaign chronicles, regional histories, and in-world writings across Aerth.
       </p>
@@ -115,10 +115,12 @@
                 {{ featured.campaign }}@if (featured.session !== undefined) { · S{{ featured.session }}}
               </span>
             }
-            <span class="lore-card-meta ms-auto">
-              <fa-icon [icon]="faClock" aria-hidden="true" />
-              {{ featured.readingMinutes }} min
-            </span>
+            @if (publishedDate(featured); as published) {
+              <time class="lore-card-meta ms-auto" [attr.datetime]="featured.date" [attr.title]="published.full">
+                <fa-icon [icon]="faCalendarDays" aria-hidden="true" />
+                {{ published.label }}
+              </time>
+            }
           </div>
           <h2 class="lore-featured-title">{{ featured.title }}</h2>
           @if (featured.subtitle) {
@@ -169,28 +171,32 @@
                     {{ entry.campaign }}@if (entry.session !== undefined) { · S{{ entry.session }}}
                   </span>
                 }
-                <span class="lore-card-meta ms-auto">
-                  <fa-icon [icon]="faClock" aria-hidden="true" />
-                  {{ entry.readingMinutes }} min
-                </span>
+                @if (publishedDate(entry); as published) {
+                  <time class="lore-card-meta ms-auto" [attr.datetime]="entry.date" [attr.title]="published.full">
+                    <fa-icon [icon]="faCalendarDays" aria-hidden="true" />
+                    {{ published.label }}
+                  </time>
+                }
               </div>
               <h2 class="lore-card-title">{{ entry.title }}</h2>
               @if (entry.subtitle) {
                 <p class="lore-card-sub">{{ entry.subtitle }}</p>
               }
               <p class="lore-card-excerpt">{{ entry.excerpt }}</p>
-              <div class="lore-card-footer">
-                @if (entry.inWorldDate || entry.date) {
-                  <span class="lore-card-date">{{ entry.inWorldDate || entry.date }}</span>
-                }
-                @if (entry.tags.length) {
-                  <div class="lore-card-tags">
-                    @for (tag of entry.tags.slice(0, 3); track tag) {
-                      <span class="lore-card-tag">{{ tag }}</span>
-                    }
-                  </div>
-                }
-              </div>
+              @if (entry.inWorldDate || entry.tags.length) {
+                <div class="lore-card-footer">
+                  @if (entry.inWorldDate) {
+                    <span class="lore-card-date">{{ entry.inWorldDate }}</span>
+                  }
+                  @if (entry.tags.length) {
+                    <div class="lore-card-tags">
+                      @for (tag of entry.tags.slice(0, 3); track tag) {
+                        <span class="lore-card-tag">{{ tag }}</span>
+                      }
+                    </div>
+                  }
+                </div>
+              }
             </div>
           </a>
         </article>

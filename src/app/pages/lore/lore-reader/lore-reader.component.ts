@@ -62,10 +62,13 @@ export class LoreReaderComponent {
   private readonly route = inject(ActivatedRoute);
   private readonly data = inject(DndDataService);
   private readonly titleService = inject(Title);
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   readonly bookmarks = inject(BookmarksService);
 
   readonly loading = signal(true);
   readonly lightbox = inject(LoreLightbox).image;
+  readonly notePositions = signal<Record<number, number>>({});
+  readonly railMinHeight = signal<number | null>(null);
 
   readonly article = toSignal(
     this.route.paramMap.pipe(
@@ -89,7 +92,8 @@ export class LoreReaderComponent {
   );
 
   readonly facts = computed(() => Object.entries(this.article()?.facts ?? {}));
-  readonly hasSidebar = computed(() => {
+  readonly notes = computed(() => this.article()?.notes ?? []);
+  readonly hasRailMeta = computed(() => {
     const art = this.article();
     if (!art) {
       return false;
@@ -101,8 +105,12 @@ export class LoreReaderComponent {
       art.backlinks.length > 0
     );
   });
+  readonly hasSidebar = computed(() => this.hasRailMeta() || this.notes().length > 0);
 
   private readonly lightboxDialog = viewChild<ElementRef<HTMLDialogElement>>('lightboxDialog');
+  private readonly proseCol = viewChild<ElementRef<HTMLElement>>('proseCol');
+  private readonly railEl = viewChild<ElementRef<HTMLElement>>('railEl');
+  private readonly railMeta = viewChild<ElementRef<HTMLElement>>('railMeta');
 
   readonly isPinned = computed(() => {
     const art = this.article();
@@ -130,6 +138,102 @@ export class LoreReaderComponent {
         }
       }
     });
+
+    afterRenderEffect(onCleanup => {
+      const notes = this.notes();
+      const prose = this.proseCol()?.nativeElement;
+      const rail = this.railEl()?.nativeElement;
+      if (!notes.length || !prose || !rail) {
+        this.notePositions.set({});
+        this.railMinHeight.set(null);
+        return;
+      }
+
+      const schedule = () => this.layoutMarginNotes();
+      schedule();
+      const rafId = typeof requestAnimationFrame === 'function' ? requestAnimationFrame(schedule) : 0;
+
+      const observer = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(schedule) : null;
+      observer?.observe(prose);
+      observer?.observe(rail);
+      window.addEventListener('resize', schedule);
+
+      onCleanup(() => {
+        if (rafId) {
+          cancelAnimationFrame(rafId);
+        }
+        observer?.disconnect();
+        window.removeEventListener('resize', schedule);
+      });
+    });
+  }
+
+  jumpToNote(number: string): void {
+    this.focusNoteTarget(`.lore-sidenote[value="${number}"]`);
+  }
+
+  onNoteClick(event: Event, number: number): void {
+    const target = event.target as HTMLElement;
+    const redacted = target.closest('.lore-redacted-inline');
+    if (redacted) {
+      redacted.classList.toggle('is-revealed');
+      return;
+    }
+    if (target.closest('a')) {
+      return;
+    }
+    this.focusNoteTarget(`.lore-sidenote-ref[value="${number}"]`);
+  }
+
+  onNoteKey(event: Event, number: number): void {
+    if ((event.target as HTMLElement).matches('.lore-sidenote')) {
+      event.preventDefault();
+      this.onNoteClick(event, number);
+    }
+  }
+
+  private focusNoteTarget(selector: string): void {
+    const destination = this.host.querySelector<HTMLElement>(selector);
+    if (!destination) {
+      return;
+    }
+    for (const el of this.host.querySelectorAll('.lore-sidenote.is-active, .lore-sidenote-ref.is-active')) {
+      el.classList.remove('is-active');
+    }
+    destination.classList.add('is-active');
+    destination.scrollIntoView?.({ behavior: 'smooth', block: 'center' });
+  }
+
+  // Aligns each margin note with its inline callout on desktop, pushing down to clear sidebar boxes and earlier notes
+  private layoutMarginNotes(): void {
+    const prose = this.proseCol()?.nativeElement;
+    const rail = this.railEl()?.nativeElement;
+    if (!prose || !rail || typeof window === 'undefined' || !window.matchMedia?.('(min-width: 1200px)').matches) {
+      this.notePositions.set({});
+      this.railMinHeight.set(null);
+      return;
+    }
+
+    const railRect = rail.getBoundingClientRect();
+    const meta = this.railMeta()?.nativeElement;
+    let minTop = meta && meta.offsetHeight > 0 ? meta.offsetTop + meta.offsetHeight + 16 : 0;
+    const positions: Record<number, number> = {};
+
+    for (const noteEl of rail.querySelectorAll<HTMLElement>('.lore-sidenote')) {
+      const value = noteEl.getAttribute('value');
+      const num = Number(value);
+      if (!value || !Number.isFinite(num)) {
+        continue;
+      }
+      const refEl = prose.querySelector<HTMLElement>(`.lore-sidenote-ref[value="${value}"]`);
+      const desiredTop = refEl ? refEl.getBoundingClientRect().top - railRect.top - 4 : minTop;
+      const top = Math.max(Math.round(desiredTop), Math.round(minTop));
+      positions[num] = top;
+      minTop = top + noteEl.offsetHeight + 12;
+    }
+
+    this.notePositions.set(positions);
+    this.railMinHeight.set(Math.ceil(minTop));
   }
 
   togglePin(): void {

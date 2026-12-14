@@ -4,7 +4,7 @@ import { RouterLink } from '@angular/router';
 import { EMPTY, catchError } from 'rxjs';
 import {
   faBookOpen,
-  faClock,
+  faCalendarDays,
   faFeatherPointed,
   faScroll,
   faSearch,
@@ -18,7 +18,9 @@ import {
   LORE_CATEGORY_LABELS,
   LORE_CATEGORY_SINGULAR,
   LoreCategory,
-  LoreSummary
+  LorePublishedDate,
+  LoreSummary,
+  formatLoreDate
 } from 'src/app/models/lore';
 import { IconComponent } from 'src/app/shared/icon/icon.component';
 import { loadStylesheet } from 'src/app/shared/helpers/stylesheet';
@@ -34,7 +36,7 @@ const CATEGORY_ORDER: readonly LoreCategory[] = ['deity', 'recap', 'essay', 'in-
 })
 export class LoreComponent {
   readonly faBookOpen = faBookOpen;
-  readonly faClock = faClock;
+  readonly faCalendarDays = faCalendarDays;
   readonly faFeatherPointed = faFeatherPointed;
   readonly faScroll = faScroll;
   readonly faSearch = faSearch;
@@ -164,6 +166,14 @@ export class LoreComponent {
 
   clearFilters(): void {
     this.filters.reset();
+  }
+
+  private readonly publishedDates = computed(
+    () => new Map(this.allEntries().map(entry => [entry.id, formatLoreDate(entry.date)]))
+  );
+
+  publishedDate(entry: LoreSummary): LorePublishedDate | null {
+    return this.publishedDates().get(entry.id) ?? null;
   }
 
   categoryIcon(category: LoreCategory): IconDefinition {

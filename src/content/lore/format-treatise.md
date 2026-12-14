@@ -4,7 +4,7 @@ subtitle: On the Proper Shelving of Dangerous Books
 category: essay
 draft: true
 format: treatise
-date: 2026-12-13
+date: 2026-12-10
 author: The Archivist
 summary: "`format: treatise` keeps the normal header and opens the text with a drop cap. Good for scholarly writing."
 tags:
