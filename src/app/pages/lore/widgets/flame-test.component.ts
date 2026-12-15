@@ -132,8 +132,7 @@ interface FlameEntry {
         }
       </section>
     }
-  `,
-  styleUrls: ['./flame-test.component.scss']
+  `
 })
 export class LoreFlameTestComponent {
   readonly widget = input.required<LoreWidget>();

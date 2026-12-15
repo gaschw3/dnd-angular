@@ -1,3 +1,4 @@
+import { NgTemplateOutlet } from '@angular/common';
 import { Component, ElementRef, afterRenderEffect, computed, effect, inject, signal, viewChild } from '@angular/core';
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { Title } from '@angular/platform-browser';
@@ -6,6 +7,7 @@ import { EMPTY, catchError, map, of, switchMap } from 'rxjs';
 import {
   faArrowLeft,
   faBookOpen,
+  faChevronDown,
   faChevronLeft,
   faChevronRight,
   faClock,
@@ -37,13 +39,14 @@ import { LoreLightbox } from '../lore-lightbox';
 
 @Component({
   selector: 'app-lore-reader',
-  imports: [RouterLink, RichTextPipe, IconComponent, LoreBlocksComponent],
+  imports: [NgTemplateOutlet, RouterLink, RichTextPipe, IconComponent, LoreBlocksComponent],
   providers: [LoreLightbox],
   templateUrl: './lore-reader.component.html'
 })
 export class LoreReaderComponent {
   readonly faArrowLeft = faArrowLeft;
   readonly faBookOpen = faBookOpen;
+  readonly faChevronDown = faChevronDown;
   readonly faChevronLeft = faChevronLeft;
   readonly faChevronRight = faChevronRight;
   readonly faClock = faClock;
@@ -95,21 +98,34 @@ export class LoreReaderComponent {
 
   readonly facts = computed(() => Object.entries(this.article()?.facts ?? {}));
   readonly notes = computed(() => this.article()?.notes ?? []);
-  readonly hasRailMeta = computed(() => {
+  readonly hasTopRailMeta = computed(() => {
+    const art = this.article();
+    return !!art && (this.facts().length > 0 || art.toc.length > 1);
+  });
+  readonly hasBottomRailMeta = computed(() => {
+    const art = this.article();
+    return !!art && (art.mentionedPlaces.length > 0 || art.backlinks.length > 0);
+  });
+  readonly hasRailMeta = computed(() => this.hasTopRailMeta() || this.hasBottomRailMeta());
+  readonly hasSidebar = computed(() => this.hasRailMeta() || this.notes().length > 0);
+  readonly hasMobileBottomRail = computed(() => this.hasBottomRailMeta() || this.notes().length > 0);
+  readonly mobileMetaLabel = computed(() => {
     const art = this.article();
     if (!art) {
-      return false;
+      return '';
     }
-    return (
-      this.facts().length > 0 ||
-      art.toc.length > 1 ||
-      art.mentionedPlaces.length > 0 ||
-      art.backlinks.length > 0
-    );
+    const parts: string[] = [];
+    if (this.facts().length) {
+      parts.push('At a Glance');
+    }
+    if (art.toc.length > 1) {
+      parts.push('On This Page');
+    }
+    return parts.join(' · ');
   });
-  readonly hasSidebar = computed(() => this.hasRailMeta() || this.notes().length > 0);
 
   private readonly lightboxDialog = viewChild<ElementRef<HTMLDialogElement>>('lightboxDialog');
+  private readonly mobileMetaEl = viewChild<ElementRef<HTMLDetailsElement>>('mobileMetaEl');
   private readonly proseCol = viewChild<ElementRef<HTMLElement>>('proseCol');
   private readonly railEl = viewChild<ElementRef<HTMLElement>>('railEl');
   private readonly railMeta = viewChild<ElementRef<HTMLElement>>('railMeta');
@@ -123,6 +139,10 @@ export class LoreReaderComponent {
     loadStylesheet('lore.css').pipe(catchError(() => EMPTY), takeUntilDestroyed()).subscribe();
     effect(() => {
       const art = this.article();
+      const details = this.mobileMetaEl()?.nativeElement;
+      if (details) {
+        details.open = false;
+      }
       if (art) {
         this.titleService.setTitle(art.draft ? `[Draft] ${art.title} · Lore` : `${art.title} · Lore`);
       } else if (!this.loading()) {

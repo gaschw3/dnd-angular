@@ -273,8 +273,14 @@ function linkPosts(articles) {
   }
 
   // previous and next session within each campaign
-  const recaps = articles.filter(article => article.category === 'recap' && typeof article.session === 'number');
-  const campaigns = Map.groupBy(recaps, article => (article.campaign ?? '').toLowerCase());
+  const campaigns = new Map();
+  for (const article of articles) {
+    if (article.category !== 'recap' || typeof article.session !== 'number') continue;
+    const key = (article.campaign ?? '').toLowerCase();
+    const list = campaigns.get(key) ?? [];
+    list.push(article);
+    campaigns.set(key, list);
+  }
   for (const sessions of campaigns.values()) {
     sessions.sort((a, b) => a.session - b.session);
     sessions.forEach((article, i) => {

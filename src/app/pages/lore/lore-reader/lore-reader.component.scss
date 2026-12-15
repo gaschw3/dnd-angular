@@ -148,6 +148,79 @@ a.lore-crumb-cat {
   }
 }
 
+// Collapsible At a Glance / On This Page drawer below the header on narrower viewports
+.lore-mobile-meta {
+  margin-bottom: 1.5rem;
+  border-radius: 0.55rem;
+  border: 1px solid color-mix(in srgb, var(--theme-text-color) 16%, transparent);
+  background: color-mix(in srgb, var(--theme-surface-subtle) 55%, transparent);
+
+  @media (min-width: 1200px) {
+    display: none;
+  }
+}
+
+.lore-mobile-meta-trigger {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  width: 100%;
+  padding: 0.65rem 0.95rem;
+  cursor: pointer;
+  list-style: none;
+
+  &::-webkit-details-marker {
+    display: none;
+  }
+}
+
+.lore-mobile-meta-icon {
+  color: var(--theme-primary);
+  font-size: 0.86rem;
+  flex-shrink: 0;
+}
+
+.lore-mobile-meta-label {
+  flex: 1;
+  min-width: 0;
+  font-family: var(--theme-header-font);
+  font-size: 0.84rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--theme-header-color);
+}
+
+.lore-mobile-meta-chevron {
+  font-size: 0.78rem;
+  opacity: 0.75;
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+
+  .lore-mobile-meta[open] & {
+    transform: rotate(180deg);
+  }
+}
+
+.lore-mobile-meta-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  padding: 0.9rem 0.95rem 0.95rem;
+  border-top: 1px solid color-mix(in srgb, var(--theme-text-color) 12%, transparent);
+
+  .lore-rail-box {
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+
+    & + .lore-rail-box {
+      padding-top: 0.9rem;
+      border-top: 1px solid color-mix(in srgb, var(--theme-text-color) 12%, transparent);
+    }
+  }
+}
+
 .lore-header {
   padding-bottom: 1.4rem;
   margin-bottom: 1.75rem;
@@ -290,10 +363,19 @@ a.lore-tag {
   }
 }
 
-.lore-rail-meta {
+.lore-rail-meta,
+.lore-rail-primary {
   display: flex;
   flex-direction: column;
   gap: 1.1rem;
+}
+
+@media (max-width: 1199.98px) {
+  .lore-rail-primary,
+  .lore-rail-meta:not(.lore-rail-meta-has-bottom),
+  .lore-layout:not(.lore-layout-has-mobile-rail) .lore-rail {
+    display: none;
+  }
 }
 
 .lore-margin-notes {

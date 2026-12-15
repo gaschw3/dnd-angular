@@ -1,3 +1,4 @@
+import { ViewportScroller } from '@angular/common';
 import { Component, HostListener, Injector, afterNextRender, effect, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterModule } from '@angular/router';
@@ -69,12 +70,23 @@ export class AppComponent {
 
   public quickSearch = inject(QuickSearchService);
   private router = inject(Router);
+  private viewportScroller = inject(ViewportScroller);
   public bookmarks = inject(BookmarksService);
   private injector = inject(Injector);
   private lastSection = '';
   private lastPath: string | null = null;
 
   constructor() {
+    // clear the sticky navbar and any theme overhang (e.g. Arkhos's meander rim) on fragment scrolls
+    this.viewportScroller.setOffset(() => {
+      const nav = document.querySelector<HTMLElement>('nav.navbar');
+      const container = document.querySelector<HTMLElement>('.theme-container');
+      const measuredNav = nav?.getBoundingClientRect().height ?? 0;
+      const navHeight = measuredNav > 0 ? Math.min(measuredNav, 80) : 56;
+      const overhang = container ? parseFloat(getComputedStyle(container).getPropertyValue('--theme-nav-overhang')) || 0 : 0;
+      return [0, Math.round(navHeight + overhang + 16)];
+    });
+
     // keep the active theme class on <html> so :root variables, body background, and overlays inherit it directly
     effect(() => {
       const nextClass = `theme-${this.theme()}`;

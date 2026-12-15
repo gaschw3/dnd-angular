@@ -30,7 +30,7 @@ const ROOT_DIR = path.resolve(__dirname, '..');
 const OUT_DIR = path.join(ROOT_DIR, 'src', 'assets', 'map');
 
 // shared with src/app/pages/hexmap/map-config.ts
-const WORLD_SPEC_PATH = path.join(ROOT_DIR, 'src', 'app', 'controllers', 'hexmap', 'map-world.json');
+const WORLD_SPEC_PATH = path.join(ROOT_DIR, 'src', 'app', 'pages', 'hexmap', 'map-world.json');
 const {
   worldWidth: WORLD_WIDTH,
   worldHeight: WORLD_HEIGHT,

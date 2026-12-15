@@ -107,10 +107,24 @@
           }
         </header>
 
+        @if (hasTopRailMeta()) {
+          <details class="lore-mobile-meta" #mobileMetaEl>
+            <summary class="lore-mobile-meta-trigger">
+              <fa-icon class="lore-mobile-meta-icon" [icon]="faBookOpen" aria-hidden="true" />
+              <span class="lore-mobile-meta-label">{{ mobileMetaLabel() }}</span>
+              <fa-icon class="lore-mobile-meta-chevron" [icon]="faChevronDown" aria-hidden="true" />
+            </summary>
+            <div class="lore-mobile-meta-body">
+              <ng-container *ngTemplateOutlet="railPrimaryMeta" />
+            </div>
+          </details>
+        }
+
         <div
           class="lore-layout"
           [class.lore-layout-with-rail]="hasSidebar()"
           [class.lore-layout-has-notes]="notes().length > 0"
+          [class.lore-layout-has-mobile-rail]="hasMobileBottomRail()"
         >
           <div class="lore-prose-col" #proseCol>
             @if (art.summary) {
@@ -128,38 +142,15 @@
               aria-label="Article details and navigation"
             >
               @if (hasRailMeta()) {
-                <div class="lore-rail-meta" #railMeta>
-                  @if (facts().length) {
-                    <section class="lore-rail-box lore-infobox">
-                      <h2 class="lore-rail-heading">
-                        <fa-icon [icon]="faBookOpen" aria-hidden="true" />
-                        <span>At a Glance</span>
-                      </h2>
-                      <dl class="lore-facts-list">
-                        @for (fact of facts(); track fact[0]) {
-                          <div class="lore-fact-row">
-                            <dt>{{ fact[0] }}</dt>
-                            <dd [innerHtml]="fact[1] | richText"></dd>
-                          </div>
-                        }
-                      </dl>
-                    </section>
-                  }
-
-                  @if (art.toc.length > 1) {
-                    <nav class="lore-rail-box lore-toc" aria-label="Table of contents">
-                      <h2 class="lore-rail-heading">
-                        <fa-icon [icon]="faList" aria-hidden="true" />
-                        <span>On This Page</span>
-                      </h2>
-                      <ol class="lore-toc-list">
-                        @for (item of art.toc; track item.id) {
-                          <li [class]="'lore-toc-lvl-' + item.level">
-                            <a routerLink="./" [fragment]="item.id">{{ item.text }}</a>
-                          </li>
-                        }
-                      </ol>
-                    </nav>
+                <div
+                  class="lore-rail-meta"
+                  #railMeta
+                  [class.lore-rail-meta-has-bottom]="hasBottomRailMeta()"
+                >
+                  @if (hasTopRailMeta()) {
+                    <div class="lore-rail-primary">
+                      <ng-container *ngTemplateOutlet="railPrimaryMeta" />
+                    </div>
                   }
 
                   @if (art.mentionedPlaces.length) {
@@ -266,6 +257,41 @@
         }
       </div>
     </div>
+
+    <ng-template #railPrimaryMeta>
+      @if (facts().length) {
+        <section class="lore-rail-box lore-infobox">
+          <h2 class="lore-rail-heading">
+            <fa-icon [icon]="faBookOpen" aria-hidden="true" />
+            <span>At a Glance</span>
+          </h2>
+          <dl class="lore-facts-list">
+            @for (fact of facts(); track fact[0]) {
+              <div class="lore-fact-row">
+                <dt>{{ fact[0] }}</dt>
+                <dd [innerHtml]="fact[1] | richText"></dd>
+              </div>
+            }
+          </dl>
+        </section>
+      }
+
+      @if (art.toc.length > 1) {
+        <nav class="lore-rail-box lore-toc" aria-label="Table of contents">
+          <h2 class="lore-rail-heading">
+            <fa-icon [icon]="faList" aria-hidden="true" />
+            <span>On This Page</span>
+          </h2>
+          <ol class="lore-toc-list">
+            @for (item of art.toc; track item.id) {
+              <li [class]="'lore-toc-lvl-' + item.level">
+                <a routerLink="./" [fragment]="item.id">{{ item.text }}</a>
+              </li>
+            }
+          </ol>
+        </nav>
+      }
+    </ng-template>
   </article>
 } @else {
   <div class="lore-state-card">

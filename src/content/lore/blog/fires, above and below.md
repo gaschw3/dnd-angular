@@ -65,14 +65,14 @@ Holy fire can only be lit from another holy fire, or from a certain spell cast b
 ## Forgefire
 Forgefire is a secret kept in the dwarven Thanes. Scholars suspect it has something to do with the fires that power Aerth's earthquakes, volcanoes, and lodestones, but protracted direct study tends to attract the attention of dwarves who discourage further effort first with missives then with assassins. It is the only flame known to soften [[Materials for Monsters|adamantium]].
 
-:::letter{from="Bramli Goldhammer, Factor of the Gold Thane" to="The Archivist, Academy Unseen" date="10th Summerfall" seal="gold" sealed=true signature="— B. Stonebrow, on behalf of the Thanes"}
+:::letter{from="Bramli Goldhammer, Factor of the Gold Thane" to="The Archivist, Academy Unseen" date="10th Summerfall" seal="gold" sealed=true signature="- Yours in health, Factor B. Goldhammer"}
 Esteemed Archivist,
 
-Word has reached the Halls that your desk has taken a keen interest in the temperature, fuel, and provenance of Dwarven hearth-flames. We admire curiosity in a scholar and note that the Academy's library roof has been looking rather drafty since last winter.
+Word has recently reached our Thane that your office has taken interest in the uses and provenance of Dwarven Hearth-flames. We admire curiosity in a scholar and note that the Academy's library roof has been looking rather drafty since last winter.
 
-Enclosed please find a modest draft of one-hundred gold thanemarks to be put toward roof repair and your further studies of *mundane* combustion, candle-wax, or perhaps the culinary arts. Should your inquiries into Hearth-fire conclude with this letter, the Gold Thane will regard this matter settled with utmost warmth.
+Enclosed, please find a modest sum of one-hundred gold thanemarks to be put toward roof repair and further studies of *mundane* fire. Should your inquiries into Hearth-fire conclude with this letter, the Gold Thane will regard this matter settled with utmost warmth.
 
-If not, our next courier will follow up personally.
+If not, our agents will be in touch.
 :::
 
 ## Faerie Fire
