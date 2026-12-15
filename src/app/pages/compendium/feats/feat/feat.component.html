@@ -14,10 +14,10 @@
               <span class="display-meta-value">{{ categoryName() }}</span>
             </span>
           }
-          @if (f.asi) {
+          @if (asiLabel()) {
             <span detail-meta class="display-meta-pill">
               <span class="display-meta-label">ASI</span>
-              <span class="display-meta-value">{{ f.asi | titlecaseExcept }}</span>
+              <span class="display-meta-value">{{ asiLabel() }}</span>
             </span>
           }
         </app-detail-header>

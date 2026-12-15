@@ -3,6 +3,7 @@
     <div class="card-body">
       @for (feature of features(); track feature.id) {
         <section
+          #featureEl
           class="feature"
           [class.subclass]="(feature.subclassShortName && feature.header) || feature.header === 1"
           [class.subsubclass]="feature.header === 3"

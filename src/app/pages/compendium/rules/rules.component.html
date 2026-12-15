@@ -54,44 +54,44 @@
 </app-filter-panel>
 
 <div class="row g-3 align-items-start">
-  @if (rules.all().length) {
-    <div class="col-xl-6 rules-table">
-      <app-search-bar
-        idPrefix="rule"
-        itemLabel="rules"
-        [name]="filters.values.name()"
-        [text]="filters.values.text()"
-        textPlaceholder="Full-text search (rules text, mechanics, source...)"
-        (nameChange)="filters.set('name', $event)"
-        (textChange)="filters.set('text', $event)"
-      />
+  <div class="col-xl-6 rules-table">
+    <app-search-bar
+      idPrefix="rule"
+      itemLabel="rules"
+      [name]="filters.values.name()"
+      [text]="filters.values.text()"
+      textPlaceholder="Full-text search (rules text, mechanics, source...)"
+      (nameChange)="filters.set('name', $event)"
+      (textChange)="filters.set('text', $event)"
+    />
 
-      <app-reference-table
-        tableId="tbl-rules"
-        [data]="shownRules()"
-        [columns]="columns"
-        [rowKey]="rowKey"
-        [selectedKey]="rules.selected()?.id || null"
-        [pageSize]="15"
-        [pageSizeOptions]="[15, 30, 60, -1]"
-        itemLabel="rules"
-        defaultSortKey="name"
-        [syncUrl]="true"
-        (rowClick)="rules.select($event)"
-      >
-        <ng-template appTableCell="name" let-rule>
-          <span>{{ rule.name }}</span>
-          <app-change-badge [change]="rule.change" [note]="rule.changeNote" />
-        </ng-template>
-      </app-reference-table>
-    </div>
-  }
+    <app-reference-table
+      tableId="tbl-rules"
+      [data]="shownRules()"
+      [loading]="rules.loading()"
+      [columns]="columns"
+      [rowKey]="rowKey"
+      [rowLink]="rules.linkOf"
+      [selectedKey]="rules.selected()?.id || null"
+      [pageSize]="15"
+      [pageSizeOptions]="[15, 30, 60, -1]"
+      itemLabel="rules"
+      defaultSortKey="name"
+      [syncUrl]="true"
+      (rowClick)="rules.select($event)"
+    >
+      <ng-template appTableCell="name" let-rule>
+        <span>{{ rule.name }}</span>
+        <app-change-badge [change]="rule.change" [note]="rule.changeNote" />
+      </ng-template>
+    </app-reference-table>
+  </div>
 
   <div class="col-xl-6 display-detail-pane">
     <div class="display-detail-anchor d-xl-none"></div>
     @if (rules.selected(); as rule) {
       <app-rule [rule]="rule" />
-    } @else {
+    } @else if (!rules.loading()) {
       <div class="display-empty-state">
         <div class="display-empty-title">Select a Rule</div>
         <p>Choose a rule from the table to view its description and mechanics.</p>

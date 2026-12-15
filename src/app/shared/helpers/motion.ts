@@ -1,3 +1,8 @@
+let reducedMotionQuery: MediaQueryList | null | undefined;
+
 export function prefersReducedMotion(): boolean {
-  return window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+  if (reducedMotionQuery === undefined) {
+    reducedMotionQuery = window.matchMedia?.('(prefers-reduced-motion: reduce)') ?? null;
+  }
+  return reducedMotionQuery?.matches ?? false;
 }

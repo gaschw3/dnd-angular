@@ -123,14 +123,14 @@ export function createSpellFilters(): SpellFilterSet {
           (anyClass ||
             spell.classes.some(className => wholeClasses.includes(className)) ||
             spell.subclasses.some(subclass => subclasses.includes(subclass))) &&
-          matchesAny(levels, [Number(spell.level)]) &&
-          matchesAny(schools, [(spell.school?.name || '').toLowerCase()]) &&
+          (!levels.length || levels.includes(Number(spell.level))) &&
+          (!schools.length || schools.includes((spell.school?.name || '').toLowerCase())) &&
           matchesAny(castingKinds, spell.castingKinds) &&
           matchesAny(damageTypes, spell.damageTypes) &&
-          matchesAny<string>(versus, [...spell.saves, ...spell.attacks]) &&
+          (!versus.length || spell.saves.some(s => versus.includes(s)) || spell.attacks.some(a => versus.includes(a))) &&
           matchesAny(conditions, spell.conditions) &&
           components.every(key => spell.material[key]) &&
-          matchesAny(sources, [spell.source]) &&
+          (!sources.length || sources.includes(spell.source)) &&
           (!onlyConcentration || spell.concentration) &&
           (!onlyRitual || spell.ritual) &&
           (!onlyModified || !!spell.change) &&

@@ -15,6 +15,7 @@ import { Condition, RawCondition, normalizeCondition } from 'src/app/models/cond
 import { Rule, RawRule, normalizeRule } from 'src/app/models/rule';
 import { MAP_ROOT, MapLocal, MapLocationsData, MapLocationsFile, MapRegion, flattenMapLocations } from 'src/app/models/map-location';
 import { GazetteerEntry, GazetteerIndexEntry, GazetteerRegionFile, gazetteerById } from 'src/app/models/gazetteer';
+import { LoreArticle, LoreSummary } from 'src/app/models/lore';
 import type { TreasureNames } from 'src/app/models/treasure';
 import { CompiledCulture, NameCultureFile, NameCultureIndexEntry, compileCulture } from 'src/app/models/name-generator';
 import { parseJsonc } from 'src/app/shared/helpers/jsonc';
@@ -237,6 +238,28 @@ export class DndDataService {
   getMapLocals(): Observable<MapLocal[]> {
     return this.cached('map-locals', () =>
       this.http.get<MapLocal[]>(`${MAP_ROOT}/locals.json`).pipe(catchError(() => of<MapLocal[]>([])))
+    );
+  }
+
+  // catalog of compiled lore articles; bodies load on demand when an article opens
+  getLoreIndex(): Observable<LoreSummary[]> {
+    return this.cached('lore-index', () =>
+      this.getJson<LoreSummary[]>('brew/lore/index.json').pipe(catchError(() => of<LoreSummary[]>([])))
+    );
+  }
+
+  // undefined when the slug isn't in the lore index
+  getLoreArticle(id: string): Observable<LoreArticle | undefined> {
+    return this.cached(`lore:${id}`, () =>
+      this.getLoreIndex().pipe(
+        switchMap(entries => {
+          const entry = entries.find(candidate => candidate.id === id);
+          if (!entry) {
+            return of(undefined);
+          }
+          return this.getJson<LoreArticle>(`brew/lore/${entry.id}.json`);
+        })
+      )
     );
   }
 

@@ -54,44 +54,44 @@
 </app-filter-panel>
 
 <div class="row g-3 align-items-start">
-  @if (features.all().length) {
-    <div class="col-xl-6 otherFeatures-table">
-      <app-search-bar
-        idPrefix="feature"
-        itemLabel="features"
-        [name]="filters.values.name()"
-        [text]="filters.values.text()"
-        textPlaceholder="Full-text search (description, prerequisites, source...)"
-        (nameChange)="filters.set('name', $event)"
-        (textChange)="filters.set('text', $event)"
-      />
+  <div class="col-xl-6 otherFeatures-table">
+    <app-search-bar
+      idPrefix="feature"
+      itemLabel="features"
+      [name]="filters.values.name()"
+      [text]="filters.values.text()"
+      textPlaceholder="Full-text search (description, prerequisites, source...)"
+      (nameChange)="filters.set('name', $event)"
+      (textChange)="filters.set('text', $event)"
+    />
 
-      <app-reference-table
-        tableId="tbl-otherFeatures"
-        [data]="shownFeatures()"
-        [columns]="columns"
-        [rowKey]="rowKey"
-        [selectedKey]="features.selected()?.id || null"
-        [pageSize]="15"
-        [pageSizeOptions]="[15, 30, 60, -1]"
-        itemLabel="features"
-        defaultSortKey="name"
-        [syncUrl]="true"
-        (rowClick)="features.select($event)"
-      >
-        <ng-template appTableCell="name" let-feat>
-          <span>{{ feat.name }}</span>
-          <app-change-badge [change]="feat.change" [note]="feat.changeNote" />
-        </ng-template>
-      </app-reference-table>
-    </div>
-  }
+    <app-reference-table
+      tableId="tbl-otherFeatures"
+      [data]="shownFeatures()"
+      [loading]="features.loading()"
+      [columns]="columns"
+      [rowKey]="rowKey"
+      [rowLink]="features.linkOf"
+      [selectedKey]="features.selected()?.id || null"
+      [pageSize]="15"
+      [pageSizeOptions]="[15, 30, 60, -1]"
+      itemLabel="features"
+      defaultSortKey="name"
+      [syncUrl]="true"
+      (rowClick)="features.select($event)"
+    >
+      <ng-template appTableCell="name" let-feat>
+        <span>{{ feat.name }}</span>
+        <app-change-badge [change]="feat.change" [note]="feat.changeNote" />
+      </ng-template>
+    </app-reference-table>
+  </div>
 
   <div class="col-xl-6 display-detail-pane">
     <div class="display-detail-anchor d-xl-none"></div>
     @if (features.selected(); as feature) {
       <app-feature [feature]="feature" />
-    } @else {
+    } @else if (!features.loading()) {
       <div class="display-empty-state">
         <div class="display-empty-title">Select a Feature</div>
         <p>Choose a feature from the table to view its prerequisites and description.</p>

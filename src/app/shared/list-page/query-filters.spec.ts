@@ -132,4 +132,25 @@ describe('createQueryFilters', () => {
       queryParams: expect.objectContaining({ type: 'EI', conc: null })
     }));
   });
+
+  it('debounces URL sync for textParam while updating the signal immediately', () => {
+    vi.useFakeTimers();
+    try {
+      const filters = create();
+      filters.set('name', 'f');
+      filters.set('name', 'fi');
+      filters.set('name', 'fire');
+
+      expect(filters.values.name()).toBe('fire');
+      expect(navigate).not.toHaveBeenCalled();
+
+      vi.advanceTimersByTime(200);
+      expect(navigate).toHaveBeenCalledTimes(1);
+      expect(navigate).toHaveBeenLastCalledWith([], expect.objectContaining({
+        queryParams: expect.objectContaining({ name: 'fire' })
+      }));
+    } finally {
+      vi.useRealTimers();
+    }
+  });
 });

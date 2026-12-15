@@ -20,8 +20,10 @@ export interface ListDetailOptions<T> {
 
 export interface ListDetail<T> {
   readonly all: Signal<T[]>;
+  readonly loading: Signal<boolean>; // true until the first dataset arrives
   readonly hasChanges: Signal<boolean>; // any entry tagged as a buff, nerf or change
   readonly selected: Signal<T | undefined>;
+  readonly linkOf: (entry: T) => string[];
   // also scrolls to the entry
   select(entry: T, commands?: unknown[], extras?: NavigationExtras): void;
 }
@@ -37,6 +39,7 @@ export function createListDetail<T extends { id: string; name: string; change?: 
   const titleOf = options.titleOf ?? ((entry: T) => entry.name);
 
   const all = signal<T[]>([]);
+  const loading = signal(true);
   const selected = signal<T | undefined>(undefined);
   const pendingScroll = signal<ScrollBehavior | null>(null);
 
@@ -67,6 +70,7 @@ export function createListDetail<T extends { id: string; name: string; change?: 
     .subscribe({
       next: ([entries, params]) => {
         all.set(entries);
+        loading.set(false);
         const id = params.get(options.param);
         const found = id ? entries.find(entry => entry.id === id) : undefined;
         // opened by a link, search or pin rather than select(), which has already set it and scrolled
@@ -97,8 +101,10 @@ export function createListDetail<T extends { id: string; name: string; change?: 
 
   return {
     all: all.asReadonly(),
+    loading: loading.asReadonly(),
     hasChanges: computed(() => all().some(entry => entry.change)),
     selected: selected.asReadonly(),
+    linkOf: entry => [options.basePath, entry.id],
     select(entry, commands = [options.basePath, entry.id], extras = { queryParamsHandling: 'preserve' }) {
       selected.set(entry);
       title.setTitle(pageTitle(titleOf(entry)));

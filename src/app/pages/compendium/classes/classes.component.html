@@ -1,20 +1,20 @@
 <h1>D&D 5e Classes</h1>
 
 <div class="row g-3 align-items-start">
-  @if (classes.all().length) {
-    <div class="col-lg-3 col-xl-2 class-table">
-      <app-reference-table
-        tableId="tbl-classes"
-        [data]="classes.all()"
-        [columns]="columns"
-        [rowKey]="rowKey"
-        [selectedKey]="classes.selected()?.id || null"
-        [paging]="false"
-        itemLabel="classes"
-        (rowClick)="selectClass($event)"
-      />
-    </div>
-  }
+  <div class="col-lg-3 col-xl-2 class-table">
+    <app-reference-table
+      tableId="tbl-classes"
+      [data]="classes.all()"
+      [loading]="classes.loading()"
+      [columns]="columns"
+      [rowKey]="rowKey"
+      [rowLink]="classes.linkOf"
+      [selectedKey]="classes.selected()?.id || null"
+      [paging]="false"
+      itemLabel="classes"
+      (rowClick)="selectClass($event)"
+    />
+  </div>
 
   <div class="col-lg-9 col-xl-10" [class.class-loading]="classLoading()" [attr.aria-busy]="classLoading() || null">
     <div class="display-detail-anchor d-lg-none"></div>
@@ -79,7 +79,7 @@
           />
         </div>
       </div>
-    } @else if (!classes.selected()) {
+    } @else if (!classes.loading() && !classes.selected()) {
       <div class="display-empty-state">
         <div class="display-empty-title">Select a Class</div>
         <p>Choose a class from the list to view its progression table, proficiencies, subclasses, and features.</p>

@@ -1,18 +1,21 @@
-.qs-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: 1200;
-  background: rgba(0, 0, 0, 0.65);
-  backdrop-filter: blur(2px);
-  display: flex;
-  align-items: flex-start;
-  justify-content: center;
-  padding: 8vh 1rem 1rem;
+.qs-dialog {
+  width: min(680px, calc(100vw - 2rem));
+  max-width: none;
+  max-height: none;
+  margin: 8vh auto auto;
+  padding: 0;
+  border: none;
+  background: transparent;
+  overflow: visible;
+
+  &::backdrop {
+    background: rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(2px);
+  }
 }
 
 .qs-modal {
   width: 100%;
-  max-width: 680px;
   max-height: 78vh;
   display: flex;
   flex-direction: column;

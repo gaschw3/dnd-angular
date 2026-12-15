@@ -1,34 +1,44 @@
 <div class="ref-table-wrapper">
   <div class="table-responsive">
-    <table [id]="tableId()" class="table table-hover table-sm ref-table" [class.table-striped]="striped()">
+    <table
+      [id]="tableId()"
+      class="table table-hover table-sm ref-table"
+      [class.table-striped]="striped()"
+      [attr.aria-busy]="loading() || null"
+    >
       <thead>
         <tr class="ref-header-row">
           @for (col of columns(); track col.key) {
             <th
+              scope="col"
               [style.width]="col.width || null"
               [class.text-center]="col.align === 'center'"
               [class.text-end]="col.align === 'right'"
-              [class.sortable]="col.sortable !== false && !col.action"
-              (click)="toggleSort(col)"
+              [class.sortable]="isSortable(col)"
+              [attr.aria-sort]="getAriaSort(col)"
             >
-              <span>{{ col.label }}</span>
-              @if (col.sortable !== false && !col.action) {
-                <span class="sort-indicator" aria-hidden="true">
-                  @if (sortKey() === col.key) {
-                    {{ sortDir() === 'asc' ? '▲' : '▼' }}
-                  } @else {
-                    ⇅
-                  }
-                </span>
+              @if (isSortable(col)) {
+                <button type="button" class="ref-sort-btn" (click)="toggleSort(col)">
+                  <span>{{ col.label }}</span>
+                  <span class="sort-indicator" aria-hidden="true">
+                    @if (sortKey() === col.key) {
+                      {{ sortDir() === 'asc' ? '▲' : '▼' }}
+                    } @else {
+                      ⇅
+                    }
+                  </span>
+                </button>
+              } @else {
+                <span>{{ col.label }}</span>
               }
             </th>
           }
         </tr>
       </thead>
       <tbody>
-        @for (row of pagedRows(); track $index) {
+        @for (row of pagedRows(); track trackRow(row, $index)) {
           <tr
-            (click)="rowClick.emit(row)"
+            (click)="onRowClick(row, $event)"
             [class.table-active]="isRowActive(row)"
             class="ref-data-row"
           >
@@ -43,6 +53,28 @@
                   >
                     <fa-icon [icon]="col.action.icon" aria-hidden="true" />
                   </button>
+                } @else if (col.key === primaryColumnKey()) {
+                  @if (getRowHref(row); as href) {
+                    <a class="ref-row-link" [attr.href]="href" (click)="onRowLinkClick(row, $event)">
+                      @if (cellTemplates().get(col.key); as cellTpl) {
+                        <ng-container *ngTemplateOutlet="cellTpl; context: { $implicit: row, col: col }"></ng-container>
+                      } @else if (col.isHtml) {
+                        <span [innerHTML]="getCellValue(col, row) | richText"></span>
+                      } @else {
+                        {{ getCellValue(col, row) }}
+                      }
+                    </a>
+                  } @else {
+                    <button type="button" class="ref-row-btn" (click)="onRowButtonClick(row, $event)">
+                      @if (cellTemplates().get(col.key); as cellTpl) {
+                        <ng-container *ngTemplateOutlet="cellTpl; context: { $implicit: row, col: col }"></ng-container>
+                      } @else if (col.isHtml) {
+                        <span [innerHTML]="getCellValue(col, row) | richText"></span>
+                      } @else {
+                        {{ getCellValue(col, row) }}
+                      }
+                    </button>
+                  }
                 } @else if (cellTemplates().get(col.key); as cellTpl) {
                   <ng-container *ngTemplateOutlet="cellTpl; context: { $implicit: row, col: col }"></ng-container>
                 } @else if (col.isHtml) {
@@ -54,7 +86,13 @@
             }
           </tr>
         }
-        @if (pagedRows().length === 0) {
+        @if (loading()) {
+          <tr>
+            <td [attr.colspan]="columns().length" class="text-center py-3 ref-empty">
+              Loading {{ itemLabel() }}…
+            </td>
+          </tr>
+        } @else if (pagedRows().length === 0) {
           <tr>
             <td [attr.colspan]="columns().length" class="text-center py-3 ref-empty">
               No matching {{ itemLabel() }} found.
@@ -65,7 +103,7 @@
     </table>
   </div>
 
-  @if (paging()) {
+  @if (paging() && !loading()) {
     <div class="ref-table-footer d-flex flex-wrap justify-content-between align-items-center mt-2">
       <div class="ref-table-length d-flex align-items-center mb-1">
         <label class="mb-0 me-2">

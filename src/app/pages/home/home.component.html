@@ -37,10 +37,10 @@
             <span>Saved Encounters ({{ savedEncountersCount }})</span>
           </a>
         }
-        @if (characterDraftLabel) {
+        @if (hasCharacterDraft) {
           <a class="display-chip-btn text-decoration-none" routerLink="/character-builder">
             <fa-icon class="home-accent-icon" [icon]="faUser" aria-hidden="true" />
-            <span>{{ characterDraftLabel }}</span>
+            <span>Character Draft</span>
           </a>
         }
       </div>

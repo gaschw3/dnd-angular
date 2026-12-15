@@ -15,6 +15,13 @@ Ostensibly you could run this locally if you have npm and node installed. Just p
 
 Pages should be served up at `http://localhost:4200/`
 
+## Writing Lore Posts
+Every Markdown file in `src/content/lore/` is a post, whatever it's called, in folders of any depth. Its file name is its address, so `recaps/pfennig/S2, the Tree.md` is `/lore/s2-the-tree`. If another post already has that address, the folder goes in front: `/lore/pfennig-s2-the-tree`. 
+
+`npm start` compiles them and reloads the page whenever one is saved. The compiled JSON and images are git-ignored, and `npm run build`, `npm test` and `npm run deploy` recompile them first as well.
+
+`src/content/lore/widget-sampler.md` uses every widget and setting, and shows how to add a new widget. Read it at `/lore/widget-sampler` while `npm start` is running. It has `draft: true`, so it stays out of builds and deploys.
+
 ## Data Link Checking
 `src/app/shared/link-integrity.spec.ts` runs as part of `npm test`. It checks that every `{@tag ...}` in the JSON (e.g. `{@spell Fireball}`) points to another entry with a matching id.
 

@@ -43,13 +43,24 @@ describe('createListDetail', () => {
 
   it('selects the entry named in the route and sets the title', () => {
     const spells = create(of([{ id: 'fireball', name: 'Fireball' }, { id: 'shield', name: 'Shield' }]));
+    expect(spells.loading()).toBe(false);
     expect(spells.all().length).toBe(2);
     expect(spells.selected()).toBeUndefined();
+    expect(spells.linkOf(spells.all()[0])).toEqual(['/spells', 'fireball']);
     expect(TestBed.inject(Title).getTitle()).toBe(pageTitle('Spells'));
 
     paramMap$.next(convertToParamMap({ spellName: 'shield' }));
     expect(spells.selected()?.name).toBe('Shield');
     expect(TestBed.inject(Title).getTitle()).toBe(pageTitle('Shield'));
+  });
+
+  it('tracks loading until the first dataset arrives', () => {
+    const data$ = new Subject<Entry[]>();
+    const spells = create(data$);
+    expect(spells.loading()).toBe(true);
+
+    data$.next([{ id: 'fireball', name: 'Fireball' }]);
+    expect(spells.loading()).toBe(false);
   });
 
   it('knows whether any entry has a change tag', () => {

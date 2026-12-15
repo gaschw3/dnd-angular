@@ -83,6 +83,9 @@ export function runMovers(
   const interval =
     voyagers.length > 0
       ? setInterval(() => {
+          if (typeof document !== 'undefined' && document.hidden) {
+            return;
+          }
           for (const mover of voyagers) {
             [mover.x, mover.y] = voyagePosition(mover.movement as MapVoyage, Date.now());
             onMove(mover, false);

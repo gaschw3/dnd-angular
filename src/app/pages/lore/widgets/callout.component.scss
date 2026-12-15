@@ -1,0 +1,34 @@
+.lore-callout {
+  clear: both;
+  margin: 1.35rem 0;
+  padding: 0.95rem 1.2rem;
+  border-radius: 0.5rem;
+  border: 1px solid color-mix(in srgb, var(--theme-secondary) 65%, transparent);
+  background: color-mix(in srgb, var(--theme-surface-subtle) 65%, transparent);
+
+  &.lore-callout-warning {
+    border-color: color-mix(in srgb, #e09f3e 65%, transparent);
+  }
+
+  &.lore-callout-secret {
+    border-color: color-mix(in srgb, #b565d9 65%, transparent);
+  }
+
+  &.lore-callout-myth {
+    border-color: color-mix(in srgb, var(--theme-primary) 26%, transparent);
+
+    fa-icon {
+      color: var(--theme-primary);
+    }
+  }
+}
+
+.lore-callout-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.45rem;
+  font-family: var(--theme-header-font);
+  font-weight: 700;
+  color: var(--theme-header-color);
+}

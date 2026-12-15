@@ -3,8 +3,10 @@
   "version": "2.0.0",
   "scripts": {
     "ng": "ng",
-    "start": "ng serve",
+    "start": "node scripts/serve.mjs",
+    "prebuild": "npm run build:lore",
     "build": "ng build",
+    "pretest": "npm run build:lore -- --drafts",
     "test": "ng test",
     "lint": "ng lint",
     "convert:classes": "node scripts/convert-classes.mjs",
@@ -16,9 +18,10 @@
     "convert:reference": "node scripts/convert-reference.mjs",
     "convert:all": "npm run convert:classes && npm run convert:backgrounds && npm run convert:feats && npm run convert:optional-features && npm run convert:conditions && npm run convert:rules && npm run convert:reference",
     "sort:json": "node scripts/sort-json.mjs",
+    "build:lore": "node scripts/build-lore.mjs",
     "build:map": "node scripts/build-map-tiles.mjs",
     "preview:names": "node scripts/preview-names.mjs",
-    "deploy": "npm run build:map && node --require ./scripts/batch-git-rm.cjs node_modules/@angular/cli/bin/ng.js deploy --base-href=https://gaschw3.github.io/dnd-angular/"
+    "deploy": "npm run build:map && npm run build:lore && node --require ./scripts/batch-git-rm.cjs node_modules/@angular/cli/bin/ng.js deploy --base-href=https://gaschw3.github.io/dnd-angular/"
   },
   "private": true,
   "engines": {
@@ -50,10 +53,12 @@
     "angular-eslint": "22.8.0",
     "eslint": "^10.14.0",
     "jsdom": "^31.0.1",
+    "marked": "^18.4.1",
     "sharp": "^0.35.6",
     "typescript": "~6.0.0",
     "typescript-eslint": "8.75.0",
-    "vitest": "^5.1.1"
+    "vitest": "^5.1.1",
+    "yaml": "^2.9.1"
   },
   "allowScripts": {
     "esbuild@0.28.2": true,

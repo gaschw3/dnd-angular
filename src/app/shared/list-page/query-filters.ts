@@ -2,9 +2,12 @@ import { DestroyRef, Signal, WritableSignal, computed, inject, signal } from '@a
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Params, Router } from '@angular/router';
 
+const SYNC_DEBOUNCE_MS = 200;
+
 // how one filter maps to the query param named by its key
 export interface QueryParamCodec<T> {
   readonly initial: T;
+  readonly debounce?: boolean; // delay URL sync for typed filters
   parse(raw: unknown): T;
   serialize(value: T): string | null; // null removes the param
   equals(left: T, right: T): boolean;
@@ -18,10 +21,11 @@ export type QueryFilterValues<D extends Codecs> = { [K in keyof D]: ValueOf<D[K]
 type ListKeys<D extends Codecs> = { [K in keyof D]: ValueOf<D[K]> extends readonly unknown[] ? K : never }[keyof D];
 type ItemOf<V> = V extends readonly (infer I)[] ? I : never;
 
-// compared trimmed so a trailing space doesn't rewrite the URL
+// debounce and don't rewrite URL for whitespace changes
 export function textParam(): QueryParamCodec<string> {
   return {
     initial: '',
+    debounce: true,
     parse: raw => (typeof raw === 'string' ? raw : ''),
     serialize: value => value.trim() || null,
     equals: (left, right) => left.trim() === right.trim()
@@ -103,7 +107,10 @@ export function createQueryFilters<D extends Codecs>(
 ): QueryFilters<D> {
   const route = inject(ActivatedRoute);
   const router = inject(Router);
+  const destroyRef = inject(DestroyRef);
   const keys = Object.keys(definitions) as (keyof D & string)[];
+  let syncTimer: ReturnType<typeof setTimeout> | undefined;
+  destroyRef.onDestroy(() => clearTimeout(syncTimer));
 
   const writable = {} as { [K in keyof D]: WritableSignal<ValueOf<D[K]>> };
   for (const key of keys) {
@@ -128,6 +135,8 @@ export function createQueryFilters<D extends Codecs>(
   };
 
   const sync = (extra: Params = {}) => {
+    clearTimeout(syncTimer);
+    syncTimer = undefined;
     const queryParams: Params = { ...extra };
     for (const key of keys) {
       queryParams[key] = definitions[key].serialize(writable[key]());
@@ -135,7 +144,16 @@ export function createQueryFilters<D extends Codecs>(
     router.navigate([], { relativeTo: route, queryParams, queryParamsHandling: 'merge', replaceUrl: true });
   };
 
-  route.queryParams.pipe(takeUntilDestroyed(inject(DestroyRef))).subscribe(params => {
+  const scheduleSync = (debounce?: boolean) => {
+    if (!debounce) {
+      sync();
+      return;
+    }
+    clearTimeout(syncTimer);
+    syncTimer = setTimeout(() => sync(), SYNC_DEBOUNCE_MS);
+  };
+
+  route.queryParams.pipe(takeUntilDestroyed(destroyRef)).subscribe(params => {
     const parsed = {} as QueryFilterValues<D>;
     for (const key of keys) {
       parsed[key] = definitions[key].parse(params[key]);
@@ -148,7 +166,7 @@ export function createQueryFilters<D extends Codecs>(
     active: computed(() => keys.some(key => !definitions[key].equals(writable[key](), definitions[key].initial))),
     set(key, value) {
       apply({ ...snapshot(), [key]: value });
-      sync();
+      scheduleSync(definitions[key].debounce);
     },
     toggle(key, item) {
       const current = writable[key]() as unknown as readonly unknown[];

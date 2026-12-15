@@ -21,7 +21,8 @@ export const ROUTED_TAGS: Readonly<Record<string, string>> = {
   skill: 'rules',
   sense: 'rules',
   itemMastery: 'rules',
-  place: 'map'
+  place: 'map',
+  lore: 'lore'
 };
 
 // tags with their own formatting in renderTag

@@ -1,5 +1,5 @@
 import { ViewportScroller } from '@angular/common';
-import { Component, computed, inject, input, output, signal, viewChild } from '@angular/core';
+import { Component, computed, inject, input, output, viewChild } from '@angular/core';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { IconComponent } from 'src/app/shared/icon/icon.component';
 import { faChevronDown } from '@fortawesome/free-solid-svg-icons';
@@ -22,7 +22,6 @@ export class ClassComponent {
   readonly subclassOnly = input(false);
   readonly subclassOnlyChange = output<boolean>();
   readonly featureJump = output<string>();
-  readonly overviewExpanded = signal(true);
   readonly faChevronDown = faChevronDown;
 
   readonly featuresCmp = viewChild(FeaturesComponent);
@@ -56,10 +55,6 @@ export class ClassComponent {
   readonly outlineFeatures = computed<ClassFeature[]>(() =>
     this.filteredFeatures().filter(f => !f.subclassShortName || f.header !== 3)
   );
-
-  toggleOverview(): void {
-    this.overviewExpanded.update(expanded => !expanded);
-  }
 
   onSubclassesChange(next: string[]): void {
     this.selectedSubclassesChange.emit(next);

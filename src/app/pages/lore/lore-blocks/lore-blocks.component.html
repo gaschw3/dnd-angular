@@ -1,0 +1,23 @@
+<div class="lore-blocks" [class.lore-blocks-nested]="nested()">
+  @for (block of blocks(); track $index) {
+    @if (block.type === 'html') {
+      <div class="lore-html" [attr.id]="block.id" [innerHtml]="block.html | richText"></div>
+    } @else {
+      @switch (block.kind) {
+        @case ('callout') { <app-lore-callout [widget]="block" /> }
+        @case ('censor') { <app-lore-censor [widget]="block" /> }
+        @case ('figure') { <app-lore-figure [widget]="block" /> }
+        @case ('flame-test') { <app-lore-flame-test [widget]="block" /> }
+        @case ('heptagram') { <app-lore-heptagram [widget]="block" /> }
+        @case ('letter') { <app-lore-letter [widget]="block" /> }
+        @case ('map-inset') { <app-lore-map-inset [widget]="block" /> }
+        @case ('piety') { <app-lore-piety [widget]="block" /> }
+        @case ('quote') { <app-lore-quote [widget]="block" /> }
+        @case ('roll-table') { <app-lore-roll-table [widget]="block" /> }
+        @case ('spoiler') { <app-lore-spoiler [widget]="block" /> }
+        @case ('tabs') { <app-lore-tabs [widget]="block" /> }
+        @default { <p class="lore-unknown-widget">There's no “{{ block.kind }}” widget.</p> }
+      }
+    }
+  }
+</div>

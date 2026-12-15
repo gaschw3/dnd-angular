@@ -10,7 +10,7 @@
     <div class="container-fluid">
       <a class="d-inline-flex align-items-center navbar-brand me-auto me-lg-3" routerLink="/" (click)="closeMenus()">
         @if (theme() !== 'royal') {
-          <img src="./favicon.ico" width="30" height="30" alt="">
+          <img src="./logo.png" width="30" height="30" alt="">
         } @else {
           <img src="./royal-seal.png" width="30" height="36" alt="">
         }
@@ -62,16 +62,25 @@
             </div>
           </li>
           <li class="nav-item dropdown" [class.show]="openDropdown() === 'tools'" routerLinkActive="active-section">
-            <a class="nav-link dropdown-toggle nav-group-toggle" href="#" id="navbarDropdownTools" role="button" data-phy="Tools+Wor"
+            <a class="nav-link dropdown-toggle nav-group-toggle" href="#" id="navbarDropdownTools" role="button" data-phy="Tools"
               [attr.aria-expanded]="openDropdown() === 'tools'" aria-haspopup="true" (click)="toggleDropdown('tools', $event)">
-              Tools &amp; World
+              Tools
             </a>
             <div class="dropdown-menu nav-group-menu" [class.show]="openDropdown() === 'tools'" aria-labelledby="navbarDropdownTools">
               <a class="dropdown-item" routerLink="/character-builder" routerLinkActive="active" (click)="closeMenus()">Character Builder</a>
               <a class="dropdown-item" routerLink="/encounter-builder" routerLinkActive="active" (click)="closeMenus()">Encounter Builder</a>
               <a class="dropdown-item" routerLink="/hoard-builder" routerLinkActive="active" (click)="closeMenus()">Hoard Builder</a>
               <a class="dropdown-item" routerLink="/name-generator" routerLinkActive="active" (click)="closeMenus()">Name Generator</a>
+            </div>
+          </li>
+          <li class="nav-item dropdown" [class.show]="openDropdown() === 'world'" routerLinkActive="active-section">
+            <a class="nav-link dropdown-toggle nav-group-toggle" href="#" id="navbarDropdownWorld" role="button" data-phy="World"
+              [attr.aria-expanded]="openDropdown() === 'world'" aria-haspopup="true" (click)="toggleDropdown('world', $event)">
+              World
+            </a>
+            <div class="dropdown-menu nav-group-menu" [class.show]="openDropdown() === 'world'" aria-labelledby="navbarDropdownWorld">
               <a class="dropdown-item" routerLink="/map" routerLinkActive="active" (click)="closeMenus()">Map</a>
+              <a class="dropdown-item" routerLink="/lore" routerLinkActive="active" (click)="closeMenus()">Chronicles</a>
             </div>
           </li>
         </ul>

@@ -1,6 +1,5 @@
 import { Component, HostListener, Injector, afterNextRender, effect, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { ViewportScroller } from '@angular/common';
 import { NavigationEnd, Router, RouterModule } from '@angular/router';
 import { filter } from 'rxjs/operators';
 import { IconComponent } from 'src/app/shared/icon/icon.component';
@@ -23,9 +22,6 @@ import { UpdateBannerComponent } from './shell/update-banner/update-banner.compo
 declare const gtag: ((command: 'event', name: 'page_view', params: { page_path: string; page_location: string }) => void) | undefined;
 
 const SWORN_HOUSES = 8;
-
-// keeps anchor targets clear of the sticky navbar
-const SCROLL_OFFSET_PX = 80;
 
 @Component({
   imports: [
@@ -74,41 +70,41 @@ export class AppComponent {
   public quickSearch = inject(QuickSearchService);
   private router = inject(Router);
   public bookmarks = inject(BookmarksService);
-  private viewportScroller = inject(ViewportScroller);
   private injector = inject(Injector);
   private lastSection = '';
-  private appliedThemeClass = '';
+  private lastPath: string | null = null;
 
   constructor() {
     // keep the active theme class on <html> so :root variables, body background, and overlays inherit it directly
     effect(() => {
       const nextClass = `theme-${this.theme()}`;
       const root = document.documentElement.classList;
-      if (this.appliedThemeClass && this.appliedThemeClass !== nextClass) {
-        root.remove(this.appliedThemeClass);
-      }
-      // clear any class added by index.html's boot script if the initial theme differed
       for (const cls of Array.from(root)) {
         if (cls.startsWith('theme-') && cls !== nextClass) {
           root.remove(cls);
         }
       }
       root.add(nextClass);
-      this.appliedThemeClass = nextClass;
       this.syncPhyrexianHeadings();
     });
 
-    this.viewportScroller.setOffset([0, SCROLL_OFFSET_PX]);
     this.router.events
       .pipe(
         filter(e => e instanceof NavigationEnd),
         takeUntilDestroyed()
       )
       .subscribe(e => {
+        // query-param or fragment updates on the same path (filters, sorting) aren't page changes
+        const nextPath = e.urlAfterRedirects.split('?')[0].split('#')[0];
+        if (nextPath === this.lastPath) {
+          return;
+        }
+        this.lastPath = nextPath;
+
         this.closeMenus();
         this.fullBleedPage.set(this.routeData()['fullBleed'] === true);
         this.hideNavSearch.set(this.routeData()['hideNavSearch'] === true);
-        const nextSection = e.urlAfterRedirects.split('?')[0].split('#')[0].split('/')[1] || '';
+        const nextSection = nextPath.split('/')[1] || '';
         if (nextSection !== this.lastSection && !e.urlAfterRedirects.includes('#')) {
           window.scrollTo({ top: 0, behavior: 'smooth' });
         }

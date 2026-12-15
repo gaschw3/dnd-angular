@@ -1,0 +1,50 @@
+.lore-table-roll-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-left: auto;
+}
+
+.lore-roll-badge {
+  font-size: 0.82rem;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--theme-primary) 20%, transparent);
+  color: var(--theme-text-color);
+  animation: lore-pop 0.25s ease-out;
+}
+
+.lore-roll-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.28rem 0.7rem;
+  border: 1px solid color-mix(in srgb, var(--theme-primary) 55%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--theme-primary) 16%, var(--theme-card-color));
+  color: var(--theme-text-color);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.12s ease;
+
+  &:hover {
+    background: var(--theme-primary);
+    color: var(--theme-on-primary);
+  }
+
+  &:active {
+    transform: scale(0.97);
+  }
+}
+
+@keyframes lore-pop {
+  0% {
+    transform: scale(0.86);
+    opacity: 0.4;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}

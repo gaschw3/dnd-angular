@@ -1,39 +1,39 @@
 <h1>D&D 5e Backgrounds</h1>
 
 <div class="row">
-  @if (backgrounds.all().length) {
-    <div class="col backgrounds-table">
-      <app-search-bar
-        idPrefix="bg"
-        itemLabel="backgrounds"
-        [name]="filters.values.name()"
-        [text]="filters.values.text()"
-        textPlaceholder="Full-text search (skills, tools, feat, equipment...)"
-        (nameChange)="filters.set('name', $event)"
-        (textChange)="filters.set('text', $event)"
-      />
+  <div class="col backgrounds-table">
+    <app-search-bar
+      idPrefix="bg"
+      itemLabel="backgrounds"
+      [name]="filters.values.name()"
+      [text]="filters.values.text()"
+      textPlaceholder="Full-text search (skills, tools, feat, equipment...)"
+      (nameChange)="filters.set('name', $event)"
+      (textChange)="filters.set('text', $event)"
+    />
 
-      <app-reference-table
-        tableId="tbl-backgrounds"
-        [data]="filteredBackgrounds()"
-        [columns]="columns"
-        [rowKey]="rowKey"
-        [selectedKey]="backgrounds.selected()?.id || null"
-        [pageSize]="10"
-        [pageSizeOptions]="[10, 15, 30, 60, -1]"
-        itemLabel="backgrounds"
-        defaultSortKey="name"
-        [syncUrl]="true"
-        (rowClick)="backgrounds.select($event)"
-      />
-    </div>
-  }
+    <app-reference-table
+      tableId="tbl-backgrounds"
+      [data]="filteredBackgrounds()"
+      [loading]="backgrounds.loading()"
+      [columns]="columns"
+      [rowKey]="rowKey"
+      [rowLink]="backgrounds.linkOf"
+      [selectedKey]="backgrounds.selected()?.id || null"
+      [pageSize]="10"
+      [pageSizeOptions]="[10, 15, 30, 60, -1]"
+      itemLabel="backgrounds"
+      defaultSortKey="name"
+      [syncUrl]="true"
+      (rowClick)="backgrounds.select($event)"
+    />
+  </div>
 </div>
 
 @if (backgrounds.selected(); as background) {
   <div class="display-detail-anchor d-xl-none"></div>
   <app-background [background]="background" />
-} @else {
+} @else if (!backgrounds.loading()) {
   <div class="display-empty-state mt-3">
     <div class="display-empty-title">Select a Background</div>
     <p>Choose a background from the table above to view its skills, tools, origin feat, and equipment.</p>

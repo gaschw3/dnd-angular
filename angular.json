@@ -43,11 +43,11 @@
               }
             ],
             "styles": [
+              "node_modules/bootstrap/dist/css/bootstrap.min.css",
               "src/styles/styles.scss",
               "src/styles/overrides.scss",
               "src/styles/themes.scss",
               "src/assets/fonts/fonts.css",
-              "node_modules/bootstrap/dist/css/bootstrap.min.css",
               {
                 "input": "src/app/pages/hexmap/map-styles.scss",
                 "bundleName": "map",
@@ -56,6 +56,11 @@
               {
                 "input": "src/styles/eggs.scss",
                 "bundleName": "eggs",
+                "inject": false
+              },
+              {
+                "input": "src/app/pages/lore/lore-styles.scss",
+                "bundleName": "lore",
                 "inject": false
               }
             ],

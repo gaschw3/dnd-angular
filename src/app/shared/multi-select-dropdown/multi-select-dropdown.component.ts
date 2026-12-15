@@ -1,4 +1,4 @@
-import { Component, ElementRef, HostListener, computed, inject, input, output, signal, viewChild } from '@angular/core';
+import { Component, ElementRef, computed, effect, inject, input, output, signal, viewChild } from '@angular/core';
 import { faChevronDown, faXmark } from '@fortawesome/free-solid-svg-icons';
 
 import { IconComponent } from 'src/app/shared/icon/icon.component';
@@ -36,6 +36,8 @@ export class MultiSelectDropdownComponent {
   readonly faChevronDown = faChevronDown;
   readonly faXmark = faXmark;
 
+  readonly selectedSet = computed(() => new Set(this.selected()));
+
   readonly groups = computed(() => {
     const grouping = this.grouping();
     const choicesByGroup = new Map<string, { option: string; label: string }[]>();
@@ -54,6 +56,51 @@ export class MultiSelectDropdownComponent {
   private readonly trigger = viewChild.required<ElementRef<HTMLButtonElement>>('trigger');
   private readonly doneButton = viewChild<ElementRef<HTMLButtonElement>>('doneButton');
   private host = inject<ElementRef<HTMLElement>>(ElementRef);
+
+  constructor() {
+    // attach dismiss listeners only while the panel is open so closed dropdowns cost nothing on document events
+    effect(onCleanup => {
+      if (!this.isOpen()) {
+        return;
+      }
+      const ac = new AbortController();
+      const opts = { signal: ac.signal };
+
+      // only for Tab: a mouse press also moves focus, and closing then would shift the page before the click lands
+      document.addEventListener(
+        'keyup',
+        (event: KeyboardEvent) => {
+          if (event.key === 'Tab' && !event.composedPath().includes(this.host.nativeElement)) {
+            this.isOpen.set(false);
+          }
+        },
+        opts
+      );
+
+      document.addEventListener(
+        'click',
+        (event: MouseEvent) => {
+          // the path still holds the host when the click removed its own button
+          if (!event.composedPath().includes(this.host.nativeElement)) {
+            this.isOpen.set(false);
+          }
+        },
+        opts
+      );
+
+      document.addEventListener(
+        'keydown',
+        (event: KeyboardEvent) => {
+          if (event.key === 'Escape') {
+            this.close();
+          }
+        },
+        opts
+      );
+
+      onCleanup(() => ac.abort());
+    });
+  }
 
   toggleOpen(): void {
     // opens towards the middle of the page so the panel stays on screen
@@ -76,28 +123,5 @@ export class MultiSelectDropdownComponent {
   clear(): void {
     this.cleared.emit();
     this.doneButton()?.nativeElement.focus();
-  }
-
-  // only for Tab: a mouse press also moves focus, and closing then would shift the page before the click lands
-  @HostListener('document:keyup', ['$event'])
-  onKeyup(event: KeyboardEvent): void {
-    if (this.isOpen() && event.key === 'Tab' && !event.composedPath().includes(this.host.nativeElement)) {
-      this.isOpen.set(false);
-    }
-  }
-
-  @HostListener('document:click', ['$event'])
-  onDocumentClick(event: MouseEvent): void {
-    // the path still holds the host when the click removed its own button
-    if (this.isOpen() && !event.composedPath().includes(this.host.nativeElement)) {
-      this.isOpen.set(false);
-    }
-  }
-
-  @HostListener('document:keydown.escape')
-  onEscape(): void {
-    if (this.isOpen()) {
-      this.close();
-    }
   }
 }

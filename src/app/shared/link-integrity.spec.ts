@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 import { normalizeAncestry } from 'src/app/models/ancestry';
@@ -43,8 +43,14 @@ function buildIdIndex(): Record<string, Set<string>> {
     'other-features': ids(readJson('2026/otherFeatures.json').filter(hasKnownFeatureType).map(normalizeOtherFeature)),
     conditions: ids(readJson('2026/conditions.json').map(normalizeCondition)),
     rules: ids(RULE_FILES.flatMap(readJson).map(normalizeRule)),
-    map: new Set(mapEntryNames().map(mapEntryId))
+    map: new Set(mapEntryNames().map(mapEntryId)),
+    lore: ids(readLoreIndex())
   };
+}
+
+function readLoreIndex(): { id: string }[] {
+  const indexPath = resolve(DATA_DIR, 'brew/lore/index.json');
+  return existsSync(indexPath) ? JSON.parse(readFileSync(indexPath, 'utf8')) : [];
 }
 
 // every label and place on the map
@@ -69,6 +75,7 @@ function dataFiles(): string[] {
     ...RULE_FILES,
     '2026/classes/brew.json',
     ...gazetteerIndex.map(entry => `brew/gazetteer/${entry.file}`),
+    ...readLoreIndex().map(entry => `brew/lore/${entry.id}.json`),
     ...classIndex.map(entry => `2026/classes/${entry.file}`)
   ];
 }

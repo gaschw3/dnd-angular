@@ -13,7 +13,14 @@
       "name": "compendium",
       "installMode": "prefetch",
       "resources": {
-        "files": ["/assets/**", "!/assets/map/**"]
+        "files": ["/assets/**", "!/assets/map/**", "!/assets/lore/**"]
+      }
+    },
+    {
+      "name": "lore-art",
+      "installMode": "lazy",
+      "resources": {
+        "files": ["/assets/lore/**"]
       }
     },
     {

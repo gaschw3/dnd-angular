@@ -12,6 +12,7 @@ import { ItemComponent } from 'src/app/pages/compendium/items/item/item.componen
 import { FeatureComponent } from 'src/app/pages/compendium/other-features/feature/feature.component';
 import { RuleComponent } from 'src/app/pages/compendium/rules/rule/rule.component';
 import { SpellComponent } from 'src/app/pages/compendium/spells/spell/spell.component';
+import { LorePreviewComponent } from 'src/app/pages/lore/lore-preview/lore-preview.component';
 import { DetailHeaderComponent } from 'src/app/shared/detail-header/detail-header.component';
 import { GazetteerEntryComponent } from 'src/app/shared/gazetteer-entry/gazetteer-entry.component';
 import type { Ancestry } from 'src/app/models/ancestry';
@@ -19,6 +20,7 @@ import type { Background } from 'src/app/models/background';
 import type { Condition } from 'src/app/models/condition';
 import type { Feat } from 'src/app/models/feat';
 import { GazetteerEntry, hasBriefLore } from 'src/app/models/gazetteer';
+import type { LoreSummary } from 'src/app/models/lore';
 import type { Item } from 'src/app/models/item';
 import { DEFAULT_PLACE_TYPE, MapLocationsData, mapEntryId, mapKindLabel } from 'src/app/models/map-location';
 import type { Monster } from 'src/app/models/monster';
@@ -52,6 +54,7 @@ interface CardContent {
   condition?: Condition;
   rule?: Rule;
   place?: PlacePreview;
+  lore?: LoreSummary;
 }
 
 interface CardState {
@@ -78,6 +81,7 @@ interface CardState {
     FeatureComponent,
     ConditionComponent,
     RuleComponent,
+    LorePreviewComponent,
     DetailHeaderComponent,
     GazetteerEntryComponent
   ],
@@ -108,7 +112,8 @@ export class HoverCardComponent {
     'other-features': id => findById(this.data.getOtherFeatures(), id, feature => ({ feature })),
     conditions: id => findById(this.data.getConditions(), id, condition => ({ condition })),
     rules: id => findById(this.data.getRules(), id, rule => ({ rule })),
-    map: id => this.loadPlace(id)
+    map: id => this.loadPlace(id),
+    lore: id => findById(this.data.getLoreIndex(), id, lore => ({ lore }))
   };
 
   constructor() {

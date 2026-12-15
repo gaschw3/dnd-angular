@@ -29,18 +29,18 @@ import { BookshelfComponent } from 'src/app/effects/eggs/bookshelf/bookshelf.com
 import { GazetteerEntry } from 'src/app/models/gazetteer';
 import { DEFAULT_PLACE_TYPE, MapLocationsData, mapEntryId, mapKindLabel } from 'src/app/models/map-location';
 import { RichTextPipe } from 'src/app/pipes/rich-text.pipe';
-import { readJson } from 'src/app/shared/helpers/storage';
+import {
+  CHARACTER_STORAGE_KEY,
+  ENCOUNTERS_STORAGE_KEY,
+  StoredCharacterBuilderState,
+  readJson
+} from 'src/app/shared/helpers/storage';
 import { classSvgMask, conditionSvgMask } from 'src/app/shared/helpers/svg-icons';
 import { IconComponent } from 'src/app/shared/icon/icon.component';
 import { QuickSearchService } from 'src/app/shell/quick-search/quick-search.service';
 import { BookmarksService } from 'src/app/shared/services/bookmarks.service';
 import { ClassSummary, DndDataService } from 'src/app/shared/services/dnd-data.service';
 import { ThemeService } from 'src/app/shared/services/theme.service';
-
-// Matches the storage keys in character-builder and encounter-builder so the resume bar
-// only appears when something is actually saved.
-const CHARACTER_STORAGE_KEY = 'eotcc_character_builder_v1';
-const ENCOUNTERS_STORAGE_KEY = 'eotcc_encounters_v1';
 
 interface QuickShortcut {
   label: string;
@@ -61,14 +61,6 @@ interface FeaturedPlace {
   subtitle: string;
   summary: string;
   facts: readonly [string, string][];
-}
-
-interface StoredCharacterDraft {
-  name?: string;
-  background?: string;
-  originFeat?: string;
-  extendedRange?: boolean;
-  stats?: { base?: number; bonus?: number }[];
 }
 
 const CONDITION_FALLBACK_ICONS: Readonly<Record<string, IconDefinition>> = {
@@ -132,21 +124,24 @@ function countSavedEncounters(): number {
   return Array.isArray(stored) ? stored.length : 0;
 }
 
-function readCharacterDraftLabel(): string | null {
+function hasCharacterDraft(): boolean {
   const raw = readJson(CHARACTER_STORAGE_KEY);
   if (!raw || typeof raw !== 'object') {
-    return null;
+    return false;
   }
-  const draft = raw as StoredCharacterDraft;
+  const draft = raw as Partial<StoredCharacterBuilderState>;
   const hasStats =
     Array.isArray(draft.stats) &&
     draft.stats.some(stat => (stat.base ?? 8) !== 8 || (stat.bonus ?? 0) !== 0);
-  const name = typeof draft.name === 'string' ? draft.name.trim() : '';
-  const hasChanges = Boolean(name || draft.background || draft.originFeat || draft.extendedRange || hasStats);
-  if (!hasChanges) {
-    return null;
-  }
-  return name ? `Character: ${name}` : 'Character Draft';
+  const hasCustomPoints = typeof draft.totalPoints === 'number' && draft.totalPoints !== 27;
+  return Boolean(
+    draft.backgroundId ||
+    (draft.customOriginFeat && draft.originFeatId) ||
+    draft.freeformAsi ||
+    draft.extendedRange ||
+    hasCustomPoints ||
+    hasStats
+  );
 }
 
 function buildFeaturedPlaces(
@@ -212,9 +207,9 @@ export class HomeComponent {
   readonly themeService = inject(ThemeService);
 
   readonly savedEncountersCount = countSavedEncounters();
-  readonly characterDraftLabel = readCharacterDraftLabel();
+  readonly hasCharacterDraft = hasCharacterDraft();
   readonly hasResumeItems = computed(
-    () => this.bookmarks.count() > 0 || this.savedEncountersCount > 0 || this.characterDraftLabel !== null
+    () => this.bookmarks.count() > 0 || this.savedEncountersCount > 0 || this.hasCharacterDraft
   );
 
   // Only pulls the tiny class index, never the per-class JSON files

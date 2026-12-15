@@ -9,6 +9,11 @@
   color: var(--theme-primary);
   text-align: left;
   cursor: pointer;
+  list-style: none;
+
+  &::-webkit-details-marker {
+    display: none;
+  }
 
   &:hover,
   &:focus-visible {
@@ -24,10 +29,10 @@
 
 .class-overview-chevron {
   transition: transform 0.2s ease;
+}
 
-  &.collapsed {
-    transform: rotate(-90deg);
-  }
+.class-overview:not([open]) .class-overview-chevron {
+  transform: rotate(-90deg);
 }
 
 .class-stat-line {

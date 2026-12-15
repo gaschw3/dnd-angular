@@ -1,4 +1,4 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, inject, linkedSignal } from '@angular/core';
 import { IconComponent } from 'src/app/shared/icon/icon.component';
 import { faChevronDown, faFeatherPointed } from '@fortawesome/free-solid-svg-icons';
 
@@ -59,17 +59,21 @@ export class SpellsComponent {
   private readonly filterSet = createSpellFilters();
   readonly filters = this.filterSet.filters;
   readonly moreCount = this.filterSet.moreCount;
-  // starts open when the URL already has one of its filters
-  readonly moreOpen = signal(this.moreCount() > 0);
+  // starts open (and re-opens on reused-route navigation) when the URL has one of its filters
+  readonly moreOpen = linkedSignal<boolean, boolean>({
+    source: () => this.moreCount() > 0,
+    computation: (hasMore, prev) => (hasMore ? true : (prev?.value ?? false))
+  });
 
   readonly availableClasses = computed(() => distinctSorted(this.spells.all().flatMap(spell => spell.classes)));
   readonly availableSources = computed(() => distinctSorted(this.spells.all().map(spell => spell.source)));
   readonly availableConditions = computed(() => distinctSorted(this.spells.all().flatMap(spell => spell.conditions)));
+  private readonly allSubclasses = computed(() => distinctSorted(this.spells.all().flatMap(spell => spell.subclasses)));
 
   // narrowed to the chosen classes
   readonly availableSubclasses = computed(() => {
     const classes = this.filters.values.classes();
-    const subclasses = distinctSorted(this.spells.all().flatMap(spell => spell.subclasses));
+    const subclasses = this.allSubclasses();
     return classes.length ? subclasses.filter(subclass => classes.includes(subclassParent(subclass))) : subclasses;
   });
 

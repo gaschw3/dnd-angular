@@ -1,4 +1,4 @@
-import { Component, HostListener, signal } from '@angular/core';
+import { Component, ElementRef, effect, signal, viewChild } from '@angular/core';
 import { IconComponent } from 'src/app/shared/icon/icon.component';
 import { faChevronUp } from '@fortawesome/free-solid-svg-icons';
 
@@ -6,6 +6,7 @@ import { faChevronUp } from '@fortawesome/free-solid-svg-icons';
   selector: 'app-scroll-top',
   imports: [IconComponent],
   template: `
+    <div #sentinel class="scrolltop-sentinel" aria-hidden="true"></div>
     @if (visible()) {
       <button
         type="button"
@@ -19,6 +20,14 @@ import { faChevronUp } from '@fortawesome/free-solid-svg-icons';
     }
     `,
   styles: [`
+    .scrolltop-sentinel {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 1px;
+      height: 300px;
+      pointer-events: none;
+    }
     .scrolltop-button {
       position: fixed;
       right: 1.25rem;
@@ -45,10 +54,22 @@ import { faChevronUp } from '@fortawesome/free-solid-svg-icons';
 export class ScrollTopComponent {
   readonly faChevronUp = faChevronUp;
   readonly visible = signal(window.scrollY > 300);
+  private readonly sentinel = viewChild.required<ElementRef<HTMLElement>>('sentinel');
 
-  @HostListener('window:scroll')
-  onScroll(): void {
-    this.visible.set(window.scrollY > 300);
+  constructor() {
+    effect(onCleanup => {
+      if (typeof IntersectionObserver === 'undefined') {
+        return;
+      }
+      const observer = new IntersectionObserver(entries => {
+        const entry = entries[entries.length - 1];
+        if (entry) {
+          this.visible.set(!entry.isIntersecting);
+        }
+      });
+      observer.observe(this.sentinel().nativeElement);
+      onCleanup(() => observer.disconnect());
+    });
   }
 
   scrollToTop(): void {
