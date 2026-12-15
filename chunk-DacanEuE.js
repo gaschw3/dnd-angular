@@ -1,0 +1,1 @@
+import{t as ve}from"./chunk-9o5ZI-9L.js";import"./chunk-Bp3rRCpu.js";import"./main-M23QEP35.js";import"./chunk-CVWdj78s.js";import"./chunk-B_dVFLwd.js";import"./chunk-B7LW0j1O.js";export{ve as SpellComponent};
