@@ -234,6 +234,7 @@ async function compilePost(post, { postsByName, mapPlaces, outputs }) {
     campaign: text(meta.campaign),
     session: meta.session,
     featured: meta.featured || undefined,
+    draft: meta.draft ? true : undefined,
     tags: [meta.tags ?? []].flat().map(String),
     aliases: meta.aliases && [meta.aliases].flat().map(String),
     hero: hero || undefined,
@@ -265,9 +266,9 @@ function excerptOf(blocks) {
 
 function linkPosts(articles) {
   const byId = new Map(articles.map(article => [article.id, article]));
-  for (const { id, title, category, mentionedLore } of articles) {
+  for (const { id, title, category, draft, mentionedLore } of articles) {
     for (const target of mentionedLore) {
-      byId.get(target)?.backlinks.push({ id, title, category });
+      byId.get(target)?.backlinks.push({ id, title, category, ...(draft ? { draft: true } : {}) });
     }
   }
 
@@ -278,8 +279,8 @@ function linkPosts(articles) {
     sessions.sort((a, b) => a.session - b.session);
     sessions.forEach((article, i) => {
       const [prev, next] = [sessions[i - 1], sessions[i + 1]];
-      article.prev = prev && { id: prev.id, title: prev.title };
-      article.next = next && { id: next.id, title: next.title };
+      article.prev = prev && { id: prev.id, title: prev.title, ...(prev.draft ? { draft: true } : {}) };
+      article.next = next && { id: next.id, title: next.title, ...(next.draft ? { draft: true } : {}) };
     });
   }
 }

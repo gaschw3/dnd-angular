@@ -11,6 +11,7 @@ import {
   faClock,
   faCompass,
   faExpand,
+  faEyeSlash,
   faFeatherPointed,
   faLink,
   faList,
@@ -48,6 +49,7 @@ export class LoreReaderComponent {
   readonly faClock = faClock;
   readonly faCompass = faCompass;
   readonly faExpand = faExpand;
+  readonly faEyeSlash = faEyeSlash;
   readonly faFeatherPointed = faFeatherPointed;
   readonly faLink = faLink;
   readonly faList = faList;
@@ -122,7 +124,7 @@ export class LoreReaderComponent {
     effect(() => {
       const art = this.article();
       if (art) {
-        this.titleService.setTitle(`${art.title} · Lore`);
+        this.titleService.setTitle(art.draft ? `[Draft] ${art.title} · Lore` : `${art.title} · Lore`);
       } else if (!this.loading()) {
         this.titleService.setTitle('Entry Not Found · Lore');
       }

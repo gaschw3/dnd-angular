@@ -92,7 +92,7 @@
   @if (featuredEntry(); as featured) {
     <article
       class="lore-featured card"
-      [class]="'lore-featured card lore-card-cat-' + featured.category + (featured.motif ? ' lore-card-motif-' + featured.motif : '')"
+      [class]="'lore-featured card lore-card-cat-' + featured.category + (featured.motif ? ' lore-card-motif-' + featured.motif : '') + (featured.draft ? ' lore-card-draft' : '')"
     >
       <a class="lore-featured-link" [routerLink]="['/lore', featured.id]">
         <div class="lore-featured-media">
@@ -110,6 +110,12 @@
               <fa-icon [icon]="categoryIcon(featured.category)" aria-hidden="true" />
               {{ categorySingular[featured.category] }}
             </span>
+            @if (featured.draft) {
+              <span class="lore-draft-pill" title="Draft — hidden on the live site">
+                <fa-icon [icon]="faEyeSlash" aria-hidden="true" />
+                Draft
+              </span>
+            }
             @if (featured.campaign) {
               <span class="lore-card-meta">
                 {{ featured.campaign }}@if (featured.session !== undefined) { · S{{ featured.session }}}
@@ -143,7 +149,7 @@
     <section class="lore-grid" aria-label="Lore entries">
       @for (entry of gridEntries(); track entry.id) {
         <article
-          [class]="'lore-card card lore-card-cat-' + entry.category + (entry.motif ? ' lore-card-motif-' + entry.motif : '')"
+          [class]="'lore-card card lore-card-cat-' + entry.category + (entry.motif ? ' lore-card-motif-' + entry.motif : '') + (entry.draft ? ' lore-card-draft' : '')"
         >
           <a class="lore-card-link" [routerLink]="['/lore', entry.id]">
             <div class="lore-card-media">
@@ -166,6 +172,12 @@
                   <fa-icon [icon]="categoryIcon(entry.category)" aria-hidden="true" />
                   {{ categorySingular[entry.category] }}
                 </span>
+                @if (entry.draft) {
+                  <span class="lore-draft-pill" title="Draft — hidden on the live site">
+                    <fa-icon [icon]="faEyeSlash" aria-hidden="true" />
+                    Draft
+                  </span>
+                }
                 @if (entry.campaign) {
                   <span class="lore-card-meta">
                     {{ entry.campaign }}@if (entry.session !== undefined) { · S{{ entry.session }}}

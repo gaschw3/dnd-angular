@@ -57,12 +57,44 @@ describe('LoreBlocksComponent', () => {
     expect(rolled).toEqual([total <= 2, total === 3 || total === 4, total >= 5]);
   });
 
+  it('renders a figure tagline and optional credit line, passing both to the lightbox', () => {
+    const { el, click } = setup(widget('figure', {
+      attrs: {
+        src: 'assets/lore/test/sword.webp',
+        alt: 'A mythril sword',
+        credit: '"Sting" by <a href="https://example.com" target="_blank" rel="noopener noreferrer">Nino Is</a>'
+      },
+      body: [html('<p>A mythril blade gleaming in the dark.</p>')]
+    }));
+
+    expect(el.querySelector('.lore-figcaption-text')?.textContent).toBe('A mythril blade gleaming in the dark.');
+    expect(el.querySelector('.lore-figcaption-credit')?.textContent).toBe('"Sting" by Nino Is');
+    expect(el.querySelector('.lore-figcaption-credit a')?.getAttribute('href')).toBe('https://example.com');
+
+    click('.lore-figure-trigger');
+    expect(TestBed.inject(LoreLightbox).image()).toEqual({
+      src: 'assets/lore/test/sword.webp',
+      alt: 'A mythril sword',
+      caption: 'A mythril blade gleaming in the dark.',
+      credit: '"Sting" by <a href="https://example.com" target="_blank" rel="noopener noreferrer">Nino Is</a>'
+    });
+  });
+
+  it('renders a credit-only figure without an empty tagline span', () => {
+    const { el } = setup(widget('figure', {
+      attrs: { src: 'assets/lore/test/art.webp', alt: 'Art', credit: 'Art by WotC' }
+    }));
+
+    expect(el.querySelector('.lore-figcaption-text')).toBeNull();
+    expect(el.querySelector('.lore-figcaption-credit')?.textContent).toBe('Art by WotC');
+  });
+
   it('opens a sealed letter and folds it again', () => {
     const { el, click } = setup(widget('letter', { attrs: { from: 'Gustav', sealed: 'true' }, body: [html('<p>A stitcher.</p>')] }));
     expect(el.textContent).not.toContain('stitcher');
     click('.lore-wax-seal');
     expect(el.textContent).toContain('stitcher');
-    click('.lore-letter-refold');
+    click('.lore-wax-seal');
     expect(el.textContent).not.toContain('stitcher');
   });
 
@@ -93,17 +125,27 @@ describe('LoreBlocksComponent', () => {
     expect(el.textContent).toContain('Dockside rumor.');
   });
 
-  it('reveals redactions and highlights notes inside a widget', () => {
-    const { el, click } = setup(widget('callout', {
-      body: [html(
-        '<p><span class="lore-redacted-inline">secret</span><sup class="lore-sidenote-ref" value="1">1</sup></p>' +
-        '<aside><div class="lore-sidenote" value="1">Note</div></aside>'
-      )]
-    }));
+  it('reveals redactions and jumps between note callouts and compiled footnotes', () => {
+    const { el, click } = setup(
+      widget('callout', {
+        body: [html('<p><span class="lore-redacted-inline">secret</span><sup class="lore-sidenote-ref" value="1">1</sup></p>')]
+      }),
+      html(
+        '<section class="lore-footnotes"><ol class="lore-sidenotes">' +
+        '<li class="lore-sidenote" value="1"><span class="lore-sidenote-num">1.</span>' +
+        '<span class="lore-sidenote-body">Note</span></li></ol></section>'
+      )
+    );
     click('.lore-redacted-inline');
     expect(el.querySelector('.lore-redacted-inline.is-revealed')).not.toBeNull();
+
     click('.lore-sidenote-ref');
     expect(el.querySelector('.lore-sidenote.is-active')).not.toBeNull();
+    expect(el.querySelector('.lore-sidenote-ref.is-active')).toBeNull();
+
+    click('.lore-sidenote');
+    expect(el.querySelector('.lore-sidenote-ref.is-active')).not.toBeNull();
+    expect(el.querySelector('.lore-sidenote.is-active')).toBeNull();
   });
 
   // npm test compiles the posts first, drafts included

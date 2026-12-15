@@ -57,6 +57,12 @@
         <header class="lore-header">
           <div class="lore-kicker-row">
             <span class="lore-cat-pill">{{ categorySingular[art.category] }}</span>
+            @if (art.draft) {
+              <span class="lore-draft-pill" title="Draft — hidden on the live site">
+                <fa-icon [icon]="faEyeSlash" aria-hidden="true" />
+                Draft
+              </span>
+            }
             @if (art.campaign) {
               <span class="lore-meta-chip">
                 {{ art.campaign }}@if (art.session !== undefined) { · Session {{ art.session }}}
@@ -183,6 +189,9 @@
                         @for (ref of art.backlinks; track ref.id) {
                           <li>
                             <a [routerLink]="['/lore', ref.id]">{{ ref.title }}</a>
+                            @if (ref.draft) {
+                              <span class="lore-draft-tag" title="Draft — hidden on the live site">Draft</span>
+                            }
                           </li>
                         }
                       </ul>
@@ -229,7 +238,12 @@
                   <fa-icon [icon]="faChevronLeft" aria-hidden="true" />
                   Previous
                 </span>
-                <span class="lore-seq-title">{{ prev.title }}</span>
+                <span class="lore-seq-title">
+                  {{ prev.title }}
+                  @if (prev.draft) {
+                    <span class="lore-draft-tag" title="Draft — hidden on the live site">Draft</span>
+                  }
+                </span>
               </a>
             } @else {
               <span></span>
@@ -240,7 +254,12 @@
                   Next
                   <fa-icon [icon]="faChevronRight" aria-hidden="true" />
                 </span>
-                <span class="lore-seq-title">{{ next.title }}</span>
+                <span class="lore-seq-title">
+                  {{ next.title }}
+                  @if (next.draft) {
+                    <span class="lore-draft-tag" title="Draft — hidden on the live site">Draft</span>
+                  }
+                </span>
               </a>
             }
           </nav>

@@ -65,6 +65,22 @@ a.lore-crumb-cat {
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.2);
 }
 
+.lore-draft-tag {
+  display: inline-block;
+  margin-left: 0.4rem;
+  padding: 0.04rem 0.4rem;
+  border-radius: 999px;
+  border: 1px dashed color-mix(in srgb, #e09f3e 70%, transparent);
+  background: color-mix(in srgb, #e09f3e 16%, transparent);
+  color: color-mix(in srgb, #e09f3e 72%, var(--theme-text-color));
+  font-family: var(--theme-body-font, inherit);
+  font-size: 0.66rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  vertical-align: middle;
+}
+
 // Hero media
 .lore-hero {
   margin: 0;

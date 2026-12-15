@@ -34,11 +34,13 @@ export interface LoreBacklink {
   id: string;
   title: string;
   category: LoreCategory;
+  draft?: boolean;
 }
 
 export interface LoreNavLink {
   id: string;
   title: string;
+  draft?: boolean;
 }
 
 export interface LoreTocItem {
@@ -91,6 +93,7 @@ export interface LoreSummary {
   campaign?: string;
   session?: number;
   featured?: boolean;
+  draft?: boolean;
   tags: string[];
   aliases?: string[];
   hero?: LoreHero;
@@ -112,6 +115,9 @@ export interface LoreArticle extends LoreSummary {
 
 export function loreSubtitle(entry: LoreSummary): string {
   const parts: string[] = [];
+  if (entry.draft) {
+    parts.push('Draft');
+  }
   if (entry.category === 'recap' && entry.campaign) {
     parts.push(entry.session !== undefined ? `${entry.campaign} · Session ${entry.session}` : entry.campaign);
   } else {

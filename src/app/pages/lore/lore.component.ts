@@ -5,6 +5,7 @@ import { EMPTY, catchError } from 'rxjs';
 import {
   faBookOpen,
   faCalendarDays,
+  faEyeSlash,
   faFeatherPointed,
   faScroll,
   faSearch,
@@ -37,6 +38,7 @@ const CATEGORY_ORDER: readonly LoreCategory[] = ['deity', 'recap', 'essay', 'in-
 export class LoreComponent {
   readonly faBookOpen = faBookOpen;
   readonly faCalendarDays = faCalendarDays;
+  readonly faEyeSlash = faEyeSlash;
   readonly faFeatherPointed = faFeatherPointed;
   readonly faScroll = faScroll;
   readonly faSearch = faSearch;
@@ -106,6 +108,7 @@ export class LoreComponent {
             entry.author,
             entry.campaign,
             entry.inWorldDate,
+            entry.draft ? 'draft' : '',
             ...entry.tags,
             ...(entry.aliases ?? []),
             ...Object.values(entry.facts ?? {})

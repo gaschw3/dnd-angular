@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { formatLoreDate } from './lore';
+import { LoreSummary, formatLoreDate, loreSubtitle } from './lore';
 
 describe('formatLoreDate', () => {
   const now = new Date(2026, 11, 13, 14, 30); // Dec 13, 2026 local
@@ -58,5 +58,29 @@ describe('formatLoreDate', () => {
       label: '2026-02-30',
       full: '2026-02-30'
     });
+  });
+});
+
+describe('loreSubtitle', () => {
+  const base: LoreSummary = {
+    id: 'test-post',
+    title: 'Test Post',
+    category: 'essay',
+    format: 'article',
+    excerpt: 'Excerpt',
+    tags: [],
+    readingMinutes: 1,
+    wordCount: 100,
+    mentionedPlaces: [],
+    mentionedLore: [],
+    backlinks: []
+  };
+
+  it('omits Draft for published posts', () => {
+    expect(loreSubtitle(base)).toBe('Lore Essay');
+  });
+
+  it('prefixes Draft for draft posts', () => {
+    expect(loreSubtitle({ ...base, draft: true, subtitle: 'Notes' })).toBe('Draft · Lore Essay · Notes');
   });
 });

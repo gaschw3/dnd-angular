@@ -275,6 +275,30 @@ a.lore-card-link {
   font-size: 0.7rem;
 }
 
+.lore-draft-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  padding: 0.14rem 0.55rem;
+  border-radius: 999px;
+  border: 1px dashed color-mix(in srgb, #e09f3e 72%, transparent);
+  background: color-mix(in srgb, #e09f3e 16%, transparent);
+  color: color-mix(in srgb, #e09f3e 72%, var(--theme-text-color));
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-size: 0.7rem;
+}
+
+.lore-card-draft {
+  border-style: dashed;
+  border-color: color-mix(in srgb, #e09f3e 55%, transparent);
+
+  &:hover {
+    border-color: #e09f3e;
+  }
+}
+
 .lore-card-meta {
   display: inline-flex;
   align-items: center;
