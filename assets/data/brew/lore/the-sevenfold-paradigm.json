@@ -1,0 +1,224 @@
+{
+  "id": "the-sevenfold-paradigm",
+  "title": "The Sevenfold Paradigm",
+  "subtitle": "On the sevenfold symmetry of magic, metal, and stone",
+  "category": "essay",
+  "format": "article",
+  "motif": "astral",
+  "excerpt": "The book itself goes on to explain the modern understanding of magecraft in much more detail, but only in this section does it touch upon the Sevenfold Paradigm to which many gr…",
+  "date": "2026-12-10",
+  "author": "The Archivist",
+  "featured": true,
+  "tags": [
+    "Sevenfold Paradigm",
+    "Lore"
+  ],
+  "hero": {
+    "src": "assets/lore/the-sevenfold-paradigm/sevenfold.webp",
+    "width": "1600",
+    "height": "686",
+    "alt": "The Sevenfold Paradigm",
+    "position": "center 40%"
+  },
+  "readingMinutes": 5,
+  "wordCount": 1009,
+  "mentionedPlaces": [],
+  "mentionedLore": [
+    "fires-above-and-below"
+  ],
+  "backlinks": [
+    {
+      "id": "fires-above-and-below",
+      "title": "Fires, Above and Below",
+      "category": "essay"
+    }
+  ],
+  "toc": [
+    {
+      "id": "schools-of-magic",
+      "level": 2,
+      "text": "Schools of Magic"
+    },
+    {
+      "id": "metals",
+      "level": 2,
+      "text": "Metals"
+    },
+    {
+      "id": "gems",
+      "level": 2,
+      "text": "Gems"
+    },
+    {
+      "id": "other-sets-of-seven",
+      "level": 2,
+      "text": "Other Sets of Seven"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "widget",
+      "kind": "quote",
+      "attrs": {
+        "by": "on the current magical paradigm",
+        "source": "The Principia Arcana"
+      },
+      "body": [
+        {
+          "type": "html",
+          "html": "<p>Spells, enchantments, souls, spirits, and elementals are all - to a greater or lesser degree - the same, and, at their base, are entities living at least partially within a dimension that coincides with all other planes. We call this 'dimension' The Weave.</p>\n<p>Raw magical energy flows out of all entities in the Weave. Things like the sun or powerful adventurers produce more, while beings with less authority like a pebble or pile of bugs produce less.</p>\n<p>In addition to raw energy, seven Threads of magic suffuse the Weave and those Threads can be pulled upon (by words, actions, sounds, biology, or even with external help) to produce effects. Sufficiently powerful entities can produce effects that ignore normal physical laws of the world.</p>\n<p>...wands and magical items are portable storage for magical energy ...runes and engravings are a combination magic prison/factory...</p>"
+        }
+      ],
+      "sections": []
+    },
+    {
+      "type": "html",
+      "html": "<p>The book itself goes on to explain the modern understanding of magecraft in much more detail, but only in this section does it touch upon the Sevenfold Paradigm to which many groups and religions on Aerth  subscribe (sometimes unknowingly).</p>\n<p>For reasons widely debated, but ultimately unknown, the number 7 appears constantly in fields of study across Aerth. A number of these 'sevens' are detailed below.</p>"
+    },
+    {
+      "type": "html",
+      "id": "schools-of-magic",
+      "html": "<h2>Schools of Magic</h2>\n<p>Though traditions differ, most learned mages are taught to view Threads as a spectrum of light and divide magic into seven schools of magic. Though there are also seven colors in a rainbow, the traditional colors used for Threads are slightly different and usually organized in a cycle based on 'allied' and 'enemy' schools.</p>"
+    },
+    {
+      "type": "widget",
+      "kind": "heptagram",
+      "attrs": {
+        "title": "The Sevenfold Cycle",
+        "metaA": "Metal",
+        "metaB": "Gem"
+      },
+      "body": [],
+      "sections": [
+        {
+          "titles": [
+            "Abjuration",
+            "abjuration",
+            "Silver",
+            "Quartz"
+          ],
+          "body": [
+            {
+              "type": "html",
+              "html": "<p><strong>White.</strong> The magic of protection, nullification, and magic acting on itself.</p>"
+            }
+          ]
+        },
+        {
+          "titles": [
+            "Transmutation",
+            "transmutation",
+            "Copper",
+            "Topaz"
+          ],
+          "body": [
+            {
+              "type": "html",
+              "html": "<p><strong>Orange.</strong> The magic of enhancement, shapechanging, and transfiguration.</p>"
+            }
+          ]
+        },
+        {
+          "titles": [
+            "Illusion",
+            "illusion",
+            "Mercury",
+            "Sapphire"
+          ],
+          "body": [
+            {
+              "type": "html",
+              "html": "<p><strong>Blue.</strong> The magic of vision, senses, and mind injection.</p>"
+            }
+          ]
+        },
+        {
+          "titles": [
+            "Necromancy",
+            "necromancy",
+            "Lead",
+            "Diamond"
+          ],
+          "body": [
+            {
+              "type": "html",
+              "html": "<p><strong>Black.</strong> The magic of undeath, spirituality, and vivacity.</p>"
+            }
+          ]
+        },
+        {
+          "titles": [
+            "Enchantment",
+            "enchantment",
+            "Tin",
+            "Amethyst"
+          ],
+          "body": [
+            {
+              "type": "html",
+              "html": "<p><strong>Purple.</strong> The magic of feelings, compulsions, and control.</p>"
+            }
+          ]
+        },
+        {
+          "titles": [
+            "Evocation",
+            "evocation",
+            "Gold",
+            "Ruby"
+          ],
+          "body": [
+            {
+              "type": "html",
+              "html": "<p><strong>Red.</strong> The magic of power, heat, and force.</p>"
+            }
+          ]
+        },
+        {
+          "titles": [
+            "Conjuration",
+            "conjuration",
+            "Iron",
+            "Emerald"
+          ],
+          "body": [
+            {
+              "type": "html",
+              "html": "<p><strong>Green.</strong> The magic of teleportation, banishment, and summoning.</p>"
+            }
+          ]
+        },
+        {
+          "titles": [
+            "Beyond the Seven"
+          ],
+          "body": [
+            {
+              "type": "html",
+              "html": "<p><strong>Grey</strong> light appears where Threads intersect with fate and time, while <strong>octarine</strong> emerges when divinity or raw magic intact directly with Prime materia.</p>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "html",
+      "html": "<p><strong><span class=\"color-abjuration\">Abjuration</span>:</strong> White. The magic of protection, nullification, and magic acting on itself.</p>\n<p><strong><span class=\"color-transmutation\">Transmutation</span>:</strong> Orange. The magic of enhancement, shapechanging, and transfiguration.</p>\n<p><strong><span class=\"color-illusion\">Illusion</span>:</strong> Blue. The magic of vision, senses, and mind injection.</p>\n<p><strong><span class=\"color-necromancy\">Necromancy</span>:</strong> Black. The magic of undeath, spirituality, and vivacity.</p>\n<p><strong><span class=\"color-enchantment\">Enchantment</span>:</strong> Purple. The magic of feelings, compulsions, and control.</p>\n<p><strong><span class=\"color-evocation\">Evocation</span>:</strong> Red. The magic of power, heat, and force.</p>\n<p><strong><span class=\"color-conjuration\">Conjuration</span>:</strong> Green. The magic of teleportation, banishment, and summoning.</p>\n<p>Though some other 'colors' are occasionally generated or detected, they don't have true Threads and those aren't part of the paradigm. <span class=\"color-divination\">Grey</span> light is generated where Threads intersect with fate and time (eg. divination magic), and when raw magic interacts with divinity or normal matter the 'color' <span class=\"text--op\">octarine</span> is created. To those without magesight it's often described as the 'color' you see when you squint your eyes closed and press them into their sockets.</p>"
+    },
+    {
+      "type": "html",
+      "id": "metals",
+      "html": "<h2>Metals</h2>\n<p>There are seven magically responsive metals. Many leading researchers think metals are made at least partially from condensed magic. This explains why dragons hoard metal, and the affinity kin have for gold and silver items.</p>\n<p><strong><span class=\"color-evocation\">Gold</span>:</strong> a powerful conductor and accumulator of magic strongly associated with the sun. Elementals and dragons are wounded by <span class=\"lore-unwritten\" title=\"Entry not yet written\">gold</span>.</p>\n<p><strong><span class=\"color-abjuration\">Silver</span>:</strong> capable of negating spells or diffusing magical energy back into the environment as the moon deflects sunlight. Magic shields and barriers are often made of silver.</p>\n<p><strong><span class=\"color-transmutation\">Copper</span>:</strong> capable of altering the nature of magic, and alloying with other metals easily.</p>\n<p><strong><span class=\"color-illusion\">Mercury</span>:</strong> a \"live\" form of silver. Acts as a magical capacitor, storing charge and then suddenly releasing it. Also has strong associations with light and scrying magic.</p>\n<p><strong><span class=\"color-conjuration\">Iron</span>:</strong> a strong association with blood and violence. Accepts other planar energies readily.</p>\n<p><strong><span class=\"color-necromancy\">Lead</span>:</strong> absorbs magic and stores it. Used as the core of magic batteries or for heavy magical shielding. Ghosts and most magical effects cannot pass through lead.</p>\n<p><strong><span class=\"color-enchantment\">Tin</span>:</strong> a \"dead\" form of silver. Tin is used only defensively. It negates magical effects, but neither radiates nor stores any magical energy itself.</p>\n<p>It's fairly easy, using a small bit of magic and some basic tools, to transform a more magically reactive metal into a lesser one (i.e. higher on the list moving lower) but the reverse requires a lot of magical energy and usually results in an explosion.</p>"
+    },
+    {
+      "type": "html",
+      "id": "gems",
+      "html": "<h2>Gems</h2>\n<p>There are seven true gems. All other gems are corruptions, variants, or \"mere stones.\"</p>\n<p><strong><span class=\"color-abjuration\">Quartz</span>:</strong> perfect white quartz can diffuse a spell or enchantment, blunting its power without destroying it.</p>\n<p><strong><span class=\"color-transmutation\">Topaz</span>:</strong> orange and sharp, topaz acts as a powerful magic resonator, increasing the power of spells and enchantments.</p>\n<p><strong><span class=\"color-illusion\">Sapphire</span>:</strong> lighter sapphires enhance patterns and help invisibility. Ones with deeper colors ensure time flows at a constant rate.</p>\n<p><strong><span class=\"color-necromancy\">Diamond</span>:</strong> diamonds are fragments from the primordial tree. They enhance spells that deal with life directly; either sustaining, measuring, or ending it.</p>\n<p><strong><span class=\"color-enchantment\">Amethyst</span>:</strong> amethysts are often carved to throw light in deceptive ways and are used in charms to snare or free the mind.</p>\n<p><strong><span class=\"color-evocation\">Ruby</span>:</strong> rubies act as a magical focus, gathering diffuse energy or spells to one point.</p>\n<p><strong><span class=\"color-conjuration\">Emerald</span>:</strong> emerald is known as a thinking stone, and is used for many intelligent or near-intelligent spells.</p>\n<p>Combining the theory of metals and gems, we can see why crowns (gold, a magic accumulator, surrounding a variety of beneficial gems) are such powerful symbols.</p>"
+    },
+    {
+      "type": "html",
+      "id": "other-sets-of-seven",
+      "html": "<h2>Other Sets of Seven</h2>\n<ul>\n<li>Seven intervals in a musical scale</li>\n<li>Seven possible directions (up, down, left, right, forwards, backwards, and into time)</li>\n<li>Seven perfect geometric forms (sphere, tetrahedron, cube, octahedron, dodecahedron, icosahedron, and unahedron [the regular polyhedron with zero or fewer faces])</li>\n<li>Seven sins (envy, greed, pride, gluttony, lust, wrath, sloth)</li>\n<li>Seven virtues (kindness, charity, humility, moderation, concord, patience, diligence)</li>\n<li>Seven pure elemental planes (fire, earth, water, air, dream, positive, and negative)</li>\n<li>{@lore fires-above-and-below|Seven named fires} recognized by the Academy Unseen</li>\n<li><span class=\"lore-unwritten\" title=\"Entry not yet written\">Seven weaponized banes</span> cataloged by Rillerick Ingerwald</li>\n</ul>"
+    }
+  ]
+}

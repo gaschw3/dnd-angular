@@ -1,0 +1,218 @@
+{
+  "id": "fires-above-and-below",
+  "title": "Fires, Above and Below",
+  "subtitle": "On the seven named fires of Aerth",
+  "category": "essay",
+  "format": "article",
+  "motif": "astral",
+  "excerpt": "There are many unusual types of fire to be found in, on, or around Aerth. In keeping with The Sevenfold Paradigm, the Academy Unseen in Pfennig recognizes six beyond the mundane…",
+  "date": "2026-12-13",
+  "author": "The Archivist",
+  "tags": [
+    "Sevenfold Paradigm",
+    "Lore"
+  ],
+  "hero": {
+    "src": "assets/lore/fires-above-and-below/stain-glass-mountain.webp",
+    "width": "683",
+    "height": "920",
+    "alt": "Fires, Above and Below",
+    "caption": "'Stain Glass Mountain' by <a href=\"https://www.inprnt.com/gallery/magvilleneuve\" target=\"_blank\" rel=\"noopener noreferrer\">Magali Villeneuve</a>",
+    "position": "center 40%"
+  },
+  "readingMinutes": 5,
+  "wordCount": 1097,
+  "mentionedPlaces": [],
+  "mentionedLore": [
+    "the-sevenfold-paradigm"
+  ],
+  "backlinks": [
+    {
+      "id": "the-sevenfold-paradigm",
+      "title": "The Sevenfold Paradigm",
+      "category": "essay"
+    }
+  ],
+  "toc": [
+    {
+      "id": "holy-fire",
+      "level": 2,
+      "text": "Holy Fire"
+    },
+    {
+      "id": "forgefire",
+      "level": 2,
+      "text": "Forgefire"
+    },
+    {
+      "id": "faerie-fire",
+      "level": 2,
+      "text": "Faerie Fire"
+    },
+    {
+      "id": "felfire",
+      "level": 2,
+      "text": "Felfire"
+    },
+    {
+      "id": "witchfire",
+      "level": 2,
+      "text": "Witchfire"
+    },
+    {
+      "id": "ghostfire",
+      "level": 2,
+      "text": "Ghostfire"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "html",
+      "html": "<p>There are many unusual types of fire to be found in, on, or around Aerth. In keeping with {@lore the-sevenfold-paradigm|The Sevenfold Paradigm}, the Academy Unseen in Pfennig recognizes six beyond the mundane kind typically referred to as 'fire'.</p>"
+    },
+    {
+      "type": "widget",
+      "kind": "flame-test",
+      "attrs": {
+        "title": "The Academy Unseen's Field Brazier"
+      },
+      "body": [],
+      "sections": [
+        {
+          "titles": [
+            "Holy Fire",
+            "holy"
+          ],
+          "body": [
+            {
+              "type": "html",
+              "html": "<ul>\n<li><strong>Control:</strong> A gentle, slow-moving radiance fills the room with soft-edged white light.</li>\n<li><strong>Pour Water:</strong> Water has no effect on holy fire.</li>\n<li><strong>Hold Near Undead:</strong> The flame reaches toward undead and glows brighter with proximity.</li>\n</ul>"
+            }
+          ]
+        },
+        {
+          "titles": [
+            "Forgefire",
+            "forge"
+          ],
+          "body": [
+            {
+              "type": "html",
+              "html": "<ul>\n<li><strong>Control:</strong> Heavy, ember-rich glare bathes the room, and unworked metal hums faintly.</li>\n<li><strong>Pour Water:</strong> Flashes instantly into violent steam. Do not stand over the brazier.</li>\n<li><strong>Hold Near Undead:</strong> No additional effect on undead.</li>\n</ul>"
+            }
+          ]
+        },
+        {
+          "titles": [
+            "Faerie Fire",
+            "faerie"
+          ],
+          "body": [
+            {
+              "type": "html",
+              "html": "<ul>\n<li><strong>Control:</strong> Prismatic color dance across walls, blurring distances and confusing the eye.</li>\n<li><strong>Pour Water:</strong> Water passes through the wavering lights sometimes picking up an unusual scent or taste.</li>\n<li><strong>Hold Near Undead:</strong> Corporeal undead are merely outlined in festive colors, but ghosts and other unseen spirits are rendered visible.</li>\n</ul>"
+            }
+          ]
+        },
+        {
+          "titles": [
+            "Felfire",
+            "fel"
+          ],
+          "body": [
+            {
+              "type": "html",
+              "html": "<ul>\n<li><strong>Control:</strong> Throws an unnatural black glare that makes the room feel smaller.</li>\n<li><strong>Pour Water:</strong> Sizzles angrily and produces choking black smog.</li>\n<li><strong>Hold Near Fiends:</strong> Eargerly reaches out and cuts straight through the natural fire resistance of infernal essense.</li>\n</ul>"
+            }
+          ]
+        },
+        {
+          "titles": [
+            "Witchfire",
+            "witch"
+          ],
+          "body": [
+            {
+              "type": "html",
+              "html": "<ul>\n<li><strong>Control:</strong> Sickly emerald light pools across the floor, casting everything in a murky green sheen.</li>\n<li><strong>Pour Water:</strong> Catastrophic mistake. The green flame floats on top of the water and spreads across the table.</li>\n<li><strong>Hold Near Undead:</strong> No additional effect on undead.</li>\n</ul>"
+            }
+          ]
+        },
+        {
+          "titles": [
+            "Mundane Fire",
+            "mundane"
+          ],
+          "body": [
+            {
+              "type": "html",
+              "html": "<ul>\n<li><strong>Control:</strong> Warm amber light fills the chamber and shadows behave themselves.</li>\n<li><strong>Pour Water:</strong> Hisses into steam and goes out. Reliable, if unremarkable.</li>\n<li><strong>Hold Hand Over Fire:</strong> The comforting familiarity of regular flames.</li>\n</ul>"
+            }
+          ]
+        },
+        {
+          "titles": [
+            "Ghostfire",
+            "ghost",
+            "No light or heat, only ash"
+          ],
+          "body": [
+            {
+              "type": "html",
+              "html": "<ul>\n<li><strong>Control:</strong> Darkness. You can't see the at all, but can hear the faint crackle of burning wood and see fuel burning away.</li>\n<li><strong>Pour Water:</strong> The fire is extinguised provided you manage to pout water onto the burnign area.</li>\n<li><strong>Hold Hand Over Fire:</strong> A fait tickling on your heand, but you your sleeves blacken and turn to ash.</li>\n</ul>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "html",
+      "id": "holy-fire",
+      "html": "<h2>Holy Fire</h2>\n<p>You'll see this type of fire burning in churches. It resembles normal fire, except that it's silver-ish or pure white, \"soft\" around the edges, and burns in slow motion compared to mundane fire.</p>\n<p>Holy fire never burns something unintended. People who put their hands in a friendly fire describe it as painful but invigorating, like a hot spring. Holy fire, however, does tremendous damage to the undead. Lesser forms of undead find the light from holy fire repellent. </p>\n<p>Holy fire can only be lit from another holy fire, or from a certain spell cast by a senior cleric. The only fuel that can sustain holy fire is holy water.</p>"
+    },
+    {
+      "type": "html",
+      "id": "forgefire",
+      "html": "<h2>Forgefire</h2>\n<p>Forgefire is a secret kept in the dwarven Thanes. Scholars suspect it has something to do with the fires that power Aerth's earthquakes, volcanoes, and lodestones, but protracted direct study tends to attract the attention of dwarves who discourage further effort first with missives then with assassins. It is the only flame known to soften <span class=\"lore-unwritten\" title=\"Entry not yet written\">adamantium</span>.</p>"
+    },
+    {
+      "type": "widget",
+      "kind": "letter",
+      "attrs": {
+        "from": "Bramli Goldhammer, Factor of the Gold Thane",
+        "to": "The Archivist, Academy Unseen",
+        "date": "10th Summerfall",
+        "seal": "gold",
+        "sealed": "true",
+        "signature": "— B. Stonebrow, on behalf of the Thanes"
+      },
+      "body": [
+        {
+          "type": "html",
+          "html": "<p>Esteemed Archivist,</p>\n<p>Word has reached the Halls that your desk has taken a keen interest in the temperature, fuel, and provenance of Dwarven hearth-flames. We admire curiosity in a scholar and note that the Academy's library roof has been looking rather drafty since last winter.</p>\n<p>Enclosed please find a modest draft of one-hundred gold thanemarks to be put toward roof repair and your further studies of <em>mundane</em> combustion, candle-wax, or perhaps the culinary arts. Should your inquiries into Hearth-fire conclude with this letter, the Gold Thane will regard this matter settled with utmost warmth.</p>\n<p>If not, our next courier will follow up personally.</p>"
+        }
+      ],
+      "sections": []
+    },
+    {
+      "type": "html",
+      "id": "faerie-fire",
+      "html": "<h2>Faerie Fire</h2>\n<p>Faerie Fire is a strange type of fire native to the Feywild. The unusual wavering light and scintillating colors it produces means it has a variety of uses in illusion magic. With a little skill practitioners can use faerie fire at cross purposes - either to distort and blur vision in the area lit by fire or to detect and reveal invisible things. Creatures like ghosts, who are accustomed to being unseen, abhor faerie fire.</p>\n<p>Faerie fire is cool to the touch and usually doesn't spread or deal any damage to burning objects unless something particularly funny would happen if it did.</p>"
+    },
+    {
+      "type": "html",
+      "id": "felfire",
+      "html": "<h2>Felfire</h2>\n<p>Felfire is only found naturally on evil-aligned planes and can only be channeled or spread from one of those locations. Sometimes called Hellfire, Balefire, or Blackflame, Felfire is denoted by its unusual dark coloration (often black, dark red, purple, etc.) and its preferential hunger for using living objects as fuel. As the opposite of holy fire, felfire is anathema to good but its raw power means that it also works well against demons, devils, or other creatures that are typically resistant to fire damage. </p>\n<p>Channeling felfire is easy, powerful, and extremely addictive. Some manage to temper the corrupting effects of felfire and serve the forces of good for a time before ultimately succumbing to the temptations it offers.</p>"
+    },
+    {
+      "type": "html",
+      "id": "witchfire",
+      "html": "<h2>Witchfire</h2>\n<p>Though most people identify the insidious green flame it produces as 'witchfire', the fire itself is actually almost more liquid than flame and can be stored in sealed bottles and smeared over surfaces. Even to experts, witchfire is a treacherous flame. It can't be quenched by water and requires much less air than mundane fire to keep burning. Once it catches, it will burn until it is exhausted. Even a thin layer of witchfire will burn for an hour.</p>\n<p>It can burn on water, and it eventually seeps into most materials, like cloth, wood, leather, and even steel, which then become flammable. Making witchfire is a lengthy, dangerous, and time-consuming process known only to a few and jealously guarded.</p>"
+    },
+    {
+      "type": "html",
+      "id": "ghostfire",
+      "html": "<h2>Ghostfire</h2>\n<p>This type of fire sheds no light and gives no heat. It's normally started by magical means, though there is a famous sect of monks in Ilia devoted to its use. Watching ghostfire spread is bizarre. Paper browns and then blackens. It spreads to the desk and finally, the floors and walls will follow, as cracked, black charcoal spreads through the wood like a cancer. Disturbing the charred products will release voluminous clouds of choking ash. These fires are especially dangerous to houses with sleeping occupants, since it's nearly silent.</p>\n<p>Water extinguishes it, as does a lack of air. However, since it's hard to 'see' what is actually burning, it's easy to attack the wrong part or to badly misjudge its size.</p>\n<p>It is commonly accepted that the stolen heat from ghostfire is being used somewhere else. Theories abound.</p>"
+    }
+  ]
+}

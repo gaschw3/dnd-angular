@@ -1,0 +1,1 @@
+var e;function d(){return e===void 0&&(e=window.matchMedia?.(`(prefers-reduced-motion: reduce)`)??null),e?.matches??!1}export{d as t};

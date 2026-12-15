@@ -1,1 +1,0 @@
-import{c as it}from"./chunk-CU3ZdveZ.js";import"./chunk-UIuQQcJt.js";import"./chunk-CC6rNoHu.js";import"./chunk-CPpYMHsx.js";import"./main-2ZDKTP3S.js";export{it as MonsterComponent};
