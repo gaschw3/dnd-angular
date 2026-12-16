@@ -1,0 +1,1 @@
+import{n as de}from"./chunk-BVjqcGWl.js";import"./chunk-zFk04AxC.js";import"./main-7UBMRWFQ.js";export{de as DetailHeaderComponent};

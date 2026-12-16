@@ -17056,6 +17056,55 @@
       ]
     },
     {
+      "name": "N-dimensional Map",
+      "source": "BREW",
+      "hidden": true,
+      "level": 1,
+      "school": "I",
+      "time": [
+        {
+          "number": 1,
+          "unit": "minute"
+        }
+      ],
+      "range": {
+        "type": "sphere",
+        "distance": {
+          "type": "feet",
+          "amount": 10
+        }
+      },
+      "components": {
+        "v": true,
+        "s": true,
+        "m": "a glass sphere etched with a heptagram"
+      },
+      "duration": [
+        {
+          "type": "timed",
+          "duration": {
+            "type": "minute",
+            "amount": 10
+          },
+          "concentration": true
+        }
+      ],
+      "entries": [
+        "You conjure a shimmering illusion of an n-dimensional map that fills a 10-foot-radius Sphere centered on you. You can choose up to 100 total shapes, lines, and symbols to appear on the map.",
+        "When you cast the spell and as an action on later turns, you can move or reorient the map though around or through any of the n dimensions you envisioned when creating the map. Creatures unprepared or unable to comprehend the map's shifting perspective must make a Wisdom saving throw against your spellcasting DC or be {@condition Dazed} until the end of your next turn.",
+        "While the map lasts, you and each creature of your choice that can see it have Advantage on skill checks made dealing with the area mapped or plotting a course through it."
+      ],
+      "savingThrow": [
+        "wisdom"
+      ],
+      "conditionInflict": [
+        "dazed"
+      ],
+      "meta": {
+        "ritual": true
+      }
+    },
+    {
       "name": "Nondetection",
       "source": "PHB'24",
       "page": 302,

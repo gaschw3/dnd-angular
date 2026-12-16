@@ -21,19 +21,82 @@
       "alt": "The Sevenfold Paradigm",
       "position": "center 40%"
     },
-    "readingMinutes": 5,
-    "wordCount": 1009,
+    "readingMinutes": 4,
+    "wordCount": 956,
     "mentionedPlaces": [],
     "mentionedLore": [
       "fires-above-and-below"
     ],
     "backlinks": [
       {
+        "id": "elder-wyrms",
+        "title": "Elder Wyrms",
+        "category": "essay"
+      },
+      {
         "id": "fires-above-and-below",
         "title": "Fires, Above and Below",
         "category": "essay"
       }
     ]
+  },
+  {
+    "id": "elder-wyrms",
+    "title": "Elder Wyrms",
+    "subtitle": "A prospectus on seven exemplars",
+    "category": "essay",
+    "format": "article",
+    "motif": "astral",
+    "excerpt": "All dragons are powerfully magical and they grow only more powerful with age. The seven collected here (often called 'Elder Wyrms') are exemplars of dragons at the height of the…",
+    "date": "2026-12-18",
+    "author": "The Archivist",
+    "tags": [
+      "Sevenfold Paradigm",
+      "Lore"
+    ],
+    "hero": {
+      "src": "assets/lore/elder-wyrms/ancalagon.webp",
+      "width": "1514",
+      "height": "1000",
+      "alt": "Elder Wyrms",
+      "caption": "'Ancalagon the Black' by <a href=\"https://www.artstation.com/anto-finnstark\" target=\"_blank\" rel=\"noopener noreferrer\">Anto FInnstark</a>"
+    },
+    "readingMinutes": 7,
+    "wordCount": 1430,
+    "mentionedPlaces": [
+      {
+        "id": "hrimmgard",
+        "name": "Hrimmgard"
+      },
+      {
+        "id": "high-ordning",
+        "name": "High Ordning"
+      },
+      {
+        "id": "guilder",
+        "name": "Guilder"
+      },
+      {
+        "id": "the-mawlands",
+        "name": "The Mawlands"
+      },
+      {
+        "id": "borea",
+        "name": "Borea"
+      },
+      {
+        "id": "kallik",
+        "name": "Kallik"
+      },
+      {
+        "id": "suryavana-expanse",
+        "name": "Suryavana Expanse"
+      }
+    ],
+    "mentionedLore": [
+      "the-sevenfold-paradigm"
+    ],
+    "backlinks": []
   },
   {
     "id": "fires-above-and-below",

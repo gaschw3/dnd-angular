@@ -1,0 +1,158 @@
+{
+  "id": "elder-wyrms",
+  "title": "Elder Wyrms",
+  "subtitle": "A prospectus on seven exemplars",
+  "category": "essay",
+  "format": "article",
+  "motif": "astral",
+  "excerpt": "All dragons are powerfully magical and they grow only more powerful with age. The seven collected here (often called 'Elder Wyrms') are exemplars of dragons at the height of the…",
+  "date": "2026-12-18",
+  "author": "The Archivist",
+  "tags": [
+    "Sevenfold Paradigm",
+    "Lore"
+  ],
+  "hero": {
+    "src": "assets/lore/elder-wyrms/ancalagon.webp",
+    "width": "1514",
+    "height": "1000",
+    "alt": "Elder Wyrms",
+    "caption": "'Ancalagon the Black' by <a href=\"https://www.artstation.com/anto-finnstark\" target=\"_blank\" rel=\"noopener noreferrer\">Anto FInnstark</a>"
+  },
+  "readingMinutes": 7,
+  "wordCount": 1430,
+  "mentionedPlaces": [
+    {
+      "id": "hrimmgard",
+      "name": "Hrimmgard"
+    },
+    {
+      "id": "high-ordning",
+      "name": "High Ordning"
+    },
+    {
+      "id": "guilder",
+      "name": "Guilder"
+    },
+    {
+      "id": "the-mawlands",
+      "name": "The Mawlands"
+    },
+    {
+      "id": "borea",
+      "name": "Borea"
+    },
+    {
+      "id": "kallik",
+      "name": "Kallik"
+    },
+    {
+      "id": "suryavana-expanse",
+      "name": "Suryavana Expanse"
+    }
+  ],
+  "mentionedLore": [
+    "the-sevenfold-paradigm"
+  ],
+  "backlinks": [],
+  "toc": [
+    {
+      "id": "bellisantirax",
+      "level": 2,
+      "text": "Bellisantirax"
+    },
+    {
+      "id": "aurumanizovar",
+      "level": 2,
+      "text": "Aurumanizovar"
+    },
+    {
+      "id": "mendaxatorrik",
+      "level": 2,
+      "text": "Mendaxatorrik"
+    },
+    {
+      "id": "zaizhongzin",
+      "level": 2,
+      "text": "Zaizhongzin"
+    },
+    {
+      "id": "tarvangianan",
+      "level": 2,
+      "text": "Tarvangianan"
+    },
+    {
+      "id": "magmordrus",
+      "level": 2,
+      "text": "Magmordrus"
+    },
+    {
+      "id": "silvanoranth",
+      "level": 2,
+      "text": "Silvanoranth"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "html",
+      "html": "<p>All dragons are powerfully magical and they grow only more powerful with age. The seven collected here (often called 'Elder Wyrms') are exemplars of dragons at the height of their power.<sup class=\"lore-sidenote-ref\" role=\"button\" tabindex=\"0\" title=\"Jump to note 1\" aria-label=\"Note 1\" value=\"1\">1</sup> The land an elder wyrm claims is called its Desolation, a realm of predation where the only authority is the wyrm itself.</p>\n<p>All elder wyrms have a multitude of names. It's believed that saying the true name of such a creature aloud invites disaster, and so pseudonyms are common. Dragonborn have an especially large oral culture surrounding the elder wyrms, and possess several names for each one. For reasons not fully understood, orcs also deal often with dragons and their drakkencults, typically without violence (in contrast to other Kin interactions).</p>"
+    },
+    {
+      "type": "html",
+      "id": "bellisantirax",
+      "html": "<h2>Bellisantirax</h2>\n<p><strong><span class=\"color-abjuration\">White</span>, {@place Hrimmgard}.</strong> <em>Belliphractus, the Many-Splendored, the Deep Dreamer, Glacier's Call</em></p>\n<p>Her flame is the flame of safety. It does not burn, but it keeps. Whatever it touches is sealed in clear white ice and protected from everything: age, injury, hunger, rot, and change. A wounded soldier stops bleeding and a lit candle freezes so instantly the flame itself is preserved, unmoving.</p>\n<p>Her Desolation is a glacier in the far north of Hrimmgard, and her collection is inside it: ships with their crews, a wedding, a large section of forest with the birds still in the branches. Bellisantirax rarely needs to hunt. While she sleeps, her glacier calls the wounded, sick, and frightened to its eternal safety. No blade or spell has ever harmed anyone inside the ice, and no one who entered has ever left, but such is to be expected for the power of the first-born and mightiest of the elder wyrms.</p>"
+    },
+    {
+      "type": "html",
+      "id": "aurumanizovar",
+      "html": "<h2>Aurumanizovar</h2>\n<p><strong><span class=\"color-transmutation\">Orange</span>, {@place High Ordning}.</strong> <em>Auru Lien, the Contemptuous Bastion, Foundry's Heart, King Cloaked in Gold</em></p>\n<p>Aurumanizovar doesn't live in a mountain so much as he is a mountain. Giants of the High Ordning claim every peak in the range but his. His breath is a bellows, and when he roars the earth rumbles in kind. His fire is a strange orange fire of change, altering whatever it touches to his whims.</p>\n<p>When erstwhile Bospero warred against him, Aurumanizovar cracked their powerful magical dome and left their lesser dragons impaled on golden crosses, which hung in the sky for days. The pierced dragons writhed upon them and slowly died, and all those who gazed upon the shining gold went blind or mad or both. Bospero never recovered and its ruins can still be found around {@place Guilder}.</p>\n<p>Dragons have only one known weakness, and it is <span class=\"lore-unwritten\" title=\"Entry not yet written\">forged gold</span>.<sup class=\"lore-sidenote-ref\" role=\"button\" tabindex=\"0\" title=\"Jump to note 2\" aria-label=\"Note 2\" value=\"2\">2</sup> Most alchemists who try to {@lore the-sevenfold-paradigm|raise a lesser metal into gold} manage only an explosion, but Aurumanizovar does it with a breath. His mastery makes him an incredibly efficient dragon-killer, which is perhaps fitting, since he is the oldest and greatest of dragons.</p>"
+    },
+    {
+      "type": "html",
+      "id": "mendaxatorrik",
+      "html": "<h2>Mendaxatorrik</h2>\n<p><strong><span class=\"color-illusion\">Blue</span>, no fixed Desolation.</strong> <em>Dragon of the Upper Air, the Everstorm, the Sapphire Cloud of Lies</em></p>\n<p>Legends say that Mendaxatorrik, too, once slumbered as a mountain, but after a season among the denizens of Aerth they grew so contemptuous that they vowed never to touch the earth again. Spirits of lightning are bound to Mendaxatorrik and obey their commands, and it is this alliance that most sailors fear. Worse though, is the wyrm's strange blue fire born of lies.</p>\n<p>Those burned by it rarely die. Instead, the unnattural flame washes away truth. A ship so burned might arrives safely at a port that hasn't existed for 20 years and a sailor theron might return home and find himself unable to convince his family he ever existed.</p>\n<p>Mendaxatorrik travels widely. Sailors in all quarters of the world have sighted, and then fled from, the many-winged serpantine form at the center of a roving blue cloud of fear and disaster. But, such a phenomenon is a suitable home for the oldest and greatest dragon.</p>"
+    },
+    {
+      "type": "html",
+      "id": "zaizhongzin",
+      "html": "<h2>Zaizhongzin</h2>\n<p><strong><span class=\"color-necromancy\">Black</span>, {@place The Mawlands}.</strong> <em>Zarbulgangus, Grave Thrasher, Lord of Filth and Flame, the Venom of Earth</em></p>\n<p>There is a great deal of debate about whether Zaizhongzin is undead or merely close, but most scholars agree that he has courted immortality and become the first (and only) dracolich. His features are crocodilian and his eyes bulge madly from their sockets.</p>\n<p>Zaizhongzin prefers to trample, but his black flame is poisonous. Anything struck by it is tainted forever, barring a miracle, and creatures killed by the poison turn to brittle stone. His drakkencult collects such statues and returns them to his Desolation, where they are reanimated as undead abominations.</p>\n<p>If one of these corpse statues is washed in aqua regia instead, odd patterns resembling runes emerge. The dragon scholar Makamendo Jushi claimed that she was on the verge of decoding the patterns, and had promised to announce a great discovery when she disappeared.<sup class=\"lore-sidenote-ref\" role=\"button\" tabindex=\"0\" title=\"Jump to note 3\" aria-label=\"Note 3\" value=\"3\">3</sup> It is dangerous to study the Lord of Filth and Flame, who is the oldest and greatest of the elder wyrms.</p>"
+    },
+    {
+      "type": "html",
+      "id": "tarvangianan",
+      "html": "<h2>Tarvangianan</h2>\n<p><strong><span class=\"color-enchantment\">Purple</span>, {@place Borea}.</strong> <em>Tar Totha, Apocalypse Sept, the Serpent Supreme, Terminus</em></p>\n<p>Tarvangianan is perhaps the oddest dragon among her kind. Other elder wyrms take as much land as they can hold, but Tarvangianan has only the immense Lake Y'qaa, which is perfectly circular. The Terminus lairs beneath it.</p>\n<p>Tarvangianan's fire is love. All who are burned by it are consumed by a powerful love that overrides all other emotions. Every creature and plant near the lake loves the Terminus with an unyielding intensity. The trees grow because they love her, the fish swim into nets because they love her, and the drakkencult guard her shores because they love her in a way that breaks their hearts.</p>\n<p>It's not known exactly what Tarvangianan's plans are, but her adherents range far and wide. Some believe (or hope) that she is fighting wars against the realms of oblivion. Since she is the oldest and most powerful of the elder wyrms, it is certain that her aspirations are lofty.</p>"
+    },
+    {
+      "type": "html",
+      "id": "magmordrus",
+      "html": "<h2>Magmordrus</h2>\n<p><strong><span class=\"color-evocation\">Red</span>, {@place Kallik}.</strong> <em>Old Slug, Red Wrath, the Blunted Wyrm, Everburning</em></p>\n<p>Magmordrus spends their time wallowing in the bowels of the earth. Kallik is a frozen country of blizzards and lightning squalls, but in the Old Slug's Desolation it is always a volcanically hot summer, and the heat comes up through the glaciers without warning.<sup class=\"lore-sidenote-ref\" role=\"button\" tabindex=\"0\" title=\"Jump to note 4\" aria-label=\"Note 4\" value=\"4\">4</sup> They can crawl and thrash, but mostly they prefer to wallow. When pressed, they are capable of swimming through the earth at great speed.</p>\n<p>Their breath is lava. Where they surface, glaciers boil away into rivers and teeming tropical valleys sprout before blizzards arrive to bury them again. Magmordrus seems to be the only dragon who is actually fire-proof. All other dragons suffer from their own flames to some small degree. The unquenchable heat and true immunity are dreadful powers, to be sure, but what less could be expected from Red Wrath, the oldest and most powerful of dragons?</p>"
+    },
+    {
+      "type": "html",
+      "id": "silvanoranth",
+      "html": "<h2>Silvanoranth</h2>\n<p><strong><span class=\"color-conjuration\">Green</span>, {@place Suryavana Expanse}.</strong> <em>The Infinite Wurm, the Verdant Expanse, Mwungali, Her Wings a Canopy</em></p>\n<p>Unique among her kind, Silvanoranth cannot fly (or perhaps does not want to). Instead, she lives at the heart of the greatest jungle in this or any age and spreads her mind out to every corner of it. Maps call that jungle the Suryavana Expanse. Its older name is Mwungali, and the drakkencult sees no reason to have separate words for the jungle and the dragon.</p>\n<p>Silvanoranth has a unique power: anything she swallows is banished, completely and forever, and anything left behind by the banished object soon follows<sup class=\"lore-sidenote-ref\" role=\"button\" tabindex=\"0\" title=\"Jump to note 5\" aria-label=\"Note 5\" value=\"5\">5</sup>. If she swallows an architect, that architect's buildings fall over. A swallowed author's books become unreadable. A swallowed parent's children crumble away to dust. Little else is recorded of Mwungali though its unclear if that is because of the danger of her Desolation or the conitive hazard of her breath. Such mystique is of course fitting for the oldest and greatest of dragons.</p>"
+    }
+  ],
+  "notes": [
+    {
+      "number": 1,
+      "html": "Ongoing scholarly exploration into older, more powerful dragons has as yet turned up no definitive evidence."
+    },
+    {
+      "number": 2,
+      "html": "One old telling names the Authority's first dragon the 'Sun Dragon', and claims its blood was the first gold. This is a theorized explanation for why its descendants both hoard and can't bear to be cut by gold."
+    },
+    {
+      "number": 3,
+      "html": "Extant documents by colleagues imply that she was exploring a theory that every statue was linked to a single name or word, but most of her research was lost."
+    },
+    {
+      "number": 4,
+      "html": "Kallik's oldest tales mention the heat without including mentions of Magmordrus, raising the question of whether the wyrm or the strange environment came first."
+    },
+    {
+      "number": 5,
+      "html": "Unlike most Desolations, the Expanse's famously mutable and agressive flora seem disconnected from Silvanoranth and her breath; the reason for this is an ongoing subject of delicate study."
+    }
+  ]
+}
