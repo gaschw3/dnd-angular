@@ -35,28 +35,21 @@ Though traditions differ, most learned mages are taught to view Threads as a spe
 
 :::heptagram{title="The Sevenfold Cycle" metaA="Metal" metaB="Gem"}
 == Abjuration | abjuration | Silver | Quartz
-**White.** The magic of protection, nullification, and magic acting on itself.
 
 == Transmutation | transmutation | Copper | Topaz
-**Orange.** The magic of enhancement, shapechanging, and transfiguration.
 
 == Illusion | illusion | Mercury | Sapphire
-**Blue.** The magic of vision, senses, and mind injection.
 
 == Necromancy | necromancy | Lead | Diamond
-**Black.** The magic of undeath, spirituality, and vivacity.
 
 == Enchantment | enchantment | Tin | Amethyst
-**Purple.** The magic of feelings, compulsions, and control.
 
 == Evocation | evocation | Gold | Ruby
-**Red.** The magic of power, heat, and force.
 
 == Conjuration | conjuration | Iron | Emerald
-**Green.** The magic of teleportation, banishment, and summoning.
 
 == Beyond the Seven
-**Grey** light appears where Threads intersect with fate and time, while **octarine** emerges when divinity or raw magic intact directly with Prime materia.
+Lesser magics like **divination** and **hedgecraft** are included here, as well as some esoteric schools of magic like **chronomancy**, **divinity**, and **anima** that can't rightly fall under a single thread.
 :::
 
 **<span class="color-abjuration">Abjuration</span>:** White. The magic of protection, nullification, and magic acting on itself.

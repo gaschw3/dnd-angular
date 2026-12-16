@@ -442,15 +442,15 @@
     "places": [
       ["Mysterious Isle", 7632.9, 1938.6]
     ],
-    "hidden": [
-      ["Artificial Storm", 6885.8, 2450.5]
-    ],
     "effects": {
-      "Artificial Storm": "cyclone",
       "Rangu Towa": "lightning",
       "Wai'ta Mala": "spectral-night",
       "Gloomspur": "radiant-pulse"
     },
+    "art": [
+      {"file": "hurricane.webp", "at": [7086, 2855], "size": 960, "spin": -40},
+      {"file": "hurricane.webp", "at": [6885.8, 2450.5], "size": 30, "spin": 25, "mirror": true}
+    ],
     "moving": {
       "The Silk Siren": {"route": [[6921.8, 2019.8], [7155.2, 2090.5], [7230, 2316.7], [7371.3, 2215.8], [6906.3, 2106.9]], "days": 30.5},
       "Mysterious Isle": {

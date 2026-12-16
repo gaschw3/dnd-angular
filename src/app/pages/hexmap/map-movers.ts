@@ -4,7 +4,7 @@ import { MapMovement, MapPlace, MapPlaceType, MapVoyage, MapWander, mapEntryId }
 import { toLatLng, toLatLngBounds } from './map-geo';
 
 // hand-made map art, kept apart from the generated (and git-ignored) assets/map
-const MAP_ART_ROOT = 'assets/map-art';
+export const MAP_ART_ROOT = 'assets/map-art';
 // how often ships and caravans are moved along; they cover a pixel or so a minute even on short routes
 const VOYAGE_TICK_MS = 60_000;
 const DAY_MS = 24 * 60 * 60 * 1000;

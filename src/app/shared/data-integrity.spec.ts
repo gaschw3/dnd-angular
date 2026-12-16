@@ -197,7 +197,7 @@ describe('JSON data asset integrity', () => {
     const file: MapLocationsFile = readJson('brew/mapLocations.json');
     for (const [group, lists] of Object.entries(file)) {
       for (const key of Object.keys(lists)) {
-        expect(['map', 'labels', 'cities', 'towns', 'places', 'hidden', 'moving', 'effects'], `${group}.${key}`).toContain(key);
+        expect(['map', 'labels', 'cities', 'towns', 'places', 'hidden', 'moving', 'effects', 'art'],`${group}.${key}`).toContain(key);
       }
       if (lists.map !== undefined) {
         expect(typeof lists.map, `${group}.map`).toBe('string');
@@ -268,6 +268,19 @@ describe('JSON data asset integrity', () => {
         expect(placeNames.has(name), `${where} isn't a place in ${group}`).toBe(true);
         expect(MAP_PLACE_EFFECTS, where).toContain(effect);
       }
+    }
+  });
+
+  it('validates brew/mapLocations.json map art', () => {
+    const file: MapLocationsFile = readJson('brew/mapLocations.json');
+    for (const [group, lists] of Object.entries(file)) {
+      (lists.art ?? []).forEach(({ file: artFile, at, size }, i) => {
+        const where = `${group}.art[${i}]`;
+        expect(lists.map, `${where}: map art is world map only`).toBeUndefined();
+        expect(at.length, where).toBe(2);
+        expect(size, where).toBeGreaterThan(0);
+        expect(existsSync(resolve(process.cwd(), 'src/assets/map-art', artFile)), `${where}.file`).toBe(true);
+      });
     }
   });
 

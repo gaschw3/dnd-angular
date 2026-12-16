@@ -74,7 +74,7 @@ export const DEFAULT_PLACE_TYPE: Record<MapPlaceKind, MapPlaceType> = {
 };
 
 // ambient world-map visual effects, keyed by place name in its group's `effects` (map-effects.ts)
-export const MAP_PLACE_EFFECTS = ['cyclone', 'lightning', 'spectral-night', 'radiant-pulse'] as const;
+export const MAP_PLACE_EFFECTS = ['lightning', 'spectral-night', 'radiant-pulse'] as const;
 export type MapPlaceEffect = (typeof MAP_PLACE_EFFECTS)[number];
 
 export interface MapPlace {
@@ -114,7 +114,18 @@ export interface MapVoyage {
 }
 export type MapMovement = MapWander | MapVoyage;
 
-export const MAP_LABEL_KINDS = ['continent', 'country', 'region', 'water', 'mountains', 'forest'] as const;
+// an image in assets/map-art drawn into the world map (map-effects.ts), centered on `at` and `size` world pixels across;
+// with `spin` it turns about its center once every that many seconds (clockwise, or counterclockwise when negative);
+// `mirror` flips it left to right, eg. so a storm's arms trail the other way when it spins the other way
+export interface MapArt {
+  file: string;
+  at: [number, number];
+  size: number;
+  spin?: number;
+  mirror?: boolean;
+}
+
+export const MAP_LABEL_KINDS =['continent', 'country', 'region', 'water', 'mountains', 'forest'] as const;
 export type MapLabelKind = (typeof MAP_LABEL_KINDS)[number];
 
 // display name for a place type or map label kind (single lowercase word -> capitalized)
@@ -147,12 +158,15 @@ export interface MapLocationsGroup {
   hidden?: MapCoordEntry[];
   moving?: Record<string, MapMovement>;
   effects?: Record<string, MapPlaceEffect>;
+  // world map only, so left out of groups that set `map`
+  art?: MapArt[];
 }
 
 export interface MapLocationsData {
   labels: (MapLabel & { region: string })[];
   // ordered by importance (cities, then towns, then POIs) for decluttering
   places: MapPlace[];
+  art?: MapArt[];
 }
 
 // a label's or place's id, from its name like the rest of the data (so renaming it renames the id, and the link
@@ -193,5 +207,6 @@ export function flattenMapLocations(file: MapLocationsFile): MapLocationsData {
       }))
     )
   );
-  return { labels, places };
+  const art = entries.flatMap(([, group]) => (group.map ? [] : (group.art ?? [])));
+  return { labels, places, art };
 }

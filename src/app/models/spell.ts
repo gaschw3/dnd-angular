@@ -21,6 +21,7 @@ export interface RawSpell {
   level: string | number;
   school: string;
   replaced?: string;
+  hidden?: boolean; // kept out of the spell table and quick search; only reachable by its link
   time: { number: number; unit: string; condition?: string; note?: string }[];
   range: { type: string; distance: { type: string; amount?: number } };
   components: Record<string, boolean | string | RawMaterial>;
@@ -87,6 +88,7 @@ export interface Spell {
   entries: Entry[];
   higher?: EntryObject;
   replaced?: string;
+  hidden: boolean;
   change?: ChangeType;
   changeNote?: string;
   hasCaiusNotes: boolean;
@@ -139,6 +141,7 @@ export function normalizeSpell(raw: RawSpell, sources?: RawSpellSource): Spell {
     entries: raw.entries,
     higher: raw.entriesHigherLevel?.[0],
     replaced: raw.replaced,
+    hidden: !!raw.hidden,
     change: normalizeChangeType(raw.change),
     changeNote: raw.changeNote,
     hasCaiusNotes: hasCaiusNotes(raw.entries)

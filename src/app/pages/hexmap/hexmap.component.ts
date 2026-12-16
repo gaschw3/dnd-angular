@@ -860,7 +860,7 @@ export class HexmapComponent implements AfterViewInit {
       overlayLayersControl(map, overlays);
     }
 
-    const effects = mapId === undefined ? bindMapEffects(map, places, HIGHLIGHT_PANE, lifecycle.destroyed) : undefined;
+    const effects = mapId === undefined ? bindMapEffects(map, places, data.art ?? [], HIGHLIGHT_PANE, lifecycle.destroyed) : undefined;
     if (effects) {
       lifecycle.onTeardown(() => effects.destroy());
     }

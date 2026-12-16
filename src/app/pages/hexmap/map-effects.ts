@@ -1,14 +1,13 @@
 import * as L from 'leaflet';
 
+import { MapArt } from 'src/app/models/map-location';
 import { prefersReducedMotion } from 'src/app/shared/helpers/motion';
 import { toLatLng, toLatLngBounds } from './map-geo';
 import { Place } from './map-labels';
+import { MAP_ART_ROOT } from './map-movers';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 
-// world-pixel diameter of the Eternal Storm cyclone graphic and the zoom where it fades in
-const CYCLONE_SIZE_PX = 22;
-const CYCLONE_MIN_ZOOM = 5.5;
 const EFFECT_VIEW_PAD = 0.25;
 
 const LIGHTNING_DELAY_MS: [number, number] = [6_500, 15_000];
@@ -32,16 +31,17 @@ export function randomDelay([minMs, maxMs]: [number, number], random = Math.rand
   return minMs + random() * (maxMs - minMs);
 }
 
-// ambient location effects on the world map (Rangu Kore's eternal storm, Rangu Towa's sudden squalls,
-// Wai'ta Mala's dusk apparitions, Gloomspur's erratic radiant pulses); all cull when off-screen
+// ambient location effects on the world map (Rangu Towa's sudden squalls, Wai'ta Mala's dusk
+// apparitions, Gloomspur's erratic radiant pulses) and its map art (eg. Rangu Kore's eternal storm); all cull when off-screen
 export function bindMapEffects(
   map: L.Map,
   places: Place[],
+  art: MapArt[],
   effectPane: string,
   destroyed: () => boolean
 ): MapEffectsHandle | undefined {
   const featured = places.filter(entry => entry.effect !== undefined);
-  if (featured.length === 0) {
+  if (featured.length === 0 && art.length === 0) {
     return undefined;
   }
 
@@ -82,9 +82,6 @@ export function bindMapEffects(
 
   for (const entry of featured) {
     switch (entry.effect) {
-      case 'cyclone':
-        syncers.push(setupCyclone(map, entry, cleanups));
-        break;
       case 'lightning':
         syncers.push(setupPeriodicEffect(map, entry, LIGHTNING_DELAY_MS, later, () => {
           const { lat, lng } = entry.marker.getLatLng();
@@ -121,6 +118,10 @@ export function bindMapEffects(
         }));
         break;
     }
+  }
+  for (const piece of art) {
+    const [x, y] = piece.at;
+    syncers.push(setupSvgOverlay(map, buildArtSvg(piece), squareBounds(x, y, piece.size), cleanups));
   }
 
   return {
@@ -182,15 +183,16 @@ function setupPeriodicEffect(
   };
 }
 
-// Rangu Kore: translucent swirling storm overlay scaled in world pixels
-function setupCyclone(map: L.Map, entry: Place, cleanups: (() => void)[]): () => void {
-  const { lat, lng } = entry.marker.getLatLng();
-  const half = CYCLONE_SIZE_PX / 2;
-  const bounds = toLatLngBounds([
-    [lng - half, lat - half],
-    [lng + half, lat + half]
+function squareBounds(x: number, y: number, size: number): L.LatLngBounds {
+  const half = size / 2;
+  return toLatLngBounds([
+    [x - half, y - half],
+    [x + half, y + half]
   ]);
-  const svg = buildCycloneSvg();
+}
+
+// an svg drawn into the map in world pixels, mounted (and faded in) only while near the view
+function setupSvgOverlay(map: L.Map, svg: SVGSVGElement, bounds: L.LatLngBounds, cleanups: (() => void)[]): () => void {
   const overlay = L.svgOverlay(svg, bounds, { interactive: false });
   let mounted = false;
 
@@ -202,7 +204,7 @@ function setupCyclone(map: L.Map, entry: Place, cleanups: (() => void)[]): () =>
   });
 
   return () => {
-    const show = map.getZoom() >= CYCLONE_MIN_ZOOM && map.getBounds().pad(EFFECT_VIEW_PAD).intersects(bounds);
+    const show = map.getBounds().pad(EFFECT_VIEW_PAD).intersects(bounds);
     if (show && !mounted) {
       overlay.addTo(map);
       mounted = true;
@@ -215,41 +217,30 @@ function setupCyclone(map: L.Map, entry: Place, cleanups: (() => void)[]): () =>
   };
 }
 
-function buildCycloneSvg(): SVGSVGElement {
+// map art (eg. the hurricanes in the Shackles), turning about its center when it has a spin
+function buildArtSvg({ file, spin, mirror }: MapArt): SVGSVGElement {
   const svg = document.createElementNS(SVG_NS, 'svg');
   svg.setAttribute('viewBox', '-50 -50 100 100');
-  svg.classList.add('map-effect-cyclone', 'map-effect-hidden');
+  svg.classList.add('map-effect-art', 'map-effect-hidden');
 
   const group = document.createElementNS(SVG_NS, 'g');
-  group.classList.add('map-effect-cyclone-spin');
-
-  // outer spiral cloud arms + soft inner swirl + dark eye
-  const paths: { d: string; stroke: string; width: number; opacity: number }[] = [
-    { d: 'M 4 -8 C 22 -14, 38 -2, 34 18 C 31 32, 16 40, 2 38', stroke: '#d8f1ff', width: 4.5, opacity: 0.42 },
-    { d: 'M -4 8 C -22 14, -38 2, -34 -18 C -31 -32, -16 -40, -2 -38', stroke: '#d8f1ff', width: 4.5, opacity: 0.42 },
-    { d: 'M -7 -5 C -16 -22, -2 -34, 16 -30 C 28 -27, 36 -14, 34 -2', stroke: '#9fd6f4', width: 3.2, opacity: 0.34 },
-    { d: 'M 7 5 C 16 22, 2 34, -16 30 C -28 27, -36 14, -34 2', stroke: '#9fd6f4', width: 3.2, opacity: 0.34 },
-    { d: 'M 2 -14 C 14 -12, 18 0, 11 10', stroke: '#eef8ff', width: 2.2, opacity: 0.55 },
-    { d: 'M -2 14 C -14 12, -18 0, -11 -10', stroke: '#eef8ff', width: 2.2, opacity: 0.55 }
-  ];
-
-  for (const spec of paths) {
-    const path = document.createElementNS(SVG_NS, 'path');
-    path.setAttribute('d', spec.d);
-    path.setAttribute('fill', 'none');
-    path.setAttribute('stroke', spec.stroke);
-    path.setAttribute('stroke-width', String(spec.width));
-    path.setAttribute('stroke-linecap', 'round');
-    path.setAttribute('opacity', String(spec.opacity));
-    group.append(path);
+  if (spin) {
+    group.classList.add('map-effect-art-spin');
+    group.style.setProperty('--spin-seconds', `${Math.abs(spin)}s`);
+    group.style.setProperty('--spin-turn', spin < 0 ? '-360deg' : '360deg');
   }
 
-  const eye = document.createElementNS(SVG_NS, 'circle');
-  eye.setAttribute('r', '5.5');
-  eye.setAttribute('fill', 'rgba(10, 32, 48, 0.38)');
-  eye.setAttribute('stroke', 'rgba(220, 244, 255, 0.45)');
-  eye.setAttribute('stroke-width', '1.4');
-  group.append(eye);
+  const image = document.createElementNS(SVG_NS, 'image');
+  image.setAttribute('href', `${MAP_ART_ROOT}/${file}`);
+  image.setAttribute('x', '-50');
+  image.setAttribute('y', '-50');
+  image.setAttribute('width', '100');
+  image.setAttribute('height', '100');
+  if (mirror) {
+    // the image is centered on the origin, so this flips it in place
+    image.setAttribute('transform', 'scale(-1 1)');
+  }
+  group.append(image);
 
   svg.append(group);
   return svg;

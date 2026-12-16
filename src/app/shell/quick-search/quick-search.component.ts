@@ -219,7 +219,7 @@ export class QuickSearchComponent {
         load: () =>
           data.getSpells().pipe(
             map(spells =>
-              spells.map(spell => {
+              spells.filter(spell => !spell.hidden).map(spell => {
                 const school = spell.school?.name || '';
                 const label = Number(spell.level) === 0 ? `${school} Cantrip` : `Level ${spell.level} ${school}`;
                 const subtitle = withSource(label.trim(), spell.source);

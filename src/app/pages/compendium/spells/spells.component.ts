@@ -65,10 +65,13 @@ export class SpellsComponent {
     computation: (hasMore, prev) => (hasMore ? true : (prev?.value ?? false))
   });
 
-  readonly availableClasses = computed(() => distinctSorted(this.spells.all().flatMap(spell => spell.classes)));
-  readonly availableSources = computed(() => distinctSorted(this.spells.all().map(spell => spell.source)));
-  readonly availableConditions = computed(() => distinctSorted(this.spells.all().flatMap(spell => spell.conditions)));
-  private readonly allSubclasses = computed(() => distinctSorted(this.spells.all().flatMap(spell => spell.subclasses)));
+  // hidden spells still open from their link, they just never show in the table or its filters
+  private readonly listed = computed(() => this.spells.all().filter(spell => !spell.hidden));
+
+  readonly availableClasses = computed(() => distinctSorted(this.listed().flatMap(spell => spell.classes)));
+  readonly availableSources = computed(() => distinctSorted(this.listed().map(spell => spell.source)));
+  readonly availableConditions = computed(() => distinctSorted(this.listed().flatMap(spell => spell.conditions)));
+  private readonly allSubclasses = computed(() => distinctSorted(this.listed().flatMap(spell => spell.subclasses)));
 
   // narrowed to the chosen classes
   readonly availableSubclasses = computed(() => {
@@ -77,7 +80,7 @@ export class SpellsComponent {
     return classes.length ? subclasses.filter(subclass => classes.includes(subclassParent(subclass))) : subclasses;
   });
 
-  readonly filteredSpells = computed(() => this.filterSet.apply(this.spells.all()));
+  readonly filteredSpells = computed(() => this.filterSet.apply(this.listed()));
 
   readonly columns: ReferenceTableColumn<Spell>[] = [
     {
