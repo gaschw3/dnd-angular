@@ -1,0 +1,148 @@
+<section class="lore-planes" [class.is-fullscreen]="fullscreen()" [style.--planes-top.px]="fullscreenTop()" [attr.aria-label]="title()">
+  <header class="lore-planes-header">
+    <span class="lore-planes-title">{{ title() }}</span>
+  </header>
+
+  <div #stage class="lore-planes-stage" [class.is-focused]="stageFocused()">
+    <canvas #canvas class="lore-planes-canvas" tabindex="0" role="img" [attr.aria-label]="title() + ', a turnable model'"></canvas>
+    <p class="lore-planes-hint" aria-hidden="true">
+      @if (fullscreen() || stageFocused()) {
+        Drag to turn · Scroll to zoom · Click a sphere
+      } @else {
+        Drag to turn · Click map to scroll-zoom · Click a sphere
+      }
+    </p>
+    <div class="lore-planes-zoom">
+      <button type="button" aria-label="Zoom out" title="Zoom out" (click)="zoomBy(1 / 1.2)">−</button>
+      <button type="button" aria-label="Zoom in" title="Zoom in" (click)="zoomBy(1.2)">+</button>
+      <button
+        type="button"
+        [attr.aria-label]="fullscreen() ? 'Exit fullscreen' : 'Fullscreen'"
+        [attr.title]="fullscreen() ? 'Exit fullscreen (Esc)' : 'Fullscreen'"
+        [attr.aria-pressed]="fullscreen()"
+        (click)="toggleFullscreen()"
+      >
+        @if (fullscreen()) {
+          <svg viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M6 2v4H2M10 2v4h4M6 14v-4H2M10 14v-4h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        } @else {
+          <svg viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M2 6V2h4M14 6V2h-4M2 10v4h4M14 10v4h-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        }
+      </button>
+    </div>
+  </div>
+
+  <div class="lore-planes-lower">
+    <div class="lore-planes-controls" [class.card]="fullscreen()">
+      @if (fullscreen()) {
+        <div class="lore-planes-fs-head">
+          <span class="lore-planes-title">{{ title() }}</span>
+        </div>
+      }
+
+      <div class="lore-planes-col">
+        <label class="lore-planes-field">
+          <span class="lore-planes-label">Plane</span>
+          <select #pick [value]="selectedId() ?? ''" (change)="select(pick.value)">
+            <option value="">None</option>
+            @for (group of planeGroups; track group.label) {
+              <optgroup [label]="group.label">
+                @for (plane of group.planes; track plane.id) {
+                  <option [value]="plane.id">{{ plane.name }}</option>
+                }
+              </optgroup>
+            }
+          </select>
+        </label>
+
+        <div class="lore-planes-group" role="group" aria-label="Show">
+          <span class="lore-planes-label">Show</span>
+          <div class="lore-planes-toggles">
+            @for (filter of filters; track filter.tier) {
+              <button
+                type="button"
+                class="lore-planes-toggle"
+                [class.is-dream]="filter.tier === 'dream' || filter.tier === 'imagination' || filter.tier === 'nightmare'"
+                [attr.aria-pressed]="!hiddenTiers().has(filter.tier)"
+                (click)="toggleTier(filter.tier)"
+              >{{ filter.label }} <span class="lore-planes-count">{{ filter.count }}</span></button>
+            }
+            <button type="button" class="lore-planes-toggle" [attr.aria-pressed]="showBorders()" (click)="showBorders.set(!showBorders())">Borders</button>
+          </div>
+        </div>
+
+        <ul class="lore-planes-legend" aria-label="Key">
+          <li><svg viewBox="0 0 22 4" aria-hidden="true"><line class="is-inner" x1="0" y1="2" x2="22" y2="2" /></svg> Inner Plane borders</li>
+          <li><svg viewBox="0 0 22 4" aria-hidden="true"><line class="is-dream" x1="0" y1="2" x2="22" y2="2" /></svg> Dream borders</li>
+          <li>
+            <svg viewBox="0 0 22 4" aria-hidden="true">
+              <defs>
+                <linearGradient [attr.id]="confluenceGradId" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="22" y2="0">
+                  <stop offset="0%" stop-color="#f0569a" />
+                  <stop offset="100%" stop-color="#24c2f2" />
+                </linearGradient>
+              </defs>
+              <line class="is-confluence" [attr.stroke]="'url(#' + confluenceGradId + ')'" x1="0" y1="2" x2="22" y2="2" />
+            </svg>
+            Confluence
+          </li>
+        </ul>
+      </div>
+
+      <div class="lore-planes-col">
+        <div class="lore-planes-group">
+          <span class="lore-planes-label">Fourth dimension</span>
+          <label class="lore-planes-row">
+            <span>Turn</span>
+            <input #turnInput type="range" min="0" max="359" step="1" [value]="turn()" (input)="setTurn(turnInput.valueAsNumber)" />
+            <span class="lore-planes-degrees">{{ turn() }}°</span>
+          </label>
+          <div class="lore-planes-presets" role="group" aria-label="Turn presets">
+            @for (deg of turnPresets; track deg) {
+              <button
+                type="button"
+                class="lore-planes-preset"
+                [attr.aria-pressed]="turn() === deg"
+                (click)="setTurn(deg)"
+              >{{ deg }}°</button>
+            }
+          </div>
+          <label class="lore-planes-row">
+            <span>Through</span>
+            <select #axisInput [value]="axis()" (change)="axis.set($any(axisInput.value))">
+              <option value="x">Air ↔ Earth</option>
+              <option value="z">Water ↔ Fire</option>
+              <option value="y">Negative ↔ Positive</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="lore-planes-buttons">
+          <button type="button" class="lore-planes-toggle" [attr.aria-pressed]="spin()" (click)="spin.set(!spin())">Spin</button>
+          <button type="button" class="lore-planes-toggle" [attr.aria-pressed]="spin4()" (click)="spin4.set(!spin4())">Spin in 4D</button>
+          <button type="button" class="lore-planes-toggle" (click)="reset()">Reset view</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="lore-planes-card card" aria-live="polite">
+      @if (selected(); as plane) {
+        <header class="lore-planes-card-head">
+          <span class="lore-planes-swatch" [style.--plane-color]="plane.color" aria-hidden="true"></span>
+          <div class="lore-planes-card-title">
+            <span class="lore-planes-tier">{{ tierNames[plane.tier] }}</span>
+            <h4 class="lore-planes-name">{{ plane.name }}</h4>
+          </div>
+          <button type="button" class="lore-planes-clear" aria-label="Back to overview" title="Back to overview" (click)="select(null)">×</button>
+        </header>
+      }
+
+      <div class="lore-planes-desc">
+        <app-lore-blocks [blocks]="cardBody()" [nested]="true" />
+      </div>
+    </div>
+  </div>
+</section>

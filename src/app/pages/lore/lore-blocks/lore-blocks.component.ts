@@ -10,6 +10,7 @@ import { LoreHeptagramComponent } from '../widgets/heptagram.component';
 import { LoreLetterComponent } from '../widgets/letter.component';
 import { LoreMapInsetComponent } from '../widgets/map-inset.component';
 import { LorePietyComponent } from '../widgets/piety.component';
+import { LorePlanesComponent } from '../widgets/planes.component';
 import { LoreQuoteComponent } from '../widgets/quote.component';
 import { LoreRollTableComponent } from '../widgets/roll-table.component';
 import { LoreSpoilerComponent } from '../widgets/spoiler.component';
@@ -30,6 +31,7 @@ import { LoreTabsComponent } from '../widgets/tabs.component';
     LoreLetterComponent,
     LoreMapInsetComponent,
     LorePietyComponent,
+    LorePlanesComponent,
     LoreQuoteComponent,
     LoreRollTableComponent,
     LoreSpoilerComponent,

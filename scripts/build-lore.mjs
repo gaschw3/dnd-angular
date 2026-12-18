@@ -25,6 +25,9 @@ import { parse as parseYaml } from 'yaml';
 
 import { createLoreMarkdown, escapeHtml, plainText } from './lib/lore-markdown.mjs';
 
+// libvips keeps cached images open, which on Windows locks them: a watcher would stop other builds removing them
+sharp.cache(false);
+
 const ROOT_DIR = path.resolve(import.meta.dirname, '..');
 const CONTENT_DIR = path.join(ROOT_DIR, 'src/content/lore');
 const OUT_DATA_DIR = path.join(ROOT_DIR, 'src/assets/data/brew/lore');

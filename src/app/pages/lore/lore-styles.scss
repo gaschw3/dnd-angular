@@ -6,3 +6,8 @@
 @use './lore-blocks/lore-blocks.component.scss';
 @use './widgets/flame-test.component.scss';
 @use './widgets/heptagram.component.scss';
+
+// the planes widget's fullscreen sits under the navbar, so keep the back-to-top button off its info card
+body.lore-planes-fullscreen .scrolltop-button {
+  display: none;
+}
