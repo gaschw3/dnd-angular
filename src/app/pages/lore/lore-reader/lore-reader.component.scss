@@ -1,6 +1,9 @@
 // Full-page editorial reader layout, format skins, regional motifs, and lightbox
 
 .lore-reader {
+  // Vermilion for the chop seals on koan posts and the koan widget
+  --lore-seal: color-mix(in srgb, #a8322d 82%, var(--theme-primary));
+
   max-width: 78rem;
   margin: 0 auto 3rem;
   padding-top: 0.35rem;
@@ -633,6 +636,59 @@ a.lore-seq-card {
   }
 }
 
+// Minimalist chapbook skin for monastic koans and Wordless Word writings
+.lore-format-koan {
+  .lore-header {
+    text-align: center;
+    max-width: 44rem;
+    margin-inline: auto;
+
+    .lore-kicker-row,
+    .lore-byline,
+    .lore-tag-row {
+      justify-content: center;
+    }
+
+    .lore-title {
+      letter-spacing: 0.02em;
+      font-weight: 600;
+    }
+
+    .lore-subtitle {
+      font-style: italic;
+      opacity: 0.85;
+    }
+  }
+
+  .lore-prose-col {
+    max-width: 42rem;
+    margin-inline: auto;
+    line-height: 1.82;
+
+    p {
+      margin-bottom: 1.3rem;
+    }
+
+    // Quiet vermilion chop seal closing the post
+    &::after {
+      content: '无';
+      display: grid;
+      place-items: center;
+      width: 2.1rem;
+      height: 2.1rem;
+      margin: 2.25rem auto 0.25rem;
+      border: 1.5px solid var(--lore-seal);
+      border-radius: 0.18rem;
+      color: var(--lore-seal);
+      background: color-mix(in srgb, var(--lore-seal) 8%, transparent);
+      font-size: 1rem;
+      font-weight: 700;
+      line-height: 1;
+      opacity: 0.85;
+    }
+  }
+}
+
 // Regional Motifs restyle the line under the header. Arkhos uses the existing Greek meander rule SVG!
 .lore-motif-arkhos .lore-header {
   border-bottom: 0;
@@ -653,6 +709,30 @@ a.lore-seq-card {
     mask-repeat: repeat-x;
     -webkit-mask-size: auto 100%;
     mask-size: auto 100%;
+  }
+}
+
+.lore-motif-wordless .lore-header {
+  border-bottom: 0;
+  padding-bottom: 2.3rem;
+  position: relative;
+
+  &::after {
+    content: '';
+    position: absolute;
+    left: 10%;
+    right: 10%;
+    bottom: 0;
+    height: 22px;
+    background-color: color-mix(in srgb, var(--theme-text-color) 52%, var(--theme-primary));
+    -webkit-mask-image: url('../../../../styles/images/wordless/brush-rule.svg');
+    mask-image: url('../../../../styles/images/wordless/brush-rule.svg');
+    -webkit-mask-position: center;
+    mask-position: center;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-size: contain;
+    mask-size: contain;
   }
 }
 

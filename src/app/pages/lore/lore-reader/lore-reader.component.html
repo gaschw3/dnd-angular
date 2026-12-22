@@ -127,7 +127,7 @@
           [class.lore-layout-has-mobile-rail]="hasMobileBottomRail()"
         >
           <div class="lore-prose-col" #proseCol>
-            @if (art.summary) {
+            @if (art.summary && art.format !== 'koan') {
               <p class="lore-lead" [innerHtml]="art.summary | richText"></p>
             }
 

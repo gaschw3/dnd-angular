@@ -1,6 +1,6 @@
 export type LoreCategory = 'deity' | 'recap' | 'essay' | 'in-world';
-export type LoreFormat = 'article' | 'treatise' | 'broadsheet' | 'chronicle' | 'shrine';
-export type LoreMotif = 'arkhos' | 'royal' | 'pfennig' | 'astral';
+export type LoreFormat = 'article' | 'treatise' | 'broadsheet' | 'chronicle' | 'shrine' | 'koan';
+export type LoreMotif = 'arkhos' | 'royal' | 'pfennig' | 'astral' | 'wordless';
 
 export const LORE_CATEGORY_LABELS: Readonly<Record<LoreCategory, string>> = {
   deity: 'Deities',

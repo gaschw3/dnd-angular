@@ -7,6 +7,7 @@ import { LoreCensorComponent } from '../widgets/censor.component';
 import { LoreFigureComponent } from '../widgets/figure.component';
 import { LoreFlameTestComponent } from '../widgets/flame-test.component';
 import { LoreHeptagramComponent } from '../widgets/heptagram.component';
+import { LoreKoanComponent } from '../widgets/koan.component';
 import { LoreLetterComponent } from '../widgets/letter.component';
 import { LoreMapInsetComponent } from '../widgets/map-inset.component';
 import { LorePietyComponent } from '../widgets/piety.component';
@@ -28,6 +29,7 @@ import { LoreTabsComponent } from '../widgets/tabs.component';
     LoreFigureComponent,
     LoreFlameTestComponent,
     LoreHeptagramComponent,
+    LoreKoanComponent,
     LoreLetterComponent,
     LoreMapInsetComponent,
     LorePietyComponent,
