@@ -19,8 +19,8 @@ interface FlameEntry {
   trials: FlameTrial[];
 }
 
-// :::flame-test{title="…"}
-//   One "== Name | tone | Tagline" section per flame, with "- **Trial:** Outcome" list items inside.
+// :::flame-test{title=""}
+//   One "== Name | tone | Tagline" section per flame
 //   tones: mundane, holy, forge, ghost, fel, faerie, witch
 @Component({
   selector: 'app-lore-flame-test',

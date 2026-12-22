@@ -6,7 +6,7 @@ import { RichTextPipe } from 'src/app/pipes/rich-text.pipe';
 import { IconComponent } from 'src/app/shared/icon/icon.component';
 import { LoreBlocksComponent } from '../lore-blocks/lore-blocks.component';
 
-// :::censor{by="…" reason="…"}, blurred until unsealed
+// :::censor{by="" reason=""}
 @Component({
   selector: 'app-lore-censor',
   imports: [IconComponent, RichTextPipe, forwardRef(() => LoreBlocksComponent)],

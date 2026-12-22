@@ -12,9 +12,9 @@ interface KoanPart {
 
 const isCase = (s: LoreSection) => /^case$/i.test(s.titles[0]?.trim() ?? '');
 
-// :::koan{case="Case I" title="…" seal="默" prompt="…" open="true"}
-//   Body before any == (or a == Case section) is the koan itself.
-//   Other == sections (e.g. == Commentary, == Verse) sit veiled until clicked, unless open="true" or "== Title | open".
+// :::koan{case="Case I" title="" seal="默" prompt="" open="true"}
+//   Body is the koan itself.
+//   Other == sections (e.g. == Commentary, == Verse) are hidden until clicked.
 @Component({
   selector: 'app-lore-koan',
   imports: [NgTemplateOutlet, RichTextPipe, forwardRef(() => LoreBlocksComponent)],
@@ -45,7 +45,7 @@ const isCase = (s: LoreSection) => /^case$/i.test(s.titles[0]?.trim() ?? '');
         <details class="lore-koan-veil">
           <summary class="lore-koan-toggle">
             <span class="lore-koan-toggle-line" aria-hidden="true"></span>
-            <span class="lore-koan-toggle-closed">{{ attrs['prompt'] || 'Sit with this…' }}</span>
+            <span class="lore-koan-toggle-closed">{{ attrs['prompt'] || 'Further thoughts...' }}</span>
             <span class="lore-koan-toggle-open">Return to silence</span>
             <span class="lore-koan-toggle-line" aria-hidden="true"></span>
           </summary>

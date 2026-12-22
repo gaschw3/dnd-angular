@@ -49,7 +49,7 @@ Inside a table, write the `|` in a link as `\|`, same as in Obsidian.
 
 Notes can be written in place:::sidenote[Like this one, with a link to [[Mornrise]].]::: or as a footnote.[^1] Either way they appear in the side margin alongside the text, with click-to-jump links.
 
-[^1]: Written as `[^1]` in the text and `[^1]: …` anywhere else in the post.
+[^1]: Written as `[^1]` in the text and `[^1]: ...` anywhere else in the post.
 
 ```md
 Notes can be written in place:::sidenote[Like this one.]::: or as a footnote.[^1]

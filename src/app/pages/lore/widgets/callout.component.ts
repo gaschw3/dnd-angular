@@ -6,8 +6,8 @@ import { RichTextPipe } from 'src/app/pipes/rich-text.pipe';
 import { IconComponent } from 'src/app/shared/icon/icon.component';
 import { LoreBlocksComponent } from '../lore-blocks/lore-blocks.component';
 
-// :::callout{tone="warning" title="…"}, or > [!warning] Title
-//   tone: warning, secret, myth, and quote have their own look, anything else gets the default
+// :::callout{tone="warning" title="..."}, or > [!warning] Title
+//   tone: warning, secret, myth, and quote have their own look
 @Component({
   selector: 'app-lore-callout',
   imports: [IconComponent, RichTextPipe, forwardRef(() => LoreBlocksComponent)],

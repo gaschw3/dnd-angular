@@ -34,7 +34,7 @@ const RADIUS = 132;
 const LABEL_RADIUS = 166;
 let nextHaloId = 0;
 
-// :::heptagram{title="…" metaA="Metal" metaB="Gem"}
+// :::heptagram{title="" metaA="Metal" metaB="Gem"}
 //   7 "== Name | colorKey | MetaA | MetaB" sections placed around the cycle;
 //   an optional 8th section populates the central intersection node.
 @Component({

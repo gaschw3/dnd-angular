@@ -89,7 +89,7 @@
         @if (loading()) {
           <tr>
             <td [attr.colspan]="columns().length" class="text-center py-3 ref-empty">
-              Loading {{ itemLabel() }}…
+              Loading {{ itemLabel() }}...
             </td>
           </tr>
         } @else if (pagedRows().length === 0) {

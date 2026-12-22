@@ -5,7 +5,7 @@ import { mapEntryId } from './map-location';
 export interface GazetteerEntry {
   // one line for the place card (and hover previews); may hold {@tag} links
   summary?: string;
-  // a few at-a-glance details, eg. { "Ruler": "…", "Population": "…" }, in the order written
+  // a few at-a-glance details, eg. { "Ruler": "..", "Population": "..." }, in the order written
   facts?: Record<string, string>;
   // the full write-up, in the same format as spells and rules
   entries?: Entry[];
