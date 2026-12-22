@@ -1,6 +1,6 @@
 import { Component, computed, inject } from '@angular/core';
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { EMPTY, catchError } from 'rxjs';
 import {
   faBookOpen,
@@ -24,6 +24,7 @@ import {
   formatLoreDate
 } from 'src/app/models/lore';
 import { IconComponent } from 'src/app/shared/icon/icon.component';
+import { showServerError } from 'src/app/shared/helpers/navigation';
 import { loadStylesheet } from 'src/app/shared/helpers/stylesheet';
 import { choiceParam, createQueryFilters, textParam } from 'src/app/shared/list-page/query-filters';
 import { DndDataService } from 'src/app/shared/services/dnd-data.service';
@@ -51,8 +52,17 @@ export class LoreComponent {
   readonly categorySingular = LORE_CATEGORY_SINGULAR;
 
   private readonly data = inject(DndDataService);
+  private readonly router = inject(Router);
 
-  readonly allEntries = toSignal(this.data.getLoreIndex(), { initialValue: [] as LoreSummary[] });
+  readonly allEntries = toSignal(
+    this.data.getLoreIndex().pipe(
+      catchError(() => {
+        showServerError(this.router);
+        return EMPTY;
+      })
+    ),
+    { initialValue: [] as LoreSummary[] }
+  );
   readonly filters = createQueryFilters({
     category: choiceParam<LoreCategory | 'all'>(['all', ...CATEGORY_ORDER], 'all'),
     tag: textParam(),

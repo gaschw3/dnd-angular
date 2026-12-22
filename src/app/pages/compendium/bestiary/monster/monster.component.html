@@ -88,9 +88,7 @@
           @if (m.conditionImmuneText) {
             <div class="monster-prop-line"><strong>Condition Immunities: </strong><span [innerHtml]="m.conditionImmuneText | richText"></span></div>
           }
-          @if (m.senses?.length) {
-            <div class="monster-prop-line"><strong>Senses:</strong> {{ m.senses.join(', ') }}</div>
-          }
+          <div class="monster-prop-line"><strong>Senses:</strong> {{ m.sensesText }}</div>
           @if (m.languages?.length) {
             <div class="monster-prop-line"><strong>Languages: </strong><span [innerHtml]="m.languages.join(', ') | richText"></span></div>
           }

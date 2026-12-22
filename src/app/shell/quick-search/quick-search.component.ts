@@ -1,4 +1,4 @@
-import { Component, DestroyRef, ElementRef, afterRenderEffect, computed, effect, inject, signal, untracked, viewChild } from '@angular/core';
+import { Component, DestroyRef, ElementRef, afterRenderEffect, computed, effect, inject, signal, untracked, viewChild, viewChildren } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Router } from '@angular/router';
 import { Observable, catchError, map, merge, of } from 'rxjs';
@@ -36,6 +36,8 @@ export class QuickSearchComponent {
   readonly faThumbtack = faThumbtack;
   private readonly dialogEl = viewChild<ElementRef<HTMLDialogElement>>('dialogEl');
   private readonly searchInput = viewChild<ElementRef<HTMLInputElement>>('searchInput');
+  private readonly resultsEl = viewChild<ElementRef<HTMLElement>>('resultsEl');
+  private readonly resultRows = viewChildren<ElementRef<HTMLElement>>('resultRow');
 
   private readonly search = inject(QuickSearchService);
   readonly isOpen = this.search.isOpen;
@@ -108,11 +110,10 @@ export class QuickSearchComponent {
   onKeydown(event: KeyboardEvent): void {
     if (event.key === 'ArrowDown') {
       event.preventDefault();
-      const max = Math.max(0, this.results().length - 1);
-      this.activeIndex.set(Math.min(max, this.activeIndex() + 1));
+      this.moveActive(1);
     } else if (event.key === 'ArrowUp') {
       event.preventDefault();
-      this.activeIndex.set(Math.max(0, this.activeIndex() - 1));
+      this.moveActive(-1);
     } else if (event.key === 'Enter') {
       if (event.target instanceof HTMLButtonElement) {
         return;
@@ -142,12 +143,12 @@ export class QuickSearchComponent {
 
   onQueryChange(value: string): void {
     this.query.set(value);
-    this.activeIndex.set(0);
+    this.backToFirstResult();
   }
 
   setCategory(cat: BookmarkCategory | 'All'): void {
     this.activeCategory.set(cat);
-    this.activeIndex.set(0);
+    this.backToFirstResult();
   }
 
   select(entry: SearchEntry): void {
@@ -166,6 +167,21 @@ export class QuickSearchComponent {
       route: entry.route,
       subtitle: entry.subtitle
     });
+  }
+
+  private moveActive(step: number): void {
+    const last = Math.max(0, this.results().length - 1);
+    const index = Math.min(last, Math.max(0, this.activeIndex() + step));
+    this.activeIndex.set(index);
+    this.resultRows()[index]?.nativeElement.scrollIntoView?.({ block: 'nearest' });
+  }
+
+  private backToFirstResult(): void {
+    this.activeIndex.set(0);
+    const list = this.resultsEl()?.nativeElement;
+    if (list) {
+      list.scrollTop = 0;
+    }
   }
 
   private onOpened(): void {

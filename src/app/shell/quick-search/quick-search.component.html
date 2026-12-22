@@ -39,7 +39,7 @@
         }
       </div>
 
-      <div class="qs-results">
+      <div class="qs-results" #resultsEl>
         @if (failedSources().length) {
           <div class="qs-status">Couldn't load {{ failedSources().join(', ') }}. Close and reopen search to retry.</div>
         }
@@ -49,12 +49,14 @@
           <div class="qs-status">No results matching "{{ query() }}".</div>
         } @else {
           @for (item of results(); track item.id; let i = $index) {
+            <!-- mousemove, not mouseenter: rows scrolling under a still mouse shouldn't take the highlight -->
             <div
+              #resultRow
               class="qs-result-row"
               role="button"
               tabindex="0"
               [class.active]="i === activeIndex()"
-              (mouseenter)="activeIndex.set(i)"
+              (mousemove)="activeIndex.set(i)"
               (click)="select(item)"
               (keydown.enter)="$event.stopPropagation(); select(item)"
             >

@@ -1,5 +1,5 @@
 import { Injectable, inject } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { forkJoin, Observable, of, throwError } from 'rxjs';
 import { catchError, map, shareReplay, switchMap } from 'rxjs/operators';
 
@@ -87,7 +87,9 @@ export class DndDataService {
   private getClassBrew(): Observable<BrewSubclassesFile> {
     return this.cached('class-brew', () =>
       this.getJson<BrewSubclassesFile>('2026/classes/brew.json').pipe(
-        catchError(() => of<BrewSubclassesFile>({ subclass: [], subclassFeature: [] }))
+        catchError((err: HttpErrorResponse) =>
+          err.status === 404 ? of<BrewSubclassesFile>({ subclass: [], subclassFeature: [] }) : throwError(() => err)
+        )
       )
     );
   }
@@ -230,22 +232,16 @@ export class DndDataService {
 
   // generated regional/local map manifests; cached so returning to /map doesn't refetch them
   getMapRegions(): Observable<MapRegion[]> {
-    return this.cached('map-regions', () =>
-      this.http.get<MapRegion[]>(`${MAP_ROOT}/regions.json`).pipe(catchError(() => of<MapRegion[]>([])))
-    );
+    return this.cached('map-regions', () => this.http.get<MapRegion[]>(`${MAP_ROOT}/regions.json`));
   }
 
   getMapLocals(): Observable<MapLocal[]> {
-    return this.cached('map-locals', () =>
-      this.http.get<MapLocal[]>(`${MAP_ROOT}/locals.json`).pipe(catchError(() => of<MapLocal[]>([])))
-    );
+    return this.cached('map-locals', () => this.http.get<MapLocal[]>(`${MAP_ROOT}/locals.json`));
   }
 
   // catalog of compiled lore articles; bodies load on demand when an article opens
   getLoreIndex(): Observable<LoreSummary[]> {
-    return this.cached('lore-index', () =>
-      this.getJson<LoreSummary[]>('brew/lore/index.json').pipe(catchError(() => of<LoreSummary[]>([])))
-    );
+    return this.cached('lore-index', () => this.getJson<LoreSummary[]>('brew/lore/index.json'));
   }
 
   // undefined when the slug isn't in the lore index

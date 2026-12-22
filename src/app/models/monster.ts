@@ -32,6 +32,7 @@ export interface RawMonster {
   save?: Record<string, string>;
   skill?: Record<string, string>;
   senses?: string[];
+  passive: number | string; // some monsters (like companions/summons) have a string like '10 + (PB × 2)'
   languages?: string[];
   conditionImmune?: string[];
   immune?: DamageEntry[];
@@ -59,6 +60,7 @@ export interface Monster extends Omit<RawMonster, 'size'> {
   speedText: string;
   savesText: string;
   skillsText: string;
+  sensesText: string;
   resistText: string;
   immuneText: string;
   conditionImmuneText: string;
@@ -115,6 +117,7 @@ export function normalizeMonster(raw: RawMonster): Monster {
   const speedText = formatMonsterSpeed(raw.speed);
   const savesText = formatKeyValueMap(raw.save);
   const skillsText = formatKeyValueMap(raw.skill);
+  const sensesText = [...(raw.senses ?? []), `passive Perception ${raw.passive}`].join(', ');
   const resistText = formatMonsterDamageList(raw.resist);
   const immuneText = formatMonsterDamageList(raw.immune);
   const vulnerableText = formatMonsterDamageList(raw.vulnerable);
@@ -137,6 +140,7 @@ export function normalizeMonster(raw: RawMonster): Monster {
     speedText,
     savesText,
     skillsText,
+    sensesText,
     resistText,
     immuneText,
     conditionImmuneText,

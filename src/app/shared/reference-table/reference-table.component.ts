@@ -119,29 +119,39 @@ export class ReferenceTableComponent<T = any> implements OnInit {
     return keyed.map(entry => entry.row);
   });
 
-  // jump to the page containing selectedKey, or back to page 1 when the dataset or page size changes
+  // jump to the page containing selectedKey on first load or when the selection or page size changes
+  // any other data change is a filter, which goes back to page 1
   readonly currentPage = linkedSignal<
-    { data: T[] | null; size: number; selected: string | null; keyFn: ((row: T) => string) | undefined; paging: boolean },
+    {
+      data: T[] | null;
+      loading: boolean;
+      size: number;
+      selected: string | null;
+      keyFn: ((row: T) => string) | undefined;
+      paging: boolean;
+    },
     number
   >({
     source: () => ({
       data: this.data(),
+      loading: this.loading(),
       size: this.activePageSize(),
       selected: this.selectedKey(),
       keyFn: this.rowKey(),
       paging: this.paging()
     }),
     computation: (src, previous) => {
-      const dataOrSizeChanged =
-        !previous || previous.source.data !== src.data || previous.source.size !== src.size;
-      if (src.paging && src.size > 0 && src.selected && src.keyFn) {
+      const prev = previous?.source;
+      const sizeChanged = prev?.size !== src.size;
+      const showSelected = !prev || prev.loading || sizeChanged || prev.selected !== src.selected;
+      if (showSelected && src.paging && src.size > 0 && src.selected && src.keyFn) {
         const rows = untracked(() => this.sortedRows());
         const idx = rows.findIndex(row => src.keyFn!(row) === src.selected);
         if (idx !== -1) {
           return Math.floor(idx / src.size) + 1;
         }
       }
-      return dataOrSizeChanged ? 1 : previous.value;
+      return !previous || sizeChanged || prev?.data !== src.data ? 1 : previous.value;
     }
   });
 

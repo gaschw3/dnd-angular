@@ -12136,122 +12136,6 @@
 			"hasFluffImages": true
 		},
 		{
-			"name": "Apprentice Wizard",
-			"source": "VGM",
-			"page": 209,
-			"otherSources": [
-				{
-					"source": "WDH"
-				},
-				{
-					"source": "ToA"
-				},
-				{
-					"source": "DIP"
-				},
-				{
-					"source": "SLW"
-				},
-				{
-					"source": "ERLW"
-				}
-			],
-			"size": "M",
-			"type": {
-				"type": "humanoid",
-				"tags": [
-					"any race"
-				]
-			},
-			"alignment": [
-				"A"
-			],
-			"ac": [
-				10
-			],
-			"hp": {
-				"average": 9,
-				"formula": "2d8"
-			},
-			"speed": {
-				"walk": 30
-			},
-			"str": 10,
-			"dex": 10,
-			"con": 10,
-			"int": 14,
-			"wis": 10,
-			"cha": 11,
-			"skill": {
-				"arcana": "+4",
-				"history": "+4"
-			},
-			"passive": 10,
-			"languages": [
-				"any one language (usually Common)"
-			],
-			"cr": "1/4",
-			"spellcasting": [
-				{
-					"name": "Spellcasting",
-					"headerEntries": [
-						"The apprentice is a 1st-level spellcaster. Its spellcasting ability is Intelligence (spell save DC 12, +4 to hit with spell attacks). It has the following wizard spells prepared:"
-					],
-					"spells": {
-						"cantrip": {
-							"spells": [
-								"{@spell fire bolt}",
-								"{@spell mending}",
-								"{@spell prestidigitation}"
-							]
-						},
-						"first": {
-							"slots": 2,
-							"spells": [
-								"{@spell burning hands}",
-								"{@spell disguise self}",
-								"{@spell shield}"
-							]
-						}
-					},
-					"ability": "int"
-				}
-			],
-			"action": [
-				{
-					"name": "Dagger",
-					"entries": [
-						"Melee or Ranged Weapon Attack: +2 to hit, reach 5 ft. or range 20/60 ft., one target. 2 (1d4) piercing damage."
-					]
-				}
-			],
-			"environment": [
-				"urban"
-			],
-			"hasToken": true,
-			"soundClip": {
-				"type": "internal",
-				"path": "bestiary/apprentice-wizard.mp3"
-			},
-			"languageTags": [
-				"C",
-				"X"
-			],
-			"damageTags": [
-				"P"
-			],
-			"spellcastingTags": [
-				"CW"
-			],
-			"miscTags": [
-				"MW",
-				"RW",
-				"THW"
-			],
-			"hasFluff": true,
-			"hasFluffImages": true
-		},
-		{
 			"name": "Arasta",
 			"isNamedCreature": true,
 			"source": "MOT",
@@ -12394,12 +12278,13 @@
 					"entries": [
 						"Each creature restrained by Arasta's Web of Hair takes 18 (4d8) poison damage."
 					]
-				}
-			],
-			"mythicHeader": [
-				"If Arasta's mythic trait is active, she can use the options below as legendary actions, as long as she has temporary hit points from her Armor of Spiders."
-			],
-			"mythic": [
+				},
+				{
+					"name": "Mythic Actions",
+					"entries": [
+						"If Arasta's mythic trait is active, she can use the options below as legendary actions, as long as she has temporary hit points from her Armor of Spiders."
+					]
+				},
 				{
 					"name": "Swipe",
 					"entries": [
@@ -15041,7 +14926,7 @@
 						"The elf casts the following spell, using Wisdom as the spellcasting ability:"
 					],
 					"daily": {
-						"2": [
+						"twice": [
 							"{@spell teleport}"
 						]
 					},
@@ -25477,122 +25362,6 @@
 				"restrained"
 			],
 			"hasToken": true,
-			"hasFluff": true,
-			"hasFluffImages": true
-		},
-		{
-			"name": "Boggle",
-			"source": "VGM",
-			"page": 128,
-			"otherSources": [
-				{
-					"source": "IMR"
-				}
-			],
-			"size": "S",
-			"type": "fey",
-			"alignment": [
-				"C",
-				"N"
-			],
-			"ac": [
-				14
-			],
-			"hp": {
-				"average": 18,
-				"formula": "4d6 + 4"
-			},
-			"speed": {
-				"walk": 30,
-				"climb": 30
-			},
-			"str": 8,
-			"dex": 18,
-			"con": 13,
-			"int": 6,
-			"wis": 12,
-			"cha": 7,
-			"skill": {
-				"perception": "+3",
-				"sleight of hand": "+6",
-				"stealth": "+6"
-			},
-			"senses": [
-				"darkvision 60 ft."
-			],
-			"passive": 13,
-			"resist": [
-				"fire"
-			],
-			"languages": [
-				"Sylvan"
-			],
-			"cr": "1/8",
-			"trait": [
-				{
-					"name": "Boggle Oil",
-					"entries": [
-						"The boggle excretes nonflammable oil from its pores. The boggle chooses whether the oil is slippery or sticky and can change the oil on its skin from one consistency to another as a bonus action.",
-						"Slippery Oil: While coated in slippery oil, the boggle gains advantage on Dexterity (Acrobatics) checks made to escape bonds, squeeze through narrow spaces, and end grapples.",
-						"Sticky Oil: While coated in sticky oil, the boggle gains advantage on Strength (Athletics) checks made to grapple and any ability check made to maintain a hold on another creature, a surface, or an object. The boggle can also climb difficult surfaces, including upside down on ceilings, without needing to make an ability check."
-					]
-				},
-				{
-					"name": "Dimensional Rift",
-					"entries": [
-						"As a bonus action, the boggle can create an {@condition invisible} and immobile rift within an opening or frame it can see within 5 feet of it, provided that the space is no bigger than 10 feet on any side. The dimensional rift bridges the distance between that space and any point within 30 feet of it that the boggle can see or specify by distance and direction (such as \"30 feet straight up\"). While next to the rift, the boggle can see through it and is considered to be next to the destination as well, and anything the boggle puts through the rift (including a portion of its body) emerges at the destination. Only the boggle can use the rift, and it lasts until the end of the boggle's next turn."
-					]
-				},
-				{
-					"name": "Uncanny Smell",
-					"entries": [
-						"The boggle has advantage on Wisdom (Perception) checks that rely on smell."
-					]
-				}
-			],
-			"action": [
-				{
-					"name": "Pummel",
-					"entries": [
-						"Melee Weapon Attack: +1 to hit, reach 5 ft., one target. 2 (1d6 - 1) bludgeoning damage."
-					]
-				},
-				{
-					"name": "Oil Puddle",
-					"entries": [
-						"The boggle creates a puddle of oil that is either slippery or sticky (boggle's choice). The puddle is 1 inch deep and covers the ground in the boggle's space. The puddle is difficult terrain For all creatures except boggles and lasts for 1 hour.",
-						"If the oil is slippery, any creature that enters the puddle's area or starts its turn there must succeed on a DC 11 Dexterity saving throw or fall {@condition prone}.",
-						"If the oil is sticky, any creature that enters the puddle's area or starts its turn there must succeed on a DC 11 Strength saving throw or be {@condition restrained}. On its turn. a creature can use an action to try to extricate itself from the sticky puddle, ending the effect and moving into the nearest safe unoccupied space with a successful DC 11 Strength check."
-					]
-				}
-			],
-			"environment": [
-				"underdark",
-				"forest",
-				"hill",
-				"urban"
-			],
-			"hasToken": true,
-			"soundClip": {
-				"type": "internal",
-				"path": "bestiary/boggle.mp3"
-			},
-			"senseTags": [
-				"D"
-			],
-			"languageTags": [
-				"S"
-			],
-			"damageTags": [
-				"B"
-			],
-			"miscTags": [
-				"MW"
-			],
-			"conditionInflict": [
-				"prone",
-				"restrained"
-			],
 			"hasFluff": true,
 			"hasFluffImages": true
 		},
@@ -74705,7 +74474,7 @@
 						"{@spell druidcraft}"
 					],
 					"daily": {
-						"2": [
+						"twice": [
 							"{@spell plant growth}"
 						],
 						"thrice": [
@@ -81379,194 +81148,6 @@
 			"hasFluffImages": true
 		},
 		{
-			"name": "Hydroloth",
-			"source": "MTF",
-			"page": 249,
-			"size": "M",
-			"type": {
-				"type": "fiend",
-				"tags": [
-					"yugoloth"
-				]
-			},
-			"alignment": [
-				"N",
-				"E"
-			],
-			"ac": [
-				15
-			],
-			"hp": {
-				"average": 135,
-				"formula": "18d8 + 54"
-			},
-			"speed": {
-				"walk": 20,
-				"swim": 40
-			},
-			"str": 12,
-			"dex": 21,
-			"con": 16,
-			"int": 19,
-			"wis": 10,
-			"cha": 14,
-			"skill": {
-				"insight": "+4",
-				"perception": "+4"
-			},
-			"senses": [
-				"blindsight 60 ft.",
-				"darkvision 60 ft."
-			],
-			"passive": 14,
-			"resist": [
-				"cold",
-				"lightning",
-				"b/p/s from non-magical attacks"
-			],
-			"immune": [
-				"acid",
-				"poison"
-			],
-			"vulnerable": [
-				"fire"
-			],
-			"conditionImmune": [
-				"poisoned"
-			],
-			"languages": [
-				"Abyssal",
-				"Infernal",
-				"telepathy 60 ft."
-			],
-			"cr": "9",
-			"spellcasting": [
-				{
-					"name": "Innate Spellcasting",
-					"headerEntries": [
-						"The hydroloth's innate spellcasting ability is Intelligence (spell save DC 16). It can innately cast the following spells, requiring no material components:"
-					],
-					"will": [
-						"{@spell darkness}",
-						"{@spell detect magic}",
-						"{@spell dispel magic}",
-						"{@spell invisibility} (self only)",
-						"{@spell water walk}"
-					],
-					"daily": {
-						"thrice": [
-							"{@spell control water}",
-							"{@spell crown of madness}",
-							"{@spell fear}",
-							"{@spell phantasmal killer}",
-							"{@spell suggestion}"
-						]
-					},
-					"ability": "int"
-				}
-			],
-			"trait": [
-				{
-					"name": "Amphibious",
-					"entries": [
-						"The hydroloth can breathe air and water."
-					]
-				},
-				{
-					"name": "Magic Resistance",
-					"entries": [
-						"The hydroloth has advantage on saving throws against spells and other magical effects."
-					]
-				},
-				{
-					"name": "Magic Weapons",
-					"entries": [
-						"The hydroloth's weapon attacks are magical."
-					]
-				},
-				{
-					"name": "Secure Memory",
-					"entries": [
-						"The hydroloth is immune to the waters of the River Styx as well as any effect that would steal or modify its memories or detect or read its thoughts."
-					]
-				},
-				{
-					"name": "Watery Advantage",
-					"entries": [
-						"While submerged in liquid, the hydroloth has advantage on attack rolls."
-					]
-				}
-			],
-			"action": [
-				{
-					"name": "Multiattack",
-					"entries": [
-						"The hydroloth makes two melee attacks. In place of one of these attacks, it can cast one spell that takes 1 action to cast."
-					]
-				},
-				{
-					"name": "Claws",
-					"entries": [
-						"Melee Weapon Attack: +9 to hit, reach 5 ft., one target. 14 (2d8 + 5) slashing damage."
-					]
-				},
-				{
-					"name": "Bite",
-					"entries": [
-						"Melee Weapon Attack: +9 to hit, reach 5 ft., one target. 16 (2d10 + 5) piercing damage."
-					]
-				},
-				{
-					"name": "Steal Memory (1/Day)",
-					"entries": [
-						"The hydroloth targets one creature it can see within 60 feet of it. The target takes 4d6 psychic damage, and it must make a DC 16 Intelligence saving throw. On a successful save, the target becomes immune to this hydroloth's Steal Memory for 24 hours. On a failed save, the target loses all proficiencies, it can't cast spells, it can't understand language, and if its Intelligence and Charisma scores are higher than 5, they become 5. Each time the target finishes a long rest, it can repeat the saving throw, ending the effect on itself on a success. A {@spell greater restoration} or {@spell remove curse} spell cast on the target ends this effect early."
-					]
-				},
-				{
-					"name": "Teleport",
-					"entries": [
-						"The hydroloth magically teleports, along with any equipment it is wearing or carrying, up to 60 feet to an unoccupied space it can see."
-					]
-				}
-			],
-			"hasToken": true,
-			"soundClip": {
-				"type": "internal",
-				"path": "bestiary/hydroloth.mp3"
-			},
-			"traitTags": [
-				"Amphibious",
-				"Magic Resistance",
-				"Magic Weapons"
-			],
-			"senseTags": [
-				"B",
-				"D"
-			],
-			"actionTags": [
-				"Multiattack",
-				"Teleport"
-			],
-			"languageTags": [
-				"AB",
-				"I",
-				"TP"
-			],
-			"damageTags": [
-				"P",
-				"S",
-				"Y"
-			],
-			"spellcastingTags": [
-				"I"
-			],
-			"miscTags": [
-				"MW"
-			],
-			"hasFluff": true,
-			"hasFluffImages": true
-		},
-		{
 			"name": "Hyena",
 			"source": "MM",
 			"page": 331,
@@ -81871,12 +81452,13 @@
 					"entries": [
 						"Hythonia causes stone spikes to erupt from the ground in a 30-foot radius centered on her. The area becomes difficult terrain until the start of her next turn. Any creature, other than Hythonia, takes 9 (2d8) piercing damage for every 5 feet it moves on those spikes."
 					]
-				}
-			],
-			"mythicHeader": [
-				"If Hythonia's mythic trait is active, she can use the options below as legendary actions for 1 hour after using Shed Skin."
-			],
-			"mythic": [
+				},
+				{
+					"name": "Mythic Actions",
+					"entries": [
+						"If Hythonia's mythic trait is active, she can use the options below as legendary actions for 1 hour after using Shed Skin."
+					]
+				},
 				{
 					"name": "Numbing Claws",
 					"entries": [
@@ -112851,16 +112433,10 @@
 						"{@spell blight}",
 						"{@spell speak with dead}"
 					],
-					"charges": {
-						"once": [
-							"{@spell circle of death}",
-							"{@spell finger of death}"
-						],
-						"twice": [
-							"{@spell power word kill}"
-						]
-					},
-					"chargesItem": "wand of orcus",
+					"footerEntries": [
+						"{@b 1 charge each:} {@spell circle of death}, {@spell finger of death}",
+						"{@b 2 charges:} {@spell power word kill}"
+					],
 					"displayAs": "action"
 				}
 			],
@@ -117792,7 +117368,7 @@
 						"The psurlon casts one of the following spells, requiring no spell components and using Intelligence as the spellcasting ability (spell save DC 13):"
 					],
 					"daily": {
-						"2": [
+						"twice": [
 							"{@spell mage armor} (self only)"
 						],
 						"once": [
@@ -147472,12 +147048,13 @@
 					"entries": [
 						"Tromokratis makes one bite attack."
 					]
-				}
-			],
-			"mythicHeader": [
-				"If Tromokratis's mythic trait is active, it can use the options below as legendary actions for 1 hour after using Hearts of the Kraken."
-			],
-			"mythic": [
+				},
+				{
+					"name": "Mythic Actions",
+					"entries": [
+						"If Tromokratis's mythic trait is active, it can use the options below as legendary actions for 1 hour after using Hearts of the Kraken."
+					]
+				},
 				{
 					"name": "Rampage",
 					"entries": [

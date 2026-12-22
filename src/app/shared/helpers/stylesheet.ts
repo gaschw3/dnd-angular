@@ -10,17 +10,12 @@ export function loadStylesheet(href: string): Observable<void> {
       subscriber.complete();
       return;
     }
-    const link = existing ?? document.head.appendChild(Object.assign(document.createElement('link'), { rel: 'stylesheet', href }));
+    const link = existing ?? addLink(href);
     const onLoad = () => {
-      link.dataset['loaded'] = 'true';
       subscriber.next();
       subscriber.complete();
     };
-    const onError = () => {
-      // remove the failed tag so a retry actually requests the stylesheet again
-      link.remove();
-      subscriber.error(new Error(`Failed to load stylesheet: ${href}`));
-    };
+    const onError = () => subscriber.error(new Error(`Failed to load stylesheet: ${href}`));
     link.addEventListener('load', onLoad, { once: true });
     link.addEventListener('error', onError, { once: true });
     return () => {
@@ -28,4 +23,13 @@ export function loadStylesheet(href: string): Observable<void> {
       link.removeEventListener('error', onError);
     };
   });
+}
+
+// these listeners outlive a single caller: if it unsubscribes early, the next still needs to know how the load went
+function addLink(href: string): HTMLLinkElement {
+  const link = Object.assign(document.createElement('link'), { rel: 'stylesheet', href });
+  link.addEventListener('load', () => (link.dataset['loaded'] = 'true'), { once: true });
+  // remove the failed tag so a retry actually requests the stylesheet again
+  link.addEventListener('error', () => link.remove(), { once: true });
+  return document.head.appendChild(link);
 }

@@ -2,7 +2,7 @@ import { NgTemplateOutlet } from '@angular/common';
 import { Component, ElementRef, afterRenderEffect, computed, effect, inject, signal, viewChild } from '@angular/core';
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { Title } from '@angular/platform-browser';
-import { ActivatedRoute, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { EMPTY, catchError, map, of, switchMap } from 'rxjs';
 import {
   faArrowLeft,
@@ -31,6 +31,7 @@ import {
 } from 'src/app/models/lore';
 import { RichTextPipe } from 'src/app/pipes/rich-text.pipe';
 import { IconComponent } from 'src/app/shared/icon/icon.component';
+import { showServerError } from 'src/app/shared/helpers/navigation';
 import { loadStylesheet } from 'src/app/shared/helpers/stylesheet';
 import { BookmarksService } from 'src/app/shared/services/bookmarks.service';
 import { DndDataService } from 'src/app/shared/services/dnd-data.service';
@@ -65,6 +66,7 @@ export class LoreReaderComponent {
   readonly categorySingular = LORE_CATEGORY_SINGULAR;
 
   private readonly route = inject(ActivatedRoute);
+  private readonly router = inject(Router);
   private readonly data = inject(DndDataService);
   private readonly titleService = inject(Title);
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
@@ -85,10 +87,13 @@ export class LoreReaderComponent {
           return of<LoreArticle | undefined>(undefined);
         }
         return this.data.getLoreArticle(slug).pipe(
-          catchError(() => of(undefined)),
           map(art => {
             this.loading.set(false);
             return art;
+          }),
+          catchError(() => {
+            showServerError(this.router);
+            return EMPTY;
           })
         );
       })
