@@ -6,13 +6,12 @@ import { Game, View } from './engine/game';
 import { Line, Spellbook } from './engine/types';
 import { SiteLink } from './site-link';
 import { CAVE } from './world';
-import { CaveIds } from './world/ids';
+import { CaveIds, WayOutId } from './world/ids';
 
 const MAX_LINES = 400;
 const MAX_HISTORY = 50;
-// long enough to read the last lines before the page changes
+// long enough to read the last line before a spell changes the page
 const LEAVE_MS = 900;
-const ESCAPE_MS = 2400;
 // the side column in cave.component.scss opens at the same pace
 const GROWING: KeyframeAnimationOptions = { duration: 700, easing: 'cubic-bezier(0.4, 0, 0.2, 1)' };
 
@@ -29,7 +28,7 @@ interface LogLine extends Omit<Line, 'kind'> {
   styleUrls: ['./cave.component.scss'],
   providers: [SiteLink],
   // clicking anywhere in the box puts you at the prompt; the input itself is the keyboard route
-  host: { '(click)': 'focusPrompt()', '(focusin)': 'fetchSpells()' }
+  host: { '(click)': 'focusPrompt()', '(focusin)': 'fetchSpells()', '(document:selectionchange)': 'followCursor()' }
 })
 export class CaveComponent {
   private readonly site = inject(SiteLink);
@@ -45,17 +44,20 @@ export class CaveComponent {
   private gone = false;
 
   readonly lines = signal<LogLine[]>([]);
-  readonly typed = signal('');
-  readonly view = signal<View>({ lit: false, wasLit: false, room: '', carrying: [] });
+  readonly cursor = signal('0');
+  readonly view = signal<View>({ lit: false, wasLit: false, room: '', carrying: [], vitals: { text: '', full: true } });
   readonly path = computed(() => slugify(this.view().room) || 'unlighted-cave');
   // small until this delve's first light. coming back to one that's under way, it starts out big
   readonly grown = signal(false);
-  // each shows up beside the log once you've looked at it, and stays for the rest of the visit
+  // each shows up beside the log once you've looked at it, and stays from then on
   readonly mapOut = signal(false);
   readonly packOut = signal(false);
+  // set once a delve is over. the page waits here until you've read the end of it
+  readonly wayOut = signal<WayOutId | undefined>(undefined);
 
   private readonly log = viewChild<ElementRef<HTMLElement>>('log');
   private readonly field = viewChild<ElementRef<HTMLInputElement>>('field');
+  private readonly onward = viewChild<ElementRef<HTMLButtonElement>>('onward');
 
   private readonly history: string[] = [];
   private historyIndex = 0;
@@ -78,9 +80,8 @@ export class CaveComponent {
   async run(event: SubmitEvent, field: HTMLInputElement): Promise<void> {
     event.preventDefault();
     const command = field.value.trim();
-    field.value = '';
-    this.typed.set('');
-    if (!command || this.leaveTimer) {
+    this.fill(field, '');
+    if (!command || this.isLeaving()) {
       return;
     }
     this.remember(command);
@@ -97,7 +98,7 @@ export class CaveComponent {
       this.waiting++;
       await this.fetchSpells();
       this.waiting--;
-      if (this.gone || this.leaveTimer) {
+      if (this.gone || this.isLeaving()) {
         return;
       }
     }
@@ -115,15 +116,27 @@ export class CaveComponent {
     event.preventDefault();
     const step = event.key === 'ArrowUp' ? -1 : 1;
     this.historyIndex = Math.min(Math.max(this.historyIndex + step, 0), this.history.length);
-    field.value = this.history[this.historyIndex] ?? '';
-    this.typed.set(field.value);
+    this.fill(field, this.history[this.historyIndex] ?? '');
+  }
+
+  // keeps the underscore where the real cursor is. every letter is one ch wide
+  followCursor(): void {
+    const field = this.field()?.nativeElement;
+    if (field) {
+      const at = field.selectionDirection === 'backward' ? field.selectionStart : field.selectionEnd;
+      this.cursor.set(`calc(${at}ch - ${field.scrollLeft}px)`);
+    }
   }
 
   // unless the click was selecting text in the log
   focusPrompt(): void {
     if (!window.getSelection()?.toString()) {
-      this.field()?.nativeElement.focus({ preventScroll: true });
+      (this.onward() ?? this.field())?.nativeElement.focus({ preventScroll: true });
     }
+  }
+
+  moveOn(to: WayOutId): void {
+    this.site.open(to);
   }
 
   // most people who land on a 404 never play, so the spell list waits until someone reaches for the prompt
@@ -135,11 +148,17 @@ export class CaveComponent {
     return this.spells;
   }
 
+  private isLeaving(): boolean {
+    return !!this.leaveTimer || !!this.wayOut();
+  }
+
   private begin(): void {
-    const { state, note } = this.site.load();
+    const { state, note, panels } = this.site.load();
     this.game = new Game(CAVE, state, this.spellbook);
     this.view.set(this.game.view());
     this.grown.set(this.view().wasLit);
+    this.mapOut.set(panels.map);
+    this.packOut.set(panels.pack);
     if (note) {
       this.print([{ text: note, kind: 'system' }]);
     }
@@ -149,14 +168,11 @@ export class CaveComponent {
   private startOver(): void {
     this.site.forget();
     this.lines.set([]);
-    this.mapOut.set(false);
-    this.packOut.set(false);
     this.begin();
   }
 
   private play(command: string): void {
     const turn = this.game.play(command);
-    this.site.save(this.game.state);
     if (turn.clear) {
       this.lines.set([]);
     }
@@ -167,16 +183,19 @@ export class CaveComponent {
     if (turn.lines.some(line => line.kind === 'inventory')) {
       this.packOut.set(true);
     }
+    this.site.save(this.game.state, { map: this.mapOut(), pack: this.packOut() });
     if (turn.cast) {
       this.site.playEffect(turn.cast);
     }
     if (turn.leave) {
       const { to, done } = turn.leave;
-      this.leaveTimer = setTimeout(() => this.site.open(to), done ? ESCAPE_MS : LEAVE_MS);
       if (done) {
         // the next delve is ready to go, but keep showing this one until the page changes
+        this.wayOut.set(to);
+        afterNextRender(() => this.focusPrompt(), { injector: this.injector });
         return;
       }
+      this.leaveTimer = setTimeout(() => this.site.open(to), LEAVE_MS);
     }
     this.view.set(this.game.view());
     if (this.view().wasLit && !this.grown()) {
@@ -210,6 +229,14 @@ export class CaveComponent {
       },
       { injector: this.injector }
     );
+  }
+
+  // with the cursor at the end, and the end in view
+  private fill(field: HTMLInputElement, text: string): void {
+    field.value = text;
+    field.setSelectionRange(text.length, text.length);
+    field.scrollLeft = field.scrollWidth;
+    this.followCursor();
   }
 
   private remember(command: string): void {

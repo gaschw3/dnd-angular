@@ -11,13 +11,16 @@ interface TestIds extends Ids {
   tag: 'light' | 'fire';
   feat: 'vault';
   wayOut: 'outside';
-  facts: { guard: 'asleep' | 'awake'; struck: number };
+  facts: { guard: 'asleep' | 'awake'; struck: number; tally: Record<string, number>; vault: { dust: string; swept: number } };
+  past: { best: number };
 }
 
 const WORLD: World<TestIds> = {
   version: 1,
   start: 'hall',
-  facts: { guard: 'asleep', struck: 0 },
+  facts: { guard: 'asleep', struck: 0, tally: {}, vault: { dust: 'thick', swept: 0 } },
+  past: { best: 0 },
+  vitals: () => ({ text: 'Fine', full: true }),
   carried: ['lamp'],
   everywhere: [],
   rooms: {
@@ -76,8 +79,14 @@ const WORLD: World<TestIds> = {
   },
   dark: { look: 'Dark.', thing: 'Too dark.' },
   help: ['Good luck.'],
-  sayings: { hello: 'Hello.' },
-  quit: { to: 'outside', say: 'Bye.' },
+  sayings: {
+    hello: 'Hello.',
+    vanish: ctx => {
+      ctx.leave('outside', false);
+      return 'Poof.';
+    },
+    haggle: ctx => ctx.offer('Take the rope?', 'take rope')
+  },
   points: { vault: 10 },
   ranks: [
     [10, 'Winner'],
@@ -85,6 +94,7 @@ const WORLD: World<TestIds> = {
   ],
   spells: {
     tags: spell => (spell.damage.includes('fire') ? ['fire'] : spell.id === 'light' ? ['light'] : []),
+    likeCommands: ['speak to stone'],
     byId: {},
     byTag: { fire: 'Whoosh.' },
     otherwise: 'Nothing.'
@@ -137,7 +147,7 @@ describe('Game', () => {
 
     it('understands all, lists, it and again', () => {
       expect(play('take rope and pole')).toEqual(['Taken.', 'Taken.']);
-      expect(play('take all')).toEqual(['Taken.', 'Taken.']);
+      expect(play('take all')).toEqual(['Taken: an iron spike.', 'Taken: a wooden spike.']);
       expect(play('take all')).toEqual(["There's nothing here to take."]);
       play('x rope');
       expect(play('drop it')).toEqual(['Dropped.']);
@@ -153,11 +163,17 @@ describe('Game', () => {
     });
 
     it('runs several commands in one line', () => {
-      expect(play('take rope. e then west')).toEqual(['Taken.', 'Vault', 'A vault.', 'Hall', 'A hall.', 'There is a 10-foot pole here.', 'There is an iron spike here.', 'There is a wooden spike here.']);
+      play('e.w.e');
+      expect(game.state.room).toBe('vault');
+      play('w');
+      expect(play('take rope. e then west')).toEqual(['Taken.', 'Vault', 'A vault.', 'Hall', 'A hall.', 'You see a 10-foot pole, an iron spike, and a wooden spike here.']);
     });
 
     it('suggests a verb for a typo, and leaves nonsense alone', () => {
       expect(play('exmaine rope')).toEqual(['I don\'t know how to "exmaine rope". Did you mean "examine"?']);
+      for (const [typo, meant] of [['esat', 'east'], ['norht', 'north'], ['dwon', 'down']]) {
+        expect(play(typo)[0], typo).toContain(`Did you mean "${meant}"?`);
+      }
       expect(play('flibber')).toEqual(['I don\'t know how to "flibber".']);
       expect(play('constructor')).toEqual(['I don\'t know how to "constructor".']);
     });
@@ -170,8 +186,30 @@ describe('Game', () => {
       expect(play('prod chest')).toEqual(['It creaks.']);
       expect(play('prod chest with pole')).toEqual(['It creaks.']);
       expect(play('use the pole on the chest')).toEqual(['It creaks.']);
+      // the only thing here that minds being prodded
+      expect(play('use pole')).toEqual(['It creaks.']);
+      play('w');
       expect(play('use pole')).toEqual(['Use it on what?']);
-      expect(play('chest')).toEqual(['It creaks.']);
+      expect(play('on the iron spike')).toEqual(['You give it a good prod. Nothing happens.']);
+    });
+
+    it('wants a tool in your hand, not on the floor', () => {
+      const { turns } = game.state;
+      for (const command of ['use pole', 'use rope', 'tie rope to iron spike', 'use pole on iron spike', 'open iron spike with pole']) {
+        expect(play(command), command).toEqual(["You aren't carrying that."]);
+      }
+      expect(game.state.turns).toBe(turns);
+    });
+
+    it('looks around', () => {
+      const seen = play('look');
+      expect(play('look around')).toEqual(seen);
+      expect(play('look around the hall')).toEqual(seen);
+    });
+
+    it('knows what is only scenery, and what is not there at all', () => {
+      expect(play('x hall')).toEqual(["There's nothing special about the hall."]);
+      expect(play('x vault')).toEqual(['You see no vault here.']);
     });
 
     it('only counts commands that take time', () => {
@@ -197,8 +235,30 @@ describe('Game', () => {
       expect(play('cast fire bolt at the chest')).toEqual(['The chest smoulders.']);
       expect(play('fire bolt')).toEqual(['The vault warms up.']);
       expect(play('cast speak to stone')).toEqual(['Nothing.']);
+      expect(play('speak to stone')).toEqual(['Nothing.']);
       expect(play('cast fire bolt at unicorn')).toEqual(['You see no unicorn here.']);
       expect(play('cast fire blot')).toEqual(["You don't know fire blot. Did you mean Fire Bolt?"]);
+    });
+
+    it('takes money to be for paying', () => {
+      play('e');
+      for (const command of ['pay guard', 'pay the guard 5 gp', 'give 5 gold to the guard', 'put gold in the guard', 'throw some coins at the guard', 'donate to guard',
+        'pay guard 5', 'pay the guard to open up', 'pay the guard for the rope', 'leave 5 gp with the guard']) {
+        expect(play(command), command).toEqual(['It has no use for gold.']);
+      }
+      expect(play('drop gold')).toEqual(['You see no gold here.']);
+    });
+
+    it('finds a direction among other words, and asks when there is none', () => {
+      play('flee to the east');
+      expect(game.state.room).toBe('vault');
+      const { turns } = game.state;
+      expect(play('flee')[0]).toContain('Which way?');
+      expect(play('run away')[0]).toContain('Which way?');
+      expect(game.state.turns).toBe(turns);
+      play('crawl west');
+      expect(game.state.room).toBe('hall');
+      expect(game.play('go up the stairs').leave).toEqual({ to: 'outside', done: true });
     });
 
     it('asks which one you mean when a spell is aimed at several things', () => {
@@ -229,10 +289,53 @@ describe('Game', () => {
       expect(game.state).toMatchObject({ turns: 0, lit: false, places: {}, feats: [], seen: ['hall', 'vault'] });
     });
 
-    it('keeps your place when you only leave the page', () => {
+    it('keeps your place when something only takes you off the page', () => {
       play('e');
-      expect(game.play('quit').leave).toEqual({ to: 'outside', done: false });
+      expect(game.play('vanish').leave).toEqual({ to: 'outside', done: false });
       expect(game.state.room).toBe('vault');
+    });
+
+    it('takes "leave" to mean walking out, or putting something down', () => {
+      for (const command of ['leave', 'exit', 'leave the vault', 'exit west', 'leave by the west door']) {
+        play('e');
+        expect(game.play(command).leave, command).toBeUndefined();
+        expect(game.state.room, command).toBe('hall');
+      }
+      // there's more than one way out of here
+      for (const command of ['leave', 'exit the hall', 'leave the rope']) {
+        expect(play(command)[0], command).toContain('Which way?');
+      }
+      play('take rope. e');
+      for (const command of ['leave the rope here', 'leave it', 'leave everything']) {
+        play('take rope');
+        play(command);
+        expect(placeOf(WORLD, game.state, 'rope'), command).toBe('vault');
+      }
+      expect(game.state.room).toBe('vault');
+    });
+
+    it('takes yes or no for an answer', () => {
+      play('haggle');
+      play('no');
+      expect(play('yes')[0]).toContain("don't know how");
+      play('haggle');
+      play('yes');
+      expect(placeOf(WORLD, game.state, 'rope')).toBe('carried');
+      play('exmaine rope');
+      expect(play('yes')).toEqual(['Rope.']);
+      play('cast fire blot at the pole');
+      expect(play('ok')).toEqual(['Whoosh.']);
+      // only straight away
+      play('haggle. look');
+      expect(play('yes')[0]).toContain("don't know how");
+    });
+
+    it('works out what a leading "with" goes with', () => {
+      play('take pole and rope. e');
+      expect(play('prod with pole')).toEqual(['It creaks.']);
+      expect(play('talk with the guard')).toEqual(["It doesn't answer."]);
+      expect(play('prod with unicorn')).toEqual(['You see no unicorn here.']);
+      expect(play('attack with rope')[0]).toBe('The guard wakes.');
     });
 
     it('restarts only when asked twice in a row', () => {
@@ -277,11 +380,11 @@ describe('Game', () => {
     const saved = JSON.parse(JSON.stringify(game.state));
     saved.feats.push('gone');
     saved.places = { ...saved.places, sword: 'carried', pole: 'attic' };
-    saved.facts = { guard: 'awake', struck: 'often', gone: true };
+    saved.facts = { guard: 'awake', struck: 'often', gone: true, tally: { steps: 3 }, vault: { dust: 'gone', swept: 'often', gone: true } };
     const state = readState(WORLD, saved)!;
     expect(state.feats).toEqual(['vault']);
     expect(state.places).toEqual({ rope: 'carried' });
-    expect(state.facts).toEqual({ guard: 'awake', struck: 0 });
+    expect(state.facts).toEqual({ guard: 'awake', struck: 0, tally: { steps: 3 }, vault: { dust: 'gone', swept: 0 } });
     expect(new Game(WORLD, state).play('score').lines[0].text).toContain('10 of 10');
 
     // and if whole parts of it are missing
@@ -290,7 +393,7 @@ describe('Game', () => {
 
   it('knows when a command needs the spell list', () => {
     const wants = (command: string) => new Game(WORLD, newState(WORLD, 1)).wantsSpells(command);
-    expect(['cast', 'cast light', 'fire bolt', 'look. fire bolt'].map(wants)).toEqual([true, true, true, true]);
+    expect(['cast', 'cast light', 'fire bolt', 'look. fire bolt', 'speak to stone'].map(wants)).toEqual([true, true, true, true, true]);
     expect(['look', 'light lamp', 'hello', 'x fire bolt'].map(wants)).toEqual([false, false, false, false]);
     expect(game.wantsSpells('cast light')).toBe(false);
   });

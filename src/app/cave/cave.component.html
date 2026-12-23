@@ -1,5 +1,10 @@
 <div class="cave" [class.cave-lit]="view().lit" [class.cave-grown]="grown()" [class.cave-open]="mapOut() || packOut()">
-  <div class="cave-titlebar" aria-hidden="true">~/{{ path() }}</div>
+  <div class="cave-titlebar" aria-hidden="true">
+    <span class="cave-path">~/{{ path() }}</span>
+    @if (!view().vitals.full) {
+      <span class="cave-vitals">{{ view().vitals.text }}</span>
+    }
+  </div>
   <div class="cave-body">
     <div class="cave-main">
       @if (lines().length) {
@@ -15,28 +20,31 @@
           </div>
         </div>
       }
-      <form class="cave-form" (submit)="run($event, field)">
-        <span class="cave-caret" aria-hidden="true">&gt;</span>
-        <span class="cave-line-edit">
-          <!-- the real input is invisible on top of a mirror of its text, so the cursor can be a blinking underscore -->
-          <input
-            #field
-            id="cave-command"
-            name="command"
-            aria-label="Cave command"
-            class="cave-input-field"
-            autocomplete="off"
-            autocapitalize="off"
-            spellcheck="false"
-            (input)="typed.set(field.value)"
-            (keydown)="recall($event, field)"
-          />
-          <span class="cave-mirror" aria-hidden="true"
-            >{{ typed() }}<span class="cave-cursor">_</span
-            >@if (!typed() && !lines().length) {<span class="cave-hint"> try "help"</span>}</span
-          >
-        </span>
-      </form>
+      @if (wayOut(); as to) {
+        <button #onward type="button" class="cave-onward" (click)="moveOn(to)">Press Enter to continue<span class="cave-cursor" aria-hidden="true">_</span></button>
+      } @else {
+        <form class="cave-form" (submit)="run($event, field)">
+          <span class="cave-caret" aria-hidden="true">&gt;</span>
+          <span class="cave-line-edit">
+            <!-- its own cursor is hidden, for a blinking underscore -->
+            <input
+              #field
+              id="cave-command"
+              name="command"
+              aria-label="Cave command"
+              class="cave-input-field"
+              autocomplete="off"
+              autocapitalize="off"
+              spellcheck="false"
+              [placeholder]="lines().length ? '' : '  try &quot;help&quot;'"
+              (input)="followCursor()"
+              (scroll)="followCursor()"
+              (keydown)="recall($event, field)"
+            />
+            <span class="cave-cursor" aria-hidden="true" [style.translate]="cursor()">_</span>
+          </span>
+        </form>
+      }
     </div>
     @if (grown()) {
       <!-- the map and inventory commands say all of this out loud -->

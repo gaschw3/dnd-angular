@@ -1,4 +1,4 @@
-import { CaveThing } from './ids';
+import { CaveCtx, CaveThing } from './ids';
 import { lightUp, torchIsLit } from './light';
 
 // what you set out with
@@ -15,8 +15,8 @@ export const PACK = {
   },
   spellbook: {
     name: 'a well-thumbed spellbook',
-    words: ['spellbook', 'spell', 'book'],
-    look: 'Your spellbook. It has lots of pages. Try "cast <spell>".',
+    words: ['spellbook', 'spell', 'spells', 'book'],
+    look: readSpellbook,
     on: {
       use: 'Try "cast <spell>".',
       open: 'It falls open to \'Fireball\', which is dog-eared.',
@@ -24,3 +24,7 @@ export const PACK = {
     }
   }
 } satisfies Record<string, CaveThing>;
+
+export function readSpellbook({ state }: CaveCtx): string {
+  return `Your spellbook. It has every spell there is, like Light, Detect Magic and Speak with Dead. Each one costs its level in mana, and you have ${state.facts.mana}. Try "cast <spell>".`;
+}

@@ -1,3 +1,4 @@
+import { exitsOf } from './state';
 import { DIRECTIONS, Direction, Exit, Ids, State, World } from './types';
 
 const STEP_X = 6; // '[ ]' and then '---'
@@ -41,8 +42,9 @@ export function drawMap<I extends Ids>(world: World<I>, state: State<I>): CaveMa
   }
   for (const room of seen) {
     const [x, y] = corner(room);
+    const exits = exitsOf(world, state, room);
     for (const direction of DIRECTIONS) {
-      const exit = world.rooms[room].exits[direction];
+      const exit = exits[direction];
       if (!exit) {
         continue;
       }
@@ -92,8 +94,9 @@ export function drawMap<I extends Ids>(world: World<I>, state: State<I>): CaveMa
 
 function describeExits<I extends Ids>(world: World<I>, state: State<I>): string {
   const room = world.rooms[state.room];
-  const exits = DIRECTIONS.filter(direction => room.exits[direction]).map(direction => {
-    const target = exitRoom(room.exits[direction]!);
+  const ways = exitsOf(world, state, state.room);
+  const exits = DIRECTIONS.filter(direction => ways[direction]).map(direction => {
+    const target = exitRoom(ways[direction]!);
     return `${direction} ${target !== undefined && state.seen.includes(target) ? `to ${world.rooms[target].name}` : 'not tried yet'}`;
   });
   return `Map. You are in: ${room.name}. Ways on: ${exits.join(', ')}.`;

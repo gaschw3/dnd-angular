@@ -38,9 +38,24 @@
 }
 
 .cave-titlebar {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
   margin: 0 -0.85rem 0.6rem;
   padding: 0.25rem 0.85rem;
   border-bottom: 1px solid var(--cave-edge);
+}
+
+.cave-path {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+// health and mana, once you're short of either
+.cave-vitals {
+  flex: none;
+  white-space: pre;
 }
 
 .cave-main {
@@ -154,6 +169,19 @@
   gap: 0.5rem;
 }
 
+// takes the prompt's place once a delve is over
+.cave-onward {
+  align-self: flex-start;
+  margin-top: auto;
+  padding: 0;
+  border: none;
+  outline: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-shadow: inherit;
+}
+
 .cave-caret {
   margin: 0;
 }
@@ -162,38 +190,41 @@
   position: relative;
   flex: 1;
   min-width: 0;
+  overflow: hidden;
 }
 
-// the real input sits invisibly over the mirror, so typing, pasting and selecting still work
 .cave-input-field {
-  position: absolute;
-  inset: 0;
+  display: block;
   width: 100%;
-  padding: 0;
+  // room for the underscore after a command that fills the line
+  padding: 0 1ch 0 0;
   border: none;
   outline: none;
   background: transparent;
-  color: transparent;
+  color: inherit;
   font: inherit;
+  text-shadow: inherit;
   caret-color: transparent;
-}
 
-.cave-mirror {
-  display: block;
-  overflow: hidden;
-  white-space: pre;
-  pointer-events: none;
+  // a nudge for first-timers, gone after the first command
+  &::placeholder {
+    color: inherit;
+    opacity: 0.4;
+  }
 }
 
 .cave-cursor {
   opacity: 0.5;
+
+  .cave-line-edit & {
+    position: absolute;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+  }
 }
 
-// a nudge for first-timers, gone after the first command
-.cave-hint {
-  opacity: 0.4;
-}
-
+.cave-onward:focus .cave-cursor,
 .cave-line-edit:focus-within .cave-cursor {
   opacity: 1;
   animation: cave-blink 1s steps(1) infinite;
@@ -218,6 +249,7 @@
   }
 
   .cave-panel,
+  .cave-onward:focus .cave-cursor,
   .cave-line-edit:focus-within .cave-cursor {
     animation: none;
   }

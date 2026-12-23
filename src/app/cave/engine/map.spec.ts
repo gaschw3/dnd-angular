@@ -29,8 +29,8 @@ const WORLD = {
 } as unknown as World<MapIds>;
 
 function draw(here: MapIds['room'], seen: MapIds['room'][]) {
-  const world = { ...WORLD, start: here, facts: {}, version: 1 };
-  return drawMap(world, newState(world, 1, seen));
+  const world = { ...WORLD, start: here, facts: {}, past: {}, version: 1 };
+  return drawMap(world, newState(world, 1, { seen }));
 }
 
 describe('drawMap', () => {

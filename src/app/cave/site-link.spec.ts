@@ -57,15 +57,34 @@ describe('SiteLink', () => {
     expect(next.note).toBe('You pick up where you left off.');
   });
 
-  it('keeps the map when a save is too old to use', () => {
+  it('keeps the map, your body and your best haul when a save is too old to use', () => {
     const site = create();
     const game = new Game(CAVE, site.load().state);
     game.play('light. e');
-    site.save({ ...game.state, version: -1 });
+    const past = { best: 12, body: { room: 'stream' as const, gold: 7, things: ['rope' as const], stone: false } };
+    site.save({ ...game.state, past, version: -1 });
 
     const { state, note } = create().load();
-    expect(state).toMatchObject({ room: 'cave', turns: 0, seen: ['cave', 'stream'] });
+    expect(state).toMatchObject({ room: 'cave', turns: 0, seen: ['cave', 'stream'], past, places: { body: 'stream', rope: 'nowhere' } });
     expect(note).toContain('The cave has shifted');
+  });
+
+  it('remembers which panels are out', () => {
+    const site = create();
+    const { state, panels } = site.load();
+    expect(panels).toEqual({ map: false, pack: false });
+    site.save(state, { map: true, pack: false });
+    expect(create().load().panels).toEqual({ map: true, pack: false });
+    localStorage.setItem('eotcc_cave_panels', '"nonsense"');
+    expect(create().load().panels).toEqual({ map: false, pack: false });
+  });
+
+  it('forgets everything when asked', () => {
+    const site = create();
+    const { state } = site.load();
+    site.save({ ...state, seen: ['cave'], past: { best: 12, body: { room: 'stream', gold: 7, things: [], stone: false } } }, { map: true, pack: true });
+    site.forget();
+    expect(create().load()).toMatchObject({ state: { seen: [], past: { best: 0, body: null }, places: {} }, panels: { map: false, pack: false } });
   });
 
   describe('page effects', () => {

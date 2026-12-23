@@ -22,7 +22,9 @@ export const MAGIC = {
       }
       const id = slugify(spell);
       if (!ctx.spells.has(id)) {
-        return ctx.free(unknownSpell(spell, id, ctx.spells));
+        const near = nearest(id, ctx.spells);
+        const text = `You don't know ${spell}. ${near ? `Did you mean ${near}?` : "Perhaps if you'd paid attention in class."}`;
+        return ctx.free(near ? ctx.offer(text, `cast ${near.toLowerCase()}${aim && ` at ${aim}`}`) : text);
       }
       const target = aim ? ctx.find(aim, `cast ${spell} at`) : undefined;
       if (aim && !target) {
@@ -34,7 +36,7 @@ export const MAGIC = {
   }
 } satisfies Record<string, Verb>;
 
-function unknownSpell(typed: string, id: string, spells: Spellbook): string {
+function nearest(id: string, spells: Spellbook): string | undefined {
   const near = closest(id, spells.keys());
-  return near ? `You don't know ${typed}. Did you mean ${spells.get(near)?.name}?` : `You don't know ${typed}. Perhaps if you'd paid attention in class.`;
+  return near && spells.get(near)?.name;
 }

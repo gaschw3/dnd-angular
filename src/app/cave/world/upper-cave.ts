@@ -1,11 +1,11 @@
-import { Ctx } from '../engine/types';
-import { CaveIds, CaveRoom, CaveThing, UPPER_CAVE_ROOMS, UPPER_CAVE_THINGS } from './ids';
+import { attack, hurt, isBloodied, isFighting, monsterSpells, recover, spellStrikes, vitals } from './combat';
+import { CaveCtx, CaveRoom, CaveThing, UPPER_CAVE_ROOMS, UPPER_CAVE_THINGS, UpperCaveFacts } from './ids';
+import { monster } from './monsters';
+import { findHollowDoor } from './old-halls';
+import { escape } from './past';
+import { isLooted, treasure } from './treasure';
 
-const MIMIC_AC = 12;
-const ATTACK_ROLL = '1d20+5';
-const BITE = '1d8+4';
-
-type Cave = Ctx<CaveIds>;
+export const UPPER_CAVE_FACTS: UpperCaveFacts = { mimic: 'chest' };
 
 export const upperCaveRooms = {
   cave: {
@@ -18,10 +18,7 @@ export const upperCaveRooms = {
       east: 'stream',
       up: {
         out: 'home',
-        say: ctx => {
-          ctx.earn('escape');
-          return 'You climb toward the draft and haul yourself out into daylight.';
-        }
+        say: ctx => escape(ctx, 'You climb toward the draft and haul yourself out into daylight.')
       }
     },
     things: ['chimney', 'passages']
@@ -40,11 +37,16 @@ export const upperCaveRooms = {
     mark: '~',
     at: [1, 0, 0],
     look: ({ state }) =>
-      `An underground stream gurgles out of the rock${state.facts.coins === 'taken' ? '' : ', and something glints in the shallows'}. ` +
-      'It pours away down a narrow crack. The cave lies back to the west.',
+      `An underground stream gurgles out of the rock${isLooted(state, 'coins') ? '' : ', and something glints in the shallows'}. ` +
+      'It pours away down a narrow crack. The cave lies back to the west, and a ledge runs on to the east.',
     exits: {
       west: 'cave',
-      down: { to: 'hollow', blocked: 'The crack drops into darkness, too deep to jump. You\'d need to fall very, very gently.' }
+      east: 'camp',
+      down: {
+        to: 'hollow',
+        blocked: ({ state }) =>
+          state.facts.rope === 'tied' ? null : 'The crack drops into darkness, too deep to jump. You\'d need to fall very, very gently.'
+      }
     },
     things: ['water', 'coins', 'crack'],
     on: { jump: 'You eye the crack. Too far to jump. You would need to fall like a feather.' },
@@ -58,15 +60,36 @@ export const upperCaveRooms = {
     name: 'Low Hollow',
     mark: 'o',
     at: [1, 0, -1],
-    look: ctx => `A low hollow where the stream pools before vanishing. ${chestText(ctx)} A knotted root climbs back up.`,
-    exits: { up: 'stream' },
+    look: ctx => `A low hollow where the stream pools before vanishing. ${chestText(ctx)} A knotted root climbs back up.${ctx.state.facts.oldHalls.hollowDoor ? ' A stone door stands open to the east.' : ''}`,
+    exits: { up: 'stream', east: { to: 'landing', hidden: ({ facts }) => !facts.oldHalls.hollowDoor } },
     things: ['chest', 'root'],
     enter: ctx => {
       ctx.earn('hollow');
       return null;
-    }
+    },
+    on: { search: ctx => (ctx.direct ? null : findHollowDoor(ctx)) },
+    spells: { reveal: findHollowDoor, dig: findHollowDoor }
+  },
+  camp: {
+    name: 'Old Camp',
+    mark: 'C',
+    at: [2, 0, 0],
+    look: 'Somebody camped here, a while ago. There\'s a ring of cold ashes, a bedroll, and a note held in place by a stone. The stream is west, a side cave opens to the north, and worn steps lead down.',
+    exits: { west: 'stream', north: 'nook', down: 'landing' },
+    things: ['ashes', 'bedroll', 'note', 'sword'],
+    on: { rest: sleep }
+  },
+  nook: {
+    name: 'Side Cave',
+    mark: 'p',
+    at: [2, 1, 0],
+    look: 'A dry side cave with a dead end. Somebody left a big pack here. The camp is south.',
+    exits: { south: 'camp' },
+    things: ['pack', 'pole', 'rope', 'chalk', 'oil', 'spikes', 'mirror', 'rations', 'crowbar']
   }
 } satisfies Record<(typeof UPPER_CAVE_ROOMS)[number], CaveRoom>;
+
+const PACK_LOOK = 'The straps have rotted through. You could carry three things in your arms.';
 
 export const upperCaveThings = {
   chimney: {
@@ -94,61 +117,73 @@ export const upperCaveThings = {
     name: 'the stream',
     words: ['stream', 'water', 'shallows', 'underground', 'cold', 'clear'],
     look: waterText,
+    sound: 'running water',
     fixed: true
   },
-  coins: {
-    name: 'some coins',
-    words: ['glint', 'coin', 'coins', 'gold', 'gp'],
-    look: waterText,
-    fixed: true,
-    loot: state => state.facts.coins === 'there',
-    on: {
-      take: ctx => {
-        if (ctx.state.facts.coins === 'taken') {
-          return ctx.free('You already pocketed it.');
-        }
-        ctx.state.facts.coins = 'taken';
-        ctx.state.gold += 3;
-        ctx.earn('gold');
-        return 'You fish 3 gp out of the cold water.';
-      }
+  coins: treasure(
+    'coins',
+    {
+      gold: 3,
+      found: gold => `You fish ${gold} gp out of the cold water.`,
+      gone: 'You already pocketed it.',
+      isGold: () => true,
+      then: ({ earn }) => earn('gold')
+    },
+    {
+      name: 'some coins',
+      words: ['glint'],
+      look: waterText
     }
-  },
+  ),
   crack: {
     name: 'a narrow crack',
-    words: ['crack', 'hole', 'down'],
+    words: ['crack', 'hole', 'down', 'rock'],
     look: 'The stream falls a long way down the crack. Too far to climb.',
     fixed: true
   },
   chest: {
-    name: ({ state }) => (state.facts.mimic === 'chest' ? 'an iron-banded chest' : 'a mimic'),
-    words: ['chest', 'mimic', 'lid', 'iron-banded', 'sturdy', 'sticky', 'dead', 'remains'],
+    name: ({ state }) => (state.facts.upperCave.mimic === 'chest' ? 'an iron-banded chest' : 'a mimic'),
+    words: ['chest', 'mimic', 'lid', 'iron-banded', 'sturdy', 'sticky', 'dead', 'remains', 'tongue', 'teeth'],
     look: ctx =>
-      ctx.state.facts.mimic === 'chest' ? 'A sturdy iron-banded chest. It looks like a chest. Maybe too much.' : chestText(ctx),
+      ctx.state.facts.upperCave.mimic === 'chest' ? 'A sturdy iron-banded chest. It looks like a chest. Maybe too much.' : `${chestText(ctx)}${isBloodied(ctx.state, 'chest') ? " It's bloodied." : ''}`,
     fixed: true,
+    threat: state => isFighting(state, 'chest'),
     before: ({ state, verb }) => {
-      if (state.facts.mimic !== 'awake') {
+      if (state.facts.upperCave.mimic !== 'awake' || state.facts.calm.includes('chest')) {
         return null;
       }
       if (verb === 'go') {
         return 'You strain against the mimic. It is very sticky.';
       }
-      return verb === 'wait' ? "You can't rest now. The mimic is licking you!" : null;
+      return verb === 'wait' || verb === 'rest' ? "You can't rest now. The mimic is licking you!" : null;
     },
-    on: { open: openChest, take: openChest, attack: attackChest },
+    on: {
+      open: openChest,
+      take: openChest,
+      attack: attackChest,
+      prod: ctx => (ctx.state.facts.upperCave.mimic === 'chest' ? wakeMimic(ctx, "The chest bites the pole. It's a mimic!", false) : null)
+    },
     spells: {
+      ...monsterSpells('chest'),
       harm: ctx => {
-        if (ctx.state.facts.mimic === 'awake') {
-          return slayMimic(ctx, ctx.spell?.id === 'fireball' ? 'The mimic also takes damage.' : 'The spell strikes true.');
+        if (ctx.state.facts.upperCave.mimic === 'awake') {
+          return spellStrikes(ctx, 'chest');
         }
         // it keeps up the act unless it's the one being aimed at
-        return ctx.direct === 'chest' && ctx.state.facts.mimic === 'chest'
+        return ctx.direct === 'chest' && ctx.state.facts.upperCave.mimic === 'chest'
           ? wakeMimic(ctx, "The spell hits the chest. It flinches. It's a mimic!")
           : null;
       },
-      unlock: ctx => (ctx.state.facts.mimic === 'chest' ? wakeMimic(ctx, "The lid springs open. It has teeth. It's a mimic!") : null),
+      unlock: ctx => (ctx.state.facts.upperCave.mimic === 'chest' ? wakeMimic(ctx, "The lid springs open. It has teeth. It's a mimic!") : null),
       detect: suspectChest,
-      reveal: suspectChest,
+      // and still leave the room a chance to show its secret door
+      reveal: ctx => {
+        const suspicion = suspectChest(ctx);
+        if (suspicion) {
+          ctx.say(suspicion);
+        }
+        return null;
+      },
       flee: stuckToMimic,
       teleport: stuckToMimic
     }
@@ -159,10 +194,51 @@ export const upperCaveThings = {
     look: 'A thick root, knotted like a ladder, climbs back up toward the stream.',
     fixed: true,
     on: { take: 'It is firmly attached to the wall.' }
+  },
+  ashes: {
+    name: 'some cold ashes',
+    words: ['ash', 'ashes', 'white', 'cold', 'ring', 'fire', 'campfire'],
+    look: 'White ashes from a long dead fire.',
+    fixed: true
+  },
+  bedroll: {
+    name: 'a bedroll',
+    words: ['bedroll', 'bed', 'blanket'],
+    look: 'Damp, but it beats the floor. You could rest here and nothing would bother you.',
+    fixed: true,
+    use: 'rest'
+  },
+  note: {
+    name: 'a note',
+    words: ['note', 'letter', 'stone', 'paper'],
+    look: '"Watch out for the chest. It bites. ~Caius"',
+    fixed: true
+  },
+  sword: {
+    name: 'a notched sword',
+    words: ['sword', 'notched', 'blade'],
+    look: 'It\'s seen better days, but it\'s better than kicking.',
+    use: 'attack'
+  },
+  pack: {
+    name: 'an abandoned pack',
+    words: ['pack', 'abandoned', 'big', 'backpack', 'straps'],
+    look: PACK_LOOK,
+    fixed: true,
+    on: { take: 'The straps come off in your hands.', open: PACK_LOOK }
   }
 } satisfies Record<(typeof UPPER_CAVE_THINGS)[number], CaveThing>;
 
-function downTheCrack({ state }: Cave, how: string): string | null {
+// it's a walk back up here, so once is enough
+function sleep(ctx: CaveCtx): string | null {
+  if (vitals(ctx.state).full) {
+    return null;
+  }
+  recover(ctx);
+  return `You sleep until you feel better. ${vitals(ctx.state).text}`;
+}
+
+function downTheCrack({ state }: CaveCtx, how: string): string | null {
   if (!state.lit) {
     return null;
   }
@@ -170,61 +246,62 @@ function downTheCrack({ state }: Cave, how: string): string | null {
   return how;
 }
 
-function waterText({ state }: Cave): string {
-  return `Cold, clear water. ${state.facts.coins === 'taken' ? 'Nothing glints any more.' : 'Coins glint in the shallows.'}`;
+function waterText({ state }: CaveCtx): string {
+  return `Cold, clear water. ${isLooted(state, 'coins') ? 'Nothing glints any more.' : 'Coins glint in the shallows.'}`;
 }
 
-function chestText({ state }: Cave): string {
-  switch (state.facts.mimic) {
+function chestText({ state }: CaveCtx): string {
+  switch (state.facts.upperCave.mimic) {
     case 'chest':
       return 'An iron-banded chest sits invitingly in the corner.';
     case 'awake':
-      return 'A mimic grins at you with too many teeth, its sticky tongue holds you fast.';
+      return isFighting(state, 'chest')
+        ? 'A mimic grins at you with too many teeth, its sticky tongue holds you fast.'
+        : "A mimic sits in the corner. It's let go of you.";
     case 'dead':
       return 'The remains of a mimic sag in the corner.';
   }
 }
 
-function openChest(ctx: Cave): string {
-  switch (ctx.state.facts.mimic) {
+function openChest(ctx: CaveCtx): string {
+  switch (ctx.state.facts.upperCave.mimic) {
     case 'chest':
       return wakeMimic(ctx, "The lid splits into a grin full of teeth. It's a mimic!");
     case 'awake':
-      return "It's already open, and it's trying to eat you.";
+      return isFighting(ctx.state, 'chest') ? "It's already open, and it's trying to eat you." : "It's already open. Best keep your hands to yourself.";
     case 'dead':
       return 'Its mouth hangs open. You already emptied it.';
   }
 }
 
-function attackChest(ctx: Cave): string {
-  switch (ctx.state.facts.mimic) {
+function attackChest(ctx: CaveCtx): string {
+  switch (ctx.state.facts.upperCave.mimic) {
     case 'chest':
       return wakeMimic(ctx, "You whack the chest. It flinches. It's a mimic!");
     case 'dead':
       return 'You beat the dead horse.';
   }
-  const roll = ctx.roll(ATTACK_ROLL);
-  return roll >= MIMIC_AC
-    ? slayMimic(ctx, `You roll ${roll} and your blow lands.`)
-    : `You roll ${roll}. Your swing glances off. The mimic bites you for ${ctx.roll(BITE)} damage.`;
+  return attack(ctx, 'chest');
 }
 
-function wakeMimic(ctx: Cave, how: string): string {
-  ctx.state.facts.mimic = 'awake';
-  return `${how} It bites you for ${ctx.roll(BITE)} damage, and its sticky tongue holds you fast.`;
+// prodded from ten feet away, it doesn't get a bite in
+function wakeMimic(ctx: CaveCtx, how: string, bites = true): string {
+  const { state } = ctx;
+  state.facts.upperCave.mimic = 'awake';
+  state.facts.struck = state.turns;
+  ctx.interrupt();
+  if (!bites) {
+    return `${how} Its sticky tongue grabs you and holds you fast.`;
+  }
+  const damage = ctx.roll(monster('chest').damage);
+  hurt(ctx, damage, `${how} It bites you for ${damage} damage, and its sticky tongue holds you fast.`);
+  return '';
 }
 
-function slayMimic(ctx: Cave, how: string): string {
-  ctx.state.facts.mimic = 'dead';
-  ctx.state.gold += 25;
-  ctx.earn('mimic');
-  return `${how} The mimic shudders, sags, and lets you go. In its gullet: 25 gp!`;
+function suspectChest({ state }: CaveCtx): string | null {
+  return state.facts.upperCave.mimic === 'chest' ? "Rock, water, and a chest. Chests don't usually glow magically." : null;
 }
 
-function suspectChest({ state }: Cave): string | null {
-  return state.facts.mimic === 'chest' ? "Rock, water, and a chest. Chests don't usually glow magically." : null;
-}
-
-function stuckToMimic({ state }: Cave): string | null {
-  return state.facts.mimic === 'awake' ? 'You try to flee, but the mimic is still stuck to you. It comes too.' : null;
+function stuckToMimic({ state }: CaveCtx): string | null {
+  return isFighting(state, 'chest') ? 'You try to flee, but the mimic is still stuck to you. It comes too.' : null;
 }

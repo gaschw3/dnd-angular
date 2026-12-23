@@ -3,11 +3,12 @@ import { Verb } from './verb';
 
 export const MOVEMENT = {
   go: {
-    words: ['go', 'move', 'walk', 'run', 'head'],
+    words: ['go', 'move', 'walk', 'run', 'head', 'flee'],
     takes: 'direction',
     run: ctx => {
-      const { state, world, direction } = ctx;
-      const exit = direction && world.rooms[state.room].exits[direction];
+      const { state, direction } = ctx;
+      const from = state.room;
+      const exit = direction && ctx.exits()[direction];
       if (!exit) {
         return direction === 'up' || direction === 'down' ? "There's no way to go that way." : 'Solid rock. You bump your nose.';
       }
@@ -20,23 +21,19 @@ export const MOVEMENT = {
         ctx.leave(exit.out, true);
         return tally(ctx);
       }
-      const blocked = asText(ctx, exit.blocked);
-      if (blocked) {
-        return blocked;
+      const blocked = exit.blocked && asText(ctx, exit.blocked);
+      // whatever stops you can also land you somewhere else, like a pit
+      if (blocked || state.room !== from) {
+        return blocked || '';
       }
       state.room = exit.to;
       return '';
     }
   },
   jump: { words: ['jump', 'leap'], takes: 'nothing', run: () => 'Wheeeeeee!' },
-  wait: { words: ['wait', 'z', 'rest', 'sleep'], takes: 'nothing', run: () => 'Time passes.' },
-  leave: {
-    words: ['leave', 'exit', 'quit', 'home'],
-    takes: 'nothing',
-    free: true,
-    run: ctx => {
-      ctx.leave(ctx.world.quit.to, false);
-      return ctx.world.quit.say;
-    }
-  }
+  enter: { words: ['enter', 'crawl', 'climb'], takes: 'thing', ask: 'Enter what?', run: () => "You can't get into that." },
+  wait: { words: ['wait', 'z'], takes: 'nothing', run: () => 'Time passes.' },
+  rest: { words: ['rest', 'sleep', 'camp'], takes: 'nothing', run: () => 'Time passes.' },
+  // the game turns this into "go" or "drop" first. it never leaves the page: that's what the site menu is for
+  leave: { words: ['leave', 'exit'], takes: 'words', run: () => null }
 } satisfies Record<string, Verb>;

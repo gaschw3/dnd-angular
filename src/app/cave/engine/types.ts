@@ -9,6 +9,7 @@ export interface Ids {
   feat: string; // something worth points
   wayOut: string; // a page of the site an exit leads to
   facts: object; // whatever else the world keeps track of; plain JSON values only, since it's saved
+  past: object; // what's kept from one delve to the next, also plain JSON
 }
 
 export const DIRECTIONS = ['north', 'south', 'east', 'west', 'up', 'down'] as const;
@@ -16,26 +17,40 @@ export type Direction = (typeof DIRECTIONS)[number];
 
 // the verbs things and rooms can react to; engine/verbs says how each is typed and what it does by default
 export type VerbName =
+  | 'apply'
   | 'attack'
   | 'cast'
   | 'clear'
+  | 'drink'
   | 'drop'
+  | 'eat'
+  | 'enter'
   | 'examine'
+  | 'give'
   | 'go'
+  | 'health'
   | 'help'
   | 'inventory'
   | 'jump'
   | 'leave'
   | 'light'
+  | 'listen'
   | 'look'
   | 'map'
   | 'open'
+  | 'pay'
+  | 'play'
+  | 'pray'
   | 'prod'
+  | 'rest'
   | 'restart'
   | 'roll'
   | 'save'
   | 'score'
+  | 'search'
   | 'take'
+  | 'talk'
+  | 'throw'
   | 'use'
   | 'wait';
 
@@ -70,7 +85,8 @@ export interface State<I extends Ids> {
   places: Partial<Record<I['thing'], Place<I>>>; // only things that have moved
   facts: I['facts'];
   feats: I['feat'][];
-  seen: I['room'][]; // kept from one delve to the next
+  seen: I['room'][]; // this and past are kept from one delve to the next
+  past: I['past'];
 }
 
 // what a command came to
@@ -78,6 +94,7 @@ export interface Turn<I extends Ids> {
   lines: Line[];
   cast?: string; // a spell whose effect should play on the page
   leave?: { to: I['wayOut']; done: boolean }; // done: the delve is over, rather than put down for later
+  over?: boolean; // you died, and the next delve has already begun
   clear?: boolean;
 }
 
@@ -96,11 +113,14 @@ export interface Ctx<I extends Ids> {
 
   say(text: string, kind?: LineKind, alt?: string): void;
   free(text: string): string; // hands the text back, and the turn costs no time
+  ask(text: string, asking: string): string; // the same for a question. a bare answer is added to 'asking': "throw oil at"
+  offer(text: string, command: string): string; // hands the text back too, and saying yes to it does the command
   roll(formula: string): number;
   pick<T>(options: readonly T[]): T;
   earn(feat: I['feat']): void;
   put(thing: I['thing'], place: Place<I>): void;
   placeOf(thing: I['thing']): Place<I>;
+  exits(): Room<I>['exits']; // from this room, without the ones you haven't found
   present(): I['thing'][]; // here or carried, seen or not
   inReach(): I['thing'][]; // the same, but in the dark only what's carried
   // the thing in reach that the text means. when there isn't exactly one it says so, and a bare answer is added to 'asking'
@@ -108,6 +128,8 @@ export interface Ctx<I extends Ids> {
   describe(): void; // what "look" says
   cast(spellId: string, target?: I['thing']): void;
   leave(to: I['wayOut'], done: boolean): void;
+  interrupt(): void; // drops whatever else was typed on the same line, when something happens you'd want to react to
+  end(): void; // the delve is over, and the next one begins
   clear(): void;
   restart(): void;
 }
@@ -126,9 +148,14 @@ export type Quality = 'long';
 export interface Thing<I extends Ids> extends Hooks<I> {
   name: Reply<I>; // with its article: 'a well-thumbed spellbook'
   words: readonly string[]; // every word that can mean it
+  called?: (state: State<I>) => readonly string[]; // more words, that only fit at times
   look: Reply<I>;
   fixed?: boolean; // part of the room: can't be taken, and the room's own description mentions it
-  loot?: (state: State<I>) => boolean; // a fixed thing that "take all" should still go for
+  here?: Reply<I>; // said after the room's description, instead of "There is a rope here." null for the usual line
+  sound?: Reply<I>; // what "listen" hears, in here or from the next room: 'arguing'
+  follows?: (state: State<I>) => boolean; // comes along when you leave the room
+  threat?: (state: State<I>) => boolean; // the first one to go for, when a command could mean several things
+  loot?: (state: State<I>) => boolean; // whether "take all" goes for it. without this, it takes whatever isn't fixed
   use?: VerbName; // what "use" does with it
   qualities?: readonly Quality[];
   on?: Partial<Record<VerbName, Reply<I>>>;
@@ -137,7 +164,8 @@ export interface Thing<I extends Ids> extends Hooks<I> {
 
 export interface Passage<I extends Ids> {
   to: I['room'];
-  blocked: Reply<I>; // null lets you through
+  blocked?: Reply<I>; // null lets you through, unless it has moved you itself
+  hidden?: (state: State<I>) => boolean; // as good as not there, until it's found
 }
 export interface WayOut<I extends Ids> {
   out: I['wayOut'];
@@ -161,18 +189,24 @@ export interface World<I extends Ids> extends Hooks<I> {
   version: number; // raise it when old saves would no longer make sense
   start: I['room'];
   facts: I['facts'];
+  past: I['past'];
+  begin?: (state: State<I>, world: World<I>) => void; // sets up a new delve, from what the last one left behind
+  mendPast?: (past: I['past'], world: World<I>) => I['past']; // drops what a saved one has that the world no longer does
+  vitals: (state: State<I>) => { text: string; full: boolean }; // how you're doing, and whether that's as well as can be
   carried: readonly I['thing'][]; // what you set out with
   everywhere: readonly I['thing'][];
   rooms: Record<I['room'], Room<I>>;
   things: Record<I['thing'], Thing<I>>;
   dark: { look: string; thing: string };
   help: readonly string[];
+  on?: Partial<Record<VerbName, Reply<I>>>; // asked after the room, before the verb's own default
   sayings: Readonly<Record<string, Reply<I>>>; // whole commands with an answer of their own
-  quit: { to: I['wayOut']; say: string };
   points: Record<I['feat'], number>;
   ranks: readonly (readonly [atLeast: number, rank: string])[]; // highest first
   spells: {
     tags(spell: SpellInfo): I['tag'][]; // most telling first
+    likeCommands: readonly string[]; // names that would otherwise read as something else: 'speak with dead'
+    before?: Reply<I>; // a reply here stops the spell
     byId: Readonly<Record<string, Reply<I>>>; // asked before anything in the room
     byTag: Partial<Record<I['tag'], Reply<I>>>; // when nothing in the room reacts
     otherwise: Reply<I>;

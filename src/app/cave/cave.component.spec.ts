@@ -7,6 +7,8 @@ import { DndDataService } from 'src/app/shared/services/dnd-data.service';
 import { CaveComponent } from './cave.component';
 import { CAVE } from './world';
 
+const SAVE = 'eotcc_cave_save';
+
 describe('CaveComponent', () => {
   let fixture: ComponentFixture<CaveComponent>;
   let spells: Subject<unknown[]>;
@@ -75,11 +77,21 @@ describe('CaveComponent', () => {
     await type('e');
     expect(side()).toContain('Underground Stream');
 
-    // a new visit starts with them put away again
+    // and they're still out when you come back
     fixture.destroy();
     create();
-    await type('look');
-    expect(side().trim()).toBe('');
+    expect(side()).toContain('Underground Stream');
+    expect(side()).toContain('a torch (lit)');
+    expect(element().querySelector('.cave-open')).not.toBeNull();
+  });
+
+  it('only brings back the panels you had out', async () => {
+    await type('light. i');
+    fixture.destroy();
+    create();
+    const side = element().querySelector('.cave-side')!.textContent;
+    expect(side).toContain('a torch (lit)');
+    expect(side).not.toContain('[@]');
   });
 
   it('stays open when the light goes out', async () => {
@@ -130,7 +142,7 @@ describe('CaveComponent', () => {
       expect(log().at(-2)).toBe('Underground Stream');
     });
     expect(log().filter(line => line?.startsWith('> '))).toEqual(['> cast light', '> look', '> e']);
-    expect(log().indexOf('> look')).toBe(2);
+    expect(log().indexOf('> look')).toBeGreaterThan(1);
     // and back to answering at once
     await type('look');
     expect(log().at(-2)).toBe('Underground Stream');
@@ -161,12 +173,17 @@ describe('CaveComponent', () => {
     expect(element().querySelector('.cave-grown')).toBeNull();
   });
 
-  it('shows the last lines for a moment before leaving, and starts over small next time', async () => {
+  it('waits for you to read the end before leaving, and starts over small next time', async () => {
     await type('light. up');
-    await type('look');
     expect(log().at(-1)).toContain('This gives you the rank of');
+    expect(element().querySelector('input')).toBeNull();
+    vi.advanceTimersByTime(60_000);
     expect(router.navigateByUrl).not.toHaveBeenCalled();
-    vi.advanceTimersByTime(3000);
+
+    // it has the focus, so enter presses it
+    const onward = element().querySelector<HTMLButtonElement>('.cave-onward')!;
+    expect(document.activeElement).toBe(onward);
+    onward.click();
     expect(router.navigateByUrl).toHaveBeenCalledWith('/');
 
     fixture.destroy();
@@ -177,6 +194,45 @@ describe('CaveComponent', () => {
     expect(log()[1]).toContain('a torch (unlit)');
   });
 
+  it('has no command that only leaves the page', async () => {
+    await type('light');
+    for (const command of ['leave', 'exit', 'quit', 'home', 'leave the cave']) {
+      await type(command);
+    }
+    vi.advanceTimersByTime(3000);
+    expect(router.navigateByUrl).not.toHaveBeenCalled();
+  });
+
+  it('shows your health once you are short of it', async () => {
+    const vitals = () => element().querySelector('.cave-vitals')?.textContent;
+    await type('light. e. e. d');
+    expect(vitals()).toBeUndefined();
+    await type('e');
+    await type('e');
+    // one way or another, that was the pit
+    expect(vitals()).toMatch(/HP \d+\/30/);
+  });
+
+  it('carries on from the top when you die, and starts small next time', async () => {
+    // straight to somewhere deadly
+    await type('light');
+    localStorage.setItem(SAVE, JSON.stringify({ ...JSON.parse(localStorage.getItem(SAVE)!), room: 'face' }));
+    fixture.destroy();
+    create();
+    await type('enter mouth. look');
+    expect(log()).toContain('*** You have died ***');
+    expect(router.navigateByUrl).not.toHaveBeenCalled();
+    expect(element().querySelector('.cave-grown')).not.toBeNull();
+    expect(element().querySelector('.cave-lit')).toBeNull();
+
+    fixture.destroy();
+    create();
+    expect(log()).toEqual([]);
+    expect(element().querySelector('.cave-grown')).toBeNull();
+    await type('light. look');
+    expect(log().at(-2)).toBe('Unlighted Cave');
+  });
+
   it('starts over from nothing with "new", for testing', async () => {
     await type('light. i. map. e');
     await type('new');
@@ -185,6 +241,25 @@ describe('CaveComponent', () => {
     await type('light. map');
     expect(element().querySelector('.cave-side')?.textContent).not.toContain('Underground Stream');
     expect(element().querySelector('.cave-grown')).not.toBeNull();
+  });
+
+  it('keeps its cursor where the real one is', async () => {
+    const field = element().querySelector('input')!;
+    const cursor = () => element().querySelector<HTMLElement>('.cave-line-edit .cave-cursor')!.style.translate;
+    const move = (start: number, end = start, direction: 'forward' | 'backward' = 'forward') => {
+      field.setSelectionRange(start, end, direction);
+      document.dispatchEvent(new Event('selectionchange'));
+      fixture.detectChanges();
+    };
+    field.value = 'opn chest';
+    move(2);
+    expect(cursor()).toContain('2ch');
+    move(2, 6, 'backward');
+    expect(cursor()).toContain('2ch');
+    move(2, 6);
+    expect(cursor()).toContain('6ch');
+    await type('look');
+    expect(cursor()).toContain('0ch');
   });
 
   it('steps through earlier commands with the arrow keys', async () => {

@@ -40,6 +40,7 @@ export const ASIDES = {
       return '';
     }
   },
+  health: { words: ['health', 'hp', 'mana', 'status'], takes: 'nothing', free: true, run: ctx => ctx.world.vitals(ctx.state).text },
   score: { words: ['score'], takes: 'nothing', free: true, run: ctx => tally(ctx) },
   roll: {
     words: ['roll'],
@@ -56,7 +57,7 @@ export const ASIDES = {
     }
   },
   save: {
-    words: ['save', 'restore', 'load'],
+    words: ['save', 'restore', 'load', 'quit', 'home'],
     takes: 'nothing',
     free: true,
     run: () => 'Your place is kept as you go. Come back whenever you like.'
@@ -67,7 +68,7 @@ export const ASIDES = {
     free: true,
     run: ctx => {
       if (!ctx.repeated) {
-        return 'Start from the top? Type restart once more to be sure.';
+        return ctx.offer('Start from the top? Type restart once more to be sure.', 'restart');
       }
       ctx.restart();
       return 'You start from the top.';

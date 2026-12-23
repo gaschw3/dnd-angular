@@ -10,13 +10,15 @@ import { DIRECTIONS, Direction } from '../engine/types';
 import { VERB_WORDS } from '../engine/verbs';
 import { toSpellbook } from '../site-link';
 import { CAVE } from '.';
-import { CaveRoom, CaveThing, RoomId, ThingId } from './ids';
+import { CaveRoom, CaveThing, RoomId, ThingId, WANDERERS } from './ids';
 import { TAGGED_SPELLS } from './spell-tags';
 
 // checks on how the cave is put together, for mistakes the types can't catch
 
 const rooms = Object.entries(CAVE.rooms) as [RoomId, CaveRoom][];
 const things = Object.entries(CAVE.things) as [ThingId, CaveThing][];
+// these turn up later
+const OFFSTAGE: readonly ThingId[] = [...WANDERERS, 'skeleton', 'body'];
 const BACK: Record<Direction, Direction> = { north: 'south', south: 'north', east: 'west', west: 'east', up: 'down', down: 'up' };
 const STEP: Record<Direction, readonly [number, number, number]> = {
   north: [0, 1, 0],
@@ -75,7 +77,7 @@ describe('the cave', () => {
   });
 
   it('puts every thing in exactly one place', () => {
-    const placed = [...CAVE.carried, ...CAVE.everywhere, ...rooms.flatMap(([, room]) => room.things ?? [])];
+    const placed = [...CAVE.carried, ...CAVE.everywhere, ...OFFSTAGE, ...rooms.flatMap(([, room]) => room.things ?? [])];
     expect([...placed].sort()).toEqual(things.map(([id]) => id).sort());
   });
 
@@ -95,6 +97,27 @@ describe('the cave', () => {
     expect(unclear).toEqual([]);
   });
 
+  it('lets you examine what turns up later, too', () => {
+    const unclear = OFFSTAGE.flatMap(thing => {
+      const game = visit('landing');
+      game.state.places[thing] = 'landing';
+      const [{ text }] = game.play(`examine ${CAVE.things[thing].words[0]}`).lines;
+      return !text || /^(You see no|Which do you mean)/.test(text) ? [`${thing}: ${text}`] : [];
+    });
+    expect(unclear).toEqual([]);
+  });
+
+  // some names are verbs too, like the torch
+  it('takes the name of anything for an answer', () => {
+    const names = [...CAVE.carried].flatMap(thing => CAVE.things[thing].words);
+    const missed = names.filter(name => {
+      const asked = visit('vault');
+      asked.play('examine');
+      return asked.play(name).lines[0].text !== visit('vault').play(`examine ${name}`).lines[0].text;
+    });
+    expect(missed).toEqual([]);
+  });
+
   it('has an answer to every spell, everywhere', () => {
     const silent = rooms.flatMap(([id]) =>
       [...spells.values()].filter(spell => !visit(id).play(`cast ${spell.name}`).lines.length).map(spell => `${id}: ${spell.id}`)
@@ -104,6 +127,13 @@ describe('the cave', () => {
 
   it('has no sayings that hide a command', () => {
     expect(Object.keys(CAVE.sayings).filter(saying => VERB_WORDS.has(saying))).toEqual([]);
+  });
+
+  // a spell's name on its own should cast it. one-word names like "light" and "jump" are left as commands
+  it('knows every spell that sounds like a command', () => {
+    const names = [...spells.values()].map(({ name }) => name.toLowerCase());
+    const alike = names.filter(name => name.includes(' ') && VERB_WORDS.has(name.split(' ')[0]));
+    expect([...CAVE.spells.likeCommands].sort()).toEqual(alike.sort());
   });
 
   it('only tags spells that exist', () => {

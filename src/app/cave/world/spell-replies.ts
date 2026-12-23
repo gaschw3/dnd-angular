@@ -1,5 +1,5 @@
-import { CaveIds, CaveWorld } from './ids';
-import { Ctx } from '../engine/types';
+import { COMBAT_SPELLS, hasCompany, payMana, singe } from './combat';
+import { CaveCtx, CaveWorld } from './ids';
 import { lightUp } from './light';
 import { tagsOf } from './spell-tags';
 
@@ -7,12 +7,14 @@ const ANTIMAGIC_TURNS = 4;
 const SCRATCHED = 'You leave a mark on the rock. Somebody might wonder about it one day.';
 
 export const SPELLS: CaveWorld['spells'] = {
+  likeCommands: ['force dart', 'force push', 'move earth', 'play dead', 'read object', 'speak with animals', 'speak with dead', 'speak with nature', 'speak with plants'],
   tags: tagsOf,
+  before: payMana,
 
   // these come before anything in the room
   byId: {
     fireball: ctx => {
-      ctx.say(`In hindsight, fireball in a cave was a bold choice. You take ${ctx.roll('8d6')} fire damage.`);
+      singe(ctx);
       return null; // anything else here is caught in it too
     },
     maze: 'The walls shift and fold around you. You were already lost, so this changes very little.',
@@ -35,6 +37,7 @@ export const SPELLS: CaveWorld['spells'] = {
 
   // and these are for when nothing in the room reacts
   byTag: {
+    ...COMBAT_SPELLS,
     light: ctx => lightUp(ctx, 'spell', 'Light blooms from your fingertips. Something skulking in the dark retreats.'),
     dark: ({ state }) => {
       if (!state.lit) {
@@ -68,10 +71,8 @@ export const SPELLS: CaveWorld['spells'] = {
     plants: 'A single hopeful mushroom sprouts.',
     food: "You eat lunch. Some bland, bland lunch.",
     shelter: "You create a much nicer space, but you have to come out when it ends.",
-    heal: "You feel fine. You felt fine before, but now it's official.",
-    ward: 'You are well protected from the rock walls.',
-    charm: "There's nobody here to persuade.",
-    sleep: 'There\'s nothing here to soporify.',
+    charm: ctx => (hasCompany(ctx) ? 'Everyone here likes you already.' : "There's nobody here to persuade."),
+    sleep: ctx => (hasCompany(ctx) ? 'You yawn. Nothing else happens.' : "There's nothing here to soporify."),
     fear: 'You hear skittering. Something tiny in the dark flees in terror.',
     hide: 'Nobody can see you. Nobody could see you before, either.',
     illusion: 'For a moment the cave looks much nicer.',
@@ -99,6 +100,6 @@ export const SPELLS: CaveWorld['spells'] = {
   otherwise: "The spell takes hold. The cave doesn't react."
 };
 
-export function antimagicHolds({ state, verb }: Ctx<CaveIds>): string | null {
+export function antimagicHolds({ state, verb }: CaveCtx): string | null {
   return verb === 'cast' && state.turns <= state.facts.antimagicUntil ? 'The spell fizzles in the antimagic field.' : null;
 }
