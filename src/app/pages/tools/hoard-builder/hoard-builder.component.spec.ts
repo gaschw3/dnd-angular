@@ -6,13 +6,14 @@ import { resolve } from 'node:path';
 import { of } from 'rxjs';
 
 import { HoardBuilderComponent } from './hoard-builder.component';
+import { isItem } from 'src/app/models/item';
 import { TROVE_STYLES, TROVE_TIERS, TreasureNames } from 'src/app/models/treasure';
 import { DndDataService } from 'src/app/shared/services/dnd-data.service';
 
 const readData = (relativePath: string): any =>
   JSON.parse(readFileSync(resolve(process.cwd(), 'src/assets/data', relativePath), 'utf8'));
 
-const itemsData = readData('2024/items.json');
+const itemsData = readData('2024/items.json').filter(isItem);
 const namesData: TreasureNames = readData('brew/treasures.json');
 
 describe('HoardBuilderComponent', () => {

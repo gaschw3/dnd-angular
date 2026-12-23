@@ -177,7 +177,9 @@ describe('JSON data asset integrity', () => {
       const list = readJson(file);
       expect(Array.isArray(list)).toBe(true);
       expect(list.length).toBeGreaterThan(0);
-      for (const item of list) {
+      // items.json opens with the price scale
+      const entries = file === '2024/items.json' ? list.slice(1) : list;
+      for (const item of entries) {
         expect(typeof item.name).toBe('string');
         expect(item.name.trim().length).toBeGreaterThan(0);
       }

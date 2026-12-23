@@ -56,6 +56,9 @@ export class ItemsComponent {
     text: textParam()
   });
 
+  // hidden items still open but aren't in the table
+  private readonly listed = computed(() => this.items.all().filter(item => !item.hidden));
+
   readonly filteredItems = computed(() => {
     const values = this.filters.values;
     const category = values.cat();
@@ -63,7 +66,7 @@ export class ItemsComponent {
     const nameTerm = values.name().trim().toLowerCase();
     const fullText = values.text();
 
-    return this.items.all().filter(item => {
+    return this.listed().filter(item => {
       if (category !== 'all' && item.category !== category) {
         return false;
       }
@@ -95,8 +98,8 @@ export class ItemsComponent {
       label: 'Value',
       width: '12%',
       value: item => item.valueFormatted || '—',
-      sortValue: item => item.value || 0,
-      cellClass: item => (item.valueUnit ? `text--${item.valueUnit}` : '')
+      sortValue: item => item.valueSort,
+      cellClass: item => item.valueClass
     },
     {
       key: 'rarity',

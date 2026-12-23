@@ -16,6 +16,23 @@ import { BrewSubclassesFile, mergeBrewSubclasses } from 'src/app/shared/services
 const fixture = <T>(value: unknown): T => value as T;
 
 describe('Model normalizers', () => {
+  it('shows Varies for groups and treasure, sorted between no price and the cheapest price', () => {
+    const blade = normalizeItem({ name: 'Psychic Blade', source: 'PHB', type: 'M', rarity: 'none' });
+    const gems = normalizeItem({ name: 'Gemstones', source: 'PHB', type: '$', rarity: 'varies' });
+    const gamingSet = normalizeItem({ name: 'Gaming Set', source: 'PHB', type: 'GS', rarity: 'none', items: ['Dice Set'] });
+    const bullet = normalizeItem({ name: 'Sling Bullet', source: 'PHB', type: 'A', rarity: 'none', value: 0.2 });
+    const potion = normalizeItem({ name: 'Potion', source: 'PHB', type: 'P', rarity: 'common', value: 5000 });
+
+    expect([blade, gems, gamingSet, bullet].map(item => item.valueFormatted)).toEqual(['', 'Varies', 'Varies', '0.2 cp']);
+    expect([blade, gems, gamingSet, bullet].map(item => item.valueClass)).toEqual(['', 'text--varies', 'text--varies', 'text--cp']);
+    expect(blade.valueSort).toBeLessThan(gems.valueSort);
+    expect(gamingSet.valueSort).toBe(gems.valueSort);
+    expect(gems.valueSort).toBeLessThan(bullet.valueSort);
+
+    expect(blade.raritySort).toBeLessThan(gems.raritySort);
+    expect(gems.raritySort).toBeLessThan(potion.raritySort);
+  });
+
   it('normalizes Monster array sizes, structured resistances, AC, and HP', () => {
     const monster = normalizeMonster(fixture<RawMonster>({
       name: 'Aartuk Elder',
@@ -116,6 +133,25 @@ describe('Model normalizers', () => {
 
     const shield = normalizeItem({ name: 'Shield', source: 'XPHB', type: 'S', rarity: 'none', ac: '2' });
     expect(shield.category).toBe('armor');
+    expect(shield.speedText).toBe('');
+
+    const camel = normalizeItem({ name: 'Camel', source: 'PHB', type: 'MNT', rarity: 'none', speed: 50 });
+    expect(camel.speedText).toBe('50 ft.');
+    const griffon = normalizeItem({ name: 'Griffon', source: 'BREW', type: 'MNT', rarity: 'none', speed: { walk: 30, fly: 80 } });
+    expect(griffon.speedText).toBe('30 ft., fly 80 ft.');
+    const shark = normalizeItem({ name: 'Trained Shark', source: 'BREW', type: 'MNT', rarity: 'none', speed: { swim: 40 } });
+    expect(shark.speedText).toBe('swim 40 ft.');
+    expect(shark.vehicleStats).toEqual([]);
+
+    const keelboat = normalizeItem({
+      name: 'Keelboat', source: 'DMG', type: 'SHP', rarity: 'none',
+      vehSpeed: 1, vehAc: 15, vehHp: 100, vehDmgThresh: 10, crew: 1, capPassenger: 6, capCargo: 0.5
+    });
+    expect(keelboat.vehicleStats.map(stat => `${stat.label} ${stat.value}`)).toEqual([
+      'Speed 1 mph', 'AC 15', 'HP 100', 'Damage Threshold 10', 'Crew 1', 'Passengers 6', 'Cargo 0.5 tons'
+    ]);
+    const skyship = normalizeItem({ name: 'Skyship', source: 'EGW', type: 'AIR', rarity: 'none', vehSpeed: 10, crewMin: 6, crewMax: 10 });
+    expect(skyship.vehicleStats.map(stat => `${stat.label} ${stat.value}`)).toEqual(['Speed 10 mph', 'Crew 6–10']);
 
     const occultumCoin = normalizeItem({
       name: "<span class='text--op'>Occultum (op)</span>",

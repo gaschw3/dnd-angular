@@ -291,7 +291,7 @@ export class QuickSearchComponent {
         load: () =>
           data.getItems().pipe(
             map(items =>
-              items.map(item =>
+              items.filter(item => !item.hidden).map(item =>
                 searchEntry('Item', `item:${item.id}`, item.plainName, `/items/${item.id}`, withSource(itemLabel(item), item.source))
               )
             )

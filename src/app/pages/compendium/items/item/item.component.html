@@ -30,12 +30,10 @@
             </div>
           }
 
-          @if (it.valueUnit) {
+          @if (it.valueFormatted) {
             <span detail-meta class="display-meta-pill">
               <span class="display-meta-label">Value</span>
-              <span class="display-meta-value" [class]="'text--' + it.valueUnit">
-                {{ it.valueAmount | number:'1.0':'en-US' }} {{ it.valueUnit }}
-              </span>
+              <span class="display-meta-value" [class]="it.valueClass">{{ it.valueFormatted }}</span>
             </span>
           }
           @if (it.weight) {
@@ -54,6 +52,24 @@
             <span detail-meta class="display-meta-pill">
               <span class="display-meta-label">Damage</span>
               <span class="display-meta-value">{{ it.damageText }}</span>
+            </span>
+          }
+          @if (it.speedText) {
+            <span detail-meta class="display-meta-pill">
+              <span class="display-meta-label">Speed</span>
+              <span class="display-meta-value">{{ it.speedText }}</span>
+            </span>
+          }
+          @if (it.carryingCapacity) {
+            <span detail-meta class="display-meta-pill">
+              <span class="display-meta-label">Carries</span>
+              <span class="display-meta-value">{{ it.carryingCapacity | number:'1.0':'en-US' }} lbs.</span>
+            </span>
+          }
+          @for (stat of it.vehicleStats; track stat.label) {
+            <span detail-meta class="display-meta-pill">
+              <span class="display-meta-label">{{ stat.label }}</span>
+              <span class="display-meta-value">{{ stat.value }}</span>
             </span>
           }
         </app-detail-header>

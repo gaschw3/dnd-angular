@@ -7,7 +7,7 @@ import { normalizeBackground } from 'src/app/models/background';
 import { normalizeCondition } from 'src/app/models/condition';
 import { normalizeClass } from 'src/app/models/dnd-class';
 import { normalizeFeat } from 'src/app/models/feat';
-import { normalizeItem } from 'src/app/models/item';
+import { isItem, normalizeItem } from 'src/app/models/item';
 import { normalizeMonster } from 'src/app/models/monster';
 import { hasKnownFeatureType, normalizeOtherFeature } from 'src/app/models/other-feature';
 import { flattenMapLocations, mapEntryId } from 'src/app/models/map-location';
@@ -35,7 +35,7 @@ function buildIdIndex(): Record<string, Set<string>> {
     spells: ids(readJson('2024/spells.json').spell.map((s: any) => normalizeSpell(s, spellSource[s.name.toLowerCase()]))),
     classes: ids(classIndex.map(entry => normalizeClass(readJson(`2026/classes/${entry.file}`)))),
     bestiary: ids(readJson('2023/bestiary.json').monsters.map(normalizeMonster)),
-    items: ids(readJson('2024/items.json').map(normalizeItem)),
+    items: ids(readJson('2024/items.json').filter(isItem).map(normalizeItem)),
     feats: ids(readJson('2026/feats.json').map((f: any) => normalizeFeat(f))),
     'epic-boons': ids(readJson('2026/epic-boons.json').map((f: any) => normalizeFeat(f))),
     backgrounds: ids(readJson('2026/backgrounds.json').map((b: any) => normalizeBackground(b))),

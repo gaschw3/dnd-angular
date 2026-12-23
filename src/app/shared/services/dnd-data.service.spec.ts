@@ -42,6 +42,14 @@ describe('DndDataService', () => {
     expect(names).toEqual(['Alert']);
   });
 
+  it('leaves the price scale at the top of items.json out of the items', () => {
+    let names: string[] = [];
+    service.getItems().subscribe(items => (names = items.map(item => item.name)));
+
+    http.expectOne('assets/data/2024/items.json').flush([{ _pricing: { consumable: 0.25 } }, { name: 'Rope', source: "PHB'24" }]);
+    expect(names).toEqual(['Rope']);
+  });
+
   it('lists skills, senses and weapon masteries with the rules', () => {
     let names: string[] = [];
     service.getRules().subscribe(rules => (names = rules.map(rule => rule.name)));

@@ -8,6 +8,7 @@ import { QuickSearchService } from './quick-search.service';
 import { DndDataService } from 'src/app/shared/services/dnd-data.service';
 import { emptyDataServiceMock } from 'src/app/shared/services/dnd-data.service.testing';
 import { DndClass } from 'src/app/models/dnd-class';
+import { normalizeItem } from 'src/app/models/item';
 import { Monster } from 'src/app/models/monster';
 import { normalizeRule } from 'src/app/models/rule';
 
@@ -60,7 +61,11 @@ describe('QuickSearchComponent', () => {
           provide: DndDataService,
           useValue: emptyDataServiceMock({
             getClasses: () => of(mockClasses),
-            getRules: () => of([languagesRule])
+            getRules: () => of([languagesRule]),
+            getItems: () => of([
+              normalizeItem({ name: 'Dagger', source: "PHB'24", type: 'M', rarity: 'none' }),
+              normalizeItem({ name: 'Psychic Blade', source: "PHB'24", type: 'M', rarity: 'none', hidden: true })
+            ])
           })
         },
         {
@@ -101,6 +106,11 @@ describe('QuickSearchComponent', () => {
       'Path of the Berserker',
       'Path of Wild Magic'
     ]);
+  });
+
+  it('leaves out hidden items', () => {
+    component.setCategory('Item');
+    expect(component.results().map(r => r.name)).toEqual(['Dagger']);
   });
 
   it('finds a rule by its aliases', () => {

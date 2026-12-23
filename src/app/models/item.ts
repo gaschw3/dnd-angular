@@ -13,6 +13,12 @@ export function raritySlug(rarity: string): string {
     : 'other';
 }
 
+export interface MountSpeed {
+  walk?: number;
+  fly?: number;
+  swim?: number;
+}
+
 // shape of 2024/items.json
 export interface RawItem {
   name: string;
@@ -27,7 +33,20 @@ export interface RawItem {
   dmgType?: string;
   dmg2?: string;
   ac?: string | number;
+  speed?: number | MountSpeed; // mounts
+  carryingCapacity?: number; //mounts, in lbs.
+  vehSpeed?: number; // mph
+  vehAc?: number;
+  vehHp?: number;
+  vehDmgThresh?: number;
+  crew?: number;
+  crewMin?: number;
+  crewMax?: number;
+  capPassenger?: number;
+  capCargo?: number; // tons
   rarity?: string;
+  hidden?: boolean; // hidden from table and search; only reachable by link
+  items?: string[]; // names of the items in a group, like Artisan's Tools
   wondrous?: boolean;
   weaponCategory?: string;
   baseItem?: string;
@@ -40,6 +59,7 @@ export interface RawItem {
 export interface Item extends Omit<RawItem, 'change'> {
   id: string;
   rarity: string;
+  hidden: boolean;
   change?: ChangeType;
 
   // display fields filled in by normalizeItem()
@@ -51,9 +71,13 @@ export interface Item extends Omit<RawItem, 'change'> {
   raritySlug: string; // empty for mundane items; drives the rarity colour classes
   attunementLabel: string; // empty when attunement isn't needed
   damageText: string;
+  speedText: string; // empty except mount
+  vehicleStats: { label: string; value: string }[]; // empty except ship or skyship
   valueAmount: number;
   valueUnit: 'op' | 'gp' | 'sp' | 'cp' | '';
-  valueFormatted: string;
+  valueFormatted: string; // 'Varies' for groups and treasure, empty for anything else without a price
+  valueClass: string; // coin color, or a dull text for 'Varies'
+  valueSort: number; // no price, then 'Varies', then by gp
   raritySort: number;
   searchText: string;
 }
@@ -80,12 +104,19 @@ const ITEM_PROPS: Record<string, string> = {
   V: 'versatile'
 };
 
+// items.json opens with the price scale, which has no name and isn't an item
+export function isItem(entry: Partial<RawItem>): entry is RawItem {
+  return !!entry.name;
+}
+
 export function normalizeItem(raw: RawItem): Item {
   const plainName = String(raw.name || '').replace(/<[^>]+>/g, '').trim();
   const rarity = String(raw.rarity || 'none').toLowerCase().trim() || 'none';
   const isMundane = rarity === 'none';
   const typeLabel = formatItemType(raw);
-  const { valueAmount, valueUnit, valueFormatted } = formatItemValue(raw.value);
+  const { valueAmount, valueUnit, valueFormatted: price } = formatItemValue(raw.value);
+  const priceVaries = !price && (rarity === 'varies' || !!raw.items?.length);
+  const valueFormatted = priceVaries ? 'Varies' : price;
 
   const subtitleText = [typeLabel, formatItemRarity(rarity, raw.reqAttune)].filter(Boolean).join(', ');
   const damageText = formatItemDamage(raw);
@@ -98,15 +129,20 @@ export function normalizeItem(raw: RawItem): Item {
     plainName,
     hasHtmlName: String(raw.name || '').includes('<'),
     rarity,
+    hidden: !!raw.hidden,
     category: classifyItemCategory(raw.type, rarity),
     typeLabel,
     rarityLabel: isMundane ? '' : titleCase(rarity),
     raritySlug: isMundane ? '' : raritySlug(rarity),
     attunementLabel: formatAttunement(raw.reqAttune),
     damageText,
+    speedText: formatMountSpeed(raw.speed),
+    vehicleStats: formatVehicleStats(raw),
     valueAmount,
     valueUnit,
     valueFormatted,
+    valueClass: priceVaries ? 'text--varies' : valueUnit && `text--${valueUnit}`,
+    valueSort: raw.value || (priceVaries ? 0 : -1),
     raritySort: getRaritySort(rarity),
     searchText: buildSearchText([
       plainName,
@@ -229,6 +265,31 @@ function formatItemDamage(item: RawItem): string {
   return dmgString;
 }
 
+function formatMountSpeed(speed: RawItem['speed']): string {
+  if (!speed) {
+    return '';
+  }
+  const { walk, fly, swim } = typeof speed === 'number' ? { walk: speed } as MountSpeed : speed;
+  return [
+    walk ? `${walk} ft.` : '',
+    fly ? `fly ${fly} ft.` : '',
+    swim ? `swim ${swim} ft.` : ''
+  ].filter(Boolean).join(', ');
+}
+
+function formatVehicleStats(item: RawItem): { label: string; value: string }[] {
+  const crew = item.crewMin && item.crewMax ? `${item.crewMin}–${item.crewMax}` : item.crew;
+  return [
+    { label: 'Speed', value: item.vehSpeed ? `${item.vehSpeed} mph` : '' },
+    { label: 'AC', value: String(item.vehAc ?? '') },
+    { label: 'HP', value: String(item.vehHp ?? '') },
+    { label: 'Damage Threshold', value: String(item.vehDmgThresh ?? '') },
+    { label: 'Crew', value: String(crew ?? '') },
+    { label: 'Passengers', value: String(item.capPassenger ?? '') },
+    { label: 'Cargo', value: item.capCargo ? `${item.capCargo} ${item.capCargo === 1 ? 'ton' : 'tons'}` : '' }
+  ].filter(stat => stat.value);
+}
+
 function formatItemValue(value?: number): {
   valueAmount: number;
   valueUnit: 'op' | 'gp' | 'sp' | 'cp' | '';
@@ -243,18 +304,18 @@ function formatItemValue(value?: number): {
   }
   if (value / 100 >= 1) {
     const amt = value / 100;
-    return { valueAmount: amt, valueUnit: 'gp', valueFormatted: `${Math.round(amt).toLocaleString('en-US')} gp` };
+    return { valueAmount: amt, valueUnit: 'gp', valueFormatted: `${amt.toLocaleString('en-US')} gp` };
   }
   if (value / 10 >= 1) {
     const amt = value / 10;
-    return { valueAmount: amt, valueUnit: 'sp', valueFormatted: `${Math.round(amt).toLocaleString('en-US')} sp` };
+    return { valueAmount: amt, valueUnit: 'sp', valueFormatted: `${amt.toLocaleString('en-US')} sp` };
   }
-  return { valueAmount: value, valueUnit: 'cp', valueFormatted: `${Math.round(value).toLocaleString('en-US')} cp` };
+  return { valueAmount: value, valueUnit: 'cp', valueFormatted: `${value.toLocaleString('en-US')} cp` };
 }
 
 function getRaritySort(rarity: string): number {
   const index = (ITEM_RARITIES as readonly string[]).indexOf(rarity);
-  return index >= 0 ? index : 0;
+  return index >= 0 ? index : 0.5; // 'varies' goes between none and common
 }
 
 // translation table used to create item types

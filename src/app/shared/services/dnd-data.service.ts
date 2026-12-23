@@ -6,7 +6,7 @@ import { catchError, map, shareReplay, switchMap } from 'rxjs/operators';
 import { RawSpell, RawSpellSource, Spell, normalizeSpell } from 'src/app/models/spell';
 import { DndClass, RawClassFeature, RawClassFile, Subclass, normalizeClass } from 'src/app/models/dnd-class';
 import { Monster, RawMonster, normalizeMonster } from 'src/app/models/monster';
-import { Item, RawItem, normalizeItem } from 'src/app/models/item';
+import { Item, RawItem, isItem, normalizeItem } from 'src/app/models/item';
 import { Ancestry, RawAncestry, normalizeAncestry } from 'src/app/models/ancestry';
 import { Background, RawBackground, normalizeBackground } from 'src/app/models/background';
 import { Feat, RawFeat, normalizeFeat } from 'src/app/models/feat';
@@ -105,7 +105,7 @@ export class DndDataService {
   getItems(): Observable<Item[]> {
     return this.cached('items', () =>
       this.getJson<RawItem[]>('2024/items.json').pipe(
-        map(items => items.map(normalizeItem).sort((a, b) => a.plainName.localeCompare(b.plainName)))
+        map(items => items.filter(isItem).map(normalizeItem).sort((a, b) => a.plainName.localeCompare(b.plainName)))
       )
     );
   }
