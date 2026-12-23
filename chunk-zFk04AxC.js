@@ -1,1 +1,0 @@
-import{t as y}from"./chunk-CrBngdKA.js";import{gr as _I}from"./main-7UBMRWFQ.js";var s=(()=>{class t{transform(r){return y(r)}static{this.ɵfac=function(n){return new(n||t)}}static{this.ɵpipe=_I({name:`richText`,type:t,pure:!0})}}return t})();export{s as t};

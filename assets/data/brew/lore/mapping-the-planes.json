@@ -1,0 +1,550 @@
+{
+  "id": "mapping-the-planes",
+  "title": "Mapping the Inner Planes",
+  "subtitle": "On the shape of the Inner Planes and travel therein",
+  "category": "essay",
+  "format": "article",
+  "motif": "astral",
+  "excerpt": "The first and foremost of the planes of import in the mind of famed worldwalker Azoth, the Sojourner are the Inner Planes. Indeed, the Prime Material itself is made from the Ele…",
+  "date": "2026-12-20",
+  "author": "The Archivist",
+  "tags": [
+    "Mapping Infinity",
+    "Lore"
+  ],
+  "hero": {
+    "src": "assets/lore/mapping-the-planes/mana-confluence.webp",
+    "width": "800",
+    "height": "800",
+    "alt": "Mapping the Inner Planes",
+    "caption": "'Mana Confluence' by <a href=\"https://www.artofmtg.com/artist/howard-lyon/\" target=\"_blank\" rel=\"noopener noreferrer\">Howard Lyon</a>"
+  },
+  "readingMinutes": 5,
+  "wordCount": 1064,
+  "mentionedPlaces": [],
+  "mentionedLore": [],
+  "backlinks": [],
+  "toc": [
+    {
+      "id": "the-inner-planes",
+      "level": 2,
+      "text": "The Inner Planes"
+    },
+    {
+      "id": "anatomy-of-the-sphere",
+      "level": 2,
+      "text": "Anatomy of the Sphere"
+    },
+    {
+      "id": "navigating-the-inners",
+      "level": 2,
+      "text": "Navigating the Inners"
+    },
+    {
+      "id": "getting-home",
+      "level": 2,
+      "text": "Getting Home"
+    },
+    {
+      "id": "the-plane-of-dreams",
+      "level": 2,
+      "text": "The Plane of Dreams"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "widget",
+      "kind": "quote",
+      "attrs": {
+        "by": "Azoth, the Sojourner",
+        "source": "Mapping Infinity"
+      },
+      "body": [
+        {
+          "type": "html",
+          "html": "<p>How many ways are there to draw everything? Quite a few, in my reckoning. And, while it's possible that no worldwalker will ever be able to definitively say that they have the <strong>right</strong> way to map the planes, I believe that the method presented herein is the most accurate possible reflection of the true shape of the planes as any mortal can comprehend.</p>"
+        }
+      ],
+      "sections": []
+    },
+    {
+      "type": "html",
+      "id": "the-inner-planes",
+      "html": "<h2>The Inner Planes</h2>\n<p>The first and foremost of the planes of import in the mind of famed worldwalker <strong>Azoth, the Sojourner</strong> are the Inner Planes. Indeed, the Prime Material itself is made from the Elements. Without them, there would be no world. Philosophy of the <span class=\"lore-unwritten\" title=\"Entry not yet written\">Outer Planes</span> is well and good, but if the people talking aren't made up of some constituent energy, then it's largely a moot point.</p>\n<p>Azoth's construction of the Inner planes is a sophisticated pair of sphere-like constructs that exists in no less than 7 dimensions. The complicated construction is perhaps best exemplified with his spell <span class=\"color-illusion\"><em>{@spell N-dimensional Map}</em></span>, reproduced below:</p>"
+    },
+    {
+      "type": "widget",
+      "kind": "planes",
+      "attrs": {
+        "title": "Map of the Inner Planes"
+      },
+      "body": [
+        {
+          "type": "html",
+          "html": "<p>Investigate any sphere for a brief summary. The Plane of Dreams sits cross-dimensionally with the other 6 Great Planes. Turn the fourth dimension to fold it over/through the Inner Planes.</p>"
+        }
+      ],
+      "sections": [
+        {
+          "titles": [
+            "Prime Material"
+          ],
+          "body": [
+            {
+              "type": "html",
+              "html": "<p>The physical reality of Aerth and other Manifolds.</p>"
+            }
+          ]
+        },
+        {
+          "titles": [
+            "Positive"
+          ],
+          "body": [
+            {
+              "type": "html",
+              "html": "<p>The pole of creation, flooding with vitality and energy.</p>"
+            }
+          ]
+        },
+        {
+          "titles": [
+            "Negative"
+          ],
+          "body": [
+            {
+              "type": "html",
+              "html": "<p>The pole of entropy, drawing energy and life into itself.</p>"
+            }
+          ]
+        },
+        {
+          "titles": [
+            "Air"
+          ],
+          "body": [
+            {
+              "type": "html",
+              "html": "<p>An infinite sky filled with clouds and howling winds.</p>"
+            }
+          ]
+        },
+        {
+          "titles": [
+            "Water"
+          ],
+          "body": [
+            {
+              "type": "html",
+              "html": "<p>A boundless ocean with no surface or bottom.</p>"
+            }
+          ]
+        },
+        {
+          "titles": [
+            "Earth"
+          ],
+          "body": [
+            {
+              "type": "html",
+              "html": "<p>An endless expanse of stone and pressure.</p>"
+            }
+          ]
+        },
+        {
+          "titles": [
+            "Fire"
+          ],
+          "body": [
+            {
+              "type": "html",
+              "html": "<p>A limitless reach of burning flames and heat.</p>"
+            }
+          ]
+        },
+        {
+          "titles": [
+            "Ice"
+          ],
+          "body": [
+            {
+              "type": "html",
+              "html": "<p>A frozen glacier of jagged ice.</p>"
+            }
+          ]
+        },
+        {
+          "titles": [
+            "Wood"
+          ],
+          "body": [
+            {
+              "type": "html",
+              "html": "<p>A verdant forest of living timbers.</p>"
+            }
+          ]
+        },
+        {
+          "titles": [
+            "Metal"
+          ],
+          "body": [
+            {
+              "type": "html",
+              "html": "<p>Towering spires of raw ore and constructed edifices.</p>"
+            }
+          ]
+        },
+        {
+          "titles": [
+            "Lightning"
+          ],
+          "body": [
+            {
+              "type": "html",
+              "html": "<p>A rainless storm split by constant arcs of electricity.</p>"
+            }
+          ]
+        },
+        {
+          "titles": [
+            "Spark"
+          ],
+          "body": [
+            {
+              "type": "html",
+              "html": "<p>The spark of life: embers that kindle warmth in anything they touch.</p>"
+            }
+          ]
+        },
+        {
+          "titles": [
+            "Blood"
+          ],
+          "body": [
+            {
+              "type": "html",
+              "html": "<p>A pulsing red sea that heals and quickens.</p>"
+            }
+          ]
+        },
+        {
+          "titles": [
+            "Breath"
+          ],
+          "body": [
+            {
+              "type": "html",
+              "html": "<p>A constant bustle of warm, living winds.</p>"
+            }
+          ]
+        },
+        {
+          "titles": [
+            "Bone"
+          ],
+          "body": [
+            {
+              "type": "html",
+              "html": "<p>Reefs and forests of ever-growing bone.</p>"
+            }
+          ]
+        },
+        {
+          "titles": [
+            "Ash"
+          ],
+          "body": [
+            {
+              "type": "html",
+              "html": "<p>Dead cinders cooling in eternal darkness.</p>"
+            }
+          ]
+        },
+        {
+          "titles": [
+            "Acid"
+          ],
+          "body": [
+            {
+              "type": "html",
+              "html": "<p>Caustic seas that dissolve anything they touch.</p>"
+            }
+          ]
+        },
+        {
+          "titles": [
+            "Poison"
+          ],
+          "body": [
+            {
+              "type": "html",
+              "html": "<p>Toxic winds that sicken any who come in contact.</p>"
+            }
+          ]
+        },
+        {
+          "titles": [
+            "Dust"
+          ],
+          "body": [
+            {
+              "type": "html",
+              "html": "<p>Fine dust constantly ablating crumbling ruins.</p>"
+            }
+          ]
+        },
+        {
+          "titles": [
+            "Rainbow"
+          ],
+          "body": [
+            {
+              "type": "html",
+              "html": "<p>Shimmering bands of refracted light arcing through endless mist.</p>"
+            }
+          ]
+        },
+        {
+          "titles": [
+            "Radiance"
+          ],
+          "body": [
+            {
+              "type": "html",
+              "html": "<p>Searing, blinding light that produces no shadows.</p>"
+            }
+          ]
+        },
+        {
+          "titles": [
+            "Salt"
+          ],
+          "body": [
+            {
+              "type": "html",
+              "html": "<p>Arid salt flats that violently leach moisture.</p>"
+            }
+          ]
+        },
+        {
+          "titles": [
+            "Ooze"
+          ],
+          "body": [
+            {
+              "type": "html",
+              "html": "<p>An endless, stagnant mire of goo.</p>"
+            }
+          ]
+        },
+        {
+          "titles": [
+            "Magma"
+          ],
+          "body": [
+            {
+              "type": "html",
+              "html": "<p>Rivers and oceans of molten rock.</p>"
+            }
+          ]
+        },
+        {
+          "titles": [
+            "Obsidian"
+          ],
+          "body": [
+            {
+              "type": "html",
+              "html": "<p>A great black field of ultra-sharp volcanic glass.</p>"
+            }
+          ]
+        },
+        {
+          "titles": [
+            "Clay"
+          ],
+          "body": [
+            {
+              "type": "html",
+              "html": "<p>Banks of pliable clay that hold any shape.</p>"
+            }
+          ]
+        },
+        {
+          "titles": [
+            "Vacuum"
+          ],
+          "body": [
+            {
+              "type": "html",
+              "html": "<p>Infinite nothingness, bereft of air, heat, sound, and pressure.</p>"
+            }
+          ]
+        },
+        {
+          "titles": [
+            "Will"
+          ],
+          "body": [
+            {
+              "type": "html",
+              "html": "<p>The soul of dry elements.</p>"
+            }
+          ]
+        },
+        {
+          "titles": [
+            "Emotion"
+          ],
+          "body": [
+            {
+              "type": "html",
+              "html": "<p>The soul of wet elements.</p>"
+            }
+          ]
+        },
+        {
+          "titles": [
+            "Thought"
+          ],
+          "body": [
+            {
+              "type": "html",
+              "html": "<p>The soul of hot elements.</p>"
+            }
+          ]
+        },
+        {
+          "titles": [
+            "Memory"
+          ],
+          "body": [
+            {
+              "type": "html",
+              "html": "<p>The soul of cold elements.</p>"
+            }
+          ]
+        },
+        {
+          "titles": [
+            "Growth"
+          ],
+          "body": [
+            {
+              "type": "html",
+              "html": "<p>Will to build.</p>"
+            }
+          ]
+        },
+        {
+          "titles": [
+            "Wonder"
+          ],
+          "body": [
+            {
+              "type": "html",
+              "html": "<p>Emotion turned outward.</p>"
+            }
+          ]
+        },
+        {
+          "titles": [
+            "Song"
+          ],
+          "body": [
+            {
+              "type": "html",
+              "html": "<p>Thought given voice.</p>"
+            }
+          ]
+        },
+        {
+          "titles": [
+            "Craft"
+          ],
+          "body": [
+            {
+              "type": "html",
+              "html": "<p>Memory made real.</p>"
+            }
+          ]
+        },
+        {
+          "titles": [
+            "Hunger"
+          ],
+          "body": [
+            {
+              "type": "html",
+              "html": "<p>Will to consume.</p>"
+            }
+          ]
+        },
+        {
+          "titles": [
+            "Fear"
+          ],
+          "body": [
+            {
+              "type": "html",
+              "html": "<p>Emotion turned inward.</p>"
+            }
+          ]
+        },
+        {
+          "titles": [
+            "Madness"
+          ],
+          "body": [
+            {
+              "type": "html",
+              "html": "<p>Thought unmoored.</p>"
+            }
+          ]
+        },
+        {
+          "titles": [
+            "Illusion"
+          ],
+          "body": [
+            {
+              "type": "html",
+              "html": "<p>Memory made false.</p>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "html",
+      "id": "anatomy-of-the-sphere",
+      "html": "<h2>Anatomy of the Sphere</h2>\n<p>Pictured in this classic manner, the equator of the sphere contains the <span class=\"lore-unwritten\" title=\"Entry not yet written\">True Elemental Planes</span> and, where those overlap, the <span class=\"lore-unwritten\" title=\"Entry not yet written\">Para-elemental Planes</span>. The <strong><span class=\"lore-unwritten\" title=\"Entry not yet written\">Positive</span></strong> and <strong><span class=\"lore-unwritten\" title=\"Entry not yet written\">Negative Energy Planes</span></strong> act as opposite poles and, where those energies overlap with the elements, various <span class=\"lore-unwritten\" title=\"Entry not yet written\">Quasi-</span> and <span class=\"lore-unwritten\" title=\"Entry not yet written\">Para-quasi-elemental Planes</span> emerge.</p>"
+    },
+    {
+      "type": "html",
+      "id": "navigating-the-inners",
+      "html": "<h2>Navigating the Inners</h2>\n<p>Strange though it might seem to contemplate, a worldwalker has never been able to travel from one plane to the next without a guide or an appropriate spell. Even though the Inners overlap constantly, they are also infinite in the Prime directions.</p>\n<p>Think of it this way: if you are in the Plane of Water and have sufficient ability, you can move left and right, up and down, or forward and backward as easily as swimming on the Prime. Similarly, you continue to move timeward just like on the Prime.</p>\n<p>Most Inner Plane natives (like <em>elementals</em> or <em>genies</em>) and some experienced spellcasters can also move <strong>ana</strong> and <strong>kata</strong><sup class=\"lore-sidenote-ref\" role=\"button\" tabindex=\"0\" title=\"Jump to note 1\" aria-label=\"Note 1\" value=\"1\">1</sup>. If you were able to move in this direction, you could also travel wood- or acidward (ana) and ice- or rainbow-ward (kata). Indeed, being able to travel through this dimension is sufficient for most navigation a worldwalker might need through the planes.</p>"
+    },
+    {
+      "type": "html",
+      "id": "getting-home",
+      "html": "<h2>Getting Home</h2>\n<p>Unfortunately, navigating between the Inners isn't a walker's only trouble. Most would also like to (at some point) return to the Prime. To do this, you must have the ability to travel <strong>inward</strong> or <strong>outward</strong>. This comes naturally to <em>blinkdogs</em> and <em>ghosts</em>, and is why such creatures are able to 'disappear' and 'walk through walls'. They're actually passing through a higher dimension, then returning to the Prime.</p>\n<p>Mortal worldwalkers possess no such instinct. Without a native guide or a natural portal where planar edges of the Prime wear thin, travelling to or returning from the Inners requires magic capable of moving the caster through the <span class=\"lore-unwritten\" title=\"Entry not yet written\">Border Ethereal</span>. Even then, <em>Mapping Infinity</em> devotes no small sum of pages to caveats and warnings about losing the way along this border<sup class=\"lore-sidenote-ref\" role=\"button\" tabindex=\"0\" title=\"Jump to note 2\" aria-label=\"Note 2\" value=\"2\">2</sup>.</p>"
+    },
+    {
+      "type": "html",
+      "id": "the-plane-of-dreams",
+      "html": "<h2>The Plane of Dreams</h2>\n<p>More confusing still is the mysterious and poorly understood <strong>Plane of Dreams</strong>. This plane is the second 'sphere' in Azoth's model, and it sits cross-dimensionally with the other six Great Planes. Turning the map along this final 7th dimension folds the energy of dreams past and through the physical Inner Planes, revealing esoteric energies and the planes produced by them.</p>\n<p>The equator of this second sphere holds the four dream planes bound by an Elemental temperament (dry, wet, hot, and cold). And, just as the elemental sphere stretches towards the energy planes, the Plane of Dreams rises up into <strong>Imagination</strong> and sinks down into <strong>Nightmare</strong>.</p>\n<p>Taken together, these seven dimensions are enough to make even a seasoned worldwalker's head ache. Flat parchment can barely provide a map of a single Inner Plane, and even <em>{@spell N-dimensional Map}</em> offers only a pale projection of the truth. For all its strangeness, Azoth's model remains the closest thing mortals have to a representation of creation. With his spell (and an unpleasant deal of math) even infinity can be charted, as long as you don't mind a chart that requires some very unconventional folding to put away.</p>"
+    }
+  ],
+  "notes": [
+    {
+      "number": 1,
+      "html": "The term used by Azoth in <em>Mapping Infinity</em> and the most common way to refer to movement along this dimension."
+    },
+    {
+      "number": 2,
+      "html": "Azoth recommends carrying a plumb-bob made from pure gold, claiming it always leans faintly toward the Prime when suspended in a quiet pocket of elemental space."
+    }
+  ]
+}
