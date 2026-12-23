@@ -1,0 +1,201 @@
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { Router } from '@angular/router';
+import { NEVER, Subject } from 'rxjs';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+
+import { DndDataService } from 'src/app/shared/services/dnd-data.service';
+import { CaveComponent } from './cave.component';
+import { CAVE } from './world';
+
+describe('CaveComponent', () => {
+  let fixture: ComponentFixture<CaveComponent>;
+  let spells: Subject<unknown[]>;
+  const router = { navigateByUrl: vi.fn(), events: NEVER };
+  const element = () => fixture.nativeElement as HTMLElement;
+  const log = () => [...element().querySelectorAll('.cave-lines > *')].map(line => line.textContent);
+
+  function create(): void {
+    TestBed.resetTestingModule();
+    spells = new Subject();
+    TestBed.configureTestingModule({
+      imports: [CaveComponent],
+      providers: [
+        { provide: Router, useValue: router },
+        { provide: DndDataService, useValue: { getSpells: () => spells } }
+      ]
+    });
+    fixture = TestBed.createComponent(CaveComponent);
+    fixture.detectChanges();
+  }
+
+  async function type(command: string): Promise<void> {
+    const field = element().querySelector('input')!;
+    field.value = command;
+    field.dispatchEvent(new Event('input'));
+    element().querySelector('form')!.dispatchEvent(new Event('submit', { cancelable: true }));
+    await Promise.resolve();
+    fixture.detectChanges();
+  }
+
+  beforeEach(() => {
+    localStorage.clear();
+    vi.clearAllMocks();
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+    create();
+  });
+
+  afterEach(() => {
+    fixture.destroy();
+    vi.useRealTimers();
+  });
+
+  it('starts small, and opens up at the first light', async () => {
+    await type('look');
+    expect(log()).toEqual(['> look', CAVE.dark.look]);
+    expect(element().querySelector('.cave-grown')).toBeNull();
+
+    await type('light torch');
+    expect(element().querySelector('.cave-grown.cave-lit')).not.toBeNull();
+  });
+
+  it('keeps the map and your pack out of the way until you look at them', async () => {
+    const side = () => element().querySelector('.cave-side')?.textContent ?? '';
+    await type('map');
+    await type('light torch');
+    expect(side().trim()).toBe('');
+    expect(element().querySelector('.cave-open')).toBeNull();
+
+    await type('i');
+    expect(side()).toContain('a torch (lit)');
+    expect(side()).not.toContain('[@]');
+    expect(element().querySelector('.cave-open')).not.toBeNull();
+
+    await type('map');
+    expect(side()).toContain('[@]---?');
+    await type('e');
+    expect(side()).toContain('Underground Stream');
+
+    // a new visit starts with them put away again
+    fixture.destroy();
+    create();
+    await type('look');
+    expect(side().trim()).toBe('');
+  });
+
+  it('stays open when the light goes out', async () => {
+    await type('light torch. map');
+    element().dispatchEvent(new Event('focusin'));
+    spells.next([{ id: 'darkness', name: 'Darkness', level: '2', damageTypes: [] }]);
+    spells.complete();
+    await vi.waitFor(async () => {
+      await type('cast darkness');
+      expect(element().querySelector('.cave-lit')).toBeNull();
+    });
+    expect(element().querySelector('.cave-grown')).not.toBeNull();
+    expect(element().querySelector('.cave-side')?.textContent).toContain('too dark to read your map');
+  });
+
+  it('holds a cast until the spell list arrives', async () => {
+    await type('cast light');
+    expect(log()).toEqual(['> cast light']);
+    spells.next([{ id: 'light', name: 'Light', level: '0', damageTypes: [] }]);
+    spells.complete();
+    await vi.waitFor(() => {
+      fixture.detectChanges();
+      expect(element().querySelector('.cave-lit')).not.toBeNull();
+    });
+  });
+
+  it('knows a spell by its name alone, even before the spell list arrives', async () => {
+    await type('fire bolt');
+    expect(log()).toEqual(['> fire bolt']);
+    spells.next([{ id: 'fire-bolt', name: 'Fire Bolt', level: '0', damageTypes: ['fire'] }]);
+    spells.complete();
+    await vi.waitFor(() => {
+      fixture.detectChanges();
+      expect(log()).toHaveLength(2);
+    });
+    expect(log()[1]).not.toContain("don't know");
+  });
+
+  it('keeps commands in order when one has to wait', async () => {
+    await type('cast light');
+    await type('look');
+    await type('e');
+    expect(log()).toEqual(['> cast light']);
+    spells.next([{ id: 'light', name: 'Light', level: '0', damageTypes: [] }]);
+    spells.complete();
+    await vi.waitFor(() => {
+      fixture.detectChanges();
+      expect(log().at(-2)).toBe('Underground Stream');
+    });
+    expect(log().filter(line => line?.startsWith('> '))).toEqual(['> cast light', '> look', '> e']);
+    expect(log().indexOf('> look')).toBe(2);
+    // and back to answering at once
+    await type('look');
+    expect(log().at(-2)).toBe('Underground Stream');
+  });
+
+  it('draws the map with something to read out', async () => {
+    await type('light. map');
+    const map = element().querySelector('.cave-log pre')!;
+    expect(map.textContent).toContain('[@]---?');
+    expect(map.getAttribute('aria-label')).toContain('You are in: Unlighted Cave');
+  });
+
+  it('picks up where you left off, at full size', async () => {
+    await type('light. e');
+    fixture.destroy();
+    create();
+    expect(log()).toEqual(['You pick up where you left off.']);
+    expect(element().querySelector('.cave-grown.cave-lit')).not.toBeNull();
+    await type('look');
+    expect(log()).toContain('Underground Stream');
+  });
+
+  it('comes back small to a delve that never had a light', async () => {
+    await type('drop torch');
+    fixture.destroy();
+    create();
+    expect(log()).toEqual(['You pick up where you left off.']);
+    expect(element().querySelector('.cave-grown')).toBeNull();
+  });
+
+  it('shows the last lines for a moment before leaving, and starts over small next time', async () => {
+    await type('light. up');
+    await type('look');
+    expect(log().at(-1)).toContain('This gives you the rank of');
+    expect(router.navigateByUrl).not.toHaveBeenCalled();
+    vi.advanceTimersByTime(3000);
+    expect(router.navigateByUrl).toHaveBeenCalledWith('/');
+
+    fixture.destroy();
+    create();
+    expect(log()).toEqual([]);
+    expect(element().querySelector('.cave-grown')).toBeNull();
+    await type('i');
+    expect(log()[1]).toContain('a torch (unlit)');
+  });
+
+  it('starts over from nothing with "new", for testing', async () => {
+    await type('light. i. map. e');
+    await type('new');
+    expect(log()).toEqual([]);
+    expect(element().querySelector('.cave-grown, .cave-open, .cave-lit')).toBeNull();
+    await type('light. map');
+    expect(element().querySelector('.cave-side')?.textContent).not.toContain('Underground Stream');
+    expect(element().querySelector('.cave-grown')).not.toBeNull();
+  });
+
+  it('steps through earlier commands with the arrow keys', async () => {
+    await type('look');
+    await type('score');
+    const field = element().querySelector('input')!;
+    const press = (key: string) => field.dispatchEvent(new KeyboardEvent('keydown', { key }));
+    press('ArrowUp');
+    press('ArrowUp');
+    expect(field.value).toBe('look');
+    press('ArrowDown');
+    expect(field.value).toBe('score');
+  });
+});

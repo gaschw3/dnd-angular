@@ -5,11 +5,12 @@
         <h1 class="mt-4">404 Page Not Found</h1>
         <h2>Instead of the page you expected, you find yourself in a dark cave.</h2>
         <h4 class="opacity-75">It's pitch black. You are likely to be eaten by a grue.</h4>
-        <!-- easter egg: a tiny text adventure, loaded once the page settles -->
-        @defer (on idle) {
-          <app-cave-prompt />
-        }
       </div>
     </div>
   </div>
 </div>
+<!-- easter egg: a text adventure, loaded once the page settles. keep it inside @defer, or the whole cave ends up
+     in the main bundle -->
+@defer (on idle) {
+  <app-cave />
+}

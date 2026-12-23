@@ -1,0 +1,112 @@
+import { describe, expect, it } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+
+import { normalizeSpell } from 'src/app/models/spell';
+import { Game } from '../engine/game';
+import { exitRoom } from '../engine/map';
+import { newState } from '../engine/state';
+import { DIRECTIONS, Direction } from '../engine/types';
+import { VERB_WORDS } from '../engine/verbs';
+import { toSpellbook } from '../site-link';
+import { CAVE } from '.';
+import { CaveRoom, CaveThing, RoomId, ThingId } from './ids';
+import { TAGGED_SPELLS } from './spell-tags';
+
+// checks on how the cave is put together, for mistakes the types can't catch
+
+const rooms = Object.entries(CAVE.rooms) as [RoomId, CaveRoom][];
+const things = Object.entries(CAVE.things) as [ThingId, CaveThing][];
+const BACK: Record<Direction, Direction> = { north: 'south', south: 'north', east: 'west', west: 'east', up: 'down', down: 'up' };
+const STEP: Record<Direction, readonly [number, number, number]> = {
+  north: [0, 1, 0],
+  south: [0, -1, 0],
+  west: [-1, 0, 0],
+  east: [1, 0, 0],
+  up: [0, 0, 1],
+  down: [0, 0, -1]
+};
+const spells = toSpellbook(
+  JSON.parse(readFileSync(resolve(process.cwd(), 'src/assets/data/2024/spells.json'), 'utf8')).spell.map((spell: any) => normalizeSpell(spell))
+);
+// standing in a room with the light on
+const visit = (room: RoomId) => new Game(CAVE, { ...newState(CAVE, 1), room, lit: true }, spells);
+const passages = rooms.flatMap(([from, room]) =>
+  DIRECTIONS.flatMap(direction => {
+    const exit = room.exits[direction];
+    const to = exit && exitRoom(exit);
+    return to ? [{ from, direction, to }] : [];
+  })
+);
+
+describe('the cave', () => {
+  it('can be explored from end to end', () => {
+    const reached = new Set<RoomId>([CAVE.start]);
+    for (const room of reached) {
+      passages.filter(({ from }) => from === room).forEach(({ to }) => reached.add(to));
+    }
+    expect([...reached].sort()).toEqual(rooms.map(([id]) => id).sort());
+  });
+
+  it('lets you go back the way you came', () => {
+    const oneWay = passages.filter(({ from, direction, to }) => {
+      const back = CAVE.rooms[to].exits[BACK[direction]];
+      return !back || exitRoom(back) !== from;
+    });
+    expect(oneWay).toEqual([]);
+  });
+
+  it('gives every room its own spot and mark on its level', () => {
+    const spots = rooms.map(([, { at }]) => at.join());
+    const marks = rooms.map(([, { at, mark }]) => `${at[2]} ${mark}`);
+    expect(new Set(spots).size).toBe(spots.length);
+    expect(new Set(marks).size).toBe(marks.length);
+    // these mean something else on the map
+    expect(rooms.filter(([, { mark }]) => mark.length !== 1 || '@?^v|-'.includes(mark))).toEqual([]);
+  });
+
+  it('has rooms where their exits say they are', () => {
+    const crooked = passages.filter(({ from, direction, to }) => {
+      const gap = CAVE.rooms[to].at.map((value, axis) => value - CAVE.rooms[from].at[axis]);
+      // any distance is fine, as long as it's straight that way
+      return gap.some((value, axis) => Math.sign(value) !== STEP[direction][axis]);
+    });
+    expect(crooked).toEqual([]);
+  });
+
+  it('puts every thing in exactly one place', () => {
+    const placed = [...CAVE.carried, ...CAVE.everywhere, ...rooms.flatMap(([, room]) => room.things ?? [])];
+    expect([...placed].sort()).toEqual(things.map(([id]) => id).sort());
+  });
+
+  it('keeps nothing in its facts that a save would lose', () => {
+    expect(JSON.parse(JSON.stringify(CAVE.facts))).toEqual(CAVE.facts);
+  });
+
+  it('lets you examine everything by the name it goes by', () => {
+    const unclear = rooms.flatMap(([id, room]) =>
+      [...CAVE.carried, ...(room.things ?? [])].flatMap(thing => {
+        const { name } = CAVE.things[thing];
+        const called = typeof name === 'string' ? name : CAVE.things[thing].words[0];
+        const [{ text }] = visit(id).play(`examine ${called}`).lines;
+        return /^(You see no|Which do you mean)/.test(text) ? [`${id}: ${called}: ${text}`] : [];
+      })
+    );
+    expect(unclear).toEqual([]);
+  });
+
+  it('has an answer to every spell, everywhere', () => {
+    const silent = rooms.flatMap(([id]) =>
+      [...spells.values()].filter(spell => !visit(id).play(`cast ${spell.name}`).lines.length).map(spell => `${id}: ${spell.id}`)
+    );
+    expect(silent).toEqual([]);
+  });
+
+  it('has no sayings that hide a command', () => {
+    expect(Object.keys(CAVE.sayings).filter(saying => VERB_WORDS.has(saying))).toEqual([]);
+  });
+
+  it('only tags spells that exist', () => {
+    expect([...TAGGED_SPELLS.keys(), ...Object.keys(CAVE.spells.byId)].filter(id => !spells.has(id))).toEqual([]);
+  });
+});

@@ -7,7 +7,7 @@ import { RichTextPipe } from 'src/app/pipes/rich-text.pipe';
 import { IconComponent } from 'src/app/shared/icon/icon.component';
 import { LoreBlocksComponent } from '../lore-blocks/lore-blocks.component';
 
-// :::letter{from="…" to="…" date="…" signature="…" seal="red" sealed=true}
+// :::letter{from="" to="" date="" signature="" seal="red" sealed=true}
 //   seal: red, orange, gold, green, blue, purple, black, white
 //   sealed: starts folded with a wax seal that toggles the letter open and closed
 @Component({

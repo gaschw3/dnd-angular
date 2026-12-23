@@ -1,7 +1,12 @@
+import { Component } from '@angular/core';
+import { TestBed } from '@angular/core/testing';
+import { Router, provideRouter } from '@angular/router';
 import { describe, expect, it } from 'vitest';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
+import { routes } from 'src/app/app.routes';
+import { WAYS_OUT } from 'src/app/cave/world/ways-out';
 import { normalizeAncestry } from 'src/app/models/ancestry';
 import { normalizeBackground } from 'src/app/models/background';
 import { normalizeCondition } from 'src/app/models/condition';
@@ -80,24 +85,29 @@ function dataFiles(): string[] {
   ];
 }
 
+// the part of a link that leads nowhere, if any
+function brokenPart(href: string, index: Record<string, Set<string>>): string | undefined {
+  const path = href.split(/[?#]/)[0];
+  const segments = path.split('/').filter(Boolean);
+  const [route] = segments;
+  if (!index[route]) {
+    return undefined; // route without an id index
+  }
+  if (segments.length > 2) {
+    return path;
+  }
+  const id = segments[1] ?? '';
+  return id && !index[route].has(id) ? `/${route}/${id}` : undefined;
+}
+
 function findBrokenLinks(): string[] {
   const index = buildIdIndex();
   const broken = new Set<string>();
 
   const checkHref = (href: string) => {
-    const path = href.split('?')[0];
-    const segments = path.split('/').filter(Boolean);
-    const [route] = segments;
-    if (!index[route]) {
-      return; // route without an id index
-    }
-    if (segments.length > 2) {
-      broken.add(path);
-      return;
-    }
-    const id = segments[1] ?? '';
-    if (id && !index[route].has(id)) {
-      broken.add(`/${route}/${id}`);
+    const part = brokenPart(href, index);
+    if (part) {
+      broken.add(part);
     }
   };
 
@@ -162,5 +172,28 @@ describe('internal link integrity', () => {
 
     expect(newlyBroken, 'Links whose target does not exist').toEqual([]);
     expect(nowFixed, 'Entries in known-broken-links.json that now resolve; remove them').toEqual([]);
+  });
+});
+
+@Component({ template: '' })
+class BlankPage {}
+
+describe('ways out of the cave', () => {
+  it('all lead to a real page', async () => {
+    // the real addresses, without loading the pages behind them
+    const pages = routes.map(({ path, matcher, pathMatch }) => ({ ...(matcher ? { matcher } : { path }), pathMatch, component: BlankPage }));
+    TestBed.configureTestingModule({ providers: [provideRouter(pages)] });
+    const router = TestBed.inject(Router);
+    const index = buildIdIndex();
+
+    const lost: string[] = [];
+    for (const [name, address] of Object.entries(WAYS_OUT)) {
+      await router.navigateByUrl(address);
+      const page = router.routerState.snapshot.root.firstChild?.routeConfig;
+      if (!page || page.path === '**' || brokenPart(address, index)) {
+        lost.push(`${name}: ${address}`);
+      }
+    }
+    expect(lost).toEqual([]);
   });
 });
