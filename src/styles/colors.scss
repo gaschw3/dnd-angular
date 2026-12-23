@@ -20,6 +20,10 @@ h1 .text--op,
 .text--cp {
   color: var(--coin-cp) !important;
 }
+// prices that vary
+.text--varies {
+  color: color-mix(in srgb, var(--theme-text-color) 65%, transparent) !important;
+}
 
 // semantic colors
 :root {
