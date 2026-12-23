@@ -170,6 +170,7 @@ export class BookmarksTrayComponent {
       modified: 'Modified',
       caius: 'Caius',
       leg: 'Legendary',
+      consumable: 'Consumable',
       spell: 'Spellcaster'
     };
 
@@ -177,7 +178,8 @@ export class BookmarksTrayComponent {
       classes: 'Class',
       levels: 'Lvl',
       schools: 'School',
-      cat: 'Category',
+      magic: 'Magic',
+      attune: 'Attunement',
       rarity: 'Rarity',
       types: 'Type',
       categories: 'Type',

@@ -1,0 +1,38 @@
+import { slugify } from 'src/app/shared/helpers/text';
+import { readSpell } from '../spell-names';
+import { closest } from '../spelling';
+import { Spellbook } from '../types';
+import { stripArticle } from '../words';
+import { Verb } from './verb';
+
+const AIMED = /^(.+) (?:at|on|onto|to|into|toward|towards|against) (.+)$/;
+
+export const MAGIC = {
+  cast: {
+    words: ['cast'],
+    takes: 'words',
+    ask: 'Cast what?',
+    run: ctx => {
+      const named = readSpell(ctx.words, ctx.spells);
+      if (!named) {
+        const [, spell = ctx.words, whom = ''] = AIMED.exec(ctx.words) ?? [];
+        const aim = stripArticle(whom);
+        const near = nearest(slugify(spell), ctx.spells);
+        const text = `You don't know ${spell}. ${near ? `Did you mean ${near}?` : "Perhaps if you'd paid attention in class."}`;
+        return ctx.free(near ? ctx.offer(text, `cast ${near.toLowerCase()}${aim && ` at ${aim}`}`) : text);
+      }
+      const { id, aim } = named;
+      const target = aim ? ctx.find(aim, `cast ${id.replaceAll('-', ' ')} at`) : undefined;
+      if (aim && !target) {
+        return ctx.free('');
+      }
+      ctx.cast(id, target);
+      return '';
+    }
+  }
+} satisfies Record<string, Verb>;
+
+function nearest(id: string, spells: Spellbook): string | undefined {
+  const near = closest(id, spells.keys());
+  return near && spells.get(near)?.name;
+}

@@ -1,3 +1,20 @@
+.ref-table-wrapper {
+  container: ref-table / inline-size;
+}
+
+// columns with a showFrom
+@container ref-table (max-width: 25.99rem) {
+  .ref-from-medium {
+    display: none;
+  }
+}
+
+@container ref-table (max-width: 43.99rem) {
+  .ref-from-wide {
+    display: none;
+  }
+}
+
 .ref-table {
   margin-bottom: 0;
   width: 100%;

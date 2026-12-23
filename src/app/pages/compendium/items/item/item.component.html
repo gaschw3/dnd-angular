@@ -7,7 +7,7 @@
           [titleHtml]="it.hasHtmlName ? it.name : undefined"
           [source]="it.source"
         >
-          @if (it.typeLabel || it.rarityLabel || it.attunementLabel) {
+          @if (it.typeLabel || it.rarityLabel || it.attunementLabel || it.consumable) {
             <div detail-description class="display-header-pills">
               @if (it.typeLabel) {
                 <span class="display-meta-pill">
@@ -22,9 +22,14 @@
                 </span>
               }
               @if (it.attunementLabel; as attune) {
-                <span class="display-meta-pill">
+                <span class="display-meta-pill item-use-attune">
                   <span class="display-meta-label">Attunement</span>
                   <span class="display-meta-value">{{ attune }}</span>
+                </span>
+              }
+              @if (it.consumable) {
+                <span class="display-meta-pill item-use-consumable">
+                  <span class="display-meta-value">Consumable</span>
                 </span>
               }
             </div>
@@ -42,16 +47,46 @@
               <span class="display-meta-value">{{ it.weight }} lbs.</span>
             </span>
           }
-          @if (it.ac) {
+          @if (it.acText) {
             <span detail-meta class="display-meta-pill">
               <span class="display-meta-label">AC</span>
-              <span class="display-meta-value">{{ it.ac }}</span>
+              <span class="display-meta-value">{{ it.acText }}</span>
+            </span>
+          }
+          @if (it.strength) {
+            <span detail-meta class="display-meta-pill">
+              <span class="display-meta-label">Strength</span>
+              <span class="display-meta-value">{{ it.strength }}</span>
+            </span>
+          }
+          @if (it.stealth) {
+            <span detail-meta class="display-meta-pill">
+              <span class="display-meta-label">Stealth</span>
+              <span class="display-meta-value">Disadvantage</span>
             </span>
           }
           @if (it.damageText) {
             <span detail-meta class="display-meta-pill">
               <span class="display-meta-label">Damage</span>
               <span class="display-meta-value">{{ it.damageText }}</span>
+            </span>
+          }
+          @if (it.bonusText) {
+            <span detail-meta class="display-meta-pill">
+              <span class="display-meta-label">Bonus</span>
+              <span class="display-meta-value">{{ it.bonusText }}</span>
+            </span>
+          }
+          @if (it.chargesText) {
+            <span detail-meta class="display-meta-pill">
+              <span class="display-meta-label">Charges</span>
+              <span class="display-meta-value">{{ it.chargesText }}</span>
+            </span>
+          }
+          @if (it.poisonText) {
+            <span detail-meta class="display-meta-pill">
+              <span class="display-meta-label">Poison</span>
+              <span class="display-meta-value">{{ it.poisonText }}</span>
             </span>
           }
           @if (it.speedText) {

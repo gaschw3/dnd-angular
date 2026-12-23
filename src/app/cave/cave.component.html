@@ -1,0 +1,82 @@
+<div class="cave" [class.cave-lit]="view().lit" [class.cave-grown]="grown()" [class.cave-open]="mapOut() || packOut()">
+  <div class="cave-titlebar" aria-hidden="true">
+    <span class="cave-path">~/{{ path() }}</span>
+    @if (!view().vitals.full) {
+      <span class="cave-vitals" [class.cave-vitals-low]="view().vitals.low">{{ view().vitals.text }}</span>
+    }
+  </div>
+  <div class="cave-body">
+    <div class="cave-main">
+      @if (lines().length) {
+        <div #log class="cave-log" aria-live="polite">
+          <div class="cave-lines">
+            @for (line of lines(); track line.id) {
+              @if (line.kind === 'map') {
+                <pre class="cave-map" role="img" [attr.aria-label]="line.alt">{{ line.text }}</pre>
+              } @else {
+                <p class="cave-line" [class]="line.kind ? 'cave-' + line.kind : ''">{{ line.text }}</p>
+              }
+            }
+          </div>
+        </div>
+      }
+      @if (wayOut(); as leaving) {
+        <button #onward type="button" class="cave-onward" (click)="moveOn(leaving)">Press Enter to continue<span class="cave-cursor" aria-hidden="true">_</span></button>
+      } @else {
+        <form class="cave-form" (submit)="run($event, field)">
+          <span class="cave-caret" aria-hidden="true">&gt;</span>
+          <span class="cave-line-edit">
+            <!-- its own cursor is hidden, for a blinking underscore -->
+            <input
+              #field
+              id="cave-command"
+              name="command"
+              aria-label="Cave command"
+              class="cave-input-field"
+              autocomplete="off"
+              autocapitalize="off"
+              spellcheck="false"
+              [placeholder]="lines().length ? '' : '  try &quot;help&quot;'"
+              (input)="followCursor()"
+              (scroll)="followCursor()"
+              (keydown)="recall($event, field)"
+              (keydown.tab)="complete($event, field)"
+              (keydown.shift.tab)="complete($event, field, -1)"
+            />
+            <span class="cave-cursor" aria-hidden="true" [style.translate]="cursor()">_</span>
+          </span>
+        </form>
+      }
+    </div>
+    @if (grown()) {
+      <!-- the map and inventory commands say all of this out loud -->
+      <div class="cave-side" aria-hidden="true">
+        @if (mapOut()) {
+          <div class="cave-panel cave-panel-map">
+            @if (view().map; as map) {
+              <p class="cave-line cave-title">{{ map.title }}</p>
+              <pre class="cave-map">{{ map.text }}</pre>
+              <ul class="cave-list cave-key">
+                @for (entry of map.key; track entry) {
+                  <li>{{ entry }}</li>
+                }
+              </ul>
+            } @else {
+              <p class="cave-line">It's too dark to read your map.</p>
+            }
+          </div>
+        }
+        @if (packOut()) {
+          <div class="cave-panel">
+            <p class="cave-line cave-title">Carrying</p>
+            <ul class="cave-list">
+              @for (thing of view().carrying; track $index) {
+                <li>{{ thing }}</li>
+              }
+            </ul>
+          </div>
+        }
+      </div>
+    }
+  </div>
+</div>

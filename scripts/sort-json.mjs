@@ -124,8 +124,20 @@ function main() {
     process.exit(1);
   }
 
+  // Keep leading metadata objects (keys all starting with '_', like _pricing in items.json) pinned at the top
+  const isHeaderEntry = item => {
+    if (!item || typeof item !== 'object' || Array.isArray(item)) return false;
+    const keys = Object.keys(item);
+    return keys.length > 0 && keys.every(key => key.startsWith('_'));
+  };
+  let headerCount = 0;
+  while (headerCount < targetArray.length && isHeaderEntry(targetArray[headerCount])) {
+    headerCount++;
+  }
+
   // JS Array.prototype.sort is stable, so ties preserve existing relative order
-  targetArray.sort((a, b) => {
+  const sortable = targetArray.slice(headerCount);
+  sortable.sort((a, b) => {
     for (const { field, desc } of opts.by) {
       const cmp = compareValues(getValue(a, field), getValue(b, field));
       if (cmp !== 0) {
@@ -134,6 +146,7 @@ function main() {
     }
     return 0;
   });
+  targetArray.splice(headerCount, sortable.length, ...sortable);
 
   const bySummary = opts.by.map(s => (s.desc ? `${s.field}:desc` : s.field)).join(', ');
 

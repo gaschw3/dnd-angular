@@ -409,6 +409,7 @@ $change-variants: (
   font-size: 0.72rem;
   font-weight: 700;
   line-height: 1;
+  text-decoration: none;
   vertical-align: middle;
   background-color: var(--theme-input-bg, rgba(0, 0, 0, 0.25));
   border: 1px solid var(--theme-input-border, rgba(255, 255, 255, 0.22));
@@ -452,6 +453,21 @@ $change-variants: (
 
 .item-rarity-other {
   background-color: var(--rarity-other);
+}
+
+// attunement and consumable badges in the Items table, and their pills on the item card
+.item-use-attune {
+  --use-color: var(--item-attune);
+}
+
+.item-use-consumable {
+  --use-color: var(--item-consumable);
+}
+
+.item-use-attune,
+.item-use-consumable {
+  background-color: color-mix(in srgb, var(--use-color) 22%, var(--theme-input-bg, rgba(0, 0, 0, 0.18)));
+  border-color: color-mix(in srgb, var(--use-color) 70%, var(--theme-input-border, rgba(255, 255, 255, 0.2)));
 }
 
 // Colored CR tier pills for Bestiary table

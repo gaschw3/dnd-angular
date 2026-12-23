@@ -3,7 +3,8 @@ import { buildSearchText, capitalize, extractEntryText, titleCase } from 'src/ap
 import { ChangeType, normalizeChangeType } from './change';
 import { Entry } from './entry';
 
-export type ItemCategory = 'magic' | 'weapons' | 'armor' | 'normal' | 'treasure';
+export const ITEM_KINDS = ['weapons', 'armor', 'potions', 'wands', 'rings', 'wondrous', 'gear', 'mounts', 'treasure'] as const;
+export type ItemKind = (typeof ITEM_KINDS)[number];
 export const ITEM_RARITIES = ['none', 'common', 'uncommon', 'rare', 'very rare', 'legendary', 'artifact'] as const;
 
 export function raritySlug(rarity: string): string {
@@ -45,9 +46,25 @@ export interface RawItem {
   capPassenger?: number;
   capCargo?: number; // tons
   rarity?: string;
+  consumable?: boolean; // used up for good, whether in one go or a few
   hidden?: boolean; // hidden from table and search; only reachable by link
   items?: string[]; // names of the items in a group, like Artisan's Tools
   wondrous?: boolean;
+  staff?: boolean;
+  charges?: number;
+  recharge?: string; // when charges come back, like 'dawn'
+  // like '+1'; only bonuses that always apply while the item is in use
+  bonusWeapon?: string; // attack and damage
+  bonusWeaponAttack?: string;
+  bonusWeaponDamage?: string;
+  bonusAc?: string;
+  bonusSpellAttack?: string;
+  bonusSpellSaveDc?: string;
+  bonusSavingThrow?: string;
+  strength?: string; // needed to wear the armor at full speed
+  stealth?: boolean; // the armor gives disadvantage
+  poison?: boolean;
+  poisonTypes?: string[];
   weaponCategory?: string;
   baseItem?: string;
   property?: string[];
@@ -59,18 +76,25 @@ export interface RawItem {
 export interface Item extends Omit<RawItem, 'change'> {
   id: string;
   rarity: string;
+  consumable: boolean;
   hidden: boolean;
   change?: ChangeType;
 
   // display fields filled in by normalizeItem()
   plainName: string;
   hasHtmlName: boolean;
-  category: ItemCategory;
+  kind: ItemKind;
+  isMagic: boolean; // has a rarity; gems and art, whose rarity varies, don't count
   typeLabel: string;
+  tableType: string; // shorter, for the item table
   rarityLabel: string; // empty for mundane items
   raritySlug: string; // empty for mundane items; drives the rarity colour classes
   attunementLabel: string; // empty when attunement isn't needed
+  acText: string;
   damageText: string;
+  bonusText: string;
+  chargesText: string;
+  poisonText: string;
   speedText: string; // empty except mount
   vehicleStats: { label: string; value: string }[]; // empty except ship or skyship
   valueAmount: number;
@@ -82,8 +106,44 @@ export interface Item extends Omit<RawItem, 'change'> {
   searchText: string;
 }
 
-const ARMOR_TYPES = new Set(['LA', 'MA', 'HA', 'S']);
-const WEAPON_TYPES = new Set(['M', 'R']);
+// weapons and armor that can name the item they're based on
+const BASE_ITEM_TYPES = new Set(['M', 'R', 'LA', 'MA', 'HA', 'S']);
+
+// scrolls, and anything eaten, drunk or thrown; the mundane ones are gear
+const POTION_TYPES = new Set(['P', 'SC', 'EXP', 'FD']);
+
+const KIND_BY_TYPE: Record<string, ItemKind> = {
+  M: 'weapons',
+  R: 'weapons',
+  A: 'weapons',
+  WEN: 'weapons',
+  LA: 'armor',
+  MA: 'armor',
+  HA: 'armor',
+  S: 'armor',
+  AEN: 'armor',
+  WD: 'wands',
+  RD: 'wands',
+  RG: 'rings',
+  MNT: 'mounts',
+  TAH: 'mounts',
+  AIR: 'mounts',
+  VEH: 'mounts',
+  SHP: 'mounts',
+  $: 'treasure'
+};
+
+const BONUS_LABELS = [
+  ['bonusWeapon', 'attack and damage'],
+  ['bonusWeaponAttack', 'attack'],
+  ['bonusWeaponDamage', 'damage'],
+  ['bonusAc', 'AC'],
+  ['bonusSpellAttack', 'spell attack'],
+  ['bonusSpellSaveDc', 'spell save DC'],
+  ['bonusSavingThrow', 'saves']
+] as const;
+
+const POTION_NAME = /^(potion|elixir|philter|oil) of /i;
 
 const DAMAGE_TYPE: Record<string, string> = {
   B: 'bludgeoning',
@@ -120,6 +180,7 @@ export function normalizeItem(raw: RawItem): Item {
 
   const subtitleText = [typeLabel, formatItemRarity(rarity, raw.reqAttune)].filter(Boolean).join(', ');
   const damageText = formatItemDamage(raw);
+  const poisonText = capitalize((raw.poisonTypes ?? []).join(', '));
 
   return {
     ...raw,
@@ -129,13 +190,20 @@ export function normalizeItem(raw: RawItem): Item {
     plainName,
     hasHtmlName: String(raw.name || '').includes('<'),
     rarity,
+    consumable: !!raw.consumable,
     hidden: !!raw.hidden,
-    category: classifyItemCategory(raw.type, rarity),
+    kind: classifyItem(raw, isMundane),
+    isMagic: !isMundane && rarity !== 'varies',
     typeLabel,
+    tableType: formatTableType(raw, typeLabel),
     rarityLabel: isMundane ? '' : titleCase(rarity),
     raritySlug: isMundane ? '' : raritySlug(rarity),
     attunementLabel: formatAttunement(raw.reqAttune),
+    acText: formatArmorClass(raw),
     damageText,
+    bonusText: formatBonuses(raw),
+    chargesText: raw.charges ? `${raw.charges}${raw.recharge ? `, regains at ${raw.recharge}` : ''}` : '',
+    poisonText,
     speedText: formatMountSpeed(raw.speed),
     vehicleStats: formatVehicleStats(raw),
     valueAmount,
@@ -149,7 +217,9 @@ export function normalizeItem(raw: RawItem): Item {
       raw.source || '',
       rarity !== 'none' ? rarity : '',
       subtitleText,
+      raw.consumable ? 'consumable' : '',
       damageText,
+      poisonText,
       valueFormatted,
       raw.ac ? `AC ${raw.ac}` : '',
       extractEntryText(raw.entries)
@@ -157,25 +227,30 @@ export function normalizeItem(raw: RawItem): Item {
   };
 }
 
-function classifyItemCategory(type: string | undefined, rarity: string): ItemCategory {
-  const isTreasure = type ? type.includes('$') : false;
-  if (isTreasure) {
-    return 'treasure';
+function classifyItem(item: RawItem, isMundane: boolean): ItemKind {
+  const type = item.type ?? '';
+  // the mundane staves are spellcasting focuses
+  if (item.staff && type !== 'SCF') {
+    return 'wands';
   }
-  const isNoneRarity = !rarity || rarity.includes('none');
-  if (!isNoneRarity) {
-    return 'magic';
+  if (KIND_BY_TYPE[type]) {
+    return KIND_BY_TYPE[type];
   }
-  if (type && WEAPON_TYPES.has(type)) {
-    return 'weapons';
+  if (item.wondrous) {
+    return 'wondrous';
   }
-  if (type && ARMOR_TYPES.has(type)) {
-    return 'armor';
-  }
-  return 'normal';
+  return !isMundane && POTION_TYPES.has(type) ? 'potions' : 'gear';
 }
 
 function formatItemType(item: RawItem): string {
+  if (item.staff && item.type !== 'SCF') {
+    return 'Staff';
+  }
+  // P is mostly potions, plus poisons, herbs, grenades and feather tokens
+  if (item.type === 'P') {
+    return item.wondrous ? 'Wondrous item' : !item.poison && POTION_NAME.test(item.name) ? 'Potion' : 'Consumable';
+  }
+
   let info = '';
   if (item.wondrous && item.type) {
     info += 'Wondrous item, ';
@@ -219,6 +294,12 @@ function formatItemType(item: RawItem): string {
   return capitalize(info);
 }
 
+// magic weapons and armor go by their base item, like 'Longsword'; other weapons are just 'Martial Melee'
+function formatTableType(item: RawItem, typeLabel: string): string {
+  const base = !item.staff && BASE_ITEM_TYPES.has(item.type ?? '') ? item.baseItem : '';
+  return titleCase(base || typeLabel.replace(/^Wondrous item, | weapon$/g, ''));
+}
+
 function formatItemRarity(rarity: string, reqAttune: RawItem['reqAttune']): string {
   let text = rarity && rarity !== 'none' ? rarity : '';
   if (reqAttune) {
@@ -236,6 +317,34 @@ function formatAttunement(reqAttune: RawItem['reqAttune']): string {
     return '';
   }
   return reqAttune === true || reqAttune === 'true' ? 'Required' : capitalize(String(reqAttune));
+}
+
+function formatArmorClass(item: RawItem): string {
+  if (!item.ac) {
+    return '';
+  }
+  switch (item.type) {
+    case 'LA':
+      return `${item.ac} + Dex`;
+    case 'MA':
+      return `${item.ac} + Dex (max 2)`;
+    case 'S':
+      return `+${item.ac}`;
+    default:
+      return String(item.ac);
+  }
+}
+
+// '+2 attack and damage, AC'; anything with a different bonus follows after a semicolon
+function formatBonuses(item: RawItem): string {
+  const byAmount = new Map<string, string[]>();
+  for (const [key, label] of BONUS_LABELS) {
+    const amount = item[key];
+    if (amount) {
+      byAmount.set(amount, [...(byAmount.get(amount) ?? []), label]);
+    }
+  }
+  return [...byAmount].map(([amount, labels]) => `${amount} ${labels.join(', ')}`).join('; ');
 }
 
 function formatItemDamage(item: RawItem): string {
@@ -346,9 +455,8 @@ const typeTable: Record<string, string> = {
   SCF: 'spellcasting focus',
   AEN: 'armor enchantment',
   WEN: 'weapon enchantment',
-  P: 'consumable',
-  SC: 'consumable',
-  EXP: 'consumable',
+  SC: 'scroll',
+  EXP: 'explosive',
   WON: 'wondrous item',
   OTH: 'other',
   SB: 'spellbook'

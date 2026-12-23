@@ -4,6 +4,7 @@ import { relative, resolve } from 'node:path';
 
 import { MAX_ZOOM, WORLD_HEIGHT, WORLD_WIDTH } from 'src/app/pages/hexmap/map-config';
 import { normalizeClass } from 'src/app/models/dnd-class';
+import { isItem, normalizeItem } from 'src/app/models/item';
 import { GAZETTEER_FIELDS, GazetteerIndexEntry, GazetteerRegionFile } from 'src/app/models/gazetteer';
 import {
   MAP_LABEL_KINDS,
@@ -182,6 +183,22 @@ describe('JSON data asset integrity', () => {
       for (const item of entries) {
         expect(typeof item.name).toBe('string');
         expect(item.name.trim().length).toBeGreaterThan(0);
+      }
+    }
+  });
+
+  it('gives every item a type label, price, poison delivery type, and consumable flag where expected', () => {
+    const items = readJson('2024/items.json').filter(isItem).map(normalizeItem);
+    for (const item of items) {
+      expect(item.typeLabel, `${item.name} has no type label`).not.toBe('');
+      if (['P', 'SC', 'EXP', 'FD'].includes(item.type ?? '')) {
+        expect(item.consumable, `${item.name} should be consumable`).toBe(true);
+      }
+      if (item.poison) {
+        expect(item.poisonTypes?.length, `${item.name} should have poisonTypes`).toBeGreaterThan(0);
+      }
+      if (!item.hidden && item.rarity !== 'artifact' && item.rarity !== 'varies' && !item.items?.length) {
+        expect(item.value, `${item.name} should have a value`).toBeGreaterThan(0);
       }
     }
   });

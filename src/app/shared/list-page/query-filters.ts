@@ -95,6 +95,7 @@ export interface QueryFilters<D extends Codecs> {
   readonly values: { readonly [K in keyof D]: Signal<ValueOf<D[K]>> };
   readonly active: Signal<boolean>;
   set<K extends keyof D>(key: K, value: ValueOf<D[K]>): void;
+  patch(updates: Partial<QueryFilterValues<D>>): void;
   toggle<K extends ListKeys<D>>(key: K, item: ItemOf<ValueOf<D[K]>>): void;
   reset(): void;
   sync(extra?: Params): void; // uses replaceUrl, so no history entries
@@ -167,6 +168,10 @@ export function createQueryFilters<D extends Codecs>(
     set(key, value) {
       apply({ ...snapshot(), [key]: value });
       scheduleSync(definitions[key].debounce);
+    },
+    patch(updates) {
+      apply({ ...snapshot(), ...updates });
+      sync();
     },
     toggle(key, item) {
       const current = writable[key]() as unknown as readonly unknown[];

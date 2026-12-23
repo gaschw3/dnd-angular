@@ -3,20 +3,88 @@
 <app-filter-panel [active]="filters.active()" (cleared)="filters.reset()">
   <div class="display-filter-row">
     <div class="display-filter-group">
-      <span class="display-filter-label">Category</span>
+      <span class="display-filter-label">Type</span>
       <div class="display-chip-row">
-        @for (category of categoryOptions; track category.key) {
+        @for (kind of kindOptions; track kind.key) {
           <button
             type="button"
             class="display-chip-btn"
-            [class.active]="filters.values.cat() === category.key"
-            [attr.aria-pressed]="filters.values.cat() === category.key"
-            (click)="filters.set('cat', category.key)"
+            [class.active]="filters.values.type().includes(kind.key)"
+            [attr.aria-pressed]="filters.values.type().includes(kind.key)"
+            (click)="filters.toggle('type', kind.key)"
           >
-            {{ category.label }}
+            {{ kind.name }}
           </button>
         }
       </div>
+    </div>
+  </div>
+
+  <div class="display-filter-row">
+    <div class="display-filter-group">
+      <span class="display-filter-label">Category</span>
+      <div class="display-chip-row">
+        @for (option of magicOptions; track option.key) {
+          <button
+            type="button"
+            class="display-chip-btn"
+            [class.active]="filters.values.magic() === option.key"
+            [attr.aria-pressed]="filters.values.magic() === option.key"
+            (click)="filters.set('magic', filters.values.magic() === option.key ? 'any' : option.key)"
+          >
+            {{ option.name }}
+          </button>
+        }
+      </div>
+    </div>
+
+    <div class="display-filter-group">
+      <span class="display-filter-label">Rarity</span>
+      <div class="display-chip-row">
+        @for (rarity of rarityOptions; track rarity.key) {
+          <button
+            type="button"
+            class="display-chip-btn"
+            [attr.data-rarity]="rarity.slug"
+            [class.active]="filters.values.rarity().includes(rarity.key)"
+            [attr.aria-pressed]="filters.values.rarity().includes(rarity.key)"
+            (click)="toggleRarity(rarity.key)"
+          >
+            {{ rarity.name }}
+          </button>
+        }
+      </div>
+    </div>
+  </div>
+
+  <div class="display-filter-row">
+    <div class="display-filter-group">
+      <span class="display-filter-label">Attunement</span>
+      <div class="display-chip-row">
+        @for (option of attunementOptions; track option.key) {
+          <button
+            type="button"
+            class="display-chip-btn"
+            [class.active]="filters.values.attune() === option.key"
+            [attr.aria-pressed]="filters.values.attune() === option.key"
+            (click)="filters.set('attune', filters.values.attune() === option.key ? 'any' : option.key)"
+          >
+            {{ option.name }}
+          </button>
+        }
+      </div>
+    </div>
+
+    <div class="display-filter-group">
+      <button
+        type="button"
+        class="display-chip-btn"
+        [class.active]="filters.values.consumable()"
+        [attr.aria-pressed]="filters.values.consumable()"
+        (click)="filters.set('consumable', !filters.values.consumable())"
+      >
+        Consumable
+      </button>
     </div>
 
     @if (filters.active()) {
@@ -29,30 +97,10 @@
       </button>
     }
   </div>
-
-  <div class="display-filter-row">
-    <div class="display-filter-group">
-      <span class="display-filter-label">Rarity</span>
-      <div class="display-chip-row">
-        @for (rarity of rarityOptions; track rarity.key) {
-          <button
-            type="button"
-            class="display-chip-btn"
-            [attr.data-rarity]="rarity.slug"
-            [class.active]="filters.values.rarity().includes(rarity.key)"
-            [attr.aria-pressed]="filters.values.rarity().includes(rarity.key)"
-            (click)="filters.toggle('rarity', rarity.key)"
-          >
-            {{ rarity.label }}
-          </button>
-        }
-      </div>
-    </div>
-  </div>
 </app-filter-panel>
 
 <div class="row g-3 align-items-start">
-  <div class="col-xl-7 item-table">
+  <div class="col-xl-6 item-table">
     <app-search-bar
       idPrefix="item"
       itemLabel="items"
@@ -84,8 +132,11 @@
         } @else {
           {{ item.name }}
         }
-        @if (item.reqAttune) {
-          <span class="spell-tag-badge" title="Requires Attunement">A</span>
+        @if (item.attunementLabel) {
+          <span class="spell-tag-badge item-use-attune" title="Requires Attunement" aria-hidden="true">A</span>
+        }
+        @if (item.consumable) {
+          <span class="spell-tag-badge item-use-consumable" title="Consumable" aria-hidden="true">C</span>
         }
       </ng-template>
       <ng-template appTableCell="rarity" let-item>
@@ -98,7 +149,7 @@
     </app-reference-table>
   </div>
 
-  <div class="col-xl-5 display-detail-pane">
+  <div class="col-xl-6 display-detail-pane">
     <div class="display-detail-anchor d-xl-none"></div>
     @if (items.selected(); as item) {
       <app-item [item]="item" />

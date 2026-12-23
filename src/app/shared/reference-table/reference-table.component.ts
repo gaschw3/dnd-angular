@@ -36,6 +36,7 @@ export interface ReferenceTableColumn<T> {
   width?: string;
   align?: 'left' | 'center' | 'right';
   sortable?: boolean;
+  showFrom?: 'medium' | 'wide'; // left out while the table is narrower; for details the row's page repeats
   isHtml?: boolean;
   value?: (row: T) => string | number;
   sortValue?: (row: T) => string | number;
@@ -249,6 +250,9 @@ export class ReferenceTableComponent<T = any> implements OnInit {
       classes.push('text-center');
     } else if (col.align === 'right') {
       classes.push('text-end');
+    }
+    if (col.showFrom) {
+      classes.push(`ref-from-${col.showFrom}`);
     }
     const custom = col.cellClass?.(row);
     if (custom) {

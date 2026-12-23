@@ -551,7 +551,6 @@
     "rarity": "rare",
     "value": 200000,
     "reqAttune": true,
-    "wondrous": true,
     "entries": [
       "While attuned to this ring, you can bond it to the rigging of a ship of which you are the captain. It takes 30 minutes to bond the ship to the ring. WHen the ring is bonded to a ship, you can adjust the sails and steering wheel of that ship by shouting command words as long as you are within 300ft of the ship. When comandeering a ship this way you do not need any crew to perform those tasks.",
       {
@@ -3392,6 +3391,7 @@
     "reqAttune": "by a warlock",
     "weight": 2,
     "bonusSpellAttack": "+1",
+    "bonusSpellSaveDc": "+1",
     "entries": [
       "While holding this rod, you gain a +1 bonus to spell attack rolls and to the saving throw DCs of your warlock spells.",
       "In addition, you can regain one warlock spell slot as an action while holding the rod. You can't use this property again until you finish a long rest.",
@@ -3432,6 +3432,7 @@
     "srd": true,
     "type": "G",
     "rarity": "none",
+    "consumable": true,
     "weight": 1,
     "value": 1000,
     "entries": [
@@ -3464,6 +3465,7 @@
     "srd": true,
     "type": "G",
     "rarity": "none",
+    "consumable": true,
     "weight": 1,
     "value": 1000,
     "entries": [
@@ -3634,6 +3636,7 @@
     "srd": true,
     "type": "FD",
     "rarity": "none",
+    "consumable": true,
     "value": 4,
     "entries": [
       "One mug of common ale at a standard tavern or roadhouse."
@@ -3772,6 +3775,7 @@
     "srd": true,
     "type": "G",
     "rarity": "none",
+    "consumable": true,
     "value": 1000,
     "entries": [
       "As a Bonus Action, you can drink a vial of Antitoxin to gain Advantage on saving throws to avoid or end the Poisoned condition for 1 hour."
@@ -3968,7 +3972,6 @@
     "reqAttune": true,
     "weight": 6,
     "ac": 2,
-    "bonusAc": "+2",
     "entries": [
       "You gain a +2 bonus to AC against ranged attacks while you wield this shield. This bonus is in addition to the shield's normal bonus to AC. In addition, whenever an attacker makes a ranged attack against a target within 5 feet of you, you can use your reaction to become the target of the attack instead."
     ],
@@ -3986,8 +3989,9 @@
     "source": "DMG",
     "page": 258,
     "srd": true,
-    "type": "G",
+    "type": "P",
     "rarity": "none",
+    "consumable": true,
     "value": 2500,
     "poison": true,
     "entries": [
@@ -4164,6 +4168,7 @@
     "srd": true,
     "tier": "minor",
     "rarity": "rare",
+    "consumable": true,
     "value": 100000,
     "wondrous": true,
     "weight": 0.5,
@@ -4747,8 +4752,9 @@
     "source": "PHB'24",
     "page": 153,
     "srd": true,
-    "type": "G",
+    "type": "P",
     "rarity": "none",
+    "consumable": true,
     "value": 1000,
     "poison": true,
     "entries": [
@@ -4757,7 +4763,10 @@
     "_pricing": {
       "price": "100 gp -> 10 gp",
       "reason": "An extra 1d4 for a minute, single use. Was 100, the price of a horse."
-    }
+    },
+    "poisonTypes": [
+      "injury"
+    ]
   },
   {
     "name": "Battering Shield",
@@ -4791,6 +4800,7 @@
     "srd": true,
     "tier": "minor",
     "rarity": "rare",
+    "consumable": true,
     "wondrous": true,
     "weight": 0.0625,
     "entries": [
@@ -4814,6 +4824,7 @@
     "page": 136,
     "tier": "minor",
     "rarity": "common",
+    "consumable": true,
     "value": 600,
     "wondrous": true,
     "entries": [
@@ -4832,6 +4843,7 @@
     "page": 136,
     "tier": "minor",
     "rarity": "common",
+    "consumable": true,
     "value": 600,
     "wondrous": true,
     "entries": [
@@ -5222,6 +5234,7 @@
     "page": 152,
     "type": "P",
     "rarity": "none",
+    "consumable": true,
     "value": 10000,
     "entries": [
       "This tarry substance harvested from the dark boughs of the death's head willow is a powerful intoxicant. It can be smoked as a concentrate or injected directly into the bloodstream. A creature subjected to a dose of black sap cannot be {@condition charmed} or {@condition frightened} for 1d6 hours.",
@@ -5624,6 +5637,7 @@
     "page": 225,
     "type": "G",
     "rarity": "none",
+    "consumable": true,
     "entries": [
       "This volatile alchemical powder comes in a small pouch. When ignited by an open flame or a fuse, the powder explodes. Each creature within 5 feet of the exploding pouch must make a DC 13 Dexterity saving throw, taking 2d6 bludgeoning damage on a failed save, or half as much damage on a successful one.",
       "A character can bind multiple pouches of blasting powder together so they explode at the same time. Each additional pouch increases the damage by 1d6 (maximum of 10d6) and the blast radius by 5 feet (maximum of 20 feet)."
@@ -5639,6 +5653,7 @@
     "page": 152,
     "type": "P",
     "rarity": "none",
+    "consumable": true,
     "value": 5000,
     "entries": [
       "This bitter chartreuse concoction is distilled from a fungus native to the Blightshore badlands. The sickly green liqueur harbors potent psychedelic properties. Provided it is neither a construct nor undead, a creature subjected to a dose of blight ichor gains advantage on Intelligence and Wisdom checks, as well as vulnerability to psychic damage, for 1 hour. For each dose of blight ichor consumed, the creature must succeed on a DC 15 Constitution saving throw or become {@condition poisoned} for 1d6 hours and suffer the effects of a confusion spell for 1 minute. An undead creature subjected to a dose of blight ichor gains advantage on all Dexterity checks and is immune to the {@condition frightened} condition for 1 hour."
@@ -6027,6 +6042,7 @@
     "value": 3800,
     "type": "P",
     "rarity": "uncommon",
+    "consumable": true,
     "weight": 0.5,
     "entries": [
       "This bottle contains a breath of elemental air. When you inhale it, you either exhale it or hold it.",
@@ -6514,6 +6530,7 @@
     "srd": true,
     "type": "G",
     "rarity": "none",
+    "consumable": true,
     "value": 1,
     "entries": [
       "For 1 hour, a lit Candle sheds Bright Light in a 5-foot radius and Dim Light for an additional 5 feet."
@@ -6526,6 +6543,7 @@
     "srd": true,
     "tier": "major",
     "rarity": "legendary",
+    "consumable": true,
     "value": 1300000,
     "reqAttune": true,
     "wondrous": true,
@@ -6763,9 +6781,10 @@
     "source": "DMG",
     "page": 258,
     "srd": "Crawler Mucus (Contact)",
-    "type": "G",
+    "type": "P",
     "tier": "major",
     "rarity": "none",
+    "consumable": true,
     "value": 10000,
     "poison": true,
     "entries": [
@@ -7020,7 +7039,6 @@
     "value": 500000,
     "reqAttune": true,
     "wondrous": true,
-    "bonusSavingThrow": "+1",
     "entries": [
       "While attuned to this device, you have a +1 bonus to Intelligence saving throws. The first time you attune to the chronolometer, you choose one language you don't know. You subsequently know that language while attuned to the device.",
       {
@@ -7479,6 +7497,7 @@
     "srd": true,
     "type": "FD",
     "rarity": "none",
+    "consumable": true,
     "value": 6,
     "entries": [
       "One glass of common wine at a standard tavern or roadhouse."
@@ -8120,6 +8139,7 @@
     "srd": true,
     "tier": "major",
     "rarity": "uncommon",
+    "consumable": true,
     "value": 15000,
     "wondrous": true,
     "entries": [
@@ -8826,6 +8846,7 @@
     "source": "PotA",
     "page": 222,
     "rarity": "very rare",
+    "consumable": true,
     "value": 250000,
     "wondrous": true,
     "entries": [
@@ -8853,6 +8874,7 @@
     "source": "PotA",
     "page": 222,
     "rarity": "very rare",
+    "consumable": true,
     "value": 250000,
     "wondrous": true,
     "entries": [
@@ -8880,6 +8902,7 @@
     "source": "PotA",
     "page": 222,
     "rarity": "very rare",
+    "consumable": true,
     "value": 250000,
     "wondrous": true,
     "entries": [
@@ -8907,6 +8930,7 @@
     "source": "PotA",
     "page": 222,
     "rarity": "very rare",
+    "consumable": true,
     "value": 250000,
     "wondrous": true,
     "entries": [
@@ -8995,7 +9019,6 @@
     "value": 200000,
     "reqAttune": true,
     "wondrous": true,
-    "bonusSavingThrow": "+1",
     "entries": [
       "While attuned to this device, you have a +1 bonus to Strength saving throws, and you have darkvision out to a range of 60 feet. If you already have darkvision, its range increases by 30 feet.",
       {
@@ -9192,6 +9215,7 @@
     "source": "EGW",
     "page": 266,
     "rarity": "rare",
+    "consumable": true,
     "value": 50000,
     "wondrous": true,
     "entries": [
@@ -9331,8 +9355,6 @@
     "type": "AEN",
     "rarity": "rare",
     "value": 100000,
-    "weight": 20,
-    "ac": 14,
     "bonusAc": "+1",
     "entries": [
       "Armor that is imbued with the power of this enchantment often have dragon motifs worked into their design and they grant the wearer a +1 bonus to Armor Class and advantage on saving throws against the breath weapons of creatures that have the dragon type."
@@ -9392,8 +9414,9 @@
     "source": "DMG",
     "page": 258,
     "srd": true,
-    "type": "G",
+    "type": "P",
     "rarity": "none",
+    "consumable": true,
     "value": 3500,
     "poison": true,
     "entries": [
@@ -9670,6 +9693,7 @@
     "source": "EGW",
     "page": 267,
     "rarity": "uncommon",
+    "consumable": true,
     "value": 15000,
     "wondrous": true,
     "entries": [
@@ -9690,6 +9714,7 @@
     "srd": true,
     "tier": "minor",
     "rarity": "uncommon",
+    "consumable": true,
     "wondrous": true,
     "entries": [
       "Found in a small packet, this powder resembles very fine sand. There is enough of it for one use. When you use an action to throw the dust into the air, you and each creature and object within 10 feet of you become {@condition invisible} for 2d4 minutes. The duration is the same for all subjects, and the dust is consumed when its magic takes effect. If a creature affected by the dust attacks or casts a spell, the invisibility ends for that creature."
@@ -9712,6 +9737,7 @@
     "srd": true,
     "tier": "minor",
     "rarity": "uncommon",
+    "consumable": true,
     "wondrous": true,
     "entries": [
       "This small packet contains 1 pinch of dust. You can use an action to sprinkle it over water. The dust turns a cube of water 15 feet on a side into one marble-sized pellet, which floats or rests near where the dust was sprinkled. The pellet's weight is negligible.",
@@ -9735,6 +9761,7 @@
     "srd": true,
     "tier": "minor",
     "rarity": "rare",
+    "consumable": true,
     "wondrous": true,
     "entries": [
       "Found in a small container, this powder resembles very fine sand. It appears to be {@item dust of disappearance}, and an {@spell identify} spell reveals it to be such. There is enough of it for one use.",
@@ -9808,6 +9835,7 @@
     "srd": true,
     "tier": "major",
     "rarity": "very rare",
+    "consumable": true,
     "value": 1000000,
     "wondrous": true,
     "weight": 1,
@@ -9884,6 +9912,7 @@
     "srd": true,
     "tier": "minor",
     "rarity": "rare",
+    "consumable": true,
     "wondrous": true,
     "entries": [
       "This gem contains a mote of elemental energy. When you use an action to break the gem, an elemental is summoned as if you had cast the {@spell conjure elemental} spell, and the gem's magic is lost.",
@@ -9922,6 +9951,7 @@
     "type": "P",
     "tier": "minor",
     "rarity": "uncommon",
+    "consumable": true,
     "weight": 0.5,
     "entries": [
       "When you drink this potion, it cures any disease afflicting you, and it removes the {@condition blinded}, {@condition deafened}, {@condition paralyzed}, and {@condition poisoned} conditions. The clear red liquid has tiny bubbles of light in it."
@@ -10113,8 +10143,9 @@
     "source": "DMG",
     "page": 258,
     "srd": true,
-    "type": "G",
+    "type": "P",
     "rarity": "none",
+    "consumable": true,
     "value": 20000,
     "poison": true,
     "entries": [
@@ -10221,6 +10252,7 @@
     "page": 225,
     "type": "G",
     "rarity": "none",
+    "consumable": true,
     "entries": [
       "This acorn-sized sphere of brass contains a small amount of blasting powder and a clockwork trigger. An explosive seed can be thrown up to 30 feet as an action, detonating on impact. Each creature within 5 feet of the exploding seed must make a DC 10 Dexterity saving throw, taking 1d8 bludgeoning damage on a failed save, or half as much damage on a successful one."
     ],
@@ -10390,7 +10422,6 @@
     "value": 500000,
     "reqAttune": true,
     "wondrous": true,
-    "bonusSavingThrow": "+1",
     "entries": [
       "While attuned to this device, you have a +1 bonus to Charisma saving throws, and you have advantage on Charisma (Intimidation) checks.",
       {
@@ -10430,6 +10461,7 @@
     "source": "BREW",
     "page": 277,
     "rarity": "common",
+    "consumable": true,
     "value": 1300,
     "wondrous": true,
     "entries": [
@@ -10559,7 +10591,6 @@
     "rarity": "rare",
     "value": 200000,
     "wondrous": true,
-    "bonusWeapon": "+1",
     "charges": 24,
     "entries": [
       "A figurine of wondrous power is a statuette of a beast small enough to fit in a pocket. If you use an action to speak the command word and throw the figurine to a point on the ground within 60 feet of you, the figurine becomes a living creature. If the space where the creature would appear is occupied by other creatures or objects, or if there isn't enough space for the creature, the figurine doesn't become a creature.",
@@ -10733,6 +10764,7 @@
     "srd": true,
     "type": "FD",
     "rarity": "none",
+    "consumable": true,
     "value": 1000,
     "entries": [
       "One bottle of fine wine at a standard tavern or winery."
@@ -10942,6 +10974,7 @@
     "page": 268,
     "type": "P",
     "rarity": "none",
+    "consumable": true,
     "age": "modern",
     "entries": [
       "Dwarf experimentation has resulted in the creation of these small but deadly explosive devices in a few Thanes around the world. The recipe is a tightly protected secret and disseminating it would be considered high treason against the whole Dwarf civilization.",
@@ -11044,6 +11077,7 @@
     "srd": true,
     "tier": "major",
     "rarity": "uncommon",
+    "consumable": true,
     "value": 30000,
     "wondrous": true,
     "weight": 1,
@@ -11552,6 +11586,7 @@
     "page": 268,
     "type": "P",
     "rarity": "none",
+    "consumable": true,
     "weight": 2,
     "value": 3500,
     "entries": [
@@ -11569,6 +11604,7 @@
     "page": 268,
     "type": "G",
     "rarity": "none",
+    "consumable": true,
     "weight": 20,
     "value": 25000,
     "age": "renaissance",
@@ -11874,6 +11910,7 @@
     "srd": true,
     "type": "G",
     "rarity": "none",
+    "consumable": true,
     "weight": 3,
     "value": 1000,
     "entries": [
@@ -11912,6 +11949,7 @@
     "srd": true,
     "tier": "major",
     "rarity": "very rare",
+    "consumable": true,
     "value": 1000000,
     "reqAttune": true,
     "wondrous": true,
@@ -12315,6 +12353,7 @@
     "srd": true,
     "type": "G",
     "rarity": "none",
+    "consumable": true,
     "weight": 1,
     "value": 1000,
     "entries": [
@@ -13067,7 +13106,7 @@
       "protection from evil and good",
       "faerie fire",
       "shillelagh",
-      "speak with nautre"
+      "speak with nature"
     ],
     "lootTables": [
       "Magic Item Table F"
@@ -14073,6 +14112,7 @@
     "srd": "Restorative Ointment",
     "tier": "minor",
     "rarity": "uncommon",
+    "consumable": true,
     "wondrous": true,
     "entries": [
       "This glass jar, 3 inches in diameter, contains 1 dose of a thick mixture that smells faintly of aloe. The jar and its contents weigh ½ pound.",
@@ -14287,7 +14327,6 @@
     "weight": 10,
     "ac": 11,
     "bonusAc": "+1",
-    "bonusSavingThrow": "+1",
     "entries": [
       "Strange rituals have repurposed the body of a flesh golem into this partially sentient suit of leather armor. While wearing this armor, you gain a +1 bonus to AC and to saving throws against spells and other magical effects. In addition, you gain the following properties:",
       {
@@ -14864,8 +14903,9 @@
     "source": "DMG",
     "page": 258,
     "srd": true,
-    "type": "G",
+    "type": "P",
     "rarity": "none",
+    "consumable": true,
     "value": 7500,
     "poison": true,
     "entries": [
@@ -14947,6 +14987,7 @@
     "srd": true,
     "tier": "major",
     "rarity": "very rare",
+    "consumable": true,
     "value": 250000,
     "wondrous": true,
     "weight": 5,
@@ -15222,6 +15263,7 @@
     "page": 205,
     "type": "P",
     "rarity": "common",
+    "consumable": true,
     "weight": 1,
     "value": 200,
     "entries": [
@@ -15241,8 +15283,9 @@
     "source": "DMG",
     "page": 258,
     "srd": true,
-    "type": "G",
+    "type": "P",
     "rarity": "none",
+    "consumable": true,
     "value": 50000,
     "poison": true,
     "entries": [
@@ -15525,6 +15568,7 @@
     "name": "Moodmark Paint",
     "source": "GGR",
     "rarity": "common",
+    "consumable": true,
     "value": 600,
     "wondrous": true,
     "entries": [
@@ -15671,6 +15715,7 @@
     "page": 70,
     "type": "P",
     "rarity": "none",
+    "consumable": true,
     "value": 3000,
     "entries": [
       "This paste made from the muroosa bush is known to help prevent sunburn, but it is also a fire retardant. After spending 1 minute applying a quarter pint of muroosa balm to your skin, you gain resistance against fire damage for 1 hour.",
@@ -15687,6 +15732,7 @@
     "page": 138,
     "tier": "minor",
     "rarity": "common",
+    "consumable": true,
     "value": 2500,
     "wondrous": true,
     "entries": [
@@ -15813,6 +15859,7 @@
     "srd": true,
     "tier": "minor",
     "rarity": "rare",
+    "consumable": true,
     "value": 100000,
     "wondrous": true,
     "weight": 1,
@@ -15992,6 +16039,7 @@
     "srd": "Marvelous Pigments",
     "tier": "minor",
     "rarity": "rare",
+    "consumable": true,
     "wondrous": true,
     "weight": 1,
     "entries": [
@@ -16055,6 +16103,7 @@
     "srd": true,
     "type": "G",
     "rarity": "none",
+    "consumable": true,
     "weight": 1,
     "value": 10,
     "entries": [
@@ -16091,6 +16140,7 @@
     "type": "P",
     "tier": "minor",
     "rarity": "rare",
+    "consumable": true,
     "weight": 0.5,
     "entries": [
       "Beads of this cloudy gray oil form on the outside of its container and quickly evaporate. The oil can cover a Medium or smaller creature, along with the equipment it's wearing and carrying (one additional vial is required for each size category above Medium). Applying the oil takes 10 minutes. The affected creature then gains the effect of the {@spell etherealness} spell for 1 hour."
@@ -16117,6 +16167,7 @@
     "type": "P",
     "tier": "minor",
     "rarity": "rare",
+    "consumable": true,
     "weight": 0.5,
     "bonusWeapon": "+3",
     "entries": [
@@ -16142,6 +16193,7 @@
     "type": "P",
     "tier": "minor",
     "rarity": "uncommon",
+    "consumable": true,
     "weight": 0.5,
     "entries": [
       "This sticky black unguent is thick and heavy in the container, but it flows quickly when poured. The oil can cover a Medium or smaller creature, along with the equipment it's wearing and carrying (one additional vial is required for each size category above Medium). Applying the oil takes 10 minutes. The affected creature then gains the effect of a {@spell freedom of movement} spell for 8 hours.",
@@ -16165,8 +16217,9 @@
     "source": "DMG",
     "page": 258,
     "srd": true,
-    "type": "G",
+    "type": "P",
     "rarity": "none",
+    "consumable": true,
     "value": 10000,
     "poison": true,
     "entries": [
@@ -16186,6 +16239,7 @@
     "page": 70,
     "type": "P",
     "rarity": "none",
+    "consumable": true,
     "value": 2500,
     "entries": [
       "These dried leaves of the Olisuba tree, when steeped to make a tea, can help a body recover from strenuous activity. If you drink a dose of Olisuba tea during a long rest, your {@condition exhaustion} level is reduced by 2 instead of 1 at the end of that long rest."
@@ -16655,8 +16709,9 @@
     "source": "DMG",
     "page": 258,
     "srd": true,
-    "type": "G",
+    "type": "P",
     "rarity": "none",
+    "consumable": true,
     "value": 7500,
     "poison": true,
     "entries": [
@@ -16747,6 +16802,7 @@
     "source": "WDH",
     "page": 191,
     "rarity": "uncommon",
+    "consumable": true,
     "value": 3800,
     "wondrous": true,
     "entries": [
@@ -16879,6 +16935,7 @@
     "srd": true,
     "type": "G",
     "rarity": "none",
+    "consumable": true,
     "value": 500,
     "entries": [
       "Perfume comes in a 1-ounce vial. For 1 hour after applying Perfume to yourself, you have Advantage on Charisma (Persuasion) checks made to influence an Indifferent Humanoid within 5 feet of yourself."
@@ -16890,6 +16947,7 @@
     "page": 138,
     "tier": "minor",
     "rarity": "common",
+    "consumable": true,
     "value": 1300,
     "wondrous": true,
     "entries": [
@@ -16976,6 +17034,7 @@
     "type": "P",
     "tier": "minor",
     "rarity": "uncommon",
+    "consumable": true,
     "weight": 0.5,
     "entries": [
       "The next time you see a creature within 10 minutes after drinking this philter, you become {@condition charmed} by that creature for 1 hour. If the creature is of a species and gender you are normally attracted to, you regard it as your true love while you are {@condition charmed}. This potion's rose-hued, effervescent liquid contains one easy-to-miss bubble shaped like a heart."
@@ -17359,6 +17418,7 @@
     "page": 138,
     "tier": "minor",
     "rarity": "common",
+    "consumable": true,
     "value": 2500,
     "wondrous": true,
     "entries": [
@@ -17381,6 +17441,7 @@
     "type": "P",
     "tier": "minor",
     "rarity": "uncommon",
+    "consumable": true,
     "weight": 0.5,
     "entries": [
       "When you drink this potion, you can cast the {@spell animal friend} spell (save DC 13) for 1 hour at will. Agitating this muddy liquid brings little bits into view: a fish scale, a hummingbird tongue, a cat claw, or a squirrel hair."
@@ -17404,6 +17465,7 @@
     "page": 197,
     "type": "P",
     "rarity": "rare",
+    "consumable": true,
     "entries": [
       "When you drink this potion, you transform into a pool of water. You return to your true form after 10 minutes or if you are {@condition incapacitated} or die.",
       "You're under the following effects while in this form:",
@@ -17444,6 +17506,7 @@
     "type": "P",
     "tier": "minor",
     "rarity": "rare",
+    "consumable": true,
     "weight": 0.5,
     "entries": [
       "When you drink this potion, you gain the effect of the {@spell clairvoyance} spell. An eyeball bobs in this yellowish liquid but vanishes when the potion is opened."
@@ -17470,6 +17533,7 @@
     "type": "P",
     "tier": "minor",
     "rarity": "common",
+    "consumable": true,
     "weight": 0.5,
     "entries": [
       "When you drink this potion, you gain a climbing speed equal to your walking speed for 1 hour. During this time, you have advantage on Strength (Athletics) checks you make to climb. The potion is separated into brown, silver, and gray layers resembling bands of stone. Shaking the bottle fails to mix the colors."
@@ -17492,6 +17556,7 @@
     "type": "P",
     "tier": "minor",
     "rarity": "very rare",
+    "consumable": true,
     "weight": 0.5,
     "ability": {
       "static": {
@@ -17521,6 +17586,7 @@
     "resist": "cold",
     "tier": "minor",
     "rarity": "uncommon",
+    "consumable": true,
     "weight": 0.5,
     "entries": [
       "When you drink this potion, you gain resistance to the listed type of elemental damage damage for 1 hour.",
@@ -17539,6 +17605,7 @@
     "page": 62,
     "type": "P",
     "rarity": "common",
+    "consumable": true,
     "entries": [
       "When you drink this potion, you gain the effect of a {@spell comprehend languages} spell for 1 hour. This liquid is a clear concoction with bits of salt and soot swirling in it."
     ],
@@ -17557,6 +17624,7 @@
     "type": "P",
     "tier": "minor",
     "rarity": "uncommon",
+    "consumable": true,
     "weight": 0.5,
     "entries": [
       "When you drink this potion, you gain the \"reduce\" effect of the {@spell enlarge/reduce} spell for 1d4 hours (no concentration required). The red in the potion's liquid continuously contracts to a tiny bead and then expands to color the clear liquid around it. Shaking the bottle fails to interrupt this process."
@@ -17583,6 +17651,7 @@
     "type": "P",
     "tier": "minor",
     "rarity": "uncommon",
+    "consumable": true,
     "weight": 0.5,
     "entries": [
       "After drinking this potion, you can use a bonus action to exhale fire at a target within 30 feet of you. The target must make a DC 13 Dexterity saving throw, taking 4d6 fire damage on a failed save, or half as much damage on a successful one. The effect ends after you exhale the fire three times or when 1 hour has passed. This potion's orange liquid flickers, and smoke fills the top of the container and wafts out whenever it is opened."
@@ -17605,6 +17674,7 @@
     "type": "P",
     "tier": "minor",
     "rarity": "rare",
+    "consumable": true,
     "weight": 0.5,
     "ability": {
       "static": {
@@ -17634,6 +17704,7 @@
     "type": "P",
     "tier": "minor",
     "rarity": "rare",
+    "consumable": true,
     "weight": 0.5,
     "entries": [
       "When you drink this potion, you gain a flying speed equal to your walking speed for 1 hour and can hover. If you're in the air when the potion wears off, you fall unless you have some other means of staying aloft. This potion's clear liquid floats at the top of its container and has cloudy white impurities drifting in it."
@@ -17657,6 +17728,7 @@
     "type": "P",
     "tier": "minor",
     "rarity": "rare",
+    "consumable": true,
     "weight": 0.5,
     "ability": {
       "static": {
@@ -17685,6 +17757,7 @@
     "type": "P",
     "tier": "minor",
     "rarity": "rare",
+    "consumable": true,
     "weight": 0.5,
     "entries": [
       "When you drink this potion, you gain the effect of the {@spell gaseous form} spell for 1 hour (no concentration required) or until you end the effect as a bonus action. This potion's container seems to hold fog that moves and pours like water."
@@ -17710,6 +17783,7 @@
     "type": "P",
     "tier": "minor",
     "rarity": "uncommon",
+    "consumable": true,
     "weight": 0.5,
     "entries": [
       "You regain 4d4 + 4 hit points when you drink this potion. The potion's red liquid glimmers when agitated."
@@ -17733,6 +17807,7 @@
     "type": "P",
     "tier": "minor",
     "rarity": "uncommon",
+    "consumable": true,
     "weight": 0.5,
     "entries": [
       "When you drink this potion, you gain the \"enlarge\" effect of the {@spell enlarge/reduce} spell for 1d4 hours (no concentration required). The red in the potion's liquid continuously expands from a tiny bead to color the clear liquid around it and then contracts. Shaking the bottle fails to interrupt this process."
@@ -17757,6 +17832,7 @@
     "type": "P",
     "tier": "minor",
     "rarity": "common",
+    "consumable": true,
     "weight": 0.5,
     "value": 2500,
     "entries": [
@@ -17781,6 +17857,7 @@
     "type": "P",
     "tier": "minor",
     "rarity": "uncommon",
+    "consumable": true,
     "weight": 0.5,
     "entries": [
       "For 1 hour after drinking it, you gain 10 temporary hit points that last for 1 hour. For the same duration, you are under the effect of the {@spell bless} spell (no concentration required). This blue potion bubbles and steams as if boiling."
@@ -17808,6 +17885,7 @@
     "type": "P",
     "tier": "minor",
     "rarity": "uncommon",
+    "consumable": true,
     "weight": 0.5,
     "ability": {
       "static": {
@@ -17837,6 +17915,7 @@
     "type": "P",
     "tier": "minor",
     "rarity": "uncommon",
+    "consumable": true,
     "weight": 0.5,
     "entries": [
       "This potion's container looks empty but feels as though it holds liquid. When you drink it, you become {@condition invisible} for 1 hour. Anything you wear or carry is {@condition invisible} with you. The effect ends early if you attack or cast a spell."
@@ -17860,6 +17939,7 @@
     "type": "P",
     "tier": "minor",
     "rarity": "rare",
+    "consumable": true,
     "weight": 0.5,
     "entries": [
       "For 1 minute after you drink this potion, you have resistance to all damage. The potion's syrupy liquid looks like liquefied iron."
@@ -17882,6 +17962,7 @@
     "type": "P",
     "tier": "minor",
     "rarity": "very rare",
+    "consumable": true,
     "weight": 0.5,
     "entries": [
       "When you drink this potion, your physical age is reduced by 1d6 + 6 years, to a minimum of 13 years. Each time you subsequently drink a potion of longevity, there is 10 percent cumulative chance that you instead age by 1d6 + 6 years. Suspended in this amber liquid are a scorpion's tail, an adder's fang, a dead spider, and a tiny heart that, against all reason, is still beating. These ingredients vanish when the potion is opened."
@@ -17904,6 +17985,7 @@
     "page": 268,
     "type": "P",
     "rarity": "rare",
+    "consumable": true,
     "entries": [
       "The first time you cast a damage-dealing spell of 4th level or lower within 1 minute after drinking the potion, instead of rolling dice to determine the damage dealt, you can instead use the highest number possible for each die.",
       "This glowing purple liquid smells of sugar and plum, but it has a muddy taste."
@@ -17923,6 +18005,7 @@
     "type": "P",
     "tier": "minor",
     "rarity": "uncommon",
+    "consumable": true,
     "weight": 0.5,
     "entries": [
       "When you drink this potion, you gain the effect of the {@spell detect thoughts} spell (save DC 13). The potion's dense, purple liquid has an ovoid cloud of pink floating in it."
@@ -17950,6 +18033,7 @@
     "type": "P",
     "tier": "minor",
     "rarity": "uncommon",
+    "consumable": true,
     "weight": 0.5,
     "entries": [
       "This concoction looks, smells, and tastes like a {@item potion of healing} or other beneficial potion. However, it is actually poison masked by illusion magic. An {@spell identify} spell reveals its true nature.",
@@ -17974,6 +18058,7 @@
     "type": "P",
     "tier": "minor",
     "rarity": "rare",
+    "consumable": true,
     "weight": 0.5,
     "entries": [
       "When you drink this potion, you gain the effect of the {@spell haste} spell for 1 minute (no concentration required). The potion's yellow fluid is streaked with black and swirl on its own."
@@ -18001,6 +18086,7 @@
     "type": "P",
     "tier": "minor",
     "rarity": "rare",
+    "consumable": true,
     "weight": 0.5,
     "ability": {
       "static": {
@@ -18029,6 +18115,7 @@
     "type": "P",
     "tier": "minor",
     "rarity": "very rare",
+    "consumable": true,
     "weight": 0.5,
     "ability": {
       "static": {
@@ -18059,6 +18146,7 @@
     "type": "P",
     "tier": "minor",
     "rarity": "rare",
+    "consumable": true,
     "weight": 0.5,
     "entries": [
       "You regain 8d4 + 8 hit points when you drink this potion. The potion's red liquid glimmers when agitated."
@@ -18082,6 +18170,7 @@
     "type": "P",
     "tier": "minor",
     "rarity": "rare",
+    "consumable": true,
     "weight": 0.5,
     "entries": [
       "You regain 10d4 + 20 hit points when you drink this potion. The potion's red liquid glimmers when agitated."
@@ -18106,6 +18195,7 @@
     "type": "P",
     "tier": "minor",
     "rarity": "rare",
+    "consumable": true,
     "weight": 0.5,
     "entries": [
       "When you drink this potion, it removes any {@condition exhaustion} you are suffering and cures any disease or poison affecting you. For the next 24 hours, you regain the maximum number of hit points for any Hit Die you spend. The potion's crimson liquid regularly pulses with dull light, calling to mind a heartbeat."
@@ -18130,6 +18220,7 @@
     "type": "P",
     "tier": "minor",
     "rarity": "uncommon",
+    "consumable": true,
     "weight": 0.5,
     "entries": [
       "You can breathe underwater for 1 hour after drinking this potion. Its cloudy green fluid smells of the sea and has a jellyfish-like bubble floating in it."
@@ -18294,6 +18385,7 @@
     "srd": true,
     "type": "P",
     "rarity": "none",
+    "consumable": true,
     "value": 75000,
     "poison": true,
     "entries": [
@@ -18316,6 +18408,7 @@
     "srd": "Feather Token, Anchor",
     "tier": "minor",
     "rarity": "uncommon",
+    "consumable": true,
     "wondrous": true,
     "entries": [
       "This tiny object looks like a feather. Different types of feather tokens exist, each with a different single-use effect.",
@@ -18344,6 +18437,7 @@
     "srd": "Feather Token, Bird",
     "tier": "minor",
     "rarity": "rare",
+    "consumable": true,
     "wondrous": true,
     "entries": [
       "This tiny object looks like a feather. Different types of feather tokens exist, each with a different single-use effect.",
@@ -18370,6 +18464,7 @@
     "srd": "Feather Token, Fan",
     "tier": "minor",
     "rarity": "uncommon",
+    "consumable": true,
     "wondrous": true,
     "entries": [
       "This tiny object looks like a feather. Different types of feather tokens exist, each with a different single-use effect.",
@@ -18397,6 +18492,7 @@
     "srd": "Feather Token, Swan Boat",
     "tier": "minor",
     "rarity": "rare",
+    "consumable": true,
     "wondrous": true,
     "entries": [
       "This tiny object looks like a feather. Different types of feather tokens exist, each with a different single-use effect.",
@@ -18421,6 +18517,7 @@
     "srd": "Feather Token, Tree",
     "tier": "minor",
     "rarity": "uncommon",
+    "consumable": true,
     "wondrous": true,
     "value": 3800,
     "type": "P",
@@ -18450,6 +18547,7 @@
     "srd": "Feather Token, Whip",
     "tier": "minor",
     "rarity": "rare",
+    "consumable": true,
     "wondrous": true,
     "entries": [
       "This tiny object looks like a feather. Different types of feather tokens exist, each with a different single-use effect.",
@@ -18577,6 +18675,7 @@
     "srd": true,
     "type": "G",
     "rarity": "none",
+    "consumable": true,
     "weight": 2,
     "value": 50,
     "entries": [
@@ -19181,6 +19280,7 @@
     "page": 269,
     "type": "RG",
     "rarity": "rare",
+    "consumable": true,
     "value": 100000,
     "reqAttune": true,
     "entries": [
@@ -19225,6 +19325,7 @@
     "type": "RG",
     "tier": "major",
     "rarity": "legendary",
+    "consumable": true,
     "value": 10000000,
     "entries": [
       "While wearing this ring, you can use an action to expend 1 of its 3 charges to cast the {@spell wish} spell from it. The ring becomes nonmagical when you use the last charge."
@@ -19507,6 +19608,7 @@
     "source": "SKT",
     "page": 236,
     "rarity": "uncommon",
+    "consumable": true,
     "value": 15000,
     "reqAttune": true,
     "wondrous": true,
@@ -19979,7 +20081,6 @@
     "value": 100000,
     "reqAttune": true,
     "wondrous": true,
-    "bonusSavingThrow": "+1",
     "entries": [
       "While attuned to this device, you have a +1 bonus to Constitution saving throws. You periodically receive flashbacks of old memories, and you can unerringly recall any event that took place within the previous 30 days.",
       {
@@ -20139,6 +20240,7 @@
     "page": 205,
     "type": "P",
     "rarity": "common",
+    "consumable": true,
     "weight": 0.1,
     "value": 2500,
     "entries": [
@@ -20214,6 +20316,7 @@
     "srd": true,
     "tier": "major",
     "rarity": "very rare",
+    "consumable": true,
     "value": 500000,
     "reqAttune": true,
     "wondrous": true,
@@ -20304,6 +20407,7 @@
     "type": "SC",
     "tier": "minor",
     "rarity": "rare",
+    "consumable": true,
     "entries": [
       "Using an action to read the scroll encloses you in an {@condition invisible} barrier that extends from you to form a 5-foot-radius, 10-foot-high cylinder. For 5 minutes, this barrier prevents creatures of the listed type from entering or affecting anything within the cylinder. The cylinder moves with you and remains centered on you. However, if you move in such a way that a creature would be inside the cylinder, the effect ends. A creature can attempt to overcome the barrier by using an action to make a DC 15 Charisma check. On a success, the creature ceases to be affected by the barrier.",
       "Some possible creature types include Aberrations, Beasts, Celestials, Elementals, Fey, Fiends, Plants, or Undead."
@@ -20321,6 +20425,7 @@
     "baseItem": "dart",
     "type": "R",
     "rarity": "uncommon",
+    "consumable": true,
     "value": 3800,
     "weight": 0.25,
     "weaponCategory": "simple",
@@ -20394,8 +20499,9 @@
     "source": "DMG",
     "page": 258,
     "srd": true,
-    "type": "G",
+    "type": "P",
     "rarity": "none",
+    "consumable": true,
     "value": 5000,
     "poison": true,
     "entries": [
@@ -20513,6 +20619,7 @@
     "page": 99,
     "type": "P",
     "rarity": "none",
+    "consumable": true,
     "value": 25000,
     "entries": [
       "A shatterstick is a nonmagical, 12-inch-long, 4-pound stake made of blue-tinged infernal iron mined on Cania, the eighth layer of the Nine Hells. When embedded in earth or pounded into solid rock, the stake emits a seismic vibration in a 20-foot radius centered on itself for 1 minute, shaking the ground in that area for the duration. When the effects ends, the shatterstick breaks apart, becoming useless, and all structures within 20 feet of it take 35 (10d6) bludgeoning damage."
@@ -20823,6 +20930,7 @@
     "page": 205,
     "type": "P",
     "rarity": "common",
+    "consumable": true,
     "weight": 1,
     "value": 500,
     "entries": [
@@ -20924,6 +21032,7 @@
     "page": 198,
     "type": "A",
     "rarity": "rare",
+    "consumable": true,
     "value": 100000,
     "bonusWeapon": "+2",
     "entries": [
@@ -21067,6 +21176,7 @@
     "page": 268,
     "type": "P",
     "rarity": "none",
+    "consumable": true,
     "weight": 2,
     "entries": [
       "As an action, a character can throw a grenade at a point up to 60 feet away.",
@@ -21083,6 +21193,7 @@
     "page": 152,
     "type": "P",
     "rarity": "none",
+    "consumable": true,
     "value": 5000,
     "entries": [
       "Soothsalts are derived from a naturally occurring crystalline substance discovered throughout the wilds of the Miskath Strand. The crimson crystals have been mined from cavernous veins like those in the mouth of the Miskath Pit and found within smaller geode formations near sites ravaged by the Calamity. Soothsalts are consumed orally in lozenge-sized doses, and frequent users can be identified by the telltale crimson stain around their mouths. A creature subjected to a dose of soothsalts gains advantage on all Intelligence checks for 1d4 hours.",
@@ -21098,6 +21209,7 @@
     "source": "BGDIA",
     "page": 225,
     "rarity": "uncommon",
+    "consumable": true,
     "value": 15000,
     "wondrous": true,
     "entries": [
@@ -21165,6 +21277,7 @@
     "srd": true,
     "tier": "minor",
     "rarity": "rare",
+    "consumable": true,
     "wondrous": true,
     "entries": [
       "This viscous, milky-white substance can form a permanent adhesive bond between any two objects. It must be stored in a jar or flask that has been coated inside with {@item oil of slipperiness}. When found, a container contains 1d6 + 1 ounces.",
@@ -21231,6 +21344,7 @@
     "type": "SC",
     "tier": "minor",
     "rarity": "common",
+    "consumable": true,
     "entries": [
       "A Spell Scroll (Leveled) is a magic item that bears the words of a leveled spell, determined by the scroll's creator. If the spell is of a level you can cast, you can read the scroll and cast the spell using its normal casting time and without providing any Material components.",
       "If spell is of a higher level than you can normally cast, you must make an ability check using your spellcasting ability to determine whether you cast it successfully. The DC is 10 plus the level of the spell on the scroll. On a failed check, the spell disappears from the scroll.",
@@ -21253,6 +21367,7 @@
     "type": "SC",
     "tier": "major",
     "rarity": "legendary",
+    "consumable": true,
     "value": 2500000,
     "entries": [
       "The 3rd Age ended when Gods (or Elder Dragons, or Primordials, or maybe extremely powerful Archmages, depending on who you ask) created the Weave that binds and restricts magic. This blank scroll is constructed around an Occultum coin and allows magic beyond those normal restrictions if specific components and spellforms are found and scribed onto it.",
@@ -21275,6 +21390,7 @@
     "type": "SC",
     "tier": "minor",
     "rarity": "common",
+    "consumable": true,
     "entries": [
       "A cantrip scroll bears the words of a cantrip, determined by the scroll's creator. You can read the scroll and cast the cantrip using its normal casting time and without providing any Material components.",
       "If the spell requires a saving throw or an attack roll, the spell save DC is 13, and the attack bonus is +5. The scroll disintegrates when the casting is completed."
@@ -22883,6 +22999,7 @@
     "srd": true,
     "tier": "major",
     "rarity": "legendary",
+    "consumable": true,
     "value": 2500000,
     "reqAttune": "by a creature of good alignment",
     "wondrous": true,
@@ -22934,6 +23051,7 @@
     "srd": true,
     "tier": "major",
     "rarity": "legendary",
+    "consumable": true,
     "value": 2500000,
     "reqAttune": "by a creature of evil alignment",
     "wondrous": true,
@@ -22980,6 +23098,7 @@
     "page": 244,
     "type": "P",
     "rarity": "none",
+    "consumable": true,
     "entries": [
       "A tangler grenade is an alchemical, nonmagical item with an ovoid resin shell that shatters on impact. An as action, a creature can throw a tangler grenade at a point up to 60 feet away. Each creature within 10 feet of a shattered tangler grenade must succeed on a DC 15 Dexterity saving throw or be {@condition restrained} by sticky white webs. As an action, a creature can try to free itself or another creature within its reach from the webs, doing so with a successful DC 20 Strength (Athletics) check. A gallon of alcohol dissolves the webs produced by a single tangler grenade. Otherwise, the webs dissolve on their own after 1 hour, freeing any creatures {@condition restrained} by them."
     ],
@@ -23013,6 +23132,7 @@
     "page": 32,
     "type": "P",
     "rarity": "none",
+    "consumable": true,
     "entries": [
       "Tej is an amber-colored, fermented drink made from honey. It's more common and popular in Ixalan than beer or ale.."
     ]
@@ -23134,6 +23254,7 @@
     "page": 70,
     "type": "P",
     "rarity": "none",
+    "consumable": true,
     "value": 2000,
     "entries": [
       "This thick marsh root tastes bitter but is thought to aid digestive health. When you use an action to consume a dose, you gain advantage on saving throws against the effects of poisonous or toxic substances for 8 hours."
@@ -23219,7 +23340,6 @@
     "value": 100000,
     "reqAttune": true,
     "wondrous": true,
-    "bonusSavingThrow": "+1",
     "entries": [
       "While attuned to this device, you have a +1 bonus to Dexterity saving throws and you always know which way is north. Additionally, you can cast the longstrider spell on yourself at will.",
       {
@@ -23510,6 +23630,7 @@
     "srd": true,
     "type": "G",
     "rarity": "none",
+    "consumable": true,
     "weight": 1,
     "value": 1,
     "entries": [
@@ -23521,8 +23642,9 @@
     "source": "DMG",
     "page": 258,
     "srd": true,
-    "type": "G",
+    "type": "P",
     "rarity": "none",
+    "consumable": true,
     "value": 15000,
     "poison": true,
     "entries": [
@@ -24922,8 +25044,9 @@
     "source": "DMG",
     "page": 258,
     "srd": true,
-    "type": "G",
+    "type": "P",
     "rarity": "none",
+    "consumable": true,
     "value": 10000,
     "poison": true,
     "entries": [
@@ -24992,6 +25115,7 @@
     "srd": true,
     "tier": "minor",
     "rarity": "uncommon",
+    "consumable": true,
     "wondrous": true,
     "entries": [
       "This tube holds milky liquid with a strong alcohol smell. You can use an action to pour the contents of the tube onto a surface within reach. The liquid instantly dissolves up to 1 square foot of adhesive it touches, including {@item sovereign glue}."
@@ -25111,6 +25235,7 @@
     "page": 251,
     "type": "P",
     "rarity": "rare",
+    "consumable": true,
     "value": 25000,
     "entries": [
       "Any creature that sprinkles the contents of a Vial of Stardust over itself gains the ability to cast the {@spell dream} spell once as an action (spell save DC 15), requiring no components."
@@ -26081,7 +26206,6 @@
     "value": 200000,
     "reqAttune": true,
     "wondrous": true,
-    "bonusSavingThrow": "+1",
     "entries": [
       "While attuned to this device, you have a +1 bonus to Wisdom saving throws, and you can use an action to cast the {@spell dancing lights}, {@spell guidance}, or {@spell message} cantrips.",
       {
@@ -26197,6 +26321,7 @@
     "page": 205,
     "type": "P",
     "rarity": "common",
+    "consumable": true,
     "weight": 1,
     "value": 2500,
     "entries": [
@@ -26342,6 +26467,7 @@
     "page": 70,
     "type": "P",
     "rarity": "none",
+    "consumable": true,
     "value": 7500,
     "entries": [
       "A dark blue oil can be extracted from the rare fruit of the willowshade plant. A creature can use its action to apply the oil to another creature that has been {@condition petrified} for less than 1 minute, causing the {@condition petrified} condition on that creature to end at the start of what would be that creature's next turn."
@@ -26574,7 +26700,8 @@
     ],
     "dmg1": "1d6",
     "dmgType": "B",
-    "dmg2": "1d8"
+    "dmg2": "1d8",
+    "staff": true
   },
   {
     "name": "Wreath of the Prism",
@@ -26638,6 +26765,7 @@
     "page": 205,
     "type": "P",
     "rarity": "common",
+    "consumable": true,
     "weight": 0.1,
     "value": 100,
     "entries": [
@@ -26697,8 +26825,9 @@
     "source": "DMG",
     "page": 258,
     "srd": true,
-    "type": "G",
+    "type": "P",
     "rarity": "none",
+    "consumable": true,
     "value": 30000,
     "poison": true,
     "entries": [
@@ -26718,6 +26847,7 @@
     "page": 205,
     "type": "P",
     "rarity": "none",
+    "consumable": true,
     "weight": 1,
     "value": 100,
     "entries": [
@@ -26741,6 +26871,7 @@
     "page": 205,
     "type": "P",
     "rarity": "none",
+    "consumable": true,
     "weight": 1,
     "value": 1000,
     "entries": [
@@ -26862,6 +26993,7 @@
     "source": "BREW",
     "tier": "minor",
     "rarity": "uncommon",
+    "consumable": true,
     "value": 15000,
     "wondrous": true,
     "weight": 0.5,
@@ -27218,6 +27350,7 @@
     "source": "BREW",
     "type": "WEN",
     "rarity": "uncommon",
+    "consumable": true,
     "value": 15000,
     "weight": 0,
     "entries": [
@@ -27458,6 +27591,7 @@
     "type": "FD",
     "tier": "minor",
     "rarity": "common",
+    "consumable": true,
     "weight": 0.5,
     "entries": [
       "This drink from a legendary brewing Monastery in Denari smells strongly of pepper and fainly of ash.",
@@ -27478,6 +27612,7 @@
     "type": "FD",
     "tier": "minor",
     "rarity": "uncommon",
+    "consumable": true,
     "weight": 0.5,
     "entries": [
       "This 'drink' from a legendary brewing Monastery in Denari is certainly not whiskey, but some do consider it <em>technically</em> potable. Legends say it was originally brewed by a long lost offshoot of mole-like Dwarves discovered in the Veins of the Earth, but there have never been confirmed sightings of such a creature.",
@@ -27497,6 +27632,7 @@
     "type": "FD",
     "tier": "minor",
     "rarity": "common",
+    "consumable": true,
     "weight": 0.5,
     "entries": [
       "This drink from a legendary brewing Monastery in Denari is made with honey produced in hives controlled by the Archdruid of Swarms. It is infused with subtle natural magic the confers a very small amount of magical healing.",
@@ -27517,6 +27653,7 @@
     "type": "FD",
     "tier": "minor",
     "rarity": "uncommon",
+    "consumable": true,
     "weight": 0.5,
     "entries": [
       "This drink from a legendary brewing Monastery in Denari is the most rare and fantastic of their products and is created in small batches on one of the floating battle cubes of Acheron. Drinking a shot of this swirling amber liquid streaked with vibrant red empowers you with some small amout of the Glory competed for in the eternal combats of Acheron.",

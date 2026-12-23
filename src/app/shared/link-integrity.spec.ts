@@ -1,7 +1,20 @@
+import { Component, Injector, runInInjectionContext } from '@angular/core';
+import { TestBed } from '@angular/core/testing';
+import { ActivatedRoute, Params, Router, provideRouter } from '@angular/router';
+import { BehaviorSubject } from 'rxjs';
 import { describe, expect, it } from 'vitest';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
+import { routes } from 'src/app/app.routes';
+import { Game } from 'src/app/cave/engine/game';
+import { newState } from 'src/app/cave/engine/state';
+import { toSpellbook } from 'src/app/cave/site-link';
+import { CAVE } from 'src/app/cave/world';
+import { DAMAGE_TAGS } from 'src/app/cave/world/ids';
+import { WAYS_OUT, addressOf } from 'src/app/cave/world/ways-out';
+import { SCHOOLS } from 'src/app/cave/world/chasm';
+import { LIFT_BUTTONS } from 'src/app/cave/world/mines';
 import { normalizeAncestry } from 'src/app/models/ancestry';
 import { normalizeBackground } from 'src/app/models/background';
 import { normalizeCondition } from 'src/app/models/condition';
@@ -13,6 +26,8 @@ import { hasKnownFeatureType, normalizeOtherFeature } from 'src/app/models/other
 import { flattenMapLocations, mapEntryId } from 'src/app/models/map-location';
 import { normalizeRule } from 'src/app/models/rule';
 import { normalizeSpell } from 'src/app/models/spell';
+import { createItemFilters } from 'src/app/pages/compendium/items/item-filters';
+import { createSpellFilters } from 'src/app/pages/compendium/spells/spell-filters';
 import { isRenderedTag, transformLinks } from './helpers/linkmaker';
 import { RULE_FILES } from './services/dnd-data.service';
 
@@ -80,24 +95,29 @@ function dataFiles(): string[] {
   ];
 }
 
+// the part of a link that leads nowhere, if any
+function brokenPart(href: string, index: Record<string, Set<string>>): string | undefined {
+  const path = href.split(/[?#]/)[0];
+  const segments = path.split('/').filter(Boolean);
+  const [route] = segments;
+  if (!index[route]) {
+    return undefined; // route without an id index
+  }
+  if (segments.length > 2) {
+    return path;
+  }
+  const id = segments[1] ?? '';
+  return id && !index[route].has(id) ? `/${route}/${id}` : undefined;
+}
+
 function findBrokenLinks(): string[] {
   const index = buildIdIndex();
   const broken = new Set<string>();
 
   const checkHref = (href: string) => {
-    const path = href.split('?')[0];
-    const segments = path.split('/').filter(Boolean);
-    const [route] = segments;
-    if (!index[route]) {
-      return; // route without an id index
-    }
-    if (segments.length > 2) {
-      broken.add(path);
-      return;
-    }
-    const id = segments[1] ?? '';
-    if (id && !index[route].has(id)) {
-      broken.add(`/${route}/${id}`);
+    const part = brokenPart(href, index);
+    if (part) {
+      broken.add(part);
     }
   };
 
@@ -162,5 +182,74 @@ describe('internal link integrity', () => {
 
     expect(newlyBroken, 'Links whose target does not exist').toEqual([]);
     expect(nowFixed, 'Entries in known-broken-links.json that now resolve; remove them').toEqual([]);
+  });
+});
+
+@Component({ template: '' })
+class BlankPage {}
+
+describe('ways out of the cave', () => {
+  it('all lead to a real page', async () => {
+    // the real addresses, without loading the pages behind them
+    const pages = routes.map(({ path, matcher, pathMatch }) => ({ ...(matcher ? { matcher } : { path }), pathMatch, component: BlankPage }));
+    TestBed.configureTestingModule({ providers: [provideRouter(pages)] });
+    const router = TestBed.inject(Router);
+    const index = buildIdIndex();
+
+    const lost: string[] = [];
+    for (const [name, address] of Object.entries(WAYS_OUT)) {
+      await router.navigateByUrl(address);
+      const page = router.routerState.snapshot.root.firstChild?.routeConfig;
+      if (!page || page.path === '**' || brokenPart(address, index)) {
+        lost.push(`${name}: ${address}`);
+      }
+    }
+    expect(lost).toEqual([]);
+  });
+
+  // a list page, with nothing around it but the address
+  function openList<T>(create: () => T): { page: T; open: (address: string) => void } {
+    const queryParams = new BehaviorSubject<Params>({});
+    TestBed.configureTestingModule({ providers: [{ provide: ActivatedRoute, useValue: { queryParams } }] });
+    const page = runInInjectionContext(TestBed.inject(Injector), create);
+    return { page, open: address => queryParams.next(TestBed.inject(Router).parseUrl(address).queryParams) };
+  }
+
+  it('that lead to the items list something, and only what they say', () => {
+    const items = readJson('2024/items.json').filter(isItem).map(normalizeItem).filter((item: any) => !item.hidden);
+    const { page, open } = openList(createItemFilters);
+    for (const [label, filters] of Object.entries(LIFT_BUTTONS)) {
+      open(addressOf('items', filters));
+      const listed = page.apply(items);
+      expect(listed.length, label).toBeGreaterThan(0);
+      expect(new Set(listed.map(item => (filters['rarity'] ? item.rarity : item.kind))), label).toEqual(new Set([label]));
+    }
+  });
+
+  it('that lead to the spells list just what the engine promised, for every way its dials can be set', () => {
+    const spells = readJson('2024/spells.json').spell.map((spell: any) => normalizeSpell(spell));
+    const visible = spells.filter((spell: any) => !spell.hidden);
+    const spellbook = toSpellbook(spells);
+    const { page, open } = openList(createSpellFilters);
+    const wrong: string[] = [];
+    let refused = 0;
+    for (const school of ['any', ...SCHOOLS]) {
+      for (const level of ['any', ...'0123456789']) {
+        for (const damage of ['any', ...DAMAGE_TAGS]) {
+          const state = { ...newState(CAVE, 1), room: 'engineRoom' as const, lit: true };
+          Object.assign(state.facts.chasm, { school, level, damage });
+          const { leave, lines } = new Game(CAVE, state, spellbook).play('pull lever');
+          const wanted = { schools: school, levels: level, damage };
+          open(addressOf('spells', leave?.filters ?? Object.fromEntries(Object.entries(wanted).filter(([, value]) => value !== 'any'))));
+          const listed = page.apply(visible).length;
+          refused += leave ? 0 : 1;
+          if (leave ? !new RegExp(`\\b${listed} spells?\\b`).test(lines[0].text) || !listed : listed) {
+            wrong.push(`${school} ${level} ${damage}: ${listed}, but "${lines[0].text}"`);
+          }
+        }
+      }
+    }
+    expect(wrong).toEqual([]);
+    expect(refused).toBeGreaterThan(0);
   });
 });
