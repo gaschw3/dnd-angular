@@ -99,10 +99,10 @@ const LOOKUP_CARDS: readonly LookupCard[] = [
     icon: faShieldHalved,
     shortcuts: [
       { label: 'Hoard Builder', route: '/hoard-builder' },
-      { label: 'Magic Items', route: '/items', queryParams: { cat: 'magic' } },
-      { label: 'Weapons', route: '/items', queryParams: { cat: 'weapons' } },
-      { label: 'Armor', route: '/items', queryParams: { cat: 'armor' } },
-      { label: 'Gear', route: '/items', queryParams: { cat: 'normal' } }
+      { label: 'Magic Items', route: '/items', queryParams: { magic: 'yes' } },
+      { label: 'Weapons', route: '/items', queryParams: { type: 'weapons', magic: 'no' } },
+      { label: 'Armor', route: '/items', queryParams: { type: 'armor', magic: 'no' } },
+      { label: 'Gear', route: '/items', queryParams: { type: 'gear' } }
     ]
   },
   {

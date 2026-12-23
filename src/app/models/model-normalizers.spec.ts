@@ -29,6 +29,7 @@ describe('Model normalizers', () => {
     expect(gamingSet.valueSort).toBe(gems.valueSort);
     expect(gems.valueSort).toBeLessThan(bullet.valueSort);
 
+    expect([blade, gems, potion].map(item => item.isMagic)).toEqual([false, false, true]);
     expect(blade.raritySort).toBeLessThan(gems.raritySort);
     expect(gems.raritySort).toBeLessThan(potion.raritySort);
   });
@@ -98,7 +99,7 @@ describe('Model normalizers', () => {
     expect(monster.searchText).not.toContain('plate armor|plate');
   });
 
-  it('normalizes Item HTML names, capitalized rarities, categories, and currency', () => {
+  it('normalizes Item HTML names, capitalized rarities, kinds, and currency', () => {
     const occultum = normalizeItem({
       name: "<span class='text--op'>Occultum (op)</span>",
       rarity: 'Rare',
@@ -110,7 +111,8 @@ describe('Model normalizers', () => {
     expect(occultum.hasHtmlName).toBe(true);
     expect(occultum.id).toBe('occultum-op');
     expect(occultum.rarity).toBe('rare');
-    expect(occultum.category).toBe('treasure');
+    expect(occultum.kind).toBe('treasure');
+    expect(occultum.isMagic).toBe(true);
     expect(occultum.valueFormatted).toBe('1,000 gp');
 
     const longsword = normalizeItem(fixture<RawItem>({
@@ -125,14 +127,16 @@ describe('Model normalizers', () => {
       value: 1500,
       entries: ['Can cast {@spells fly} once per day.']
     }));
-    expect(longsword.category).toBe('weapons');
+    expect(longsword.kind).toBe('weapons');
+    expect(longsword.tableType).toBe('Martial Melee');
     expect(longsword.damageText).toBe('1d8 slashing — versatile (1d10)');
     expect(longsword.searchText).toContain('versatile');
     expect(longsword.searchText).toContain('fly');
     expect(longsword.searchText).not.toContain('{@spells');
 
     const shield = normalizeItem({ name: 'Shield', source: 'XPHB', type: 'S', rarity: 'none', ac: '2' });
-    expect(shield.category).toBe('armor');
+    expect(shield.kind).toBe('armor');
+    expect(shield.acText).toBe('+2');
     expect(shield.speedText).toBe('');
 
     const camel = normalizeItem({ name: 'Camel', source: 'PHB', type: 'MNT', rarity: 'none', speed: 50 });
@@ -163,6 +167,47 @@ describe('Model normalizers', () => {
     expect(occultumCoin.valueAmount).toBe(1);
     expect(occultumCoin.valueUnit).toBe('op');
     expect(occultumCoin.valueFormatted).toBe('1 op');
+  });
+
+  it('sorts items into kinds', () => {
+    const kind = (raw: Partial<RawItem>) => normalizeItem({ name: 'Test', source: 'DMG', rarity: 'rare', ...raw }).kind;
+
+    expect(kind({ type: 'M', baseItem: 'longsword' })).toBe('weapons');
+    expect(kind({ type: 'M', staff: true })).toBe('wands');
+    expect(kind({ type: 'SCF', staff: true, rarity: 'none' })).toBe('gear');
+    expect(kind({ type: 'RG', consumable: true })).toBe('rings');
+    expect(kind({ type: 'P', consumable: true })).toBe('potions');
+    expect(kind({ type: 'P', wondrous: true, consumable: true })).toBe('wondrous');
+    expect(kind({ type: 'P', rarity: 'none', consumable: true })).toBe('gear');
+    expect(kind({ wondrous: true })).toBe('wondrous');
+  });
+
+  it('labels item types, with a shorter one for the table', () => {
+    const labels = (raw: Partial<RawItem>) => {
+      const item = normalizeItem({ name: 'Test', source: 'DMG', rarity: 'rare', ...raw });
+      return [item.typeLabel, item.tableType];
+    };
+
+    expect(labels({ type: 'M', weaponCategory: 'martial', baseItem: 'longsword' })).toEqual(['Martial melee weapon (longsword)', 'Longsword']);
+    expect(labels({ type: 'M', weaponCategory: 'simple', staff: true })).toEqual(['Staff', 'Staff']);
+    expect(labels({ staff: true })).toEqual(['Staff', 'Staff']);
+    expect(labels({ type: 'INS', wondrous: true })).toEqual(['Wondrous item, musical instrument', 'Musical Instrument']);
+    expect(labels({ name: 'Potion of Speed', type: 'P' })).toEqual(['Potion', 'Potion']);
+    expect(labels({ name: 'Oil of Taggit', type: 'P', poison: true })).toEqual(['Consumable', 'Consumable']);
+    expect(labels({ name: 'Grenade', type: 'P' })).toEqual(['Consumable', 'Consumable']);
+  });
+
+  it('describes item armor class, bonuses, charges and poison', () => {
+    const item = (raw: Partial<RawItem>) => normalizeItem({ name: 'Test', source: 'DMG', rarity: 'rare', ...raw });
+
+    expect(['LA', 'MA', 'HA'].map(type => item({ type, ac: 14 }).acText)).toEqual(['14 + Dex', '14 + Dex (max 2)', '14']);
+    expect(item({ bonusWeapon: '+2', bonusAc: '+2', bonusSavingThrow: '+1' }).bonusText).toBe('+2 attack and damage, AC; +1 saves');
+    expect(item({ charges: 7, recharge: 'dawn' }).chargesText).toBe('7, regains at dawn');
+    expect(item({ charges: 50 }).chargesText).toBe('50');
+    const poison = item({ poisonTypes: ['ingested'] });
+    expect(poison.poisonText).toBe('Ingested');
+    expect(poison.searchText).toContain('ingested');
+    expect(item({}).bonusText + item({}).chargesText + item({}).poisonText + item({}).acText).toBe('');
   });
 
   it('normalizes OtherFeature type labels and prerequisites', () => {

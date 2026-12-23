@@ -51,6 +51,9 @@ function convertEntry(rawEntry, ruleType) {
 function weaponsByMastery() {
   const weapons = {};
   for (const item of readJson(ITEMS_PATH)) {
+    if (item.hidden) {
+      continue;
+    }
     for (const entry of item.entries ?? []) {
       const mastery = /^Mastery: (.+)$/.exec(entry?.name ?? '')?.[1];
       if (mastery) {

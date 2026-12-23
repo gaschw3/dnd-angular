@@ -152,6 +152,13 @@ describe('ReferenceTableComponent', () => {
     expect(table.getAttribute('aria-busy')).toBe('true');
     expect(fixture.nativeElement.textContent).toContain('Loading items');
   });
+
+  it('marks a column that narrow tables leave out, header and cells alike', () => {
+    fixture.componentRef.setInput('columns', [columns[0], { ...columns[2], showFrom: 'wide' }]);
+    fixture.detectChanges();
+    const marked = [...fixture.nativeElement.querySelectorAll('.ref-from-wide')] as HTMLElement[];
+    expect(marked.map(cell => cell.tagName)).toEqual(['TH', 'TD', 'TD']);
+  });
 });
 
 describe('ReferenceTableComponent rowLink', () => {

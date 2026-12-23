@@ -63,6 +63,12 @@ describe('BookmarksTrayComponent', () => {
     expect(bookmarks.isBookmarked(component.currentUrl())).toBe(true);
   });
 
+  it('sums up item filters', () => {
+    currentPath = '/items?type=rings&magic=yes&attune=none&consumable=1';
+    component.pinCurrentPage();
+    expect(bookmarks.items()[0].subtitle).toBe('Type: rings · Magic: yes · Attunement: none · Consumable');
+  });
+
   it('pins a single-subclass class URL as a Subclass entry', () => {
     currentPath = '/classes/barbarian?subclass=Wild%20Magic';
     component.pinCurrentPage();
