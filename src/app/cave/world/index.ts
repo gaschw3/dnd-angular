@@ -18,6 +18,10 @@ import { YOU } from './you';
 
 const SWEARS = ['fuck', 'fuck you', 'fuck this', 'fuck off', 'shit', 'damn', 'damn it', 'dammit', 'goddamn it', 'crap', 'bullshit', 'hell', 'bastard', 'asshole', 'bitch', 'swear', 'curse'];
 
+// the line of help about the keyboard, and what a touch screen says instead
+export const KEYS_HELP = 'Tab autocompletes, and Up brings back the previous command.';
+export const TOUCH_HELP = 'Tap an exit or earlier command to put it in the prompt, and [tab] to autocomplete.';
+
 export const CAVE: CaveWorld = {
   version: 2,
   start: 'cave',
@@ -73,7 +77,7 @@ export const CAVE: CaveWorld = {
   help: [
     "Move, 'look' at things, and 'take', 'open', or 'use' them. 'Talk', 'fight', or 'cast'.",
     "Multiple words also work, like 'go north' or 'check cave'. There's also a 'map' and 'inventory'.",
-    "Tab autocompletes, and Up brings back the previous command.",
+    KEYS_HELP,
     "Your place is kept as you go. 'restart' to try again."
   ],
   sayings: {

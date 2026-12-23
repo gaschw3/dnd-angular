@@ -40,7 +40,11 @@ No command leaves the page, since the navbar's always there. `leave` and `exit` 
 ## The terminal
 Tab completion is `engine/completion.ts`. It only offers things the game has mentioned this delve, so it can't give away what you haven't found.
 
-A line's `kind` sets how it looks. Anything that hurts or threatens you is `danger`, and gaining gold or points is `reward`. A reply that adds to your gold is marked by itself.
+A line's `kind` sets how it looks. Anything that hurts or threatens you is `danger`, and gaining gold or points is `reward`. A reply that adds to your gold is marked by itself, and so is what a spell does (`magic`). 
+
+`highlight.ts` picks out parts of a line, like speech in double quotes, writing in capitals, gold and a room's exits, so none of that needs markup in prose.
+
+On a touch screen the game covers the page when you tap the prompt, sized to whatever the keyboard leaves (`fillScreen()`). A reply that's still too long shows from with a `--more--` beside the prompt. Earlier commands, bold exits and help commands can be tapped to fill the prompt, and `[map]` / `[pack]` buttons show once you've looked at them.
 
 `score` is for this delve. `journal` counts the feats and ways out from every delve, which are saved with the explored map.
 

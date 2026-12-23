@@ -351,6 +351,15 @@ describe('danger', () => {
       expect(game.view().vitals.low).toBe(true);
     });
 
+    it('knows how much health and mana you have left', () => {
+      const left = () => game.view().vitals.gauges.map(gauge => gauge.left);
+      start('camp', [], { hp: 15, mana: 3 });
+      expect(left()).toEqual([0.5, 0.25]);
+      // a drain takes it off for good, so sleeping it off isn't a full bar
+      start('camp', [], { hp: 24, drained: 6 });
+      expect(left()).toEqual([0.8, 1]);
+    });
+
     it('names what your hands are full of, and only that', () => {
       start('camp', ['pole', 'crowbar', 'mirror', 'sword']);
       game.state.places.rope = 'camp';

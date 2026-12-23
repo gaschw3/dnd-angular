@@ -1,5 +1,5 @@
 import { asText, tally } from '../engine/replies';
-import { SpellInfo, VerbName } from '../engine/types';
+import { Gauge, SpellInfo, VerbName } from '../engine/types';
 import { CaveCtx, CaveReply, CaveState, CaveThing, CaveWorld, CombatFacts, DamageTag, MonsterId, RoomId, ThingId, VEINS_WANDERERS, WANDERERS } from './ids';
 import { ALL_MONSTERS, monster } from './monsters';
 import { torchIsLit } from './light';
@@ -37,11 +37,21 @@ export function maxHp({ facts }: CaveState): number {
   return MAX_HP - facts.drained;
 }
 
-export const vitals: CaveWorld['vitals'] = state => ({
-  text: [`HP ${state.facts.hp}/${maxHp(state)}  Mana ${state.facts.mana}/${MAX_MANA}`, ...statuses(state)].join('  '),
-  full: isRested(state) && !statuses(state).length,
-  low: state.facts.hp <= LOW_HP || !!state.facts.drained
-});
+export const vitals: CaveWorld['vitals'] = state => {
+  const { hp, mana, drained } = state.facts;
+  const gauges: Gauge[] = [
+    { kind: 'health', text: `HP ${hp}/${maxHp(state)}`, left: hp / MAX_HP },
+    { kind: 'mana', text: `Mana ${mana}/${MAX_MANA}`, left: mana / MAX_MANA }
+  ];
+  const tags = statuses(state);
+  return {
+    text: [...gauges.map(gauge => gauge.text), ...tags].join('  '),
+    gauges,
+    tags,
+    full: isRested(state) && !tags.length,
+    low: hp <= LOW_HP || !!drained
+  };
+};
 
 export function isRested(state: CaveState): boolean {
   return isUnhurt(state) && state.facts.mana === MAX_MANA;

@@ -142,6 +142,14 @@ describe('the upper cave', () => {
     }
     play('cast fireball at me');
     expect(game.state.facts.hp).not.toBe(10);
+
+    // if it kills you, your score isn't part of the spell
+    game = new Game(CAVE, newState(CAVE, 1), spells);
+    game.state.lit = true;
+    game.state.facts.hp = 1;
+    const { lines, over } = play('cast fireball at me');
+    expect(over).toBe(true);
+    expect(lines.map(line => line.kind)).not.toContain('magic');
   });
 
   it('has an answer for the things people always try', () => {

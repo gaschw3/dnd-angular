@@ -218,7 +218,7 @@ export class Game<I extends Ids> {
       if (suggestion) {
         this.offered = text.replace(/^\S+/, suggestion);
       }
-      return this.say(`I don't know how to "${unknown}".${suggestion ? ` Did you mean "${suggestion}"?` : ''}`);
+      return this.say(`I don't know how to "${unknown}".${suggestion ? ` Did you mean "${suggestion}"?` : ''}`, 'system');
     }
     for (const action of this.resolve(typed.verb, typed.words)) {
       this.perform(action);
@@ -461,7 +461,7 @@ export class Game<I extends Ids> {
       const names = matches.map(thing => `the ${stripArticle(this.nameOf(thing))}`);
       this.refuse(`Which do you mean, ${names.slice(0, -1).join(', ')} or ${names.at(-1)}?`, asking);
     } else if (this.state.lit) {
-      this.say(this.isScenery(words) ? `There's nothing special about the ${words}.` : `You see no ${words} here.`);
+      this.say(this.isScenery(words) ? `There's nothing special about the ${words}.` : `You see no ${words} here.`, 'system');
     } else {
       this.say(dark);
     }
@@ -565,6 +565,10 @@ export class Game<I extends Ids> {
     if (!answered && this.turn.lines.length === saidBefore) {
       this.firstAnswer(casting, [...tags.map(tag => spells.byTag[tag]), spells.otherwise]);
     }
+    // if it killed you, the rest is about how the delve went
+    if (!this.turn.over) {
+      this.turn.lines.slice(saidBefore).forEach(line => (line.kind ??= 'magic'));
+    }
   }
 
   private describe(ctx: Ctx<I>): void {
@@ -574,12 +578,12 @@ export class Game<I extends Ids> {
     }
     const room = world.rooms[state.room];
     this.say(room.name, 'title');
-    this.answer(ctx, room.look);
+    this.answer(ctx, room.look, 'room');
     const here = this.present().filter(thing => this.placeOf(thing) === state.room);
-    const isDescribed = (thing: I['thing']) => this.answer(ctx, world.things[thing].here, world.things[thing].threat?.(state) ? 'danger' : undefined);
+    const isDescribed = (thing: I['thing']) => this.answer(ctx, world.things[thing].here, world.things[thing].threat?.(state) ? 'danger' : 'room');
     const loose = here.filter(thing => !isDescribed(thing) && !world.things[thing].fixed).map(thing => this.nameOf(thing));
     if (loose.length) {
-      this.say(loose.length === 1 ? `There is ${loose[0]} here.` : `You see ${joinList(loose)} here.`);
+      this.say(loose.length === 1 ? `There is ${loose[0]} here.` : `You see ${joinList(loose)} here.`, 'room');
     }
   }
 
@@ -603,7 +607,8 @@ export class Game<I extends Ids> {
 
   private say(text: string, kind?: Line['kind'], alt?: string): void {
     split(text).forEach(word => this.heard.add(word));
-    this.turn.lines.push({ text, ...(kind && { kind }), ...(alt && { alt }) });
+    const exits = kind === 'room' ? (Object.keys(exitsOf(this.world, this.state, this.state.room)) as Direction[]) : undefined;
+    this.turn.lines.push({ text, ...(kind && { kind }), ...(alt && { alt }), ...(exits && { exits }) });
   }
 
   private nameOf(thing: I['thing']): string {

@@ -72,12 +72,13 @@ export type VerbName =
   | 'wait'
   | 'wear';
 
-export type LineKind = 'title' | 'map' | 'inventory' | 'system' | 'danger' | 'reward';
+export type LineKind = 'title' | 'room' | 'map' | 'inventory' | 'help' | 'system' | 'magic' | 'danger' | 'reward';
 
 export interface Line {
   text: string;
   kind?: LineKind;
   alt?: string; // read out instead of the text, for maps
+  exits?: Direction[]; // the ways on from a room it describes
 }
 
 export interface SpellInfo {
@@ -218,8 +219,16 @@ export interface Room<I extends Ids> extends Hooks<I> {
 }
 
 // how you're doing
-export interface Vitals {
+export interface Gauge {
+  kind: 'health' | 'mana';
   text: string;
+  left: number; // from 0 to 1
+}
+
+export interface Vitals {
+  text: string; // all of it, for saying out loud
+  gauges: Gauge[];
+  tags: string[];
   full: boolean; // nothing worth showing
   low: boolean; // bad enough to stand out
 }

@@ -1,27 +1,78 @@
-<div class="cave" [class.cave-lit]="view().lit" [class.cave-grown]="grown()" [class.cave-open]="mapOut() || packOut()">
-  <div class="cave-titlebar" aria-hidden="true">
-    <span class="cave-path">~/{{ path() }}</span>
+<div class="cave" [class.cave-lit]="view().lit" [class.cave-grown]="grown()" [class.cave-open]="mapOut() || packOut()" [class.cave-full]="full()"
+  [style.left.px]="screen()?.left" [style.top.px]="screen()?.top" [style.width.px]="screen()?.width" [style.height.px]="screen()?.height" (mousedown)="keepTyping($event)">
+  <div class="cave-titlebar">
+    <span class="cave-path" aria-hidden="true">~/{{ path() }}</span>
     @if (!view().vitals.full) {
-      <span class="cave-vitals" [class.cave-vitals-low]="view().vitals.low">{{ view().vitals.text }}</span>
+      <span class="cave-vitals" aria-hidden="true" [class.cave-vitals-low]="view().vitals.low">
+        @for (gauge of view().vitals.gauges; track gauge.kind) {
+          <span [class]="'cave-' + gauge.kind" [style.--left]="gauge.left">{{ gauge.text }}</span>
+        }
+        @if (view().vitals.tags.length) {
+          <span class="cave-tags">
+            @for (tag of view().vitals.tags; track tag) {
+              <span>{{ tag }}</span>
+            }
+          </span>
+        }
+      </span>
+    }
+    @if (full()) {
+      <span class="cave-tools">
+        @if (mapOut()) {
+          <button type="button" class="cave-button cave-tool" [class.cave-tool-on]="peek() === 'map'" [attr.aria-pressed]="peek() === 'map'" (click)="togglePeek($event, 'map')">[map]</button>
+        }
+        @if (packOut()) {
+          <button type="button" class="cave-button cave-tool" [class.cave-tool-on]="peek() === 'pack'" [attr.aria-pressed]="peek() === 'pack'" (click)="togglePeek($event, 'pack')">[pack]</button>
+        }
+        <button type="button" class="cave-button cave-close" aria-label="Back to the page" (click)="backToPage($event)">&times;</button>
+      </span>
     }
   </div>
   <div class="cave-body">
     <div class="cave-main">
-      @if (lines().length) {
-        <div #log class="cave-log" aria-live="polite">
-          <div class="cave-lines">
-            @for (line of lines(); track line.id) {
-              @if (line.kind === 'map') {
-                <pre class="cave-map" role="img" [attr.aria-label]="line.alt">{{ line.text }}</pre>
+      @if (lines().length || peek()) {
+        <div class="cave-stage">
+          @if (lines().length) {
+            <div #log class="cave-log" [class.cave-log-more]="more()" aria-live="polite" (scroll)="checkForMore()">
+              <div class="cave-lines">
+                @for (line of lines(); track line.id) {
+                  @if (line.kind === 'map') {
+                    <pre class="cave-map" role="img" [attr.aria-label]="line.alt">{{ line.text }}</pre>
+                  } @else {
+                    <p class="cave-line" [class]="line.kind ? 'cave-' + line.kind : ''">@for (span of line.spans; track $index) {<span [class]="span.emphasis ? 'cave-' + span.emphasis : ''">{{ span.text }}</span>}</p>
+                  }
+                }
+              </div>
+            </div>
+          }
+          @if (full() && peek(); as open) {
+            <div class="cave-peek">
+              @if (open === 'map') {
+                @if (view().map; as map) {
+                  <p class="cave-line cave-title">{{ map.title }}</p>
+                  <pre class="cave-map">{{ map.text }}</pre>
+                  <ul class="cave-list cave-key">
+                    @for (entry of map.key; track entry) {
+                      <li>{{ entry }}</li>
+                    }
+                  </ul>
+                } @else {
+                  <p class="cave-line">It's too dark to read your map.</p>
+                }
               } @else {
-                <p class="cave-line" [class]="line.kind ? 'cave-' + line.kind : ''">{{ line.text }}</p>
+                <p class="cave-line cave-title">Carrying</p>
+                <ul class="cave-list">
+                  @for (thing of view().carrying; track $index) {
+                    <li>{{ thing }}</li>
+                  }
+                </ul>
               }
-            }
-          </div>
+            </div>
+          }
         </div>
       }
       @if (wayOut(); as leaving) {
-        <button #onward type="button" class="cave-onward" (click)="moveOn(leaving)">Press Enter to continue<span class="cave-cursor" aria-hidden="true">_</span></button>
+        <button #onward type="button" class="cave-button cave-onward" (click)="moveOn(leaving)">{{ full() ? 'Tap' : 'Press Enter' }} to continue<span class="cave-cursor" aria-hidden="true">_</span></button>
       } @else {
         <form class="cave-form" (submit)="run($event, field)">
           <span class="cave-caret" aria-hidden="true">&gt;</span>
@@ -35,8 +86,11 @@
               class="cave-input-field"
               autocomplete="off"
               autocapitalize="off"
+              autocorrect="off"
+              enterkeyhint="go"
               spellcheck="false"
               [placeholder]="lines().length ? '' : '  try &quot;help&quot;'"
+              (focus)="fillScreen()"
               (input)="followCursor()"
               (scroll)="followCursor()"
               (keydown)="recall($event, field)"
@@ -45,6 +99,11 @@
             />
             <span class="cave-cursor" aria-hidden="true" [style.translate]="cursor()">_</span>
           </span>
+          @if (full() && typed()) {
+            <button type="button" class="cave-button cave-action" (click)="complete($event, field)">[tab]</button>
+          } @else if (full() && more() && !peek()) {
+            <button type="button" class="cave-button cave-action" (click)="toNewest()">--more--</button>
+          }
         </form>
       }
     </div>

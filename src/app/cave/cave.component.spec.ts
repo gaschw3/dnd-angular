@@ -5,7 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { DndDataService } from 'src/app/shared/services/dnd-data.service';
 import { CaveComponent } from './cave.component';
-import { CAVE } from './world';
+import { CAVE, KEYS_HELP, TOUCH_HELP } from './world';
 
 const SAVE = 'eotcc_cave_save';
 
@@ -321,6 +321,108 @@ describe('CaveComponent', () => {
     expect(cursor()).toContain('6ch');
     await type('look');
     expect(cursor()).toContain('0ch');
+  });
+
+  it('covers the page on a touch screen, until you close it', async () => {
+    const box = () => element().querySelector<HTMLElement>('.cave')!;
+    const page = document.documentElement;
+    const tap = () => {
+      element().querySelector('input')!.dispatchEvent(new Event('focus'));
+      fixture.detectChanges();
+    };
+    tap();
+    expect(box().classList).not.toContain('cave-full'); // not with a mouse
+
+    const viewport = Object.assign(new EventTarget(), { offsetLeft: 0, offsetTop: 0, width: 375, height: 700 });
+    vi.stubGlobal('visualViewport', viewport);
+    vi.stubGlobal('matchMedia', (query: string) => ({ matches: query.includes('coarse') }));
+    try {
+      tap();
+      expect(box().classList).toContain('cave-full');
+      expect(page.style.overflow).toBe('hidden');
+
+      // the keyboard comes up
+      Object.assign(viewport, { offsetTop: 40, height: 380 });
+      viewport.dispatchEvent(new Event('resize'));
+      fixture.detectChanges();
+      expect([box().style.top, box().style.height]).toEqual(['40px', '380px']);
+
+      await type('light');
+      expect(box().classList).toContain('cave-grown');
+
+      element().querySelector<HTMLButtonElement>('.cave-close')!.click();
+      fixture.detectChanges();
+      expect(box().classList).not.toContain('cave-full');
+      expect(box().style.height).toBe('');
+      expect(page.style.overflow).toBe('');
+
+      // leaving the page lets go of it too
+      tap();
+      expect(page.style.overflow).toBe('hidden');
+      fixture.destroy();
+      expect(page.style.overflow).toBe('');
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+
+  it('makes up for the keys a phone lacks, and buzzes when you are hurt', async () => {
+    const vibrate = vi.fn();
+    vi.stubGlobal('matchMedia', (query: string) => ({ matches: query.includes('coarse') }));
+    Object.defineProperty(navigator, 'vibrate', { value: vibrate, configurable: true });
+    try {
+      const field = () => element().querySelector('input')!;
+      const tab = () => element().querySelector<HTMLButtonElement>('.cave-form button');
+      field().dispatchEvent(new Event('focus'));
+      await type('light. e. e. d');
+      expect(tab()).toBeNull();
+      field().value = 'inven';
+      field().dispatchEvent(new Event('input'));
+      fixture.detectChanges();
+      tab()!.click();
+      expect(field().value).toBe('inventory ');
+
+      // tapping an earlier command won't wipe out something you're already typing
+      element().querySelector<HTMLElement>('.cave-log .cave-input span')!.click();
+      expect(field().value).toBe('inventory ');
+
+      // on an empty prompt it recalls the command, and tapping a bold exit swaps it cleanly
+      field().value = '';
+      field().dispatchEvent(new Event('input'));
+      element().querySelector<HTMLElement>('.cave-log .cave-input span')!.click();
+      expect(field().value).toBe('light. e. e. d');
+      element().querySelector<HTMLElement>('.cave-log .cave-exit')!.click();
+      expect(field().value).toBe('north');
+
+      // help swaps out the keyboard hint and lets you tap a command to fill it
+      await type('help');
+      expect(log()).toContain(TOUCH_HELP);
+      expect(log()).not.toContain(KEYS_HELP);
+      element().querySelector<HTMLElement>('.cave-log .cave-command')!.click();
+      expect(field().value).toBe('look ');
+
+      // map and pack open over the log from the titlebar once unlocked, and close on submit
+      await type('map. i');
+      const tools = [...element().querySelectorAll<HTMLButtonElement>('.cave-tool')];
+      expect(tools.map(button => button.textContent)).toEqual(['[map]', '[pack]']);
+      tools[0].click();
+      fixture.detectChanges();
+      expect(element().querySelector('.cave-peek')?.textContent).toContain('[@]');
+      tools[1].click();
+      fixture.detectChanges();
+      expect(element().querySelector('.cave-peek')?.textContent).toContain('a torch (lit)');
+      await type('look');
+      expect(element().querySelector('.cave-peek')).toBeNull();
+
+      expect(vibrate).not.toHaveBeenCalled();
+      await type('e');
+      await type('e');
+      // the pit again
+      expect(vibrate).toHaveBeenCalled();
+    } finally {
+      vi.unstubAllGlobals();
+      Reflect.deleteProperty(navigator, 'vibrate');
+    }
   });
 
   it('steps through earlier commands with the arrow keys', async () => {

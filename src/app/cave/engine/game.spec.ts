@@ -20,7 +20,7 @@ const WORLD: World<TestIds> = {
   start: 'hall',
   facts: { guard: 'asleep', struck: 0, tally: {}, vault: { dust: 'thick', swept: 0 } },
   past: { best: 0 },
-  vitals: () => ({ text: 'Fine', full: true, low: false }),
+  vitals: () => ({ text: 'Fine', gauges: [], tags: [], full: true, low: false }),
   levels: { 0: 'Test' },
   feats: { vault: 'Vaulter' },
   waysOut: { outside: 'the hatch' },

@@ -11,7 +11,7 @@ export const ASIDES = {
     takes: 'nothing',
     free: true,
     run: ctx => {
-      ctx.world.help.forEach(line => ctx.say(line));
+      ctx.world.help.forEach(line => ctx.say(line, 'help'));
       return '';
     }
   },
@@ -48,7 +48,13 @@ export const ASIDES = {
     words: ['exits'],
     takes: 'nothing',
     free: true,
-    run: ctx => (ctx.state.lit ? `Ways on: ${waysOn(ctx.world, ctx.state)}.` : "It's too dark to see any exits.")
+    run: ctx => {
+      if (!ctx.state.lit) {
+        return "It's too dark to see any exits.";
+      }
+      ctx.say(`Ways on: ${waysOn(ctx.world, ctx.state)}.`, 'room');
+      return '';
+    }
   },
   health: { words: ['health', 'hp', 'mana', 'status', 'diagnose'], takes: 'nothing', free: true, run: ctx => ctx.world.vitals(ctx.state).text },
   // everything you've managed, over every delve
