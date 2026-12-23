@@ -3,10 +3,10 @@ import { Component, DestroyRef, ElementRef, Injector, afterNextRender, afterRend
 import { prefersReducedMotion } from 'src/app/shared/helpers/motion';
 import { slugify } from 'src/app/shared/helpers/text';
 import { Game, View } from './engine/game';
-import { Line, Spellbook } from './engine/types';
+import { Line, Spellbook, Turn } from './engine/types';
 import { SiteLink } from './site-link';
 import { CAVE } from './world';
-import { CaveIds, WayOutId } from './world/ids';
+import { CaveIds } from './world/ids';
 
 const MAX_LINES = 400;
 const MAX_HISTORY = 50;
@@ -14,6 +14,8 @@ const MAX_HISTORY = 50;
 const LEAVE_MS = 900;
 // the side column in cave.component.scss opens at the same pace
 const GROWING: KeyframeAnimationOptions = { duration: 700, easing: 'cubic-bezier(0.4, 0, 0.2, 1)' };
+
+type Leaving = NonNullable<Turn<CaveIds>['leave']>;
 
 interface LogLine extends Omit<Line, 'kind'> {
   id: number;
@@ -53,7 +55,7 @@ export class CaveComponent {
   readonly mapOut = signal(false);
   readonly packOut = signal(false);
   // set once a delve is over. the page waits here until you've read the end of it
-  readonly wayOut = signal<WayOutId | undefined>(undefined);
+  readonly wayOut = signal<Leaving | undefined>(undefined);
 
   private readonly log = viewChild<ElementRef<HTMLElement>>('log');
   private readonly field = viewChild<ElementRef<HTMLInputElement>>('field');
@@ -81,10 +83,12 @@ export class CaveComponent {
     event.preventDefault();
     const command = field.value.trim();
     this.fill(field, '');
-    if (!command || this.isLeaving()) {
+    if (this.isLeaving() || !(command || this.game.takesSilence())) {
       return;
     }
-    this.remember(command);
+    if (command) {
+      this.remember(command);
+    }
     if (isDevMode() && /^new( game)?$/i.test(command)) {
       this.startOver();
       return;
@@ -123,7 +127,7 @@ export class CaveComponent {
   followCursor(): void {
     const field = this.field()?.nativeElement;
     if (field) {
-      const at = field.selectionDirection === 'backward' ? field.selectionStart : field.selectionEnd;
+      const at = (field.selectionDirection === 'backward' ? field.selectionStart : field.selectionEnd) ?? field.value.length;
       this.cursor.set(`calc(${at}ch - ${field.scrollLeft}px)`);
     }
   }
@@ -135,8 +139,8 @@ export class CaveComponent {
     }
   }
 
-  moveOn(to: WayOutId): void {
-    this.site.open(to);
+  moveOn({ to, filters }: Leaving): void {
+    this.site.open(to, filters);
   }
 
   // most people who land on a 404 never play, so the spell list waits until someone reaches for the prompt
@@ -188,14 +192,14 @@ export class CaveComponent {
       this.site.playEffect(turn.cast);
     }
     if (turn.leave) {
-      const { to, done } = turn.leave;
-      if (done) {
+      const { leave } = turn;
+      if (leave.done) {
         // the next delve is ready to go, but keep showing this one until the page changes
-        this.wayOut.set(to);
+        this.wayOut.set(leave);
         afterNextRender(() => this.focusPrompt(), { injector: this.injector });
         return;
       }
-      this.leaveTimer = setTimeout(() => this.site.open(to), LEAVE_MS);
+      this.leaveTimer = setTimeout(() => this.moveOn(leave), LEAVE_MS);
     }
     this.view.set(this.game.view());
     if (this.view().wasLit && !this.grown()) {

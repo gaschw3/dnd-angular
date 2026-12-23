@@ -194,6 +194,39 @@ describe('CaveComponent', () => {
     expect(log()[1]).toContain('a torch (unlit)');
   });
 
+  it('opens a list with the filters the way out asks for', async () => {
+    await type('light');
+    const saved = JSON.parse(localStorage.getItem(SAVE)!);
+    localStorage.setItem(SAVE, JSON.stringify({ ...saved, room: 'strongroom' }));
+    fixture.destroy();
+    create();
+    await type('press weapons');
+    // the wand in there needs the spell list
+    spells.next([]);
+    spells.complete();
+    await vi.waitFor(() => {
+      fixture.detectChanges();
+      expect(element().querySelector('.cave-onward')).not.toBeNull();
+    });
+    element().querySelector<HTMLButtonElement>('.cave-onward')!.click();
+    expect(router.navigateByUrl).toHaveBeenCalledWith('/items?type=weapons&magic=no');
+  });
+
+  it('only listens to an empty line when saying nothing is an answer', async () => {
+    await type('light');
+    localStorage.setItem(SAVE, JSON.stringify({ ...JSON.parse(localStorage.getItem(SAVE)!), room: 'quietHall' }));
+    fixture.destroy();
+    create();
+    await type('');
+    expect(log()).toEqual(['You pick up where you left off.']);
+    await type('open door');
+    await type('');
+    expect(log().at(-2)).toBe('> ');
+    await type('s');
+    element().querySelector<HTMLButtonElement>('.cave-onward')!.click();
+    expect(router.navigateByUrl).toHaveBeenCalledWith('/lore/on-the-four-silences');
+  });
+
   it('has no command that only leaves the page', async () => {
     await type('light');
     for (const command of ['leave', 'exit', 'quit', 'home', 'leave the cave']) {

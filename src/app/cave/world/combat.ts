@@ -1,20 +1,27 @@
 import { asText, tally } from '../engine/replies';
-import { SpellInfo } from '../engine/types';
-import { CaveCtx, CaveReply, CaveState, CaveThing, CaveWorld, CombatFacts, MonsterId, RoomId, WANDERERS } from './ids';
+import { SpellInfo, VerbName } from '../engine/types';
+import { CaveCtx, CaveReply, CaveState, CaveThing, CaveWorld, CombatFacts, DamageTag, MonsterId, RoomId, ThingId, WANDERERS } from './ids';
 import { ALL_MONSTERS, monster } from './monsters';
+import { torchIsLit } from './light';
 import { die } from './past';
+import { isHidden } from './ring';
 
 // hit points, mana, fighting and wandering monsters, all on hooks and facts so the engine doesn't have to know
 
 const MAX_HP = 30;
 const MAX_MANA = 12;
 const ARMOR = 13;
+const MITHRAL_BONUS = 2;
+const KEEN_BONUS = 5;
 const WARD_BONUS = 4;
 const WARD_TURNS = 8;
 // one turn in this many brings something along; resting is riskier
 const WANDER_ODDS = 24;
 const REST_ODDS = 6;
-const NO_WANDERING: ReadonlySet<RoomId> = new Set(['hollow', 'camp', 'garden', 'vault']);
+const NO_WANDERING: ReadonlySet<RoomId> = new Set(['hollow', 'camp', 'garden', 'vault', 'strongroom', 'quietHall', 'pool', 'mine', 'engineRoom']);
+
+// they know where you are when you do these, ring or not
+const GIVEAWAYS: ReadonlySet<VerbName> = new Set(['attack', 'cast', 'throw']);
 
 export const COMBAT_FACTS: CombatFacts = { hp: MAX_HP, mana: MAX_MANA, wounds: {}, calm: [], struck: -1, wardedUntil: -1 };
 
@@ -76,9 +83,9 @@ export function isFighting(state: CaveState, id: MonsterId): boolean {
   return !state.facts.calm.includes(id) && (monster(id).hostile?.(state) ?? true);
 }
 
-// anyone here with a mind who isn't after you. the goblin's the only monster that starts out that way
+// anyone here with a mind who isn't after you
 export function hasCompany({ state, placeOf }: CaveCtx): boolean {
-  const isPeaceful = (id: MonsterId) => !isFighting(state, id) && !monster(id).mindless && (id === 'goblin' || state.facts.calm.includes(id));
+  const isPeaceful = (id: MonsterId) => !isFighting(state, id) && !monster(id).mindless && !monster(id).inert?.(state) && (monster(id).peaceful || state.facts.calm.includes(id));
   return placeOf('lamplighter') === state.room || ALL_MONSTERS.some(id => placeOf(id) === state.room && isPeaceful(id));
 }
 
@@ -100,18 +107,24 @@ export function attack(ctx: CaveCtx, id: MonsterId): string {
   if (roll !== 20 && total < monster(id).ac) {
     return `You roll ${total}. Your swing glances off.`;
   }
-  const damage = ctx.placeOf('sword') === 'carried' ? '2d6+3' : '1d6+2';
+  const sword = ctx.state.facts.mines.sword === 'sharp' ? '3d6+3' : '2d6+3';
+  const damage = ctx.placeOf('sword') === 'carried' ? sword : '1d6+2';
+  // "attack troll with torch", or "burn troll"
+  const type = torchIsLit(ctx) && (ctx.indirect === 'torch' || ctx.verb === 'light') ? 'fire' : undefined;
   return roll === 20
-    ? wound(ctx, id, ctx.roll(damage) + ctx.roll(damage), 'You roll a 20. CRIT!!')
-    : wound(ctx, id, ctx.roll(damage), `You roll ${total} and your blow lands.`);
+    ? wound(ctx, id, ctx.roll(damage) + ctx.roll(damage), 'You roll a 20. CRIT!!', type)
+    : wound(ctx, id, ctx.roll(damage), `You roll ${total} and your blow lands.`, type);
 }
 
-export function wound(ctx: CaveCtx, id: MonsterId, damage: number, how: string): string {
-  const { name, hp, gold, slain, inert } = monster(id);
+export function wound(ctx: CaveCtx, id: MonsterId, damage: number, how: string, type?: DamageTag): string {
+  const { name, hp, gold, slain, inert, burn } = monster(id);
   if (inert?.(ctx.state)) {
     return `${how} It doesn't leave a mark.`;
   }
   provoke(ctx.state, id);
+  if (type === 'fire') {
+    burn?.(ctx.state);
+  }
   const { wounds } = ctx.state.facts;
   const taken = (wounds[id] ?? 0) + damage;
   if (taken < hp) {
@@ -133,12 +146,12 @@ export function wound(ctx: CaveCtx, id: MonsterId, damage: number, how: string):
 
 function strike(ctx: CaveCtx, id: MonsterId): void {
   const { state } = ctx;
-  const { act, toHit, damage, hits, misses } = monster(id);
+  const { act, toHit, damage, hits, misses, keen } = monster(id);
   if (act?.(ctx)) {
     return;
   }
-  const armor = ARMOR + (state.turns <= state.facts.wardedUntil ? WARD_BONUS : 0);
-  if (ctx.roll(toHit) < armor) {
+  const armor = ARMOR + (ctx.placeOf('shirt') === 'carried' ? MITHRAL_BONUS : 0) + (state.turns <= state.facts.wardedUntil ? WARD_BONUS : 0);
+  if (ctx.roll(toHit) + (keen && isHidden(state) ? KEEN_BONUS : 0) < armor) {
     return ctx.say(misses);
   }
   // last paid, first killed
@@ -153,10 +166,21 @@ function everyoneStrikes(ctx: CaveCtx): void {
   const { facts, turns } = ctx.state;
   facts.struck = turns;
   for (const id of foesHere(ctx)) {
-    if (facts.hp) {
+    if (facts.hp && !(GIVEAWAYS.has(ctx.verb) ? false : hasLostYou(ctx.state, id))) {
       strike(ctx, id);
     }
   }
+}
+
+// whether the ring keeps it from finding you. one that already has hold of you doesn't need to look
+export function hasLostYou(state: CaveState, id: MonsterId): boolean {
+  const { eyeless, keen, grips } = monster(id);
+  return isHidden(state) && !eyeless && !keen && !grips?.(state);
+}
+
+// what one that's after you is doing about it
+export function upTo(state: CaveState, id: MonsterId): string {
+  return hasLostYou(state, id) ? 'looking around for you' : 'trying to kill you';
 }
 
 // even without spikes
@@ -179,7 +203,7 @@ function wander(ctx: CaveCtx): void {
     }
     const id = ctx.pick(around);
     ctx.put(id, room);
-    ctx.say(`${capital(monster(id).name)} wanders in. It's seen you.`);
+    ctx.say(`${capital(monster(id).name)} wanders in. It ${isHidden(state) ? 'hasn\'t' : 'has'} seen you.`);
     ctx.interrupt();
   }
 }
@@ -194,7 +218,7 @@ export function combatBefore(ctx: CaveCtx): string | null {
     return null;
   }
   if (verb === 'rest') {
-    return `You can't rest now. ${the(monster(foes[0]).name)} is trying to kill you.`;
+    return `You can't rest now. ${the(monster(foes[0]).name)} is ${upTo(state, foes[0])}.`;
   }
   if (verb === 'go' && direction && ctx.exits()[direction]) {
     everyoneStrikes(ctx); // a parting blow
@@ -218,6 +242,11 @@ export const COMBAT_VERBS: CaveWorld['on'] = {
 };
 
 // --- magic ---
+
+// for when the magic picks for itself. the secret ones stay secret
+export function anySpell(ctx: CaveCtx, except = ''): SpellInfo | undefined {
+  return ctx.pick([...ctx.spells.values()].filter(({ id, hidden }) => !hidden && id !== except));
+}
 
 // a spell costs its level. a reply here means it doesn't go off
 export function payMana(ctx: CaveCtx): string | null {
@@ -257,8 +286,9 @@ export function spellStrikes(ctx: CaveCtx, id: MonsterId): string | null {
   if (!aimed && !isFighting(ctx.state, id)) {
     return null;
   }
-  const damage = spellDamage(ctx, ctx.spell!);
-  ctx.say(wound(ctx, id, damage, ctx.spell!.id === 'fireball' ? `${the(monster(id).name)} is caught in the blast.` : 'The spell strikes true.'));
+  const spell = ctx.spell!;
+  const how = spell.id === 'fireball' ? `${the(monster(id).name)} is caught in the blast.` : 'The spell strikes true.';
+  ctx.say(wound(ctx, id, spellDamage(ctx, spell), how, spell.damage.includes('fire') ? 'fire' : undefined));
   return aimed ? '' : null;
 }
 
@@ -303,7 +333,12 @@ export function creature(id: MonsterId, more: Partial<CaveThing> = {}): CaveThin
   return {
     name,
     words,
-    here: ({ state }) => (isFighting(state, id) ? `${the(name)} is trying to kill you.` : `${the(name)} is ignoring you.`),
+    here: ({ state }) => {
+      if (!isFighting(state, id)) {
+        return `${the(name)} is ignoring you.`;
+      }
+      return `${the(name)} is ${upTo(state, id)}.`;
+    },
     sound,
     fixed: true,
     threat: state => isFighting(state, id),
@@ -312,6 +347,7 @@ export function creature(id: MonsterId, more: Partial<CaveThing> = {}): CaveThin
     on: {
       attack: ctx => attack(ctx, id),
       take: "It won't fit in your pack.",
+      pet: ({ state }) => (isFighting(state, id) ? 'It nearly takes your hand off.' : monster(id).mindless ? "It doesn't notice." : 'It lets you.'),
       ...(eats && { give: feed(id), throw: feed(id) }),
       ...more.on
     },
@@ -319,10 +355,18 @@ export function creature(id: MonsterId, more: Partial<CaveThing> = {}): CaveThin
   };
 }
 
-// "throw rations at the rat": the rat's the one being thrown at
+// "throw rations at the rat" and "feed the rat with rations" both come down to the rations
+export function foodFor(ctx: CaveCtx, id: MonsterId): ThingId | undefined {
+  return ctx.direct === id ? ctx.indirect : ctx.direct;
+}
+
 function feed(id: MonsterId): CaveReply {
   return ctx => {
-    if (ctx.indirect !== id || ctx.direct !== 'rations' || ctx.placeOf('rations') !== 'carried') {
+    const food = foodFor(ctx, id);
+    if (!food && ctx.verb === 'give') {
+      return ctx.ask('Feed it what?', `feed ${monster(id).words[0]} with`);
+    }
+    if (food !== 'rations' || ctx.placeOf('rations') !== 'carried') {
       return null;
     }
     ctx.put('rations', 'nowhere');
@@ -344,7 +388,7 @@ export function loseLamplighter(ctx: CaveCtx, how: string): string {
 }
 
 // 'a goblin' to 'The goblin'
-function the(name: string): string {
+export function the(name: string): string {
   return `The ${name.replace(/^an? /, '')}`;
 }
 

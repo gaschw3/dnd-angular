@@ -8,10 +8,10 @@ import { readJson, writeJson } from 'src/app/shared/helpers/storage';
 import { DndDataService } from 'src/app/shared/services/dnd-data.service';
 import { newSeed } from './engine/random';
 import { newState, readKept, readState } from './engine/state';
-import { Spellbook, State } from './engine/types';
+import { Filters, Spellbook, State } from './engine/types';
 import { CAVE } from './world';
 import { CaveIds, WayOutId } from './world/ids';
-import { WAYS_OUT } from './world/ways-out';
+import { addressOf } from './world/ways-out';
 
 type CaveState = State<CaveIds>;
 
@@ -62,8 +62,8 @@ export class SiteLink {
       .catch(() => undefined);
   }
 
-  open(wayOut: WayOutId): void {
-    this.router.navigateByUrl(WAYS_OUT[wayOut]);
+  open(wayOut: WayOutId, filters?: Filters): void {
+    this.router.navigateByUrl(addressOf(wayOut, filters));
   }
 
   load(): { state: CaveState; note?: string; panels: Panels } {
@@ -95,10 +95,13 @@ export class SiteLink {
 
 export function toSpellbook(spells: readonly Spell[]): Spellbook {
   return new Map(
-    spells.map(({ id, name, level, damageTypes }) => [id, { id, name, level: Number(level), damage: damageTypes.map(type => type.toLowerCase()) }])
+    spells.map(({ id, name, level, school, damageTypes, hidden }) => [
+      id,
+      { id, name, level: Number(level), school: school?.name.toLowerCase() ?? '', damage: damageTypes.map(type => type.toLowerCase()), hidden }
+    ])
   );
 }
 
 function bareSpellbook(): Spellbook {
-  return new Map(CASTABLE_SPELLS.map(id => [id, { id, name: id.replaceAll('-', ' '), level: 0, damage: [] }]));
+  return new Map(CASTABLE_SPELLS.map(id => [id, { id, name: id.replaceAll('-', ' '), level: 0, school: '', damage: [] }]));
 }

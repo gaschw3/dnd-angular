@@ -1,4 +1,6 @@
-import { CaveCtx, CaveReply, CaveState, MonsterId } from './ids';
+import { isMagicOut } from './antimagic';
+import { bareName } from './hands';
+import { CaveCtx, CaveReply, CaveState, MonsterId, ThingId } from './ids';
 import { turnToStone } from './past';
 
 export interface Monster {
@@ -16,14 +18,22 @@ export interface Monster {
   sound?: string; // 'snoring'
   mindless?: boolean; // can't be charmed, scared, fooled or put to sleep
   eyeless?: boolean; // can't be hidden from
-  eats?: boolean;
+  keen?: boolean; // sees you all the better with the ring on
+  eats?: boolean; // rations
+  peaceful?: boolean; // starts out minding its own business, in plain sight
   // most are after you from the start. these are for the ones that aren't
   hostile?: (state: CaveState) => boolean;
   provoke?: (state: CaveState) => void;
   inert?: (state: CaveState) => boolean; // can't be hurt, or woken up by trying
   grips?: (state: CaveState) => boolean; // has hold of you, and says for itself what you can't do
+  burn?: (state: CaveState) => void; // what fire does to it, besides the damage
   act?: (ctx: CaveCtx) => boolean; // its turn, unless it returns false and just hits you
 }
+
+const TROLL_HEALS = 5;
+
+// what a rust monster goes for
+export const METAL: readonly ThingId[] = ['pipe', 'sword', 'pickaxe', 'crowbar', 'spikes', 'key'];
 
 // numbers and wording for everything with hit points. combat.ts turns these into things you can fight,
 // and what's special about one of them lives with its room
@@ -43,6 +53,7 @@ export const MONSTERS = {
       state.gold += purse;
       return `The goblin falls over, dead.${purse ? ` You find ${purse} gp.` : ''}`;
     },
+    peaceful: true,
     hostile: state => state.facts.oldHalls.goblin === 'angry',
     provoke: state => {
       state.facts.oldHalls.goblin = 'angry';
@@ -147,6 +158,132 @@ export const MONSTERS = {
     grips: state => state.facts.oldHalls.stoning > 0,
     act: gaze
   },
+  rust: {
+    name: 'a rust monster',
+    look: 'It\'s the size of a pig, with two long feaethery feelers.',
+    words: ['rust', 'monster', 'feeler', 'feelers'],
+    ac: 14,
+    hp: 20,
+    toHit: '1d20+3',
+    damage: '1d8+1',
+    hits: 'The rust monster bites you',
+    misses: 'The rust monster snaps at you and misses.',
+    slain: 'The rust monster rolls over, dead.',
+    peaceful: true,
+    hostile: state => state.facts.mines.rust === 'angry' || (state.facts.mines.rust === 'eating' && !!metalOn(state)),
+    provoke: state => {
+      state.facts.mines.rust = 'angry';
+    },
+    act: eatMetal
+  },
+  armor: {
+    name: 'a suit of armor',
+    look: 'It\'s a full set of plate with red eyes and nothing in it.',
+    words: ['armor', 'suit', 'plate', 'helmet', 'axe'],
+    ac: 17,
+    hp: 20,
+    toHit: '1d20+5',
+    damage: '1d10+2',
+    hits: 'The suit of armor hits you',
+    misses: 'The suit of armor swings its axe and hits the floor.',
+    slain: ({ state, earn, put }) => {
+      state.facts.mines.armor = 'dead';
+      earn('armor');
+      put('key', state.room);
+      return 'The suit of armor falls to pieces. There\'s a key in the helmet.';
+    },
+    mindless: true,
+    eyeless: true,
+    // it only moves by magic
+    hostile: state => state.facts.mines.armor === 'awake' && !isMagicOut(state),
+    provoke: state => {
+      state.facts.mines.armor = 'awake';
+    }
+  },
+  smith: {
+    name: 'an Ancient Dwarf',
+    look: 'An ancient spell turned this dwarf to stone. He still hasn\'t stopped forging.',
+    words: ['dwarf', 'ancient', 'smith', 'beard', 'hammer', 'stone', 'statue'],
+    ac: 17,
+    hp: 24,
+    toHit: '1d20+5',
+    damage: '1d8+3',
+    hits: 'The Ancient Dwarf hits you with a hammer',
+    misses: 'The Ancient Dwarf swings and hits the anvil.',
+    slain: 'The Ancient Dwarf cracks down the middle and falls in two.',
+    gold: '2d6',
+    peaceful: true,
+    hostile: state => state.facts.mines.smith === 'angry',
+    inert: state => state.facts.mines.smith === 'still',
+    provoke: state => {
+      state.facts.mines.smith = 'angry';
+    }
+  },
+  troll: {
+    name: 'a cave troll',
+    look: 'It has to stoop to fit in here.',
+    words: ['troll', 'cave'],
+    ac: 13,
+    hp: 36,
+    toHit: '1d20+5',
+    damage: '2d6+2',
+    hits: 'The cave troll clubs you',
+    misses: 'The cave troll swings and knocks a piece out of the wall.',
+    slain: ({ earn }) => {
+      earn('troll');
+      return 'The cave troll falls over, dead.';
+    },
+    gold: '2d10',
+    hostile: ({ facts }) => facts.mines.troll === 'climbing' || facts.mines.troll === 'awake',
+    inert: state => state.facts.mines.troll === 'stone',
+    burn: state => {
+      state.facts.mines.burnt = true;
+    },
+    act: climbOrHeal
+  },
+  watcher: {
+    name: 'a pale tentacle',
+    look: 'It\'s as thick as your leg. The rest of the creature is still in the water.',
+    words: ['tentacle', 'tentacles', 'watcher'],
+    ac: 12,
+    hp: 16,
+    toHit: '1d20+5',
+    damage: '1d6+2',
+    hits: 'The tentacle squeezes you',
+    misses: 'The tentacle tries to pull you in, but slide off your skin',
+    slain: ({ state }) => {
+      state.facts.mines.watcher = 'dead';
+      return 'The tentacle lets go and slides back under the water.';
+    },
+    eyeless: true,
+    grips: state => state.facts.mines.watcher === 'awake'
+  },
+  // too strong to fight. chasm.ts has the ways around it
+  balrog: {
+    name: 'a legally distinct Balrog',
+    look: 'It\'s twenty feet of shadow and fire, with a whip. You can\'t tell whether it has wings.',
+    words: ['balrog', 'legally', 'distinct', 'demon', 'shadow', 'wings'],
+    ac: 19,
+    hp: 150,
+    toHit: '1d20+7',
+    damage: '2d10+3',
+    hits: 'The legally distinct Balrog burns you',
+    misses: 'The legally distinct Balrog cracks its whip next to your head.',
+    slain: ({ state, earn }) => {
+      state.facts.chasm.balrog = 'gone';
+      earn('balrog');
+      return 'The legally distinct Balrog goes out.';
+    },
+    keen: true,
+    act: ({ state, say }) => {
+      if (state.facts.chasm.balrog !== 'climbing') {
+        return false;
+      }
+      state.facts.chasm.balrog = 'awake';
+      say('The legally distinct Balrog pulls itself the rest of the way out.');
+      return true;
+    }
+  },
   // it does its own waking up, in upper-cave.ts
   chest: {
     name: 'a mimic',
@@ -187,6 +324,41 @@ function gaze(ctx: CaveCtx): boolean {
     turnToStone(ctx);
   }
   return true;
+}
+
+export function metalOn({ places }: CaveState): ThingId | undefined {
+  return METAL.find(thing => places[thing] === 'carried');
+}
+
+// it goes for your things first, and only bites if there aren't any
+function eatMetal(ctx: CaveCtx): boolean {
+  const item = metalOn(ctx.state);
+  if (!item) {
+    return false;
+  }
+  const name = bareName(ctx, item);
+  if (ctx.roll('1d20') >= 11) {
+    ctx.say(`The rust monster goes for your ${name}. You pull away just in time.`);
+    return true;
+  }
+  ctx.put(item, 'nowhere');
+  ctx.say(`The rust monster rusts your ${name} with one touch, and eats what's left.`);
+  return true;
+}
+
+// it spends a turn getting out of the well. after that it heals, unless it's been burnt
+function climbOrHeal(ctx: CaveCtx): boolean {
+  const { mines, wounds } = ctx.state.facts;
+  if (mines.troll === 'climbing') {
+    mines.troll = 'awake';
+    ctx.say('A cave troll climbs out of the well.');
+    return true;
+  }
+  if (wounds.troll && !mines.burnt) {
+    wounds.troll = Math.max(0, wounds.troll - TROLL_HEALS);
+    ctx.say("The cave troll's wounds close up.");
+  }
+  return false;
 }
 
 export const ALL_MONSTERS = Object.keys(MONSTERS) as MonsterId[];

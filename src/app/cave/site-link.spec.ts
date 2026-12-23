@@ -34,8 +34,10 @@ describe('SiteLink', () => {
   });
 
   it('turns the spell list into a spellbook', async () => {
-    data.getSpells.mockReturnValue(of([{ id: 'fireball', name: 'Fireball', level: '3', damageTypes: ['Fire'] }]));
-    expect([...(await create().loadSpells()).values()]).toEqual([{ id: 'fireball', name: 'Fireball', level: 3, damage: ['fire'] }]);
+    data.getSpells.mockReturnValue(of([{ id: 'fireball', name: 'Fireball', level: '3', school: { name: 'Evocation', abbrev: 'Evo' }, damageTypes: ['Fire'], hidden: false }]));
+    expect([...(await create().loadSpells()).values()]).toEqual([
+      { id: 'fireball', name: 'Fireball', level: 3, school: 'evocation', damage: ['fire'], hidden: false }
+    ]);
   });
 
   it('falls back to the spells with effects when the list will not load', async () => {
@@ -61,7 +63,7 @@ describe('SiteLink', () => {
     const site = create();
     const game = new Game(CAVE, site.load().state);
     game.play('light. e');
-    const past = { best: 12, body: { room: 'stream' as const, gold: 7, things: ['rope' as const], stone: false } };
+    const past = { best: 12, body: { room: 'stream' as const, gold: 7, things: ['rope' as const], stone: false }, died: true };
     site.save({ ...game.state, past, version: -1 });
 
     const { state, note } = create().load();
@@ -82,7 +84,7 @@ describe('SiteLink', () => {
   it('forgets everything when asked', () => {
     const site = create();
     const { state } = site.load();
-    site.save({ ...state, seen: ['cave'], past: { best: 12, body: { room: 'stream', gold: 7, things: [], stone: false } } }, { map: true, pack: true });
+    site.save({ ...state, seen: ['cave'], past: { best: 12, body: { room: 'stream', gold: 7, things: [], stone: false }, died: true } }, { map: true, pack: true });
     site.forget();
     expect(create().load()).toMatchObject({ state: { seen: [], past: { best: 0, body: null }, places: {} }, panels: { map: false, pack: false } });
   });

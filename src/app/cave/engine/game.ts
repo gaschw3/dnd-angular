@@ -5,13 +5,14 @@ import { readCommand, readDirection, splitCommands } from './parser';
 import { nextRandom } from './random';
 import { asText } from './replies';
 import { exitsOf, newState, placeOf } from './state';
-import { Ctx, Direction, Ids, Line, Reply, Spellbook, State, Turn, VerbName, World } from './types';
+import { Ctx, DIRECTIONS, Direction, Ids, Line, Reply, Spellbook, State, Turn, VerbName, World } from './types';
 import { VERBS } from './verbs';
 import { joinList, matchThings, mentions, splitList, splitPair, stripArticle, stripLead } from './words';
 
 const AGAIN = new Set(['again', 'g']);
 const IT = new Set(['it', 'them', 'that']);
 const ALL = new Set(['all', 'everything']);
+const INSIDE = /^(in|into|inside|through|on|onto|up|down) /;
 const YES = new Set(['yes', 'y', 'yeah', 'yep', 'ok', 'okay', 'sure']);
 const NO = new Set(['no', 'nope']);
 
@@ -57,9 +58,17 @@ export class Game<I extends Ids> {
     this.spells = spells;
   }
 
-  // the spellbook is only fetched once someone reaches for it, with "cast" or by a spell's name
+  // whether pressing enter with nothing typed would do anything
+  takesSilence(): boolean {
+    return !!this.silence();
+  }
+
+  // the spellbook is only fetched once someone reaches for it, with "cast" or by a spell's name, or has something that does
   wantsSpells(input: string): boolean {
-    return !this.spells.size && splitCommands(input).some(text => {
+    if (this.spells.size) {
+      return false;
+    }
+    return this.present().some(thing => this.world.things[thing].needsSpells) || splitCommands(input).some(text => {
       if (this.world.spells.likeCommands.includes(text)) {
         return true;
       }
@@ -88,8 +97,10 @@ export class Game<I extends Ids> {
     const before = this.state;
     // work on a copy, so a turn that goes wrong leaves the game as it was
     this.state = structuredClone(before);
+    const typed = splitCommands(input);
     try {
-      for (const text of splitCommands(input)) {
+      const silence = this.silence();
+      for (const text of !typed.length && silence ? [silence] : typed) {
         this.command(this.expand(text));
         if (this.halted()) {
           break;
@@ -103,6 +114,10 @@ export class Game<I extends Ids> {
       this.state = newState(this.world, this.state.seed, this.state);
     }
     return this.turn;
+  }
+
+  private silence(): string | undefined {
+    return this.world.rooms[this.state.room].silence?.(this.state);
   }
 
   private halted(): boolean {
@@ -142,7 +157,7 @@ export class Game<I extends Ids> {
     if (this.world.spells.likeCommands.includes(text)) {
       return this.perform({ verb: 'cast', words: text });
     }
-    const typed = readCommand(text, this.climbing(), words => this.canEnter(words));
+    const typed = readCommand(text, this.climbing(), words => (this.canEnter(words) ? 'thing' : this.ways(words).length ? 'way' : undefined));
     if ('unknown' in typed) {
       // a spell's name on its own is as good as casting it
       if (this.spells.has(slugify(text))) {
@@ -185,15 +200,21 @@ export class Game<I extends Ids> {
       return words || !verb.ask ? [{ verb: name, words }] : this.refuse(verb.ask, verb.words[0]);
     }
     if (verb.takes === 'direction') {
+      const exits = exitsOf(this.world, this.state, this.state.room);
       const direction = words.split(' ').map(readDirection).find(Boolean);
-      if (!direction) {
-        return this.refuse(`Which way? (${Object.keys(exitsOf(this.world, this.state, this.state.room)).join(', ')})`, verb.words[0]);
+      const ways = direction ? [direction] : this.ways(words);
+      // "go through the tunnel", or "go down the well". "go to the cart" is only walking up to it
+      if (!(ways.length && exits[ways[0]]) && INSIDE.test(words) && this.canEnter(stripLead(words))) {
+        return this.resolve('enter', stripLead(words));
       }
-      return [{ verb: name, words, direction }];
+      return ways.length ? this.head(words, ways) : this.whichWay(Object.keys(exits));
     }
 
     if (verb.many && ALL.has(words)) {
       return this.everything(name).map(direct => ({ verb: name, words, direct }));
+    }
+    if (verb.blind && !this.state.lit) {
+      return this.resolve(verb.blind, words);
     }
     if (verb.alone && (!words || !this.matches(words).length)) {
       return verb.dark && !this.state.lit ? this.refuse(verb.dark) : [{ verb: name, words }];
@@ -203,10 +224,22 @@ export class Game<I extends Ids> {
       return parts.flatMap(part => this.resolve(name, part));
     }
 
-    const [first, second] = this.pair(words);
+    if ((name === 'enter' || name === 'cross') && !this.matches(words).some(thing => this.world.things[thing].on?.[name])) {
+      const ways = this.ways(words);
+      // you'd cross a bridge or a chasm on the level
+      const level = ways.filter(way => way !== 'up' && way !== 'down');
+      if (ways.length) {
+        return this.head(words, name === 'cross' && level.length ? level : ways);
+      }
+    }
+
+    const [first, second] = this.pair(name, words);
     const direct = first ? this.identify(first, verb.words[0], verb.dark) : this.guess(name);
     if (!direct) {
       return first ? [] : this.refuse(verb.ask ?? '', verb.words[0]);
+    }
+    if (name === 'wear' && !this.world.things[direct].on?.wear) {
+      return this.resolve('take', words);
     }
     const indirect = second ? this.identify(second, [verb.words[0], first, 'with'].filter(Boolean).join(' ')) : undefined;
     if (second && !indirect) {
@@ -219,11 +252,42 @@ export class Game<I extends Ids> {
     return this.equip({ verb: name, words, direct, indirect });
   }
 
+  // the ways on that a phrase fits: "the forge" when that's next door, "tunnel", or "the west tunnel" when there are two
+  private ways(words: string): Direction[] {
+    const exits = exitsOf(this.world, this.state, this.state.room);
+    const typed = stripLead(words).split(' ');
+    const named = typed.filter(word => !readDirection(word)).join(' ');
+    const fits = DIRECTIONS.filter(direction => {
+      const exit = exits[direction];
+      const room = exit && exitRoom(exit);
+      const called = typeof exit === 'object' && 'called' in exit ? exit.called ?? [] : [];
+      return room && mentions([this.world.rooms[room].name, ...called].join(' '), named);
+    });
+    const pointed = fits.filter(direction => typed.some(word => readDirection(word) === direction));
+    return pointed.length ? pointed : fits;
+  }
+
+  private head(words: string, ways: Direction[]): Action<I>[] {
+    return ways.length > 1 ? this.whichWay(ways) : [{ verb: 'go', words, direction: ways[0] }];
+  }
+
+  private whichWay(ways: string[]): Action<I>[] {
+    return this.refuse(`Which way? (${ways.join(', ')})`, 'go');
+  }
+
   // "attack with sword" leaves the target out, but in "talk with the goblin" the goblin is the target
-  private pair(words: string): [first: string, second: string] {
+  private pair(name: VerbName, words: string): [first: string, second: string] {
     // the whole phrase first, for names with an "in" or "on" of their own
     if (this.matches(words).length) {
       return [words, ''];
+    }
+    // "feed the rat some rations" has them the other way around
+    const typed = name === 'give' ? words.split(' ') : [];
+    for (let at = 1; at < typed.length; at++) {
+      const [to, what] = [typed.slice(0, at).join(' '), stripArticle(typed.slice(at).join(' '))];
+      if (this.matches(to).length && this.matches(what).length) {
+        return [what, to];
+      }
     }
     const [first, second] = splitPair(` ${words}`);
     const isTool = this.matches(second).some(thing => !this.world.things[thing].fixed);
@@ -240,7 +304,8 @@ export class Game<I extends Ids> {
     const [only, ...others] = Object.entries(exitsOf(world, state, state.room));
     const isThisRoom = !words || mentions(world.rooms[state.room].name, words);
     // never out of the cave altogether, though
-    return this.resolve('go', isThisRoom && only && !others.length && exitRoom(only[1]) ? only[0] : words);
+    const isOnlyWay = only && !others.length && exitRoom(only[1]);
+    return this.resolve('go', isThisRoom ? (isOnlyWay ? only[0] : '') : words);
   }
 
   // "use pole on chest" is "prod chest with pole"; the thing knows what it's for
@@ -528,8 +593,8 @@ export class Game<I extends Ids> {
       find: (text, asking) => this.identify(text, asking),
       describe: () => this.describe(ctx),
       cast: (id, target) => this.castSpell(ctx, id, target),
-      leave: (to, done) => {
-        this.turn.leave = { to, done };
+      leave: (to, done, filters) => {
+        this.turn.leave = { to, done, ...(filters && { filters }) };
       },
       interrupt: () => {
         this.interrupted = true;

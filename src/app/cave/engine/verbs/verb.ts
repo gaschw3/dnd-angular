@@ -1,4 +1,4 @@
-import { Ctx, Ids, Quality } from '../types';
+import { Ctx, Ids, Quality, VerbName } from '../types';
 
 export interface Verb {
   words: readonly string[]; // every way to type it
@@ -8,6 +8,7 @@ export interface Verb {
   alone?: boolean; // fine with nothing named, so words that fit nothing here are ignored: "search the walls"
   many?: boolean; // understands "all" and "x and y"
   free?: boolean; // costs no time
+  blind?: VerbName; // what it comes down to in the dark
   dark?: string; // said instead of the usual line when it's too dark to find the thing
   needs?: Quality; // done with something of this kind, which is found in your pack if you don't name it
   lacking?: string; // said when you have no such thing

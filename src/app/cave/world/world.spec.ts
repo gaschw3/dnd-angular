@@ -18,7 +18,7 @@ import { TAGGED_SPELLS } from './spell-tags';
 const rooms = Object.entries(CAVE.rooms) as [RoomId, CaveRoom][];
 const things = Object.entries(CAVE.things) as [ThingId, CaveThing][];
 // these turn up later
-const OFFSTAGE: readonly ThingId[] = [...WANDERERS, 'skeleton', 'body'];
+const OFFSTAGE: readonly ThingId[] = [...WANDERERS, 'skeleton', 'pipe', 'key', 'ring', 'troll', 'watcher', 'balrog', 'whip', 'body'];
 const BACK: Record<Direction, Direction> = { north: 'south', south: 'north', east: 'west', west: 'east', up: 'down', down: 'up' };
 const STEP: Record<Direction, readonly [number, number, number]> = {
   north: [0, 1, 0],
@@ -42,6 +42,13 @@ const passages = rooms.flatMap(([from, room]) =>
 );
 
 describe('the cave', () => {
+  it('has a rank for every score, and all of them can be reached', () => {
+    const scores = CAVE.ranks.map(([atLeast]) => atLeast);
+    expect(scores).toEqual([...new Set(scores)].sort((a, b) => b - a));
+    expect(scores.at(-1)).toBe(0);
+    expect(scores[0]).toBeLessThanOrEqual(Object.values(CAVE.points).reduce((sum, points) => sum + points, 0));
+  });
+
   it('can be explored from end to end', () => {
     const reached = new Set<RoomId>([CAVE.start]);
     for (const room of reached) {

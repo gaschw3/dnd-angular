@@ -27,8 +27,23 @@ export const THINGS = {
     words: ['search', 'frisk', 'loot'],
     takes: 'thing',
     alone: true,
-    dark: "It's too dark to search for anything.",
+    blind: 'feel',
     run: ctx => (ctx.direct ? asText(ctx, ctx.world.things[ctx.direct].look) : 'You find nothing.')
+  },
+  feel: {
+    words: ['feel', 'touch', 'grope'],
+    takes: 'thing',
+    alone: true,
+    run: ctx => (ctx.direct ? 'It feels about the way you\'d expect.' : 'You feel around, and find nothing but rock.')
+  },
+  dig: {
+    words: ['dig', 'mine', 'delve'],
+    takes: 'thing',
+    alone: true,
+    guess: true,
+    tool: true,
+    dark: "It's too dark to see where to dig.",
+    run: () => "You don't get very far."
   },
   listen: {
     words: ['listen', 'hear'],
@@ -37,7 +52,7 @@ export const THINGS = {
     run: ctx => sounds(ctx).join(' ') || 'You hear water dripping.'
   },
   take: {
-    words: ['take', 'get', 'grab', 'pick', 'wield', 'equip', 'untie'],
+    words: ['take', 'get', 'grab', 'pick', 'wield', 'equip', 'untie', 'remove'],
     takes: 'thing',
     ask: 'Take what?',
     many: true,
@@ -55,6 +70,8 @@ export const THINGS = {
       return /^(all|everything)$/.test(ctx.words) ? `Taken: ${asText(ctx, ctx.world.things[thing].name)}.` : 'Taken.';
     }
   },
+  // anything that doesn't say otherwise is only taken
+  wear: { words: ['wear', 'don'], takes: 'thing', ask: 'Wear what?', run: () => "You can't wear that." },
   drop: {
     words: ['drop', 'discard'],
     takes: 'thing',
@@ -69,13 +86,16 @@ export const THINGS = {
     }
   },
   open: {
-    words: ['open', 'unlock', 'pry', 'force', 'shove', 'push'],
+    words: ['open', 'unlock', 'pry', 'force', 'shove', 'push', 'lift', 'bend'],
     takes: 'thing',
     ask: 'Open what?',
     guess: true,
     tool: true,
     run: () => "That doesn't open."
   },
+  pull: { words: ['pull', 'press', 'pump', 'yank', 'tug', 'squeeze', 'crank', 'release', 'eject', 'work', 'operate', 'stoke'], takes: 'thing', ask: 'Pull what?', guess: true, run: () => 'Nothing happens.' },
+  // whatever's being turned reads for itself what to: "turn the dial to fire"
+  turn: { words: ['turn', 'set', 'rotate', 'spin', 'twist'], takes: 'words', ask: 'Turn what?', run: () => "That doesn't turn." },
   light: {
     words: ['light', 'torch', 'ignite', 'burn'],
     takes: 'thing',
@@ -101,7 +121,7 @@ export const THINGS = {
     run: ctx => (ctx.indirect ? ctx.free("It isn't interested.") : ctx.ask('Give it to whom?', `give ${ctx.words} to`))
   },
   throw: {
-    words: ['throw', 'toss', 'hurl'],
+    words: ['throw', 'toss', 'hurl', 'pour'],
     takes: 'thing',
     ask: 'Throw what?',
     hands: true,
@@ -116,10 +136,21 @@ export const THINGS = {
   pay: { words: ['pay', 'hire', 'bribe', 'donate', 'tithe'], takes: 'thing', ask: 'Pay whom?', guess: true, run: ctx => ctx.free('It has no use for gold.') },
   play: { words: ['play', 'gamble', 'dice'], takes: 'thing', ask: 'Play what?', guess: true, run: ctx => ctx.free("That isn't a game.") },
   pray: { words: ['pray', 'kneel'], takes: 'thing', alone: true, run: () => 'You pray. Nobody answers.' },
-  talk: { words: ['talk', 'speak', 'ask', 'greet'], takes: 'thing', ask: 'Talk to whom?', guess: true, run: () => "It doesn't answer." },
+  talk: { words: ['talk', 'speak', 'ask', 'greet', 'wake'], takes: 'thing', ask: 'Talk to whom?', guess: true, run: () => "It doesn't answer." },
+  pet: { words: ['pet', 'pat', 'stroke', 'scratch', 'hug', 'clean', 'wipe', 'dust'], takes: 'thing', ask: 'Pet what?', guess: true, run: () => 'Nothing happens.' },
+  say: {
+    words: ['say', 'answer', 'reply', 'shout', 'yell', 'whisper'],
+    takes: 'words',
+    ask: 'Say what?',
+    run: ctx => {
+      const { sayings } = ctx.world;
+      return Object.hasOwn(sayings, ctx.words) ? asText(ctx, sayings[ctx.words]) : 'Your voice echoes back at you.';
+    }
+  },
+  mend: { words: ['fix', 'mend', 'repair', 'sharpen'], takes: 'thing', ask: 'Fix what?', guess: true, run: ctx => ctx.free("You don't know how to fix that.") },
   eat: { words: ['eat', 'taste'], takes: 'thing', ask: 'Eat what?', guess: true, run: ctx => ctx.free("You aren't that hungry.") },
   drink: { words: ['drink', 'sip', 'quaff'], takes: 'thing', ask: 'Drink what?', guess: true, run: ctx => ctx.free("You can't drink that.") },
-  use: { words: ['use'], takes: 'thing', ask: 'Use what?', run: () => "You can't think how to use that here." },
+  use: { words: ['use', 'wave', 'zap', 'swing'], takes: 'thing', ask: 'Use what?', run: () => "You can't think how to use that here." },
   // things react to these as "use". it's kept apart so that showing someone a potion doesn't drink it
   apply: { words: ['apply', 'tie', 'rub', 'show'], takes: 'thing', ask: 'With what?', run: () => null }
 } satisfies Record<string, Verb>;

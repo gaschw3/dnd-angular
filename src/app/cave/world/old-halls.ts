@@ -1,4 +1,4 @@
-import { attack, creature, heal, hurt, isFighting, isUnhurt, lamplighterIsHere, loseLamplighter, recover, ward } from './combat';
+import { attack, creature, heal, hurt, isFighting, isUnhurt, lamplighterIsHere, loseLamplighter, recover, upTo, ward } from './combat';
 import { CaveCtx, CaveReply, CaveRoom, CaveState, CaveThing, OLD_HALLS_ROOMS, OLD_HALLS_THINGS, OldHallsFacts } from './ids';
 import { die } from './past';
 import { Prize, isLooted, loot, treasure } from './treasure';
@@ -36,7 +36,7 @@ export const oldHallsRooms = {
     at: [2, 0, -1],
     look: ({ state }) =>
       `Worn stone steps climb back up to the camp. A hall runs east${state.facts.oldHalls.hollowDoor ? ', and a stone door stands open to the west' : ". The passage goes a little ways west before it ends in a wall"}.`,
-    exits: { up: 'camp', east: 'hall', west: { to: 'hollow', hidden: ({ facts }) => !facts.oldHalls.hollowDoor } },
+    exits: { up: { to: 'camp', called: ['steps', 'stairs'] }, east: 'hall', west: { to: 'hollow', called: ['door'], hidden: ({ facts }) => !facts.oldHalls.hollowDoor } },
     things: ['draft', 'lamplighter'],
     enter: ctx => {
       ctx.earn('halls');
@@ -66,8 +66,8 @@ export const oldHallsRooms = {
     name: 'Bottom of a Pit',
     mark: 'u',
     at: [3, 0, -2],
-    look: 'Smooth walls lead to a square of light high above. You could climb out. A crawlway leads north. There\'s a pile of old bones in the corner.',
-    exits: { up: 'hall', north: 'crypt' },
+    look: 'Smooth walls lead to a square of light high above. You could climb out. A crawlway leads north, and a low tunnel leads east. There\'s a pile of old bones in the corner.',
+    exits: { up: 'hall', north: { to: 'crypt', called: ['crawlway'] }, east: { to: 'pool', called: ['low', 'tunnel'] } },
     things: ['pile']
   },
   crossing: {
@@ -85,7 +85,7 @@ export const oldHallsRooms = {
     mark: '=',
     at: [4, 1, -1],
     look: 'A clean stone corridor. Not a cobweb or crumb in sight. It runs north and south, with a door to the west.',
-    exits: { south: 'crossing', north: 'garden', west: 'chapel' },
+    exits: { south: 'crossing', north: 'garden', west: { to: 'chapel', called: ['door'] } },
     things: ['cube']
   },
   garden: {
@@ -115,7 +115,7 @@ export const oldHallsRooms = {
     at: [5, 0, -1],
     look: ({ state }) =>
       `A table, a stool and an empty weapon rack. ${state.facts.oldHalls.door === 'open' ? 'A door stands open to the north' : "There's a heavy door to the north"}, and the hall leads back west.`,
-    exits: { west: 'crossing', north: { to: 'storeroom', blocked: ({ state }) => (state.facts.oldHalls.door === 'open' ? null : 'The door is stuck.') } },
+    exits: { west: 'crossing', north: { to: 'storeroom', called: ['door'], blocked: ({ state }) => (state.facts.oldHalls.door === 'open' ? null : 'The door is stuck.') } },
     things: ['goblin', 'door']
   },
   storeroom: {
@@ -123,8 +123,8 @@ export const oldHallsRooms = {
     mark: 's',
     at: [5, 1, -1],
     look: ({ state }) =>
-      `Shelves of rotten rope and burst barrels. ${isLooted(state, 'sack') ? '' : 'A small sack hangs on a hook. '}The guardroom is south.`,
-    exits: { south: 'guardroom' },
+      `Shelves of rotten rope and burst barrels. ${isLooted(state, 'sack') ? '' : 'A small sack hangs on a hook. '}The guardroom is south, and stairs lead down.`,
+    exits: { south: 'guardroom', down: { to: 'pillars', called: ['stairs'] } },
     things: ['potion', 'sack']
   },
   chapel: {
@@ -132,7 +132,7 @@ export const oldHallsRooms = {
     mark: 'c',
     at: [3, 1, -1],
     look: 'Broken pews face a stone altar with a bowl on it. There\'s an inscription around the base. Stairs lead down, and a door leads east.',
-    exits: { east: { to: 'corridor', blocked: meetCube }, down: 'crypt' },
+    exits: { east: { to: 'corridor', called: ['door'], blocked: meetCube }, down: { to: 'crypt', called: ['stairs'] } },
     things: ['altar', 'inscription'],
     on: {
       use: ctx => (ctx.direct === 'chalk' || ctx.direct === 'inscription' ? rubLetters(ctx) : null),
@@ -145,7 +145,7 @@ export const oldHallsRooms = {
     at: [3, 1, -2],
     look: ({ state }) =>
       `Empty niches line the walls. A stone tomb takes up most of the floor. Stairs lead up, and a crawlway leads south${state.facts.oldHalls.vaultDoor ? '. A stone door stands open to the north' : ''}.`,
-    exits: { south: 'pit', up: 'chapel', north: { to: 'vault', hidden: ({ facts }) => !facts.oldHalls.vaultDoor } },
+    exits: { south: { to: 'pit', called: ['crawlway'] }, up: { to: 'chapel', called: ['stairs'] }, north: { to: 'vault', called: ['door'], hidden: ({ facts }) => !facts.oldHalls.vaultDoor } },
     things: ['niches', 'tomb'],
     on: { search: roomSearch(searchNiches) },
     spells: { reveal: findVaultDoor, dig: findVaultDoor }
@@ -222,7 +222,7 @@ export const oldHallsThings = {
     words: ['floor', 'dust', 'square', 'clean', 'middle', 'pit', 'flagstones', 'ledge'],
     look: ({ state }) => (state.facts.oldHalls.pit === 'open' ? 'Ten feet down, with bones at the bottom.' : 'There are no footprints on the clean part.'),
     fixed: true,
-    on: { search: findPit, prod: findPit }
+    on: { search: findPit, prod: findPit, cross: ctx => ctx.ask('Which way? (west, east)', 'go') }
   },
   pile: treasure(
     'pile',
@@ -404,7 +404,7 @@ export const oldHallsThings = {
   goblin: creature('goblin', {
     here: ({ state }) => {
       if (isFighting(state, 'goblin')) {
-        return 'The goblin is trying to kill you.';
+        return `The goblin is ${upTo(state, 'goblin')}.`;
       }
       switch (state.facts.oldHalls.goblin) {
         case 'dicing':
@@ -732,9 +732,6 @@ function feedMouth(ctx: CaveCtx): string | null {
   if (ctx.placeOf(direct) !== 'carried') {
     return ctx.free("You aren't carrying that.");
   }
-  if (ctx.world.carried.includes(direct)) {
-    return ctx.free("You'd rather hang on to that.");
-  }
   ctx.put(direct, 'nowhere');
   return 'It goes into the mouth without a sound. It\'s gone.';
 }
@@ -756,12 +753,12 @@ function forceDoor(ctx: CaveCtx): string {
   return 'You throw your shoulder at the door and it bursts open.';
 }
 
-// it only has so much to lose
 // you had a fight, and then a spell put a stop to it
 function isSulking(state: CaveState): boolean {
   return state.facts.oldHalls.goblin === 'angry' && !isFighting(state, 'goblin');
 }
 
+// it only has so much to lose
 function playDice(ctx: CaveCtx): string {
   const { state } = ctx;
   const { oldHalls } = state.facts;

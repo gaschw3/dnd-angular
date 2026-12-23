@@ -1,3 +1,4 @@
+import { stringRope } from './chasm';
 import { foesHere, heal, nothingWandersInto, wound } from './combat';
 import { handsAreFull } from './hands';
 import { CaveCtx, CaveState, CaveThing, GEAR, GearFacts } from './ids';
@@ -6,7 +7,9 @@ import { ALL_MONSTERS } from './monsters';
 
 // what's in the abandoned pack in the upper cave. you can only take a few; see hands.ts
 
-export const GEAR_FACTS: GearFacts = { rope: 'coiled', poleFeet: 10, spiked: '' };
+export const GEAR_FACTS: GearFacts = { rope: 'coiled', poleFeet: 10, ateAt: -10, meals: 0, spiked: '' };
+
+const LATER_MEALS = ['You eat second breakfast.', 'You eat elevenses.', 'You eat luncheon. You lose track after that.'];
 
 export const gear = {
   pole: {
@@ -21,8 +24,8 @@ export const gear = {
     name: 'a coil of rope',
     words: ['rope', 'coil', 'hempen'],
     look: 'Fifty feet of hempen rope.',
-    here: ({ state }) => (state.facts.rope === 'tied' ? 'A rope hangs down the crack.' : null),
-    loot: state => state.facts.rope !== 'tied',
+    here: ({ state }) => (state.facts.rope === 'tied' ? 'A rope hangs down the crack.' : state.facts.rope === 'strung' ? 'A rope runs across the gap.' : null),
+    loot: state => state.facts.rope === 'coiled',
     on: {
       take: ctx => {
         const stopped = takeGear(ctx);
@@ -31,7 +34,12 @@ export const gear = {
         }
         return stopped;
       },
+      throw: ctx => (!ctx.indirect ? stringRope(ctx) : null),
       use: ctx => {
+        const strung = !ctx.indirect || ctx.indirect === 'span' ? stringRope(ctx) : null;
+        if (strung) {
+          return strung;
+        }
         if (ctx.state.room !== 'stream' || (ctx.indirect && ctx.indirect !== 'crack')) {
           return ctx.free("There's nothing here that needs a rope.");
         }
@@ -107,7 +115,7 @@ export const gear = {
         }
         ctx.put('rations', 'nowhere');
         heal(ctx, 6);
-        return 'You eat the rations. Some bland, bland rations.';
+        return eatMeal(ctx, 'You eat the rations. Some bland, bland rations.');
       }
     }
   },
@@ -119,6 +127,14 @@ export const gear = {
     on: { take: takeGear }
   }
 } satisfies Record<(typeof GEAR)[number], CaveThing>;
+
+// 'first' is for when you haven't just eaten
+export function eatMeal({ state }: CaveCtx, first: string): string {
+  const { facts, turns } = state;
+  facts.meals = turns - facts.ateAt <= 3 ? facts.meals + 1 : 1;
+  facts.ateAt = turns;
+  return facts.meals === 1 ? first : LATER_MEALS[Math.min(facts.meals, LATER_MEALS.length + 1) - 2];
+}
 
 function wedged({ facts, room }: CaveState): boolean {
   return facts.spiked === room;
@@ -148,5 +164,5 @@ function throwOil(ctx: CaveCtx): string | null {
   if (!torchIsLit(ctx)) {
     return 'The flask smashes. With no flame to light it, you just make a mess.';
   }
-  return wound(ctx, foe, ctx.roll('4d6'), 'The flask smashes, and your torch does the rest.');
+  return wound(ctx, foe, ctx.roll('4d6'), 'The flask smashes, and your torch does the rest.', 'fire');
 }

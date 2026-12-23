@@ -4,6 +4,7 @@ import { monster } from './monsters';
 import { findHollowDoor } from './old-halls';
 import { escape } from './past';
 import { isLooted, treasure } from './treasure';
+import { glowNearGoblins, mendSword } from './mines';
 
 export const UPPER_CAVE_FACTS: UpperCaveFacts = { mimic: 'chest' };
 
@@ -215,10 +216,13 @@ export const upperCaveThings = {
     fixed: true
   },
   sword: {
-    name: 'a notched sword',
-    words: ['sword', 'notched', 'blade'],
-    look: 'It\'s seen better days, but it\'s better than kicking.',
-    use: 'attack'
+    // there's a smith in the mines, and a sword made by one ought to know about goblins
+    name: ({ state }) => `a ${state.facts.mines.sword} sword${state.facts.mines.glowing ? ' (glowing blue)' : ''}`,
+    words: ['sword', 'blade'],
+    look: ({ state }) => (state.facts.mines.sword === 'sharp' ? `It could cut a rock in half.${state.facts.mines.glowing ? ' It\'s glowing blue.' : ''}` : 'It\'s seen better days, but it\'s better than kicking.'),
+    use: 'attack',
+    after: glowNearGoblins,
+    on: { mend: ctx => (ctx.placeOf('smith') === ctx.state.room && ctx.state.facts.mines.smith !== 'still' ? mendSword(ctx) : null) }
   },
   pack: {
     name: 'an abandoned pack',

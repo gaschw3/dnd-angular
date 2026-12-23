@@ -21,11 +21,14 @@ export type VerbName =
   | 'attack'
   | 'cast'
   | 'clear'
+  | 'cross'
+  | 'dig'
   | 'drink'
   | 'drop'
   | 'eat'
   | 'enter'
   | 'examine'
+  | 'feel'
   | 'give'
   | 'go'
   | 'health'
@@ -37,22 +40,29 @@ export type VerbName =
   | 'listen'
   | 'look'
   | 'map'
+  | 'mend'
   | 'open'
   | 'pay'
+  | 'pet'
   | 'play'
   | 'pray'
   | 'prod'
+  | 'pull'
   | 'rest'
   | 'restart'
   | 'roll'
   | 'save'
+  | 'say'
   | 'score'
   | 'search'
   | 'take'
   | 'talk'
+  | 'swim'
   | 'throw'
+  | 'turn'
   | 'use'
-  | 'wait';
+  | 'wait'
+  | 'wear';
 
 export type LineKind = 'title' | 'map' | 'inventory' | 'system';
 
@@ -66,7 +76,9 @@ export interface SpellInfo {
   id: string;
   name: string;
   level: number;
-  damage: string[]; // damage types, lower case
+  school: string; // lower case, like the damage types
+  damage: string[];
+  hidden?: boolean; // castable, but not on the Spells page
 }
 export type Spellbook = ReadonlyMap<string, SpellInfo>;
 
@@ -89,11 +101,14 @@ export interface State<I extends Ids> {
   past: I['past'];
 }
 
+// what a page that lists things should show: { rarity: 'legendary' }
+export type Filters = Readonly<Record<string, string>>;
+
 // what a command came to
 export interface Turn<I extends Ids> {
   lines: Line[];
   cast?: string; // a spell whose effect should play on the page
-  leave?: { to: I['wayOut']; done: boolean }; // done: the delve is over, rather than put down for later
+  leave?: { to: I['wayOut']; done: boolean; filters?: Filters }; // done: the delve is over, rather than put down for later
   over?: boolean; // you died, and the next delve has already begun
   clear?: boolean;
 }
@@ -113,7 +128,8 @@ export interface Ctx<I extends Ids> {
 
   say(text: string, kind?: LineKind, alt?: string): void;
   free(text: string): string; // hands the text back, and the turn costs no time
-  ask(text: string, asking: string): string; // the same for a question. a bare answer is added to 'asking': "throw oil at"
+  // the same for a question. a bare answer is added to 'asking': "throw oil at"
+  ask(text: string, asking: string): string;
   offer(text: string, command: string): string; // hands the text back too, and saying yes to it does the command
   roll(formula: string): number;
   pick<T>(options: readonly T[]): T;
@@ -127,7 +143,7 @@ export interface Ctx<I extends Ids> {
   find(text: string, asking: string): I['thing'] | undefined;
   describe(): void; // what "look" says
   cast(spellId: string, target?: I['thing']): void;
-  leave(to: I['wayOut'], done: boolean): void;
+  leave(to: I['wayOut'], done: boolean, filters?: Filters): void;
   interrupt(): void; // drops whatever else was typed on the same line, when something happens you'd want to react to
   end(): void; // the delve is over, and the next one begins
   clear(): void;
@@ -158,12 +174,14 @@ export interface Thing<I extends Ids> extends Hooks<I> {
   loot?: (state: State<I>) => boolean; // whether "take all" goes for it. without this, it takes whatever isn't fixed
   use?: VerbName; // what "use" does with it
   qualities?: readonly Quality[];
+  needsSpells?: boolean; // looks through the spell list, so commands wait for it to load
   on?: Partial<Record<VerbName, Reply<I>>>;
   spells?: Partial<Record<I['tag'], Reply<I>>>;
 }
 
 export interface Passage<I extends Ids> {
   to: I['room'];
+  called?: readonly string[]; // what else it goes by, besides the room it leads to: 'tunnel', 'stairs'
   blocked?: Reply<I>; // null lets you through, unless it has moved you itself
   hidden?: (state: State<I>) => boolean; // as good as not there, until it's found
 }
@@ -181,6 +199,7 @@ export interface Room<I extends Ids> extends Hooks<I> {
   exits: Partial<Record<Direction, Exit<I>>>;
   things?: readonly I['thing'][]; // what starts here
   enter?: Reply<I>;
+  silence?: (state: State<I>) => string | undefined; // the command that pressing enter stands for, while saying nothing is an answer
   on?: Partial<Record<VerbName, Reply<I>>>;
   spells?: Partial<Record<I['tag'], Reply<I>>>;
 }

@@ -1,11 +1,12 @@
 import { asText, tally } from '../engine/replies';
+import { Filters } from '../engine/types';
 import { joinList } from '../engine/words';
 import { handsAreFull, isGear } from './hands';
-import { Body, CaveCtx, CaveState, CaveThing, CaveWorld, Past, ThingId } from './ids';
+import { Body, CaveCtx, CaveState, CaveThing, CaveWorld, Past, ThingId, WayOutId } from './ids';
 
 // what one delve leaves for the next: your body, with everything that was on it, and your best haul
 
-export const NO_PAST: Past = { best: 0, body: null };
+export const NO_PAST: Past = { best: 0, body: null, died: false };
 
 // the cave may have changed since this was saved: a body with no room to lie in is gone, and so are any things that are
 export function mendPast(past: Past, world: CaveWorld): Past {
@@ -14,7 +15,7 @@ export function mendPast(past: Past, world: CaveWorld): Past {
     return { ...past, body: null };
   }
   const things = (Array.isArray(body.things) ? body.things : []).filter(thing => Object.hasOwn(world.things, thing));
-  return { ...past, body: { room: body.room, gold: Number(body.gold) || 0, things, stone: !!body.stone } };
+  return { ...past, body: { room: body.room, gold: Number(body.gold) || 0, things, stone: !!body.stone, ...(body.condition && { condition: body.condition }) } };
 }
 
 export function layOutBody(state: CaveState): void {
@@ -22,6 +23,16 @@ export function layOutBody(state: CaveState): void {
   if (body) {
     state.places.body = body.room;
     body.things.forEach(thing => (state.places[thing] = 'nowhere'));
+    const { condition, things } = body;
+    if (condition && things.includes('sword')) {
+      state.facts.mines.sword = condition.sword;
+    }
+    if (condition && things.includes('wand')) {
+      state.facts.mines.charges = condition.charges;
+    }
+    if (condition && things.includes('pole')) {
+      state.facts.poleFeet = condition.poleFeet;
+    }
   }
 }
 
@@ -64,12 +75,14 @@ function lootBody(ctx: CaveCtx): string {
 
 function remains({ state, world, placeOf }: CaveCtx, stone: boolean): Body {
   const things = (Object.keys(world.things) as ThingId[]).filter(thing => placeOf(thing) === 'carried' && !world.carried.includes(thing));
-  return { room: state.room, gold: state.gold, things, stone };
+  const { mines, poleFeet } = state.facts;
+  return { room: state.room, gold: state.gold, things, stone, condition: { sword: mines.sword, charges: mines.charges, poleFeet } };
 }
 
 // the end of this delve. the next one can find what's left, if there's anything left
 export function die(ctx: CaveCtx, leavesBody = true): string {
   ctx.state.past.body = leavesBody ? remains(ctx, false) : null;
+  ctx.state.past.died = true;
   ctx.say('*** You have died ***');
   ctx.say(tally(ctx));
   ctx.end();
@@ -79,6 +92,7 @@ export function die(ctx: CaveCtx, leavesBody = true): string {
 // not quite dying, but it comes to the same thing
 export function turnToStone(ctx: CaveCtx): void {
   ctx.state.past.body = remains(ctx, true);
+  ctx.state.past.died = true;
   ctx.say(tally(ctx));
   ctx.leave('petrified', true);
 }
@@ -89,8 +103,16 @@ export function escape(ctx: CaveCtx, how: string): string {
   const { best } = state.past;
   ctx.earn('escape');
   state.past.best = Math.max(best, state.gold);
+  state.past.died = false;
   if (!state.gold) {
     return `${how} You got out with your life, but no gold.`;
   }
   return `${how} You got out with ${state.gold} gp${state.gold > best ? ', your best haul yet' : `. Your best is ${best}`}.`;
+}
+
+// the same, for a way out that isn't just a direction
+export function climbOut(ctx: CaveCtx, to: WayOutId, how: string, filters?: Filters): string {
+  ctx.say(escape(ctx, how));
+  ctx.leave(to, true, filters);
+  return tally(ctx);
 }

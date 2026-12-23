@@ -31,7 +31,9 @@ export const MOVEMENT = {
     }
   },
   jump: { words: ['jump', 'leap'], takes: 'nothing', run: () => 'Wheeeeeee!' },
-  enter: { words: ['enter', 'crawl', 'climb'], takes: 'thing', ask: 'Enter what?', run: () => "You can't get into that." },
+  enter: { words: ['enter', 'crawl', 'climb', 'ride', 'board', 'sit'], takes: 'thing', ask: 'Enter what?', run: () => "You can't get into that." },
+  cross: { words: ['cross', 'follow'], takes: 'thing', ask: 'Cross what?', run: () => "That doesn't lead anywhere." },
+  swim: { words: ['swim', 'wade'], takes: 'nothing', run: () => "There isn't enough water here for that." },
   wait: { words: ['wait', 'z'], takes: 'nothing', run: () => 'Time passes.' },
   rest: { words: ['rest', 'sleep', 'camp'], takes: 'nothing', run: () => 'Time passes.' },
   // the game turns this into "go" or "drop" first. it never leaves the page: that's what the site menu is for

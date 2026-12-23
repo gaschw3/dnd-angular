@@ -1,15 +1,17 @@
-import { COMBAT_SPELLS, hasCompany, payMana, singe } from './combat';
-import { CaveCtx, CaveWorld } from './ids';
+import { COMBAT_SPELLS, anySpell, hasCompany, payMana, singe } from './combat';
+import { CaveWorld } from './ids';
 import { lightUp } from './light';
 import { tagsOf } from './spell-tags';
+import { feedEngine } from './chasm';
+import { eatMeal } from './gear';
 
 const ANTIMAGIC_TURNS = 4;
 const SCRATCHED = 'You leave a mark on the rock. Somebody might wonder about it one day.';
 
 export const SPELLS: CaveWorld['spells'] = {
-  likeCommands: ['force dart', 'force push', 'move earth', 'play dead', 'read object', 'speak with animals', 'speak with dead', 'speak with nature', 'speak with plants'],
+  likeCommands: ['force dart', 'force push', 'move earth', 'play dead', 'read object', 'remove curse', 'dust cyclone', 'speak with animals', 'speak with dead', 'speak with nature', 'speak with plants', 'stoke fury', 'turn aside'],
   tags: tagsOf,
-  before: payMana,
+  before: ctx => payMana(ctx) ?? feedEngine(ctx),
 
   // these come before anything in the room
   byId: {
@@ -26,7 +28,7 @@ export const SPELLS: CaveWorld['spells'] = {
     },
     // chosen here rather than by the page effect, so the cave knows what was cast
     wish: ctx => {
-      const granted = ctx.spells.get(ctx.pick([...ctx.spells.keys()].filter(id => id !== 'wish')));
+      const granted = anySpell(ctx, 'wish');
       if (granted) {
         ctx.say(`You wish. The Weave mishears it as ${granted.name}.`);
         ctx.cast(granted.id);
@@ -69,7 +71,7 @@ export const SPELLS: CaveWorld['spells'] = {
     weather: 'Somewhere far above you, it starts to rain.',
     fog: "A fog creeps in, which is terrible for visibility.",
     plants: 'A single hopeful mushroom sprouts.',
-    food: "You eat lunch. Some bland, bland lunch.",
+    food: ctx => eatMeal(ctx, 'You eat lunch. Some bland, bland lunch.'),
     shelter: "You create a much nicer space, but you have to come out when it ends.",
     charm: ctx => (hasCompany(ctx) ? 'Everyone here likes you already.' : "There's nobody here to persuade."),
     sleep: ctx => (hasCompany(ctx) ? 'You yawn. Nothing else happens.' : "There's nothing here to soporify."),
@@ -99,7 +101,3 @@ export const SPELLS: CaveWorld['spells'] = {
   },
   otherwise: "The spell takes hold. The cave doesn't react."
 };
-
-export function antimagicHolds({ state, verb }: CaveCtx): string | null {
-  return verb === 'cast' && state.turns <= state.facts.antimagicUntil ? 'The spell fizzles in the antimagic field.' : null;
-}

@@ -24,7 +24,7 @@ const WORLD: World<TestIds> = {
   carried: ['lamp'],
   everywhere: [],
   rooms: {
-    hall: { name: 'Hall', mark: 'h', at: [0, 0, 0], look: 'A hall.', exits: { east: 'vault', up: { out: 'outside', say: 'Out you go.' } }, things: ['pole', 'rope', 'iron', 'wooden'] },
+    hall: { name: 'Hall', mark: 'h', at: [0, 0, 0], look: 'A hall.', silence: state => (state.facts.vault.dust === 'asking' ? 'wait' : undefined), exits: { east: 'vault', up: { out: 'outside', say: 'Out you go.' } }, things: ['pole', 'rope', 'iron', 'wooden'] },
     vault: {
       name: 'Vault',
       mark: 'v',
@@ -85,7 +85,11 @@ const WORLD: World<TestIds> = {
       ctx.leave('outside', false);
       return 'Poof.';
     },
-    haggle: ctx => ctx.offer('Take the rope?', 'take rope')
+    haggle: ctx => ctx.offer('Take the rope?', 'take rope'),
+    guess: ctx => {
+      ctx.state.facts.vault.dust = 'asking';
+      return ctx.ask('What am I?', 'answer');
+    }
   },
   points: { vault: 10 },
   ranks: [
@@ -103,9 +107,9 @@ const WORLD: World<TestIds> = {
 
 const SPELLS: Spellbook = new Map(
   [
-    { id: 'fire-bolt', name: 'Fire Bolt', level: 0, damage: ['fire'] },
-    { id: 'speak-to-stone', name: 'Speak to Stone', level: 1, damage: [] },
-    { id: 'light', name: 'Light', level: 0, damage: [] }
+    { id: 'fire-bolt', name: 'Fire Bolt', level: 0, school: 'evocation', damage: ['fire'] },
+    { id: 'speak-to-stone', name: 'Speak to Stone', level: 1, school: 'divination', damage: [] },
+    { id: 'light', name: 'Light', level: 0, school: 'evocation', damage: [] }
   ].map(spell => [spell.id, spell])
 );
 
@@ -328,6 +332,38 @@ describe('Game', () => {
       // only straight away
       play('haggle. look');
       expect(play('yes')[0]).toContain("don't know how");
+    });
+
+    it('takes nothing at all for an answer, but only when asked', () => {
+      expect(play('')).toEqual([]);
+      expect(game.takesSilence()).toBe(false);
+      play('guess');
+      expect(game.takesSilence()).toBe(true);
+      // looking around first doesn't change that, but walking away does
+      play('look. x rope');
+      expect(play('')).toEqual(['Time passes.']);
+      play('e');
+      expect(play('')).toEqual([]);
+    });
+
+    it('knows a few phrases by more than their first word', () => {
+      play('e');
+      expect(play('get in the chest')).toEqual(["You can't get into that."]);
+      expect(play('knock on the chest')).toEqual(["It doesn't answer."]);
+      expect(play('say hello to the guard')).toEqual(["It doesn't answer."]);
+      expect(play('set fire to the chest')).toEqual(["That won't light."]);
+      expect(play('say hello')).toEqual(['Hello.']);
+      expect(play('say nothing')).toEqual(play('wait'));
+      expect(play('stay quiet')).toEqual(['Time passes.']);
+      play('w');
+      expect(play('put on the rope')).toEqual(['Taken.']);
+    });
+
+    it('works out who gets what, whichever comes first', () => {
+      play('take rope. e');
+      for (const command of ['give rope to guard', 'give guard the rope', 'feed the guard a rope']) {
+        expect(play(command), command).toEqual(["It isn't interested."]);
+      }
     });
 
     it('works out what a leading "with" goes with', () => {

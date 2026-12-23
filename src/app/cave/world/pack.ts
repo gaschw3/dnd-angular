@@ -1,7 +1,12 @@
-import { CaveCtx, CaveThing } from './ids';
+import { CaveCtx, CaveReply, CaveThing } from './ids';
 import { lightUp, torchIsLit } from './light';
 
-// what you set out with
+const TORCH_STAYS = "You'd rather hang on to that.";
+const BOOK_STAYS = "You'd be even more lost without it.";
+// a torch is only held to the coals, not thrown on them
+const keepTorch: CaveReply = ctx => (ctx.indirect === 'coals' ? null : TORCH_STAYS);
+
+// what you set out with. none of it can be left behind
 export const PACK = {
   torch: {
     name: ctx => `a torch (${torchIsLit(ctx) ? 'lit' : 'unlit'})`,
@@ -10,7 +15,9 @@ export const PACK = {
     use: 'light',
     on: {
       light: ctx => lightUp(ctx, 'torch', 'You strike flint to your torch. Shadows lurch back against the walls, and something in the dark retreats.'),
-      drop: "You'd rather hang on to that."
+      drop: TORCH_STAYS,
+      throw: keepTorch,
+      give: keepTorch
     }
   },
   spellbook: {
@@ -20,7 +27,9 @@ export const PACK = {
     on: {
       use: 'Try "cast <spell>".',
       open: 'It falls open to \'Fireball\', which is dog-eared.',
-      drop: "You'd be even more lost without it."
+      drop: BOOK_STAYS,
+      throw: BOOK_STAYS,
+      give: BOOK_STAYS
     }
   }
 } satisfies Record<string, CaveThing>;

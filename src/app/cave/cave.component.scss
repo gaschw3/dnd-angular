@@ -116,18 +116,38 @@
   }
 
   .cave-side {
-    display: block;
+    display: flex;
+    flex-direction: column;
     // as tall as the log beside it, however much it holds
     contain: size;
-    overflow: hidden auto;
-    scrollbar-width: thin;
+    overflow: hidden;
   }
 }
 
-// a fixed width, so nothing rewraps while the column slides open
+// a fixed width, so nothing rewraps while the column slides open. a long map key scrolls, to leave room for the pack under it
 .cave-panel {
-  width: 18.25rem;
+  flex: none;
+  width: 19rem;
+  max-height: 100%;
+  overflow: hidden auto;
+  scrollbar-width: thin;
   animation: cave-appear 0.6s ease;
+}
+
+.cave-panel-map {
+  flex: 0 1 auto;
+  min-height: 8rem;
+}
+
+.cave-key {
+  columns: 2;
+  column-gap: 0.75rem;
+
+  li {
+    padding-left: 2ch;
+    text-indent: -2ch;
+    break-inside: avoid;
+  }
 }
 
 .cave-line {

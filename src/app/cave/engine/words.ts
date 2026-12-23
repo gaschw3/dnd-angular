@@ -1,7 +1,7 @@
 const ARTICLES = /^(the|a|an|my|your|some) /;
-const LEADING_PREPOSITION = /^(at|in|into|on|up|to|for|open|out|off|behind|under|inside) /;
+const LEADING_PREPOSITION = /^(at|in|into|on|onto|through|across|over|along|up|to|for|open|out|off|behind|under|inside|down) /;
 const FILLER = new Set(['the', 'a', 'an', 'my', 'your', 'some', 'of', 'here']);
-const BETWEEN = / (?:with|using|at|on|onto|in|into|to|from|against) /;
+const BETWEEN = / (?:with|using|at|on|onto|in|into|to|from|against|down|across|over) /;
 
 export function stripArticle(text: string): string {
   return text.replace(ARTICLES, '');

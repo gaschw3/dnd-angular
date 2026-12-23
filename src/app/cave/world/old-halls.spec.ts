@@ -68,7 +68,7 @@ describe('danger', () => {
       // back at the top with nothing but what you set out with, and the map
       expect(game.state).toMatchObject({ room: 'cave', turns: 0, gold: 0, lit: false, facts: { hp: 30, mana: 12 } });
       expect(game.state.seen).toContain('landing');
-      expect(game.state.past.body).toEqual({ room: 'landing', gold: 31, things: ['rope', 'mirror'], stone: false });
+      expect(game.state.past.body).toMatchObject({ room: 'landing', gold: 31, things: ['rope', 'mirror'], stone: false });
 
       play('light. e. e');
       expect(said('look')).not.toContain('yours');
@@ -129,9 +129,9 @@ describe('danger', () => {
     });
 
     it('forgets a body the cave no longer has room for', () => {
-      const past: Past = { best: 5, body: { room: 'attic' as RoomId, gold: 5, things: [], stone: false } };
+      const past: Past = { best: 5, body: { room: 'attic' as RoomId, gold: 5, things: [], stone: false }, died: true };
       expect(newState(CAVE, 1, readKept(CAVE, { past }))).toMatchObject({ past: { best: 5, body: null }, places: {} });
-      const odd: Past = { best: 0, body: { room: 'crypt' as RoomId, gold: 5, things: ['rope', 'tin whistle' as ThingId], stone: false } };
+      const odd: Past = { best: 0, body: { room: 'crypt' as RoomId, gold: 5, things: ['rope', 'tin whistle' as ThingId], stone: false }, died: true };
       expect(newState(CAVE, 1, readKept(CAVE, { past: odd })).past.body?.things).toEqual(['rope']);
 
       // nor does it trip up a delve that's already under way

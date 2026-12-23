@@ -20,8 +20,8 @@
           </div>
         </div>
       }
-      @if (wayOut(); as to) {
-        <button #onward type="button" class="cave-onward" (click)="moveOn(to)">Press Enter to continue<span class="cave-cursor" aria-hidden="true">_</span></button>
+      @if (wayOut(); as leaving) {
+        <button #onward type="button" class="cave-onward" (click)="moveOn(leaving)">Press Enter to continue<span class="cave-cursor" aria-hidden="true">_</span></button>
       } @else {
         <form class="cave-form" (submit)="run($event, field)">
           <span class="cave-caret" aria-hidden="true">&gt;</span>
@@ -50,10 +50,10 @@
       <!-- the map and inventory commands say all of this out loud -->
       <div class="cave-side" aria-hidden="true">
         @if (mapOut()) {
-          <div class="cave-panel">
+          <div class="cave-panel cave-panel-map">
             @if (view().map; as map) {
               <pre class="cave-map">{{ map.text }}</pre>
-              <ul class="cave-list">
+              <ul class="cave-list cave-key">
                 @for (entry of map.key; track entry) {
                   <li>{{ entry }}</li>
                 }
