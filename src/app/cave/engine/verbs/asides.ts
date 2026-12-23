@@ -1,5 +1,5 @@
 import { rollDice } from 'src/app/shared/dice/dice';
-import { drawMap } from '../map';
+import { drawMap, waysOn } from '../map';
 import { nextRandom } from '../random';
 import { asText, tally } from '../replies';
 import { Verb } from './verb';
@@ -35,12 +35,34 @@ export const ASIDES = {
       if (!map) {
         return "You can't map what you can't see.";
       }
+      if (!ctx.state.lit) {
+        return "It's too dark to read your map.";
+      }
+      ctx.say(map.title, 'system');
       ctx.say(map.text, 'map', map.alt);
       ctx.say(map.key.join('   '), 'system');
       return '';
     }
   },
-  health: { words: ['health', 'hp', 'mana', 'status'], takes: 'nothing', free: true, run: ctx => ctx.world.vitals(ctx.state).text },
+  exits: {
+    words: ['exits'],
+    takes: 'nothing',
+    free: true,
+    run: ctx => (ctx.state.lit ? `Ways on: ${waysOn(ctx.world, ctx.state)}.` : "It's too dark to see any exits.")
+  },
+  health: { words: ['health', 'hp', 'mana', 'status', 'diagnose'], takes: 'nothing', free: true, run: ctx => ctx.world.vitals(ctx.state).text },
+  // everything you've managed, over every delve
+  journal: {
+    words: ['journal', 'trophies'],
+    takes: 'nothing',
+    free: true,
+    run: ({ state, world, say }) => {
+      const count = (found: string[], all: object) => `${found.length} of ${Object.keys(all).length}${found.length ? ` (${found.join(', ')})` : ''}.`;
+      say(`Feats: ${count(state.earned.map(feat => world.feats[feat]), world.feats)}`);
+      say(`Ways out found: ${count(state.waysOut.map(way => world.waysOut[way]), world.waysOut)}`);
+      return '';
+    }
+  },
   score: { words: ['score'], takes: 'nothing', free: true, run: ctx => tally(ctx) },
   roll: {
     words: ['roll'],
@@ -62,6 +84,7 @@ export const ASIDES = {
     free: true,
     run: () => 'Your place is kept as you go. Come back whenever you like.'
   },
+  undo: { words: ['undo'], takes: 'nothing', free: true, run: () => "What's done is done." },
   restart: {
     words: ['restart'],
     takes: 'nothing',

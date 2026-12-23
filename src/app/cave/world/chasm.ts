@@ -45,7 +45,7 @@ export const chasmRooms = {
     mark: 'b',
     at: [5, 3, -2],
     look: ({ state }) =>
-      `${isBroken(state) ? 'The bridge stops halfway across the chasm.' : 'A stone bridge crosses a chasm. It\'s one dwarf wide, and nobody put up a railing.'} You can't see the bottom. The forge is south, the mine is north, and steps go down the side of the chasm.`,
+      `${isBroken(state) ? 'The bridge stops halfway across the chasm.' : 'A stone bridge crosses a chasm. It\'s one dwarf wide, and doesn\'t have a railing.'} You can't see the bottom. The forge is south, the mine is north, and steps go down the side of the chasm.`,
     exits: {
       south: 'forge',
       north: { to: 'mine', called: ['bridge', 'chasm', 'stone', 'gap', 'rope'], blocked: ({ state }) => (canCross(state) ? null : NO_BRIDGE) },
@@ -71,9 +71,9 @@ export const chasmRooms = {
     mark: 'm',
     at: [5, 4, -2],
     look: ({ state }) => {
-      const way = !isBroken(state) ? 'The bridge is south.' : `What's left of the bridge is south${canCross(state) ? '' : ', and you could climb down from it'}.`;
+      const way = !isBroken(state) ? 'The bridge is south.' : `What's left of the bridge is south${canCross(state) ? '' : '. You could climb down from it'}.`;
       return state.facts.chasm.balrog === 'asleep'
-        ? `The tunnel ends at a rock wall with gems in it. Somebody has painted THAT'S DEEP ENOUGH across it. ${way}`
+        ? `The tunnel ends at a rock wall with gems in it. Somebody has painted DEEP ENOUGH across it. ${way}`
         : `The end of the tunnel has caved in, and there's a hole in the floor, going down. ${way}`;
     },
     exits: { south: { to: 'bridge', called: ['chasm', 'gap', 'rope'], blocked: climbDown } },
@@ -86,8 +86,8 @@ export const chasmRooms = {
     name: 'Spell Engine',
     mark: 'E',
     at: [5, 3, -3],
-    look: 'You\'re on a ledge, a long way down the chasm. A brass engine takes up most of it, humming to itself. It has three dials and a lever. You\'re standing on a trapdoor. Steps lead up to the bridge.',
-    exits: { up: { to: 'bridge', called: ['steps'] } },
+    look: 'You\'re on a ledge, a long way down the chasm. A brass engine takes up most of it, humming to itself. It has three dials and a lever. You\'re standing on a trapdoor. Steps lead up to the bridge, and more steps lead down.',
+    exits: { up: { to: 'bridge', called: ['steps'] }, down: { to: 'arch', called: ['chasm'] } },
     things: ['engine', 'dials', 'lever'],
     on: { turn: turnDials }
   }
@@ -146,7 +146,7 @@ export const chasmThings = {
     },
     on: {
       attack: ctx =>
-        ctx.placeOf('sword') === 'carried' || ctx.roll('1d20') >= 11 ? slipFree(ctx, 'You cut through the whip, and the end of it goes over the edge.') : 'You hit the whip as hard as you can, and it holds.',
+        ctx.placeOf('sword') === 'carried' || ctx.roll('1d20') >= 11 ? slipFree(ctx, 'You cut through the whip, and the end of it goes over the edge.') : 'You hit the whip as hard as you can, but it holds.',
       take: struggle,
       pull: struggle,
       open: struggle,
@@ -167,7 +167,7 @@ export const chasmThings = {
     look: ({ state, words }) => {
       const { balrog, digs } = state.facts.chasm;
       if (/sign|paint/.test(words)) {
-        return balrog === 'asleep' ? 'It says THAT\'S DEEP ENOUGH.' : 'It went down the hole with the rest of the wall.';
+        return balrog === 'asleep' ? 'It says DEEP ENOUGH.' : 'It went down the hole with the rest of the wall.';
       }
       if (balrog !== 'asleep') {
         return 'It\'s about the size of a legally distinct Balrog.';
@@ -300,7 +300,7 @@ function collapse(ctx: CaveCtx): string {
   chasm.bridge = 'broken';
   return foesHere(ctx).length
     ? knockOff(ctx, foes => `The bridge breaks in the middle, and ${foes} goes down with it.`)
-    : 'The bridge breaks in the middle, and half of it goes down. You never hear it land.';
+    : 'The bridge breaks in the middle, and half of it goes down.';
 }
 
 // everything here that's after you goes over the side
@@ -321,7 +321,7 @@ function knockOff(ctx: CaveCtx, how: (foes: string) => string): string {
     ctx.earn('balrog');
     ctx.put('whip', 'bridge');
     ctx.interrupt();
-    return 'You have just enough time to feel good about that before its whip comes back up and wraps around your ankle.';
+    return 'You have just enough time to feel happy before its whip comes up and wraps around your ankle.';
   }
   return '';
 }
@@ -332,14 +332,14 @@ function slipFree(ctx: CaveCtx, how: string): string {
 }
 
 function struggle(ctx: CaveCtx): string {
-  return ctx.roll('1d20') >= 11 ? slipFree(ctx, 'You get your foot out of the whip, but not your boot.') : 'You pull at the whip. It pulls harder.';
+  return ctx.roll('1d20') >= 11 ? slipFree(ctx, 'You get your foot out of the whip, but not your boot.') : 'You pull at the whip but it pulls harder.';
 }
 
 function fall(ctx: CaveCtx, how: string): string {
   const damage = ctx.roll('3d6');
   ctx.put('whip', 'nowhere');
   ctx.state.room = 'engineRoom';
-  hurt(ctx, damage, `${how} You land on a ledge a long way down, and take ${damage} damage.`);
+  hurt(ctx, damage, `${how} You land on a ledge a long way down, and take ${damage} damage.`, 'MIND THE EDGE');
   return '';
 }
 
@@ -369,7 +369,7 @@ function dig(ctx: CaveCtx): string {
     state.facts.struck = state.turns;
     ctx.put('balrog', 'mine');
     ctx.interrupt();
-    return 'You\'ve delved too greedily. The wall caves in, and a legally distinct Balrog starts climbing out of the hole behind it.';
+    return 'You\'ve delved too greedily and too deep. The wall caves in, and a legally distinct Balrog starts climbing out of the hole behind it.';
   }
   const [name, gold, then] = gem;
   chasm.digs++;

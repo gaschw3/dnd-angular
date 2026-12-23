@@ -36,7 +36,7 @@ export function isLooted({ facts }: CaveState, id: ThingId): boolean {
 export function loot(ctx: CaveCtx, id: ThingId, { gold, found, then }: Prize): string {
   ctx.state.facts.looted.push(id);
   ctx.state.gold += gold;
-  ctx.say(found(gold));
+  ctx.say(found(gold), 'reward');
   then?.(ctx);
   return '';
 }

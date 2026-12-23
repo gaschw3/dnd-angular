@@ -47,7 +47,7 @@ export class CaveComponent {
 
   readonly lines = signal<LogLine[]>([]);
   readonly cursor = signal('0');
-  readonly view = signal<View>({ lit: false, wasLit: false, room: '', carrying: [], vitals: { text: '', full: true } });
+  readonly view = signal<View>({ lit: false, wasLit: false, room: '', carrying: [], vitals: { text: '', full: true, low: false } });
   readonly path = computed(() => slugify(this.view().room) || 'unlighted-cave');
   // small until this delve's first light. coming back to one that's under way, it starts out big
   readonly grown = signal(false);
@@ -63,6 +63,7 @@ export class CaveComponent {
 
   private readonly history: string[] = [];
   private historyIndex = 0;
+  private completing?: { options: string[]; at: number };
 
   constructor() {
     this.begin();
@@ -123,6 +124,27 @@ export class CaveComponent {
     this.fill(field, this.history[this.historyIndex] ?? '');
   }
 
+  // tab finishes what you're typing, and again goes on to the next thing it could be. on an empty line it's still the way out
+  complete(event: Event, field: HTMLInputElement, step = 1): void {
+    const { completing } = this;
+    if (completing && field.value === completing.options[completing.at]) {
+      const { options, at } = completing;
+      completing.at = (at + step + options.length) % options.length;
+      event.preventDefault();
+      this.fill(field, options[completing.at]);
+      return;
+    }
+    if (step < 0 || !field.value.trim()) {
+      return;
+    }
+    event.preventDefault();
+    const options = this.game.complete(field.value);
+    this.completing = options.length > 1 ? { options, at: 0 } : undefined;
+    if (options.length) {
+      this.fill(field, options.length > 1 ? options[0] : `${options[0]} `);
+    }
+  }
+
   // keeps the underscore where the real cursor is. every letter is one ch wide
   followCursor(): void {
     const field = this.field()?.nativeElement;
@@ -165,6 +187,9 @@ export class CaveComponent {
     this.packOut.set(panels.pack);
     if (note) {
       this.print([{ text: note, kind: 'system' }]);
+      if (this.view().wasLit) {
+        this.print(this.game.recap());
+      }
     }
   }
 

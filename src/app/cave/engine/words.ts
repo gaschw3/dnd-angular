@@ -51,7 +51,7 @@ export function mentions(description: string, phrase: string): boolean {
   return !!wanted.length && wanted.every(word => said.has(word));
 }
 
-function split(text: string): string[] {
+export function split(text: string): string[] {
   return text
     .toLowerCase()
     .split(/[^\p{L}\p{N}]+/u)

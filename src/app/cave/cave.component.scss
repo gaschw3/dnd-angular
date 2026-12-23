@@ -10,6 +10,9 @@
   --cave-glow: rgba(159, 227, 164, 0.35);
   --cave-edge: rgba(159, 227, 164, 0.35);
 
+  --cave-danger: #ff9b80;
+  --cave-reward: #f1e58c;
+
   --cave-tall: 62dvh;
 
   width: min(100%, 36rem);
@@ -33,6 +36,8 @@
   --cave-text: #ffc778;
   --cave-glow: rgba(255, 170, 60, 0.45);
   --cave-edge: rgba(255, 170, 60, 0.5);
+  --cave-danger: #ff8a6b;
+  --cave-reward: #fff0b8;
 
   box-shadow: inset 0 0 2rem rgba(0, 0, 0, 0.6), 0 0 60px 10px rgba(255, 170, 60, 0.15);
 }
@@ -56,6 +61,11 @@
 .cave-vitals {
   flex: none;
   white-space: pre;
+}
+
+.cave-vitals-low {
+  color: var(--cave-danger);
+  font-weight: 700;
 }
 
 .cave-main {
@@ -137,6 +147,10 @@
 .cave-panel-map {
   flex: 0 1 auto;
   min-height: 8rem;
+
+  .cave-title {
+    margin-top: 0;
+  }
 }
 
 .cave-key {
@@ -165,6 +179,14 @@
 .cave-input,
 .cave-system {
   opacity: 0.55;
+}
+
+.cave-danger {
+  color: var(--cave-danger);
+}
+
+.cave-reward {
+  color: var(--cave-reward);
 }
 
 .cave-map {

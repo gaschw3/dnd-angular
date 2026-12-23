@@ -1,12 +1,14 @@
-import { attack, hurt, isBloodied, isFighting, monsterSpells, recover, spellStrikes, vitals } from './combat';
+import { attack, hurt, isBloodied, isFighting, isRested, monsterSpells, recover, spellStrikes, vitals } from './combat';
 import { CaveCtx, CaveRoom, CaveThing, UPPER_CAVE_ROOMS, UPPER_CAVE_THINGS, UpperCaveFacts } from './ids';
 import { monster } from './monsters';
 import { findHollowDoor } from './old-halls';
-import { escape } from './past';
+import { climbOut, escape } from './past';
 import { isLooted, treasure } from './treasure';
 import { glowNearGoblins, mendSword } from './mines';
 
 export const UPPER_CAVE_FACTS: UpperCaveFacts = { mimic: 'chest' };
+
+const UP_THE_ROPE = 'You throw the rope up the chimney until it catches on something, then climb it and haul yourself out into daylight.';
 
 export const upperCaveRooms = {
   cave: {
@@ -19,18 +21,28 @@ export const upperCaveRooms = {
       east: 'stream',
       up: {
         out: 'home',
-        say: ctx => escape(ctx, 'You climb toward the draft and haul yourself out into daylight.')
+        say: ctx => escape(ctx, UP_THE_ROPE)
       }
     },
-    things: ['chimney', 'passages']
+    things: ['chimney', 'passages'],
+    on: {
+      go: ctx => (ctx.direction === 'up' && ctx.placeOf('rope') !== 'carried' ? 'The chimney opens in the middle of the ceiling, too high to reach.' : null),
+      use: ropeUp,
+      throw: ropeUp
+    },
+    spells: {
+      fly: ctx => upTheChimney(ctx, 'You float up the chimney and out into daylight.'),
+      climb: ctx => upTheChimney(ctx, 'You walk up the wall, across the ceiling, and up the chimney into daylight. Eww.')
+    }
   },
   carvings: {
     name: 'Scratched Wall',
     mark: 'f',
     at: [0, 1, 0],
-    look: 'A dead end. Something has been scratched into the rock here. The only way out is south.',
+    look: 'A dead end. The wall is covered in scratches left by whoever came before you. The only way out is south.',
     exits: { south: 'cave' },
     things: ['carving'],
+    on: { use: ctx => (ctx.direct === 'chalk' ? markWall(ctx) : null) },
     spells: { detect: 'The carving glints faintly, like wet ink reflecting light.' }
   },
   stream: {
@@ -96,8 +108,9 @@ export const upperCaveThings = {
   chimney: {
     name: 'a chimney in the rock',
     words: ['draft', 'chimney', 'up', 'above', 'ceiling', 'air', 'faint', 'fresh'],
-    look: 'Fresh air spills down a chimney in the rock. You could climb it.',
-    fixed: true
+    look: 'Fresh air spills down a chimney in the rock. It opens in the middle of the ceiling, too high to reach.',
+    fixed: true,
+    on: { smell: 'It smells like grass.' }
   },
   passages: {
     name: 'the passages',
@@ -106,13 +119,20 @@ export const upperCaveThings = {
     fixed: true
   },
   carving: {
-    name: 'a carving',
-    words: ['carving', 'carvings', 'scratch', 'scratches', 'scratched', 'rock', 'wall', 'feather', 'mark', 'marks'],
-    look: ctx => {
-      ctx.earn('carving');
-      return 'Scratched deep into the rock: a feather and "C".';
-    },
-    fixed: true
+    name: 'the scratched wall',
+    words: ['carving', 'carvings', 'scratch', 'scratches', 'scratched', 'rock', 'wall', 'feather', 'mark', 'marks', 'graffiti', 'writing'],
+    called: ({ past }) => (past.chalked ? ['glyph'] : []),
+    look: readWall,
+    fixed: true,
+    on: {
+      pet: ({ state }) => {
+        if (!state.past.chalked) {
+          return "They're carved into the rock. They aren't going anywhere.";
+        }
+        state.past.chalked = false;
+        return "You wipe your chalk mark off the wall. The scratches in the rock aren't going anywhere.";
+      }
+    }
   },
   water: {
     name: 'the stream',
@@ -233,13 +253,47 @@ export const upperCaveThings = {
   }
 } satisfies Record<(typeof UPPER_CAVE_THINGS)[number], CaveThing>;
 
+function readWall(ctx: CaveCtx): string {
+  const { wall, chalked } = ctx.state.past;
+  ctx.earn('carving');
+  const parts = [
+    'Scratched deep into the rock: a feather and "C".'
+  ];
+  if (wall.length) {
+    parts.push(`Below those, in handwriting that looks a lot like yours: ${wall.map(line => `"${line}"`).join(', ')}.`);
+  }
+  if (chalked) {
+    parts.push('Your own chalk mark sits in the corner.');
+  }
+  return parts.join(' ');
+}
+
+function markWall(ctx: CaveCtx): string {
+  if (ctx.state.past.chalked) {
+    return ctx.free('Your chalk mark is already up there.');
+  }
+  ctx.state.past.chalked = true;
+  return 'You draw your mark in white chalk on the wall. It should still be here next time.';
+}
+
 // it's a walk back up here, so once is enough
 function sleep(ctx: CaveCtx): string | null {
-  if (vitals(ctx.state).full) {
+  if (isRested(ctx.state)) {
     return null;
   }
   recover(ctx);
   return `You sleep until you feel better. ${vitals(ctx.state).text}`;
+}
+
+// you have to be able to see where it is
+function upTheChimney(ctx: CaveCtx, how: string): string | null {
+  return ctx.state.lit ? climbOut(ctx, 'home', how) : null;
+}
+
+// the same as going up with it
+function ropeUp(ctx: CaveCtx): string | null {
+  const isAimed = ctx.direct === 'rope' && (!ctx.indirect || ctx.indirect === 'chimney');
+  return isAimed && ctx.placeOf('rope') === 'carried' ? upTheChimney(ctx, UP_THE_ROPE) : null;
 }
 
 function downTheCrack({ state }: CaveCtx, how: string): string | null {
@@ -298,7 +352,7 @@ function wakeMimic(ctx: CaveCtx, how: string, bites = true): string {
     return `${how} Its sticky tongue grabs you and holds you fast.`;
   }
   const damage = ctx.roll(monster('chest').damage);
-  hurt(ctx, damage, `${how} It bites you for ${damage} damage, and its sticky tongue holds you fast.`);
+  hurt(ctx, damage, `${how} It bites you for ${damage} damage, and its sticky tongue holds you fast.`, 'THE CHEST BITES');
   return '';
 }
 

@@ -1,6 +1,6 @@
 import { stringRope } from './chasm';
 import { foesHere, heal, nothingWandersInto, wound } from './combat';
-import { handsAreFull } from './hands';
+import { handful, handsAreFull } from './hands';
 import { CaveCtx, CaveState, CaveThing, GEAR, GearFacts } from './ids';
 import { torchIsLit } from './light';
 import { ALL_MONSTERS } from './monsters';
@@ -40,6 +40,14 @@ export const gear = {
         if (strung) {
           return strung;
         }
+        // or up the chimney
+        if (ctx.state.room === 'cave' && (!ctx.indirect || ctx.indirect === 'chimney')) {
+          return null;
+        }
+        // or getting across the river
+        if (['river', 'shore'].includes(ctx.state.room) && (!ctx.indirect || ctx.indirect === 'blackWater')) {
+          return null;
+        }
         if (ctx.state.room !== 'stream' || (ctx.indirect && ctx.indirect !== 'crack')) {
           return ctx.free("There's nothing here that needs a rope.");
         }
@@ -55,8 +63,8 @@ export const gear = {
     look: 'White chalk, for marking walls.',
     on: {
       take: takeGear,
-      // the chapel has a better use for it
-      use: ctx => (ctx.state.room === 'chapel' ? null : 'You draw a little glyph on the wall.')
+      // the chapel and the scratched wall have better uses for it
+      use: ctx => (ctx.state.room === 'chapel' || ctx.state.room === 'carvings' ? null : 'You draw a little glyph on the wall.')
     }
   },
   oil: {
@@ -145,7 +153,7 @@ function takeGear(ctx: CaveCtx): string | null {
     return null;
   }
   ctx.interrupt(); // or "take all" would say so for every one of them
-  return ctx.free('Your hands are full. You\'d have to drop something first.');
+  return ctx.free(`Your hands are full (${handful(ctx)}). Drop one first.`);
 }
 
 function throwOil(ctx: CaveCtx): string | null {

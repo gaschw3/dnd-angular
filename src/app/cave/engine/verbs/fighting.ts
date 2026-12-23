@@ -2,7 +2,7 @@ import { Verb } from './verb';
 
 export const FIGHTING = {
   attack: {
-    words: ['attack', 'hit', 'kill', 'fight', 'stab', 'kick', 'break', 'smash', 'cut', 'chop'],
+    words: ['attack', 'hit', 'strike', 'kill', 'fight', 'stab', 'kick', 'break', 'bash', 'smash', 'cut', 'chop'],
     takes: 'thing',
     ask: 'Attack what?',
     guess: true,

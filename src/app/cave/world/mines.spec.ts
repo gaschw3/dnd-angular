@@ -10,6 +10,7 @@ import { CAVE } from '.';
 import { CaveIds, Facts, RoomId, ThingId, WANDERERS, MinesFacts } from './ids';
 import { METAL } from './monsters';
 import { LIFT_BUTTONS } from './mines';
+import { NO_PAST } from './past';
 
 type SomeFacts = Partial<Omit<Facts, 'mines'>> & { mines?: Partial<MinesFacts> };
 
@@ -63,7 +64,7 @@ describe('the mines', () => {
   it('is not a place you remember after dying in it', () => {
     const remembers = (died: boolean, seen: RoomId[]) => {
       start('storeroom');
-      Object.assign(game.state, { seen, past: { best: 0, body: null, died } });
+      Object.assign(game.state, { seen, past: { ...NO_PAST, died } });
       return !play('d').lines.some(({ text }) => /memory/.test(text));
     };
     expect(remembers(true, ['pillars'])).toBe(false);
@@ -248,7 +249,7 @@ describe('the mines', () => {
       awake();
       play('wait');
       expect(facts().wounds.troll).toBe(15);
-      for (const how of ['throw oil at troll', 'burn troll with torch', 'attack troll with torch', 'cast fire bolt at troll']) {
+      for (const how of ['throw oil at troll', 'burn troll with torch', 'attack troll with torch', 'cast burning hands at troll']) {
         awake({}, 1);
         play(how);
         expect(mines().burnt || isGone('troll'), how).toBe(true);
@@ -313,7 +314,7 @@ describe('the mines', () => {
 
     it('leaves the ring on your body if you die with it', () => {
       start('quietHall');
-      game.state.past = { best: 0, body: { room: 'crypt', gold: 0, things: ['ring'], stone: false }, died: true };
+      game.state.past = { ...NO_PAST, body: { room: 'crypt', gold: 0, things: ['ring'], stone: false }, died: true };
       play('w. feel around');
       expect(game.state).toMatchObject({ lit: true, facts: { mines: { ring: 'lost' } } });
     });
@@ -510,8 +511,8 @@ describe('the mines', () => {
   describe('the quiet hall', () => {
     const isOpen = () => mines().riddle === 'solved';
 
-    it('has a door that asks before it opens', () => {
-      for (const how of ['s', 'open door', 'knock on the door', 'talk to door', 'push door', 'say hello', 'say hello to the door']) {
+    it('has a door with a riddle on it', () => {
+      for (const how of ['s', 'open door', 'knock on the door', 'talk to door', 'push door', 'say hello to the door', 'x door', 'read the writing']) {
         start('quietHall');
         play(how);
         expect(game.state.room, how).toBe('quietHall');
@@ -553,10 +554,10 @@ describe('the mines', () => {
       }
     });
 
-    it('does nothing for people who are quiet before it has asked', () => {
+    it('does nothing for people who are quiet before they have read it', () => {
       start('quietHall');
       play('');
-      play('wait. listen');
+      play('wait. listen. say hello. x figures. wait');
       expect(isOpen()).toBe(false);
     });
 
@@ -567,6 +568,13 @@ describe('the mines', () => {
         expect(mines().letters, spell).toBe(reads);
         expect(isOpen(), spell).toBe(false);
       }
+      // an open door is no easier to read
+      start('quietHall');
+      play('open door. wait');
+      const unread = play('x writing').lines;
+      play('cast moonbeam');
+      expect(mines().letters).toBe(true);
+      expect(play('x writing').lines).not.toEqual(unread);
     });
 
     it('can be opened with the right spell, but not with Knock', () => {
@@ -712,6 +720,15 @@ describe('the mines', () => {
       expect(mines().forge).toBe('lit');
       expect(facts().wounds.zombie).toBeGreaterThan(0);
     });
+  });
+
+  it('lets you heal in the forge', () => {
+    start('forge', [], { hp: 5 });
+    play('cast cure wounds');
+    expect(game.state.facts.hp).toBeGreaterThan(5);
+    const { hp } = game.state.facts;
+    play('cast cure wounds at dwarf');
+    expect(game.state.facts.hp).toBe(hp);
   });
 
   describe('the loading dock', () => {

@@ -97,7 +97,7 @@ describe('CaveComponent', () => {
   it('stays open when the light goes out', async () => {
     await type('light torch. map');
     element().dispatchEvent(new Event('focusin'));
-    spells.next([{ id: 'darkness', name: 'Darkness', level: '2', damageTypes: [] }]);
+    spells.next([{ id: 'darkness', name: 'Darkness', level: '2', damageTypes: [], attacks: [], saves: [] }]);
     spells.complete();
     await vi.waitFor(async () => {
       await type('cast darkness');
@@ -110,7 +110,7 @@ describe('CaveComponent', () => {
   it('holds a cast until the spell list arrives', async () => {
     await type('cast light');
     expect(log()).toEqual(['> cast light']);
-    spells.next([{ id: 'light', name: 'Light', level: '0', damageTypes: [] }]);
+    spells.next([{ id: 'light', name: 'Light', level: '0', damageTypes: [], attacks: [], saves: [] }]);
     spells.complete();
     await vi.waitFor(() => {
       fixture.detectChanges();
@@ -121,7 +121,7 @@ describe('CaveComponent', () => {
   it('knows a spell by its name alone, even before the spell list arrives', async () => {
     await type('fire bolt');
     expect(log()).toEqual(['> fire bolt']);
-    spells.next([{ id: 'fire-bolt', name: 'Fire Bolt', level: '0', damageTypes: ['fire'] }]);
+    spells.next([{ id: 'fire-bolt', name: 'Fire Bolt', level: '0', damageTypes: ['fire'], attacks: [], saves: [] }]);
     spells.complete();
     await vi.waitFor(() => {
       fixture.detectChanges();
@@ -135,7 +135,7 @@ describe('CaveComponent', () => {
     await type('look');
     await type('e');
     expect(log()).toEqual(['> cast light']);
-    spells.next([{ id: 'light', name: 'Light', level: '0', damageTypes: [] }]);
+    spells.next([{ id: 'light', name: 'Light', level: '0', damageTypes: [], attacks: [], saves: [] }]);
     spells.complete();
     await vi.waitFor(() => {
       fixture.detectChanges();
@@ -159,10 +159,8 @@ describe('CaveComponent', () => {
     await type('light. e');
     fixture.destroy();
     create();
-    expect(log()).toEqual(['You pick up where you left off.']);
+    expect(log().slice(0, 2)).toEqual(['You pick up where you left off.', 'Underground Stream']);
     expect(element().querySelector('.cave-grown.cave-lit')).not.toBeNull();
-    await type('look');
-    expect(log()).toContain('Underground Stream');
   });
 
   it('comes back small to a delve that never had a light', async () => {
@@ -174,7 +172,12 @@ describe('CaveComponent', () => {
   });
 
   it('waits for you to read the end before leaving, and starts over small next time', async () => {
-    await type('light. up');
+    await type('light');
+    const saved = JSON.parse(localStorage.getItem(SAVE)!);
+    localStorage.setItem(SAVE, JSON.stringify({ ...saved, places: { ...saved.places, rope: 'carried' } }));
+    fixture.destroy();
+    create();
+    await type('up');
     expect(log().at(-1)).toContain('This gives you the rank of');
     expect(element().querySelector('input')).toBeNull();
     vi.advanceTimersByTime(60_000);
@@ -217,14 +220,39 @@ describe('CaveComponent', () => {
     localStorage.setItem(SAVE, JSON.stringify({ ...JSON.parse(localStorage.getItem(SAVE)!), room: 'quietHall' }));
     fixture.destroy();
     create();
+    const before = log();
     await type('');
-    expect(log()).toEqual(['You pick up where you left off.']);
+    expect(log()).toEqual(before);
     await type('open door');
     await type('');
-    expect(log().at(-2)).toBe('> ');
+    expect(log()).toContain('> ');
     await type('s');
     element().querySelector<HTMLButtonElement>('.cave-onward')!.click();
     expect(router.navigateByUrl).toHaveBeenCalledWith('/lore/on-the-four-silences');
+  });
+
+  it('finishes words with tab, and goes round the choices', async () => {
+    const field = element().querySelector('input')!;
+    const tab = (shiftKey = false) => {
+      const event = new KeyboardEvent('keydown', { key: 'Tab', shiftKey, cancelable: true });
+      field.dispatchEvent(event);
+      return event.defaultPrevented;
+    };
+    expect(tab()).toBe(false); // out of the box
+    field.value = 'inven';
+    expect(tab()).toBe(true);
+    expect(field.value).toBe('inventory ');
+
+    field.value = 'dr';
+    tab();
+    const first = field.value;
+    tab();
+    expect(field.value).not.toBe(first);
+    tab(true);
+    expect(field.value).toBe(first);
+    field.value = 'zzz';
+    expect(tab()).toBe(true);
+    expect(field.value).toBe('zzz');
   });
 
   it('has no command that only leaves the page', async () => {

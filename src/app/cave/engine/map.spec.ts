@@ -19,6 +19,7 @@ const room = (mark: string, at: Room<MapIds>['at'], exits: Room<MapIds>['exits']
 //   a---------c     (a long passage)
 //             v d is below c, e is off d
 const WORLD = {
+  levels: { 0: 'Top', [-1]: 'Bottom' },
   rooms: {
     a: room('a', [0, 0, 0], { north: 'b', east: 'c', up: { out: 'outside', say: '' } }),
     b: room('b', [0, 1, 0], { south: 'a' }),
@@ -29,7 +30,7 @@ const WORLD = {
 } as unknown as World<MapIds>;
 
 function draw(here: MapIds['room'], seen: MapIds['room'][]) {
-  const world = { ...WORLD, start: here, facts: {}, past: {}, version: 1 };
+  const world = { ...WORLD, start: here, facts: {}, past: {}, points: {}, feats: {}, waysOut: { outside: '' }, version: 1 };
   return drawMap(world, newState(world, 1, { seen }));
 }
 
@@ -39,11 +40,16 @@ describe('drawMap', () => {
   });
 
   it('marks exits you have not tried', () => {
-    expect(draw('a', ['a'])?.text).toBe([' ?', ' |^', '[@]---?'].join('\n'));
+    expect(draw('a', ['a'])?.text).toBe([' ?', ' |*', '[@]---?'].join('\n'));
+  });
+
+  it('marks the ways out of the cave, whether or not you have tried them', () => {
+    expect(draw('c', ['c'])?.key).toEqual(['@ Room c', '? not tried yet', '* way out', 'v way down']);
+    expect(draw('c', ['c'])?.alt).toContain('south to the way out');
   });
 
   it('joins rooms you know, however long the passage', () => {
-    expect(draw('b', ['a', 'b', 'c'])?.text).toBe(['[@]', ' |^', '[a]---------[c]', '            v|', '             ?'].join('\n'));
+    expect(draw('b', ['a', 'b', 'c'])?.text).toBe(['[@]', ' |*', '[a]---------[c]', '            v|', '             *'].join('\n'));
   });
 
   it('only shows the level you are on', () => {
@@ -53,6 +59,6 @@ describe('drawMap', () => {
   });
 
   it('puts the ways on into words', () => {
-    expect(draw('a', ['a', 'b'])?.alt).toBe('Map. You are in: Room a. Ways on: north to Room b, east not tried yet, up not tried yet.');
+    expect(draw('a', ['a', 'b'])?.alt).toBe('Map. You are in: Room a. Ways on: north to Room b, east not tried yet, up to the way out.');
   });
 });

@@ -22,18 +22,23 @@ export type VerbName =
   | 'cast'
   | 'clear'
   | 'cross'
+  | 'dance'
   | 'dig'
+  | 'douse'
   | 'drink'
   | 'drop'
   | 'eat'
   | 'enter'
   | 'examine'
+  | 'exits'
   | 'feel'
   | 'give'
   | 'go'
   | 'health'
   | 'help'
+  | 'hide'
   | 'inventory'
+  | 'journal'
   | 'jump'
   | 'leave'
   | 'light'
@@ -55,16 +60,19 @@ export type VerbName =
   | 'say'
   | 'score'
   | 'search'
+  | 'sing'
+  | 'smell'
   | 'take'
   | 'talk'
   | 'swim'
   | 'throw'
   | 'turn'
+  | 'undo'
   | 'use'
   | 'wait'
   | 'wear';
 
-export type LineKind = 'title' | 'map' | 'inventory' | 'system';
+export type LineKind = 'title' | 'map' | 'inventory' | 'system' | 'danger' | 'reward';
 
 export interface Line {
   text: string;
@@ -78,6 +86,7 @@ export interface SpellInfo {
   level: number;
   school: string; // lower case, like the damage types
   damage: string[];
+  check?: 'attack' | 'save'; // what it takes to land. without one it always does
   hidden?: boolean; // castable, but not on the Spells page
 }
 export type Spellbook = ReadonlyMap<string, SpellInfo>;
@@ -97,7 +106,10 @@ export interface State<I extends Ids> {
   places: Partial<Record<I['thing'], Place<I>>>; // only things that have moved
   facts: I['facts'];
   feats: I['feat'][];
-  seen: I['room'][]; // this and past are kept from one delve to the next
+  // these are kept from one delve to the next
+  seen: I['room'][];
+  earned: I['feat'][];
+  waysOut: I['wayOut'][]; // the ones you've left by
   past: I['past'];
 }
 
@@ -169,6 +181,7 @@ export interface Thing<I extends Ids> extends Hooks<I> {
   fixed?: boolean; // part of the room: can't be taken, and the room's own description mentions it
   here?: Reply<I>; // said after the room's description, instead of "There is a rope here." null for the usual line
   sound?: Reply<I>; // what "listen" hears, in here or from the next room: 'arguing'
+  inTheDark?: (state: State<I>) => boolean; // whether you can get at it without a light
   follows?: (state: State<I>) => boolean; // comes along when you leave the room
   threat?: (state: State<I>) => boolean; // the first one to go for, when a command could mean several things
   loot?: (state: State<I>) => boolean; // whether "take all" goes for it. without this, it takes whatever isn't fixed
@@ -204,6 +217,13 @@ export interface Room<I extends Ids> extends Hooks<I> {
   spells?: Partial<Record<I['tag'], Reply<I>>>;
 }
 
+// how you're doing
+export interface Vitals {
+  text: string;
+  full: boolean; // nothing worth showing
+  low: boolean; // bad enough to stand out
+}
+
 export interface World<I extends Ids> extends Hooks<I> {
   version: number; // raise it when old saves would no longer make sense
   start: I['room'];
@@ -211,16 +231,19 @@ export interface World<I extends Ids> extends Hooks<I> {
   past: I['past'];
   begin?: (state: State<I>, world: World<I>) => void; // sets up a new delve, from what the last one left behind
   mendPast?: (past: I['past'], world: World<I>) => I['past']; // drops what a saved one has that the world no longer does
-  vitals: (state: State<I>) => { text: string; full: boolean }; // how you're doing, and whether that's as well as can be
+  vitals: (state: State<I>) => Vitals;
   carried: readonly I['thing'][]; // what you set out with
   everywhere: readonly I['thing'][];
   rooms: Record<I['room'], Room<I>>;
+  levels: Readonly<Record<number, string>>; // what each floor is called, for the map
   things: Record<I['thing'], Thing<I>>;
   dark: { look: string; thing: string };
   help: readonly string[];
   on?: Partial<Record<VerbName, Reply<I>>>; // asked after the room, before the verb's own default
   sayings: Readonly<Record<string, Reply<I>>>; // whole commands with an answer of their own
   points: Record<I['feat'], number>;
+  feats: Readonly<Record<I['feat'], string>>; // what the journal calls each one, once you've earned it
+  waysOut: Readonly<Record<I['wayOut'], string>>; // what the journal calls each one, once you've found it
   ranks: readonly (readonly [atLeast: number, rank: string])[]; // highest first
   spells: {
     tags(spell: SpellInfo): I['tag'][]; // most telling first

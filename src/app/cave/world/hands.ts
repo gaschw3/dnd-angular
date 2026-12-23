@@ -8,6 +8,11 @@ export function handsAreFull({ placeOf }: CaveCtx): boolean {
   return GEAR.filter(thing => placeOf(thing) === 'carried').length >= HANDFUL;
 }
 
+// only the gear counts, so say which things those are
+export function handful(ctx: CaveCtx): string {
+  return GEAR.filter(thing => ctx.placeOf(thing) === 'carried').map(thing => bareName(ctx, thing)).join(', ');
+}
+
 // 'a bent pipe' to 'bent pipe'
 export function bareName(ctx: CaveCtx, thing: ThingId): string {
   return asText(ctx, ctx.world.things[thing].name).replace(/^(an?|some) /, '');

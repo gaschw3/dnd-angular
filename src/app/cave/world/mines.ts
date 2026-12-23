@@ -2,7 +2,7 @@ import { exitRoom } from '../engine/map';
 import { asText } from '../engine/replies';
 import { Filters, VerbName } from '../engine/types';
 import { isMagicOut } from './antimagic';
-import { anySpell, attack, creature, foodFor, hasLostYou, hurt, isFighting, lamplighterIsHere, upTo } from './combat';
+import { anySpell, attack, creature, foodFor, hasLostYou, heal, hurt, isFighting, lamplighterIsHere, upTo } from './combat';
 import { bareName, byHand } from './hands';
 import { CaveCtx, CaveRoom, CaveThing, MINES_ROOMS, MINES_THINGS, MinesFacts } from './ids';
 import { lightUp, torchIsLit } from './light';
@@ -46,6 +46,7 @@ export const LIFT_BUTTONS: Readonly<Record<string, Filters>> = {
 };
 
 const SECOND_THOUGHTS = 'You put one leg over, and think better of it.';
+const RIDDLE = '"No sooner spoken than broken."';
 const LETTERS = '"Say nothing, friend, and enter."';
 const INTO_THE_FOREST = 'You walk out into the forest, past a small shrine. A sandal hits the path behind you.';
 
@@ -118,7 +119,7 @@ export const minesRooms = {
     mark: 'q',
     at: [5, 0, -2],
     look: ({ state }) =>
-      `It's very quiet in here. ${state.facts.mines.riddle === 'solved' ? 'A stone door stands open to the south, with a moonlit forest on the other side' : 'There\'s a stone door to the south, with four small figures carved over it'}. The pillared hall is north, and a low tunnel leads west.`,
+      `It's very quiet in here. ${state.facts.mines.riddle === 'solved' ? 'A stone door stands open to the south, with a moonlit forest on the other side' : 'There\'s a stone door to the south, with writing on it and four small figures carved over it'}. The pillared hall is north, and a low tunnel leads west.`,
     exits: { north: 'pillars', west: { to: 'pool', called: ['low', 'tunnel'] }, south: { out: 'koan', say: ctx => escape(ctx, INTO_THE_FOREST) } },
     things: ['riddle'],
     silence: ({ facts }) => (facts.mines.riddle === 'asked' ? 'wait' : undefined),
@@ -187,7 +188,10 @@ const COAL_LOOKS: Record<MinesFacts['forge'], string> = {
 const HELD: ReadonlySet<VerbName> = new Set(['go', 'enter', 'cross', 'swim', 'rest']);
 
 const NOT_IN_THE_MOOD = "The Ancient Dwarf isn't in the mood.";
-const OLD_SPELL = 'The spell on the dwarf is a lot older than yours, and it doesn\'t budge.';
+// only if it's meant for him
+function oldSpell({ direct }: CaveCtx): string | null {
+  return direct === 'smith' ? 'The spell on the dwarf is a lot older than yours, and it doesn\'t budge.' : null;
+}
 
 export const minesThings = {
   // --- the pillared hall ---
@@ -430,32 +434,33 @@ export const minesThings = {
   riddle: {
     name: 'a stone door',
     words: ['door', 'stone', 'handle', 'figure', 'figures', 'god', 'gods', 'mouth', 'mouths', 'carving', 'carvings', 'line', 'lines', 'letter', 'letters', 'writing', 'forest'],
-    look: ({ state, words }) => {
+    look: ctx => {
+      const { state, words } = ctx;
       if (/\b(figures?|gods?|mouths?|carvings?)\b/.test(words)) {
         return 'Four small gods of silence. None of them have a mouth.';
       }
       const { riddle, letters } = state.facts.mines;
-      if (riddle === 'solved') {
-        return `Now that the moon's on it, you can read the writing: ${LETTERS}`;
-      }
-      return `It's solid stone, and it doesn't have a handle. ${letters ? `The writing on it says ${LETTERS}` : 'There are thin silver lines on it, too faint to read by this light.'}`;
+      const door = riddle === 'solved' ? 'It\'s standing open.' : 'It\'s solid stone, and it doesn\'t have a handle.';
+      const silver = letters ? `The silver letters under that say ${LETTERS}` : 'There are thin silver lines under that, too faint to read by this light.';
+      const all = `${door} The writing carved in it says ${RIDDLE} ${silver}`;
+      return riddle === 'solved' ? all : pose(ctx, all);
     },
     fixed: true,
     on: {
       open: ctx => askRiddle(ctx) ?? ctx.free("It's already open."),
       enter: ctx => askRiddle(ctx) ?? climbOut(ctx, 'koan', INTO_THE_FOREST),
-      talk: askRiddle,
-      prod: askRiddle,
-      attack: ctx => (ctx.state.facts.mines.riddle === 'solved' ? null : '"Ow," says the door.')
+      talk: ctx => askRiddle(ctx, 'It doesn\'t answer.'),
+      prod: ctx => askRiddle(ctx),
+      attack: ctx => (ctx.state.facts.mines.riddle === 'solved' ? null : 'You hurt your shoulder, and the door stays shut.')
     },
     spells: {
-      silence: ctx => solveRiddle(ctx, 'Everything goes quiet, and the door swings open.'),
-      dig: ctx => solveRiddle(ctx, 'The stone peels back and pulls the door open. "That\'s cheating," says the door.'),
+      silence: ctx => solveRiddle(ctx, 'After a long silence, the door swings open.'),
+      dig: ctx => solveRiddle(ctx, 'The stone peels back and pulls the door open.'),
       unlock: ({ state, spell }) => {
         if (state.facts.mines.riddle === 'solved') {
           return null;
         }
-        return spell?.id === 'knock' ? 'The spell makes a very loud knock. "Shh," says the door.' : '"I don\'t have a lock," says the door.';
+        return spell?.id === 'knock' ? 'The spell makes a very loud knock, but the door stays shut.' : 'The door doesn\'t have a lock.';
       },
       detect: 'The door glows, and so do the four figures.',
       reveal: readLetters,
@@ -508,7 +513,7 @@ export const minesThings = {
           return 'You climb in, get covered in soot, and climb out again.';
         }
         const damage = ctx.roll('4d6');
-        hurt(ctx, damage, `You climb into a lit forge. You take ${damage} fire damage.`);
+        hurt(ctx, damage, `You climb into a lit forge. You take ${damage} fire damage.`, 'THE FORGE IS HOT');
         return '';
       }
     },
@@ -569,8 +574,8 @@ export const minesThings = {
       pet: ({ state }) => (isFighting(state, 'smith') ? null : state.facts.mines.smith === 'still' ? 'You wipe some of the dust off.' : '"Mind the beard," says the Ancient Dwarf.')
     },
     spells: {
-      heal: OLD_SPELL,
-      dispel: OLD_SPELL
+      heal: oldSpell,
+      dispel: oldSpell
     }
   }),
 
@@ -597,14 +602,36 @@ export const minesThings = {
   },
   crate: treasure(
     'crate',
-    { gold: 18, found: gold => `The crate is full of straw, and ${gold} gp.`, gone: 'There\'s only straw left.', by: ['open', 'search', 'take', 'attack'] },
+    { gold: 18, found: gold => `The crate is full of straw, and ${gold} gp.`, gone: 'There\'s only straw left.', by: ['open', 'search', 'take', 'attack'], then: findBottle },
     {
       name: 'a wooden crate',
       words: ['crate', 'box', 'straw'],
       look: ({ state }) => (isLooted(state, 'crate') ? 'There\'s only straw left.' : 'It\'s nailed shut, but not very well.')
     }
-  )
+  ),
+  bottle: {
+    name: 'a dusty bottle',
+    words: ['bottle', 'spirits', 'liquor', 'booze', 'dusty', 'dwarven', 'label'],
+    look: 'It\'s a bottle of dwarven spirits. The label only has a skull on it.',
+    use: 'drink',
+    on: {
+      drink: ctx => {
+        ctx.put('bottle', 'nowhere');
+        heal(ctx, ctx.roll('1d4'));
+        return 'You drink the whole bottle, and can\'t feel your face.';
+      },
+      open: 'You smell it, and your eyes water.'
+    }
+  }
 } satisfies Record<(typeof MINES_THINGS)[number], CaveThing>;
+
+// your last body might still have it
+function findBottle(ctx: CaveCtx): void {
+  if (ctx.placeOf('bottle') === 'nowhere' && !ctx.state.past.body?.things.includes('bottle')) {
+    ctx.put('bottle', ctx.state.room);
+    ctx.say('There\'s a dusty bottle at the bottom.');
+  }
+}
 
 // --- the rust monster ---
 
@@ -789,7 +816,7 @@ function pressButton(ctx: CaveCtx): string {
 
 function knockSkeleton(ctx: CaveCtx): string {
   ctx.put('sitter', 'nowhere');
-  const how = 'The skeleton tips over backward and goes down the well, hitting the sides all the way.';
+  const how = 'The skeleton tips over backward and goes down the well, hitting the sides on the way.';
   return ctx.state.facts.mines.troll === 'asleep' ? wakeTroll(ctx, how) : how;
 }
 
@@ -808,7 +835,7 @@ function dropInWell(ctx: CaveCtx): string | null {
     return ctx.free("You'd never get it back.");
   }
   ctx.put(direct, 'records');
-  return wakeTroll(ctx, 'It falls for a long time. Something at the bottom yells, and throws it back up.');
+  return wakeTroll(ctx, 'It falls for a long time. Something at the bottom roars, and throws it back up.');
 }
 
 function wakeTroll(ctx: CaveCtx, how: string): string {
@@ -864,7 +891,7 @@ function disturbWater(ctx: CaveCtx): string | null {
   if (!isStone) {
     ctx.put(direct, 'pool');
   }
-  const how = isStone ? 'You throw a stone in the water.' : 'It lands in the shallows, and you leave it there for now.';
+  const how = isStone ? 'You throw a stone in the water.' : 'It lands in the shallows, and you leave it there.';
   return ctx.state.facts.mines.watcher === 'asleep' ? wakeWatcher(ctx, how) : how;
 }
 
@@ -888,35 +915,38 @@ function slipAway(ctx: CaveCtx): string | null {
 
 // --- the quiet hall ---
 
-function readLetters(ctx: CaveCtx): string | null {
+function readLetters(ctx: CaveCtx): string {
   const { mines } = ctx.state.facts;
-  if (mines.riddle === 'solved') {
-    return null;
-  }
   mines.letters = true;
   return `The silver lines on the door light up. They're letters: ${LETTERS}`;
 }
 
+// from here on, saying nothing is an answer
+function pose(ctx: CaveCtx, how: string): string {
+  ctx.state.facts.mines.riddle = 'asked';
+  return ctx.ask(how, 'answer');
+}
+
 // null once it's open
-function askRiddle(ctx: CaveCtx): string | null {
-  const { mines } = ctx.state.facts;
-  if (mines.riddle === 'solved') {
-    return null;
-  }
-  mines.riddle = 'asked';
-  return ctx.ask('"What breaks when you say its name?" says the door.', 'answer');
+function askRiddle(ctx: CaveCtx, how = 'It doesn\'t budge.'): string | null {
+  return ctx.state.facts.mines.riddle === 'solved' ? null : pose(ctx, `${how} The writing carved in it says ${RIDDLE}`);
 }
 
 function answerRiddle(ctx: CaveCtx): string | null {
-  if (ctx.state.facts.mines.riddle !== 'asked') {
-    return askRiddle(ctx);
+  const { riddle } = ctx.state.facts.mines;
+  if (riddle === 'solved') {
+    return null;
   }
-  const reply = /\b(silence|quiet|hush|shh+)\b/.test(ctx.words) ? 'You just broke it' : /\b(friend|mellon)\b/.test(ctx.words) ? 'Wrong door' : 'No';
-  return ctx.ask(`"${reply}," says the door.`, 'answer');
+  const reply = /\b(silence|quiet|hush|shh+)\b/.test(ctx.words)
+    ? 'You break the silence, and the door stays shut.'
+    : /\b(friend|mellon)\b/.test(ctx.words)
+      ? 'That must be for some other door. This one stays shut.'
+      : 'The door stays shut.';
+  return riddle === 'asked' ? ctx.ask(reply, 'answer') : reply;
 }
 
 function staySilent(ctx: CaveCtx): string | null {
-  return ctx.state.facts.mines.riddle === 'asked' ? solveRiddle(ctx, 'You don\'t say anything. After a while, the door swings open.') : null;
+  return ctx.state.facts.mines.riddle === 'asked' ? solveRiddle(ctx, 'You stand quietly. After a long silence, the door swings open.') : null;
 }
 
 function solveRiddle(ctx: CaveCtx, how: string): string | null {
@@ -936,7 +966,7 @@ function lightForge({ state }: CaveCtx): string | null {
     return null;
   }
   state.facts.mines.forge = 'lit';
-  return 'The coals catch, and glow a dull red.';
+  return 'The coals catch and glow a dull red.';
 }
 
 function lightWithTorch(ctx: CaveCtx): string | null {
@@ -976,11 +1006,11 @@ function throwRing(ctx: CaveCtx): string {
   }
   const writing = 'Writing lights up on the ring: PROPERTY OF THE GRUE, PLEASE RETURN.';
   if (ctx.state.facts.mines.forge === 'lit') {
-    return `${writing} The coals aren't hot enough to do anything else to it, so you fish it out.`;
+    return `${writing} The coals aren't hot enough to hurt it, so you fish it out.`;
   }
   ctx.state.facts.mines.ring = 'found';
   ctx.put('ring', 'nowhere');
-  return `${writing} Then it melts. Somewhere in the dark, something screams.`;
+  return `${writing} Then it melts. Somewhere in the dark, you hear a scream.`;
 }
 
 // it takes a proper smith to make one that does this
@@ -1023,17 +1053,17 @@ export function mendSword(ctx: CaveCtx): string {
     return ctx.free(NOT_IN_THE_MOOD);
   }
   if (ctx.placeOf('sword') !== 'carried') {
-    return ctx.free('"I fix swords," says the Ancient Dwarf. "You don\'t have one."');
+    return ctx.free('"I\'m a swordsmith," says the Ancient Dwarf. "and you don\'t have one."');
   }
   if (mines.sword === 'sharp') {
-    return ctx.free('"It doesn\'t get any sharper," says the Ancient Dwarf.');
+    return ctx.free('"It can\'t get any sharper," says the Ancient Dwarf.');
   }
   if (state.gold < SMITH_FEE) {
     return ctx.free(`"${SMITH_FEE} gold," says the Ancient Dwarf. You have ${state.gold}.`);
   }
   state.gold -= SMITH_FEE;
   mines.sword = 'sharp';
-  return `You pay ${SMITH_FEE} gp. The Ancient Dwarf hammers the notches out of your sword and hands it back, still smoking.`;
+  return `You pay ${SMITH_FEE} gp. The Ancient Dwarf hammers the notches out of your sword and hands it back, gleaming.`;
 }
 
 function rideCart(ctx: CaveCtx): string {
@@ -1050,5 +1080,5 @@ function pushCart(ctx: CaveCtx): string {
 }
 
 function walkTunnel(ctx: CaveCtx): string {
-  return ctx.state.lit ? 'You walk for an hour, and the tunnel still isn\'t over. You walk back.' : ctx.free(ctx.world.dark.thing);
+  return ctx.state.lit ? 'You walk for an hour, and the tunnel doesn\'t change, so you walk back.' : ctx.free(ctx.world.dark.thing);
 }

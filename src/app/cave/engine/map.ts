@@ -1,12 +1,15 @@
 import { exitsOf } from './state';
-import { DIRECTIONS, Direction, Exit, Ids, State, World } from './types';
+import { DIRECTIONS, Direction, Exit, Ids, State, WayOut, World } from './types';
 
 const STEP_X = 6; // '[ ]' and then '---'
 const STEP_Y = 2;
+// the end of the delve, whichever way it goes
+const WAY_OUT = '*';
 // on the page, where rows count downward, so north is the row above
 const FLAT: Partial<Record<Direction, readonly [dx: number, dy: number]>> = { north: [0, -1], south: [0, 1], west: [-1, 0], east: [1, 0] };
 
 export interface CaveMap {
+  title: string; // which floor it is
   text: string;
   key: string[]; // what the marks on it mean
   alt: string; // the way on from here in words, since ASCII art can't be read aloud
@@ -17,6 +20,10 @@ export function exitRoom<I extends Ids>(exit: Exit<I>): I['room'] | undefined {
     return exit;
   }
   return 'to' in exit ? exit.to : undefined;
+}
+
+function isWayOut<I extends Ids>(exit: Exit<I>): exit is WayOut<I> {
+  return typeof exit === 'object' && 'out' in exit;
 }
 
 // the level you're on, as far as you've seen it; undefined until you've seen anything
@@ -49,11 +56,11 @@ export function drawMap<I extends Ids>(world: World<I>, state: State<I>): CaveMa
         continue;
       }
       if (direction === 'up') {
-        mark(x + 2, y - 1, '^');
+        mark(x + 2, y - 1, isWayOut(exit) ? WAY_OUT : '^');
         continue;
       }
       if (direction === 'down') {
-        mark(x, y + 1, 'v');
+        mark(x, y + 1, isWayOut(exit) ? WAY_OUT : 'v');
         continue;
       }
       const [dx, dy] = FLAT[direction]!;
@@ -74,7 +81,7 @@ export function drawMap<I extends Ids>(world: World<I>, state: State<I>): CaveMa
       }
       if (!known) {
         // right at the end of the passage, not in the middle of where a room might be
-        mark(dx > 0 ? tx : dx < 0 ? tx + 2 : tx + 1, ty, '?');
+        mark(dx > 0 ? tx : dx < 0 ? tx + 2 : tx + 1, ty, isWayOut(exit) ? WAY_OUT : '?');
       }
     }
   }
@@ -82,24 +89,29 @@ export function drawMap<I extends Ids>(world: World<I>, state: State<I>): CaveMa
   const rooms = seen.filter(room => room !== state.room).map(room => `${world.rooms[room].mark} ${world.rooms[room].name}`);
   const signs = [
     ['?', 'not tried yet'],
+    [WAY_OUT, 'way out'],
     ['^', 'way up'],
     ['v', 'way down']
   ].filter(([char]) => used.has(char));
   return {
+    title: `Level ${level} · ${world.levels[level]}`,
     text: grid.toString(),
     key: [`@ ${world.rooms[state.room].name}`, ...rooms, ...signs.map(([char, meaning]) => `${char} ${meaning}`)],
-    alt: describeExits(world, state)
+    alt: `Map. You are in: ${world.rooms[state.room].name}. Ways on: ${waysOn(world, state)}.`
   };
 }
 
-function describeExits<I extends Ids>(world: World<I>, state: State<I>): string {
-  const room = world.rooms[state.room];
+// "north to Long Hall, east not tried yet"
+export function waysOn<I extends Ids>(world: World<I>, state: State<I>): string {
   const ways = exitsOf(world, state, state.room);
-  const exits = DIRECTIONS.filter(direction => ways[direction]).map(direction => {
-    const target = exitRoom(ways[direction]!);
+  return DIRECTIONS.filter(direction => ways[direction]).map(direction => {
+    const exit = ways[direction]!;
+    if (isWayOut(exit)) {
+      return `${direction} to the way out`;
+    }
+    const target = exitRoom(exit);
     return `${direction} ${target !== undefined && state.seen.includes(target) ? `to ${world.rooms[target].name}` : 'not tried yet'}`;
-  });
-  return `Map. You are in: ${room.name}. Ways on: ${exits.join(', ')}.`;
+  }).join(', ');
 }
 
 // characters placed at any coordinates, negative ones included, and trimmed to fit when written out

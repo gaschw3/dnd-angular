@@ -2,7 +2,7 @@
   <div class="cave-titlebar" aria-hidden="true">
     <span class="cave-path">~/{{ path() }}</span>
     @if (!view().vitals.full) {
-      <span class="cave-vitals">{{ view().vitals.text }}</span>
+      <span class="cave-vitals" [class.cave-vitals-low]="view().vitals.low">{{ view().vitals.text }}</span>
     }
   </div>
   <div class="cave-body">
@@ -40,6 +40,8 @@
               (input)="followCursor()"
               (scroll)="followCursor()"
               (keydown)="recall($event, field)"
+              (keydown.tab)="complete($event, field)"
+              (keydown.shift.tab)="complete($event, field, -1)"
             />
             <span class="cave-cursor" aria-hidden="true" [style.translate]="cursor()">_</span>
           </span>
@@ -52,6 +54,7 @@
         @if (mapOut()) {
           <div class="cave-panel cave-panel-map">
             @if (view().map; as map) {
+              <p class="cave-line cave-title">{{ map.title }}</p>
               <pre class="cave-map">{{ map.text }}</pre>
               <ul class="cave-list cave-key">
                 @for (entry of map.key; track entry) {

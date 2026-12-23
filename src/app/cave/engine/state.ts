@@ -1,7 +1,7 @@
 import { DIRECTIONS, Ids, Place, Room, State, World } from './types';
 
 // what outlives a delve
-export type Kept<I extends Ids> = Pick<State<I>, 'seen' | 'past'>;
+export type Kept<I extends Ids> = Pick<State<I>, 'seen' | 'earned' | 'waysOut' | 'past'>;
 
 export function newState<I extends Ids>(world: World<I>, seed: number, kept: Partial<Kept<I>> = {}): State<I> {
   const state: State<I> = {
@@ -16,6 +16,8 @@ export function newState<I extends Ids>(world: World<I>, seed: number, kept: Par
     facts: structuredClone(world.facts),
     feats: [],
     seen: [...(kept.seen ?? [])],
+    earned: [...(kept.earned ?? [])],
+    waysOut: [...(kept.waysOut ?? [])],
     past: structuredClone(kept.past ?? world.past)
   };
   world.begin?.(state, world);
@@ -36,15 +38,15 @@ export function readState<I extends Ids>(world: World<I>, saved: unknown): State
     ...state,
     places: keep(state.places, (thing, place) => Object.hasOwn(world.things, thing) && isPlace(place)),
     facts: patch(world.facts, state.facts),
-    feats: Array.isArray(state.feats) ? state.feats.filter(feat => Object.hasOwn(world.points, feat)) : [],
+    feats: known(world.points, state.feats),
     ...readKept(world, state)
   };
 }
 
 export function readKept<I extends Ids>(world: World<I>, saved: unknown): Kept<I> {
-  const { seen, past } = (saved ?? {}) as Partial<Record<keyof Kept<I>, unknown>>;
+  const { seen, earned, waysOut, past } = (saved ?? {}) as Partial<Record<keyof Kept<I>, unknown>>;
   const patched = patch(world.past, past as I['past'] | undefined);
-  return { seen: knownRooms(world, seen), past: world.mendPast?.(patched, world) ?? patched };
+  return { seen: known(world.rooms, seen), earned: known(world.points, earned), waysOut: known(world.waysOut, waysOut), past: world.mendPast?.(patched, world) ?? patched };
 }
 
 // the saved values that still fit, and the defaults for the rest, all the way down
@@ -68,9 +70,9 @@ function keep<T extends object>(saved: T | undefined, wanted: (key: string, valu
   return Object.fromEntries(Object.entries(saved ?? {}).filter(([key, value]) => wanted(key, value))) as Partial<T>;
 }
 
-// rooms that are still in the cave, so a remembered map survives rooms being renamed or removed
-function knownRooms<I extends Ids>(world: World<I>, saved: unknown): I['room'][] {
-  return Array.isArray(saved) ? saved.filter((room): room is I['room'] => typeof room === 'string' && Object.hasOwn(world.rooms, room)) : [];
+// what's still in the cave, so a remembered map survives rooms being renamed or removed
+function known<K extends string>(among: Readonly<Record<K, unknown>>, saved: unknown): K[] {
+  return Array.isArray(saved) ? saved.filter((id): id is K => typeof id === 'string' && Object.hasOwn(among, id)) : [];
 }
 
 export function placeOf<I extends Ids>(world: World<I>, state: State<I>, thing: I['thing']): Place<I> {

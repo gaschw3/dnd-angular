@@ -20,7 +20,10 @@ const WORLD: World<TestIds> = {
   start: 'hall',
   facts: { guard: 'asleep', struck: 0, tally: {}, vault: { dust: 'thick', swept: 0 } },
   past: { best: 0 },
-  vitals: () => ({ text: 'Fine', full: true }),
+  vitals: () => ({ text: 'Fine', full: true, low: false }),
+  levels: { 0: 'Test' },
+  feats: { vault: 'Vaulter' },
+  waysOut: { outside: 'the hatch' },
   carried: ['lamp'],
   everywhere: [],
   rooms: {
@@ -238,10 +241,68 @@ describe('Game', () => {
       expect(play('cast fire bolt')).toEqual(['The vault warms up.']);
       expect(play('cast fire bolt at the chest')).toEqual(['The chest smoulders.']);
       expect(play('fire bolt')).toEqual(['The vault warms up.']);
+      for (const how of ['fire bolt chest', 'firebolt the chest', 'firebolt at chest', 'cast firebolt chest']) {
+        expect(play(how), how).toEqual(['The chest smoulders.']);
+      }
+      expect(play('firebolt unicorn')).toEqual(['You see no unicorn here.']);
+      expect(play('light chest')).toEqual(play('light the chest')); // a command first
       expect(play('cast speak to stone')).toEqual(['Nothing.']);
       expect(play('speak to stone')).toEqual(['Nothing.']);
       expect(play('cast fire bolt at unicorn')).toEqual(['You see no unicorn here.']);
       expect(play('cast fire blot')).toEqual(["You don't know fire blot. Did you mean Fire Bolt?"]);
+    });
+
+    it('finishes words, with only what has come up so far', () => {
+      const ends = (text: string) => game.complete(text);
+      expect(ends('')).toEqual([]);
+      expect(ends('exam')).toEqual(['examine']);
+      expect(ends('x r')).toEqual([]);
+      play('light lamp. look');
+      expect(ends('x r')).toEqual(['x rope']);
+      expect(ends('look. X  the r')).toEqual(['look. x the rope']);
+      expect(ends('take wo')).toEqual(['take wooden spike', 'take wooden']);
+      expect(ends('take the ')).toContain('take the rope');
+      expect(ends('take ')).not.toContain('take lamp');
+      expect(ends('drop ')).toEqual(['drop lamp']);
+      expect(ends('go ')).toEqual(['go east', 'go up']);
+      expect(ends('x gu')).toEqual([]); // next door
+      expect(ends('cast f')).toEqual(['cast fire bolt']);
+      expect(ends('cast ')).toEqual([]);
+      expect(ends('fire b')).toEqual(['fire bolt']);
+      expect(ends('cast fire bolt at ro')).toEqual(['cast fire bolt at rope']);
+      expect(ends('fire bolt ro')).toEqual(['fire bolt rope']);
+      expect(ends('say ro')).toEqual([]);
+    });
+
+    it('lists the ways on, takes no time over it, and only with a light', () => {
+      game.state.lit = false;
+      const dark = play('exits');
+      play('light lamp');
+      const { turns } = game.state;
+      const [ways] = play('exits');
+      expect(ways).toContain('east not tried yet');
+      expect([ways]).not.toEqual(dark);
+      expect(play('show me the exits')).toEqual([ways]);
+      play('e. w');
+      expect(play('exits')[0]).toContain('east to Vault');
+      expect(game.state.turns).toBe(turns + 2);
+    });
+
+    it('says when your score goes up, once', () => {
+      const rewards = (command: string) => game.play(command).lines.filter(line => line.kind === 'reward');
+      expect(rewards('light lamp')).toEqual([]);
+      expect(rewards('e')).toHaveLength(1);
+      expect(rewards('w. e')).toEqual([]);
+    });
+
+    it('keeps a journal over every delve', () => {
+      const [feats, ways] = play('journal');
+      expect(feats).not.toContain('Vaulter');
+      expect([feats, ways].map(line => /\d of \d/.exec(line)?.[0])).toEqual(['0 of 1', '0 of 1']);
+      play('light lamp. e. w. up');
+      expect(game.state).toMatchObject({ feats: [], earned: ['vault'], waysOut: ['outside'] });
+      play('light lamp. e. restart. restart');
+      expect(play('trophies')).toEqual([expect.stringContaining('1 of 1 (Vaulter)'), expect.stringContaining('the hatch')]);
     });
 
     it('takes money to be for paying', () => {
@@ -289,7 +350,7 @@ describe('Game', () => {
       play('take rope. e. w');
       const turn = game.play('up. look');
       expect(turn.leave).toEqual({ to: 'outside', done: true });
-      expect(turn.lines.map(line => line.text)).toEqual(['Out you go.', 'Your score is 10 of 10, in 5 moves. This gives you the rank of Winner.']);
+      expect(turn.lines.map(line => line.text)).toEqual(['Out you go.', 'Your score is 10 of 10, with 1 of 1 feats, in 5 moves. This gives you the rank of Winner.']);
       expect(game.state).toMatchObject({ turns: 0, lit: false, places: {}, feats: [], seen: ['hall', 'vault'] });
     });
 
@@ -429,7 +490,7 @@ describe('Game', () => {
 
   it('knows when a command needs the spell list', () => {
     const wants = (command: string) => new Game(WORLD, newState(WORLD, 1)).wantsSpells(command);
-    expect(['cast', 'cast light', 'fire bolt', 'look. fire bolt', 'speak to stone'].map(wants)).toEqual([true, true, true, true, true]);
+    expect(['cast', 'cast light', 'fire bolt', 'look. fire bolt', 'speak to stone', 'firebolt guard', 'sleep guard'].map(wants)).toEqual([true, true, true, true, true, true, true]);
     expect(['look', 'light lamp', 'hello', 'x fire bolt'].map(wants)).toEqual([false, false, false, false]);
     expect(game.wantsSpells('cast light')).toBe(false);
   });

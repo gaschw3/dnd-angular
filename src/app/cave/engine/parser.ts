@@ -12,7 +12,12 @@ const ALONG = /^(across|over|along) \S/;
 // "5 gp", "gold", "5", or the end of "the goblin 5 gold pieces"
 const MONEY = /(?:^| )(?:\d+|(?:\d+ )?(?:gold|gp|coins?|money)(?: pieces?| coins?)?)$/;
 
-const PUT_DOWN = /^(?:put|set|lay) (?:the |my )?(.+) down$/;
+const PUT_DOWN = /^(?:put|set|lay) (?:down (.+)|(.+) down)$/;
+const PUT_BACK = /^put (?:back (.+?)|(.+?) back)(?: (?:in|into|on|onto|with) .+)?$/;
+const PUT_OUT = /^(?:(?:put|blow|snuff) (?:out (.+)|(.+) out)|turn (?:off (.+)|(.+) off))$/;
+const LIT_UP = /^(?:turn (?:on (?:the |my )?(?:torch|lights?)|(?:the |my )?(?:torch|lights?) on)|strike (?:(?:the |my )?flint|a (?:light|match)).*)$/;
+// "check my hp", "show me the map"
+const ASIDE = /^(?:check|show|see|view|read|open|look at|examine|x) (?:me )?(?:the |my )?(map|exits|hp|health|mana|status|score|inventory)$/;
 const PUT_ON = /^put (?:the |my )?(.+) on$/;
 const TAKEN_OFF = /^take (?:the |my )?(.+) off$/;
 const QUIETLY = /^(say|answer) nothing$|^(be|keep|stay|remain) (quiet|silent|still)$/;
@@ -72,14 +77,26 @@ export function readCommand(text: string, climbing: Direction = 'up', climbs: (w
   if (!verb) {
     return { unknown: text, suggestion: closest(first, [...DIRECTIONS, ...VERB_WORDS.keys()]) };
   }
-  const words = stripLead(verb === 'talk' || verb === 'pay' ? withoutReason(said) : said);
+  const words = stripLead(verb === 'talk' || verb === 'pay' || /^(buy|sell)$/.test(first) ? withoutReason(said) : said);
   // a game, rather than a formula like "2d6"
   if (verb === 'roll' && /^dice\b/.test(words)) {
     return { verb: 'play', words };
   }
+  // "bash the door down"
+  if (verb === 'attack') {
+    return { verb, words: words.replace(/ (down|in|open)$/, '') };
+  }
   const paid = payee(verb, words);
   if (paid !== undefined) {
     return { verb: 'pay', words: paid };
+  }
+  // "drop 20 gold"
+  if ((verb === 'drop' || verb === 'throw') && isMoney(words)) {
+    return { verb, words: moneyWord(words) };
+  }
+  // "throw rope up the chimney"
+  if (verb === 'throw' && /\S up\b/.test(words)) {
+    return { verb, words: words.replace(/ up$/, '').replace(/ up /, ' at ') };
   }
   // the "up" in "go up the stairs" is the part that matters
   if (verb === 'go' || verb === 'leave') {
@@ -89,8 +106,18 @@ export function readCommand(text: string, climbing: Direction = 'up', climbs: (w
   if (verb === 'enter' && readDirection(words)) {
     return { verb: 'go', words };
   }
+  // "look behind the machine"
+  if (verb === 'look' && /^(behind|under) \S/.test(said)) {
+    return { verb: 'search', words };
+  }
   // "look at the chest" is examining it, but "look around" is only looking
   return { verb: verb === 'look' && words && !ALL_AROUND.test(words) ? 'examine' : verb, words };
+}
+
+// whichever of its groups matched
+function caught(pattern: RegExp, text: string): string | undefined {
+  const words = pattern.exec(text)?.slice(1).find(Boolean);
+  return words && stripArticle(words);
 }
 
 // where it takes more than the first word to tell what's meant
@@ -102,9 +129,20 @@ function readPhrase(text: string, first: string, [next, ...rest]: string[]): Typ
   if (worn) {
     return { verb: 'take', words: worn };
   }
-  const [, dropped] = PUT_DOWN.exec(text) ?? [];
+  const dropped = caught(PUT_DOWN, text) ?? caught(PUT_BACK, text);
   if (dropped) {
-    return { verb: 'drop', words: dropped };
+    return { verb: 'drop', words: isMoney(dropped) ? moneyWord(dropped) : dropped };
+  }
+  const doused = caught(PUT_OUT, text);
+  if (doused) {
+    return { verb: 'douse', words: doused };
+  }
+  if (LIT_UP.test(text)) {
+    return { verb: 'light', words: 'torch' };
+  }
+  const aside = caught(ASIDE, text);
+  if (aside) {
+    return { verb: VERB_WORDS.get(aside)!, words: '' };
   }
   const [, donned] = PUT_ON.exec(text) ?? [];
   if (donned) {
@@ -144,12 +182,25 @@ function payee(verb: VerbName, words: string): string | undefined {
   if (!words || !(paying || verb === 'drop' || verb === 'throw')) {
     return undefined;
   }
+  // "leave 5 gold" could be a payment or only putting it down, so the game sees who's around first
+  if (verb === 'leave' && isMoney(words)) {
+    return undefined;
+  }
   const [first, second] = splitPair(words);
-  if (!first.replace(MONEY, '')) {
+  if (isMoney(first)) {
     return second || paying ? second : undefined;
   }
   const named = words.replace(MONEY, '');
   return paying && named !== words ? named : undefined;
+}
+
+export function isMoney(words: string): boolean {
+  return !words.replace(MONEY, '');
+}
+
+// what "20 gold" or "5 gp" would go by as a thing
+export function moneyWord(words: string): string {
+  return words.replace(/^\d+ /, '').replace(/^(gp|money)\b.*/, 'gold');
 }
 
 export function readDirection(word: string): Direction | undefined {

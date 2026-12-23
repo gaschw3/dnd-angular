@@ -83,7 +83,8 @@ export class SiteLink {
 
   save(state: CaveState, panels = PUT_AWAY): void {
     writeJson(SAVE_KEY, state);
-    writeJson(PAST_KEY, { seen: state.seen, past: state.past });
+    const { seen, earned, waysOut, past } = state;
+    writeJson(PAST_KEY, { seen, earned, waysOut, past });
     writeJson(PANELS_KEY, panels);
   }
 
@@ -95,9 +96,17 @@ export class SiteLink {
 
 export function toSpellbook(spells: readonly Spell[]): Spellbook {
   return new Map(
-    spells.map(({ id, name, level, school, damageTypes, hidden }) => [
+    spells.map(({ id, name, level, school, damageTypes, attacks, saves, hidden }) => [
       id,
-      { id, name, level: Number(level), school: school?.name.toLowerCase() ?? '', damage: damageTypes.map(type => type.toLowerCase()), hidden }
+      {
+        id,
+        name,
+        level: Number(level),
+        school: school?.name.toLowerCase() ?? '',
+        damage: damageTypes.map(type => type.toLowerCase()),
+        check: attacks.length ? 'attack' : saves.length ? 'save' : undefined,
+        hidden
+      }
     ])
   );
 }

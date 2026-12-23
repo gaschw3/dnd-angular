@@ -1,14 +1,16 @@
 import { rollDice } from 'src/app/shared/dice/dice';
-import { slugify } from 'src/app/shared/helpers/text';
+import { complete } from './completion';
 import { CaveMap, drawMap, exitRoom } from './map';
-import { readCommand, readDirection, splitCommands } from './parser';
+import { isMoney, moneyWord, readCommand, readDirection, splitCommands } from './parser';
 import { nextRandom } from './random';
 import { asText } from './replies';
+import { readSpell } from './spell-names';
 import { exitsOf, newState, placeOf } from './state';
-import { Ctx, DIRECTIONS, Direction, Ids, Line, Reply, Spellbook, State, Turn, VerbName, World } from './types';
+import { Ctx, DIRECTIONS, Direction, Ids, Line, Reply, Spellbook, State, Turn, VerbName, Vitals, World } from './types';
 import { VERBS } from './verbs';
-import { joinList, matchThings, mentions, splitList, splitPair, stripArticle, stripLead } from './words';
+import { joinList, matchThings, mentions, split, splitList, splitPair, stripArticle, stripLead } from './words';
 
+const SLEEP_ON = /^\S+ (?:on|onto|to|into|against|toward|towards) /;
 const AGAIN = new Set(['again', 'g']);
 const IT = new Set(['it', 'them', 'that']);
 const ALL = new Set(['all', 'everything']);
@@ -31,7 +33,7 @@ export interface View {
   room: string; // empty in the dark
   map?: CaveMap;
   carrying: string[];
-  vitals: { text: string; full: boolean };
+  vitals: Vitals;
 }
 
 // a whole game: commands go in, and what happened comes out. it never touches the page, network or storage;
@@ -42,6 +44,7 @@ export class Game<I extends Ids> {
   private asking = ''; // the verb of a question just asked, so "take" then "rope" works
   private offered = ''; // the command that "yes" stands for, after an offer or a "Did you mean"
   private repeated = false;
+  private heard = new Set<string>(); // every word the game has said this delve
 
   // working values for the turn in hand
   private turn: Turn<I> = { lines: [] };
@@ -69,11 +72,11 @@ export class Game<I extends Ids> {
       return false;
     }
     return this.present().some(thing => this.world.things[thing].needsSpells) || splitCommands(input).some(text => {
-      if (this.world.spells.likeCommands.includes(text)) {
+      if (this.world.spells.likeCommands.some(name => `${text} `.startsWith(`${name} `))) {
         return true;
       }
       const typed = readCommand(this.expand(text));
-      return 'verb' in typed ? typed.verb === 'cast' : !Object.hasOwn(this.world.sayings, text);
+      return 'verb' in typed ? typed.verb === 'cast' || (typed.verb === 'rest' && !!typed.words) : !Object.hasOwn(this.world.sayings, text);
     });
   }
 
@@ -89,6 +92,49 @@ export class Game<I extends Ids> {
       carrying: [...carried.map(thing => this.nameOf(thing)), `${state.gold} gp`],
       vitals: world.vitals(state)
     };
+  }
+
+  // every way to finish what's been typed so far. it only ever offers things the game has mentioned
+  complete(input: string): string[] {
+    return complete(input, {
+      spells: this.spells,
+      things: (verb, isFirst) => this.namesInReach(isFirst ? verb : undefined),
+      ways: () => (this.state.lit ? this.namesOfWays() : [])
+    });
+  }
+
+  private namesInReach(verb?: VerbName): string[][] {
+    const { everywhere, things } = this.world;
+    const isCarried = (thing: I['thing']) => this.placeOf(thing) === 'carried';
+    const suits = (thing: I['thing']) => (verb === 'take' ? !isCarried(thing) && this.canTake(thing) : verb && VERBS[verb].hands ? isCarried(thing) : true);
+    return this.inReach().filter(thing => suits(thing) && !everywhere.includes(thing)).map(thing => {
+      const name = stripArticle(this.nameOf(thing).toLowerCase()).replace(/ \(.*\)$/, '');
+      const { words, called } = things[thing];
+      const isKnown = (text: string) => isCarried(thing) || this.hasHeard(text);
+      return [name, ...words, ...(called?.(this.state) ?? [])].filter(text => isKnown(text) && this.matches(text).includes(thing));
+    }).filter(names => names.length);
+  }
+
+  private namesOfWays(): string[] {
+    const { state, world } = this;
+    const exits = exitsOf(world, state, state.room);
+    const names = Object.values(exits).flatMap(exit => {
+      const to = exitRoom(exit);
+      const called = typeof exit === 'object' && 'called' in exit ? exit.called ?? [] : [];
+      return [...called.filter(word => this.hasHeard(word)), ...(to !== undefined && state.seen.includes(to) ? [world.rooms[to].name.toLowerCase()] : [])];
+    });
+    return [...Object.keys(exits), ...names];
+  }
+
+  private hasHeard(text: string): boolean {
+    return split(text).every(word => this.heard.has(word));
+  }
+
+  // the room as you'd see it now, for coming back to. it isn't a command, so nothing changes
+  recap(): Line[] {
+    this.turn = { lines: [] };
+    this.describe(this.context({ verb: 'look', words: '' }));
+    return this.turn.lines;
   }
 
   play(input: string): Turn<I> {
@@ -112,6 +158,7 @@ export class Game<I extends Ids> {
     }
     if (this.turn.over || this.turn.leave?.done) {
       this.state = newState(this.world, this.state.seed, this.state);
+      this.heard.clear();
     }
     return this.turn;
   }
@@ -137,7 +184,7 @@ export class Game<I extends Ids> {
   // a bare answer to "Take what?". a few names are also verbs that want something after them, like the torch
   private isAnswer(text: string): boolean {
     const typed = readCommand(text);
-    return 'unknown' in typed || (this.asking !== 'go' && VERBS[typed.verb].takes === 'thing' && !!this.matches(text).length);
+    return 'unknown' in typed || (this.asking !== 'go' && (VERBS[typed.verb].takes === 'thing' || typed.verb === 'journal') && !!this.matches(text).length);
   }
 
   private command(text: string): void {
@@ -154,13 +201,17 @@ export class Game<I extends Ids> {
       this.answer(this.context({ verb: 'help', words: text }), this.world.sayings[text]);
       return;
     }
-    if (this.world.spells.likeCommands.includes(text)) {
+    if (this.world.spells.likeCommands.some(name => text === name || this.isAttackWith(name, text))) {
       return this.perform({ verb: 'cast', words: text });
     }
     const typed = readCommand(text, this.climbing(), words => (this.canEnter(words) ? 'thing' : this.ways(words).length ? 'way' : undefined));
+    // "sleep goblin" is the spell, and "sleep on the floor" isn't
+    if ('verb' in typed && typed.verb === 'rest' && this.matches(readSpell(text, this.spells)?.aim ?? '').length && !SLEEP_ON.test(text)) {
+      return this.perform({ verb: 'cast', words: text });
+    }
     if ('unknown' in typed) {
-      // a spell's name on its own is as good as casting it
-      if (this.spells.has(slugify(text))) {
+      // a spell's name is as good as casting it, whether or not it says what at
+      if (readSpell(text, this.spells)) {
         return this.perform({ verb: 'cast', words: text });
       }
       const { unknown, suggestion } = typed;
@@ -175,6 +226,11 @@ export class Game<I extends Ids> {
         break;
       }
     }
+  }
+
+  // "force push goblin", but not "speak with dead king", who can be talked to without magic
+  private isAttackWith(name: string, text: string): boolean {
+    return text.startsWith(`${name} `) && !!this.spells.get(readSpell(name, this.spells)?.id ?? '')?.damage.length;
   }
 
   // up if there's a way up, or else down: the rope in the crack only goes one way
@@ -234,7 +290,7 @@ export class Game<I extends Ids> {
     }
 
     const [first, second] = this.pair(name, words);
-    const direct = first ? this.identify(first, verb.words[0], verb.dark) : this.guess(name);
+    const direct = first ? this.identify(first, verb.words[0], verb.dark, name) : this.guess(name);
     if (!direct) {
       return first ? [] : this.refuse(verb.ask ?? '', verb.words[0]);
     }
@@ -298,6 +354,11 @@ export class Game<I extends Ids> {
   private leaving(words: string): Action<I>[] {
     const { state, world } = this;
     const isHeld = (part: string) => this.matches(part).some(thing => this.placeOf(thing) === 'carried');
+    if (words && isMoney(words)) {
+      const gold = moneyWord(words);
+      const canDrop = this.matches(gold).some(thing => world.things[thing].on?.drop);
+      return canDrop && !this.guess('pay') ? this.resolve('drop', gold) : this.resolve('pay', '');
+    }
     if (ALL.has(words) || splitList(words).some(isHeld)) {
       return this.resolve('drop', words);
     }
@@ -366,7 +427,13 @@ export class Game<I extends Ids> {
   }
 
   // when a word could mean several things, one you can take beats the ones that are part of the room
-  private likeliest(matches: I['thing'][]): I['thing'][] {
+  private likeliest(matches: I['thing'][], name?: VerbName): I['thing'][] {
+    const { things } = this.world;
+    // you can only drop or throw what you have
+    const yours = name && VERBS[name].hands ? matches.filter(thing => this.placeOf(thing) === 'carried' || things[thing].on?.[name]) : [];
+    if (yours.length) {
+      return yours;
+    }
     const loose = matches.filter(thing => this.canTake(thing));
     return loose.length === 1 ? loose : matches;
   }
@@ -385,8 +452,8 @@ export class Game<I extends Ids> {
     return mentions([rooms[room].look, ...here.map(thing => things[thing].here ?? '')].map(reply => asText(ctx, reply)).join(' '), words);
   }
 
-  private identify(words: string, asking: string, dark = this.world.dark.thing): I['thing'] | undefined {
-    const matches = this.likeliest(this.matches(words));
+  private identify(words: string, asking: string, dark = this.world.dark.thing, name?: VerbName): I['thing'] | undefined {
+    const matches = this.likeliest(this.matches(words), name);
     if (matches.length === 1) {
       return matches[0];
     }
@@ -407,15 +474,18 @@ export class Game<I extends Ids> {
     if (!VERBS[name].guess) {
       return undefined;
     }
-    const reacting = this.inReach().filter(thing => this.world.things[thing].on?.[name]);
+    const { everywhere, things } = this.world;
+    const isAbout = (thing: I['thing']) => !everywhere.includes(thing) || this.placeOf(thing) === this.state.room;
+    const reacting = this.inReach().filter(thing => things[thing].on?.[name] && isAbout(thing));
     const here = reacting.filter(thing => this.placeOf(thing) !== 'carried');
     const candidates = here.length || !inPack ? here : reacting;
-    return candidates.length === 1 ? candidates[0] : candidates.find(thing => this.world.things[thing].threat?.(this.state));
+    return candidates.length === 1 ? candidates[0] : candidates.find(thing => things[thing].threat?.(this.state));
   }
 
   private everything(name: VerbName): I['thing'][] {
     const carried = (thing: I['thing']) => this.placeOf(thing) === 'carried';
-    const wanted = this.inReach().filter(thing => (name === 'drop' ? carried(thing) : !carried(thing) && this.canTake(thing)));
+    // "drop all" leaves out what you can't do without
+    const wanted = this.inReach().filter(thing => (name === 'drop' ? carried(thing) && !this.world.carried.includes(thing) : !carried(thing) && this.canTake(thing)));
     if (!wanted.length) {
       this.say(this.state.lit ? `There's nothing here to ${name}.` : VERBS[name].dark ?? this.world.dark.thing);
     }
@@ -427,6 +497,7 @@ export class Game<I extends Ids> {
     const from = state.room;
     const room = world.rooms[from];
     const ctx = this.context(action);
+    const feats = new Set(state.feats);
     this.tookTime = !VERBS[action.verb].free;
     if (this.tookTime) {
       state.turns++;
@@ -454,6 +525,11 @@ export class Game<I extends Ids> {
       if (!state.seen.includes(state.room)) {
         state.seen.push(state.room);
       }
+    }
+    const points = state.feats.reduce((sum, feat) => sum + (feats.has(feat) ? 0 : world.points[feat]), 0);
+    // the end of a delve counts them all up anyway
+    if (points && !this.turn.over && !this.turn.leave?.done) {
+      this.say(`[Your score just went up by ${points} points.]`, 'reward');
     }
   }
 
@@ -500,7 +576,8 @@ export class Game<I extends Ids> {
     this.say(room.name, 'title');
     this.answer(ctx, room.look);
     const here = this.present().filter(thing => this.placeOf(thing) === state.room);
-    const loose = here.filter(thing => !this.answer(ctx, world.things[thing].here) && !world.things[thing].fixed).map(thing => this.nameOf(thing));
+    const isDescribed = (thing: I['thing']) => this.answer(ctx, world.things[thing].here, world.things[thing].threat?.(state) ? 'danger' : undefined);
+    const loose = here.filter(thing => !isDescribed(thing) && !world.things[thing].fixed).map(thing => this.nameOf(thing));
     if (loose.length) {
       this.say(loose.length === 1 ? `There is ${loose[0]} here.` : `You see ${joinList(loose)} here.`);
     }
@@ -512,18 +589,20 @@ export class Game<I extends Ids> {
   }
 
   // whether there was a reaction; see Reply for what counts as one
-  private answer(ctx: Ctx<I>, reply: Reply<I> | undefined): boolean {
+  private answer(ctx: Ctx<I>, reply: Reply<I> | undefined, kind?: Line['kind']): boolean {
     if (reply === undefined) {
       return false;
     }
+    const { gold } = this.state;
     const text = typeof reply === 'string' ? reply : reply(ctx);
     if (text) {
-      this.say(text);
+      this.say(text, this.state.gold > gold ? 'reward' : kind);
     }
     return text !== null;
   }
 
   private say(text: string, kind?: Line['kind'], alt?: string): void {
+    split(text).forEach(word => this.heard.add(word));
     this.turn.lines.push({ text, ...(kind && { kind }), ...(alt && { alt }) });
   }
 
@@ -543,7 +622,8 @@ export class Game<I extends Ids> {
   }
 
   private inReach(): I['thing'][] {
-    return this.state.lit ? this.present() : this.present().filter(thing => this.placeOf(thing) === 'carried');
+    const { state, world } = this;
+    return this.present().filter(thing => state.lit || this.placeOf(thing) === 'carried' || world.things[thing].inTheDark?.(state));
   }
 
   private context(action: Action<I>): Ctx<I> {
@@ -582,6 +662,9 @@ export class Game<I extends Ids> {
         if (!state.feats.includes(feat)) {
           state.feats.push(feat);
         }
+        if (!state.earned.includes(feat)) {
+          state.earned.push(feat);
+        }
       },
       put: (thing, place) => {
         state.places[thing] = place;
@@ -595,6 +678,9 @@ export class Game<I extends Ids> {
       cast: (id, target) => this.castSpell(ctx, id, target),
       leave: (to, done, filters) => {
         this.turn.leave = { to, done, ...(filters && { filters }) };
+        if (done && !state.waysOut.includes(to)) {
+          state.waysOut.push(to);
+        }
       },
       interrupt: () => {
         this.interrupted = true;
@@ -608,6 +694,7 @@ export class Game<I extends Ids> {
       },
       restart: () => {
         Object.assign(state, newState(world, state.seed, state));
+        this.heard.clear();
       }
     };
     return ctx;

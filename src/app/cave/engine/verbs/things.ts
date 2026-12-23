@@ -5,7 +5,7 @@ import { Verb } from './verb';
 
 export const THINGS = {
   look: {
-    words: ['look', 'l'],
+    words: ['look', 'l', 'investigate'],
     takes: 'nothing',
     free: true,
     run: ctx => {
@@ -14,7 +14,7 @@ export const THINGS = {
     }
   },
   examine: {
-    words: ['examine', 'x', 'read', 'inspect'],
+    words: ['examine', 'x', 'read', 'inspect', 'check'],
     takes: 'thing',
     ask: 'Examine what?',
     free: true,
@@ -52,7 +52,7 @@ export const THINGS = {
     run: ctx => sounds(ctx).join(' ') || 'You hear water dripping.'
   },
   take: {
-    words: ['take', 'get', 'grab', 'pick', 'wield', 'equip', 'untie', 'remove'],
+    words: ['take', 'get', 'grab', 'pick', 'wield', 'equip', 'untie', 'remove', 'buy'],
     takes: 'thing',
     ask: 'Take what?',
     many: true,
@@ -73,9 +73,10 @@ export const THINGS = {
   // anything that doesn't say otherwise is only taken
   wear: { words: ['wear', 'don'], takes: 'thing', ask: 'Wear what?', run: () => "You can't wear that." },
   drop: {
-    words: ['drop', 'discard'],
+    words: ['drop', 'discard', 'abandon'],
     takes: 'thing',
     ask: 'Drop what?',
+    hands: true,
     many: true,
     run: ctx => {
       if (ctx.placeOf(ctx.direct!) !== 'carried') {
@@ -103,6 +104,7 @@ export const THINGS = {
     guess: true,
     run: () => "That won't light."
   },
+  douse: { words: ['douse', 'extinguish', 'snuff', 'quench'], takes: 'thing', ask: 'Put out what?', guess: true, run: () => "That isn't burning." },
   prod: {
     words: ['prod', 'poke', 'tap', 'probe'],
     takes: 'thing',
@@ -114,7 +116,7 @@ export const THINGS = {
     run: () => 'You give it a good prod. Nothing happens.'
   },
   give: {
-    words: ['give', 'offer', 'feed', 'put', 'insert'],
+    words: ['give', 'offer', 'feed', 'put', 'insert', 'sell'],
     takes: 'thing',
     ask: 'Give what?',
     hands: true,
@@ -136,6 +138,10 @@ export const THINGS = {
   pay: { words: ['pay', 'hire', 'bribe', 'donate', 'tithe'], takes: 'thing', ask: 'Pay whom?', guess: true, run: ctx => ctx.free('It has no use for gold.') },
   play: { words: ['play', 'gamble', 'dice'], takes: 'thing', ask: 'Play what?', guess: true, run: ctx => ctx.free("That isn't a game.") },
   pray: { words: ['pray', 'kneel'], takes: 'thing', alone: true, run: () => 'You pray. Nobody answers.' },
+  sing: { words: ['sing', 'hum'], takes: 'thing', alone: true, run: () => 'You sing, and it echoes a little off key.' },
+  dance: { words: ['dance'], takes: 'thing', alone: true, run: () => 'You do a little dance.' },
+  smell: { words: ['smell', 'sniff'], takes: 'thing', alone: true, run: ctx => (ctx.direct ? "It doesn't smell like much." : 'It smells like damp rock.') },
+  hide: { words: ['hide'], takes: 'thing', alone: true, run: ctx => ctx.free("You can't find anywhere good to hide.") },
   talk: { words: ['talk', 'speak', 'ask', 'greet', 'wake'], takes: 'thing', ask: 'Talk to whom?', guess: true, run: () => "It doesn't answer." },
   pet: { words: ['pet', 'pat', 'stroke', 'scratch', 'hug', 'clean', 'wipe', 'dust'], takes: 'thing', ask: 'Pet what?', guess: true, run: () => 'Nothing happens.' },
   say: {

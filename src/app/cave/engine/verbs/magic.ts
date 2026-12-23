@@ -1,4 +1,5 @@
 import { slugify } from 'src/app/shared/helpers/text';
+import { readSpell } from '../spell-names';
 import { closest } from '../spelling';
 import { Spellbook } from '../types';
 import { stripArticle } from '../words';
@@ -12,21 +13,16 @@ export const MAGIC = {
     takes: 'words',
     ask: 'Cast what?',
     run: ctx => {
-      let spell = ctx.words;
-      let aim = '';
-      // the whole phrase first, for spells with an "on" or "to" of their own
-      const aimed = ctx.spells.has(slugify(spell)) ? null : AIMED.exec(spell);
-      if (aimed) {
-        spell = aimed[1];
-        aim = stripArticle(aimed[2]);
-      }
-      const id = slugify(spell);
-      if (!ctx.spells.has(id)) {
-        const near = nearest(id, ctx.spells);
+      const named = readSpell(ctx.words, ctx.spells);
+      if (!named) {
+        const [, spell = ctx.words, whom = ''] = AIMED.exec(ctx.words) ?? [];
+        const aim = stripArticle(whom);
+        const near = nearest(slugify(spell), ctx.spells);
         const text = `You don't know ${spell}. ${near ? `Did you mean ${near}?` : "Perhaps if you'd paid attention in class."}`;
         return ctx.free(near ? ctx.offer(text, `cast ${near.toLowerCase()}${aim && ` at ${aim}`}`) : text);
       }
-      const target = aim ? ctx.find(aim, `cast ${spell} at`) : undefined;
+      const { id, aim } = named;
+      const target = aim ? ctx.find(aim, `cast ${id.replaceAll('-', ' ')} at`) : undefined;
       if (aim && !target) {
         return ctx.free('');
       }

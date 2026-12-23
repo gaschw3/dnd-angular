@@ -1,4 +1,4 @@
-import { attack, creature, heal, hurt, isFighting, isUnhurt, lamplighterIsHere, loseLamplighter, recover, upTo, ward } from './combat';
+import { STILL_DRAINED, attack, creature, heal, hurt, isFighting, isUnhurt, lamplighterIsHere, loseLamplighter, mend, recover, upTo, ward } from './combat';
 import { CaveCtx, CaveReply, CaveRoom, CaveState, CaveThing, OLD_HALLS_ROOMS, OLD_HALLS_THINGS, OldHallsFacts } from './ids';
 import { die } from './past';
 import { Prize, isLooted, loot, treasure } from './treasure';
@@ -14,6 +14,7 @@ export const OLD_HALLS_FACTS: OldHallsFacts = {
   goblin: 'dicing',
   purse: 6,
   door: 'stuck',
+  shoves: 0,
   tomb: 'shut',
   coffer: 'trapped',
   balked: false
@@ -186,7 +187,8 @@ export const oldHallsThings = {
     here: ({ state }) => (state.facts.oldHalls.lamplighter === 'hired' ? 'The Lamplighter holds up the lantern.' : 'A Lamplighter sits on the bottom step with a lantern.'),
     look: 'Young, nervous, and carrying a few previously owned bags.',
     fixed: true,
-    follows: state => state.facts.oldHalls.lamplighter === 'hired',
+    // the hole to the boiling tunnel is only big enough for you
+    follows: state => state.facts.oldHalls.lamplighter === 'hired' && state.room !== 'boiling',
     on: {
       talk: ctx =>
         ctx.state.facts.oldHalls.lamplighter === 'hired'
@@ -306,6 +308,8 @@ export const oldHallsThings = {
     }
   ),
   basilisk: creature('basilisk', {
+    // it can't turn you to stone if you can't see it
+    inTheDark: state => isFighting(state, 'basilisk'),
     name: ({ state }) => (state.facts.oldHalls.basilisk === 'stone' ? 'a stone basilisk' : 'a basilisk'),
     here: ({ state }) => {
       switch (state.facts.oldHalls.basilisk) {
@@ -341,7 +345,10 @@ export const oldHallsThings = {
       attack: ctx => (ctx.state.facts.oldHalls.basilisk === 'stone' ? 'You chip a tooth off it.' : attack(ctx, 'basilisk'))
     },
     spells: {
-      heal: unstone,
+      heal: ctx => {
+        const cured = unstone(ctx);
+        return cured && mend(ctx, cured);
+      },
       dispel: unstone
     }
   }),
@@ -364,7 +371,7 @@ export const oldHallsThings = {
           return 'You wait for the Lamplighter to go first. "No." The Lamplighter refuses flatly.';
         }
         ctx.say('You climb into the mouth. There\'s nothing in there. Nothing at all.');
-        return die(ctx, false);
+        return die(ctx, false, "DON'T CLIMB IN THE MOUTH");
       },
       prod: ({ state, put }) => {
         const short = state.facts.poleFeet < 10;
@@ -461,7 +468,9 @@ export const oldHallsThings = {
   },
   potion: {
     name: 'a red potion',
-    words: ['potion', 'red', 'bottle', 'vial'],
+    words: ['potion', 'red', 'vial'],
+    // unless there's a real one around
+    called: ({ places, room }) => (['carried', room].includes(places.bottle ?? 'nowhere') ? [] : ['bottle']),
     look: 'It\'s red, and it shimmers when you shake it.',
     use: 'drink',
     on: {
@@ -636,7 +645,7 @@ function crossPit(ctx: CaveCtx): string | null {
   }
   state.room = 'pit';
   const damage = ctx.roll('2d6');
-  hurt(ctx, damage, `The floor drops open under you. You fall ten feet and take ${damage} damage.`);
+  hurt(ctx, damage, `The floor drops open under you. You fall ten feet and take ${damage} damage.`, 'BRING A POLE');
   return '';
 }
 
@@ -675,7 +684,7 @@ function meetCube(ctx: CaveCtx): string | null {
   state.facts.struck = state.turns;
   ctx.interrupt();
   const damage = ctx.roll('2d6');
-  hurt(ctx, damage, `You walk into something cold and wet. It's a gelatinous cube, and you're inside it. You take ${damage} acid damage.`);
+  hurt(ctx, damage, `You walk into something cold and wet. It's a gelatinous cube, and you're inside it. You take ${damage} acid damage.`, 'SPOTLESS MEANS HUNGRY');
   return '';
 }
 
@@ -739,7 +748,8 @@ function feedMouth(ctx: CaveCtx): string | null {
 // --- the guardroom and the storeroom ---
 
 function forceDoor(ctx: CaveCtx): string {
-  if (ctx.state.facts.oldHalls.door === 'open') {
+  const { oldHalls } = ctx.state.facts;
+  if (oldHalls.door === 'open') {
     return ctx.free("It's already open.");
   }
   if (ctx.placeOf('crowbar') === 'carried') {
@@ -747,7 +757,13 @@ function forceDoor(ctx: CaveCtx): string {
     return 'You put the crowbar to it, and the door pops open.';
   }
   if (ctx.roll('1d20') < 15) {
-    return 'You throw your shoulder at the door and the door wins.';
+    // the first one's free
+    if (!oldHalls.shoves++) {
+      return 'You throw your shoulder at the door and the door wins.';
+    }
+    const damage = ctx.roll('1d2');
+    hurt(ctx, damage, `You throw your shoulder at the door again, and take ${damage} damage.`);
+    return '';
   }
   openDoor(ctx);
   return 'You throw your shoulder at the door and it bursts open.';
@@ -806,7 +822,7 @@ function makeOffering(ctx: CaveCtx): string {
   state.gold -= OFFERING;
   recover(ctx);
   ward(ctx, BLESSING_TURNS);
-  return `You drop ${OFFERING} gp in the bowl. Your wounds close, and your head clears. You'll be harder to hit for a while.`;
+  return `You drop ${OFFERING} gp in the bowl. Your wounds close, and your head clears. You'll be harder to hit for a while.${state.facts.drained ? ` ${STILL_DRAINED}` : ''}`;
 }
 
 function rubLetters({ placeOf }: CaveCtx): string {
@@ -875,6 +891,6 @@ function springNeedle(ctx: CaveCtx): string | null {
     return loseLamplighter(ctx, 'The Lamplighter goes first. A needle springs out of the lock, and that\'s the end of the Lamplighter.');
   }
   const damage = ctx.roll('2d6');
-  hurt(ctx, damage, `A needle springs out of the lock. You take ${damage} poison damage.`);
+  hurt(ctx, damage, `A needle springs out of the lock. You take ${damage} poison damage.`, 'CHECK THE LOCK FIRST');
   return '';
 }

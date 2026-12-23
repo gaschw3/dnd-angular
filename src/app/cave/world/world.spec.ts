@@ -10,7 +10,7 @@ import { DIRECTIONS, Direction } from '../engine/types';
 import { VERB_WORDS } from '../engine/verbs';
 import { toSpellbook } from '../site-link';
 import { CAVE } from '.';
-import { CaveRoom, CaveThing, RoomId, ThingId, WANDERERS } from './ids';
+import { CaveRoom, CaveThing, RoomId, ThingId, VEINS_WANDERERS, WANDERERS } from './ids';
 import { TAGGED_SPELLS } from './spell-tags';
 
 // checks on how the cave is put together, for mistakes the types can't catch
@@ -18,7 +18,9 @@ import { TAGGED_SPELLS } from './spell-tags';
 const rooms = Object.entries(CAVE.rooms) as [RoomId, CaveRoom][];
 const things = Object.entries(CAVE.things) as [ThingId, CaveThing][];
 // these turn up later
-const OFFSTAGE: readonly ThingId[] = [...WANDERERS, 'skeleton', 'pipe', 'key', 'ring', 'troll', 'watcher', 'balrog', 'whip', 'body'];
+const OFFSTAGE: readonly ThingId[] = [
+  ...WANDERERS, ...VEINS_WANDERERS, 'skeleton', 'pipe', 'key', 'ring', 'troll', 'watcher', 'balrog', 'whip', 'body', 'bottle', 'double', 'follower', 'threads', 'scales'
+];
 const BACK: Record<Direction, Direction> = { north: 'south', south: 'north', east: 'west', west: 'east', up: 'down', down: 'up' };
 const STEP: Record<Direction, readonly [number, number, number]> = {
   north: [0, 1, 0],
@@ -42,6 +44,16 @@ const passages = rooms.flatMap(([from, room]) =>
 );
 
 describe('the cave', () => {
+  it('has its own name for every feat', () => {
+    const names = Object.values(CAVE.feats);
+    expect(names.every(Boolean)).toBe(true);
+    expect(new Set(names).size).toBe(names.length);
+  });
+
+  it('has a name for every floor', () => {
+    expect(rooms.filter(([, { at }]) => !CAVE.levels[at[2]])).toEqual([]);
+  });
+
   it('has a rank for every score, and all of them can be reached', () => {
     const scores = CAVE.ranks.map(([atLeast]) => atLeast);
     expect(scores).toEqual([...new Set(scores)].sort((a, b) => b - a));
@@ -71,7 +83,7 @@ describe('the cave', () => {
     expect(new Set(spots).size).toBe(spots.length);
     expect(new Set(marks).size).toBe(marks.length);
     // these mean something else on the map
-    expect(rooms.filter(([, { mark }]) => mark.length !== 1 || '@?^v|-'.includes(mark))).toEqual([]);
+    expect(rooms.filter(([, { mark }]) => mark.length !== 1 || '@?*^v|-'.includes(mark))).toEqual([]);
   });
 
   it('has rooms where their exits say they are', () => {
@@ -114,6 +126,16 @@ describe('the cave', () => {
     expect(unclear).toEqual([]);
   });
 
+  it('only finishes words that lead somewhere', () => {
+    const wrong = rooms.flatMap(([id]) => {
+      const game = visit(id);
+      game.play('look');
+      const offered = [...'abcdefghijklmnopqrstuvwxyz'].flatMap(letter => game.complete(`x ${letter}`));
+      return offered.filter(line => /^(You see no|I don't know)/.test(visit(id).play(line).lines[0].text)).map(line => `${id}: ${line}`);
+    });
+    expect(wrong).toEqual([]);
+  });
+
   // some names are verbs too, like the torch
   it('takes the name of anything for an answer', () => {
     const names = [...CAVE.carried].flatMap(thing => CAVE.things[thing].words);
@@ -125,10 +147,8 @@ describe('the cave', () => {
     expect(missed).toEqual([]);
   });
 
-  it('has an answer to every spell, everywhere', () => {
-    const silent = rooms.flatMap(([id]) =>
-      [...spells.values()].filter(spell => !visit(id).play(`cast ${spell.name}`).lines.length).map(spell => `${id}: ${spell.id}`)
-    );
+  it.each(rooms.map(([id]) => id))('has an answer to every spell in the %s', id => {
+    const silent = [...spells.values()].filter(spell => !visit(id).play(`cast ${spell.name}`).lines.length).map(spell => spell.id);
     expect(silent).toEqual([]);
   });
 

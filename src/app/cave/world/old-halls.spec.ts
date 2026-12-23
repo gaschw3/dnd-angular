@@ -8,6 +8,7 @@ import { newState, readKept, readState } from '../engine/state';
 import { toSpellbook } from '../site-link';
 import { CAVE } from '.';
 import { CaveIds, Facts, GEAR, OldHallsFacts, Past, RoomId, ThingId, WANDERERS } from './ids';
+import { NO_PAST } from './past';
 
 type SomeFacts = Partial<Omit<Facts, 'oldHalls'>> & { oldHalls?: Partial<OldHallsFacts> };
 
@@ -129,9 +130,9 @@ describe('danger', () => {
     });
 
     it('forgets a body the cave no longer has room for', () => {
-      const past: Past = { best: 5, body: { room: 'attic' as RoomId, gold: 5, things: [], stone: false }, died: true };
+      const past: Past = { ...NO_PAST, best: 5, body: { room: 'attic' as RoomId, gold: 5, things: [], stone: false }, died: true };
       expect(newState(CAVE, 1, readKept(CAVE, { past }))).toMatchObject({ past: { best: 5, body: null }, places: {} });
-      const odd: Past = { best: 0, body: { room: 'crypt' as RoomId, gold: 5, things: ['rope', 'tin whistle' as ThingId], stone: false }, died: true };
+      const odd: Past = { ...NO_PAST, body: { room: 'crypt' as RoomId, gold: 5, things: ['rope', 'tin whistle' as ThingId], stone: false }, died: true };
       expect(newState(CAVE, 1, readKept(CAVE, { past: odd })).past.body?.things).toEqual(['rope']);
 
       // nor does it trip up a delve that's already under way
@@ -145,11 +146,12 @@ describe('danger', () => {
   });
 
   it('remembers your best haul when you get out', () => {
-    start('cave');
+    start('cave', ['rope']);
     game.state.gold = 40;
     expect(play('up').leave).toEqual({ to: 'home', done: true });
     expect(game.state).toMatchObject({ gold: 0, past: { best: 40, body: null } });
     game.state.gold = 12;
+    game.state.places.rope = 'carried';
     play('light. up');
     expect(game.state.past.best).toBe(40);
     expect(said('score')).toContain('40');
@@ -238,13 +240,13 @@ describe('danger', () => {
       };
       expect(looks(11)).not.toContain('bloodied');
       expect(looks(12)).toContain('bloodied');
-      // a cantrip does 1 to 8
+      // a cantrip does 1 to 10, and this one never misses
       wounded(11);
-      expect(play('cast fire bolt at cube').lines[0].text).toContain('bloodied');
+      expect(play('cast force dart at cube').lines[0].text).toContain('bloodied');
       wounded(12);
-      expect(play('cast fire bolt at cube').lines[0].text).not.toContain('bloodied');
+      expect(play('cast force dart at cube').lines[0].text).not.toContain('bloodied');
       wounded(0);
-      expect(play('cast fire bolt at cube').lines[0].text).not.toContain('bloodied');
+      expect(play('cast force dart at cube').lines[0].text).not.toContain('bloodied');
 
       // a statue doesn't bleed
       start('garden', [], { wounds: { basilisk: 15 }, oldHalls: { basilisk: 'stone' } });
@@ -275,6 +277,106 @@ describe('danger', () => {
         const hurt = (id: 'zombie' | 'cube') => !!facts().wounds[id] || game.state.places[id] === 'nowhere';
         expect(['zombie', 'cube'].filter(id => !hurt(id as 'zombie')), cast).toEqual(untouched);
       }
+    });
+
+    it('rolls to hit with some spells, and lets monsters save against others', () => {
+      // what each one does to a goblin that can take it, over a lot of tries
+      const harm = (spell: string) =>
+        Array.from({ length: 60 }, (_, seed) => {
+          start('landing', [], { oldHalls: { goblin: 'angry' } }, seed + 1);
+          Object.assign(game.state.places, { goblin: 'landing' });
+          facts().wounds.goblin = -200;
+          play(`cast ${spell} at goblin`);
+          return facts().wounds.goblin! + 200;
+        });
+      for (const spell of ['fire bolt', 'guiding bolt', 'sacred flame']) {
+        const none = harm(spell).filter(damage => !damage).length;
+        expect(none, spell).toBeGreaterThan(5);
+        expect(none, spell).toBeLessThan(45);
+      }
+      for (const spell of ['shatter', 'magic missile', 'force dart']) {
+        expect(Math.min(...harm(spell)), spell).toBeGreaterThan(0);
+      }
+      expect(Math.max(...harm('fire bolt'))).toBeGreaterThan(10); // a crit
+    });
+
+    it('is harder for monsters to save against the higher level a spell is', () => {
+      const saves = (spell: string) =>
+        Array.from({ length: 200 }, (_, seed) => {
+          start('landing', [], {}, seed + 1);
+          game.state.places.rat = 'landing';
+          play(`cast ${spell} at rat`);
+          return facts().calm.includes('rat');
+        }).filter(calmed => !calmed).length;
+      const [first, third, fifth, eighth] = ['charm person', 'fear', 'dominate person', 'dominate monster'].map(saves);
+      expect(first).toBeGreaterThan(third);
+      expect(third).toBeGreaterThan(fifth);
+      expect(fifth).toBeGreaterThan(eighth);
+    });
+
+    it('shows a ward while it lasts, and says when it fades', () => {
+      start('camp');
+      game.state.places.goblin = 'nowhere';
+      expect(game.view().vitals.full).toBe(true);
+      play('cast shield');
+      facts().mana = 12;
+      expect(game.view().vitals).toMatchObject({ text: expect.stringContaining('[warded]'), full: false });
+      for (let turn = 0; turn < 7; turn++) {
+        expect(said('wait')).not.toContain('ward');
+      }
+      expect(game.view().vitals.text).toContain('[warded]');
+      expect(said('wait')).toContain('ward');
+      expect(game.view().vitals.full).toBe(true);
+    });
+
+    it('marks what hurts and what pays', () => {
+      const kinds = (commands: string) => play(commands).lines.map(line => line.kind);
+      start('garden', [], { oldHalls: { basilisk: 'stone' } });
+      expect(kinds('take goblet')).toContain('reward');
+      expect(kinds('take goblet')).not.toContain('reward');
+      untilSeed(
+        seed => {
+          start('landing', [], {}, seed);
+          game.state.places.rat = 'landing';
+        },
+        () => kinds('wait').includes('danger')
+      );
+      expect(facts().hp).toBeLessThan(30);
+    });
+
+    it('stands out when you are badly hurt', () => {
+      start('camp', [], { hp: 11 });
+      expect(game.view().vitals.low).toBe(false);
+      start('camp', [], { hp: 10 });
+      expect(game.view().vitals.low).toBe(true);
+    });
+
+    it('names what your hands are full of, and only that', () => {
+      start('camp', ['pole', 'crowbar', 'mirror', 'sword']);
+      game.state.places.rope = 'camp';
+      const full = said('take rope');
+      for (const thing of ['pole', 'crowbar', 'mirror']) {
+        expect(full).toContain(thing);
+      }
+      expect(full).not.toContain('sword');
+    });
+
+    it('takes a spell and a target without being told to cast', () => {
+      for (const how of ['magic missile goblin', 'magicmissile goblin', 'magic missile at the goblin', 'cast magic missile goblin', 'force dart goblin']) {
+        start('landing');
+        Object.assign(game.state.places, { goblin: 'landing', cube: 'landing' });
+        play(how);
+        expect(!!facts().wounds.goblin || game.state.places.goblin === 'nowhere', how).toBe(true);
+        expect(facts().wounds.cube, how).toBeUndefined();
+      }
+      // resting costs no mana
+      start('landing');
+      game.state.places.goblin = 'landing';
+      play('sleep goblin');
+      expect(facts().mana).toBeLessThan(12);
+      start('landing', [], { mana: 5 });
+      play('sleep on the floor');
+      expect(facts().mana).toBeGreaterThan(5);
     });
 
     it('goes better with a flask of oil, or some rations', () => {
@@ -573,6 +675,21 @@ describe('danger', () => {
       expect(game.state.gold).toBeGreaterThan(0);
     });
 
+    it('cannot turn you to stone in the dark, and can be fought there', () => {
+      start('garden', ['sword'], { oldHalls: { basilisk: 'awake' } });
+      play('douse torch');
+      for (let round = 0; round < 60 && halls().basilisk === 'awake'; round++) {
+        facts().hp = 30;
+        play('attack basilisk');
+        expect(halls().stoning).toBe(0);
+      }
+      expect(halls().basilisk).toBe('dead');
+      // it has to be after you for you to find it
+      start('garden', ['sword'], { oldHalls: { basilisk: 'asleep' } });
+      play('douse torch. attack basilisk');
+      expect(halls().basilisk).toBe('asleep');
+    });
+
     it('turns you to stone, and leaves the statue for next time', () => {
       start('garden', ['pole'], { hp: 30, oldHalls: { basilisk: 'awake' } });
       game.state.gold = 8;
@@ -744,8 +861,28 @@ describe('danger', () => {
     expect(game.state.lit).toBe(true);
   });
 
+  it('has a door that hurts if you keep at it, but not with a crowbar', () => {
+    const { hp } = CAVE.facts;
+    untilSeed(
+      seed => {
+        start('guardroom', [], {}, seed);
+        game.play('bash door');
+        expect(game.state.facts.hp).toBe(hp);
+        game.play('bash door. bash door');
+      },
+      () => halls().door === 'stuck'
+    );
+    expect(game.state.facts.hp).toBeLessThan(hp - 1);
+    expect(game.state.facts.hp).toBeGreaterThan(hp - 5);
+    const { hp: left } = game.state.facts;
+    game.state.places.crowbar = 'carried';
+    game.play('pry door');
+    expect(halls().door).toBe('open');
+    expect(game.state.facts.hp).toBe(left);
+  });
+
   it('has a door you can open in as many words as you like', () => {
-    for (const how of ['open door', 'unlock door', 'push the door', 'kick door', 'break the door']) {
+    for (const how of ['open door', 'unlock door', 'push the door', 'kick door', 'break the door', 'bash door', 'bash down the door', 'bash the door in', 'break the door down']) {
       start('guardroom', ['crowbar']);
       play(how);
       expect(halls().door, how).toBe('open');
@@ -775,6 +912,15 @@ describe('danger', () => {
     expect(halls().goblin === 'angry' || game.state.places.goblin === 'nowhere').toBe(true);
     fight('goblin');
     expect(game.state.gold).toBeGreaterThan(0);
+  });
+
+  it('heals the rest of you along with your feet', () => {
+    start('garden', [], { hp: 5, oldHalls: { basilisk: 'awake', stoning: 1 } });
+    // asleep, so it only comes down to the spell
+    game.state.facts.calm = ['basilisk'];
+    game.play('cast cure wounds');
+    expect(game.state.facts.oldHalls.stoning).toBe(0);
+    expect(game.state.facts.hp).toBeGreaterThan(5);
   });
 
   describe('a game of dice', () => {

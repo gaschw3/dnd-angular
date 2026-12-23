@@ -27,6 +27,10 @@ export interface Monster {
   inert?: (state: CaveState) => boolean; // can't be hurt, or woken up by trying
   grips?: (state: CaveState) => boolean; // has hold of you, and says for itself what you can't do
   burn?: (state: CaveState) => void; // what fire does to it, besides the damage
+  // what a hit from it does, besides the damage
+  stuns?: boolean; // you may lose a turn
+  douses?: boolean; // your light goes out
+  drains?: boolean; // the damage comes off your maximum hit points, too
   act?: (ctx: CaveCtx) => boolean; // its turn, unless it returns false and just hits you
 }
 
@@ -111,6 +115,51 @@ export const MONSTERS = {
     gold: '1d6',
     mindless: true
   },
+  crawler: {
+    name: 'a carrion crawler',
+    look: 'It\'s a green caterpillar as long as a cow, with tentacles around its mouth.',
+    words: ['crawler', 'carrion', 'caterpillar'],
+    ac: 13,
+    hp: 18,
+    toHit: '1d20+4',
+    damage: '1d6+2',
+    hits: 'The carrion crawler stings you',
+    misses: 'The carrion crawler waves its tentacles in your face.',
+    slain: 'The carrion crawler curls up, dead.',
+    eats: true,
+    stuns: true
+  },
+  darkmantle: {
+    name: 'a darkmantle',
+    look: 'It looks like a stalactite until it opens up.',
+    words: ['darkmantle', 'stalactite'],
+    ac: 11,
+    hp: 12,
+    toHit: '1d20+5',
+    damage: '1d6+1',
+    hits: 'The darkmantle wraps itself around your head',
+    misses: 'The darkmantle drops from the ceiling and misses.',
+    slain: 'The darkmantle falls off the ceiling, dead.',
+    eats: true,
+    douses: true
+  },
+  // only once it's been sold
+  shadow: {
+    name: 'your shadow',
+    look: 'It\'s the same shape as you, and it\'s standing up.',
+    words: ['shadow'],
+    ac: 12,
+    hp: 16,
+    toHit: '1d20+4',
+    damage: '2d4+2',
+    hits: 'Your shadow reaches into your chest',
+    misses: 'Your shadow swings when you do, and misses.',
+    slain: ({ state }) => {
+      state.facts.veins.shadow = 'back';
+      return 'Your shadow lies down, and sticks to your feet again.';
+    },
+    drains: true
+  },
   cube: {
     name: 'a gelatinous cube',
     look: 'Ten feet of clear jelly on every side. There are coins floating in it.',
@@ -160,7 +209,7 @@ export const MONSTERS = {
   },
   rust: {
     name: 'a rust monster',
-    look: 'It\'s the size of a pig, with two long feaethery feelers.',
+    look: 'It\'s the size of a pig, with two long feathery feelers.',
     words: ['rust', 'monster', 'feeler', 'feelers'],
     ac: 14,
     hp: 20,
@@ -250,7 +299,7 @@ export const MONSTERS = {
     toHit: '1d20+5',
     damage: '1d6+2',
     hits: 'The tentacle squeezes you',
-    misses: 'The tentacle tries to pull you in, but slide off your skin',
+    misses: 'The tentacle tries to pull you in, but slides off your skin.',
     slain: ({ state }) => {
       state.facts.mines.watcher = 'dead';
       return 'The tentacle lets go and slides back under the water.';
@@ -318,9 +367,9 @@ function gaze(ctx: CaveCtx): boolean {
   }
   state.facts.oldHalls.stoning++;
   if (state.facts.oldHalls.stoning === 1) {
-    ctx.say("You meet the basilisk's eyes. Your feet turn to stone.");
+    ctx.say("You meet the basilisk's eyes. Your feet turn to stone.", 'danger');
   } else {
-    ctx.say("You meet the basilisk's eyes again. The rest of you turns to stone.");
+    ctx.say("You meet the basilisk's eyes again. The rest of you turns to stone.", 'danger');
     turnToStone(ctx);
   }
   return true;

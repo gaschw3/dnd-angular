@@ -1,4 +1,4 @@
-import { Ctx, Ids, Reply, Room, State, Thing, World } from '../engine/types';
+import { Ctx, Direction, Ids, Reply, Room, State, Thing, World } from '../engine/types';
 
 // Every room and thing by name, one pair of lists per area. The area files are checked against these, so a typo'd
 // exit, a missing room or one that isn't listed here all fail the build.
@@ -18,39 +18,54 @@ export const OLD_HALLS_THINGS = [
 export const MINES_ROOMS = ['pillars', 'scrap', 'records', 'armory', 'strongroom', 'quietHall', 'pool', 'forge', 'dock'] as const;
 export const MINES_THINGS = [
   'signs', 'columns', 'heap', 'pipe', 'rust', 'journal', 'grave', 'sitter', 'well', 'troll', 'racks', 'shirt', 'armor', 'gate', 'key', 'ingot',
-  'wand', 'lift', 'riddle', 'lake', 'boat', 'fishbones', 'watcher', 'ring', 'coals', 'bellows', 'smith', 'cart', 'tunnel', 'crate'
+  'wand', 'lift', 'riddle', 'lake', 'boat', 'fishbones', 'watcher', 'ring', 'coals', 'bellows', 'smith', 'cart', 'tunnel', 'crate', 'bottle'
 ] as const;
 
 // the bridge out of the mines, what's on the other side of it, and what's underneath
 export const CHASM_ROOMS = ['bridge', 'mine', 'engineRoom'] as const;
 export const CHASM_THINGS = ['span', 'railing', 'whip', 'seam', 'pickaxe', 'balrog', 'engine', 'dials', 'lever'] as const;
 
+export const VEINS_ROOMS = [
+  'arch', 'river', 'shore', 'market', 'orchard', 'glass', 'loom', 'squeeze', 'boiling', 'roots', 'hoard', 'nest'
+] as const;
+export const VEINS_THINGS = [
+  'hands', 'ferryman', 'blackWater', 'shades', 'double', 'follower', 'drow', 'stalls', 'yourName', 'yourShadow', 'mushrooms', 'fruit', 'threads',
+  'archaean', 'machine', 'tape', 'crank', 'suits', 'holes', 'hotWater', 'serpent', 'greatRoots', 'heapOfGold', 'dent', 'scales', 'boots'
+] as const;
+
 // what's in the abandoned pack
 export const GEAR = ['pole', 'rope', 'chalk', 'oil', 'spikes', 'mirror', 'rations', 'crowbar'] as const;
 
 // these turn up anywhere below the upper cave
 export const WANDERERS = ['rat', 'stirge', 'zombie'] as const;
+// and these instead, once you're in the Veins. the shadow only if you've sold it, and then it turns up anywhere
+export const VEINS_WANDERERS = ['crawler', 'darkmantle', 'shadow'] as const;
 
 // not tied to any one area
-export const COMMON_THINGS = ['torch', 'spellbook', 'grue', 'body'] as const;
+export const COMMON_THINGS = ['torch', 'spellbook', 'grue', 'body', 'you'] as const;
 
-export type RoomId = (typeof UPPER_CAVE_ROOMS)[number] | (typeof OLD_HALLS_ROOMS)[number] | (typeof MINES_ROOMS)[number] | (typeof CHASM_ROOMS)[number];
+export type RoomId = (typeof UPPER_CAVE_ROOMS)[number] | (typeof OLD_HALLS_ROOMS)[number] | (typeof MINES_ROOMS)[number] | (typeof CHASM_ROOMS)[number]
+  | (typeof VEINS_ROOMS)[number];
 export type ThingId =
   | (typeof UPPER_CAVE_THINGS)[number]
   | (typeof OLD_HALLS_THINGS)[number]
   | (typeof MINES_THINGS)[number]
   | (typeof CHASM_THINGS)[number]
+  | (typeof VEINS_THINGS)[number]
   | (typeof GEAR)[number]
   | (typeof WANDERERS)[number]
+  | (typeof VEINS_WANDERERS)[number]
   | (typeof COMMON_THINGS)[number];
 // anything with hit points; monsters.ts has their numbers
 export type MonsterId =
   | 'chest' | 'cube' | 'basilisk' | 'goblin' | 'skeleton' | 'rust' | 'armor' | 'smith' | 'troll' | 'watcher' | 'balrog'
-  | (typeof WANDERERS)[number];
+  | (typeof WANDERERS)[number]
+  | (typeof VEINS_WANDERERS)[number];
 export type Feat =
   | 'light' | 'carving' | 'gold' | 'hollow' | 'mimic' | 'escape' | 'halls' | 'secret' | 'cube' | 'vault' | 'basilisk'
-  | 'mines' | 'rust' | 'armor' | 'riddle' | 'forge' | 'ring' | 'troll' | 'balrog';
-export type WayOutId = 'home' | 'petrified' | 'spells' | 'items' | 'ironHowl' | 'koan';
+  | 'mines' | 'rust' | 'armor' | 'riddle' | 'forge' | 'ring' | 'troll' | 'balrog'
+  | 'veins' | 'shade' | 'bargain' | 'archaean' | 'tape' | 'dragon' | 'nest' | 'grue';
+export type WayOutId = 'home' | 'petrified' | 'spells' | 'items' | 'ironHowl' | 'koan' | 'vamasMaw' | 'worldTree' | 'hoardBuilder';
 
 export const DAMAGE_TAGS = [
   'acid', 'bludgeoning', 'cold', 'fire', 'force', 'lightning', 'necrotic', 'piercing', 'poison', 'psychic', 'radiant', 'slashing', 'thunder'
@@ -102,6 +117,7 @@ export type Tag =
 export interface CombatFacts {
   hp: number;
   mana: number;
+  drained: number; // off your maximum hit points
   wounds: Partial<Record<MonsterId, number>>; // damage done so far
   calm: MonsterId[]; // asleep, charmed or otherwise not fighting
   struck: number; // the last turn the monsters had their go
@@ -123,6 +139,7 @@ export interface OldHallsFacts {
   goblin: 'dicing' | 'paid' | 'angry';
   purse: number; // the goblin's gold
   door: 'stuck' | 'open';
+  shoves: number; // at the door, that didn't open it
   tomb: 'shut' | 'open';
   coffer: 'trapped' | 'safe';
   balked: boolean; // whether the Lamplighter has said no to the green face
@@ -157,6 +174,42 @@ export interface ChasmFacts {
   damage: string;
 }
 
+export interface VeinsFacts {
+  arch: 'open' | 'shut';
+  toll: ThingId | ''; // what the hands took
+  ferry: 'unpaid' | 'paid';
+  follower: 'waiting' | 'following' | 'lost' | 'back'; // the Lamplighter's shade
+  talks: number; // with the Drow
+  asked: boolean; // whether the Drow is waiting for an answer
+  stock: ThingId[]; // what the Drow has for sale
+  stocked: boolean;
+  name: 'yours' | 'sold';
+  shadow: 'yours' | 'sold' | 'back'; // the Drow won't buy it twice
+  fruit: 'whole' | 'eaten';
+  archaean: 'busy' | 'aside';
+  crowd: number; // turns spent on the shore since you got there
+  exposed: number; // turns spent next to the Archaean
+  chat: number; // how far it's got with what it's saying
+  door: boolean; // whether you've found the way behind the machine
+  read: number; // lines of the tape so far
+  hole: 'tight' | 'wide';
+  bath: 'boiling' | 'cooled';
+  scalded: boolean;
+  handfuls: number; // of the dragon's gold
+  cursed: boolean;
+  greed: number; // how far along you are
+  grue: 'asleep' | 'awake' | 'friend';
+  gropes: number; // around in its nest
+  stirred: number; // the turn it woke up
+  // for the tape
+  walked: Partial<Record<Direction, number>>;
+  from: RoomId | ''; // where you were before this turn
+  way: Direction | ''; // you last went
+  recent: string[]; // the last few things you did
+  visitor: MonsterId | ''; // the last thing to wander in, and which way you'd just gone
+  visitorAfter: Direction | '';
+}
+
 export interface GearFacts {
   rope: 'coiled' | 'tied' | 'strung'; // down the crack by the stream, or across the broken bridge
   poleFeet: number;
@@ -171,6 +224,7 @@ export interface Facts extends CombatFacts, GearFacts {
   oldHalls: OldHallsFacts;
   mines: MinesFacts;
   chasm: ChasmFacts;
+  veins: VeinsFacts;
   looted: ThingId[]; // treasure you've already had; see treasure.ts
   darkSteps: number; // how long the grue's been following
   lightFrom: 'torch' | 'spell'; // while there's a light at all
@@ -182,12 +236,15 @@ export interface Past {
   best: number; // the most gold you've got out with
   body: Body | null; // yours, until you find it
   died: boolean; // last time
+  wall: string[]; // warnings scratched into the wall from past delves
+  chalked: boolean; // whether you left your own chalk mark on the wall
 }
 export interface Body {
   room: RoomId;
   gold: number;
   things: ThingId[];
   stone: boolean;
+  dragon?: boolean;
   condition?: Condition;
 }
 // what you've done to your things, which start out as good as new in every delve
