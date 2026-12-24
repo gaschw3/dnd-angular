@@ -1,0 +1,1 @@
+import{l as tt}from"./chunk-DeXD_PFa.js";import"./chunk-Coa9LCMG.js";import"./chunk-Ba0H-_in.js";import"./chunk-Cy56m738.js";import"./main-LJ6FKJOM.js";export{tt as MonsterComponent};
