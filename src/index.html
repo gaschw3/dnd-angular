@@ -27,16 +27,19 @@
 
     <!-- Global site tag (gtag.js) - Google Analytics -->
     <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag() { dataLayer.push(arguments); }
-      gtag('js', new Date());
-
-      // send_page_view: false stops a double send when the app first loads
-      gtag('config', 'G-BKMXZP7BG0', { send_page_view: false });
-
-      // gtag.js and the scripts it loads are kind of big
-      // so wait a few seconds (or for the interaction) before queueing datalayer objects
       (function () {
+        // only count the live site
+        if (location.hostname !== 'gaschw3.github.io') return;
+
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () { dataLayer.push(arguments); };
+        gtag('js', new Date());
+
+        // send_page_view: false stops a double send when the app first loads
+        gtag('config', 'G-BKMXZP7BG0', { send_page_view: false });
+
+        // gtag.js and the scripts it loads are kind of big
+        // so wait a few seconds (or for the interaction) before queueing datalayer objects
         var events = ['pointerdown', 'keydown'];
         var loadGtag = function () {
           clearTimeout(timer);

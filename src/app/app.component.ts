@@ -19,7 +19,7 @@ import { BookmarksService } from './shared/services/bookmarks.service';
 import { ThemeService } from './shared/services/theme.service';
 import { UpdateBannerComponent } from './shell/update-banner/update-banner.component';
 
-// index.html has the gtag id
+// index.html only sets gtag up on the live site
 declare const gtag: ((command: 'event', name: 'page_view', params: { page_path: string; page_location: string }) => void) | undefined;
 
 const SWORN_HOUSES = 8;
