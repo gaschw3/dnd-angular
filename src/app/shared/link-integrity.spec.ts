@@ -27,6 +27,7 @@ import { flattenMapLocations, mapEntryId } from 'src/app/models/map-location';
 import { normalizeRule } from 'src/app/models/rule';
 import { normalizeSpell } from 'src/app/models/spell';
 import { createItemFilters } from 'src/app/pages/compendium/items/item-filters';
+import { NO_SUCH_SPELL, inventSpell } from 'src/app/pages/compendium/spells/invented-spells';
 import { createSpellFilters } from 'src/app/pages/compendium/spells/spell-filters';
 import { isRenderedTag, transformLinks } from './helpers/linkmaker';
 import { RULE_FILES } from './services/dnd-data.service';
@@ -195,6 +196,7 @@ describe('ways out of the cave', () => {
     TestBed.configureTestingModule({ providers: [provideRouter(pages)] });
     const router = TestBed.inject(Router);
     const index = buildIdIndex();
+    index['spells'].add(NO_SUCH_SPELL);
 
     const lost: string[] = [];
     for (const [name, address] of Object.entries(WAYS_OUT)) {
@@ -226,30 +228,34 @@ describe('ways out of the cave', () => {
     }
   });
 
-  it('that lead to the spells list just what the engine promised, for every way its dials can be set', () => {
+  it('that lead to a spell nobody has, for every way the engine can be set that makes one', () => {
     const spells = readJson('2024/spells.json').spell.map((spell: any) => normalizeSpell(spell));
     const visible = spells.filter((spell: any) => !spell.hidden);
     const spellbook = toSpellbook(spells);
     const { page, open } = openList(createSpellFilters);
     const wrong: string[] = [];
-    let refused = 0;
+    let made = 0;
     for (const school of ['any', ...SCHOOLS]) {
       for (const level of ['any', ...'0123456789']) {
         for (const damage of ['any', ...DAMAGE_TAGS]) {
           const state = { ...newState(CAVE, 1), room: 'engineRoom' as const, lit: true };
           Object.assign(state.facts.chasm, { school, level, damage });
-          const { leave, lines } = new Game(CAVE, state, spellbook).play('pull lever');
+          const game = new Game(CAVE, state, spellbook);
+          game.play('pull lever');
+          const { leave } = game.play('yes');
           const wanted = { schools: school, levels: level, damage };
           open(addressOf('spells', leave?.filters ?? Object.fromEntries(Object.entries(wanted).filter(([, value]) => value !== 'any'))));
-          const listed = page.apply(visible).length;
-          refused += leave ? 0 : 1;
-          if (leave ? !new RegExp(`\\b${listed} spells?\\b`).test(lines[0].text) || !listed : listed) {
-            wrong.push(`${school} ${level} ${damage}: ${listed}, but "${lines[0].text}"`);
+          const { schools, levels, damage: types } = page.filters.values;
+          const invented = inventSpell({ school: schools()[0], level: levels()[0], damage: types()[0] });
+          made += leave ? 1 : 0;
+          // an empty list until the invented one's on it
+          if (leave ? page.apply(visible).length || !page.apply([invented]).length : !page.apply(visible).length) {
+            wrong.push(`${school} ${level} ${damage}`);
           }
         }
       }
     }
     expect(wrong).toEqual([]);
-    expect(refused).toBeGreaterThan(0);
+    expect(made).toBeGreaterThan(0);
   });
 });

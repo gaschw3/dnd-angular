@@ -768,6 +768,57 @@ export function castSpell(id: string, injector: Injector, origin?: Element | nul
   return true;
 }
 
+// procedural effect for spells fabricated by the cave's Spell Engine: school sigil + damage-colored burst
+export function castInventedSpell(school: string, damage: string, origin?: Element | null): void {
+  loadStylesheet(EGGS_CSS).subscribe({
+    next: () => {
+      if (antimagic) {
+        words('egg-whisper', 'The spell fizzles in the antimagic field.', 2500);
+        return;
+      }
+      const card = origin?.closest<HTMLElement>('.card') ?? main();
+      const target = centreOf(card);
+      const palette = INVENTED_PALETTES[damage] ?? GOLD;
+      const glyph = SCHOOL_GLYPHS.find(entry => entry.name === school);
+      const sigilColor = glyph?.glow ?? glyph?.color ?? palette[0];
+
+      mark('egg-sigil egg-glyph egg-invented-sigil', target, 900, '', el => {
+        el.style.setProperty('--egg-sigil', sigilColor);
+        schoolGlyph(el, school);
+      });
+      burst('egg-vivid-sparks egg-invented-burst', target, 32, palette);
+
+      if (damage === 'lightning') {
+        lightning({ x: target.x, y: -20 }, target);
+      } else if (damage === 'thunder' || damage === 'bludgeoning' || damage === 'force') {
+        thunder();
+        elementClass(card, 'egg-hit', 300);
+      } else if (damage === 'psychic' || damage === 'necrotic') {
+        tone(damage === 'psychic' ? 320 : 95, 500, 0.14, 0, 'sine');
+      } else {
+        elementClass(card, 'egg-hit', 300);
+      }
+    },
+    error: () => undefined
+  });
+}
+
+const INVENTED_PALETTES: Readonly<Record<string, readonly string[]>> = {
+  acid: ACID,
+  bludgeoning: ['#d9b88c', '#b88f5e', '#f0dec2'],
+  cold: ICE,
+  fire: ['#ff6b3d', '#ffae42', '#ffe066'],
+  force: ['#9b8cff', '#c5b8ff', '#6a5aff'],
+  lightning: ['#8be9ff', '#ffffff', '#38c7ff'],
+  necrotic: ['#a87fff', '#d9ccff', '#5d3f99'],
+  piercing: ['#d8dce6', '#ff6e7f', '#9ba4b8'],
+  poison: ['#63e674', '#b8ff6b', '#2ca84f'],
+  psychic: ['#e57cff', '#ff99d6', '#a05cff'],
+  radiant: GOLD,
+  slashing: ['#eef3ff', '#b8c4db', '#ff7b8a'],
+  thunder: ['#8bb6ff', '#d6e6ff', '#4f7bd9']
+};
+
 function cast(id: CastableSpell, injector: Injector, origin?: Element | null): void {
   if (antimagic) {
     words('egg-whisper', 'The spell fizzles in the antimagic field.', 2500);

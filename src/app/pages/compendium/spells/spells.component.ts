@@ -1,8 +1,11 @@
 import { Component, computed, inject, linkedSignal } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
+import { combineLatest, distinctUntilChanged, map } from 'rxjs';
 import { IconComponent } from 'src/app/shared/icon/icon.component';
 import { faChevronDown, faFeatherPointed } from '@fortawesome/free-solid-svg-icons';
 
 import { CASTING_OPTIONS, COMPONENT_OPTIONS, DAMAGE_TYPES, SCHOOL_OPTIONS, VERSUS_OPTIONS, createSpellFilters, subclassGroup, subclassParent } from './spell-filters';
+import { NO_SUCH_SPELL, inventSpell } from './invented-spells';
 import { SpellComponent } from './spell/spell.component';
 import { Spell } from 'src/app/models/spell';
 import { ChangeBadgeComponent } from 'src/app/shared/change-badge/change-badge.component';
@@ -49,16 +52,22 @@ export class SpellsComponent {
   readonly componentOptions = COMPONENT_OPTIONS;
   readonly subclassGroup = subclassGroup;
 
+  private readonly filterSet = createSpellFilters();
+  readonly filters = this.filterSet.filters;
+  readonly moreCount = this.filterSet.moreCount;
+
+  // the whole list plus a spell the 404 page's spell-engine might have made, which stays until you leave the page
+  private withInvented?: Spell[];
+  private readonly route = inject(ActivatedRoute);
   readonly spells = createListDetail({
-    data: inject(DndDataService).getSpells(),
+    data: combineLatest([inject(DndDataService).getSpells(), this.route.paramMap, this.route.queryParams]).pipe(
+      map(([spells, params]) => (params.get('spellName') === NO_SUCH_SPELL && this.invent(spells)) || this.withInvented || spells),
+      distinctUntilChanged()
+    ),
     param: 'spellName',
     listTitle: 'Spells',
     basePath: '/spells'
   });
-
-  private readonly filterSet = createSpellFilters();
-  readonly filters = this.filterSet.filters;
-  readonly moreCount = this.filterSet.moreCount;
   // starts open (and re-opens on reused-route navigation) when the URL has one of its filters
   readonly moreOpen = linkedSignal<boolean, boolean>({
     source: () => this.moreCount() > 0,
@@ -124,4 +133,26 @@ export class SpellsComponent {
   ];
 
   readonly rowKey = (spell: Spell) => spell.id;
+
+  // only for dial filters that nothing matches
+  private invent(spells: Spell[]): Spell[] | undefined {
+    if (!this.onlyDialFilters() || this.filterSet.apply(spells.filter(spell => !spell.hidden)).length) {
+      return undefined;
+    }
+    const { schools, levels, damage } = this.filters.values;
+    const invented = inventSpell({ school: schools()[0], level: levels()[0], damage: damage()[0] });
+    // coming back to the same one isn't a change to the list
+    if (this.withInvented?.at(-1)?.name !== invented.name) {
+      this.withInvented = [...spells, invented];
+    }
+    return this.withInvented;
+  }
+
+  private onlyDialFilters(): boolean {
+    const { classes, subclasses, time, vs, conditions, components, sources, conc, ritual, modified, caius, name, text } = this.filters.values;
+    return !(
+      classes().length || subclasses().length || time().length || vs().length || conditions().length || components().length || sources().length ||
+      conc() || ritual() || modified() || caius() || name().trim() || text().trim()
+    );
+  }
 }

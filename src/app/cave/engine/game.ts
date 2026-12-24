@@ -171,10 +171,11 @@ export class Game<I extends Ids> {
     return this.interrupted || !!this.turn.over || !!this.turn.leave;
   }
 
-  private expand(text: string): string {
-    if (AGAIN.has(text) && this.lastCommand) {
+  private expand(typed: string): string {
+    if (AGAIN.has(typed) && this.lastCommand) {
       return this.lastCommand;
     }
+    const text = typed.replace(/ again$/, ''); // "pull again" is only pulling
     if (this.offered && YES.has(text)) {
       return this.offered;
     }

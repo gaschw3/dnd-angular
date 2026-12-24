@@ -4,6 +4,7 @@ import { RouterLink } from '@angular/router';
 import { Spell } from 'src/app/models/spell';
 import { DetailHeaderComponent } from 'src/app/shared/detail-header/detail-header.component';
 import { isCastable } from 'src/app/effects/eggs/castable-spells';
+import { NO_SUCH_SPELL } from '../invented-spells';
 import { IconComponent } from 'src/app/shared/icon/icon.component';
 import { EntryRendererComponent } from 'src/app/shared/entry-renderer/entry-renderer.component';
 import { ordinal } from 'src/app/shared/helpers/format.utils';
@@ -23,7 +24,7 @@ export class SpellComponent {
   private readonly injector = inject(Injector);
 
   // has an easter-egg effect; marked with a faint feather beside the name
-  readonly castable = computed(() => isCastable(this.spell().id));
+  readonly castable = computed(() => isCastable(this.spell().id) || this.spell().id === NO_SUCH_SPELL);
 
   readonly schoolKey = computed(() => (this.spell().school?.name || '').toLowerCase());
 
@@ -47,9 +48,13 @@ export class SpellComponent {
     if (!this.castable() || !target?.closest('.detail-header-title, .spell-cast-mark') || window.getSelection()?.toString()) {
       return;
     }
-    const id = this.spell().id;
+    const spell = this.spell();
     import('src/app/effects/eggs/spell-effects')
-      .then(eggs => eggs.castSpell(id, this.injector, target))
+      .then(eggs =>
+        spell.id === NO_SUCH_SPELL
+          ? eggs.castInventedSpell(spell.school?.name.toLowerCase() ?? '', spell.damageTypes[0]?.toLowerCase() ?? '', target)
+          : eggs.castSpell(spell.id, this.injector, target)
+      )
       .catch(() => undefined);
   }
 }

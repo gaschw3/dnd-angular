@@ -5,7 +5,7 @@ import { WayOutId } from './ids';
 export const WAYS_OUT: Readonly<Record<WayOutId, string>> = {
   home: '/',
   petrified: '/conditions/petrified',
-  spells: '/spells',
+  spells: '/spells/spell-engine',
   items: '/items',
   ironHowl: '/map/iron-howl-vol-nurim',
   koan: '/lore/on-the-four-silences',

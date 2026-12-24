@@ -172,6 +172,7 @@ export interface ChasmFacts {
   school: string;
   level: string;
   damage: string;
+  armed: boolean; // you've been told that the next pull of the lever throws you out
 }
 
 export interface VeinsFacts {

@@ -1161,6 +1161,11 @@ main.egg-turned {
   animation-name: egg-spark-fly-vivid;
 }
 
+// the spell engine's spells: sparks that last nearly as long as the school glyph
+.egg-invented-burst .egg-spark-bit {
+  animation-duration: 1.4s;
+}
+
 // motes
 .egg-swift::before {
   content: '🗡️';

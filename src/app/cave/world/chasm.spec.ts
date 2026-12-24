@@ -255,7 +255,9 @@ describe('the chasm', () => {
 
     it('starts out safe to try', () => {
       start('engineRoom');
-      expect(play('pull lever').leave).toBeUndefined();
+      const turn = play('pull lever');
+      expect(turn.leave).toBeUndefined();
+      expect(turn.lines.map(({ text }) => text).join(' ')).toContain('FIREBALL');
       expect(game.state.room).toBe('engineRoom');
     });
 
@@ -263,8 +265,17 @@ describe('the chasm', () => {
       const cases: [string, Partial<ChasmFacts>][] = [
         ['turn school dial to evocation', { school: 'evocation' }],
         ['set school to necro', { school: 'necromancy' }],
+        ['set damage to necro', { damage: 'necrotic' }],
+        ['set damage to bludg', { damage: 'bludgeoning' }],
+        ['turn the dial for school to illusion', { school: 'illusion' }],
         ['turn the level dial to 3', { level: '3' }],
+        ['turn the first dial to necromancy', { school: 'necromancy' }],
+        ['turn the second dial to 5', { level: '5' }],
+        ['turn the third dial to radiant', { damage: 'radiant' }],
+        ['turn the first dial to any', { school: 'any' }],
         ['set level to 3rd', { level: '3' }],
+        ['set level to first', { level: '1' }],
+        ['set level to nine', { level: '9' }],
         ['set level to cantrip', { level: '0' }],
         ['set damage to cold', { damage: 'cold' }],
         ['turn damage dial to any', { damage: 'any' }],
@@ -309,13 +320,59 @@ describe('the chasm', () => {
       expect(facts()).toMatchObject({ hp: 30, mana: 9 });
       play('cast knock at engine');
       expect(dials()).toEqual({ school: spells.get('knock')!.school, level: '2', damage: 'any' });
+      // detect magic still inspects the engine instead of being swallowed
+      const before = dials();
+      const detected = play('cast detect magic at engine');
+      expect(dials()).toEqual(before);
+      expect(detected.lines.map(({ text }) => text).join(' ')).toContain('eight colors');
     });
 
-    it('drops you on the matching spells', () => {
+    it('drops you on a spell that does not exist', () => {
       for (const how of ['pull lever', 'use lever', 'push the lever', 'turn lever', 'eject']) {
-        start('engineRoom', [], { chasm: { school: 'evocation', level: '3', damage: 'any' } });
-        expect(play(how).leave, how).toEqual({ to: 'spells', done: true, filters: { schools: 'evocation', levels: '3' } });
+        start('engineRoom', [], { chasm: { school: 'illusion', level: 'any', damage: 'fire' } });
+        expect(play(how).leave, how).toBeUndefined();
+        expect(play(how).leave, how).toEqual({ to: 'spells', done: true, filters: { schools: 'illusion', damage: 'fire' } });
       }
+    });
+
+    it('asks before it throws you out', () => {
+      for (const how of ['yes', 'again', 'pull again', 'pull it again', 'pull lever again', 'use lever', 'look. pull lever']) {
+        start('engineRoom', [], { chasm: { school: 'illusion', level: '9', damage: 'fire' } });
+        expect(play('pull lever. pull lever').leave, how).toBeUndefined();
+        expect(play(how).leave?.to, how).toBe('spells');
+      }
+    });
+
+    it('leaves you where you are if you say no', () => {
+      start('engineRoom', [], { chasm: { school: 'illusion', level: '9', damage: 'fire' } });
+      expect(play('pull lever').leave).toBeUndefined();
+      expect(play('no').leave).toBeUndefined();
+      expect(play('yes').leave).toBeUndefined();
+      expect(game.state.room).toBe('engineRoom');
+    });
+
+    it('asks all over again once you change something or walk off', () => {
+      for (const how of ['set level to 8', 'cast fireball at engine. set dials to illusion, 9 and fire', 'up. down']) {
+        start('engineRoom', [], { chasm: { school: 'illusion', level: '9', damage: 'fire' } });
+        play('pull lever');
+        expect(play(how).leave, how).toBeUndefined();
+        expect(game.state.room, how).toBe('engineRoom');
+        expect(play('pull lever').leave, how).toBeUndefined();
+        expect(play('yes').leave?.to, how).toBe('spells');
+      }
+    });
+
+    it('will not make one that does', () => {
+      start('engineRoom');
+      play('cast fireball at the engine');
+      expect(play('pull lever').leave).toBeUndefined();
+      expect(play('set dials to any. pull lever. pull lever').leave).toBeUndefined();
+    });
+
+    it('does nothing when the spell list did not load', () => {
+      start('engineRoom', [], { chasm: { school: 'illusion', level: '9', damage: 'fire' } });
+      game.learn(new Map([['light', { id: 'light', name: 'light', level: 0, school: '', damage: [] }]]));
+      expect(play('pull lever. pull lever').leave).toBeUndefined();
     });
   });
 });

@@ -278,8 +278,9 @@ export function mark(className: string, at: Point, durationMs: number, text = ''
       el.textContent = text;
       // translate rather than transform, for the same reason as motes
       el.style.translate = `${at.x}px ${at.y}px`;
-      setup?.(el);
+      // on the page before setup, which may need to measure what it draws
       document.body.append(el);
+      setup?.(el);
       return () => fadeOut(el);
     },
     durationMs

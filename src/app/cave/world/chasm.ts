@@ -13,10 +13,11 @@ export const CHASM_FACTS: ChasmFacts = {
   digs: 0,
   balrog: 'asleep',
   whipped: -1,
-  // there's no such spell, so the first pull of the lever is a safe one
-  school: 'divination',
-  level: '9',
-  damage: 'fire'
+  // Fireball already exists, so the first pull of the lever is safe
+  school: 'evocation',
+  level: '3',
+  damage: 'fire',
+  armed: false
 };
 
 // every swing pays better than the last
@@ -86,9 +87,10 @@ export const chasmRooms = {
     name: 'Spell Engine',
     mark: 'E',
     at: [5, 3, -3],
-    look: 'You\'re on a ledge, a long way down the chasm. A brass engine takes up most of it, humming to itself. It has three dials and a lever. You\'re standing on a trapdoor. Steps lead up to the bridge, and more steps lead down.',
+    look: 'You\'re on a ledge, a long way down the chasm. A brass engine takes up most of it, humming to itself. It has three dials and a lever. You\'re standing on a spell glyph. Steps lead up to the bridge, and more steps lead down.',
     exits: { up: { to: 'bridge', called: ['steps'] }, down: { to: 'arch', called: ['chasm'] } },
     things: ['engine', 'dials', 'lever'],
+    enter: disarm,
     on: { turn: turnDials }
   }
 } satisfies Record<(typeof CHASM_ROOMS)[number], CaveRoom>;
@@ -208,9 +210,9 @@ export const chasmThings = {
   // --- the spell engine ---
   engine: {
     name: 'a spell engine',
-    words: ['engine', 'spell', 'brass', 'machine', 'trapdoor'],
+    words: ['engine', 'spell', 'brass', 'machine', 'glyph'],
     look: ({ words }) =>
-      words.includes('trapdoor') ? 'It\'s right under your feet.' : 'A brass machine the size of a wagon, with a dial for school, a dial for level and a dial for damage. There\'s a lever on the side.',
+      words.includes('glyph') ? 'It\'s right under your feet.' : 'A brass machine the size of a wagon, with a dial for school, a dial for level and a dial for damage. There\'s a lever on the side.',
     sound: 'humming',
     fixed: true,
     needsSpells: true,
@@ -409,9 +411,16 @@ function isMade({ school, level, damage }: Settings, spell: SpellInfo): boolean 
   );
 }
 
+function disarm({ state }: CaveCtx): null {
+  state.facts.chasm.armed = false;
+  return null;
+}
+
 // "turn the school dial to evocation", or just "set evocation, 3 and fire"
 function turnDials(ctx: CaveCtx): string | null {
-  const { state, words } = ctx;
+  const { state } = ctx;
+  // "the first dial" is the school one, not a level
+  const words = ctx.words.replace(/\b(first|1st|second|2nd|third|3rd)(?= dial\b)/g, place => DIALS[/^(f|1)/.test(place) ? 0 : /^(s|2)/.test(place) ? 1 : 2]);
   if (/\blever\b/.test(words)) {
     return pullLever(ctx);
   }
@@ -420,7 +429,7 @@ function turnDials(ctx: CaveCtx): string | null {
   }
   const wanted = readSettings(words);
   if (Object.keys(wanted).length) {
-    Object.assign(state.facts.chasm, wanted);
+    Object.assign(state.facts.chasm, wanted, { armed: false });
     return `Click. The dials are set to ${settings(state.facts.chasm)}.`;
   }
   if (/ to \S/.test(words)) {
@@ -451,7 +460,7 @@ function readSettings(words: string): Partial<Settings> {
       dials.forEach(name => (wanted[name] = 'any'));
       named = [];
     } else {
-      const value = readValue(word);
+      const value = readValue(word, named.at(-1));
       if (value) {
         Object.assign(wanted, value);
         named = [];
@@ -461,34 +470,67 @@ function readSettings(words: string): Partial<Settings> {
   return theRest ? { school: 'any', level: 'any', damage: 'any', ...wanted } : wanted;
 }
 
-function readValue(word: string): Partial<Settings> | undefined {
-  // "evo" is as good as "evocation"
+const LEVEL_WORDS: Readonly<Record<string, string>> = {
+  cantrip: '0', cantrips: '0', zero: '0',
+  one: '1', first: '1', two: '2', second: '2', three: '3', third: '3',
+  four: '4', fourth: '4', five: '5', fifth: '5', six: '6', sixth: '6',
+  seven: '7', seventh: '7', eight: '8', eighth: '8', nine: '9', ninth: '9'
+};
+
+function readValue(word: string, hint?: Dial): Partial<Settings> | undefined {
+  // "evo" is as good as "evocation", and "necro" follows the dial named before it
   const school = word.length > 2 && SCHOOLS.find(name => name.startsWith(word));
-  const level = /^cantrips?$/.test(word) ? '0' : /^\d(st|nd|rd|th)?$/.test(word) && word[0];
-  const damage = DAMAGE_TAGS.find(type => type === word);
-  return school ? { school } : level ? { level } : damage ? { damage } : undefined;
+  const level = LEVEL_WORDS[word] ?? (/^\d(st|nd|rd|th)?$/.test(word) ? word[0] : undefined);
+  const exactDamage = DAMAGE_TAGS.find(type => type === word);
+  // 4+ chars for damage prefixes so "for" doesn't match "force"
+  const damage = exactDamage ?? (word.length > 3 && DAMAGE_TAGS.find(type => type.startsWith(word)));
+  if (hint === 'damage' && damage) {
+    return { damage };
+  }
+  if (hint === 'school' && school) {
+    return { school };
+  }
+  if (hint === 'level' && level) {
+    return { level };
+  }
+  return exactDamage ? { damage: exactDamage } : school ? { school } : damage ? { damage } : level ? { level } : undefined;
 }
 
 // a spell cast at the engine sets the dials to itself. null leaves the spell to go off as usual
 export function feedEngine({ state, direct, spell }: CaveCtx): string | null {
-  if (!spell || !(direct === 'engine' || direct === 'dials' || direct === 'lever')) {
+  if (!spell || !(direct === 'engine' || direct === 'dials' || direct === 'lever') || (direct === 'engine' && spell.tags.includes('detect'))) {
     return null;
   }
-  Object.assign(state.facts.chasm, { school: spell.school || 'any', level: String(spell.level), damage: spell.damage[0] ?? 'any' } satisfies Settings);
+  Object.assign(state.facts.chasm, { school: spell.school || 'any', level: String(spell.level), damage: spell.damage[0] ?? 'any', armed: false } satisfies Partial<ChasmFacts>);
   return `The engine swallows the spell, and the dials spin to ${settings(state.facts.chasm)}.`;
 }
 
+// it only makes spells that nobody has. the Spells page works out what this one is, from the same settings
 function pullLever(ctx: CaveCtx): string {
   const { chasm } = ctx.state.facts;
-  const made = [...ctx.spells.values()].filter(spell => isMade(chasm, spell)).length;
-  if (!made) {
-    return 'The engine grinds, and prints out a card that says NO SUCH SPELL.';
+  const spells = [...ctx.spells.values()];
+  // the list didn't load, so there's no telling what exists
+  if (!spells.some(spell => spell.school)) {
+    return 'The engine shudders, but nothing comes out. Maybe it needs a minute.';
+  }
+  const existing = spells.filter(spell => isMade(chasm, spell));
+  if (existing.length) {
+    const example =
+      (chasm.school === 'evocation' && chasm.level === '3' && chasm.damage === 'fire' && existing.find(spell => spell.id === 'fireball')) ||
+      ctx.pick(existing);
+    return `The engine grinds, and prints out a card that says ALREADY EXISTS: ${example.name.toUpperCase()}.`;
+  }
+  // it's the end of the delve, so it says so first
+  if (!chasm.armed) {
+    chasm.armed = true;
+    ctx.interrupt();
+    return ctx.offer(ctx.free('The engine grinds, and prints out a card that says NO SUCH SPELL. PULL AGAIN TO CREATE AND EJECT.'), 'pull lever');
   }
   const filters = { schools: chasm.school, levels: chasm.level, damage: chasm.damage };
   return climbOut(
     ctx,
     'spells',
-    `The trapdoor drops open under you. You land in daylight, in a pile of ${made} spell${made === 1 ? '' : 's'}.`,
+    'The engine shakes, and the glyph under your feet glows. You reappear in daylight, holding a scroll for a spell that doesn\'t exist.',
     Object.fromEntries(Object.entries(filters).filter(([, value]) => value !== 'any'))
   );
 }

@@ -194,6 +194,9 @@ h1 .text--op,
 .color-other {
   color: rgb(172, 154, 172) !important;
 }
+.color-spm {
+  color: rgb(205, 146, 86) !important;
+}
 /* bestiary sources, mostly */
 .color-mm {
   color: rgb(96, 178, 255) !important;
@@ -258,4 +261,5 @@ h1 .text--op,
   .color-wow, .color-brew, .color-scc, .color-cos { color: #8c227e !important; }
   .color-au, .color-rhw, .color-pl, .color-bam, .color-crcotn, .color-oota { color: #5b3896 !important; }
   .color-mpmm, .color-egw, .color-other { color: #4a5568 !important; }
+  .color-spm { color: #8c5218 !important; }
 }
