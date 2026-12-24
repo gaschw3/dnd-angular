@@ -9,8 +9,7 @@
     </div>
   </div>
 </div>
-<!-- easter egg: a text adventure, loaded once the page settles. keep it inside @defer, or the whole cave ends up
-     in the main bundle -->
+<!-- a Zork-style text adventure. @ because the cave component is actually huge -->
 @defer (on idle) {
   <app-cave />
 }

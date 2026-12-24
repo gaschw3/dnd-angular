@@ -75,6 +75,13 @@ $houses: (
   --field: #{$cloth-black};
   --trim: #{$cloth-gold};
 
+  // the navbar logo, the same arms as the left banner
+  .royal-seal {
+    width: 30px;
+    height: 36px;
+    background: var(--arms) center / contain no-repeat;
+  }
+
   // the banners hang from behind the navbar; black cloth with colored stripes down each side, a gold edge, the
   // house's arms, soft folds, and soot darkening toward a swallowtail hem
   &::before,

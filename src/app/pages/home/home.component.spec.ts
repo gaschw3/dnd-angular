@@ -83,14 +83,14 @@ describe('HomeComponent', () => {
     expect(el.querySelectorAll('.home-class-tile').length).toBe(3);
     const classIcons = Array.from(el.querySelectorAll<HTMLElement>('.home-class-tile .home-tile-icon'));
     expect(classIcons.length).toBe(3);
-    expect(classIcons[0].style.getPropertyValue('--svg-mask')).toBe('url(assets/classes/cleric.svg)');
+    expect(classIcons[0].style.getPropertyValue('--svg-mask')).toBe('url(assets/svgs/classes/cleric.svg)');
 
     const conditionLinks = Array.from(el.querySelectorAll<HTMLAnchorElement>('.home-condition-tile'));
     expect(conditionLinks.map(link => link.textContent?.trim())).toEqual(['Blinded', 'Bloodied', 'Dazed']);
     expect(conditionLinks[0].classList.contains('internal-link')).toBe(true);
     expect(conditionLinks[0].getAttribute('href')).toBe('./conditions/blinded');
     expect(conditionLinks[0].querySelector<HTMLElement>('.home-tile-icon')?.style.getPropertyValue('--svg-mask')).toBe(
-      'url(assets/conditions/blind.svg)'
+      'url(assets/svgs/conditions/blind.svg)'
     );
     expect(conditionLinks[2].querySelector('fa-icon')).not.toBeNull();
 
