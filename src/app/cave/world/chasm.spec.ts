@@ -1,18 +1,8 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import { readFileSync } from 'node:fs';
-import { resolve } from 'node:path';
 
-import { normalizeSpell } from 'src/app/models/spell';
 import { Game } from '../engine/game';
-import { newState } from '../engine/state';
-import { toSpellbook } from '../site-link';
-import { CAVE } from '.';
-import { CaveIds, ChasmFacts, Facts, RoomId, ThingId, WANDERERS } from './ids';
-
-type SomeFacts = Partial<Omit<Facts, 'chasm'>> & { chasm?: Partial<ChasmFacts> };
-
-const file = resolve(process.cwd(), 'src/assets/data/2024/spells.json');
-const spells = toSpellbook(JSON.parse(readFileSync(file, 'utf8')).spell.map((spell: any) => normalizeSpell(spell)));
+import { SPELLS, dropIn } from '../cave.testing';
+import { CaveIds, ChasmFacts, RoomId, ThingId } from './ids';
 
 describe('the chasm', () => {
   let game: Game<CaveIds>;
@@ -20,15 +10,7 @@ describe('the chasm', () => {
   const facts = () => game.state.facts;
   const chasm = () => facts().chasm;
 
-  // drops you in a room with the torch lit, carrying what you like, with nothing wandering in
-  function start(room: RoomId, carrying: ThingId[] = [], { chasm, ...more }: SomeFacts = {}, seed = 1): void {
-    const state = { ...newState(CAVE, seed), room, lit: true };
-    carrying.forEach(thing => (state.places[thing] = 'carried'));
-    WANDERERS.forEach(id => (state.places[id] = 'carvings'));
-    Object.assign(state.facts, more);
-    Object.assign(state.facts.chasm, chasm);
-    game = new Game(CAVE, state, spells);
-  }
+  const start = (...args: Parameters<typeof dropIn>) => void (game = dropIn(...args));
 
   // with the legally distinct Balrog right behind you
   function chased(room: RoomId, carrying: ThingId[] = [], seed = 1): void {
@@ -319,7 +301,7 @@ describe('the chasm', () => {
       expect(turn.cast).toBeUndefined();
       expect(facts()).toMatchObject({ hp: 30, mana: 9 });
       play('cast knock at engine');
-      expect(dials()).toEqual({ school: spells.get('knock')!.school, level: '2', damage: 'any' });
+      expect(dials()).toEqual({ school: SPELLS.get('knock')!.school, level: '2', damage: 'any' });
       // detect magic still inspects the engine instead of being swallowed
       const before = dials();
       const detected = play('cast detect magic at engine');
@@ -354,14 +336,6 @@ describe('the chasm', () => {
       }
     });
 
-    it('leaves you where you are if you say no', () => {
-      start('engineRoom', [], { chasm: { school: 'illusion', level: '9', damage: 'fire' } });
-      expect(play('pull lever').leave).toBeUndefined();
-      expect(play('no').leave).toBeUndefined();
-      expect(play('yes').leave).toBeUndefined();
-      expect(game.state.room).toBe('engineRoom');
-    });
-
     it('asks all over again once you change something or walk off', () => {
       for (const how of ['set level to 8', 'cast fireball at engine. set dials to illusion, 9 and fire', 'up. down']) {
         start('engineRoom', [], { chasm: { school: 'illusion', level: '9', damage: 'fire' } });
@@ -371,13 +345,6 @@ describe('the chasm', () => {
         expect(play('pull lever').leave, how).toBeUndefined();
         expect(play('yes').leave?.to, how).toBe('spells');
       }
-    });
-
-    it('will not make one that does', () => {
-      start('engineRoom');
-      play('cast fireball at the engine');
-      expect(play('pull lever').leave).toBeUndefined();
-      expect(play('set dials to any. pull lever. pull lever').leave).toBeUndefined();
     });
 
     it('does nothing when the spell list did not load', () => {

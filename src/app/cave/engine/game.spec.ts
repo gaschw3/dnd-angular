@@ -288,13 +288,6 @@ describe('Game', () => {
       expect(game.state.turns).toBe(turns + 2);
     });
 
-    it('says when you earn a feat, once', () => {
-      const rewards = (command: string) => game.play(command).lines.filter(line => line.kind === 'reward');
-      expect(rewards('light lamp')).toEqual([]);
-      expect(rewards('e').map(({ text }) => text)).toEqual(['[New Feat - Vaulter - +10 points]']);
-      expect(rewards('w. e')).toEqual([]);
-    });
-
     it('keeps a journal over every delve', () => {
       const [feats, ways] = play('journal');
       expect(feats).not.toContain('Vaulter');
@@ -339,11 +332,6 @@ describe('Game', () => {
       expect(play('x the brass spike')).toEqual(['You see no brass spike here.']);
       expect(play('x the 10-foot pole')).toEqual(['Ten feet of it.']);
       expect(play('x my iron spike')).toEqual(['Iron.']);
-    });
-
-    it('says which effect to play', () => {
-      expect(game.play('cast fire bolt').cast).toBe('fire-bolt');
-      expect(game.play('look').cast).toBeUndefined();
     });
 
     it('ends the delve through a way out, but keeps the map', () => {

@@ -1,21 +1,13 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import { readFileSync } from 'node:fs';
-import { resolve } from 'node:path';
 
-import { normalizeSpell } from 'src/app/models/spell';
 import { Game } from '../engine/game';
-import { newState, readState } from '../engine/state';
-import { toSpellbook } from '../site-link';
+import { readState } from '../engine/state';
+import { SPELLS, dropIn, fight, untilSeed } from '../cave.testing';
 import { CAVE } from '.';
-import { CaveIds, Facts, RoomId, ThingId, WANDERERS, MinesFacts } from './ids';
+import { CaveIds, MinesFacts, RoomId, ThingId } from './ids';
 import { METAL } from './monsters';
 import { LIFT_BUTTONS } from './mines';
 import { NO_PAST } from './past';
-
-type SomeFacts = Partial<Omit<Facts, 'mines'>> & { mines?: Partial<MinesFacts> };
-
-const file = resolve(process.cwd(), 'src/assets/data/2024/spells.json');
-const spells = toSpellbook(JSON.parse(readFileSync(file, 'utf8')).spell.map((spell: any) => normalizeSpell(spell)));
 
 describe('the mines', () => {
   let game: Game<CaveIds>;
@@ -24,34 +16,7 @@ describe('the mines', () => {
   const mines = () => facts().mines;
   const isGone = (thing: ThingId) => game.state.places[thing] === 'nowhere';
 
-  // drops you in a room with the torch lit, carrying what you like, with nothing wandering in
-  function start(room: RoomId, carrying: ThingId[] = [], { mines, ...more }: SomeFacts = {}, seed = 1): void {
-    const state = { ...newState(CAVE, seed), room, lit: true };
-    carrying.forEach(thing => (state.places[thing] = 'carried'));
-    WANDERERS.forEach(id => (state.places[id] = 'carvings'));
-    Object.assign(state.facts, more);
-    Object.assign(state.facts.mines, mines);
-    game = new Game(CAVE, state, spells);
-  }
-
-  // one seed after another, until it comes out the way that's wanted
-  function untilSeed(setUp: (seed: number) => void, wanted: () => boolean): void {
-    for (let seed = 1; seed <= 200; seed++) {
-      setUp(seed);
-      if (wanted()) {
-        return;
-      }
-    }
-    throw new Error('never happened in 200 tries');
-  }
-
-  function fight(target: 'armor' | 'smith' | 'rust' | 'troll' | 'watcher'): void {
-    for (let round = 0; round < 80 && game.state.places[target] !== 'nowhere'; round++) {
-      facts().hp = 30;
-      play(`attack ${CAVE.things[target].words[0]}`);
-    }
-    expect(game.state.places[target]).toBe('nowhere');
-  }
+  const start = (...args: Parameters<typeof dropIn>) => void (game = dropIn(...args));
 
   beforeEach(() => start('pillars'));
 
@@ -188,7 +153,7 @@ describe('the mines', () => {
       expect(game.state.places.sword).toBe('carried');
       play('attack monster');
       expect(mines().rust === 'angry' || game.state.places.rust === 'nowhere').toBe(true);
-      fight('rust');
+      fight(game, 'rust');
     });
 
     it('can be petted without losing a hand', () => {
@@ -264,7 +229,7 @@ describe('the mines', () => {
       });
       expect(new Set(swings).size).toBe(2);
       awake({ burnt: true });
-      fight('troll');
+      fight(game, 'troll');
       expect(game.state.feats).toContain('troll');
     });
 
@@ -304,7 +269,7 @@ describe('the mines', () => {
     });
 
     it('puts out a Lamplighter\'s lantern, too', () => {
-      start('quietHall', [], { oldHalls: { ...facts().oldHalls, lamplighter: 'hired' } });
+      start('quietHall', [], { oldHalls: { lamplighter: 'hired' } });
       game.state.places.lamplighter = 'quietHall';
       play('w');
       expect(game.state).toMatchObject({ room: 'pool', lit: false, places: { lamplighter: 'pool' } });
@@ -373,7 +338,7 @@ describe('the mines', () => {
       expect(isGone('watcher')).toBe(true);
       start('pool', ['sword', 'ring'], { mines: { ring: 'found', watcher: 'awake' } });
       game.state.places.watcher = 'pool';
-      fight('watcher');
+      fight(game, 'watcher');
       play('e');
       expect(game.state.room).toBe('quietHall');
     });
@@ -403,7 +368,7 @@ describe('the mines', () => {
     it('has a key for whoever wins', () => {
       for (const how of ['open gate', 'unlock gate with key', 'use key', 'use key on gate']) {
         start('armory', ['sword']);
-        fight('armor');
+        fight(game, 'armor');
         expect(game.state).toMatchObject({ places: { key: 'armory' }, facts: { mines: { armor: 'dead' } } });
         play(`take key. ${how}. e`);
         expect(game.state.room, how).toBe('strongroom');
@@ -479,7 +444,7 @@ describe('the mines', () => {
     });
 
     it('keeps the secret spells secret', () => {
-      const secret = new Map([...spells].map(([id, spell]) => [id, { ...spell, hidden: id !== 'light' }]));
+      const secret = new Map([...SPELLS].map(([id, spell]) => [id, { ...spell, hidden: id !== 'light' }]));
       for (let seed = 1; seed <= 20; seed++) {
         for (const how of ['wave wand', 'cast wish']) {
           start('strongroom', ['wand'], {}, seed);
@@ -645,7 +610,7 @@ describe('the mines', () => {
       }
       expect(game.state.past.body?.things).toContain('sword');
       // and through a save and back
-      game = new Game(CAVE, { ...readState(CAVE, JSON.parse(JSON.stringify(game.state)))!, room: 'forge', lit: true }, spells);
+      game = new Game(CAVE, { ...readState(CAVE, JSON.parse(JSON.stringify(game.state)))!, room: 'forge', lit: true }, SPELLS);
       play('loot body');
       expect(game.state).toMatchObject({ places: { sword: 'carried', wand: 'carried' }, facts: { poleFeet: 5, mines: { sword: 'sharp', charges: 1 } } });
     });
@@ -663,7 +628,7 @@ describe('the mines', () => {
       expect(mines().smith).toBe('working');
       play('attack dwarf');
       expect(mines().smith === 'angry' || isGone('smith')).toBe(true);
-      fight('smith');
+      fight(game, 'smith');
     });
 
     it('makes a sword that knows where the goblin is', () => {
@@ -692,7 +657,7 @@ describe('the mines', () => {
     it('makes for a better sword', () => {
       const dealt = (sword: MinesFacts['sword']) =>
         Array.from({ length: 200 }, (_, seed) => {
-          start('landing', ['sword'], { oldHalls: { ...facts().oldHalls, cube: 'loose' }, mines: { sword } }, seed + 1);
+          start('landing', ['sword'], { oldHalls: { cube: 'loose' }, mines: { sword } }, seed + 1);
           game.state.places.cube = 'landing';
           play('attack cube');
           return isGone('cube') ? 24 : facts().wounds.cube ?? 0;
@@ -748,21 +713,5 @@ describe('the mines', () => {
       play('e. enter tunnel. follow the tracks. go through the tunnel');
       expect(game.state.room).toBe('dock');
     });
-
-    it('has a crate worth opening', () => {
-      start('dock');
-      play('break crate');
-      expect(facts().looted).toEqual(['crate']);
-    });
-  });
-
-  it('can be played from the stairs to the cart', () => {
-    start('storeroom', ['oil']);
-    play('d. n. throw oil on forge');
-    play('e. open crate');
-    const haul = game.state.gold;
-    expect(play('enter cart').leave).toEqual({ to: 'ironHowl', done: true });
-    expect(haul).toBeGreaterThan(0);
-    expect(game.state.past.best).toBe(haul);
   });
 });

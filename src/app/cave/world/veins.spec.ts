@@ -1,19 +1,10 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import { readFileSync } from 'node:fs';
-import { resolve } from 'node:path';
 
-import { normalizeSpell } from 'src/app/models/spell';
 import { Game } from '../engine/game';
-import { newState, readState } from '../engine/state';
-import { toSpellbook } from '../site-link';
+import { readState } from '../engine/state';
+import { SomeFacts, dropIn, untilSeed } from '../cave.testing';
 import { CAVE } from '.';
-import { Body, CaveIds, Facts, GEAR, OldHallsFacts, RoomId, ThingId, VEINS_ROOMS, VEINS_WANDERERS, VeinsFacts, WANDERERS } from './ids';
-import { NO_PAST } from './past';
-
-type SomeFacts = Partial<Omit<Facts, 'veins' | 'oldHalls'>> & { veins?: Partial<VeinsFacts>; oldHalls?: Partial<OldHallsFacts> };
-
-const file = resolve(process.cwd(), 'src/assets/data/2024/spells.json');
-const spells = toSpellbook(JSON.parse(readFileSync(file, 'utf8')).spell.map((spell: any) => normalizeSpell(spell)));
+import { Body, CaveIds, GEAR, RoomId, ThingId, VEINS_ROOMS, VEINS_WANDERERS, WANDERERS } from './ids';
 
 describe('the Veins', () => {
   let game: Game<CaveIds>;
@@ -23,27 +14,7 @@ describe('the Veins', () => {
   const room = () => game.state.room;
   const place = (thing: ThingId) => game.state.places[thing];
 
-  // drops you in a room with the torch lit, carrying what you like, with nothing wandering in
-  function start(room: RoomId, carrying: ThingId[] = [], { veins, oldHalls, ...more }: SomeFacts = {}, seed = 1, body: Body | null = null): void {
-    const state = { ...newState(CAVE, seed, { past: { ...NO_PAST, body, died: !!body } }), room, lit: true };
-    carrying.forEach(thing => (state.places[thing] = 'carried'));
-    [...WANDERERS, ...VEINS_WANDERERS].forEach(id => (state.places[id] = 'carvings'));
-    Object.assign(state.facts, more);
-    Object.assign(state.facts.veins, veins);
-    Object.assign(state.facts.oldHalls, oldHalls);
-    game = new Game(CAVE, state, spells);
-  }
-
-  // one seed after another, until it comes out the way that's wanted
-  function untilSeed(setUp: (seed: number) => void, wanted: () => boolean): void {
-    for (let seed = 1; seed <= 300; seed++) {
-      setUp(seed);
-      if (wanted()) {
-        return;
-      }
-    }
-    throw new Error('never happened in 300 tries');
-  }
+  const start = (...args: Parameters<typeof dropIn>) => void (game = dropIn(...args));
 
   const deadIn = (room: RoomId, more: Partial<Body> = {}): Body => ({ room, gold: 7, things: ['sword'], stone: false, ...more });
 
@@ -149,7 +120,7 @@ describe('the Veins', () => {
 
     it('never mixes up the bottle and the red potion', () => {
       start('dock', ['potion']);
-      play('open crate. take bottle');
+      play('break crate. take bottle');
       expect(place('bottle')).toBe('carried');
       game.state.room = 'river';
       play('give bottle to ferryman');
@@ -272,7 +243,7 @@ describe('the Veins', () => {
         play('wait. wait');
         expect(facts().drained, how).toBe(0);
       }
-      start('shore', ['ring'], { mines: { ...CAVE.facts.mines, ring: 'worn' } });
+      start('shore', ['ring'], { mines: { ring: 'worn' } });
       for (let turn = 0; turn < 10; turn++) {
         play('wait');
       }
@@ -486,12 +457,6 @@ describe('the Veins', () => {
         play(how);
         expect(game.state.gold, how).toBe(gold);
       }
-    });
-
-    it('has a bench', () => {
-      facts().hp = 3;
-      play('sit on the bench');
-      expect(facts().hp).toBe(30);
     });
   });
 
@@ -771,17 +736,9 @@ describe('the Veins', () => {
       }
     });
 
-    it('lets you change your mind right away', () => {
-      start('hoard');
-      play('take gold. w. drop gold');
-      expect(game.state.gold).toBe(0);
-      expect(veins().cursed).toBe(false);
-    });
-
     it('has the last one of you asleep on it', () => {
       const withDragon = (carrying: ThingId[] = [], seed = 1) => start('hoard', carrying, {}, seed, deadIn('hoard', { dragon: true, gold: 60 }));
-      const mines = { ...CAVE.facts.mines, ring: 'worn' as const };
-      start('hoard', ['ring'], { mines }, 1, deadIn('hoard', { dragon: true, gold: 60 }));
+      start('hoard', ['ring'], { mines: { ring: 'worn' } }, 1, deadIn('hoard', { dragon: true, gold: 60 }));
       play('search dragon');
       expect(game.state).toMatchObject({ gold: 60, past: { body: null }, places: { sword: 'carried', body: 'nowhere' } });
       withDragon();

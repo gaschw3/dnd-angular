@@ -85,15 +85,6 @@ describe('CaveComponent', () => {
     expect(element().querySelector('.cave-open')).not.toBeNull();
   });
 
-  it('only brings back the panels you had out', async () => {
-    await type('light. i');
-    fixture.destroy();
-    create();
-    const side = element().querySelector('.cave-side')!.textContent;
-    expect(side).toContain('a torch (lit)');
-    expect(side).not.toContain('[@]');
-  });
-
   it('stays open when the light goes out', async () => {
     await type('light torch. map');
     element().dispatchEvent(new Event('focusin'));

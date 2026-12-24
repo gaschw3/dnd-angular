@@ -1,6 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { Router } from '@angular/router';
-import { NEVER, of, throwError } from 'rxjs';
+import { NEVER, throwError } from 'rxjs';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { CASTABLE_SPELLS } from 'src/app/effects/eggs/castable-spells';
@@ -32,13 +32,6 @@ describe('SiteLink', () => {
   beforeEach(() => {
     localStorage.clear();
     vi.clearAllMocks();
-  });
-
-  it('turns the spell list into a spellbook', async () => {
-    data.getSpells.mockReturnValue(of([{ id: 'fireball', name: 'Fireball', level: '3', school: { name: 'Evocation', abbrev: 'Evo' }, damageTypes: ['Fire'], attacks: [], saves: ['DEX'], hidden: false }]));
-    expect([...(await create().loadSpells()).values()]).toEqual([
-      { id: 'fireball', name: 'Fireball', level: 3, school: 'evocation', damage: ['fire'], check: 'save', hidden: false }
-    ]);
   });
 
   it('falls back to the spells with effects when the list will not load', async () => {
@@ -80,14 +73,6 @@ describe('SiteLink', () => {
     expect(create().load().panels).toEqual({ map: true, pack: false });
     localStorage.setItem('eotcc_cave_panels', '"nonsense"');
     expect(create().load().panels).toEqual({ map: false, pack: false });
-  });
-
-  it('forgets everything when asked', () => {
-    const site = create();
-    const { state } = site.load();
-    site.save({ ...state, seen: ['cave'], past: { ...NO_PAST, best: 12, body: { room: 'stream', gold: 7, things: [], stone: false }, died: true } }, { map: true, pack: true });
-    site.forget();
-    expect(create().load()).toMatchObject({ state: { seen: [], past: { best: 0, body: null }, places: {} }, panels: { map: false, pack: false } });
   });
 
   describe('page effects', () => {

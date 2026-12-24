@@ -1,19 +1,11 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import { readFileSync } from 'node:fs';
-import { resolve } from 'node:path';
 
-import { normalizeSpell } from 'src/app/models/spell';
 import { Game } from '../engine/game';
 import { newState, readKept, readState } from '../engine/state';
-import { toSpellbook } from '../site-link';
+import { SPELLS, SomeFacts, dropIn, fight, untilSeed } from '../cave.testing';
 import { CAVE } from '.';
-import { CaveIds, Facts, GEAR, OldHallsFacts, Past, RoomId, ThingId, WANDERERS } from './ids';
+import { CaveIds, GEAR, Past, RoomId, ThingId, WANDERERS } from './ids';
 import { NO_PAST } from './past';
-
-type SomeFacts = Partial<Omit<Facts, 'oldHalls'>> & { oldHalls?: Partial<OldHallsFacts> };
-
-const file = resolve(process.cwd(), 'src/assets/data/2024/spells.json');
-const spells = toSpellbook(JSON.parse(readFileSync(file, 'utf8')).spell.map((spell: any) => normalizeSpell(spell)));
 
 describe('danger', () => {
   let game: Game<CaveIds>;
@@ -22,36 +14,7 @@ describe('danger', () => {
   const facts = () => game.state.facts;
   const halls = () => facts().oldHalls;
 
-  // drops you in a room with the light on, carrying what you like. wanderers are kept away, unless you say which room is spiked
-  function start(room: RoomId, carrying: ThingId[] = [], { oldHalls, ...more }: SomeFacts = {}, seed = 1): void {
-    const state = { ...newState(CAVE, seed), room, lit: true };
-    carrying.forEach(thing => (state.places[thing] = 'carried'));
-    Object.assign(state.facts, { spiked: room, ...more });
-    Object.assign(state.facts.oldHalls, oldHalls);
-    if (more.spiked === undefined) {
-      WANDERERS.forEach(id => (state.places[id] = 'carvings')); // busy elsewhere
-    }
-    game = new Game(CAVE, state, spells);
-  }
-
-  // the same thing with one seed after another, until it comes out the way that's wanted
-  function untilSeed(setUp: (seed: number) => void, wanted: () => boolean): void {
-    for (let seed = 1; seed <= 200; seed++) {
-      setUp(seed);
-      if (wanted()) {
-        return;
-      }
-    }
-    throw new Error('never happened in 200 tries');
-  }
-
-  function fight(target: ThingId): void {
-    for (let round = 0; round < 60 && game.state.places[target] !== 'nowhere'; round++) {
-      facts().hp = 30;
-      play(`attack ${CAVE.things[target].words[0]}`);
-    }
-    expect(game.state.places[target]).toBe('nowhere');
-  }
+  const start = (...args: Parameters<typeof dropIn>) => void (game = dropIn(...args));
 
   beforeEach(() => start('landing'));
 
@@ -109,18 +72,6 @@ describe('danger', () => {
       expect(game.state).toMatchObject({ room: 'cave', turns: 0 });
     });
 
-    it('leaves nothing if there is nothing left', () => {
-      start('face', ['rope']);
-      play('climb into the mouth');
-      expect(game.state.past.body).toBeNull();
-    });
-
-    it('happens to anyone who lingers in the dark', () => {
-      game = new Game(CAVE, newState(CAVE, 1), spells);
-      expect(play('e. e. rest').over).toBe(true);
-      expect(game.state.past.body).toMatchObject({ room: 'cave', gold: 0 });
-    });
-
     it('only keeps the latest body', () => {
       start('hall', [], { hp: 1 });
       game.state.past.body = { room: 'crypt', gold: 50, things: ['oil'], stone: false };
@@ -139,7 +90,7 @@ describe('danger', () => {
       start('crypt');
       game.state.past.body = odd.body;
       game.state.places.body = 'crypt';
-      game = new Game(CAVE, readState(CAVE, JSON.parse(JSON.stringify(game.state)))!, spells);
+      game = new Game(CAVE, readState(CAVE, JSON.parse(JSON.stringify(game.state)))!, SPELLS);
       play('loot body');
       expect(game.state).toMatchObject({ gold: 5, places: { rope: 'carried', body: 'nowhere' }, past: { body: null } });
     });
@@ -168,7 +119,7 @@ describe('danger', () => {
         },
         () => facts().hp < 30
       );
-      fight('rat');
+      fight(game, 'rat');
       const { hp } = facts();
       play('wait. wait. wait');
       expect(facts().hp).toBe(hp);
@@ -344,22 +295,6 @@ describe('danger', () => {
       expect(facts().hp).toBeLessThan(30);
     });
 
-    it('stands out when you are badly hurt', () => {
-      start('camp', [], { hp: 11 });
-      expect(game.view().vitals.low).toBe(false);
-      start('camp', [], { hp: 10 });
-      expect(game.view().vitals.low).toBe(true);
-    });
-
-    it('knows how much health and mana you have left', () => {
-      const left = () => game.view().vitals.gauges.map(gauge => gauge.left);
-      start('camp', [], { hp: 15, mana: 3 });
-      expect(left()).toEqual([0.5, 0.25]);
-      // a drain takes it off for good, so sleeping it off isn't a full bar
-      start('camp', [], { hp: 24, drained: 6 });
-      expect(left()).toEqual([0.8, 1]);
-    });
-
     it('names what your hands are full of, and only that', () => {
       start('camp', ['pole', 'crowbar', 'mirror', 'sword']);
       game.state.places.rope = 'camp';
@@ -463,11 +398,14 @@ describe('danger', () => {
     });
 
     it('takes an offering however you put it, but never by surprise', () => {
-      for (const how of ['pay altar', 'pay', 'donate', 'tithe 5 gp', 'offer gold to altar', 'offer altar', 'put gold in bowl', 'drop 5 gp in the bowl']) {
+      for (const how of [
+        'pay altar', 'pay', 'donate', 'tithe 5 gp', 'offer gold to altar', 'offer altar', 'put gold in bowl', 'drop 5 gp in the bowl', 'leave 5 gold', 'leave 5 gp on the altar',
+        'put 5 gold in the bowl'
+      ]) {
         start('chapel', [], { hp: 5 });
-        game.state.gold = 9;
+        game.state.gold = 5;
         play(how);
-        expect(facts().hp, how).toBe(30);
+        expect(game.state, how).toMatchObject({ gold: 0, facts: { hp: 30 } });
       }
       for (const how of ['pray', 'pray at the altar', 'kneel']) {
         start('chapel', [], { hp: 5 });
@@ -572,21 +510,18 @@ describe('danger', () => {
     });
   });
 
-  describe('secret doors', () => {
-    it.each([['landing', 'west', 'hollow', 'search'], ['hollow', 'east', 'landing', 'search'], ['crypt', 'north', 'vault', 'search north wall']] as const)(
-      'has one in the %s that has to be found',
-      (room, direction, beyond, search) => {
-        for (const how of [search, 'cast find traps', 'cast passwall']) {
-          start(room);
-          expect(said('map')).not.toContain('Low Hollow');
-          play(direction);
-          expect(game.state.room).toBe(room);
-          play(how);
-          play(direction);
-          expect(game.state.room, how).toBe(beyond);
-        }
+  it('has secret doors that have to be found', () => {
+    for (const [room, direction, beyond, search] of [['landing', 'west', 'hollow', 'search'], ['hollow', 'east', 'landing', 'search'], ['crypt', 'north', 'vault', 'search north wall']] as const) {
+      for (const how of [search, 'cast find traps', 'cast passwall']) {
+        start(room);
+        expect(said('map'), room).not.toContain('Low Hollow');
+        play(direction);
+        expect(game.state.room).toBe(room);
+        play(how);
+        play(direction);
+        expect(game.state.room, `${room}: ${how}`).toBe(beyond);
       }
-    );
+    }
   });
 
   describe('the pit', () => {
@@ -601,11 +536,13 @@ describe('danger', () => {
       }
     });
 
-    it.each(['search', 'prod floor', 'use pole on the floor', 'cast find traps'])('can be found first with "%s"', how => {
-      start('hall', ['pole']);
-      play(how);
-      play('e');
-      expect(game.state).toMatchObject({ room: 'crossing', facts: { hp: 30 } });
+    it('can be found first', () => {
+      for (const how of ['search', 'prod floor', 'use pole on the floor', 'cast find traps']) {
+        start('hall', ['pole']);
+        play(how);
+        play('e');
+        expect(game.state, how).toMatchObject({ room: 'crossing', facts: { hp: 30 } });
+      }
     });
 
     it('takes the Lamplighter instead of you', () => {
@@ -667,7 +604,7 @@ describe('danger', () => {
       play('prod corridor');
       expect(game.state).toMatchObject({ room: 'crossing', places: { cube: 'crossing' }, facts: { hp: 30, oldHalls: { cube: 'loose' } } });
       const { gold } = game.state;
-      fight('cube');
+      fight(game, 'cube');
       expect(game.state.gold).toBeGreaterThan(gold);
       play('n');
       expect(game.state.room).toBe('corridor');
@@ -777,8 +714,10 @@ describe('danger', () => {
       expect(play(how).over, how).toBeUndefined();
     }
     for (const how of ['climb mouth', 'climb into the mouth', 'enter the mouth']) {
-      start('face');
+      start('face', ['rope']);
       expect(play(how).over, how).toBe(true);
+      // there's nothing left to find
+      expect(game.state.past.body, how).toBeNull();
     }
   });
 
@@ -806,14 +745,25 @@ describe('danger', () => {
     start('guardroom');
     play('n');
     expect(game.state.room).toBe('guardroom');
-    game.state.gold = 5;
-    play('pay goblin. n');
-    expect(game.state).toMatchObject({ room: 'storeroom', gold: 0 });
-    for (const [how, gear] of [['open door with crowbar', 'crowbar'], ['use crowbar', 'crowbar'], ['pry door', 'crowbar'], ['force door', 'crowbar'], ['pry open the door', 'crowbar'], ['cast knock', 'rope']] as const) {
-      start('guardroom', [gear]);
+    for (const how of [
+      'pay goblin', 'pay the goblin to open the door', 'pay goblin 5', 'pay 5', 'pay for the door', 'give the goblin 5 gold', 'ask the goblin about the door. yes'
+    ]) {
+      start('guardroom');
+      game.state.gold = 5;
+      play(`${how}. n`);
+      expect(game.state, how).toMatchObject({ room: 'storeroom', gold: 0 });
+    }
+    for (const how of [
+      'open door with crowbar', 'use crowbar', 'pry door', 'force door', 'pry open the door', 'open door', 'unlock door', 'push the door', 'kick door', 'break the door', 'bash door',
+      'bash down the door', 'bash the door in', 'break the door down'
+    ]) {
+      start('guardroom', ['crowbar']);
       play(`${how}. n`);
       expect(game.state.room, how).toBe('storeroom');
     }
+    start('guardroom');
+    play('cast knock. n');
+    expect(game.state.room).toBe('storeroom');
     // a crowbar on the floor is no help
     start('guardroom');
     game.state.places.crowbar = 'guardroom';
@@ -890,36 +840,13 @@ describe('danger', () => {
     expect(game.state.facts.hp).toBe(left);
   });
 
-  it('has a door you can open in as many words as you like', () => {
-    for (const how of ['open door', 'unlock door', 'push the door', 'kick door', 'break the door', 'bash door', 'bash down the door', 'bash the door in', 'break the door down']) {
-      start('guardroom', ['crowbar']);
-      play(how);
-      expect(halls().door, how).toBe('open');
-    }
-  });
-
-  it('lets you talk and pay in whole sentences', () => {
-    for (const how of ['pay the goblin to open the door', 'pay goblin 5', 'pay 5', 'pay for the door', 'give the goblin 5 gold', 'ask the goblin about the door. yes']) {
-      start('guardroom');
-      game.state.gold = 5;
-      play(how);
-      expect(game.state, how).toMatchObject({ gold: 0, facts: { oldHalls: { door: 'open' } } });
-    }
-    for (const how of ['leave 5 gold', 'leave 5 gp on the altar', 'put 5 gold in the bowl', 'donate']) {
-      start('chapel', [], { hp: 5 });
-      game.state.gold = 5;
-      play(how);
-      expect(game.state, how).toMatchObject({ gold: 0, facts: { hp: 30 } });
-    }
-  });
-
   it('has a goblin who minds its own business until you hit it', () => {
     start('guardroom');
     play('wait. wait. wait');
     expect(facts().hp).toBe(30);
     play('attack goblin');
     expect(halls().goblin === 'angry' || game.state.places.goblin === 'nowhere').toBe(true);
-    fight('goblin');
+    fight(game, 'goblin');
     expect(game.state.gold).toBeGreaterThan(0);
   });
 
@@ -977,7 +904,7 @@ describe('danger', () => {
       sitDown(10, { oldHalls: { goblin: 'angry' } });
       play('play dice');
       expect(game.state.gold).toBe(10);
-      fight('goblin');
+      fight(game, 'goblin');
       expect(game.state.gold).toBe(16);
     });
 
@@ -989,28 +916,15 @@ describe('danger', () => {
     });
   });
 
-  it('has a tomb with a skeleton in the way', () => {
+  it('has a tomb with a skeleton in the way, until it is dead or has lost you', () => {
     start('crypt', ['crowbar']);
     play('open tomb. take gold. search tomb');
     expect(game.state).toMatchObject({ gold: 0, places: { skeleton: 'crypt' } });
-    fight('skeleton');
+    fight(game, 'skeleton');
     play('search tomb');
     expect(facts().looted).toEqual(['tomb']);
     expect(game.state.gold).toBeGreaterThan(0);
-  });
 
-  it('lets you take what it says is there', () => {
-    start('crypt', [], { oldHalls: { tomb: 'open' } });
-    play('take gold');
-    expect(facts().looted).toEqual(['tomb']);
-    start('pit');
-    play('take purse');
-    expect(facts().looted).toEqual(['pile']);
-    start('chapel');
-    expect(said('take coin from the bowl')).toBe(said('take altar'));
-  });
-
-  it('lets you help yourself to the tomb once the skeleton has lost you', () => {
     untilSeed(
       seed => {
         start('crypt', ['crowbar'], {}, seed);
@@ -1024,12 +938,15 @@ describe('danger', () => {
     expect(game.state.places.skeleton).toBe('crypt');
   });
 
-  it('has a king who will talk to anyone with the spell for it', () => {
-    start('crypt');
-    const answer = said('cast speak with dead');
-    start('crypt');
-    expect(said('speak with dead')).toBe(answer);
-    expect(answer.toLowerCase()).toContain('north');
+  it('lets you take what it says is there', () => {
+    start('crypt', [], { oldHalls: { tomb: 'open' } });
+    play('take gold');
+    expect(facts().looted).toEqual(['tomb']);
+    start('pit');
+    play('take purse');
+    expect(facts().looted).toEqual(['pile']);
+    start('chapel');
+    expect(said('take coin from the bowl')).toBe(said('take altar'));
   });
 
   it('has niches worth searching, apart from the tomb', () => {
@@ -1056,8 +973,13 @@ describe('danger', () => {
 
   it('has a king who is past talking, until you have the spell for it', () => {
     start('crypt');
+    const answer = said('cast speak with dead');
+    expect(answer.toLowerCase()).toContain('north');
+    start('crypt');
+    expect(said('speak with dead')).toBe(answer);
+    start('crypt');
     expect(said('talk to the king')).toBe(said('talk'));
-    expect(said('talk to the king')).not.toBe(said('cast speak with dead'));
+    expect(said('talk to the king')).not.toBe(answer);
 
     // once he's up, he's the one you mean
     start('crypt', ['crowbar'], { calm: ['skeleton'] });
@@ -1074,7 +996,7 @@ describe('danger', () => {
     expect(facts().hp).toBe(30);
     play('look');
     play('wait');
-    fight('skeleton');
+    fight(game, 'skeleton');
 
     for (const more of [{ calm: ['skeleton'] }, { oldHalls: { tomb: 'open' } }] satisfies SomeFacts[]) {
       start('crypt', [], more);

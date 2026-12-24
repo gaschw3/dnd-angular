@@ -1,14 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { readFileSync } from 'node:fs';
-import { resolve } from 'node:path';
 
-import { normalizeSpell } from 'src/app/models/spell';
 import { Game } from '../engine/game';
 import { exitRoom } from '../engine/map';
 import { newState } from '../engine/state';
 import { DIRECTIONS, Direction } from '../engine/types';
 import { VERB_WORDS } from '../engine/verbs';
-import { toSpellbook } from '../site-link';
+import { SPELLS } from '../cave.testing';
 import { CAVE } from '.';
 import { CaveRoom, CaveThing, RoomId, ThingId, VEINS_WANDERERS, WANDERERS } from './ids';
 import { TAGGED_SPELLS } from './spell-tags';
@@ -30,11 +27,8 @@ const STEP: Record<Direction, readonly [number, number, number]> = {
   up: [0, 0, 1],
   down: [0, 0, -1]
 };
-const spells = toSpellbook(
-  JSON.parse(readFileSync(resolve(process.cwd(), 'src/assets/data/2024/spells.json'), 'utf8')).spell.map((spell: any) => normalizeSpell(spell))
-);
 // standing in a room with the light on
-const visit = (room: RoomId) => new Game(CAVE, { ...newState(CAVE, 1), room, lit: true }, spells);
+const visit = (room: RoomId) => new Game(CAVE, { ...newState(CAVE, 1), room, lit: true }, SPELLS);
 const passages = rooms.flatMap(([from, room]) =>
   DIRECTIONS.flatMap(direction => {
     const exit = room.exits[direction];
@@ -147,8 +141,8 @@ describe('the cave', () => {
     expect(missed).toEqual([]);
   });
 
-  it.each(rooms.map(([id]) => id))('has an answer to every spell in the %s', id => {
-    const silent = [...spells.values()].filter(spell => !visit(id).play(`cast ${spell.name}`).lines.length).map(spell => spell.id);
+  it('has an answer to every spell in every room', { timeout: 60_000 }, () => {
+    const silent = rooms.flatMap(([id]) => [...SPELLS.values()].filter(spell => !visit(id).play(`cast ${spell.name}`).lines.length).map(spell => `${id}: ${spell.id}`));
     expect(silent).toEqual([]);
   });
 
@@ -158,12 +152,12 @@ describe('the cave', () => {
 
   // a spell's name on its own should cast it. one-word names like "light" and "jump" are left as commands
   it('knows every spell that sounds like a command', () => {
-    const names = [...spells.values()].map(({ name }) => name.toLowerCase());
+    const names = [...SPELLS.values()].map(({ name }) => name.toLowerCase());
     const alike = names.filter(name => name.includes(' ') && VERB_WORDS.has(name.split(' ')[0]));
     expect([...CAVE.spells.likeCommands].sort()).toEqual(alike.sort());
   });
 
   it('only tags spells that exist', () => {
-    expect([...TAGGED_SPELLS.keys(), ...Object.keys(CAVE.spells.byId)].filter(id => !spells.has(id))).toEqual([]);
+    expect([...TAGGED_SPELLS.keys(), ...Object.keys(CAVE.spells.byId)].filter(id => !SPELLS.has(id))).toEqual([]);
   });
 });

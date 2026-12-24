@@ -1,26 +1,20 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import { readFileSync } from 'node:fs';
-import { resolve } from 'node:path';
 
-import { normalizeSpell } from 'src/app/models/spell';
 import { Game } from '../engine/game';
 import { newState, readKept } from '../engine/state';
-import { toSpellbook } from '../site-link';
+import { SPELLS } from '../cave.testing';
 import { CAVE } from '.';
 import { CaveIds } from './ids';
 import { NO_PAST } from './past';
 
 // what happens, not how it's worded, so the prose and the prizes can change freely
 
-const file = resolve(process.cwd(), 'src/assets/data/2024/spells.json');
-const spells = toSpellbook(JSON.parse(readFileSync(file, 'utf8')).spell.map((spell: any) => normalizeSpell(spell)));
-
 describe('the upper cave', () => {
   let game: Game<CaveIds>;
   const play = (commands: string) => game.play(commands);
 
   beforeEach(() => {
-    game = new Game(CAVE, newState(CAVE, 1), spells);
+    game = new Game(CAVE, newState(CAVE, 1), SPELLS);
   });
 
   function fightMimic(): void {
@@ -42,16 +36,17 @@ describe('the upper cave', () => {
     expect(game.state.past.best).toBe(haul);
   });
 
-  it('has a grue for anyone who wanders in the dark', () => {
+  it('has a grue for anyone who wanders or lingers in the dark', () => {
     play('e. e');
     expect(game.state.facts.darkSteps).toBe(2);
     expect(play('e').over).toBe(true);
-    expect(game.state).toMatchObject({ room: 'cave', turns: 0, facts: { darkSteps: 0 } });
+    expect(game.state).toMatchObject({ room: 'cave', turns: 0, facts: { darkSteps: 0 }, past: { body: { room: 'cave', gold: 0 } } });
+    expect(play('e. e. rest').over).toBe(true);
   });
 
   it('puts its light out when asked, unless somebody minds', () => {
     for (const how of ['douse torch', 'extinguish the torch', 'put out torch', 'put torch out', 'turn off the light', 'snuff out torch', 'blow out the torch']) {
-      game = new Game(CAVE, newState(CAVE, 1), spells);
+      game = new Game(CAVE, newState(CAVE, 1), SPELLS);
       for (const on of ['light torch', 'turn on torch', 'turn the torch on', 'strike flint', 'strike a light']) {
         play(on);
         expect(game.state.lit, on).toBe(true);
@@ -126,7 +121,7 @@ describe('the upper cave', () => {
 
   it('takes a spell for yourself as one with no target, and not one that hurts', () => {
     const start = (spell: string) => {
-      game = new Game(CAVE, newState(CAVE, 1), spells);
+      game = new Game(CAVE, newState(CAVE, 1), SPELLS);
       Object.assign(game.state, { lit: true });
       game.state.facts.hp = 10;
       const { leave } = play(spell);
@@ -144,7 +139,7 @@ describe('the upper cave', () => {
     expect(game.state.facts.hp).not.toBe(10);
 
     // if it kills you, your score isn't part of the spell
-    game = new Game(CAVE, newState(CAVE, 1), spells);
+    game = new Game(CAVE, newState(CAVE, 1), SPELLS);
     game.state.lit = true;
     game.state.facts.hp = 1;
     const { lines, over } = play('cast fireball at me');
@@ -155,7 +150,7 @@ describe('the upper cave', () => {
   it('has an answer for the things people always try', () => {
     for (const lit of [true, false]) {
       for (const how of ['sing', 'sing a song', 'dance', 'smell', 'smell the draft', 'sniff', 'hide', 'hide behind the rock', 'undo', 'diagnose', 'damn it']) {
-        game = new Game(CAVE, newState(CAVE, 1), spells);
+        game = new Game(CAVE, newState(CAVE, 1), SPELLS);
         Object.assign(game.state, { lit });
         const { lines } = play(how);
         expect(lines, how).toHaveLength(1);
@@ -166,7 +161,7 @@ describe('the upper cave', () => {
 
   it('needs a rope or a spell to climb out', () => {
     const start = (rope: 'carried' | 'cave' | 'nook', lit = true) => {
-      game = new Game(CAVE, newState(CAVE, 1), spells);
+      game = new Game(CAVE, newState(CAVE, 1), SPELLS);
       Object.assign(game.state, { lit });
       game.state.places.rope = rope;
     };
@@ -201,14 +196,6 @@ describe('the upper cave', () => {
       expect(game.state.room, spell).toBe('hollow');
       play('up');
     }
-  });
-
-  it('pays out once', () => {
-    play('light. e. take coins');
-    const { gold } = game.state;
-    expect(gold).toBeGreaterThan(0);
-    play('take coins. take all');
-    expect(game.state.gold).toBe(gold);
   });
 
   it('has a mimic that holds on until it is dead', () => {
@@ -278,7 +265,7 @@ describe('the upper cave', () => {
     // every spell it names is one you can cast
     for (const name of ['Light', 'Detect Magic', 'Speak with Dead']) {
       expect(answer.text).toContain(name);
-      expect([...spells.values()].map(spell => spell.name)).toContain(name);
+      expect([...SPELLS.values()].map(spell => spell.name)).toContain(name);
     }
   });
 

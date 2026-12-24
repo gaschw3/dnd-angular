@@ -66,4 +66,6 @@ Saves survive small changes: facts, feats and things that are gone are dropped, 
 Type `new` for a first visit all over again. It only works when running locally. (`restart` is the player version, which keeps the map.)
 
 ## Tests
-They check what happens (where you end up, what you've earned), not how it's worded, so prose and prizes can change freely. `world.spec.ts` covers every room and thing automatically; give each area a spec like `upper-cave.spec.ts` for what's particular to it.
+They check what happens, not wording/rewards, so most stuff can change can change freely. `world.spec.ts` covers every room and thing. Each area has a spec like `veins.spec.ts` for interactions particular to it. 
+
+`cave.testing.ts` has shared setup: `dropIn` puts you in a room with needed things, and `untilSeed` tries repeatedly until rolls go your way.
