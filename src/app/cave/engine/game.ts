@@ -527,10 +527,10 @@ export class Game<I extends Ids> {
         state.seen.push(state.room);
       }
     }
-    const points = state.feats.reduce((sum, feat) => sum + (feats.has(feat) ? 0 : world.points[feat]), 0);
     // the end of a delve counts them all up anyway
-    if (points && !this.turn.over && !this.turn.leave?.done) {
-      this.say(`[Your score just went up by ${points} points.]`, 'reward');
+    if (!this.turn.over && !this.turn.leave?.done) {
+      const earned = state.feats.filter(feat => !feats.has(feat));
+      earned.forEach(feat => this.say(`[New Feat - ${world.feats[feat]} - +${world.points[feat]} points]`, 'reward'));
     }
   }
 

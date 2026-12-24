@@ -101,21 +101,21 @@ export const CAVE: CaveWorld = {
   },
   points: {
     light: 5, carving: 5, gold: 10, hollow: 10, mimic: 15, escape: 5, halls: 5, secret: 10, cube: 10, vault: 10, basilisk: 15,
-    mines: 5, rust: 10, armor: 10, riddle: 10, forge: 10, ring: 5, troll: 10, balrog: 20,
+    mines: 5, rust: 10, armor: 10, riddle: 10, forge: 10, ring: 5, troll: 10, balrog: 20, engine: 10,
     veins: 5, shade: 15, bargain: 5, archaean: 10, tape: 10, dragon: 10, nest: 15, grue: 10
   },
   // what the journal calls each one, once you've earned it
   feats: {
-    light: 'Torchbearer', carving: 'Writing on the Wall', gold: 'Loose Change', hollow: 'Soft Landing', mimic: 'It Was a Mimic', escape: 'Daylight',
+    light: 'Lightbringer', carving: 'Writing on the Wall', gold: 'Loose Change', hollow: 'Soft Landing', mimic: 'Chest Pain', escape: 'Daylight',
     halls: 'Down the Stairs', secret: 'Secret Door', cube: 'Cube Cleaner', vault: 'Grave Robber', basilisk: 'Stare Down',
     mines: 'Too Deep', rust: 'Pet Monster', armor: 'Empty Suit', riddle: 'Quiet, Friend', forge: 'Old Flame', ring: 'My Precious',
-    troll: 'Troll Slayer', balrog: 'Shadow and Flame', veins: 'Abandon Something', shade: "Don't Look Back", bargain: 'Friend Price',
+    troll: 'Troll Slayer', balrog: 'Shadow and Flame', engine: 'Patent Pending', veins: 'Abandon Something', shade: "Don't Look Back", bargain: 'Friend Price',
     archaean: 'Excuse Me', tape: 'Fine Print', dragon: 'Dragon Sickness', nest: 'Likely to Be Eaten', grue: "Grue's Best Friend"
   },
   waysOut: WAYS_OUT_NAMES,
   ranks: [
-    [230, 'Dungeon Master'],
-    [205, 'Champion'],
+    [240, 'Dungeon Master'],
+    [210, 'Champion'],
     [180, 'Hero'],
     [150, 'Veteran'],
     [120, 'Adventurer'],

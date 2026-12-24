@@ -288,10 +288,10 @@ describe('Game', () => {
       expect(game.state.turns).toBe(turns + 2);
     });
 
-    it('says when your score goes up, once', () => {
+    it('says when you earn a feat, once', () => {
       const rewards = (command: string) => game.play(command).lines.filter(line => line.kind === 'reward');
       expect(rewards('light lamp')).toEqual([]);
-      expect(rewards('e')).toHaveLength(1);
+      expect(rewards('e').map(({ text }) => text)).toEqual(['[New Feat - Vaulter - +10 points]']);
       expect(rewards('w. e')).toEqual([]);
     });
 

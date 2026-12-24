@@ -63,7 +63,7 @@ export type MonsterId =
   | (typeof VEINS_WANDERERS)[number];
 export type Feat =
   | 'light' | 'carving' | 'gold' | 'hollow' | 'mimic' | 'escape' | 'halls' | 'secret' | 'cube' | 'vault' | 'basilisk'
-  | 'mines' | 'rust' | 'armor' | 'riddle' | 'forge' | 'ring' | 'troll' | 'balrog'
+  | 'mines' | 'rust' | 'armor' | 'riddle' | 'forge' | 'ring' | 'troll' | 'balrog' | 'engine'
   | 'veins' | 'shade' | 'bargain' | 'archaean' | 'tape' | 'dragon' | 'nest' | 'grue';
 export type WayOutId = 'home' | 'petrified' | 'spells' | 'items' | 'ironHowl' | 'koan' | 'vamasMaw' | 'worldTree' | 'hoardBuilder';
 

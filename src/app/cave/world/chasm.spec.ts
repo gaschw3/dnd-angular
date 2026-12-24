@@ -335,6 +335,17 @@ describe('the chasm', () => {
       }
     });
 
+    it('counts finding a gap as a feat, before it throws you out', () => {
+      start('engineRoom');
+      play('cast fireball at the engine. pull lever');
+      expect(game.state.feats).not.toContain('engine');
+      play('set dials to illusion, 9 and fire');
+      const rewards = (command: string) => play(command).lines.filter(({ kind }) => kind === 'reward');
+      expect(rewards('pull lever')).toHaveLength(1);
+      expect(game.state).toMatchObject({ room: 'engineRoom', feats: ['engine'] });
+      expect(rewards('set level to 8. pull lever')).toEqual([]);
+    });
+
     it('asks before it throws you out', () => {
       for (const how of ['yes', 'again', 'pull again', 'pull it again', 'pull lever again', 'use lever', 'look. pull lever']) {
         start('engineRoom', [], { chasm: { school: 'illusion', level: '9', damage: 'fire' } });

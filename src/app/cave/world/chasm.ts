@@ -523,6 +523,7 @@ function pullLever(ctx: CaveCtx): string {
   // it's the end of the delve, so it says so first
   if (!chasm.armed) {
     chasm.armed = true;
+    ctx.earn('engine');
     ctx.interrupt();
     return ctx.offer(ctx.free('The engine grinds, and prints out a card that says NO SUCH SPELL. PULL AGAIN TO CREATE AND EJECT.'), 'pull lever');
   }
