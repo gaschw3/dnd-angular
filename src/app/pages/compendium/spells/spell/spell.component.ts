@@ -28,11 +28,11 @@ export class SpellComponent {
 
   readonly schoolKey = computed(() => (this.spell().school?.name || '').toLowerCase());
 
-  readonly levelLabel = computed(() => {
-    const s = this.spell();
-    const level = Number(s.level);
-    const base = level === 0 ? 'Cantrip' : ordinal(level);
-    return s.ritual ? `${base} (Ritual)` : base;
+  // "3rd Level, Abjuration"
+  readonly subtitle = computed(() => {
+    const { level, ritual, school } = this.spell();
+    const rank = Number(level) === 0 ? 'Cantrip' : `${ordinal(Number(level))} Level`;
+    return [ritual ? `${rank} (Ritual)` : rank, school?.name].filter(Boolean).join(', ');
   });
 
   readonly castingTimeLabel = computed(() => {

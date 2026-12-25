@@ -1,23 +1,18 @@
+// the subtitle uses school color, pushed toward text color so works across themes
 @each $school in abjuration, transmutation, illusion, necromancy, evocation, enchantment, conjuration, divination {
   .spell-school-#{$school} {
     --detail-header-accent: var(--school-#{$school});
+    --detail-header-subtitle-color: color-mix(in srgb, var(--school-#{$school}) 80%, var(--theme-text-color));
+  }
+
+  :host-context(.theme-light) .spell-school-#{$school} {
+    --detail-header-subtitle-color: color-mix(in srgb, var(--school-#{$school}) 50%, #000);
   }
 }
 
-// matches the unclicked school filter chip styling in _display.scss
-.spell-meta-school {
-  background-color: color-mix(in srgb, var(--detail-header-accent) 16%, var(--theme-input-bg, rgba(0, 0, 0, 0.18)));
-  border-color: color-mix(in srgb, var(--detail-header-accent) 60%, var(--theme-input-border, rgba(255, 255, 255, 0.2)));
-}
-
-.spell-school-necromancy .spell-meta-school {
-  background-color: color-mix(in srgb, #000 90%, var(--theme-input-bg, rgba(0, 0, 0, 0.18)));
-  border-color: color-mix(in srgb, var(--school-necromancy-rim) 85%, var(--theme-input-border, rgba(255, 255, 255, 0.2)));
-}
-
-:host-context(.theme-light) .spell-school-necromancy .spell-meta-school {
-  background-color: color-mix(in srgb, var(--school-necromancy) 28%, var(--theme-input-bg));
-  border-color: color-mix(in srgb, var(--school-necromancy) 75%, var(--theme-input-border));
+// necromancy is near-black, so dark themes use the rim color
+.spell-school-necromancy {
+  --detail-header-subtitle-color: var(--school-necromancy-rim);
 }
 
 .spell-higher-levels {

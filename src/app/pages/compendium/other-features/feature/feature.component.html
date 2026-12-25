@@ -4,10 +4,9 @@
       <div class="card-body">
         <app-detail-header [title]="f.name" [subtitle]="f.typeLabel" [source]="f.source" [change]="f.change" [changeNote]="f.changeNote">
           @if (f.prereqFull) {
-            <span detail-meta class="display-meta-pill">
-              <span class="display-meta-label">Prerequisite</span>
-              <span class="display-meta-value">{{ f.prereqFull }}</span>
-            </span>
+            <div detail-facts class="display-facts">
+              <div><strong>Prerequisite </strong>{{ f.prereqFull }}</div>
+            </div>
           }
         </app-detail-header>
 

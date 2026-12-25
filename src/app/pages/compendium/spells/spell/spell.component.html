@@ -5,6 +5,7 @@
         <!-- easter egg: clicking a marked spell's name casts it (effects/eggs/spell-effects) -->
         <app-detail-header
           [title]="s.name"
+          [subtitle]="subtitle()"
           [source]="s.source"
           [change]="s.change"
           [changeNote]="s.changeNote"
@@ -16,71 +17,42 @@
               <fa-icon [icon]="faFeatherPointed" />
             </sup>
           }
-          <div detail-description>
-            @if (s.replaced) {
-              <p class="display-subtitle mb-1">
-                <strong>Replaced — See: </strong>
-                <span [innerHtml]="'{@spell ' + s.replaced + '}' | richText"></span>
-              </p>
-            }
-            <div class="display-header-pills">
-              <span class="display-meta-pill">
-                <span class="display-meta-label">Level</span>
-                <span class="display-meta-value">{{ levelLabel() }}</span>
-              </span>
-              @if (s.school?.name; as schoolName) {
-                <span class="display-meta-pill spell-meta-school">
-                  <span class="display-meta-label">School</span>
-                  <span class="display-meta-value">{{ schoolName }}</span>
-                </span>
-              }
-              @if (s.saves.length) {
-                <span class="display-meta-pill">
-                  <span class="display-meta-label">Save</span>
-                  <span class="display-meta-value">{{ s.saves.join(', ') }}</span>
-                </span>
-              }
-              @if (s.attacks.length) {
-                <span class="display-meta-pill">
-                  <span class="display-meta-label">Attack</span>
-                  <span class="display-meta-value">{{ s.attacks.join(', ') }}</span>
-                </span>
-              }
-              @if (s.damageTypes.length) {
-                <span class="display-meta-pill">
-                  <span class="display-meta-label">Damage</span>
-                  <span class="display-meta-value">{{ s.damageTypes.join(', ') }}</span>
-                </span>
-              }
-            </div>
-          </div>
+          @if (s.replaced) {
+            <p detail-description class="mb-0">
+              <strong>Replaced — See: </strong>
+              <span [innerHtml]="'{@spell ' + s.replaced + '}' | richText"></span>
+            </p>
+          }
 
-          <span detail-meta class="display-meta-pill">
-            <span class="display-meta-label">Casting Time</span>
-            <span class="display-meta-value">{{ castingTimeLabel() }}</span>
-          </span>
-          <span detail-meta class="display-meta-pill">
-            <span class="display-meta-label">Range</span>
-            <span class="display-meta-value">{{ s.range }}</span>
-          </span>
-          <span detail-meta class="display-meta-pill">
-            <span class="display-meta-label">Components</span>
-            @if (s.material.costly) {
-              <span class="text--gp" title="Costly material">
-                <fa-icon [icon]="faCoins" /><span class="visually-hidden">Costly material</span>
-              </span>
+          <!-- every spell has these four, so each one keeps its place from card to card -->
+          <div detail-facts class="display-facts display-facts-grid">
+            <div><strong>Casting Time </strong>{{ castingTimeLabel() }}</div>
+            <div><strong>Range </strong>{{ s.range }}</div>
+            <div>
+              <strong>Components </strong>
+              @if (s.material.costly) {
+                <span class="text--gp" title="Costly material">
+                  <fa-icon [icon]="faCoins" /><span class="visually-hidden">Costly material</span>
+                </span>
+              }
+              @if (s.material.consumed) {
+                <span class="text--gp" title="Consumed by the spell">
+                  <fa-icon [icon]="faFireFlameCurved" /><span class="visually-hidden">Consumed by the spell</span>
+                </span>
+              }
+              {{ s.components }}
+            </div>
+            <div><strong>Duration </strong>{{ s.duration }}</div>
+            @if (s.saves.length) {
+              <div><strong>Save </strong>{{ s.saves.join(', ') }}</div>
             }
-            @if (s.material.consumed) {
-              <span class="text--gp" title="Consumed by the spell">
-                <fa-icon [icon]="faFireFlameCurved" /><span class="visually-hidden">Consumed by the spell</span>
-              </span>
+            @if (s.attacks.length) {
+              <div><strong>Attack </strong>{{ s.attacks.join(', ') }}</div>
             }
-            <span class="display-meta-value">{{ s.components }}</span>
-          </span>
-          <span detail-meta class="display-meta-pill">
-            <span class="display-meta-label">Duration</span>
-            <span class="display-meta-value">{{ s.duration }}</span>
-          </span>
+            @if (s.damageTypes.length) {
+              <div><strong>Damage </strong>{{ s.damageTypes.join(', ') }}</div>
+            }
+          </div>
         </app-detail-header>
 
         <div class="feature-text">

@@ -3,17 +3,15 @@
     <div class="card">
       <div class="card-body">
         <app-detail-header [title]="a.name" [source]="a.source">
-          @if (sizeLabel()) {
-            <span detail-meta class="display-meta-pill">
-              <span class="display-meta-label">Size</span>
-              <span class="display-meta-value">{{ sizeLabel() }}</span>
-            </span>
-          }
-          @if (a.speed) {
-            <span detail-meta class="display-meta-pill">
-              <span class="display-meta-label">Speed</span>
-              <span class="display-meta-value">{{ speedLabel() }}</span>
-            </span>
+          @if (sizeLabel() || a.speed) {
+            <div detail-facts class="display-facts display-facts-grid">
+              @if (sizeLabel()) {
+                <div><strong>Size </strong>{{ sizeLabel() }}</div>
+              }
+              @if (a.speed) {
+                <div><strong>Speed </strong>{{ speedLabel() }}</div>
+              }
+            </div>
           }
         </app-detail-header>
 

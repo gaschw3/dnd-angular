@@ -2,23 +2,22 @@
   <div class="pb-4">
     <div class="card">
       <div class="card-body">
-        <app-detail-header [title]="f.name" [source]="f.source" [change]="f.change" [changeNote]="f.changeNote">
-          @if (f.prerequisite) {
-            <p detail-description class="mb-0">
-              <em>Prerequisite: <span [innerHtml]="f.prerequisite | richText"></span></em>
-            </p>
-          }
-          @if (categoryName()) {
-            <span detail-meta class="display-meta-pill">
-              <span class="display-meta-label">Type</span>
-              <span class="display-meta-value">{{ categoryName() }}</span>
-            </span>
-          }
-          @if (asiLabel()) {
-            <span detail-meta class="display-meta-pill">
-              <span class="display-meta-label">ASI</span>
-              <span class="display-meta-value">{{ asiLabel() }}</span>
-            </span>
+        <app-detail-header
+          [title]="f.name"
+          [subtitle]="categoryName() || undefined"
+          [source]="f.source"
+          [change]="f.change"
+          [changeNote]="f.changeNote"
+        >
+          @if (f.prerequisite || asiLabel()) {
+            <div detail-facts class="display-facts">
+              @if (f.prerequisite) {
+                <div><strong>Prerequisite </strong><span [innerHtml]="f.prerequisite | richText"></span></div>
+              }
+              @if (asiLabel()) {
+                <div><strong>Ability Score Increase </strong>{{ asiLabel() }}</div>
+              }
+            </div>
           }
         </app-detail-header>
 

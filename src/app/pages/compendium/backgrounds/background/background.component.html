@@ -6,24 +6,6 @@
           @if (bg.info) {
             <p detail-description class="mb-0">{{ bg.info }}</p>
           }
-          @if (bg.skill) {
-            <span detail-meta class="display-meta-pill">
-              <span class="display-meta-label">Skills</span>
-              <span class="display-meta-value">{{ bg.skill }}</span>
-            </span>
-          }
-          @if (bg.tool) {
-            <span detail-meta class="display-meta-pill">
-              <span class="display-meta-label">Tool</span>
-              <span class="display-meta-value" [innerHtml]="bg.tool | richText"></span>
-            </span>
-          }
-          @if (bg.feat) {
-            <span detail-meta class="display-meta-pill">
-              <span class="display-meta-label">Feat</span>
-              <span class="display-meta-value" [innerHtml]="bg.feat | richText"></span>
-            </span>
-          }
         </app-detail-header>
 
         <div class="row g-3 align-items-start">

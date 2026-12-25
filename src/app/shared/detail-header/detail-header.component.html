@@ -31,7 +31,6 @@
   </div>
   <div class="detail-header-right">
     <div class="detail-header-meta">
-      <ng-content select="[detail-meta]"></ng-content>
       @if (normalizedChange()) {
         <app-change-badge [change]="normalizedChange()" [note]="changeNote()" variant="pill" />
       }
@@ -47,6 +46,9 @@
     </div>
   </div>
 </header>
+<div class="detail-header-facts">
+  <ng-content select="[detail-facts]"></ng-content>
+</div>
 @if (changeNote()) {
   <div
     class="detail-change-note"

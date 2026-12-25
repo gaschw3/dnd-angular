@@ -1,6 +1,7 @@
 import { Component, input } from '@angular/core';
 import { Entry, EntryObject, TableCell, isEntryObject } from 'src/app/models/entry';
 import { RichTextPipe } from 'src/app/pipes/rich-text.pipe';
+import { formatEntryName } from 'src/app/shared/helpers/format.utils';
 
 const KNOWN_ENTRY_TYPES = new Set(['list', 'table', 'item', 'entries', 'column', 'inset']);
 const EMPTY_ENTRY: EntryObject = {};
@@ -16,6 +17,7 @@ export type EntryParent = '' | 'entries';
 export class EntryRendererComponent {
   readonly parent = input<EntryParent>('');
   readonly entries = input<readonly Entry[] | undefined>(undefined);
+  readonly formatEntryName = formatEntryName;
 
   // '' for plain strings, 'undef' for block types this renderer doesn't handle
   getEntryType(entry: Entry): string {
@@ -59,14 +61,6 @@ export class EntryRendererComponent {
   }
 
   getListItemHtml(entry: EntryObject): string {
-    return '<strong>' + this.formatEntryName(entry.name) + '</strong> ' + (entry.entry ?? '');
-  }
-
-  formatEntryName(name: string | undefined): string {
-    if (!name) {
-      return '';
-    }
-    const trimmed = name.trim();
-    return /[:.!?]$/.test(trimmed) ? trimmed : `${trimmed}.`;
+    return '<strong>' + formatEntryName(entry.name) + '</strong> ' + (entry.entry ?? '');
   }
 }
