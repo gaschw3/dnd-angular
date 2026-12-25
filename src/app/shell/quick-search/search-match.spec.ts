@@ -1,8 +1,11 @@
 import { describe, expect, it } from 'vitest';
 
-import { buildSearchKeys, normalizeSearch, prefixDistance, searchEntries } from './search-match';
+import { SearchKeys, buildSearchKeys, normalizeSearch, prefixDistance, searchEntries } from './search-match';
 
-const entry = (name: string, text = '', shortName = '') => ({ name, keys: buildSearchKeys(name, text, shortName) });
+const entry = (name: string, text = '', shortName = '', aliases: string[] = []): { name: string; keys: SearchKeys; alias?: string } => ({
+  name,
+  keys: buildSearchKeys(name, text, shortName, aliases)
+});
 
 const ENTRIES = [
   entry('Delayed Blast Fireball', "Level 7 Evocation · PHB'24 Spell"),
@@ -80,6 +83,37 @@ describe('searchEntries', () => {
     expect(find('gobiln')).toEqual(['Goblin']);
     expect(find('fireb')).toEqual(['Fireball', 'Delayed Blast Fireball', 'Fire Bolt']);
     expect(find('zzzzz')).toEqual([]);
+  });
+
+  describe('with aliases', () => {
+    const entries = [
+      entry('Languages', "Core Rule · PHB'24 Rule", '', ['Goblin', 'Deep Speech']),
+      entry('Goblin Boss', "CR 1 · MM'24 Monster"),
+      entry('Tough', "CR 1/2 · MM'24 Monster", '', ['Thug', 'Orc']),
+      entry('Sorcerer', "PHB'24 Class"),
+      entry('Orcus', "CR 26 · MM'24 Monster")
+    ];
+    const search = (query: string) => searchEntries(entries, query).map(e => [e.name, e.alias]);
+
+    it('finds an entry by its other names and says which one matched', () => {
+      expect(search('thug')).toEqual([['Tough', 'Thug']]);
+      expect(search('deep sp')).toEqual([['Languages', 'Deep Speech']]);
+      expect(search('tough')).toEqual([['Tough', undefined]]);
+    });
+
+    it('lists real names first, but not names with the query inside a word', () => {
+      expect(search('goblin')).toEqual([['Goblin Boss', undefined], ['Languages', 'Goblin']]);
+      expect(search('orc')).toEqual([['Orcus', undefined], ['Tough', 'Orc'], ['Sorcerer', undefined]]);
+    });
+
+    it('only matches words within one alias', () => {
+      expect(search('goblin speech')).toEqual([['Languages', undefined]]);
+    });
+
+    it('forgives typos in aliases', () => {
+      expect(search('gobiln boss')).toEqual([['Goblin Boss', undefined]]);
+      expect(search('deep speach')).toEqual([['Languages', 'Deep Speech']]);
+    });
   });
 
   it('returns everything for an empty query and nothing for bare punctuation', () => {

@@ -16,12 +16,13 @@
     "convert:conditions": "node scripts/convert-conditions.mjs",
     "convert:rules": "node scripts/convert-rules.mjs",
     "convert:reference": "node scripts/convert-reference.mjs",
-    "convert:all": "npm run convert:classes && npm run convert:backgrounds && npm run convert:feats && npm run convert:optional-features && npm run convert:conditions && npm run convert:rules && npm run convert:reference",
+    "convert:bestiary": "node scripts/convert-bestiary.mjs",
+    "convert:all": "npm run convert:classes && npm run convert:backgrounds && npm run convert:feats && npm run convert:optional-features && npm run convert:conditions && npm run convert:rules && npm run convert:reference && npm run convert:bestiary",
     "sort:json": "node scripts/sort-json.mjs",
     "build:lore": "node scripts/build-lore.mjs",
     "build:map": "node scripts/build-map-tiles.mjs",
     "preview:names": "node scripts/preview-names.mjs",
-    "deploy": "npm run build:map && npm run build:lore && node --require ./scripts/batch-git-rm.cjs node_modules/@angular/cli/bin/ng.js deploy --base-href=https://gaschw3.github.io/dnd-angular/"
+    "deploy": "npm run lint && npm test -- --watch=false && npm run build:map && npm run build:lore && node --require ./scripts/batch-git-rm.cjs node_modules/@angular/cli/bin/ng.js deploy --base-href=https://gaschw3.github.io/dnd-angular/"
   },
   "private": true,
   "engines": {

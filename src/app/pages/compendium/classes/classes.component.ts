@@ -16,11 +16,12 @@ import { showServerError } from 'src/app/shared/helpers/navigation';
 import { classSvgMask } from 'src/app/shared/helpers/svg-icons';
 import { ListDetail, createListDetail } from 'src/app/shared/list-page/list-detail';
 import { createQueryFilters, flagParam, listParam } from 'src/app/shared/list-page/query-filters';
+import { StickyPaneDirective } from 'src/app/shared/list-page/sticky-pane.directive';
 import { ClassSummary, DndDataService } from 'src/app/shared/services/dnd-data.service';
 import { ReferenceTableColumn, ReferenceTableComponent } from 'src/app/shared/reference-table/reference-table.component';
 
 @Component({
-  imports: [RouterModule, IconComponent, ReferenceTableComponent, DetailHeaderComponent, EntryRendererComponent, SubclassPickerComponent, LevelTableComponent, ClassComponent],
+  imports: [RouterModule, IconComponent, ReferenceTableComponent, DetailHeaderComponent, EntryRendererComponent, SubclassPickerComponent, LevelTableComponent, ClassComponent, StickyPaneDirective],
   selector: 'app-classes',
   templateUrl: './classes.component.html',
   styleUrls: ['./classes.component.scss']

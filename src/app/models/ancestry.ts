@@ -6,6 +6,7 @@ import { Trait } from './trait';
 // shape of 2024/ancestry.json
 export interface RawAncestry {
   name: string;
+  aliases?: string[]; // other names global search finds it by
   id?: string;
   speed: string;
   extraspeed?: string;

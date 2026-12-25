@@ -11,6 +11,7 @@ import { Spell } from 'src/app/models/spell';
 import { ChangeBadgeComponent } from 'src/app/shared/change-badge/change-badge.component';
 import { sourceColorClass, titleCase } from 'src/app/shared/helpers/format.utils';
 import { createListDetail } from 'src/app/shared/list-page/list-detail';
+import { StickyPaneDirective } from 'src/app/shared/list-page/sticky-pane.directive';
 import { MultiSelectDropdownComponent } from 'src/app/shared/multi-select-dropdown/multi-select-dropdown.component';
 import { FilterPanelComponent } from 'src/app/shared/filter-panel/filter-panel.component';
 import { SearchBarComponent } from 'src/app/shared/search-bar/search-bar.component';
@@ -34,7 +35,8 @@ const distinctSorted = (names: string[]) => [...new Set(names)].sort((left, righ
     ChangeBadgeComponent,
     MultiSelectDropdownComponent,
     SearchBarComponent,
-    SpellComponent
+    SpellComponent,
+    StickyPaneDirective
   ],
   selector: 'app-spells',
   templateUrl: './spells.component.html',

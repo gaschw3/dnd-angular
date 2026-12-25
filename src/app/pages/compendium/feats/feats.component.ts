@@ -6,6 +6,7 @@ import { Feat, featCategory } from 'src/app/models/feat';
 import { ChangeBadgeComponent } from 'src/app/shared/change-badge/change-badge.component';
 import { matchesPhrase, sourceColorClass, titlecaseExcept } from 'src/app/shared/helpers/format.utils';
 import { createListDetail } from 'src/app/shared/list-page/list-detail';
+import { StickyPaneDirective } from 'src/app/shared/list-page/sticky-pane.directive';
 import { createQueryFilters, flagParam, listParam, textParam } from 'src/app/shared/list-page/query-filters';
 import { FilterPanelComponent } from 'src/app/shared/filter-panel/filter-panel.component';
 import { SearchBarComponent } from 'src/app/shared/search-bar/search-bar.component';
@@ -46,7 +47,7 @@ const parseAsi = (part: string) => {
 };
 
 @Component({
-  imports: [FilterPanelComponent, ReferenceTableComponent, ReferenceTableCellDirective, ChangeBadgeComponent, SearchBarComponent, FeatComponent],
+  imports: [FilterPanelComponent, ReferenceTableComponent, ReferenceTableCellDirective, ChangeBadgeComponent, SearchBarComponent, FeatComponent, StickyPaneDirective],
   selector: 'app-feats',
   templateUrl: './feats.component.html',
   styleUrls: ['./feats.component.scss']

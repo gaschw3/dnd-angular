@@ -7,6 +7,7 @@ import { Entry } from './entry';
 export interface RawOtherFeature {
   id?: string;
   name: string;
+  aliases?: string[]; // other names global search finds it by
   source: string;
   page?: number;
   featureType?: string[];

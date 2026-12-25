@@ -15,6 +15,7 @@ export const conditionKindLabel: Readonly<Record<ConditionKind, string>> = {
 export interface RawCondition {
   id?: string;
   name: string;
+  aliases?: string[]; // other names global search finds it by
   source: string;
   page?: number;
   type: ConditionKind;

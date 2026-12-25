@@ -54,7 +54,7 @@
 </app-filter-panel>
 
 <div class="row g-3 align-items-start">
-  <div class="col-xl-6 rules-table">
+  <div class="col-xl-6 rules-table" appStickyPane>
     <app-search-bar
       idPrefix="rule"
       itemLabel="rules"
@@ -87,7 +87,7 @@
     </app-reference-table>
   </div>
 
-  <div class="col-xl-6 display-detail-pane">
+  <div class="col-xl-6" [appStickyPane]="rules.selected()">
     <div class="display-detail-anchor d-xl-none"></div>
     @if (rules.selected(); as rule) {
       <app-rule [rule]="rule" />

@@ -18,11 +18,11 @@ export const ruleTypeLabel: Readonly<Record<RuleTypeCode, string>> = {
 export interface RawRule {
   id?: string;
   name: string;
+  aliases?: string[]; // other names global search finds it by
   source: string;
   page?: number;
   ruleType: RuleTypeCode;
   ability?: string; // skills only
-  aliases?: string[]; // other names global search finds it by
   edition?: string;
   entries?: Entry[];
   change?: string;

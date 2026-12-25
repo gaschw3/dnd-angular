@@ -17,6 +17,7 @@ interface RawMaterial {
 // shape of 2024/spells.json
 export interface RawSpell {
   name: string;
+  aliases?: string[]; // other names global search finds it by
   source: string;
   level: string | number;
   school: string;
@@ -66,6 +67,7 @@ export interface MaterialCost {
 export interface Spell {
   id: string;
   name: string;
+  aliases?: string[]; // other names global search finds it by
   source: string;
   level: string;
   school?: SpellSchool;
@@ -122,6 +124,7 @@ export function normalizeSpell(raw: RawSpell, sources?: RawSpellSource): Spell {
   const spell: Omit<Spell, 'searchText'> = {
     id: slugify(raw.name),
     name: raw.name,
+    aliases: raw.aliases,
     source: raw.source,
     level: String(raw.level),
     school: spellSchool[raw.school],

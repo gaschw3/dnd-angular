@@ -54,7 +54,7 @@
 </app-filter-panel>
 
 <div class="row g-3 align-items-start">
-  <div class="col-xl-6 otherFeatures-table">
+  <div class="col-xl-6 otherFeatures-table" appStickyPane>
     <app-search-bar
       idPrefix="feature"
       itemLabel="features"
@@ -87,7 +87,7 @@
     </app-reference-table>
   </div>
 
-  <div class="col-xl-6 display-detail-pane">
+  <div class="col-xl-6" [appStickyPane]="features.selected()">
     <div class="display-detail-anchor d-xl-none"></div>
     @if (features.selected(); as feature) {
       <app-feature [feature]="feature" />

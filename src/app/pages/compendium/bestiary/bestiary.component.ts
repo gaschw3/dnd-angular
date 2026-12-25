@@ -5,6 +5,7 @@ import { Monster } from 'src/app/models/monster';
 import { sourceColorClass, titleCase } from 'src/app/shared/helpers/format.utils';
 import { getMonsterType, getSortCr } from 'src/app/shared/helpers/monster/monster.utils';
 import { createListDetail } from 'src/app/shared/list-page/list-detail';
+import { StickyPaneDirective } from 'src/app/shared/list-page/sticky-pane.directive';
 import { createMonsterFilters } from 'src/app/shared/monster-filter-bar/monster-filters';
 import { MonsterFilterBarComponent } from 'src/app/shared/monster-filter-bar/monster-filter-bar.component';
 import { SearchBarComponent } from 'src/app/shared/search-bar/search-bar.component';
@@ -21,7 +22,8 @@ import {
     ReferenceTableCellDirective,
     MonsterFilterBarComponent,
     SearchBarComponent,
-    MonsterComponent
+    MonsterComponent,
+    StickyPaneDirective
   ],
   selector: 'app-bestiary',
   templateUrl: './bestiary.component.html'
@@ -43,7 +45,7 @@ export class BestiaryComponent {
     {
       key: 'name',
       label: 'Name',
-      width: '40%',
+      width: '44%',
       value: monster => monster.name
     },
     {
@@ -51,41 +53,30 @@ export class BestiaryComponent {
       label: 'CR',
       width: '13%',
       align: 'center',
-      value: monster => monster.cr || '',
+      value: monster => monster.cr,
       sortValue: monster => getSortCr(monster.cr)
     },
     {
       key: 'type',
       label: 'Type',
-      width: '25%',
+      width: '34%',
       value: monster => titleCase(getMonsterType(monster.type))
-    },
-    {
-      key: 'other',
-      label: 'Tags',
-      width: '14%',
-      sortable: false,
-      value: monster => monster.other || ''
     },
     {
       key: 'source',
       label: 'Src',
-      width: '8%',
+      width: '9%',
       align: 'right',
-      value: monster => monster.source || '',
+      value: monster => monster.source,
       cellClass: monster => sourceColorClass(monster.source)
     }
   ];
 
   readonly rowKey = (monster: Monster) => monster.id;
 
-  getBaseCr(cr: string): string {
-    return cr.includes('(') ? cr.split(' (')[0] : cr;
-  }
-
   // colour bands by absolute CR (no party here; the encounter builder colours relative to the party)
   getCrTier(cr: string): string {
-    const crValue = getSortCr(this.getBaseCr(cr));
+    const crValue = getSortCr(cr);
     if (crValue >= 23) {
       return 'extreme';
     }

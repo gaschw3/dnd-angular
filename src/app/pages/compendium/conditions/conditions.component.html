@@ -54,7 +54,7 @@
 </app-filter-panel>
 
 <div class="row g-3 align-items-start">
-  <div class="col-xl-6 conditions-table">
+  <div class="col-xl-6 conditions-table" appStickyPane>
     <app-search-bar
       idPrefix="condition"
       itemLabel="conditions"
@@ -87,7 +87,7 @@
     </app-reference-table>
   </div>
 
-  <div class="col-xl-6 display-detail-pane">
+  <div class="col-xl-6" [appStickyPane]="conditions.selected()">
     <div class="display-detail-anchor d-xl-none"></div>
     @if (conditions.selected(); as condition) {
       <app-condition [condition]="condition" />

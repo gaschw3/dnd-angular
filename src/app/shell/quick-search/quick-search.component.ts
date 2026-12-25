@@ -22,6 +22,7 @@ interface SearchEntry {
   route: string;
   subtitle: string;
   keys: SearchKeys;
+  alias?: string; // the other name it was found by
   unpinnable?: boolean; // pins ignore #anchors, so a class feature would pin its whole class
 }
 
@@ -239,7 +240,7 @@ export class QuickSearchComponent {
                 const school = spell.school?.name || '';
                 const label = Number(spell.level) === 0 ? `${school} Cantrip` : `Level ${spell.level} ${school}`;
                 const subtitle = withSource(label.trim(), spell.source);
-                return searchEntry('Spell', `spell:${spell.id}`, spell.name, `/spells/${spell.id}`, subtitle, spell.classes.join(' '));
+                return searchEntry('Spell', `spell:${spell.id}`, spell.name, `/spells/${spell.id}`, subtitle, spell.classes.join(' '), spell.aliases);
               })
             )
           )
@@ -260,6 +261,7 @@ export class QuickSearchComponent {
                     `/classes/${dndClass.id}?subclass=${encodeURIComponent(subclass.shortName)}`,
                     withSource(dndClass.name, subclass.source),
                     dndClass.subclassTitle || '',
+                    undefined,
                     subclass.shortName
                   )
                 )
@@ -279,7 +281,9 @@ export class QuickSearchComponent {
                   `monster:${monster.id}`,
                   monster.name,
                   `/bestiary/${monster.id}`,
-                  withSource(`CR ${monster.cr}`, monster.source)
+                  withSource(`CR ${monster.crLabel}`, monster.source),
+                  '',
+                  monster.aliases
                 )
               )
             )
@@ -292,7 +296,7 @@ export class QuickSearchComponent {
           data.getItems().pipe(
             map(items =>
               items.filter(item => !item.hidden).map(item =>
-                searchEntry('Item', `item:${item.id}`, item.plainName, `/items/${item.id}`, withSource(itemLabel(item), item.source))
+                searchEntry('Item', `item:${item.id}`, item.plainName, `/items/${item.id}`, withSource(itemLabel(item), item.source), '', item.aliases)
               )
             )
           )
@@ -304,7 +308,7 @@ export class QuickSearchComponent {
           data.getFeats().pipe(
             map(feats =>
               feats.map(feat =>
-                searchEntry('Feat', `feat:${feat.id}`, feat.name, `/feats/${feat.id}`, withSource(featCategory[feat.category] ?? '', feat.source))
+                searchEntry('Feat', `feat:${feat.id}`, feat.name, `/feats/${feat.id}`, withSource(featCategory[feat.category] ?? '', feat.source), '', feat.aliases)
               )
             )
           )
@@ -316,7 +320,7 @@ export class QuickSearchComponent {
           data.getEpicBoons().pipe(
             map(boons =>
               boons.map(boon =>
-                searchEntry('Feat', `epic-boon:${boon.id}`, boon.name, `/epic-boons/${boon.id}`, withSource('Epic Boon', boon.source))
+                searchEntry('Feat', `epic-boon:${boon.id}`, boon.name, `/epic-boons/${boon.id}`, withSource('Epic Boon', boon.source), '', boon.aliases)
               )
             )
           )
@@ -328,7 +332,7 @@ export class QuickSearchComponent {
           data.getAncestries().pipe(
             map(ancestries =>
               ancestries.map(ancestry =>
-                searchEntry('Ancestry', `ancestry:${ancestry.id}`, ancestry.name, `/ancestries/${ancestry.id}`, ancestry.source || '')
+                searchEntry('Ancestry', `ancestry:${ancestry.id}`, ancestry.name, `/ancestries/${ancestry.id}`, ancestry.source || '', '', ancestry.aliases)
               )
             )
           )
@@ -345,7 +349,9 @@ export class QuickSearchComponent {
                   `bg:${background.id}`,
                   background.name,
                   `/backgrounds/${background.id}`,
-                  withSource(background.skill || '', background.source)
+                  withSource(background.skill || '', background.source),
+                  '',
+                  background.aliases
                 )
               )
             )
@@ -363,7 +369,7 @@ export class QuickSearchComponent {
           data.getOtherFeatures().pipe(
             map(features =>
               features.map(feature =>
-                searchEntry('Feature', `feature:${feature.id}`, feature.name, `/other-features/${feature.id}`, withSource(feature.typeLabel, feature.source))
+                searchEntry('Feature', `feature:${feature.id}`, feature.name, `/other-features/${feature.id}`, withSource(feature.typeLabel, feature.source), '', feature.aliases)
               )
             )
           )
@@ -380,7 +386,9 @@ export class QuickSearchComponent {
                   `condition:${condition.id}`,
                   condition.name,
                   `/conditions/${condition.id}`,
-                  withSource(condition.type === 'condition' ? '' : condition.typeLabel, condition.source)
+                  withSource(condition.type === 'condition' ? '' : condition.typeLabel, condition.source),
+                  '',
+                  condition.aliases
                 )
               )
             )
@@ -399,7 +407,8 @@ export class QuickSearchComponent {
                   rule.name,
                   `/rules/${rule.id}`,
                   withSource(rule.ruleTypeLabel, rule.source),
-                  [rule.ability, ...(rule.aliases ?? [])].filter(Boolean).join(' ')
+                  rule.ability,
+                  rule.aliases
                 )
               )
             )
@@ -418,7 +427,8 @@ export class QuickSearchComponent {
                   entry.title,
                   `/lore/${entry.id}`,
                   loreSubtitle(entry),
-                  [entry.campaign, entry.author, ...entry.tags, ...(entry.aliases ?? [])].filter(Boolean).join(' ')
+                  [entry.campaign, entry.author, ...entry.tags].filter(Boolean).join(' '),
+                  entry.aliases
                 )
               )
             )
@@ -435,6 +445,7 @@ function searchEntry(
   route: string,
   subtitle: string,
   extraSearchText = '',
+  aliases: readonly string[] = [],
   shortName = ''
 ): SearchEntry {
   return {
@@ -443,7 +454,7 @@ function searchEntry(
     category,
     route,
     subtitle,
-    keys: buildSearchKeys(name, `${subtitle} ${category} ${extraSearchText}`, shortName)
+    keys: buildSearchKeys(name, `${subtitle} ${category} ${extraSearchText}`, shortName, aliases)
   };
 }
 

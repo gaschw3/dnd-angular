@@ -23,7 +23,10 @@
         @if (query()) {
           <button type="button" class="qs-clear" (click)="onQueryChange(''); searchInput.focus()">Clear</button>
         }
-        <button type="button" class="qs-close" (click)="close()" aria-label="Close search" title="Close (Esc)">Esc</button>
+        <button type="button" class="qs-close" (click)="close()" aria-label="Close search" title="Close (Esc)">
+          <span class="qs-close-key">Esc</span>
+          <span class="qs-close-x" aria-hidden="true">&times;</span>
+        </button>
       </div>
 
       <div class="qs-categories">
@@ -63,6 +66,9 @@
               <div class="qs-result-main">
                 <span class="qs-badge">{{ item.category }}</span>
                 <span class="qs-name">{{ item.name }}</span>
+                @if (item.alias) {
+                  <span class="qs-alias">({{ item.alias }})</span>
+                }
                 <span class="qs-sub">{{ item.subtitle }}</span>
               </div>
               @if (!item.unpinnable) {

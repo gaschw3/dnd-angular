@@ -45,6 +45,12 @@
   }
 }
 
+// focusable for accessibility purposes, but make sure that you can't draw a foxus ring
+// with inadvertant key presses
+#main-content:focus-visible {
+  outline: none;
+}
+
 .skip-link {
   position: absolute;
   left: 1rem;

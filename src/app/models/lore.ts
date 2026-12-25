@@ -95,7 +95,7 @@ export interface LoreSummary {
   featured?: boolean;
   draft?: boolean;
   tags: string[];
-  aliases?: string[];
+  aliases?: string[]; // other names global search finds it by
   hero?: LoreHero;
   facts?: Record<string, string>;
   readingMinutes: number;

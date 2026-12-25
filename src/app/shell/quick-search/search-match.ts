@@ -4,6 +4,7 @@ import { stripDiacritics } from 'src/app/shared/helpers/text';
 export interface SearchKeys {
   names: string[]; // normalized name, plus any short name
   nameWords: string[];
+  aliases: { label: string; name: string; words: string[] }[]; // other names, matched one at a time
   text: string; // normalized name, subtitle and extra text
   textWords: string[];
 }
@@ -14,10 +15,11 @@ const RANK = {
   nameStart: 1,
   inName: 2, // from the start of a word
   nameWords: 3, // every word starts a word of the name, in any order ('healing potion')
-  insideWord: 4, // 'elf' in 'Melf'
+  alias: 4, // after real names, so 'goblin' lists goblins before the Language alias
   joinedName: 5, // spaces ignored ('firebolt')
-  textPhrase: 6, // whole words in the subtitle or extra text ('fighter 5')
-  textWords: 7
+  insideWord: 6, // 'elf' in 'Melf'
+  textPhrase: 7, // whole words in the subtitle or extra text ('fighter 5')
+  textWords: 8
 } as const;
 
 // shorter run-together searches match across word breaks by accident
@@ -33,34 +35,69 @@ export function normalizeSearch(value: string): string {
     .trim();
 }
 
-export function buildSearchKeys(name: string, text: string, shortName = ''): SearchKeys {
+export function buildSearchKeys(name: string, text: string, shortName = '', aliases: readonly string[] = []): SearchKeys {
   const names = [normalizeSearch(name), normalizeSearch(shortName)].filter(Boolean);
-  const normalizedText = normalizeSearch(`${name} ${shortName} ${text}`);
+  const normalizedText = normalizeSearch(`${name} ${shortName} ${text} ${aliases.join(' ')}`);
   return {
     names,
     nameWords: [...new Set(names.flatMap(words))],
+    aliases: aliases.map(label => {
+      const alias = normalizeSearch(label);
+      return { label, name: alias, words: words(alias) };
+    }),
     text: normalizedText,
     textWords: [...new Set(words(normalizedText))]
   };
 }
 
+interface Searchable {
+  keys: SearchKeys;
+  alias?: string; // filled in on results that were found by another name
+}
+
+interface Match {
+  rank: number; // lower is better
+  alias?: string; // the other name it was found by
+}
+
 // best matches first, otherwise in the order given; typos are only forgiven when nothing matches as typed
-export function searchEntries<T extends { keys: SearchKeys }>(entries: readonly T[], query: string): T[] {
+export function searchEntries<T extends Searchable>(entries: readonly T[], query: string): T[] {
   const normalized = normalizeSearch(query);
   if (!normalized) {
     return query.trim() ? [] : [...entries];
   }
   const queryWords = words(normalized);
-  const matches = ranked(entries, entry => matchRank(entry.keys, normalized, queryWords));
-  return matches.length ? matches : ranked(entries, entry => typoDistance(entry.keys, queryWords));
+  const matches = ranked(entries, entry => findMatch(entry.keys, normalized, queryWords));
+  return matches.length ? matches : ranked(entries, entry => findTypoMatch(entry.keys, queryWords));
 }
 
-function ranked<T>(entries: readonly T[], rankOf: (entry: T) => number | null): T[] {
+function ranked<T extends Searchable>(entries: readonly T[], matchOf: (entry: T) => Match | null): T[] {
   return entries
-    .map(entry => ({ entry, rank: rankOf(entry) }))
-    .filter((match): match is { entry: T; rank: number } => match.rank !== null)
+    .flatMap(entry => {
+      const match = matchOf(entry);
+      return match ? [{ entry, ...match }] : [];
+    })
     .sort((a, b) => a.rank - b.rank)
-    .map(match => match.entry);
+    .map(({ entry, alias }) => (alias ? { ...entry, alias } : entry));
+}
+
+function findMatch(keys: SearchKeys, query: string, queryWords: string[]): Match | null {
+  const rank = matchRank(keys, query, queryWords);
+  if (rank !== null && rank < RANK.alias) {
+    return { rank };
+  }
+  const alias = bestAlias(keys, query, queryWords);
+  return alias ?? (rank === null ? null : { rank });
+}
+
+// an exact alias first, then ones where every query word starts a word of the alias
+function bestAlias(keys: SearchKeys, query: string, queryWords: string[]): Match | null {
+  const exact = keys.aliases.find(alias => alias.name === query);
+  if (exact) {
+    return { rank: RANK.alias, alias: exact.label };
+  }
+  const partial = keys.aliases.find(alias => queryWords.every(word => startsAnyWord(alias.words, word)));
+  return partial ? { rank: RANK.alias + 0.5, alias: partial.label } : null;
 }
 
 function matchRank(keys: SearchKeys, query: string, queryWords: string[]): number | null {
@@ -74,7 +111,7 @@ function matchRank(keys: SearchKeys, query: string, queryWords: string[]): numbe
     return RANK.inName;
   }
   if (queryWords.every(word => startsAnyWord(keys.nameWords, word))) {
-    return RANK.nameWords + extraWords(keys, queryWords);
+    return RANK.nameWords + extraWords(keys.nameWords, queryWords);
   }
   if (keys.names.some(name => name.includes(query))) {
     return RANK.insideWord;
@@ -94,13 +131,26 @@ function startsAnyWord(candidates: string[], word: string): boolean {
   return /^\d/.test(word) ? candidates.includes(word) : candidates.some(candidate => candidate.startsWith(word));
 }
 
-// total typos needed for every query word to start a word of the name; null when any word is too far off
-function typoDistance(keys: SearchKeys, queryWords: string[]): number | null {
+// the name or alias with the fewest typos, preferring the name when they tie
+function findTypoMatch(keys: SearchKeys, queryWords: string[]): Match | null {
+  const distance = typoDistance(keys.nameWords, queryWords);
+  let best: Match | null = distance === null ? null : { rank: distance };
+  for (const alias of keys.aliases) {
+    const rank = typoDistance(alias.words, queryWords);
+    if (rank !== null && (!best || rank < best.rank)) {
+      best = { rank, alias: alias.label };
+    }
+  }
+  return best;
+}
+
+// total typos needed for every query word to start one of the name's words; null when any word is too far off
+function typoDistance(nameWords: string[], queryWords: string[]): number | null {
   let total = 0;
   for (const word of queryWords) {
     const allowed = allowedTypos(word);
-    let best = startsAnyWord(keys.nameWords, word) ? 0 : Infinity;
-    for (const candidate of allowed ? keys.nameWords : []) {
+    let best = startsAnyWord(nameWords, word) ? 0 : Infinity;
+    for (const candidate of allowed ? nameWords : []) {
       // people rarely miss the first letter, and requiring it keeps unrelated words out
       if (best > 0 && candidate[0] === word[0]) {
         best = Math.min(best, prefixDistance(word, candidate));
@@ -111,12 +161,12 @@ function typoDistance(keys: SearchKeys, queryWords: string[]): number | null {
     }
     total += best;
   }
-  return total + extraWords(keys, queryWords);
+  return total + extraWords(nameWords, queryWords);
 }
 
 // a fraction that breaks ties towards the closest name: 'firball' is Fireball before Delayed Blast Fireball
-function extraWords(keys: SearchKeys, queryWords: string[]): number {
-  return Math.max(0, keys.nameWords.length - queryWords.length) / 100;
+function extraWords(nameWords: string[], queryWords: string[]): number {
+  return Math.max(0, nameWords.length - queryWords.length) / 100;
 }
 
 function allowedTypos(word: string): number {

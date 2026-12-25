@@ -1,7 +1,7 @@
 <h1>D&D 5e Ancestries</h1>
 
 <div class="row g-3 align-items-start">
-  <div class="col-lg-4 ancestries-table">
+  <div class="col-lg-4 ancestries-table" appStickyPane>
     <app-search-bar
       idPrefix="ancestry"
       itemLabel="ancestries"
@@ -28,7 +28,7 @@
       (rowClick)="ancestries.select($event)"
     />
   </div>
-  <div class="col-lg-8">
+  <div class="col-lg-8" [appStickyPane]="ancestries.selected()">
     <div class="display-detail-anchor d-lg-none"></div>
     @if (ancestries.selected(); as ancestry) {
       <app-ancestry [ancestry]="ancestry" />

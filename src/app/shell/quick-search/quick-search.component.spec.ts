@@ -115,7 +115,7 @@ describe('QuickSearchComponent', () => {
 
   it('finds a rule by its aliases', () => {
     component.onQueryChange('infernal');
-    expect(component.results().map(r => r.name)).toEqual(['Languages']);
+    expect(component.results().map(r => [r.name, r.alias])).toEqual([['Languages', 'Infernal']]);
   });
 
   it('navigates to the parent class with encoded subclass query param', () => {

@@ -12,6 +12,7 @@ type RawPrerequisite = NonNullable<RawFeat['prerequisite']>[number];
 // a feat or epic boon from 2026/feats.json or 2026/epic-boons.json
 export interface RawFeat {
   name: string;
+  aliases?: string[]; // other names global search finds it by
   source: string;
   category?: string;
   entries?: Entry[];
@@ -32,6 +33,7 @@ export interface RawFeat {
 export interface Feat {
   id: string;
   name: string;
+  aliases?: string[]; // other names global search finds it by
   source: string;
   category: string; // key into featCategory
   asi?: string; // e.g. 'Int/Wis/Cha +1'
@@ -61,6 +63,7 @@ export function normalizeFeat(raw: RawFeat): Feat {
   return {
     id: slugify(raw.name),
     name: raw.name,
+    aliases: raw.aliases,
     source: raw.source,
     category,
     asi,

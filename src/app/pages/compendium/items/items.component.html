@@ -100,7 +100,7 @@
 </app-filter-panel>
 
 <div class="row g-3 align-items-start">
-  <div class="col-xl-6 item-table">
+  <div class="col-xl-6 item-table" appStickyPane>
     <app-search-bar
       idPrefix="item"
       itemLabel="items"
@@ -132,7 +132,7 @@
         } @else {
           {{ item.name }}
         }
-        @if (item.attunementLabel) {
+        @if (item.reqAttune) {
           <span class="spell-tag-badge item-use-attune" title="Requires Attunement" aria-hidden="true">A</span>
         }
         @if (item.consumable) {
@@ -149,7 +149,7 @@
     </app-reference-table>
   </div>
 
-  <div class="col-xl-6 display-detail-pane">
+  <div class="col-xl-6" [appStickyPane]="items.selected()">
     <div class="display-detail-anchor d-xl-none"></div>
     @if (items.selected(); as item) {
       <app-item [item]="item" />

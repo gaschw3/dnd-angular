@@ -6,6 +6,7 @@ import { Entry } from './entry';
 // shape of 2026/backgrounds.json
 export interface RawBackground {
   name: string;
+  aliases?: string[]; // other names global search finds it by
   source: string;
   image?: string;
   skill?: string;

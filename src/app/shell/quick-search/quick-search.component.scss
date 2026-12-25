@@ -42,6 +42,7 @@
 
 .qs-input {
   flex: 1;
+  min-width: 0;
   background: transparent;
   border: none;
   outline: none;
@@ -85,6 +86,10 @@
   &:hover {
     border-color: var(--theme-primary, #62c462);
   }
+}
+
+.qs-close-x {
+  display: none;
 }
 
 .qs-categories {
@@ -162,6 +167,7 @@
   color: var(--theme-text-link-color, #fff);
 }
 
+.qs-alias,
 .qs-sub {
   font-size: 0.82rem;
   opacity: 0.75;
@@ -213,5 +219,28 @@
     border-radius: 0.2rem;
     font-size: 0.72rem;
     margin-right: 0.2rem;
+  }
+}
+
+// hide Esc and arrow keys on touch screens
+@media (pointer: coarse) {
+  .qs-close-key,
+  .qs-footer {
+    display: none;
+  }
+
+  .qs-close-x {
+    display: inline;
+    font-size: 1.1rem;
+    line-height: 1;
+  }
+
+  .qs-clear,
+  .qs-close {
+    min-height: 2rem;
+  }
+
+  .qs-close {
+    min-width: 2rem;
   }
 }

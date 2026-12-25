@@ -6,6 +6,7 @@ import { featureType, OtherFeature } from 'src/app/models/other-feature';
 import { ChangeBadgeComponent } from 'src/app/shared/change-badge/change-badge.component';
 import { matchesPhrase, sourceColorClass } from 'src/app/shared/helpers/format.utils';
 import { createListDetail } from 'src/app/shared/list-page/list-detail';
+import { StickyPaneDirective } from 'src/app/shared/list-page/sticky-pane.directive';
 import { choiceParam, createQueryFilters, flagParam, textParam } from 'src/app/shared/list-page/query-filters';
 import { FilterPanelComponent } from 'src/app/shared/filter-panel/filter-panel.component';
 import { SearchBarComponent } from 'src/app/shared/search-bar/search-bar.component';
@@ -26,7 +27,8 @@ const TYPE_FILTERS = ['all', ...Object.keys(featureType)];
     ReferenceTableCellDirective,
     ChangeBadgeComponent,
     SearchBarComponent,
-    FeatureComponent
+    FeatureComponent,
+    StickyPaneDirective
   ],
   selector: 'app-other-features',
   templateUrl: './other-features.component.html'

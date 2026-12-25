@@ -5,7 +5,7 @@
   }
 }
 <div class="theme-container" [class.occultum]="particles() && !fullBleedPage()" [class.full-bleed-page]="fullBleedPage()" [class.paint-pages]="paintPages()" [attr.data-house]="theme() === 'royal' ? swornHouse() : null">
-  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <a class="skip-link" href="#main-content" (click)="$event.preventDefault(); main.focus()">Skip to main content</a>
   <nav class="navbar sticky-top navbar-expand-lg bg-primary" [class.navbar-light]="lightNavbar()" [class.navbar-dark]="!lightNavbar()">
     <div class="container-fluid">
       <a class="d-inline-flex align-items-center navbar-brand me-auto me-lg-3" routerLink="/" (click)="closeMenus()">
@@ -135,7 +135,7 @@
       </div>
     </div>
   </nav>
-  <main id="main-content" class="container-fluid" [class.bookmarks-open]="bookmarks.isOpen()" tabindex="-1">
+  <main #main id="main-content" class="container-fluid" [class.bookmarks-open]="bookmarks.isOpen()" tabindex="-1">
     <router-outlet></router-outlet>
   </main>
   <!-- not deferred, so it can't miss the service worker's message -->

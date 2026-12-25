@@ -5,6 +5,7 @@ import { ItemComponent } from './item/item.component';
 import { Item } from 'src/app/models/item';
 import { sourceColorClass } from 'src/app/shared/helpers/format.utils';
 import { createListDetail } from 'src/app/shared/list-page/list-detail';
+import { StickyPaneDirective } from 'src/app/shared/list-page/sticky-pane.directive';
 import { FilterPanelComponent } from 'src/app/shared/filter-panel/filter-panel.component';
 import { SearchBarComponent } from 'src/app/shared/search-bar/search-bar.component';
 import { DndDataService } from 'src/app/shared/services/dnd-data.service';
@@ -15,7 +16,7 @@ import {
 } from 'src/app/shared/reference-table/reference-table.component';
 
 @Component({
-  imports: [FilterPanelComponent, ReferenceTableComponent, ReferenceTableCellDirective, SearchBarComponent, ItemComponent],
+  imports: [FilterPanelComponent, ReferenceTableComponent, ReferenceTableCellDirective, SearchBarComponent, ItemComponent, StickyPaneDirective],
   selector: 'app-items',
   templateUrl: './items.component.html'
 })

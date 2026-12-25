@@ -4,13 +4,14 @@ import { AncestryComponent } from './ancestry/ancestry.component';
 import { Ancestry } from 'src/app/models/ancestry';
 import { matchesPhrase, sourceColorClass } from 'src/app/shared/helpers/format.utils';
 import { createListDetail } from 'src/app/shared/list-page/list-detail';
+import { StickyPaneDirective } from 'src/app/shared/list-page/sticky-pane.directive';
 import { createQueryFilters, textParam } from 'src/app/shared/list-page/query-filters';
 import { SearchBarComponent } from 'src/app/shared/search-bar/search-bar.component';
 import { DndDataService } from 'src/app/shared/services/dnd-data.service';
 import { ReferenceTableColumn, ReferenceTableComponent } from 'src/app/shared/reference-table/reference-table.component';
 
 @Component({
-  imports: [ReferenceTableComponent, SearchBarComponent, AncestryComponent],
+  imports: [ReferenceTableComponent, SearchBarComponent, AncestryComponent, StickyPaneDirective],
   selector: 'app-ancestries',
   templateUrl: './ancestries.component.html'
 })

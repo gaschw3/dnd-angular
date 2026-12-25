@@ -1,5 +1,5 @@
 import { slugify } from 'src/app/shared/helpers/text';
-import { buildSearchText, capitalize, extractEntryText, titleCase } from 'src/app/shared/helpers/format.utils';
+import { buildSearchText, capitalize, extractEntryText, titleCase, titlecaseExcept } from 'src/app/shared/helpers/format.utils';
 import { ChangeType, normalizeChangeType } from './change';
 import { Entry } from './entry';
 
@@ -23,6 +23,7 @@ export interface MountSpeed {
 // shape of 2024/items.json
 export interface RawItem {
   name: string;
+  aliases?: string[]; // other names global search finds it by
   id?: string;
   type?: string;
   entries?: Entry[];
@@ -89,7 +90,7 @@ export interface Item extends Omit<RawItem, 'change'> {
   tableType: string; // shorter, for the item table
   rarityLabel: string; // empty for mundane items
   raritySlug: string; // empty for mundane items; drives the rarity colour classes
-  attunementLabel: string; // empty when attunement isn't needed
+  subtitleText: string; // "Wondrous Item, Rare (requires attunement)" or "Potion, Common, Consumable"
   acText: string;
   damageText: string;
   bonusText: string;
@@ -178,7 +179,8 @@ export function normalizeItem(raw: RawItem): Item {
   const priceVaries = !price && (rarity === 'varies' || !!raw.items?.length);
   const valueFormatted = priceVaries ? 'Varies' : price;
 
-  const subtitleText = [typeLabel, formatItemRarity(rarity, raw.reqAttune)].filter(Boolean).join(', ');
+  const rarityLabel = isMundane ? '' : titleCase(rarity);
+  const subtitleText = formatItemSubtitle(raw, typeLabel, rarityLabel);
   const damageText = formatItemDamage(raw);
   const poisonText = capitalize((raw.poisonTypes ?? []).join(', '));
 
@@ -196,9 +198,9 @@ export function normalizeItem(raw: RawItem): Item {
     isMagic: !isMundane && rarity !== 'varies',
     typeLabel,
     tableType: formatTableType(raw, typeLabel),
-    rarityLabel: isMundane ? '' : titleCase(rarity),
+    rarityLabel,
     raritySlug: isMundane ? '' : raritySlug(rarity),
-    attunementLabel: formatAttunement(raw.reqAttune),
+    subtitleText,
     acText: formatArmorClass(raw),
     damageText,
     bonusText: formatBonuses(raw),
@@ -217,7 +219,6 @@ export function normalizeItem(raw: RawItem): Item {
       raw.source || '',
       rarity !== 'none' ? rarity : '',
       subtitleText,
-      raw.consumable ? 'consumable' : '',
       damageText,
       poisonText,
       valueFormatted,
@@ -300,23 +301,17 @@ function formatTableType(item: RawItem, typeLabel: string): string {
   return titleCase(base || typeLabel.replace(/^Wondrous item, | weapon$/g, ''));
 }
 
-function formatItemRarity(rarity: string, reqAttune: RawItem['reqAttune']): string {
-  let text = rarity && rarity !== 'none' ? rarity : '';
-  if (reqAttune) {
-    if (reqAttune === true || reqAttune === 'true') {
-      text += ' (requires attunement)';
-    } else {
-      text += ` (requires attunement ${reqAttune})`;
-    }
-  }
-  return text.trim();
+function formatItemSubtitle(item: RawItem, typeLabel: string, rarityLabel: string): string {
+  const base = titlecaseExcept([typeLabel, rarityLabel].filter(Boolean).join(', '));
+  const consumable = item.consumable && typeLabel !== 'Consumable' ? 'Consumable' : '';
+  return [[base, formatAttunement(item.reqAttune)].filter(Boolean).join(' '), consumable].filter(Boolean).join(', ');
 }
 
 function formatAttunement(reqAttune: RawItem['reqAttune']): string {
   if (!reqAttune) {
     return '';
   }
-  return reqAttune === true || reqAttune === 'true' ? 'Required' : capitalize(String(reqAttune));
+  return reqAttune === true || reqAttune === 'true' ? '(requires attunement)' : `(requires attunement ${reqAttune})`;
 }
 
 function formatArmorClass(item: RawItem): string {
