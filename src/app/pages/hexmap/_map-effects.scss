@@ -73,6 +73,13 @@
     filter: drop-shadow(0 0 6px rgba(175, 232, 255, 0.95));
     animation: map-lightning-flash 0.58s ease-out both;
   }
+
+  @media (prefers-reduced-motion: reduce) {
+    .map-effect-lightning-flash,
+    svg {
+      animation: none;
+    }
+  }
 }
 
 .map-place-lightning-glint .map-place-pin {
@@ -264,6 +271,13 @@
     border-radius: 50%;
     background: radial-gradient(circle, rgba(255, 251, 224, 0.9) 0%, rgba(245, 203, 92, 0.35) 50%, rgba(245, 203, 92, 0) 75%);
     animation: map-radiant-core 1.2s ease-out both;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .map-radiant-ring,
+    .map-radiant-core {
+      animation: none;
+    }
   }
 }
 

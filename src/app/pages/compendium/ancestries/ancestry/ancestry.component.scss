@@ -1,5 +1,10 @@
+:host {
+  display: block;
+  container-type: inline-size;
+}
+
 .ancestry-intro-traits {
-  border-bottom: 1px solid var(--theme-input-border, rgba(255, 255, 255, 0.15));
+  border-bottom: 1px solid var(--theme-input-border);
 }
 
 // put traits into columns but don't break in the middle of a trait
@@ -7,11 +12,11 @@
   column-count: 1;
   column-gap: 1.25rem;
 
-  @media (min-width: 768px) {
+  @container (min-width: 44rem) {
     column-count: 2;
   }
 
-  @media (min-width: 2000px) {
+  @container (min-width: 72rem) {
     column-count: 3;
   }
 }

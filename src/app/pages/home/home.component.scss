@@ -74,9 +74,6 @@
 .home-search-kbd {
   flex-shrink: 0;
   margin-right: 0.9rem;
-  background: var(--theme-surface-subtle);
-  color: var(--theme-surface-subtle-text);
-  border: 1px solid var(--theme-input-border);
   font-size: 0.8rem;
   font-weight: 600;
 }
@@ -177,14 +174,6 @@
   }
 }
 
-// Monochrome class and condition SVGs are masked onto --theme-primary so they match every theme
-.home-svg-mask {
-  flex-shrink: 0;
-  background: var(--theme-primary);
-  mask: var(--svg-mask) center / contain no-repeat;
-  -webkit-mask: var(--svg-mask) center / contain no-repeat;
-}
-
 // Classes and conditions share one tile style so both lists read as the same kind of lookup
 .home-classes-grid,
 .home-conditions-grid {
@@ -251,18 +240,6 @@
 
 .home-cta {
   padding: 0.4rem 0.9rem;
-  font-weight: 600;
-  background: var(--theme-primary);
-  border: 1px solid var(--theme-primary);
-  color: var(--theme-on-primary);
-  transition: filter 0.15s ease;
-
-  &:is(:hover, :focus-visible) {
-    background: var(--theme-primary);
-    border-color: var(--theme-primary);
-    color: var(--theme-on-primary);
-    filter: brightness(1.08);
-  }
 }
 
 .home-portal-bar {

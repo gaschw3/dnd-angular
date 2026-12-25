@@ -100,7 +100,7 @@
   &.active {
     background: var(--theme-primary);
     border-color: var(--theme-primary);
-    color: #16120e;
+    color: var(--theme-on-primary);
   }
 
   @media (pointer: coarse) {

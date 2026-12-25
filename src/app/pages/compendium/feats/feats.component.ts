@@ -49,8 +49,7 @@ const parseAsi = (part: string) => {
 @Component({
   imports: [FilterPanelComponent, ReferenceTableComponent, ReferenceTableCellDirective, ChangeBadgeComponent, SearchBarComponent, FeatComponent, StickyPaneDirective],
   selector: 'app-feats',
-  templateUrl: './feats.component.html',
-  styleUrls: ['./feats.component.scss']
+  templateUrl: './feats.component.html'
 })
 export class FeatsComponent {
   readonly isEpicBoons = inject(ActivatedRoute).snapshot.data['mode'] === 'epic-boons';

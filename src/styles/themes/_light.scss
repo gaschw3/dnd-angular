@@ -1,4 +1,6 @@
-// Standard light theme
+// Standard light theme (Aerth Day) — palette, semantic foreground overrides, and light form controls
+
+@use '../form-icons' as *;
 
 .theme-light {
   color-scheme: light;
@@ -33,10 +35,87 @@
   --theme-table-hover: rgba(0, 0, 0, 0.04);
   --theme-input-bg: #ffffff;
   --theme-input-border: rgba(43, 48, 54, 0.28);
+
+  // darker mixes for detail subtitles and card tab strips
+  --theme-subtitle-mix-pct: 50%;
+  --theme-subtitle-mix-target: #000;
+  --theme-tab-strip: color-mix(in srgb, #000 7%, transparent);
+
+  // darker semantic text & school colors
+  --change-buff: #1e7a34;
+  --change-nerf: #b82828;
+  --change-modified: #8c6200;
+  --coin-pp: #196b6b;
+  --coin-gp: #826900;
+  --coin-sp: #365780;
+  --coin-cp: #7d4708;
+
+  --school-abjuration-fg: #7a5c00;
+  --school-transmutation-fg: #9c4a08;
+  --school-illusion-fg: #0e5aa6;
+  --school-necromancy-fg: #24212b;
+  --school-necromancy-subtitle: var(--school-necromancy-fg);
+  --school-enchantment-fg: #8f1d89;
+  --school-evocation-fg: #b51f1f;
+  --school-conjuration-fg: #197312;
+  --school-divination-fg: #46505c;
+
+  .color-necromancy {
+    text-shadow: none;
+  }
+
+  .color-phb, .color-mm { color: #0b57a4 !important; }
+  .color-phb\'24, .color-mm\'24, .color-frhof, .color-fraif, .color-sato, .color-idrotf { color: #0b648f !important; }
+  .color-ggr, .color-skt, .color-bgg, .color-gos, .color-pota { color: #0a6e66 !important; }
+  .color-xge, .color-vgm, .color-lfl, .color-ai, .color-mot { color: #146e3c !important; }
+  .color-scag, .color-wdh, .color-mtf { color: #7d6400 !important; }
+  .color-efa, .color-bmt, .color-toa, .color-tce, .color-hotdq, .color-rot { color: #8f470c !important; }
+  .color-ua, .color-dmg, .color-dmg\'24, .color-ftd, .color-sotdq, .color-dsotdq, .color-tftyp, .color-erlw, .color-vrgr, .color-vamp { color: #a61e28 !important; }
+  .color-wow, .color-brew, .color-scc, .color-cos { color: #8c227e !important; }
+  .color-au, .color-rhw, .color-pl, .color-bam, .color-crcotn, .color-oota { color: #5b3896 !important; }
+  .color-mpmm, .color-egw, .color-other { color: #4a5568 !important; }
+  .color-spm { color: #8c5218 !important; }
+
+  .display-chip-btn[data-school='necromancy'] {
+    background-color: color-mix(in srgb, var(--school-necromancy) 12%, var(--theme-input-bg));
+    border-color: color-mix(in srgb, var(--school-necromancy) 45%, var(--theme-input-border));
+
+    &:hover,
+    &:focus-visible {
+      background-color: color-mix(in srgb, var(--school-necromancy) 22%, var(--theme-input-bg));
+      border-color: var(--school-necromancy);
+    }
+
+    &.active {
+      background-color: var(--school-necromancy);
+      border-color: var(--school-necromancy);
+      color: var(--school-necromancy-rim);
+    }
+  }
 }
 
-// cards get a hairline border so they stand off the grey page
-.theme-light .theme-container .card {
-  border: 1px solid #d3d8de;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+.theme-light .theme-container {
+  // cards get a hairline border so they stand off the grey page
+  .card {
+    border: 1px solid #d3d8de;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  }
+
+  // dark chevron and darker off-switch
+  .form-select {
+    --bs-form-select-bg-img: #{$select-chevron-light};
+  }
+
+  .form-switch .form-check-input {
+    --bs-form-switch-bg: #{$switch-thumb-off-light};
+
+    &:focus {
+      --bs-form-switch-bg: #{$switch-thumb-off-light};
+    }
+
+    &:checked,
+    &:checked:focus {
+      --bs-form-switch-bg: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='3' fill='%23fff'/%3e%3c/svg%3e");
+    }
+  }
 }

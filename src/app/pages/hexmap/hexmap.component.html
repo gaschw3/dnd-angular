@@ -11,7 +11,7 @@
   @if (loadError()) {
     <div class="map-load-error" role="alert">
       <span>Could not load map data.</span>
-      <button type="button" class="btn btn-sm btn-outline-light" (click)="retryLoad()">Retry</button>
+      <button type="button" class="btn btn-sm display-action-btn" (click)="retryLoad()">Retry</button>
     </div>
   }
 

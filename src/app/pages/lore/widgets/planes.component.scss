@@ -10,6 +10,10 @@
   background: color-mix(in srgb, var(--theme-surface-subtle) 48%, transparent);
 }
 
+:host-context(.theme-light) .lore-planes {
+  --planes-dream: #a21caf;
+}
+
 .lore-planes-header {
   padding: 0.7rem 1.1rem;
   border-bottom: 1px solid color-mix(in srgb, var(--theme-text-color) 12%, transparent);

@@ -2,6 +2,9 @@
 // and --theme-nav-overhang is any decoration a theme hangs below it (Arkhos's rim)
 .map-container {
   position: fixed;
+  // isolate map controls below navbar and global trays
+  isolation: isolate;
+  z-index: 0;
   // shows around a local map while it grows or shrinks
   background: var(--theme-bg-color, #272b30);
   top: calc(var(--map-top, 56px) + var(--theme-nav-overhang, 0px));

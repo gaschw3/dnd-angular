@@ -12,8 +12,7 @@ interface ItemFact {
 @Component({
   imports: [DetailHeaderComponent, EntryRendererComponent],
   selector: 'app-item',
-  templateUrl: './item.component.html',
-  styleUrls: ['./item.component.scss']
+  templateUrl: './item.component.html'
 })
 export class ItemComponent {
   readonly item = input.required<Item>();

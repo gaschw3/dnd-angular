@@ -20,7 +20,7 @@
         <div class="card-body">
           <div class="d-flex justify-content-between align-items-center mb-2">
             <h2 class="h5 mb-0">Party &amp; XP Budget</h2>
-            <span [class]="'eb-diff-badge ' + difficultyBadgeClass()">
+            <span [class]="'monster-cr-pill eb-diff-badge ' + difficultyBadgeClass()">
               {{ currEncounterDifficulty() | titlecase }}
             </span>
           </div>
@@ -31,7 +31,7 @@
               <div class="eb-party-stepper">
                 <button
                   type="button"
-                  class="btn btn-sm btn-primary display-step-btn eb-step-btn"
+                  class="btn btn-sm btn-primary display-step-btn"
                   [disabled]="partySize() <= 1"
                   (click)="stepPartySize(-1)"
                   aria-label="Decrease player count"
@@ -50,7 +50,7 @@
                 />
                 <button
                   type="button"
-                  class="btn btn-sm btn-primary display-step-btn eb-step-btn"
+                  class="btn btn-sm btn-primary display-step-btn"
                   [disabled]="partySize() >= 10"
                   (click)="stepPartySize(1)"
                   aria-label="Increase player count"
@@ -64,7 +64,7 @@
               <div class="eb-party-stepper">
                 <button
                   type="button"
-                  class="btn btn-sm btn-primary display-step-btn eb-step-btn"
+                  class="btn btn-sm btn-primary display-step-btn"
                   [disabled]="partyLevel() <= 1"
                   (click)="stepPartyLevel(-1)"
                   aria-label="Decrease party level"
@@ -83,7 +83,7 @@
                 />
                 <button
                   type="button"
-                  class="btn btn-sm btn-primary display-step-btn eb-step-btn"
+                  class="btn btn-sm btn-primary display-step-btn"
                   [disabled]="partyLevel() >= 20"
                   (click)="stepPartyLevel(1)"
                   aria-label="Increase party level"
@@ -111,34 +111,34 @@
 
           @if (ruleset() === '2024') {
             <div class="eb-budget-grid">
-              <div class="eb-budget-cell" [class.active]="currEncounterDifficulty() === 'low'">
+              <div class="eb-budget-cell display-result-row" [class.active]="currEncounterDifficulty() === 'low'">
                 <small class="opacity-75">Low</small>
                 <strong>{{ levelXp2024[partyLevel()].low * partySize() | number }}</strong>
               </div>
-              <div class="eb-budget-cell" [class.active]="currEncounterDifficulty() === 'moderate'">
+              <div class="eb-budget-cell display-result-row" [class.active]="currEncounterDifficulty() === 'moderate'">
                 <small class="opacity-75">Moderate</small>
                 <strong>{{ levelXp2024[partyLevel()].moderate * partySize() | number }}</strong>
               </div>
-              <div class="eb-budget-cell" [class.active]="currEncounterDifficulty() === 'high'">
+              <div class="eb-budget-cell display-result-row" [class.active]="currEncounterDifficulty() === 'high'">
                 <small class="opacity-75">High</small>
                 <strong>{{ levelXp2024[partyLevel()].high * partySize() | number }}</strong>
               </div>
             </div>
           } @else {
             <div class="eb-budget-grid eb-budget-grid-4">
-              <div class="eb-budget-cell" [class.active]="currEncounterDifficulty() === 'easy'">
+              <div class="eb-budget-cell display-result-row" [class.active]="currEncounterDifficulty() === 'easy'">
                 <small class="opacity-75">Easy</small>
                 <strong>{{ levelXp[partyLevel()].easy * partySize() | number }}</strong>
               </div>
-              <div class="eb-budget-cell" [class.active]="currEncounterDifficulty() === 'medium'">
+              <div class="eb-budget-cell display-result-row" [class.active]="currEncounterDifficulty() === 'medium'">
                 <small class="opacity-75">Medium</small>
                 <strong>{{ levelXp[partyLevel()].medium * partySize() | number }}</strong>
               </div>
-              <div class="eb-budget-cell" [class.active]="currEncounterDifficulty() === 'hard'">
+              <div class="eb-budget-cell display-result-row" [class.active]="currEncounterDifficulty() === 'hard'">
                 <small class="opacity-75">Hard</small>
                 <strong>{{ levelXp[partyLevel()].hard * partySize() | number }}</strong>
               </div>
-              <div class="eb-budget-cell" [class.active]="currEncounterDifficulty() === 'deadly'">
+              <div class="eb-budget-cell display-result-row" [class.active]="currEncounterDifficulty() === 'deadly'">
                 <small class="opacity-75">Deadly</small>
                 <strong>{{ levelXp[partyLevel()].deadly * partySize() | number }}</strong>
               </div>
@@ -206,7 +206,7 @@
 
             <div class="eb-monster-list">
               @for (entry of currEncounter(); track entry.monster.id; let i = $index) {
-                <div class="eb-monster-row" [class.active]="currMonster()?.id === entry.monster.id">
+                <div class="eb-monster-row display-result-row" [class.active]="currMonster()?.id === entry.monster.id">
                   <div
                     class="eb-monster-info"
                     role="button"
@@ -215,7 +215,7 @@
                     (keydown.enter)="setCurrMonster(entry.monster)"
                     (keydown.space)="$event.preventDefault(); setCurrMonster(entry.monster)"
                   >
-                    <div class="eb-monster-name">{{ entry.monster.name }}</div>
+                    <div class="eb-monster-name text-truncate">{{ entry.monster.name }}</div>
                     <small class="opacity-75">
                       CR {{ entry.monster.crLabel }} · {{ getXpByCr(entry.monster.cr) | number }} XP
                     </small>
@@ -223,7 +223,7 @@
                   <div class="eb-qty-controls">
                     <button
                       type="button"
-                      class="btn btn-sm btn-primary display-step-btn eb-step-btn"
+                      class="btn btn-sm btn-primary display-step-btn"
                       (click)="encounterChange(i, -1)"
                       [attr.aria-label]="'Decrease ' + entry.monster.name + ' count'"
                     >
@@ -239,7 +239,7 @@
                     />
                     <button
                       type="button"
-                      class="btn btn-sm btn-primary display-step-btn eb-step-btn"
+                      class="btn btn-sm btn-primary display-step-btn"
                       (click)="encounterChange(i, 1)"
                       [attr.aria-label]="'Increase ' + entry.monster.name + ' count'"
                     >
@@ -247,7 +247,7 @@
                     </button>
                     <button
                       type="button"
-                      class="btn btn-sm btn-outline-danger display-step-btn eb-step-btn ms-1"
+                      class="btn btn-sm btn-outline-danger display-step-btn ms-1"
                       (click)="removeMonster(i)"
                       [attr.aria-label]="'Remove ' + entry.monster.name"
                       title="Remove"
@@ -291,7 +291,7 @@
             <h2 class="h5 mb-2">Saved Encounters</h2>
             <div class="eb-saved-list">
               @for (saved of savedEncounters(); track saved.id) {
-                <div class="eb-saved-row">
+                <div class="eb-saved-row display-result-row">
                   <button
                     type="button"
                     class="eb-saved-load text-start flex-grow-1"
@@ -304,7 +304,7 @@
                   </button>
                   <button
                     type="button"
-                    class="btn btn-sm btn-outline-danger display-step-btn eb-step-btn ms-2"
+                    class="btn btn-sm btn-outline-danger display-step-btn ms-2"
                     (click)="deleteSavedEncounter(saved.id)"
                     aria-label="Delete saved encounter"
                     title="Delete"
@@ -349,22 +349,22 @@
           <div class="card-body py-2 px-3">
             @if (ruleset() === '2024') {
               <div class="eb-legend-grid">
-                <div class="eb-legend-item"><span class="cr-pill cr-pill--deadly">High</span> <span>1 = high challenge</span></div>
-                <div class="eb-legend-item"><span class="cr-pill cr-pill--medium">Moderate</span> <span>1 = moderate challenge</span></div>
-                <div class="eb-legend-item"><span class="cr-pill cr-pill--easy">Low</span> <span>1 = low challenge</span></div>
-                <div class="eb-legend-item"><span class="cr-pill cr-pill--pair">Pair</span> <span>2 = moderate challenge</span></div>
-                <div class="eb-legend-item"><span class="cr-pill cr-pill--group">Group</span> <span>4 = moderate challenge</span></div>
-                <div class="eb-legend-item"><span class="cr-pill cr-pill--trivial">Trivial</span> <span>8+ = moderate challenge</span></div>
+                <div class="eb-legend-item"><span class="monster-cr-pill cr-pill monster-cr-deadly">High</span> <span>1 = high challenge</span></div>
+                <div class="eb-legend-item"><span class="monster-cr-pill cr-pill monster-cr-medium">Moderate</span> <span>1 = moderate challenge</span></div>
+                <div class="eb-legend-item"><span class="monster-cr-pill cr-pill monster-cr-easy">Low</span> <span>1 = low challenge</span></div>
+                <div class="eb-legend-item"><span class="monster-cr-pill cr-pill monster-cr-pair">Pair</span> <span>2 = moderate challenge</span></div>
+                <div class="eb-legend-item"><span class="monster-cr-pill cr-pill monster-cr-group">Group</span> <span>4 = moderate challenge</span></div>
+                <div class="eb-legend-item"><span class="monster-cr-pill cr-pill monster-cr-trivial">Trivial</span> <span>8+ = moderate challenge</span></div>
               </div>
             } @else {
               <div class="eb-legend-grid">
-                <div class="eb-legend-item"><span class="cr-pill cr-pill--deadly">Deadly</span> <span>1 = deadly challenge</span></div>
-                <div class="eb-legend-item"><span class="cr-pill cr-pill--hard">Hard</span> <span>1 = hard challenge</span></div>
-                <div class="eb-legend-item"><span class="cr-pill cr-pill--medium">Medium</span> <span>1 = medium challenge</span></div>
-                <div class="eb-legend-item"><span class="cr-pill cr-pill--easy">Easy</span> <span>1 = easy challenge</span></div>
-                <div class="eb-legend-item"><span class="cr-pill cr-pill--pair">Pair</span> <span>2 = medium challenge</span></div>
-                <div class="eb-legend-item"><span class="cr-pill cr-pill--group">Group</span> <span>4 = medium challenge</span></div>
-                <div class="eb-legend-item"><span class="cr-pill cr-pill--trivial">Trivial</span> <span>8+ = medium challenge</span></div>
+                <div class="eb-legend-item"><span class="monster-cr-pill cr-pill monster-cr-deadly">Deadly</span> <span>1 = deadly challenge</span></div>
+                <div class="eb-legend-item"><span class="monster-cr-pill cr-pill monster-cr-hard">Hard</span> <span>1 = hard challenge</span></div>
+                <div class="eb-legend-item"><span class="monster-cr-pill cr-pill monster-cr-medium">Medium</span> <span>1 = medium challenge</span></div>
+                <div class="eb-legend-item"><span class="monster-cr-pill cr-pill monster-cr-easy">Easy</span> <span>1 = easy challenge</span></div>
+                <div class="eb-legend-item"><span class="monster-cr-pill cr-pill monster-cr-pair">Pair</span> <span>2 = medium challenge</span></div>
+                <div class="eb-legend-item"><span class="monster-cr-pill cr-pill monster-cr-group">Group</span> <span>4 = medium challenge</span></div>
+                <div class="eb-legend-item"><span class="monster-cr-pill cr-pill monster-cr-trivial">Trivial</span> <span>8+ = medium challenge</span></div>
               </div>
             }
           </div>
@@ -402,7 +402,7 @@
               >
                 <ng-template appTableCell="cr" let-monster>
                   <span
-                    [class]="'cr-pill cr-pill--' + getMonsterDifficulty(monster.cr)"
+                    [class]="'monster-cr-pill cr-pill monster-cr-' + getMonsterDifficulty(monster.cr)"
                     [title]="'CR ' + monster.crLabel"
                   >{{ monster.cr }}</span>
                 </ng-template>

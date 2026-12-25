@@ -31,10 +31,6 @@
   user-select: none;
 }
 
-.lore-heptagram-halo {
-  fill: url(#lore-heptagram-halo);
-}
-
 .lore-heptagram-ring {
   fill: none;
   stroke: color-mix(in srgb, var(--theme-text-color) 16%, transparent);
@@ -67,7 +63,7 @@
     stroke-dasharray: 4 4;
 
     &.is-highlighted {
-      stroke: #e05252;
+      stroke: var(--change-nerf);
       stroke-width: 2.25;
       stroke-dasharray: 5 3;
       opacity: 1;
@@ -93,6 +89,9 @@
 
 // Per-school accent variables with dark/light legibility
 .lore-heptagram {
+  --octarine-color: #8355a1;
+  --octarine-rim: #bbff00;
+
   .tone-abjuration { --node-color: var(--school-abjuration); --node-rim: #c9b468; }
   .tone-transmutation { --node-color: var(--school-transmutation); --node-rim: var(--school-transmutation); }
   .tone-illusion { --node-color: var(--school-illusion); --node-rim: var(--school-illusion); }
@@ -101,10 +100,13 @@
   .tone-evocation { --node-color: var(--school-evocation); --node-rim: var(--school-evocation); }
   .tone-conjuration { --node-color: var(--school-conjuration); --node-rim: var(--school-conjuration); }
   .tone-divination { --node-color: var(--school-divination); --node-rim: var(--school-divination); }
-  .tone-octarine { --node-color: #8355a1; --node-rim: #bbff00; }
+  .tone-octarine { --node-color: var(--octarine-color); --node-rim: var(--octarine-rim); }
 }
 
 .theme-light .lore-heptagram {
+  --octarine-color: #9e2bb8;
+  --octarine-rim: #0c9c87;
+
   .tone-abjuration { --node-color: #b8911a; --node-rim: #7a5c00; }
   .tone-transmutation { --node-color: #c25e10; --node-rim: #9c4a08; }
   .tone-illusion { --node-color: #166ec7; --node-rim: #0e5aa6; }
@@ -113,7 +115,6 @@
   .tone-evocation { --node-color: #c92a2a; --node-rim: #b51f1f; }
   .tone-conjuration { --node-color: #218c19; --node-rim: #197312; }
   .tone-divination { --node-color: #5b6673; --node-rim: #46505c; }
-  .tone-octarine { --node-color: #9e2bb8; --node-rim: #0c9c87; }
 }
 
 .lore-heptagram-node {
@@ -186,13 +187,6 @@
       stroke: var(--node-rim);
       stroke-width: 1.75;
     }
-
-    .lore-heptagram-center-glyph {
-      fill: var(--theme-header-color);
-      font-size: 10.5px;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-    }
   }
 }
 
@@ -222,15 +216,15 @@
   }
 
   &.is-enemy::before {
-    border-top: 2px dashed #e05252;
+    border-top: 2px dashed var(--change-nerf);
   }
 
   &.is-center::before {
     width: 8px;
     height: 8px;
     border-radius: 50%;
-    border: 1.5px solid #6ef0d2;
-    background: #d772e8;
+    border: 1.5px solid var(--octarine-rim);
+    background: var(--octarine-color);
   }
 }
 
@@ -330,7 +324,7 @@
   }
 
   &.is-enemy {
-    color: #e05252;
+    color: var(--change-nerf);
   }
 }
 

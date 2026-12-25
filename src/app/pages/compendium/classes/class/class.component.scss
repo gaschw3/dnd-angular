@@ -17,7 +17,7 @@
 
   &:hover,
   &:focus-visible {
-    background-color: var(--theme-table-hover, rgba(255, 255, 255, 0.06));
+    background-color: var(--theme-table-hover);
   }
 }
 
@@ -41,7 +41,7 @@
 
 .class-sticky-sidebar {
   top: 70px;
-  z-index: 800;
+  z-index: var(--z-sidebar);
 
   @media (min-width: 992px) {
     max-height: calc(100vh - 85px);
@@ -67,19 +67,19 @@
   border: none;
 
   &:hover {
-    background-color: var(--theme-table-hover, rgba(255, 255, 255, 0.08));
-    color: var(--theme-text-link-color, var(--theme-text-color));
+    background-color: var(--theme-table-hover);
+    color: var(--theme-text-link-color);
   }
 
   &.active {
-    background-color: var(--theme-table-active, rgba(255, 255, 255, 0.14));
-    color: var(--theme-text-link-color, var(--theme-text-color));
+    background-color: var(--theme-table-active);
+    color: var(--theme-text-link-color);
     font-weight: 600;
   }
 
   &.outline-subclass {
     padding-left: 1rem;
-    border-left: 2px solid var(--theme-secondary, var(--theme-primary));
+    border-left: 2px solid var(--theme-secondary);
     border-top-left-radius: 0;
     border-bottom-left-radius: 0;
   }
@@ -91,14 +91,11 @@
   font-weight: 600;
   padding: 0.08rem 0.35rem;
   border-radius: 999px;
-  background-color: var(--theme-input-bg, rgba(0, 0, 0, 0.2));
-  border: 1px solid var(--theme-input-border, rgba(255, 255, 255, 0.18));
+  background-color: var(--theme-input-bg);
+  border: 1px solid var(--theme-input-border);
   color: var(--theme-text-color);
 }
 
 .outline-name {
   min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
 }

@@ -7,8 +7,6 @@
 # css files compiled by VSCode extension aren't wanted in github
 *.css
 *.css.map
-# one special case css file for Phyrexian fonts
-!/src/assets/fonts/fonts.css
 
 # dependencies
 /node_modules

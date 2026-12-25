@@ -238,28 +238,16 @@ $houses: (
 
 // Aldovia has a light gold navbar over a dark body; match its navbar controls to the gold bar
 .theme-royal .theme-container .navbar {
-  .nav-search-group .input-group-text {
-    background-color: #d4b56a;
-    color: #2e1842;
-    border-color: rgba(46, 24, 66, 0.35);
-  }
-
-  .nav-search-trigger {
-    background-color: #ece0c2;
-    color: #1f1426;
-    border-color: rgba(46, 24, 66, 0.35);
-
-    &:hover,
-    &:focus-visible {
-      border-color: #4b2470;
-    }
-  }
-
-  .nav-kbd {
-    background-color: #dcc68c;
-    border-color: rgba(46, 24, 66, 0.3);
-    color: #2e1842;
-  }
+  @include shared.light-navbar-search(
+    $group-bg: #d4b56a,
+    $trigger-bg: #ece0c2,
+    $kbd-bg: #dcc68c,
+    $text: #1f1426,
+    $group-text: #2e1842,
+    $border: rgba(46, 24, 66, 0.35),
+    $kbd-border: rgba(46, 24, 66, 0.3),
+    $focus: #4b2470
+  );
 
   .dropdown-menu {
     border-color: rgba(46, 24, 66, 0.3);

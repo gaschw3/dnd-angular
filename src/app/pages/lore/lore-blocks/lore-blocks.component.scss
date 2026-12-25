@@ -344,6 +344,10 @@
       outline: 1px solid var(--theme-primary);
       outline-offset: -1px;
       animation: lore-row-flash 0.55s ease-out;
+
+      @media (prefers-reduced-motion: reduce) {
+        animation: none;
+      }
     }
   }
 }

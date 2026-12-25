@@ -30,13 +30,6 @@
   }
 }
 
-// Style when nothing here is generated; pointer events go to the row so its tooltip still explains why
-.display-chip-btn:disabled {
-  opacity: 0.4;
-  cursor: not-allowed;
-  pointer-events: none;
-}
-
 // two columns once there's room
 .ng-name-grid {
   display: grid;
@@ -65,7 +58,7 @@
   }
 
   &.copied {
-    background-color: color-mix(in srgb, var(--theme-primary) 18%, var(--theme-input-bg, rgba(0, 0, 0, 0.15)));
+    background-color: color-mix(in srgb, var(--theme-primary) 18%, var(--theme-input-bg));
     border-color: var(--theme-primary);
   }
 }

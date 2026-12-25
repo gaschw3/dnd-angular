@@ -7,7 +7,7 @@
 
 .subclass-picker-inline-label,
 .subclass-picker-title {
-  color: var(--theme-secondary, var(--theme-primary));
+  color: var(--theme-secondary);
   font-weight: 600;
 }
 
@@ -26,40 +26,18 @@
   flex-shrink: 0;
 }
 
-.subclass-picker-ctrl-btn {
-  padding: 0 0.25rem;
-  color: var(--theme-link-color);
-  text-decoration: none;
-
-  &:hover:not(:disabled) {
-    color: var(--theme-link-hover, var(--theme-primary));
-    text-decoration: underline;
-  }
-
-  &:disabled {
-    opacity: 0.4;
-    pointer-events: none;
-  }
-}
-
 .subclass-picker-sep {
   opacity: 0.45;
 }
 
-.subclass-picker-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.35rem;
-}
-
-// source book after the subclass name, e.g. "XGE" or "PHB'24"
+// source after the subclass name, e.g. "XGE" or "PHB'24"
 .subclass-source {
   font-size: 0.7em;
   font-weight: 600;
   letter-spacing: 0.03em;
 }
 
-// border tint: 2024 rules use blue vs 2014 stuff is yellow
+// border tint: 2024 rules use blue vs 2014 stuff in yellow
 .display-chip-btn.subclass-new {
   --edition-color: #38bdf8;
 }
@@ -82,7 +60,7 @@
 .subclass-picker-subclass-only-row {
   margin: 0.6rem 0 0.1rem;
   padding-top: 0.5rem;
-  border-top: 1px solid var(--theme-input-border, rgba(127, 127, 127, 0.3));
+  border-top: 1px solid var(--theme-input-border);
 }
 
 .subclass-picker-subclass-only {

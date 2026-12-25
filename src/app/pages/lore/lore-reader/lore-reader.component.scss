@@ -76,7 +76,7 @@ a.lore-crumb-cat {
   border: 1px dashed color-mix(in srgb, #e09f3e 70%, transparent);
   background: color-mix(in srgb, #e09f3e 16%, transparent);
   color: color-mix(in srgb, #e09f3e 72%, var(--theme-text-color));
-  font-family: var(--theme-body-font, inherit);
+  font-family: var(--bs-body-font-family);
   font-size: 0.66rem;
   font-weight: 700;
   text-transform: uppercase;

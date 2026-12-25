@@ -2,7 +2,7 @@
   @if (inline()) {
     <div class="subclass-picker-inline mb-3">
       <span class="subclass-picker-inline-label">{{ subclassTitle() }}:</span>
-      <div class="subclass-picker-chips">
+      <div class="display-chip-row">
         @for (subclass of subclasses(); track subclass.shortName) {
           <button
             type="button"
@@ -23,7 +23,7 @@
       <div class="subclass-picker-controls">
         <button
           type="button"
-          class="btn btn-sm btn-link subclass-picker-ctrl-btn"
+          class="btn btn-sm btn-link display-clear-btn"
           [disabled]="allSelected()"
           (click)="selectAll()"
         >
@@ -32,7 +32,7 @@
         <span class="subclass-picker-sep" aria-hidden="true">·</span>
         <button
           type="button"
-          class="btn btn-sm btn-link subclass-picker-ctrl-btn"
+          class="btn btn-sm btn-link display-clear-btn"
           [disabled]="!hasSelection()"
           (click)="clearAll()"
         >
@@ -50,7 +50,7 @@
           <div class="subclass-picker-controls">
             <button
               type="button"
-              class="btn btn-sm btn-link subclass-picker-ctrl-btn"
+              class="btn btn-sm btn-link display-clear-btn"
               [disabled]="allSelected()"
               (click)="selectAll()"
             >
@@ -59,7 +59,7 @@
             <span class="subclass-picker-sep" aria-hidden="true">·</span>
             <button
               type="button"
-              class="btn btn-sm btn-link subclass-picker-ctrl-btn"
+              class="btn btn-sm btn-link display-clear-btn"
               [disabled]="!hasSelection()"
               (click)="clearAll()"
             >
@@ -67,7 +67,7 @@
             </button>
           </div>
         </div>
-        <div class="subclass-picker-chips">
+        <div class="display-chip-row">
           @for (subclass of subclasses(); track subclass.shortName) {
             <button
               type="button"

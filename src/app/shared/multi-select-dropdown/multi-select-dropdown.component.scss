@@ -13,8 +13,8 @@
   flex: 1 0 100%;
   padding: 0.65rem;
   border-radius: 0.5rem;
-  background-color: var(--theme-input-bg, rgba(0, 0, 0, 0.15));
-  border: 1px solid var(--theme-input-border, rgba(255, 255, 255, 0.2));
+  background-color: var(--theme-input-bg);
+  border: 1px solid var(--theme-input-border);
 }
 
 @media (min-width: 992px) {
@@ -27,13 +27,13 @@
     position: absolute;
     top: calc(100% + 0.35rem);
     left: 0;
-    z-index: 900;
+    z-index: var(--z-dropdown);
     width: max-content;
     max-width: 27rem;
     max-height: 70vh;
     overflow-y: auto;
     background-color: var(--theme-card-color);
-    border-color: color-mix(in srgb, var(--theme-primary) 30%, var(--theme-input-border, rgba(255, 255, 255, 0.2)));
+    border-color: color-mix(in srgb, var(--theme-primary) 30%, var(--theme-input-border));
     box-shadow: 0 0.35rem 1rem rgba(0, 0, 0, 0.35);
 
     &.align-end {
@@ -102,5 +102,5 @@
   display: flex;
   margin-top: 0.55rem;
   padding-top: 0.4rem;
-  border-top: 1px solid var(--theme-input-border, rgba(255, 255, 255, 0.2));
+  border-top: 1px solid var(--theme-input-border);
 }

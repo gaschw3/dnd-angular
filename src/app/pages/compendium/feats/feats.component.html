@@ -27,7 +27,8 @@
         @for (asi of asiOptions; track asi.key) {
           <button
             type="button"
-            class="display-chip-btn feat-asi-chip"
+            class="display-chip-btn display-chip-fixed"
+            [style.--chip-min-w]="'2.6rem'"
             [class.active]="filters.values.asi().includes(asi.key)"
             [attr.aria-pressed]="filters.values.asi().includes(asi.key)"
             (click)="filters.toggle('asi', asi.key)"

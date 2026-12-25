@@ -119,6 +119,79 @@
     color: var(--theme-text-link-color, #fff);
     font-weight: 600;
   }
+
+  // pointer-events pass through so a wrapper's tooltip works
+  &:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+}
+
+.display-chip-fixed {
+  min-width: var(--chip-min-w, 2.4rem);
+  justify-content: center;
+  padding-inline: 0.5rem;
+}
+
+// Solid accent CTA button (unlike .btn-primary, which themes paint as a muted gradient)
+.display-primary-btn {
+  background: var(--theme-primary);
+  border: 1px solid var(--theme-primary);
+  color: var(--theme-on-primary);
+  font-weight: 600;
+  transition: filter 0.15s ease;
+
+  &:is(:hover, :focus-visible, :active) {
+    background: var(--theme-primary);
+    border-color: var(--theme-primary);
+    color: var(--theme-on-primary);
+    filter: brightness(1.08);
+  }
+
+  // Bootstrap drops the outline from every .btn, and its focus ring needs a color variant
+  &:focus-visible {
+    outline: 2px solid var(--theme-text-color);
+    outline-offset: 2px;
+  }
+}
+
+// Shared panel styling for floating shell overlays (dice tray, hover card, update banner, quick search)
+.display-floating-panel {
+  border-radius: 0.5rem;
+  border: 1px solid var(--theme-input-border);
+  background-color: var(--theme-card-color);
+  color: var(--theme-text-color);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+}
+
+// Small uppercase category tag used in quick search and pinned pages
+.display-category-badge {
+  display: inline-block;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 0.08rem 0.42rem;
+  border-radius: 0.25rem;
+  background: var(--theme-surface-subtle);
+  color: var(--theme-surface-subtle-text);
+  font-weight: 600;
+}
+
+.display-chevron {
+  transition: transform 0.2s ease;
+
+  &.collapsed {
+    transform: rotate(-90deg);
+  }
+}
+
+// Monochrome SVG tinted with --svg-mask-color (defaults to --theme-primary)
+.display-svg-mask {
+  flex-shrink: 0;
+  background: var(--svg-mask-color, var(--theme-primary));
+  mask: var(--svg-mask) center / contain no-repeat;
+  -webkit-mask: var(--svg-mask) center / contain no-repeat;
 }
 
 .display-action-btn {
@@ -139,7 +212,15 @@
 }
 
 // Shared stepper buttons, reset buttons, and number inputs
+.display-stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
 .btn.display-step-btn {
+  width: 1.85rem;
+  height: 1.85rem;
   padding: 0;
   display: inline-flex;
   align-items: center;
@@ -149,16 +230,16 @@
     opacity: 0.35;
     background: transparent !important;
     background-image: none !important;
-    border-color: var(--theme-input-border, rgba(255, 255, 255, 0.2)) !important;
-    color: var(--theme-text-color, #999) !important;
+    border-color: var(--theme-input-border) !important;
+    color: var(--theme-text-color) !important;
     cursor: not-allowed;
   }
 }
 
 .btn.display-reset-btn:disabled {
   opacity: 0.4;
-  border-color: var(--theme-input-border, rgba(255, 255, 255, 0.2)) !important;
-  color: var(--theme-text-color, #999) !important;
+  border-color: var(--theme-input-border) !important;
+  color: var(--theme-text-color) !important;
   cursor: not-allowed;
 }
 
@@ -267,9 +348,14 @@
   color: var(--theme-link-color);
   text-decoration: none;
 
-  &:hover {
+  &:hover:not(:disabled) {
     color: var(--theme-link-hover, var(--theme-primary));
     text-decoration: underline;
+  }
+
+  &:disabled {
+    opacity: 0.4;
+    pointer-events: none;
   }
 }
 
@@ -365,12 +451,12 @@ $change-variants: (
 
 .display-chip-btn[data-school='necromancy'] {
   --chip-active-text: var(--school-necromancy-rim);
-  background-color: color-mix(in srgb, var(--school-necromancy) 45%, var(--theme-input-bg, rgba(0, 0, 0, 0.18)));
-  border-color: color-mix(in srgb, var(--school-necromancy-rim) 55%, var(--theme-input-border, rgba(255, 255, 255, 0.2)));
+  background-color: color-mix(in srgb, var(--school-necromancy) 45%, var(--theme-input-bg));
+  border-color: color-mix(in srgb, var(--school-necromancy-rim) 55%, var(--theme-input-border));
 
   &:hover,
   &:focus-visible {
-    background-color: color-mix(in srgb, var(--school-necromancy) 75%, var(--theme-input-bg, rgba(0, 0, 0, 0.18)));
+    background-color: color-mix(in srgb, var(--school-necromancy) 75%, var(--theme-input-bg));
     border-color: var(--school-necromancy-rim);
   }
 
@@ -379,25 +465,6 @@ $change-variants: (
     border-color: var(--school-necromancy-rim);
     box-shadow: 0 0 0 1px color-mix(in srgb, var(--school-necromancy-rim) 70%, transparent);
     color: var(--school-necromancy-rim);
-  }
-}
-
-.theme-light {
-  .display-chip-btn[data-school='necromancy'] {
-    background-color: color-mix(in srgb, var(--school-necromancy) 12%, var(--theme-input-bg));
-    border-color: color-mix(in srgb, var(--school-necromancy) 45%, var(--theme-input-border));
-
-    &:hover,
-    &:focus-visible {
-      background-color: color-mix(in srgb, var(--school-necromancy) 22%, var(--theme-input-bg));
-      border-color: var(--school-necromancy);
-    }
-
-    &.active {
-      background-color: var(--school-necromancy);
-      border-color: var(--school-necromancy);
-      color: var(--school-necromancy-rim);
-    }
   }
 }
 
@@ -444,7 +511,7 @@ $change-variants: (
   }
 }
 
-// Colored rarity pills and filter chips for Items table
+// Colored rarity pills, filter chips, and detail-header accents for items
 @each $rarity in $item-rarities {
   .item-rarity-#{$rarity} {
     background-color: var(--rarity-#{$rarity});
@@ -452,6 +519,12 @@ $change-variants: (
 
   .display-chip-btn[data-rarity='#{$rarity}'] {
     --chip-color: var(--rarity-#{$rarity});
+  }
+
+  // the subtitle uses rarity color, pushed toward the theme's mix target so it reads on themed cards
+  .item-rarity-accent-#{$rarity} {
+    --detail-header-accent: var(--rarity-#{$rarity});
+    --detail-header-subtitle-color: color-mix(in srgb, var(--rarity-#{$rarity}) var(--theme-subtitle-mix-pct), var(--theme-subtitle-mix-target));
   }
 }
 

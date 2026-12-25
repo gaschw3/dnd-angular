@@ -4,8 +4,7 @@
 
 .feature {
   position: relative;
-  scroll-margin-top: 85px;
-  margin-bottom: .25rem;
+  margin-bottom: 0.25rem;
 
   &:last-child {
     margin-bottom: 0;
@@ -13,7 +12,7 @@
 
   h3 {
     font-size: 1.4rem;
-    border-bottom: 1px solid var(--theme-input-border, currentColor);
+    border-bottom: 1px solid var(--theme-input-border);
     padding-bottom: 0.25rem;
     margin-bottom: 0.5rem;
   }
@@ -25,7 +24,7 @@
 
 .subclass {
   padding-left: 1rem;
-  border-left: 3px solid var(--theme-secondary, var(--theme-primary));
+  border-left: 3px solid var(--theme-secondary);
 
   h3 {
     border-bottom: none;
@@ -35,7 +34,7 @@
 .subsubclass {
   margin-left: 1rem;
   padding-left: 0.75rem;
-  border-left: 2px solid var(--theme-input-border, rgba(255, 255, 255, 0.2));
+  border-left: 2px solid var(--theme-input-border);
 
   h3 {
     border-bottom: none;

@@ -6,7 +6,7 @@
   transition: transform 0.15s ease-out;
 
   &:hover {
-    transform: scale(3);
+    transform: scale(var(--monster-token-hover-scale, 3));
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -51,11 +51,12 @@ $token-sizes: (
   }
 
   > :nth-child(2) {
-    flex: 0 0 max(50%, 9.75rem); // the least that fits "Initiative +16 (26)"
+    flex: 0 0 max(50%, 9.75rem); // the smallest size that still fits the longest init text "Initiative +16 (26)"
   }
 }
 
-// reads across as Str Dex Con over Int Wis Cha; narrow cards read the same two groups down instead
+// reads across as Str Dex Con over Int Wis Cha
+// narrow cards read down instead
 .monster-ability-grid {
   display: grid;
   grid-template: repeat(3, auto) / repeat(2, minmax(0, 1fr));
@@ -108,7 +109,7 @@ $token-sizes: (
   }
 }
 
-// only the top row shows its column headings; screen readers get them all
+// only the top row shows column headings
 .monster-ability-heading {
   position: absolute;
   width: 1px;
@@ -164,11 +165,11 @@ $token-sizes: (
   margin-bottom: 0;
 }
 
-// A strip along the card's top edge. The open tab has no background or bottom line of its own, so it's simply
-// part of the card, whatever the theme puts behind it.
+// A strip along the card's top edge. 
+//The open tab has no background or bottom line so it looks like part of the card
 .monster-tabs {
   --tab-line: color-mix(in srgb, var(--theme-text-color) 22%, transparent);
-  --tab-strip: color-mix(in srgb, #000 22%, transparent);
+  --tab-strip: var(--theme-tab-strip);
   display: flex;
   overflow: hidden;
   border-radius: var(--bs-card-inner-border-radius) var(--bs-card-inner-border-radius) 0 0;
@@ -191,7 +192,7 @@ $token-sizes: (
   font-weight: 600;
 
   &:hover {
-    color: var(--theme-text-link-color, var(--theme-text-color));
+    color: var(--theme-text-link-color);
   }
 
   &:focus-visible {
@@ -202,10 +203,6 @@ $token-sizes: (
   &.is-active {
     border-bottom-color: transparent;
     background-color: transparent;
-    color: var(--theme-text-link-color, var(--theme-text-color));
+    color: var(--theme-text-link-color);
   }
-}
-
-:host-context(.theme-light) .monster-tabs {
-  --tab-strip: color-mix(in srgb, #000 7%, transparent);
 }

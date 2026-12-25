@@ -141,6 +141,10 @@
   margin-top: 0.4rem;
   animation: lore-koan-fade 0.24s ease;
 
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+
   .lore-koan-section:first-child {
     margin-top: 0.5rem;
     border-top: 0;

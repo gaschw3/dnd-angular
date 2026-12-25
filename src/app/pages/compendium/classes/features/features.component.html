@@ -4,7 +4,7 @@
       @for (feature of features(); track feature.id) {
         <section
           #featureEl
-          class="feature"
+          class="feature display-detail-anchor"
           [class.subclass]="(feature.subclassShortName && feature.header) || feature.header === 1"
           [class.subsubclass]="feature.header === 3"
           [id]="feature.id"

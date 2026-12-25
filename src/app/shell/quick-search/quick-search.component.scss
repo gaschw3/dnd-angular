@@ -19,9 +19,6 @@
   max-height: 78vh;
   display: flex;
   flex-direction: column;
-  background: var(--theme-card-color, #2b3035);
-  color: var(--theme-text-color, #eee);
-  border: 1px solid var(--theme-input-border, rgba(255, 255, 255, 0.2));
   border-radius: 0.6rem;
   box-shadow: 0 16px 48px rgba(0, 0, 0, 0.55);
   overflow: hidden;
@@ -31,12 +28,12 @@
   display: flex;
   align-items: center;
   padding: 0.75rem 1rem;
-  border-bottom: 1px solid var(--theme-input-border, rgba(255, 255, 255, 0.15));
+  border-bottom: 1px solid var(--theme-input-border);
   gap: 0.65rem;
 }
 
 .qs-icon {
-  color: var(--theme-primary, #62c462);
+  color: var(--theme-primary);
   font-size: 1.05rem;
 }
 
@@ -46,45 +43,48 @@
   background: transparent;
   border: none;
   outline: none;
-  color: var(--theme-text-link-color, #fff);
+  color: var(--theme-text-link-color);
   font-size: 1.05rem;
 
   &::placeholder {
-    color: var(--theme-text-color, #aaa);
+    color: var(--theme-text-color);
     opacity: 0.7;
   }
 }
 
 .qs-clear,
 .qs-close {
-  border: 1px solid var(--theme-input-border, rgba(255, 255, 255, 0.2));
+  border: 1px solid var(--theme-input-border);
   border-radius: 0.25rem;
   font-size: 0.75rem;
   line-height: 1.2;
   cursor: pointer;
   padding: 0.2rem 0.5rem;
 
-  &:hover {
-    color: var(--theme-text-link-color, #fff);
+  &:hover,
+  &:focus-visible {
+    color: var(--theme-text-link-color);
   }
 }
 
 .qs-clear {
   background: transparent;
-  color: var(--theme-text-color, #ccc);
+  color: var(--theme-text-color);
 
-  &:hover {
-    border-color: var(--theme-secondary, #5bc0de);
+  &:hover,
+  &:focus-visible {
+    border-color: var(--theme-secondary);
   }
 }
 
 .qs-close {
-  background: var(--theme-surface-subtle, #3a3f44);
-  color: var(--theme-surface-subtle-text, #fff);
+  background: var(--theme-surface-subtle);
+  color: var(--theme-surface-subtle-text);
   font-weight: 600;
 
-  &:hover {
-    border-color: var(--theme-primary, #62c462);
+  &:hover,
+  &:focus-visible {
+    border-color: var(--theme-primary);
   }
 }
 
@@ -97,22 +97,22 @@
   flex-wrap: wrap;
   gap: 0.35rem;
   padding: 0.5rem 1rem;
-  border-bottom: 1px solid var(--theme-input-border, rgba(255, 255, 255, 0.12));
+  border-bottom: 1px solid var(--theme-input-border);
 }
 
 .qs-cat-pill {
   background: transparent;
-  border: 1px solid var(--theme-input-border, rgba(255, 255, 255, 0.2));
-  color: var(--theme-text-color, #ccc);
+  border: 1px solid var(--theme-input-border);
+  color: var(--theme-text-color);
   border-radius: 999px;
   padding: 0.15rem 0.65rem;
   font-size: 0.78rem;
   cursor: pointer;
 
   &.active {
-    background: var(--theme-primary, #62c462);
-    border-color: var(--theme-primary, #62c462);
-    color: var(--theme-on-primary, #111);
+    background: var(--theme-primary);
+    border-color: var(--theme-primary);
+    color: var(--theme-on-primary);
     font-weight: 600;
   }
 }
@@ -139,7 +139,7 @@
 
   &.active,
   &:hover {
-    background: var(--theme-table-hover, rgba(255, 255, 255, 0.08));
+    background: var(--theme-table-hover);
   }
 }
 
@@ -151,20 +151,9 @@
   min-width: 0;
 }
 
-.qs-badge {
-  font-size: 0.7rem;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  padding: 0.1rem 0.45rem;
-  border-radius: 0.25rem;
-  background: var(--theme-surface-subtle, #3a3f44);
-  color: var(--theme-surface-subtle-text, #fff);
-  font-weight: 600;
-}
-
 .qs-name {
   font-weight: 600;
-  color: var(--theme-text-link-color, #fff);
+  color: var(--theme-text-link-color);
 }
 
 .qs-alias,
@@ -176,7 +165,7 @@
 .qs-pin-btn {
   background: transparent;
   border: none;
-  color: var(--theme-text-color, #aaa);
+  color: var(--theme-text-color);
   opacity: 0.55;
   cursor: pointer;
   padding: 0.25rem 0.4rem;
@@ -189,14 +178,15 @@
     transition: transform 0.15s ease;
   }
 
-  &:hover {
+  &:hover,
+  &:focus-visible {
     opacity: 0.95;
-    color: var(--theme-primary, #62c462);
+    color: var(--theme-primary);
   }
 
   &.pinned {
     opacity: 1;
-    color: var(--theme-primary, #62c462);
+    color: var(--theme-primary);
 
     fa-icon {
       transform: rotate(0deg);
@@ -210,13 +200,9 @@
   padding: 0.45rem 1rem;
   font-size: 0.78rem;
   opacity: 0.75;
-  border-top: 1px solid var(--theme-input-border, rgba(255, 255, 255, 0.12));
+  border-top: 1px solid var(--theme-input-border);
 
   kbd {
-    background: var(--theme-surface-subtle, #3a3f44);
-    color: var(--theme-surface-subtle-text, #fff);
-    padding: 0.1rem 0.35rem;
-    border-radius: 0.2rem;
     font-size: 0.72rem;
     margin-right: 0.2rem;
   }

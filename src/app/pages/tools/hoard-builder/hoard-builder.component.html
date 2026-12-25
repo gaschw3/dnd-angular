@@ -49,7 +49,7 @@
               <div class="tr-split">
                 <div class="tr-split-side display-result-row">
                   <span>Coins <span class="opacity-75">× {{ coinMultiplierText() }}</span></span>
-                  <div class="tr-stepper">
+                  <div class="display-stepper tr-stepper">
                     <button
                       type="button"
                       class="btn btn-sm btn-primary display-step-btn"
@@ -73,7 +73,7 @@
                 </div>
                 <div class="tr-split-side display-result-row">
                   <span>Items</span>
-                  <div class="tr-stepper">
+                  <div class="display-stepper tr-stepper">
                     <button
                       type="button"
                       class="btn btn-sm btn-primary display-step-btn"
@@ -143,7 +143,7 @@
                 @for (opt of rarityOptions; track opt.rarity) {
                   <button
                     type="button"
-                    class="display-chip-btn tr-rarity-chip"
+                    class="display-chip-btn display-chip-fixed tr-rarity-chip"
                     [attr.data-rarity]="opt.slug"
                     [disabled]="!ready()"
                     [title]="opt.label"

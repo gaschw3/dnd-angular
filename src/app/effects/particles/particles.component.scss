@@ -1,14 +1,26 @@
-.particle-canvas {
+// shared fixed overlay transition for particle canvases and Worldbreaker layers
+.particle-canvas,
+.mirage,
+.mirage-plumes {
   position: fixed;
-  inset: 0;
-  width: 100vw;
-  height: 100vh;
   pointer-events: none;
-  z-index: 900;
-  display: block;
   opacity: 1;
   // fades in/out when themes change or occultum is turned on/off
   transition: opacity 0.6s ease-out;
+
+  &.fading {
+    opacity: 0;
+    transition-duration: 0.35s;
+    transition-timing-function: ease-in;
+  }
+}
+
+.particle-canvas {
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: var(--z-particles);
+  display: block;
 
   &.behind-content {
     z-index: 0;
@@ -16,61 +28,35 @@
 
   // Axiom's reticle sits above the navbar, menus and popups
   &.cursor-canvas {
-    z-index: 2147483000;
-  }
-
-  &.fading {
-    opacity: 0;
-    transition-duration: 0.35s;
-    transition-timing-function: ease-in;
+    z-index: var(--z-cursor);
   }
 }
 
-// Worldbreaker page mirage (Chromium): click-through strip above the oil line that refracts
-// the page behind it; distortion tapers to 0px inside the SVG filter so no mask-image is needed
+// Worldbreaker page mirage (Chromium): click-through strip above the oil line that refracts the page behind it
 .mirage-defs {
   position: absolute;
   width: 0;
   height: 0;
 }
 
-.mirage {
-  position: fixed;
+.mirage,
+.mirage-plumes {
   left: 0;
   right: 0;
+  z-index: var(--z-mirage);
+}
+
+.mirage {
   bottom: 32px;
   height: 28vh;
-  pointer-events: none;
-  z-index: 899;
   backdrop-filter: url(#occultum-mirage);
-  opacity: 1;
-  transition: opacity 0.6s ease-out;
-
-  &.fading {
-    opacity: 0;
-    transition-duration: 0.35s;
-    transition-timing-function: ease-in;
-  }
 }
 
 // Worldbreaker fallback (Firefox/Safari): pure-CSS rising optical haze plumes
 .mirage-plumes {
-  position: fixed;
-  left: 0;
-  right: 0;
   bottom: 0;
   height: 36vh;
-  pointer-events: none;
-  z-index: 899;
   overflow: hidden;
-  opacity: 1;
-  transition: opacity 0.6s ease-out;
-
-  &.fading {
-    opacity: 0;
-    transition-duration: 0.35s;
-    transition-timing-function: ease-in;
-  }
 }
 
 // steady low-lying heat haze hugging right above the oil pool
@@ -147,7 +133,14 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .particle-canvas {
+  .particle-canvas,
+  .mirage,
+  .mirage-plumes {
     transition: none;
+  }
+
+  .mirage-base,
+  .mirage-plume {
+    animation: none;
   }
 }

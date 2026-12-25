@@ -3,19 +3,14 @@
 // z-index sits above the map but below the navbar, so the open mobile menu covers it
 .update-banner {
   position: fixed;
-  top: calc(56px + var(--theme-nav-overhang, 0px) + 0.75rem);
+  top: calc(var(--nav-height) + var(--theme-nav-overhang, 0px) + 0.75rem);
   left: 50%;
-  z-index: 1015;
+  z-index: var(--z-update-banner);
   transform: translateX(-50%);
   display: flex;
   align-items: center;
   gap: 0.75rem;
   padding: 0.5rem 0.5rem 0.5rem 1rem;
-  border: 1px solid var(--theme-input-border, rgba(127, 127, 127, 0.4));
-  border-radius: 0.5rem;
-  background-color: var(--theme-card-color);
-  color: var(--theme-text-color);
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
   white-space: nowrap;
 
   @media (min-width: 992px) {
@@ -31,26 +26,4 @@
   background: transparent;
   color: inherit;
   padding: 0.25rem 0.5rem;
-}
-
-// not .btn-primary, which the themes paint as a muted gradient
-.update-banner-reload {
-  background: var(--theme-primary);
-  border: 1px solid var(--theme-primary);
-  color: var(--theme-on-primary);
-  font-weight: 600;
-  transition: filter 0.15s ease;
-
-  &:is(:hover, :focus-visible, :active) {
-    background: var(--theme-primary);
-    border-color: var(--theme-primary);
-    color: var(--theme-on-primary);
-    filter: brightness(1.08);
-  }
-
-  // Bootstrap drops the outline from every .btn, and its focus ring needs a color variant
-  &:focus-visible {
-    outline: 2px solid var(--theme-text-color);
-    outline-offset: 2px;
-  }
 }

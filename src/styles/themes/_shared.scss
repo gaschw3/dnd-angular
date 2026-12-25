@@ -78,3 +78,29 @@
     color: transparent;
   }
 }
+
+// search trigger and kbd styling for themes with a light/colored navbar
+@mixin light-navbar-search($group-bg, $trigger-bg, $kbd-bg, $text, $border, $focus, $kbd-border: $border, $group-text: $text) {
+  .nav-search-group .input-group-text {
+    background-color: $group-bg;
+    color: $group-text;
+    border-color: $border;
+  }
+
+  .nav-search-trigger {
+    background-color: $trigger-bg;
+    color: $text;
+    border-color: $border;
+
+    &:hover,
+    &:focus-visible {
+      border-color: $focus;
+    }
+  }
+
+  .nav-kbd {
+    background-color: $kbd-bg;
+    border-color: $kbd-border;
+    color: $group-text;
+  }
+}

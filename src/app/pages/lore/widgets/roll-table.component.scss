@@ -38,6 +38,12 @@
   }
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .lore-roll-result {
+    animation: none;
+  }
+}
+
 @keyframes lore-pop {
   0% {
     transform: scale(0.86);

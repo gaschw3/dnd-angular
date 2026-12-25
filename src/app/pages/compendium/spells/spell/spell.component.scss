@@ -1,18 +1,14 @@
-// the subtitle uses school color, pushed toward text color so works across themes
+// the subtitle uses school color, pushed toward the theme's mix target so it works across themes
 @each $school in abjuration, transmutation, illusion, necromancy, evocation, enchantment, conjuration, divination {
   .spell-school-#{$school} {
     --detail-header-accent: var(--school-#{$school});
-    --detail-header-subtitle-color: color-mix(in srgb, var(--school-#{$school}) 80%, var(--theme-text-color));
-  }
-
-  :host-context(.theme-light) .spell-school-#{$school} {
-    --detail-header-subtitle-color: color-mix(in srgb, var(--school-#{$school}) 50%, #000);
+    --detail-header-subtitle-color: color-mix(in srgb, var(--school-#{$school}) var(--theme-subtitle-mix-pct), var(--theme-subtitle-mix-target));
   }
 }
 
-// necromancy is near-black, so dark themes use the rim color
+// necromancy is black, so dark themes use the rim color
 .spell-school-necromancy {
-  --detail-header-subtitle-color: var(--school-necromancy-rim);
+  --detail-header-subtitle-color: var(--school-necromancy-subtitle);
 }
 
 .spell-higher-levels {
@@ -21,7 +17,7 @@
 }
 
 .spell-classes-footer {
-  border-top: 1px solid var(--theme-input-border, rgba(255, 255, 255, 0.15));
+  border-top: 1px solid var(--theme-input-border);
 }
 
 .spell-list-links {
@@ -38,7 +34,7 @@
 .spell-list-link {
   padding: 0.05rem 0.55rem;
   border-radius: 999px;
-  border: 1px solid var(--theme-input-border, rgba(255, 255, 255, 0.2));
+  border: 1px solid var(--theme-input-border);
   color: var(--theme-text-color);
   text-decoration: none;
   opacity: 0.7;
@@ -48,7 +44,7 @@
   &:focus-visible {
     opacity: 1;
     border-color: var(--theme-primary);
-    color: var(--theme-text-link-color, var(--theme-text-color));
+    color: var(--theme-text-link-color);
   }
 }
 

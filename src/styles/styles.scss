@@ -3,6 +3,36 @@
 @use './occultum';
 @use './display';
 
+:root {
+  --nav-height: 56px;
+
+  // global stacking ladder (Bootstrap sticky-top navbar is 1020)
+  --z-sidebar: 800;
+  --z-mirage: 899;
+  --z-particles: 900;
+  --z-dropdown: 910;
+  --z-drawer-desktop: 1010;
+  --z-update-banner: 1015;
+  --z-bookshelf: 1029;
+  --z-tray: 1030;
+  --z-bookshelf-open: 1031;
+  --z-drawer-backdrop: 1035;
+  --z-drawer-mobile: 1040;
+  --z-cave: 1045;
+  --z-hover-card: 1050;
+  --z-skip-link: 1100;
+  --z-cursor: 2147483000;
+
+  // how faint Caius' easter egg marks are (the spell feather, filter chip, and book)
+  --caius-mark-opacity: 0.1;
+  --caius-mark-hover-opacity: 0.35;
+
+  // defaults for dark themes; overridden in themes/_light.scss
+  --theme-subtitle-mix-pct: 80%;
+  --theme-subtitle-mix-target: var(--theme-text-color);
+  --theme-tab-strip: color-mix(in srgb, #000 22%, transparent);
+}
+
 .theme-container {
   // Border background images for realms that define --theme-bg-image
   background-image: var(--theme-bg-image, var(--theme-bg, none));
@@ -44,37 +74,26 @@
       padding-right: 0.75rem;
     }
   }
+}
 
-  .navbar-brand {
-    gap: 0.85rem;
-    min-height: 2.5rem;
-    padding-block: 0;
-    color: var(--theme-brand-text);
-    font-weight: 600;
+.color-primary {
+  color: var(--theme-primary);
+}
 
-    &:hover,
-    &:focus-visible {
-      color: var(--theme-brand-text-hover);
-    }
-  }
+.color-secondary {
+  color: var(--theme-secondary);
+}
 
-  .navbar-nav a {
-    color: var(--theme-nav-text) !important;
-
-    &:hover,
-    &:focus-visible {
-      text-decoration: none;
-      color: var(--theme-nav-hover) !important;
-    }
-  }
-
-  .color-primary {
-    color: var(--theme-primary);
-  }
-
-  .color-secondary {
-    color: var(--theme-secondary);
-  }
+// spells shake, tint and turn <main>. anything fixed inside it is then placed from its corner instead of the screen's, so it
+// covers the screen too, and the effects play on the game
+#main-content:has(.cave-full) {
+  position: fixed;
+  z-index: var(--z-cave);
+  inset: 0;
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  transform-origin: var(--cave-middle, center) !important;
 }
 
 .entry-title p:first-child {
@@ -98,7 +117,7 @@ div:has(.entry-title p:only-child) {
   cursor: pointer;
 
   &:hover {
-    background: var(--theme-table-hover, rgba(127, 127, 127, 0.2));
+    background: var(--theme-table-hover);
   }
 
   &:focus-visible {
@@ -109,6 +128,9 @@ div:has(.entry-title p:only-child) {
 
 // detail components shown inside a link preview (HoverCardComponent)
 .hover-card {
+  // hover previews clip horizontally, so keep monster tokens at size inside them
+  --monster-token-hover-scale: 1;
+
   .pb-4 {
     margin: 0 !important;
     padding-bottom: 0 !important;
@@ -129,23 +151,12 @@ div:has(.entry-title p:only-child) {
     font-size: 1.2rem;
   }
 
-  // hover previews clip horizontally, so keep monster tokens at size inside them
-  .monster-token-avatar:hover {
-    transform: none;
-  }
-
   // omit the header hr line when nothing is underneath (e.g. a place with lore)
   app-detail-header:not(:has(.detail-change-note)):not(:has(.detail-header-facts:not(:empty))):not(:has(~ :not(:empty))) .detail-header {
     padding-bottom: 0;
     margin-bottom: 0;
     border-bottom: 0;
   }
-}
-
-// how faint Caius' easter egg marks are (the spell feather, filter chip, and book)
-:root {
-  --caius-mark-opacity: 0.1;
-  --caius-mark-hover-opacity: 0.35;
 }
 
 .egg-book-btn {
@@ -165,11 +176,4 @@ div:has(.entry-title p:only-child) {
   &[aria-expanded='true'] {
     opacity: 1;
   }
-}
-
-// corner handle of the dev-only map align tool (map-align.component)
-.map-align-handle {
-  background: #fff;
-  border: 2px solid #000;
-  cursor: nwse-resize;
 }

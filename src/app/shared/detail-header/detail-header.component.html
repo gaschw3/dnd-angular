@@ -3,7 +3,7 @@
     <div class="detail-header-titles">
       <div class="detail-header-title-row">
         @if (iconMask(); as maskUrl) {
-          <span class="detail-header-icon" [style.--header-icon]="maskUrl" aria-hidden="true"></span>
+          <span class="display-svg-mask detail-header-icon" [style.--svg-mask]="maskUrl" aria-hidden="true"></span>
         }
         @if (titleHtml()) {
           <h2

@@ -1,5 +1,7 @@
 // Arkhos - a red-figure vase
 
+@use 'shared';
+
 .theme-greek {
   color-scheme: dark;
   --theme-bg-color: #1a120d;
@@ -123,28 +125,15 @@ $meander-rule: url(../images/arkhos/meander-rule.svg);
       background-color: rgba(26, 18, 13, 0.16);
     }
 
-    .nav-search-group .input-group-text {
-      background-color: #e8b48c;
-      color: #1a120d;
-      border-color: rgba(26, 18, 13, 0.4);
-    }
-
-    .nav-search-trigger {
-      background-color: #f3dcc4;
-      color: #1a120d;
-      border-color: rgba(26, 18, 13, 0.4);
-
-      &:hover,
-      &:focus-visible {
-        border-color: #1a120d;
-      }
-    }
-
-    .nav-kbd {
-      background-color: #e8c4a2;
-      border-color: rgba(26, 18, 13, 0.3);
-      color: #1a120d;
-    }
+    @include shared.light-navbar-search(
+      $group-bg: #e8b48c,
+      $trigger-bg: #f3dcc4,
+      $kbd-bg: #e8c4a2,
+      $text: #1a120d,
+      $border: rgba(26, 18, 13, 0.4),
+      $kbd-border: rgba(26, 18, 13, 0.3),
+      $focus: #1a120d
+    );
   }
 
   // page titles get a short meander underline

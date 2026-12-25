@@ -54,3 +54,10 @@
   user-select: all;
   word-break: break-all;
 }
+
+// corner handle rendered by Leaflet outside this component's host
+:host ::ng-deep .map-align-handle {
+  background: #fff;
+  border: 2px solid #000;
+  cursor: nwse-resize;
+}

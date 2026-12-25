@@ -37,7 +37,8 @@
         @for (lvl of spellLevels; track lvl) {
           <button
             type="button"
-            class="display-chip-btn spell-level-chip"
+            class="display-chip-btn display-chip-fixed"
+            [style.--chip-min-w]="'2.1rem'"
             [class.active]="filters.values.levels().includes(lvl)"
             [attr.aria-pressed]="filters.values.levels().includes(lvl)"
             (click)="filters.toggle('levels', lvl)"
@@ -131,7 +132,7 @@
         @if (moreCount()) {
           <span class="badge text-bg-success">{{ moreCount() }}</span>
         }
-        <fa-icon class="spell-more-chevron" [class.collapsed]="!moreOpen()" [icon]="faChevronDown" />
+        <fa-icon class="display-chevron spell-more-chevron" [class.collapsed]="!moreOpen()" [icon]="faChevronDown" />
       </button>
       @if (filters.active()) {
         <button

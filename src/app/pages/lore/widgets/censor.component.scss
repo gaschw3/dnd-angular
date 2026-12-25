@@ -3,8 +3,8 @@
   margin: 1.45rem 0;
   padding: 0.9rem 1.15rem;
   border-radius: 0.5rem;
-  border: 1px dashed color-mix(in srgb, #c44a4a 50%, var(--theme-text-color));
-  background: color-mix(in srgb, #141013 38%, var(--theme-surface-subtle));
+  border: 1px dashed color-mix(in srgb, var(--change-nerf) 55%, var(--theme-text-color));
+  background: color-mix(in srgb, var(--change-nerf) 8%, var(--theme-input-bg));
 }
 
 .lore-censor-bar {
@@ -24,7 +24,7 @@
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.09em;
-  color: #e07a7a;
+  color: var(--change-nerf);
 }
 
 .lore-censor-toggle {

@@ -41,6 +41,39 @@ app-root {
     background-color: var(--theme-nav-color) !important;
   }
 
+  .navbar-brand {
+    gap: 0.85rem;
+    min-height: 2.5rem;
+    padding-block: 0;
+    color: var(--theme-brand-text);
+    font-weight: 600;
+
+    &:hover,
+    &:focus-visible {
+      color: var(--theme-brand-text-hover);
+    }
+  }
+
+  .navbar-nav a {
+    color: var(--theme-nav-text) !important;
+
+    &:hover,
+    &:focus-visible {
+      text-decoration: none;
+      color: var(--theme-nav-hover) !important;
+    }
+  }
+
+  kbd {
+    padding: 0.1rem 0.35rem;
+    border-radius: 0.25rem;
+    background-color: var(--theme-surface-subtle);
+    color: var(--theme-surface-subtle-text);
+    border: 1px solid var(--theme-input-border);
+    font-size: 0.75rem;
+    line-height: 1.2;
+  }
+
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--theme-header-font);
   }
@@ -68,7 +101,7 @@ app-root {
     }
   }
 
-  // nav, button, and outline links have their own chrome and don't need underlines
+  // nav, button, and outline links have their own panel styling and don't need underlines
   a:is(.btn, .nav-link, .navbar-brand, .dropdown-item, .list-group-item, .skip-link, .ref-row-link) {
     text-decoration: none;
   }
@@ -245,26 +278,6 @@ app-root {
     &:hover {
       color: var(--theme-text-link-color);
       background-color: var(--theme-card-hover);
-    }
-  }
-}
-
-// Light-theme form control indicators (dark chevron and darker off-switch thumb)
-.theme-light .theme-container {
-  .form-select {
-    --bs-form-select-bg-img: #{$select-chevron-light};
-  }
-
-  .form-switch .form-check-input {
-    --bs-form-switch-bg: #{$switch-thumb-off-light};
-
-    &:focus {
-      --bs-form-switch-bg: #{$switch-thumb-off-light};
-    }
-
-    &:checked,
-    &:checked:focus {
-      --bs-form-switch-bg: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='3' fill='%23fff'/%3e%3c/svg%3e");
     }
   }
 }

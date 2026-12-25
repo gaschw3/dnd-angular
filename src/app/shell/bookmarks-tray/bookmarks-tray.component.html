@@ -56,10 +56,10 @@
           (keydown.space)="$event.preventDefault(); navigateTo(item.route)"
         >
           <div class="bm-item-text">
-            <span class="bm-badge">{{ item.category }}</span>
+            <span class="display-category-badge bm-badge">{{ item.category }}</span>
             <div class="bm-item-name">{{ item.name }}</div>
             @if (item.subtitle) {
-              <div class="bm-item-sub">{{ item.subtitle }}</div>
+              <div class="bm-item-sub text-truncate">{{ item.subtitle }}</div>
             }
           </div>
           <button

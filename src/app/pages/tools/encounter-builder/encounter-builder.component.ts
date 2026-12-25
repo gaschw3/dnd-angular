@@ -280,17 +280,17 @@ export class EncounterBuilderComponent implements OnInit {
     switch (this.currEncounterDifficulty()) {
       case 'high':
       case 'deadly':
-        return 'eb-badge-deadly';
+        return 'monster-cr-deadly';
       case 'hard':
-        return 'eb-badge-hard';
+        return 'monster-cr-hard';
       case 'moderate':
       case 'medium':
-        return 'eb-badge-medium';
+        return 'monster-cr-medium';
       case 'low':
       case 'easy':
-        return 'eb-badge-easy';
+        return 'monster-cr-easy';
       default:
-        return 'eb-badge-trivial';
+        return 'monster-cr-trivial';
     }
   });
 

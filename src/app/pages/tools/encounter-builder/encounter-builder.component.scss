@@ -1,43 +1,20 @@
 .eb-diff-badge {
-  display: inline-block;
   padding: 0.2rem 0.65rem;
-  border-radius: 999px;
   font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  color: #111;
 }
 
-@each $level in trivial, easy, medium, hard, deadly {
-  .eb-badge-#{$level} {
-    background-color: var(--cr-#{$level});
-  }
-}
-
-/* Encounter builder CR difficulty pill & legend gradient (Trivial -> High/Deadly) */
 .cr-pill {
-  display: inline-block;
   min-width: 2.35rem;
   padding: 0.15rem 0.55rem;
-  border-radius: 999px;
   font-size: 0.82rem;
-  font-weight: 700;
-  line-height: 1.3;
   text-align: center;
-  color: #111;
-}
-
-@each $level in deadly, hard, medium, easy, pair, group, trivial {
-  .cr-pill--#{$level} {
-    background-color: var(--cr-#{$level});
-  }
 }
 
 .eb-progress-track {
   height: 0.55rem;
   border-radius: 999px;
-  background-color: var(--theme-input-bg, rgba(255, 255, 255, 0.1));
-  border: 1px solid var(--theme-input-border, rgba(255, 255, 255, 0.18));
+  background-color: var(--theme-input-bg);
+  border: 1px solid var(--theme-input-border);
   overflow: hidden;
 }
 
@@ -66,9 +43,6 @@
 .eb-saved-row {
   display: flex;
   align-items: center;
-  border-radius: 0.35rem;
-  background-color: var(--theme-input-bg, rgba(0, 0, 0, 0.15));
-  border: 1px solid var(--theme-input-border, rgba(255, 255, 255, 0.12));
 }
 
 .eb-budget-cell {
@@ -76,8 +50,8 @@
   padding: 0.35rem 0.25rem;
 
   &.active {
-    border-color: var(--theme-primary, #62c462);
-    box-shadow: inset 0 0 0 1px var(--theme-primary, #62c462);
+    border-color: var(--theme-primary);
+    box-shadow: inset 0 0 0 1px var(--theme-primary);
   }
 }
 
@@ -93,7 +67,7 @@
   padding: 0.45rem 0.6rem;
 
   &.active {
-    border-color: var(--theme-primary, #62c462);
+    border-color: var(--theme-primary);
   }
 }
 
@@ -103,17 +77,14 @@
   cursor: pointer;
 
   &:hover .eb-monster-name {
-    color: var(--theme-link-hover, #fff);
+    color: var(--theme-link-hover);
     text-decoration: underline;
   }
 }
 
 .eb-monster-name {
   font-weight: 600;
-  color: var(--theme-link-color, #5bc0de);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  color: var(--theme-link-color);
 }
 
 .eb-qty-controls {
@@ -134,18 +105,13 @@
   }
 }
 
-.eb-step-btn {
-  width: 1.85rem;
-  height: 1.85rem;
-}
-
 .eb-qty-input {
   width: 2.8rem;
   padding: 0.15rem 0.2rem;
 }
 
 .eb-totals {
-  border-top: 1px solid var(--theme-input-border, rgba(255, 255, 255, 0.18));
+  border-top: 1px solid var(--theme-input-border);
 }
 
 .eb-saved-list {
@@ -166,8 +132,9 @@
   color: var(--theme-text-color);
   cursor: pointer;
 
-  &:hover .fw-semibold {
-    color: var(--theme-link-hover, #fff);
+  &:hover .fw-semibold,
+  &:focus-visible .fw-semibold {
+    color: var(--theme-link-hover);
     text-decoration: underline;
   }
 }

@@ -92,7 +92,7 @@
             @for (cls of classes(); track cls.id) {
               <a class="home-tile home-class-tile d-flex align-items-center gap-2" [routerLink]="['/classes', cls.id]">
                 @if (classSvgMask(cls.id); as maskUrl) {
-                  <span class="home-svg-mask home-tile-icon" [style.--svg-mask]="maskUrl" aria-hidden="true"></span>
+                  <span class="display-svg-mask home-tile-icon" [style.--svg-mask]="maskUrl" aria-hidden="true"></span>
                 }
                 <span class="text-truncate">{{ cls.name }}</span>
               </a>
@@ -112,7 +112,7 @@
             @for (cond of conditions(); track cond.id) {
               <a class="home-tile home-condition-tile internal-link d-flex align-items-center gap-2" [href]="'./conditions/' + cond.id">
                 @if (conditionSvgMask(cond.id); as maskUrl) {
-                  <span class="home-svg-mask home-tile-icon" [style.--svg-mask]="maskUrl" aria-hidden="true"></span>
+                  <span class="display-svg-mask home-tile-icon" [style.--svg-mask]="maskUrl" aria-hidden="true"></span>
                 } @else {
                   <fa-icon class="home-tile-icon home-tile-fa home-accent-icon" [icon]="conditionFallbackIcon(cond.id)" aria-hidden="true" />
                 }
@@ -176,7 +176,7 @@
               </div>
             }
 
-            <a class="btn btn-sm home-cta d-inline-flex align-items-center gap-2 mt-1" [routerLink]="['/map', place.id]">
+            <a class="btn btn-sm display-primary-btn home-cta d-inline-flex align-items-center gap-2 mt-1" [routerLink]="['/map', place.id]">
               <fa-icon [icon]="faMapLocationDot" aria-hidden="true" />
               <span>View {{ place.name }} on the map</span>
             </a>

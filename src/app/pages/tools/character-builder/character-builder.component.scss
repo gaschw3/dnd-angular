@@ -64,15 +64,15 @@
 }
 
 .pb-row-bg-match td:first-child {
-  border-left: 3px solid var(--theme-primary, #62c462);
+  border-left: 3px solid var(--theme-primary);
 }
 
 .progress-circle {
   --progress: 100%;
   --overflow: 0%;
-  --ring-color: var(--theme-primary, #62c462);
-  --ring-overflow-color: var(--theme-secondary, #5bc0de);
-  --ring-track: var(--theme-input-border, rgba(255, 255, 255, 0.2));
+  --ring-color: var(--theme-primary);
+  --ring-overflow-color: var(--theme-secondary);
+  --ring-track: var(--theme-input-border);
 
   position: relative;
   width: 6.75rem;
@@ -89,13 +89,13 @@
   }
 
   &.is-negative {
-    --ring-color: #dc3545;
+    --ring-color: var(--change-nerf);
     background: conic-gradient(var(--ring-track) calc(100% - var(--progress)), var(--ring-color) 0);
-    box-shadow: 0 0 0 3px rgba(220, 53, 69, 0.35);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--change-nerf) 35%, transparent);
 
     .progress-value,
     .progress-label {
-      color: #ff6b6b;
+      color: var(--change-nerf);
     }
   }
 
@@ -104,7 +104,7 @@
     position: absolute;
     inset: 0.45rem;
     border-radius: 50%;
-    background-color: var(--theme-card-color, #32383e);
+    background-color: var(--theme-card-color);
   }
 }
 
@@ -118,12 +118,12 @@
 }
 
 .progress-value {
-  color: var(--theme-text-link-color, #fff);
+  color: var(--theme-text-link-color);
   font-weight: 700;
 }
 
 .progress-label {
-  color: var(--theme-text-color, #ccc);
+  color: var(--theme-text-color);
   font-size: 0.78rem;
   opacity: 0.85;
 }

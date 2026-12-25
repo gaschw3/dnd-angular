@@ -55,7 +55,7 @@
   position: absolute;
   left: 1rem;
   top: -4rem;
-  z-index: 1100;
+  z-index: var(--z-skip-link);
   padding: 0.5rem 0.75rem;
   background: #fff;
   color: #212529 !important;
@@ -98,11 +98,8 @@
 .nav-kbd {
   font-size: 0.72rem;
   padding: 0.08rem 0.35rem;
-  border-radius: 0.25rem;
   background-color: color-mix(in srgb, var(--theme-text-color) 12%, transparent);
-  border: 1px solid var(--theme-input-border);
   color: var(--theme-text-color);
-  line-height: 1.2;
 }
 
 .nav-util-btn {
@@ -198,9 +195,9 @@
   position: fixed;
   right: 0.25rem;
   bottom: 0.25rem;
-  z-index: 1029;
+  z-index: var(--z-bookshelf);
 
   &:has(.bookshelf-card) {
-    z-index: 1031;
+    z-index: var(--z-bookshelf-open);
   }
 }
