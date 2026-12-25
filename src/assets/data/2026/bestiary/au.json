@@ -1,0 +1,2602 @@
+[
+  {
+    "name": "Abjurer Archmage",
+    "source": "AU",
+    "page": 135,
+    "cr": "15",
+    "size": [
+      "S",
+      "M"
+    ],
+    "type": {
+      "type": "humanoid",
+      "tags": [
+        "wizard"
+      ]
+    },
+    "alignment": [
+      "N"
+    ],
+    "ac": [
+      16
+    ],
+    "hp": {
+      "average": 198,
+      "formula": "36d8 + 36"
+    },
+    "speed": {
+      "walk": 30
+    },
+    "initiative": 8,
+    "str": 10,
+    "dex": 16,
+    "con": 12,
+    "int": 20,
+    "wis": 15,
+    "cha": 16,
+    "save": {
+      "con": "+6",
+      "int": "+10",
+      "wis": "+7"
+    },
+    "skill": {
+      "arcana": "+15",
+      "history": "+10",
+      "perception": "+7"
+    },
+    "immune": [
+      "psychic"
+    ],
+    "conditionImmune": [
+      {
+        "conditionImmune": [
+          "charmed"
+        ],
+        "note": "(with {@spell Mind Blank})",
+        "cond": true
+      }
+    ],
+    "gear": [
+      "{@item staff}"
+    ],
+    "passive": 17,
+    "languages": [
+      "Common plus five other languages"
+    ],
+    "trait": [
+      {
+        "name": "Magic Resistance",
+        "entries": [
+          "The archmage has {@rule Advantage} on saving throws against spells and other magical effects."
+        ]
+      }
+    ],
+    "spellcasting": [
+      {
+        "name": "Spellcasting",
+        "headerEntries": [
+          "The archmage casts one of the following spells, using Intelligence as the spellcasting ability (spell save {@dc 18}):"
+        ],
+        "rows": [
+          {
+            "label": "At will",
+            "spells": [
+              "{@spell Arcane Lock}",
+              "{@spell Detect Magic}",
+              "{@spell Mage Armor} (included in AC)",
+              "{@spell Mage Hand}",
+              "{@spell Prestidigitation}"
+            ]
+          },
+          {
+            "label": "2/day each",
+            "spells": [
+              "{@spell Fireball} (level 7 version)",
+              "{@spell Nondetection}",
+              "{@spell Otiluke's Resilient Sphere}"
+            ]
+          },
+          {
+            "label": "1/day each",
+            "spells": [
+              "{@spell Mind Blank} (cast before combat)",
+              "{@spell Teleport}"
+            ]
+          }
+        ]
+      }
+    ],
+    "action": [
+      {
+        "name": "Multiattack",
+        "entries": [
+          "The archmage makes three Arcane Burst attacks."
+        ]
+      },
+      {
+        "name": "Arcane Burst",
+        "entries": [
+          "{@atkr m,r} {@hit 10}, reach 5 ft. or range 150 ft. {@h}27 ({@damage 4d10 + 5}) Force damage."
+        ]
+      },
+      {
+        "name": "Banishing Blast {@recharge}",
+        "entries": [
+          "{@actSave Charisma} {@dc 18}, each creature in a 60-foot {@rule Cone [Area of Effect]|Cone}. {@actSaveFail} 45 ({@damage 10d8}) Force damage, and the target has the {@condition Incapacitated} condition and is transported to a harmless demiplane until the start of the archmage's next turn, at which point it reappears in the space it left or in the nearest unoccupied space if that space is occupied. {@actSaveSuccess} Half damage only."
+        ]
+      }
+    ],
+    "bonus": [
+      {
+        "name": "Fortify {@recharge 4}",
+        "entries": [
+          "The archmage magically bolsters itself. The archmage gains 40 {@rule Temporary Hit Points}."
+        ]
+      },
+      {
+        "name": "Magic Disruption (2/Day)",
+        "entries": [
+          "The archmage casts {@spell Dispel Magic} or {@spell Globe of Invulnerability}, using the same spellcasting ability as Spellcasting."
+        ]
+      }
+    ],
+    "reaction": [
+      {
+        "name": "Counterspell (3/Day)",
+        "entries": [
+          "The archmage casts {@spell Counterspell} in response to the spell's trigger, using the same spellcasting ability as Spellcasting."
+        ]
+      }
+    ],
+    "hasToken": true,
+    "hasLore": true
+  },
+  {
+    "name": "Baelnorn",
+    "source": "AU",
+    "page": 141,
+    "cr": "18",
+    "xpLair": 22000,
+    "size": [
+      "M"
+    ],
+    "type": {
+      "type": "undead",
+      "tags": [
+        "wizard"
+      ]
+    },
+    "alignment": [
+      "N",
+      "G"
+    ],
+    "ac": [
+      18
+    ],
+    "hp": {
+      "average": 255,
+      "formula": "34d8 + 102"
+    },
+    "speed": {
+      "walk": 30
+    },
+    "initiative": 15,
+    "str": 11,
+    "dex": 16,
+    "con": 16,
+    "int": 21,
+    "wis": 14,
+    "cha": 16,
+    "save": {
+      "dex": "+9",
+      "con": "+9",
+      "int": "+11",
+      "wis": "+8"
+    },
+    "skill": {
+      "arcana": "+17",
+      "history": "+11",
+      "insight": "+8",
+      "perception": "+8"
+    },
+    "resist": [
+      "lightning",
+      "radiant"
+    ],
+    "immune": [
+      "necrotic",
+      "poison"
+    ],
+    "conditionImmune": [
+      "charmed",
+      "exhaustion",
+      "frightened",
+      "paralyzed",
+      "poisoned"
+    ],
+    "senses": [
+      "Truesight 120 ft."
+    ],
+    "passive": 18,
+    "languages": [
+      "all"
+    ],
+    "trait": [
+      {
+        "name": "Legendary Resistance (3/Day, or 4/Day in Lair)",
+        "entries": [
+          "If the baelnorn fails a saving throw, it can choose to succeed instead."
+        ]
+      },
+      {
+        "name": "Magic Resistance",
+        "entries": [
+          "The baelnorn has {@rule Advantage} on saving throws against spells and other magical effects."
+        ]
+      }
+    ],
+    "spellcasting": [
+      {
+        "name": "Spellcasting",
+        "headerEntries": [
+          "The baelnorn casts one of the following spells, using Intelligence as the spellcasting ability (spell save {@dc 19}):"
+        ],
+        "rows": [
+          {
+            "label": "At will",
+            "spells": [
+              "{@spell Detect Magic}",
+              "{@spell Detect Thoughts}",
+              "{@spell Dispel Magic}",
+              "{@spell Invisibility}",
+              "{@spell Lightning Bolt} (level 4 version)",
+              "{@spell Mage Hand}",
+              "{@spell Prestidigitation}"
+            ]
+          },
+          {
+            "label": "2/day each",
+            "spells": [
+              "{@spell Dimension Door}",
+              "{@spell Scrying}"
+            ]
+          },
+          {
+            "label": "1/day each",
+            "spells": [
+              "{@spell Clone}",
+              "{@spell Guards and Wards}"
+            ]
+          }
+        ]
+      }
+    ],
+    "action": [
+      {
+        "name": "Multiattack",
+        "entries": [
+          "The baelnorn makes three attacks, using Arcane Burst or Paralyzing Touch in any combination. It can replace two attacks with a use of Spellcasting to cast {@spell Lightning Bolt} (level 4 version)."
+        ]
+      },
+      {
+        "name": "Arcane Burst",
+        "entries": [
+          "{@atkr m,r} {@hit 11}, reach 5 ft. or range 120 ft. {@h}31 ({@damage 4d12 + 5}) Force damage."
+        ]
+      },
+      {
+        "name": "Paralyzing Touch",
+        "entries": [
+          "{@atkr m} {@hit 11}, reach 5 ft. {@h}10 ({@damage 2d4 + 5}) Cold damage, and the target has the {@condition Paralyzed} condition until the start of the baelnorn's next turn."
+        ]
+      }
+    ],
+    "reaction": [
+      {
+        "name": "Counterspell",
+        "entries": [
+          "The baelnorn casts {@spell Counterspell} in response to the spell's trigger, using the same spellcasting ability as Spellcasting."
+        ]
+      }
+    ],
+    "legendaryUses": "3, or 4 in lair",
+    "legendary": [
+      {
+        "name": "Overwhelming Radiance",
+        "entries": [
+          "{@actSave Constitution} {@dc 19}, each creature in a 20-foot {@rule Emanation [Area of Effect]|Emanation} originating from the baelnorn; Undead have {@rule Disadvantage} on this save. {@actSaveFail} 11 ({@damage 2d10}) Radiant damage. {@actSaveSuccess} Half damage."
+        ]
+      },
+      {
+        "name": "Recuperative Teleport",
+        "entries": [
+          "The baelnorn teleports up to 60 feet to an unoccupied space it can see and regains 11 ({@dice 2d10}) {@rule Hit Points}. The baelnorn can't take this action again until the start of its next turn."
+        ]
+      },
+      {
+        "name": "Frightening Glance",
+        "entries": [
+          "The baelnorn casts {@spell Fear}, using the same spellcasting ability as Spellcasting. The baelnorn can't take this action again until the start of its next turn."
+        ]
+      }
+    ],
+    "hasToken": true,
+    "hasLore": true
+  },
+  {
+    "name": "Battle Familiar",
+    "source": "AU",
+    "page": 36,
+    "cr": "N/A",
+    "size": [
+      "M"
+    ],
+    "type": {
+      "type": {
+        "choose": [
+          "celestial",
+          "fey",
+          "fiend"
+        ]
+      }
+    },
+    "alignment": [
+      "N"
+    ],
+    "ac": [
+      {
+        "special": "11 + the spell's level + 2 (Brute only)"
+      }
+    ],
+    "hp": {
+      "special": "30 (Brute only) or 20 (Flyer or Stalker only) + 5 for each spell level above 2"
+    },
+    "speed": {
+      "walk": 40,
+      "fly": {
+        "number": 30,
+        "condition": "(hover; Flyer only)"
+      },
+      "swim": 30
+    },
+    "str": 16,
+    "dex": 16,
+    "con": 12,
+    "int": 8,
+    "wis": 13,
+    "cha": 10,
+    "conditionImmune": [
+      "charmed",
+      "frightened"
+    ],
+    "senses": [
+      "Darkvision 60 ft."
+    ],
+    "passive": 11,
+    "languages": [
+      "understands the languages you know"
+    ],
+    "trait": [
+      {
+        "name": "Flyby (Flyer Only)",
+        "entries": [
+          "The familiar doesn't provoke {@action Opportunity Attack|Opportunity Attacks} when it flies out of an enemy's reach."
+        ]
+      },
+      {
+        "name": "Talented",
+        "entries": [
+          "Add half the spell's level (round down) to any ability check or saving throw the familiar makes."
+        ]
+      }
+    ],
+    "action": [
+      {
+        "name": "Multiattack",
+        "entries": [
+          "The familiar makes a number of Rend attacks equal to half this spell's level (round down). The familiar can replace one of these attacks with Prowl if available."
+        ]
+      },
+      {
+        "name": "Rend",
+        "entries": [
+          "{@atkr m} Bonus equals your spell attack modifier, reach 5 ft. {@h}{@damage 1d8 + 3 + summonSpellLevel} Force damage."
+        ]
+      },
+      {
+        "name": "Prowl (Stalker Only)",
+        "entries": [
+          "The familiar moves up to half its {@rule Speed} without provoking {@action Opportunity Attack|Opportunity Attacks}. At the end of this movement, the familiar can take the {@action Hide} action."
+        ]
+      }
+    ],
+    "hasToken": true
+  },
+  {
+    "name": "Conjurer Archmage",
+    "source": "AU",
+    "page": 136,
+    "cr": "15",
+    "size": [
+      "S",
+      "M"
+    ],
+    "type": {
+      "type": "humanoid",
+      "tags": [
+        "wizard"
+      ]
+    },
+    "alignment": [
+      "N"
+    ],
+    "ac": [
+      16
+    ],
+    "hp": {
+      "average": 225,
+      "formula": "41d8 + 41"
+    },
+    "speed": {
+      "walk": 30
+    },
+    "initiative": 8,
+    "str": 10,
+    "dex": 16,
+    "con": 12,
+    "int": 20,
+    "wis": 15,
+    "cha": 16,
+    "save": {
+      "con": "+6",
+      "int": "+10",
+      "wis": "+7"
+    },
+    "skill": {
+      "arcana": "+15",
+      "history": "+10",
+      "perception": "+7"
+    },
+    "gear": [
+      "{@item Arcane Focus, Crystal|crystal}"
+    ],
+    "passive": 17,
+    "languages": [
+      "Common plus five other languages"
+    ],
+    "trait": [
+      {
+        "name": "Magic Resistance",
+        "entries": [
+          "The archmage has {@rule Advantage} on saving throws against spells and other magical effects."
+        ]
+      }
+    ],
+    "spellcasting": [
+      {
+        "name": "Spellcasting",
+        "headerEntries": [
+          "The archmage casts one of the following spells, using Intelligence as the spellcasting ability (spell save {@dc 18}):"
+        ],
+        "rows": [
+          {
+            "label": "At will",
+            "spells": [
+              "{@spell Detect Magic}",
+              "{@spell Find Familiar}",
+              "{@spell Mage Armor} (included in AC)",
+              "{@spell Mage Hand}",
+              "{@spell Prestidigitation}",
+              "{@spell Unseen Servant}"
+            ]
+          },
+          {
+            "label": "2/day",
+            "spells": [
+              "{@spell Dimension Door}"
+            ]
+          },
+          {
+            "label": "1/day each",
+            "spells": [
+              "{@spell Incendiary Cloud}",
+              "{@spell Lightning Bolt} (level 8 version)",
+              "{@spell Plane Shift}",
+              "{@spell Teleport}"
+            ]
+          }
+        ]
+      }
+    ],
+    "action": [
+      {
+        "name": "Multiattack",
+        "entries": [
+          "The archmage makes four Arcane Burst attacks."
+        ]
+      },
+      {
+        "name": "Arcane Burst",
+        "entries": [
+          "{@atkr m,r} {@hit 10}, reach 5 ft. or range 150 ft. {@h}27 ({@damage 4d10 + 5}) Force damage."
+        ]
+      }
+    ],
+    "bonus": [
+      {
+        "name": "Benign Transposition (3/Day)",
+        "entries": [
+          "The archmage teleports up to 30 feet to an unoccupied space that it can see. If it instead chooses a space within range that is occupied by a willing creature, they both teleport, swapping places."
+        ]
+      }
+    ],
+    "reaction": [
+      {
+        "name": "Protective Magic (3/Day)",
+        "entries": [
+          "The archmage casts {@spell Counterspell} or {@spell Shield} in response to the spell's trigger, using the same spellcasting ability as Spellcasting."
+        ]
+      }
+    ],
+    "hasToken": true,
+    "hasLore": true
+  },
+  {
+    "name": "Darkenbeast",
+    "source": "AU",
+    "page": 142,
+    "cr": "4",
+    "size": [
+      "M"
+    ],
+    "type": "monstrosity",
+    "alignment": [
+      "N",
+      "E"
+    ],
+    "ac": [
+      15
+    ],
+    "hp": {
+      "average": 60,
+      "formula": "8d8 + 24"
+    },
+    "speed": {
+      "walk": 20,
+      "fly": 40
+    },
+    "initiative": 4,
+    "str": 17,
+    "dex": 14,
+    "con": 16,
+    "int": 5,
+    "wis": 10,
+    "cha": 13,
+    "save": {
+      "str": "+5"
+    },
+    "skill": {
+      "perception": "+2",
+      "stealth": "+4"
+    },
+    "conditionImmune": [
+      "frightened"
+    ],
+    "senses": [
+      "Darkvision 60 ft."
+    ],
+    "passive": 12,
+    "trait": [
+      {
+        "name": "Spell Imprint",
+        "entries": [
+          "As part of the darkenbeast's creation, its creator can cast one spell of level 5 or lower with a casting time of an action. The spell has no effect but is stored within the darkenbeast. While within 30 feet of the darkenbeast, the darkenbeast's creator can cast the stored spell, requiring no spell components and using the caster's spellcasting ability. When the spell is cast this way, its effects originate from the darkenbeast (as if the darkenbeast were the spellcaster), and immediately after the spell is cast, the darkenbeast dies in a flash of purple flame."
+        ]
+      },
+      {
+        "name": "Sunlight Sensitivity",
+        "entries": [
+          "While in sunlight, the darkenbeast has {@rule Disadvantage} on ability checks and attack rolls."
+        ]
+      }
+    ],
+    "action": [
+      {
+        "name": "Multiattack",
+        "entries": [
+          "The darkenbeast makes three Rend attacks."
+        ]
+      },
+      {
+        "name": "Rend",
+        "entries": [
+          "{@atkr m} {@hit 5}, reach 5 ft. {@h}12 ({@damage 2d8 + 3}) Slashing damage."
+        ]
+      }
+    ],
+    "bonus": [
+      {
+        "name": "Shadow Stalker",
+        "entries": [
+          "While in {@rule Dim Light} or {@rule Darkness}, the darkenbeast takes the {@action Disengage} or {@action Hide} action."
+        ]
+      }
+    ],
+    "hasToken": true,
+    "hasLore": true
+  },
+  {
+    "name": "Dinosaur Spirit",
+    "source": "AU",
+    "page": 43,
+    "cr": "N/A",
+    "size": [
+      "H"
+    ],
+    "type": {
+      "type": "beast",
+      "tags": [
+        "dinosaur"
+      ]
+    },
+    "alignment": [
+      "N"
+    ],
+    "ac": [
+      {
+        "special": "11 + the spell's level + 2 (Ankylosaur only)"
+      }
+    ],
+    "hp": {
+      "special": "60 + 10 for each spell level above 6"
+    },
+    "speed": {
+      "walk": 40
+    },
+    "str": 21,
+    "dex": 11,
+    "con": 15,
+    "int": 4,
+    "wis": 12,
+    "cha": 9,
+    "passive": 11,
+    "languages": [
+      "understands the languages you know"
+    ],
+    "trait": [
+      {
+        "name": "Siege Monster (Ankylosaur Only)",
+        "entries": [
+          "The spirit deals double damage to objects and structures."
+        ]
+      },
+      {
+        "name": "Tough",
+        "entries": [
+          "Add half the spell's level (round down) to any Strength or Constitution saving throw the spirit makes."
+        ]
+      }
+    ],
+    "action": [
+      {
+        "name": "Multiattack",
+        "entries": [
+          "The spirit makes a number of attacks equal to half this spell's level (round down)."
+        ]
+      },
+      {
+        "name": "Bite (Tyrannosaur Only)",
+        "entries": [
+          "{@atkr m} Bonus equals your spell attack modifier, reach 10 ft. {@h}{@damage 2d10 + 5 + summonSpellLevel} Piercing damage. If the target is a Large or smaller creature, it has the {@condition Grappled} condition (escape DC equals your spell save DC), and it has the {@condition Restrained} condition until the grapple ends."
+        ]
+      },
+      {
+        "name": "Gore (Triceratops Only)",
+        "entries": [
+          "{@atkr m} Bonus equals your spell attack modifier, reach 5 ft. {@h}{@damage 1d10 + 5 + summonSpellLevel} Piercing damage. If the target is a Huge or smaller creature and the spirit moved 20+ feet straight toward it immediately before the hit, the target takes an extra {@damage 1d10} Piercing damage and has the {@condition Prone} condition."
+        ]
+      },
+      {
+        "name": "Slam",
+        "entries": [
+          "{@atkr m} Bonus equals your spell attack modifier, reach 10 ft. {@h}{@damage 1d10 + 5 + summonSpellLevel} Bludgeoning damage."
+        ]
+      }
+    ],
+    "hasToken": true
+  },
+  {
+    "name": "Diviner Archmage",
+    "source": "AU",
+    "page": 137,
+    "cr": "15",
+    "size": [
+      "S",
+      "M"
+    ],
+    "type": {
+      "type": "humanoid",
+      "tags": [
+        "wizard"
+      ]
+    },
+    "alignment": [
+      "N"
+    ],
+    "ac": [
+      16
+    ],
+    "hp": {
+      "average": 176,
+      "formula": "32d8 + 32"
+    },
+    "speed": {
+      "walk": 30
+    },
+    "initiative": 8,
+    "str": 10,
+    "dex": 16,
+    "con": 12,
+    "int": 20,
+    "wis": 15,
+    "cha": 16,
+    "save": {
+      "con": "+6",
+      "int": "+10",
+      "wis": "+7"
+    },
+    "skill": {
+      "arcana": "+15",
+      "history": "+10",
+      "insight": "+7",
+      "investigation": "+10",
+      "perception": "+7"
+    },
+    "gear": [
+      "{@item staff}"
+    ],
+    "senses": [
+      "Truesight 60 ft."
+    ],
+    "passive": 17,
+    "languages": [
+      "all"
+    ],
+    "trait": [
+      {
+        "name": "Magic Resistance",
+        "entries": [
+          "The archmage has {@rule Advantage} on saving throws against spells and similar effects."
+        ]
+      }
+    ],
+    "spellcasting": [
+      {
+        "name": "Spellcasting",
+        "headerEntries": [
+          "The archmage casts one of the following spells, using Intelligence as the spellcasting ability (spell save {@dc 18}):"
+        ],
+        "rows": [
+          {
+            "label": "At will",
+            "spells": [
+              "{@spell Detect Magic}",
+              "{@spell Detect Thoughts}",
+              "{@spell Mage Armor} (included in AC)",
+              "{@spell Mage Hand}",
+              "{@spell Mind Spike} (level 4 version)",
+              "{@spell Prestidigitation}"
+            ]
+          },
+          {
+            "label": "2/day each",
+            "spells": [
+              "{@spell Scrying}",
+              "{@spell Sending}"
+            ]
+          },
+          {
+            "label": "1/day each",
+            "spells": [
+              "{@spell Foresight} (cast before combat)",
+              "{@spell Telepathy}"
+            ]
+          }
+        ]
+      }
+    ],
+    "action": [
+      {
+        "name": "Multiattack",
+        "entries": [
+          "The archmage makes four Arcane Burst attacks. It can replace one attack with a use of Spellcasting to cast {@spell Mind Spike} (level 4 version)."
+        ]
+      },
+      {
+        "name": "Arcane Burst",
+        "entries": [
+          "{@atkr m,r} {@hit 10}, reach 5 ft. or range 150 ft. {@h}24 ({@damage 3d12 + 5}) Force damage."
+        ]
+      }
+    ],
+    "reaction": [
+      {
+        "name": "Protective Magic (3/Day)",
+        "entries": [
+          "The archmage casts {@spell Counterspell} or {@spell Shield} in response to the spell's trigger, using the same spellcasting ability as Spellcasting."
+        ]
+      }
+    ],
+    "hasToken": true,
+    "hasLore": true
+  },
+  {
+    "name": "Enchanter Archmage",
+    "source": "AU",
+    "page": 137,
+    "cr": "15",
+    "size": [
+      "S",
+      "M"
+    ],
+    "type": {
+      "type": "humanoid",
+      "tags": [
+        "wizard"
+      ]
+    },
+    "alignment": [
+      "N"
+    ],
+    "ac": [
+      16
+    ],
+    "hp": {
+      "average": 214,
+      "formula": "39d8 + 39"
+    },
+    "speed": {
+      "walk": 30
+    },
+    "initiative": 8,
+    "str": 10,
+    "dex": 16,
+    "con": 12,
+    "int": 20,
+    "wis": 15,
+    "cha": 16,
+    "save": {
+      "con": "+6",
+      "int": "+10",
+      "wis": "+7"
+    },
+    "skill": {
+      "arcana": "+15",
+      "history": "+10",
+      "perception": "+7",
+      "persuasion": "+13"
+    },
+    "gear": [
+      "{@item staff}"
+    ],
+    "passive": 17,
+    "languages": [
+      "Common plus five other languages"
+    ],
+    "trait": [
+      {
+        "name": "Magic Resistance",
+        "entries": [
+          "The archmage has {@rule Advantage} on saving throws against spells and other magical effects."
+        ]
+      }
+    ],
+    "spellcasting": [
+      {
+        "name": "Spellcasting",
+        "headerEntries": [
+          "The archmage casts one of the following spells, using Intelligence as the spellcasting ability (spell save {@dc 18}):"
+        ],
+        "rows": [
+          {
+            "label": "At will",
+            "spells": [
+              "{@spell Detect Magic}",
+              "{@spell Mage Armor} (included in AC)",
+              "{@spell Mage Hand}",
+              "{@spell Prestidigitation}"
+            ]
+          },
+          {
+            "label": "2/day each",
+            "spells": [
+              "{@spell Fireball} (level 7 version)",
+              "{@spell Geas}",
+              "{@spell Modify Memory}"
+            ]
+          }
+        ]
+      }
+    ],
+    "action": [
+      {
+        "name": "Multiattack",
+        "entries": [
+          "The archmage makes four Arcane Burst Attacks."
+        ]
+      },
+      {
+        "name": "Arcane Burst",
+        "entries": [
+          "{@atkr m,r} {@hit 10}, reach 5 ft. or range 150 ft. {@h}21 ({@damage 3d10 + 5}) Force damage."
+        ]
+      }
+    ],
+    "bonus": [
+      {
+        "name": "Dominate Person (1/Day)",
+        "entries": [
+          "The archmage casts {@spell Dominate Person}, using the same spellcasting ability as Spellcasting."
+        ]
+      },
+      {
+        "name": "Duplicitous Magic (2/Day)",
+        "entries": [
+          "The archmage casts {@spell Charm Person}, {@spell Hold Person}, or {@spell Sleep}, using the same spellcasting ability as Spellcasting."
+        ]
+      }
+    ],
+    "reaction": [
+      {
+        "name": "Protective Magic (3/Day)",
+        "entries": [
+          "The archmage casts {@spell Counterspell} or {@spell Shield} in response to the spell's trigger, using the same spellcasting ability as Spellcasting."
+        ]
+      }
+    ],
+    "hasToken": true,
+    "hasLore": true
+  },
+  {
+    "name": "Evoker Archmage",
+    "source": "AU",
+    "page": 138,
+    "cr": "15",
+    "size": [
+      "S",
+      "M"
+    ],
+    "type": {
+      "type": "humanoid",
+      "tags": [
+        "wizard"
+      ]
+    },
+    "alignment": [
+      "N"
+    ],
+    "ac": [
+      16
+    ],
+    "hp": {
+      "average": 214,
+      "formula": "39d8 + 39"
+    },
+    "speed": {
+      "walk": 30,
+      "fly": 30
+    },
+    "initiative": 8,
+    "str": 10,
+    "dex": 16,
+    "con": 12,
+    "int": 20,
+    "wis": 15,
+    "cha": 16,
+    "save": {
+      "con": "+6",
+      "int": "+10",
+      "wis": "+7"
+    },
+    "skill": {
+      "arcana": "+15",
+      "history": "+10",
+      "intimidation": "+8",
+      "perception": "+7"
+    },
+    "gear": [
+      "{@item Arcane Focus, Orb|orb}"
+    ],
+    "passive": 17,
+    "languages": [
+      "Common plus five other languages"
+    ],
+    "trait": [
+      {
+        "name": "Evocation Sculptor",
+        "entries": [
+          "When the archmage casts a spell that creates an area of effect, it can choose itself and up to five other creatures it can see, sculpting the spell's energy around them. A chosen creature automatically succeeds on its saving throw against the spell, and it takes no damage if it would normally take half damage on a successful save."
+        ]
+      },
+      {
+        "name": "Magic Resistance",
+        "entries": [
+          "The archmage has {@rule Advantage} on saving throws against spells and other magical effects."
+        ]
+      }
+    ],
+    "spellcasting": [
+      {
+        "name": "Spellcasting",
+        "headerEntries": [
+          "The archmage casts one of the following spells, using Intelligence as the spellcasting ability (spell save {@dc 18}):"
+        ],
+        "rows": [
+          {
+            "label": "At will",
+            "spells": [
+              "{@spell Detect Magic}",
+              "{@spell Mage Armor} (included in AC)",
+              "{@spell Mage Hand}",
+              "{@spell Prestidigitation}",
+              "{@spell Shatter} (level 3 version)"
+            ]
+          }
+        ]
+      }
+    ],
+    "action": [
+      {
+        "name": "Multiattack",
+        "entries": [
+          "The archmage makes four Arcane Burst attacks. It can replace one attack with a use of Spellcasting to cast {@spell Shatter}."
+        ]
+      },
+      {
+        "name": "Arcane Burst",
+        "entries": [
+          "{@atkr m,r} {@hit 10}, reach 5 ft. or range 150 ft. {@h}27 ({@damage 4d10 + 5}) Force damage."
+        ]
+      },
+      {
+        "name": "Evocation Barrage {@recharge 5}",
+        "entries": [
+          "The archmage casts {@spell Fireball}, {@spell Ice Storm}, or {@spell Lightning Bolt} twice in any combination, using the same spellcasting ability as Spellcasting."
+        ]
+      }
+    ],
+    "reaction": [
+      {
+        "name": "Protective Magic (3/Day)",
+        "entries": [
+          "The archmage casts {@spell Counterspell} or {@spell Shield} in response to the spell's trigger, using the same spellcasting ability as Spellcasting."
+        ]
+      }
+    ],
+    "hasToken": true,
+    "hasLore": true
+  },
+  {
+    "name": "Groundling Grunt",
+    "source": "AU",
+    "page": 143,
+    "cr": "1",
+    "size": [
+      "M"
+    ],
+    "type": "monstrosity",
+    "alignment": [
+      "N",
+      "E"
+    ],
+    "ac": [
+      14
+    ],
+    "hp": {
+      "average": 45,
+      "formula": "7d8 + 14"
+    },
+    "speed": {
+      "walk": 30,
+      "burrow": 10
+    },
+    "str": 16,
+    "dex": 15,
+    "con": 14,
+    "int": 7,
+    "wis": 10,
+    "cha": 8,
+    "save": {
+      "con": "+4"
+    },
+    "skill": {
+      "perception": "+2",
+      "stealth": "+4",
+      "survival": "+2"
+    },
+    "resist": [
+      "poison"
+    ],
+    "gear": [
+      "{@item sling}"
+    ],
+    "senses": [
+      "Darkvision 120 ft."
+    ],
+    "passive": 12,
+    "languages": [
+      "Common"
+    ],
+    "action": [
+      {
+        "name": "Claw",
+        "entries": [
+          "{@atkr m} {@hit 5}, reach 5 ft. {@h}7 ({@damage 1d8 + 3}) Slashing damage. If the target is a Medium or smaller creature, it has the {@condition Grappled} condition (escape {@dc 13}) from one of two paws."
+        ]
+      },
+      {
+        "name": "Sling",
+        "entries": [
+          "{@atkr r} {@hit 4}, range 30/120 ft. {@h}7 ({@damage 2d4 + 2}) Bludgeoning damage."
+        ]
+      }
+    ],
+    "reaction": [
+      {
+        "name": "Go to Ground",
+        "entries": [
+          "{@actTrigger} The groundling is hit by an attack roll while it is on the ground. {@actResponse} The groundling halves the damage (round down) it takes from that attack."
+        ]
+      }
+    ],
+    "hasToken": true,
+    "hasLore": true
+  },
+  {
+    "name": "Groundling Slayer",
+    "source": "AU",
+    "page": 144,
+    "cr": "3",
+    "size": [
+      "M"
+    ],
+    "type": "monstrosity",
+    "alignment": [
+      "N",
+      "E"
+    ],
+    "ac": [
+      15
+    ],
+    "hp": {
+      "average": 58,
+      "formula": "9d8 + 18"
+    },
+    "speed": {
+      "walk": 30,
+      "burrow": 20
+    },
+    "initiative": 5,
+    "str": 17,
+    "dex": 16,
+    "con": 15,
+    "int": 10,
+    "wis": 13,
+    "cha": 8,
+    "save": {
+      "dex": "+5",
+      "con": "+4"
+    },
+    "skill": {
+      "perception": "+3",
+      "stealth": "+7",
+      "survival": "+3"
+    },
+    "resist": [
+      "poison"
+    ],
+    "gear": [
+      "{@item dagger} (6)"
+    ],
+    "senses": [
+      "Darkvision 120 ft."
+    ],
+    "passive": 13,
+    "languages": [
+      "Common"
+    ],
+    "action": [
+      {
+        "name": "Multiattack",
+        "entries": [
+          "The groundling makes two attacks, using Claw or Dagger in any combination."
+        ]
+      },
+      {
+        "name": "Claw",
+        "entries": [
+          "{@atkr m} {@hit 5}, reach 5 ft. {@h}12 ({@damage 2d8 + 3}) Slashing damage. If the target is a Medium or smaller creature, it has the {@condition Grappled} condition (escape {@dc 13}) from one of two paws."
+        ]
+      },
+      {
+        "name": "Dagger",
+        "entries": [
+          "{@atkr m,r} {@hit 5}, reach 5 ft. or range 20/60 ft. {@h}5 ({@damage 1d4 + 3}) Piercing damage plus 7 ({@damage 2d6}) Poison damage."
+        ]
+      }
+    ],
+    "reaction": [
+      {
+        "name": "Go to Ground",
+        "entries": [
+          "{@actTrigger} The groundling is hit by an attack roll while it is on the ground. {@actResponse} The groundling halves the damage (round down) it takes from that attack."
+        ]
+      }
+    ],
+    "hasToken": true,
+    "hasLore": true
+  },
+  {
+    "name": "Groundling Stalker",
+    "source": "AU",
+    "page": 144,
+    "cr": "2",
+    "size": [
+      "M"
+    ],
+    "type": "monstrosity",
+    "alignment": [
+      "N",
+      "E"
+    ],
+    "ac": [
+      15
+    ],
+    "hp": {
+      "average": 52,
+      "formula": "8d8 + 16"
+    },
+    "speed": {
+      "walk": 30,
+      "burrow": 10
+    },
+    "initiative": 5,
+    "str": 16,
+    "dex": 16,
+    "con": 14,
+    "int": 8,
+    "wis": 12,
+    "cha": 8,
+    "save": {
+      "dex": "+5",
+      "con": "+4"
+    },
+    "skill": {
+      "perception": "+3",
+      "stealth": "+5",
+      "survival": "+3"
+    },
+    "resist": [
+      "poison"
+    ],
+    "gear": [
+      "{@item heavy crossbow}"
+    ],
+    "senses": [
+      "Darkvision 120 ft."
+    ],
+    "passive": 13,
+    "languages": [
+      "Common"
+    ],
+    "action": [
+      {
+        "name": "Claw",
+        "entries": [
+          "{@atkr m} {@hit 5}, reach 5 ft. {@h}12 ({@damage 2d8 + 3}) Slashing damage. If the target is a Medium or smaller creature, it has the {@condition Grappled} condition (escape {@dc 13}) from one of two paws."
+        ]
+      },
+      {
+        "name": "Heavy Crossbow",
+        "entries": [
+          "{@atkr r} {@hit 5}, range 100/400 ft. {@h}14 ({@damage 2d10 + 3}) Piercing damage."
+        ]
+      }
+    ],
+    "reaction": [
+      {
+        "name": "Go to Ground",
+        "entries": [
+          "{@actTrigger} The groundling is hit by an attack roll while it is on the ground. {@actResponse} The groundling halves the damage (round down) it takes from that attack."
+        ]
+      }
+    ],
+    "hasToken": true,
+    "hasLore": true
+  },
+  {
+    "name": "Illusionist Archmage",
+    "source": "AU",
+    "page": 138,
+    "cr": "15",
+    "size": [
+      "S",
+      "M"
+    ],
+    "type": {
+      "type": "humanoid",
+      "tags": [
+        "wizard"
+      ]
+    },
+    "alignment": [
+      "N"
+    ],
+    "ac": [
+      16
+    ],
+    "hp": {
+      "average": 220,
+      "formula": "40d8 + 40"
+    },
+    "speed": {
+      "walk": 30
+    },
+    "initiative": 8,
+    "str": 10,
+    "dex": 16,
+    "con": 12,
+    "int": 20,
+    "wis": 15,
+    "cha": 16,
+    "save": {
+      "con": "+6",
+      "int": "+10",
+      "wis": "+7"
+    },
+    "skill": {
+      "arcana": "+15",
+      "deception": "+8",
+      "perception": "+7",
+      "stealth": "+8"
+    },
+    "gear": [
+      "{@item Arcane Focus, Rod|rod}"
+    ],
+    "passive": 17,
+    "languages": [
+      "Common plus five other languages"
+    ],
+    "trait": [
+      {
+        "name": "Magic Resistance",
+        "entries": [
+          "The archmage has {@rule Advantage} on saving throws against spells and other magical effects."
+        ]
+      }
+    ],
+    "spellcasting": [
+      {
+        "name": "Spellcasting",
+        "headerEntries": [
+          "The archmage casts one of the following spells, using Intelligence as the spellcasting ability (spell save {@dc 18}):"
+        ],
+        "rows": [
+          {
+            "label": "At will",
+            "spells": [
+              "{@spell Detect Magic}",
+              "{@spell Disguise Self}",
+              "{@spell Invisibility}",
+              "{@spell Mage Armor} (included in AC)",
+              "{@spell Mage Hand}",
+              "{@spell Minor Illusion}",
+              "{@spell Prestidigitation}"
+            ]
+          },
+          {
+            "label": "2/day each",
+            "spells": [
+              "{@spell Creation}",
+              "{@spell Major Image}",
+              "{@spell Nystul's Magic Aura}",
+              "{@spell Seeming}"
+            ]
+          },
+          {
+            "label": "1/day each",
+            "spells": [
+              "{@spell Mirage Arcane}",
+              "{@spell Weird}"
+            ]
+          }
+        ]
+      }
+    ],
+    "action": [
+      {
+        "name": "Multiattack",
+        "entries": [
+          "The archmage makes four Arcane Burst attacks."
+        ]
+      },
+      {
+        "name": "Arcane Burst",
+        "entries": [
+          "{@atkr m,r} {@hit 10}, reach 5 ft. or range 150 ft. {@h}21 ({@damage 3d10 + 5}) Force damage."
+        ]
+      }
+    ],
+    "bonus": [
+      {
+        "name": "Beguiling Spells (2/Day)",
+        "entries": [
+          "The archmage casts {@spell Hypnotic Pattern} or {@spell Mirror Image}, using the same spellcasting ability as Spellcasting."
+        ]
+      }
+    ],
+    "reaction": [
+      {
+        "name": "Protective Magic (3/Day)",
+        "entries": [
+          "The archmage casts {@spell Counterspell} or {@spell Shield} in response to the spell's trigger, using the same spellcasting ability as Spellcasting."
+        ]
+      }
+    ],
+    "hasToken": true,
+    "hasLore": true
+  },
+  {
+    "name": "Living Cone of Cold",
+    "source": "AU",
+    "page": 146,
+    "cr": "7",
+    "size": [
+      "L"
+    ],
+    "type": "construct",
+    "alignment": [
+      "U"
+    ],
+    "ac": [
+      15
+    ],
+    "hp": {
+      "average": 105,
+      "formula": "10d10 + 50"
+    },
+    "speed": {
+      "walk": 25,
+      "fly": {
+        "number": 25,
+        "condition": "(hover)"
+      }
+    },
+    "str": 10,
+    "dex": 15,
+    "con": 20,
+    "int": 3,
+    "wis": 11,
+    "cha": 6,
+    "immune": [
+      "cold"
+    ],
+    "conditionImmune": [
+      "blinded",
+      "charmed",
+      "deafened",
+      "exhaustion",
+      "frightened",
+      "grappled",
+      "poisoned",
+      "prone",
+      "restrained"
+    ],
+    "senses": [
+      "Blindsight 60 ft."
+    ],
+    "passive": 10,
+    "trait": [
+      {
+        "name": "Amorphous",
+        "entries": [
+          "The living spell can move through a space as narrow as 1 inch without expending extra movement to do so."
+        ]
+      },
+      {
+        "name": "Magic Resistance",
+        "entries": [
+          "The living spell has {@rule Advantage} on saving throws against spells and other magical effects."
+        ]
+      }
+    ],
+    "action": [
+      {
+        "name": "Multiattack",
+        "entries": [
+          "The living spell makes two Magical Strike attacks."
+        ]
+      },
+      {
+        "name": "Magical Strike",
+        "entries": [
+          "{@atkr m} {@hit 8}, reach 10 ft. {@h}27 ({@damage 5d8 + 5}) Cold damage."
+        ]
+      },
+      {
+        "name": "Spell Mimicry {@recharge 5}",
+        "entries": [
+          "{@actSave Constitution} {@dc 16}, each creature in a 60-foot {@rule Cone [Area of Effect]|Cone}. {@actSaveFail} 36 ({@damage 8d8}) Cold damage. {@actSaveSuccess} Half damage."
+        ]
+      }
+    ],
+    "hasToken": true,
+    "hasLore": true
+  },
+  {
+    "name": "Living Thunderwave",
+    "source": "AU",
+    "page": 146,
+    "cr": "1",
+    "size": [
+      "M"
+    ],
+    "type": "construct",
+    "alignment": [
+      "U"
+    ],
+    "ac": [
+      15
+    ],
+    "hp": {
+      "average": 30,
+      "formula": "4d8 + 12"
+    },
+    "speed": {
+      "walk": 25,
+      "fly": {
+        "number": 25,
+        "condition": "(hover)"
+      }
+    },
+    "str": 10,
+    "dex": 13,
+    "con": 16,
+    "int": 3,
+    "wis": 6,
+    "cha": 6,
+    "immune": [
+      "thunder"
+    ],
+    "conditionImmune": [
+      "blinded",
+      "charmed",
+      "deafened",
+      "exhaustion",
+      "frightened",
+      "grappled",
+      "poisoned",
+      "prone",
+      "restrained"
+    ],
+    "senses": [
+      "Blindsight 60 ft."
+    ],
+    "passive": 8,
+    "trait": [
+      {
+        "name": "Amorphous",
+        "entries": [
+          "The living spell can move through a space as narrow as 1 inch without expending extra movement to do so."
+        ]
+      },
+      {
+        "name": "Magic Resistance",
+        "entries": [
+          "The living spell has {@rule Advantage} on saving throws against spells and other magical effects."
+        ]
+      }
+    ],
+    "action": [
+      {
+        "name": "Magical Strike",
+        "entries": [
+          "{@atkr m} {@hit 5}, reach 5 ft. {@h}6 ({@damage 1d6 + 3}) Thunder damage."
+        ]
+      },
+      {
+        "name": "Spell Mimicry {@recharge 5}",
+        "entries": [
+          "{@actSave Constitution} {@dc 13}, each creature in a 15-foot {@rule Cube [Area of Effect]|Cube} originating from the living spell. {@actSaveFail} 9 ({@damage 2d8}) Thunder damage, and the target is pushed 10 feet away from the living spell. {@actSaveSuccess} Half damage only. {@i Failure or Success:} A thunderous boom is audible within 300 feet."
+        ]
+      }
+    ],
+    "hasToken": true,
+    "hasLore": true
+  },
+  {
+    "name": "Living Vitriolic Sphere",
+    "source": "AU",
+    "page": 146,
+    "cr": "5",
+    "size": [
+      "L"
+    ],
+    "type": "construct",
+    "alignment": [
+      "U"
+    ],
+    "ac": [
+      15
+    ],
+    "hp": {
+      "average": 76,
+      "formula": "8d10 + 32"
+    },
+    "speed": {
+      "walk": 25,
+      "fly": {
+        "number": 25,
+        "condition": "(hover)"
+      }
+    },
+    "str": 10,
+    "dex": 15,
+    "con": 18,
+    "int": 3,
+    "wis": 10,
+    "cha": 6,
+    "immune": [
+      "acid"
+    ],
+    "conditionImmune": [
+      "blinded",
+      "charmed",
+      "deafened",
+      "exhaustion",
+      "frightened",
+      "grappled",
+      "poisoned",
+      "prone",
+      "restrained"
+    ],
+    "senses": [
+      "Blindsight 60 ft."
+    ],
+    "passive": 10,
+    "trait": [
+      {
+        "name": "Amorphous",
+        "entries": [
+          "The living spell can move through a space as narrow as 1 inch without expending extra movement to do so."
+        ]
+      },
+      {
+        "name": "Magic Resistance",
+        "entries": [
+          "The living spell has {@rule Advantage} on saving throws against spells and other magical effects."
+        ]
+      }
+    ],
+    "action": [
+      {
+        "name": "Multiattack",
+        "entries": [
+          "The living spell makes two Magical Strike attacks."
+        ]
+      },
+      {
+        "name": "Magical Strike",
+        "entries": [
+          "{@atkr m} {@hit 7}, reach 10 ft. {@h}21 ({@damage 5d6 + 4}) Acid damage."
+        ]
+      },
+      {
+        "name": "Spell Mimicry {@recharge 5}",
+        "entries": [
+          "{@actSave Dexterity} {@dc 15}, each creature in a 20-foot-radius {@rule Sphere [Area of Effect]|Sphere} centered on a point within 150 feet. {@actSaveFail} 25 ({@damage 10d4}) Acid damage, and 12 ({@damage 5d4}) Acid damage at the end of the target's next turn. {@actSaveSuccess} Half initial damage only."
+        ]
+      }
+    ],
+    "hasToken": true,
+    "hasLore": true
+  },
+  {
+    "name": "Necromancer Archmage",
+    "source": "AU",
+    "page": 139,
+    "cr": "15",
+    "size": [
+      "S",
+      "M"
+    ],
+    "type": {
+      "type": "humanoid",
+      "tags": [
+        "wizard"
+      ]
+    },
+    "alignment": [
+      "N"
+    ],
+    "ac": [
+      16
+    ],
+    "hp": {
+      "average": 225,
+      "formula": "41d8 + 41"
+    },
+    "speed": {
+      "walk": 30
+    },
+    "initiative": 8,
+    "str": 10,
+    "dex": 16,
+    "con": 12,
+    "int": 20,
+    "wis": 15,
+    "cha": 16,
+    "save": {
+      "con": "+6",
+      "int": "+10",
+      "wis": "+7"
+    },
+    "skill": {
+      "arcana": "+15",
+      "history": "+10",
+      "intimidation": "+8",
+      "perception": "+7"
+    },
+    "resist": [
+      "necrotic"
+    ],
+    "gear": [
+      "{@item Arcane Focus, Crystal|crystal}"
+    ],
+    "passive": 17,
+    "languages": [
+      "Common plus five other languages"
+    ],
+    "trait": [
+      {
+        "name": "Magic Resistance",
+        "entries": [
+          "The archmage has {@rule Advantage} on saving throws against spells and other magical effects."
+        ]
+      },
+      {
+        "name": "Marshal Undead",
+        "entries": [
+          "Undead creatures of the archmage's choice in a 60-foot {@rule Emanation [Area of Effect]|Emanation} originating from the archmage have {@rule Advantage} on attack rolls and saving throws unless the archmage has the {@condition Incapacitated} condition."
+        ]
+      }
+    ],
+    "spellcasting": [
+      {
+        "name": "Spellcasting",
+        "headerEntries": [
+          "The archmage casts one of the following spells, using Intelligence as the spellcasting ability (spell save {@dc 18}):"
+        ],
+        "rows": [
+          {
+            "label": "At will",
+            "spells": [
+              "{@spell Blight}",
+              "{@spell Detect Magic}",
+              "{@spell Mage Armor} (included in AC)",
+              "{@spell Mage Hand}",
+              "{@spell Prestidigitation}",
+              "{@spell Speak with Dead}"
+            ]
+          },
+          {
+            "label": "1/day each",
+            "spells": [
+              "{@spell Circle of Death} (level 7 version)",
+              "{@spell Create Undead}"
+            ]
+          }
+        ]
+      }
+    ],
+    "action": [
+      {
+        "name": "Multiattack",
+        "entries": [
+          "The archmage makes four Arcane Burst attacks. It can replace one attack with a use of Spellcasting to cast {@spell Blight}."
+        ]
+      },
+      {
+        "name": "Arcane Burst",
+        "entries": [
+          "{@atkr m,r} {@hit 10}, reach 5 ft. or range 150 ft. {@h}21 ({@damage 3d10 + 5}) Force damage."
+        ]
+      }
+    ],
+    "reaction": [
+      {
+        "name": "Protective Magic (3/Day)",
+        "entries": [
+          "The archmage casts {@spell Counterspell} or {@spell Shield} in response to the spell's trigger, using the same spellcasting ability as Spellcasting."
+        ]
+      }
+    ],
+    "hasToken": true,
+    "hasLore": true
+  },
+  {
+    "name": "Plant Spirit",
+    "source": "AU",
+    "page": 44,
+    "cr": "N/A",
+    "size": [
+      "L"
+    ],
+    "type": "plant",
+    "alignment": [
+      "N"
+    ],
+    "ac": [
+      {
+        "special": "11 + the spell's level + 2 (Tree only)"
+      }
+    ],
+    "hp": {
+      "special": "50 + 10 for each spell level above 5"
+    },
+    "speed": {
+      "walk": 40,
+      "climb": {
+        "number": 40,
+        "condition": "(Vine only)"
+      }
+    },
+    "str": 17,
+    "dex": 13,
+    "con": 14,
+    "int": 10,
+    "wis": 13,
+    "cha": 10,
+    "vulnerable": [
+      {
+        "vulnerable": [
+          "fire"
+        ],
+        "note": "(Tree only)",
+        "cond": true
+      },
+      {
+        "vulnerable": [
+          "slashing"
+        ],
+        "note": "(Fungus or Vine only)",
+        "cond": true
+      }
+    ],
+    "passive": 11,
+    "languages": [
+      "understands the languages you know"
+    ],
+    "trait": [
+      {
+        "name": "Siege Monster (Tree Only)",
+        "entries": [
+          "The spirit deals double damage to objects and structures."
+        ]
+      }
+    ],
+    "action": [
+      {
+        "name": "Multiattack",
+        "entries": [
+          "The spirit makes a number of attacks equal to half this spell's level (round down)."
+        ]
+      },
+      {
+        "name": "Slam (Tree or Vine Only)",
+        "entries": [
+          "{@atkr m} Bonus equals your spell attack modifier, reach 5 ft. {@h}{@damage 1d10 + 3 + summonSpellLevel} Bludgeoning damage."
+        ]
+      },
+      {
+        "name": "Spore Spray (Fungus Only)",
+        "entries": [
+          "{@atkr m,r} Bonus equals your spell attack modifier, reach 5 ft. or range 30 ft. {@h}{@damage 1d4 + summonSpellLevel} Poison damage, and the target has the {@condition Poisoned} condition until the end of its next turn. If the target already has the {@condition Poisoned} condition, it instead takes an extra {@damage 3d4} Poison damage."
+        ]
+      }
+    ],
+    "bonus": [
+      {
+        "name": "Twist Away (Vine Only)",
+        "entries": [
+          "The spirit takes the {@action Dash} or {@action Disengage} action."
+        ]
+      }
+    ],
+    "hasToken": true
+  },
+  {
+    "name": "Spellguard",
+    "source": "AU",
+    "page": 147,
+    "cr": "5",
+    "size": [
+      "S",
+      "M"
+    ],
+    "type": "humanoid",
+    "alignment": [
+      "L",
+      "N"
+    ],
+    "ac": [
+      20
+    ],
+    "hp": {
+      "average": 105,
+      "formula": "14d8 + 42"
+    },
+    "speed": {
+      "walk": 30
+    },
+    "initiative": 3,
+    "str": 18,
+    "dex": 11,
+    "con": 16,
+    "int": 12,
+    "wis": 13,
+    "cha": 10,
+    "save": {
+      "con": "+6",
+      "wis": "+4"
+    },
+    "skill": {
+      "arcana": "+4",
+      "athletics": "+7",
+      "perception": "+4"
+    },
+    "gear": [
+      "{@item flail}",
+      "{@item javelin} (6)",
+      "{@item plate armor}",
+      "{@item shield}"
+    ],
+    "passive": 14,
+    "languages": [
+      "Common"
+    ],
+    "trait": [
+      {
+        "name": "Superior Magic Resistance",
+        "entries": [
+          "The spellguard has {@rule Advantage} on saving throws against spells and other magical effects. Spell attack rolls have {@rule Disadvantage} against the spellguard."
+        ]
+      }
+    ],
+    "action": [
+      {
+        "name": "Multiattack",
+        "entries": [
+          "The spellguard makes two attacks, using Force Flail or Javelin in any combination."
+        ]
+      },
+      {
+        "name": "Force Flail",
+        "entries": [
+          "{@atkr m} {@hit 7}, reach 5 ft. {@h}8 ({@damage 1d8 + 4}) Bludgeoning damage plus 7 ({@damage 2d6}) Force damage."
+        ]
+      },
+      {
+        "name": "Javelin",
+        "entries": [
+          "{@atkr m,r} {@hit 7}, reach 5 ft. or range 30/120 ft. {@h}14 ({@damage 3d6 + 4}) Piercing damage."
+        ]
+      }
+    ],
+    "reaction": [
+      {
+        "name": "Defensive Divination",
+        "entries": [
+          "{@actTrigger} A creature the spellguard can see hits an ally within 5 feet of the spellguard with an attack roll, or an ally within 5 feet of the spellguard fails a saving throw against a spell or other magical effect. {@actResponse} The spellguard rolls {@dice 1d20} and chooses whether to use that roll in place of the {@dice d20} rolled for the attack roll or saving throw."
+        ]
+      }
+    ],
+    "hasToken": true,
+    "hasLore": true
+  },
+  {
+    "name": "Taisus",
+    "source": "AU",
+    "page": 148,
+    "cr": "19",
+    "size": [
+      "H"
+    ],
+    "type": "aberration",
+    "alignment": [
+      "C",
+      "N"
+    ],
+    "ac": [
+      18
+    ],
+    "hp": {
+      "average": 310,
+      "formula": "27d12 + 135"
+    },
+    "speed": {
+      "walk": 40,
+      "fly": {
+        "number": 60,
+        "condition": "(hover)"
+      }
+    },
+    "initiative": 10,
+    "str": 17,
+    "dex": 18,
+    "con": 20,
+    "int": 25,
+    "wis": 22,
+    "cha": 19,
+    "save": {
+      "dex": "+10",
+      "con": "+11",
+      "int": "+13",
+      "wis": "+12"
+    },
+    "skill": {
+      "arcana": "+19",
+      "insight": "+12",
+      "perception": "+12"
+    },
+    "immune": [
+      "poison"
+    ],
+    "conditionImmune": [
+      "charmed",
+      "exhaustion",
+      "frightened",
+      "grappled",
+      "paralyzed",
+      "petrified",
+      "poisoned",
+      "restrained"
+    ],
+    "senses": [
+      "Truesight 120 ft."
+    ],
+    "passive": 22,
+    "languages": [
+      "all",
+      "telepathy 120 ft."
+    ],
+    "trait": [
+      {
+        "name": "Arcane Immortality",
+        "entries": [
+          "If the taisus dies, its body crumbles into glittering dust. It gains a new body after {@dice 1d10} days, reviving with all its {@rule Hit Points}, unless a {@spell Wish} spell is cast on its remains to prevent the effects of this trait. The new body appears in an unoccupied space within 5 feet of a location designated by the taisus on its creation."
+        ]
+      },
+      {
+        "name": "Legendary Resistance (4/Day)",
+        "entries": [
+          "If the taisus fails a saving throw, it can choose to succeed instead."
+        ]
+      },
+      {
+        "name": "Magic Resistance",
+        "entries": [
+          "The taisus has {@rule Advantage} on saving throws against spells and other magical effects."
+        ]
+      }
+    ],
+    "spellcasting": [
+      {
+        "name": "Spellcasting",
+        "headerEntries": [
+          "The taisus casts one of the following spells, requiring no Material components and using Intelligence as the spellcasting ability (spell save {@dc 21}):"
+        ],
+        "rows": [
+          {
+            "label": "At will",
+            "spells": [
+              "{@spell Detect Magic}",
+              "{@spell Fireball} (level 5 version)",
+              "{@spell Invisibility}",
+              "{@spell Mage Hand}"
+            ]
+          },
+          {
+            "label": "2/day each",
+            "spells": [
+              "{@spell Jallarzi's Storm of Radiance}",
+              "{@spell Plane Shift}",
+              "{@spell Scrying}"
+            ]
+          },
+          {
+            "label": "1/day each",
+            "spells": [
+              "{@spell Befuddlement}",
+              "{@spell Disintegrate}"
+            ]
+          }
+        ]
+      }
+    ],
+    "action": [
+      {
+        "name": "Multiattack",
+        "entries": [
+          "The taisus makes two Brain Drain attacks."
+        ]
+      },
+      {
+        "name": "Brain Drain",
+        "entries": [
+          "{@atkr m} {@hit 13}, reach 20 ft. {@h}20 ({@damage 3d8 + 7}) Force damage plus 16 ({@damage 3d10}) Psychic damage, and if the target is a creature with spell slots, it's subjected to the following effect. {@actSave Constitution} {@dc 21}. {@actSaveFail} The target's highest-level unexpended spell slot is expended."
+        ]
+      }
+    ],
+    "reaction": [
+      {
+        "name": "Protective Magic",
+        "entries": [
+          "The taisus casts {@spell Counterspell} or {@spell Shield} in response to the spell's trigger, using the same spellcasting ability as Spellcasting."
+        ]
+      }
+    ],
+    "legendaryUses": "3",
+    "legendary": [
+      {
+        "name": "Deadly Drain",
+        "entries": [
+          "The taisus makes a Brain Drain attack. The taisus can't take this action again until the start of its next turn."
+        ]
+      },
+      {
+        "name": "Teleport",
+        "entries": [
+          "The taisus teleports itself or a willing creature it can see within 10 feet of itself up to 120 feet to an unoccupied space the taisus can see."
+        ]
+      }
+    ],
+    "hasToken": true,
+    "hasLore": true
+  },
+  {
+    "name": "Transmuter Archmage",
+    "source": "AU",
+    "page": 139,
+    "cr": "15",
+    "size": [
+      "S",
+      "M"
+    ],
+    "type": {
+      "type": "humanoid",
+      "tags": [
+        "wizard"
+      ]
+    },
+    "alignment": [
+      "N"
+    ],
+    "ac": [
+      16
+    ],
+    "hp": {
+      "average": 220,
+      "formula": "40d8 + 40"
+    },
+    "speed": {
+      "walk": 40,
+      "fly": 30
+    },
+    "initiative": 8,
+    "str": 10,
+    "dex": 16,
+    "con": 12,
+    "int": 20,
+    "wis": 15,
+    "cha": 16,
+    "save": {
+      "con": "+6",
+      "int": "+10",
+      "wis": "+7"
+    },
+    "skill": {
+      "arcana": "+15",
+      "history": "+10",
+      "perception": "+7"
+    },
+    "gear": [
+      "{@item staff}"
+    ],
+    "senses": [
+      "Darkvision 60 ft."
+    ],
+    "passive": 17,
+    "languages": [
+      "Common plus five other languages"
+    ],
+    "trait": [
+      {
+        "name": "Magic Resistance",
+        "entries": [
+          "The archmage has {@rule Advantage} on saving throws against spells and other magical effects."
+        ]
+      }
+    ],
+    "spellcasting": [
+      {
+        "name": "Spellcasting",
+        "headerEntries": [
+          "The archmage casts one of the following spells, using Intelligence as the spellcasting ability (spell save {@dc 18}):"
+        ],
+        "rows": [
+          {
+            "label": "At will",
+            "spells": [
+              "{@spell Alter Self}",
+              "{@spell Detect Magic}",
+              "{@spell Knock}",
+              "{@spell Mage Armor} (included in AC)",
+              "{@spell Mage Hand}",
+              "{@spell Polymorph}",
+              "{@spell Prestidigitation}"
+            ]
+          },
+          {
+            "label": "2/day",
+            "spells": [
+              "{@spell Gaseous Form}"
+            ]
+          },
+          {
+            "label": "1/day",
+            "spells": [
+              "{@spell Reverse Gravity}"
+            ]
+          }
+        ]
+      }
+    ],
+    "action": [
+      {
+        "name": "Multiattack",
+        "entries": [
+          "The archmage makes four Arcane Burst attacks."
+        ]
+      },
+      {
+        "name": "Arcane Burst",
+        "entries": [
+          "{@atkr m,r} {@hit 10}, reach 5 ft. or range 150 ft. {@h}27 ({@damage 4d10 + 5}) Force damage."
+        ]
+      }
+    ],
+    "bonus": [
+      {
+        "name": "Slow (2/Day)",
+        "entries": [
+          "The archmage casts {@spell Slow}, using the same spellcasting ability as Spellcasting."
+        ]
+      }
+    ],
+    "reaction": [
+      {
+        "name": "Protective Magic (3/Day)",
+        "entries": [
+          "The archmage casts {@spell Counterspell} or {@spell Shield} in response to the spell's trigger, using the same spellcasting ability as Spellcasting."
+        ]
+      }
+    ],
+    "hasToken": true,
+    "hasLore": true
+  },
+  {
+    "name": "Venger",
+    "source": "AU",
+    "page": 150,
+    "cr": "17",
+    "xpLair": 20000,
+    "size": [
+      "M"
+    ],
+    "type": "fiend",
+    "alignment": [
+      "N",
+      "E"
+    ],
+    "ac": [
+      19
+    ],
+    "hp": {
+      "average": 202,
+      "formula": "27d8 + 81"
+    },
+    "speed": {
+      "walk": 30,
+      "fly": 30
+    },
+    "initiative": 17,
+    "str": 18,
+    "dex": 20,
+    "con": 16,
+    "int": 17,
+    "wis": 14,
+    "cha": 21,
+    "save": {
+      "con": "+9",
+      "wis": "+8"
+    },
+    "skill": {
+      "arcana": "+9",
+      "deception": "+11",
+      "intimidation": "+11",
+      "perception": "+8"
+    },
+    "resist": [
+      "cold",
+      "fire",
+      "lightning",
+      "poison"
+    ],
+    "conditionImmune": [
+      "poisoned"
+    ],
+    "senses": [
+      "Darkvision 120 ft. (unimpeded by magical Darkness)"
+    ],
+    "passive": 18,
+    "languages": [
+      "Abyssal",
+      "Common",
+      "Infernal"
+    ],
+    "trait": [
+      {
+        "name": "Fiendish Restoration",
+        "entries": [
+          "If Venger dies, his body dissipates into crimson dust, and he gains a new body in {@dice 1d10} days, reviving with all his {@rule Hit Points} somewhere in one of his lairs."
+        ]
+      },
+      {
+        "name": "Legendary Resistance (3/Day, or 4/Day in Lair)",
+        "entries": [
+          "If Venger fails a saving throw, he can choose to succeed instead."
+        ]
+      },
+      {
+        "name": "Magic Resistance",
+        "entries": [
+          "Venger has {@rule Advantage} on saving throws against spells and magical effects."
+        ]
+      },
+      {
+        "name": "Mounted Adept",
+        "entries": [
+          "While Venger is mounted, he and his mount have {@rule Advantage} on Dexterity saving throws, and Venger can force an attack targeting his mount to target him instead. Venger can't use this trait if he has the {@condition Incapacitated} condition."
+        ]
+      }
+    ],
+    "spellcasting": [
+      {
+        "name": "Spellcasting",
+        "headerEntries": [
+          "Venger casts one of the following spells, using Charisma as the spellcasting ability (spell save {@dc 19}):"
+        ],
+        "rows": [
+          {
+            "label": "At will",
+            "spells": [
+              "{@spell Detect Magic}",
+              "{@spell Invisibility}",
+              "{@spell Mage Hand}",
+              "{@spell Silent Image}"
+            ]
+          },
+          {
+            "label": "2/day each",
+            "spells": [
+              "{@spell Alter Self}",
+              "{@spell Contact Other Plane}",
+              "{@spell Create Undead}",
+              "{@spell Dimension Door}"
+            ]
+          },
+          {
+            "label": "1/day each",
+            "spells": [
+              "{@spell Control Weather}",
+              "{@spell Imprisonment}"
+            ]
+          }
+        ]
+      }
+    ],
+    "action": [
+      {
+        "name": "Multiattack",
+        "entries": [
+          "Venger makes three attacks, using Crimson Claw or Crimson Blast in any combination."
+        ]
+      },
+      {
+        "name": "Crimson Claw",
+        "entries": [
+          "{@atkr m} {@hit 11}, reach 5 ft. {@h}14 ({@damage 2d8 + 5}) Slashing damage plus 10 ({@damage 3d6}) Fire damage."
+        ]
+      },
+      {
+        "name": "Crimson Blast",
+        "entries": [
+          "{@atkr r} {@hit 11}, range 120 ft. {@h}24 ({@damage 3d12 + 5}) Force damage."
+        ]
+      }
+    ],
+    "bonus": [
+      {
+        "name": "Telekinesis (2/Day)",
+        "entries": [
+          "Venger casts {@spell Telekinesis}, using the same spellcasting ability as Spellcasting."
+        ]
+      }
+    ],
+    "reaction": [
+      {
+        "name": "Protective Magic",
+        "entries": [
+          "Venger casts {@spell Counterspell} or {@spell Shield} in response to the spell's trigger, using the same spellcasting ability as Spellcasting."
+        ]
+      }
+    ],
+    "legendaryUses": "3, or 4 in lair",
+    "legendary": [
+      {
+        "name": "Booming Censure",
+        "entries": [
+          "{@actSave Wisdom} {@dc 19}, one creature Venger can see within 60 feet. {@actSaveFail} 14 ({@damage 4d6}) Psychic damage, and the target has the {@condition Frightened} condition until the end of its next turn. {@actSaveSuccess} Half damage only."
+        ]
+      },
+      {
+        "name": "Crimson Strike",
+        "entries": [
+          "Venger makes one Crimson Claw or Crimson Blast attack."
+        ]
+      },
+      {
+        "name": "Magic-Binding Chains",
+        "entries": [
+          "{@actSave Dexterity} {@dc 19}, one creature Venger can see within 30 feet. {@actSaveFail} The target has the {@condition Restrained} condition until the end of its next turn. While {@condition Restrained}, the target can't take the {@action Magic} action. {@i Failure or Success:} Venger can't take this action again until the start of his next turn."
+        ]
+      }
+    ],
+    "hasToken": true,
+    "hasLore": true
+  },
+  {
+    "name": "Vestige Companion",
+    "source": "AU",
+    "page": 14,
+    "cr": "N/A",
+    "size": [
+      "S"
+    ],
+    "type": {
+      "type": {
+        "choose": [
+          "celestial",
+          "fiend",
+          "undead"
+        ]
+      }
+    },
+    "alignment": [
+      "N"
+    ],
+    "ac": [
+      {
+        "special": "13 + your Charisma modifier"
+      }
+    ],
+    "hp": {
+      "special": "4 + four times your Warlock level (the vestige has a number of Hit Dice [d6s] equal to your Warlock level)"
+    },
+    "speed": {
+      "walk": 5,
+      "fly": {
+        "number": 30,
+        "condition": "(hover)"
+      }
+    },
+    "str": 1,
+    "dex": 14,
+    "con": 10,
+    "int": 15,
+    "wis": 15,
+    "cha": 16,
+    "resist": [
+      {
+        "resist": [
+          "fire"
+        ],
+        "note": "(Fiend only)",
+        "cond": true
+      },
+      {
+        "resist": [
+          "necrotic"
+        ],
+        "note": "(Undead only)",
+        "cond": true
+      },
+      {
+        "resist": [
+          "radiant"
+        ],
+        "note": "(Celestial only)",
+        "cond": true
+      }
+    ],
+    "conditionImmune": [
+      "charmed",
+      "frightened",
+      "prone"
+    ],
+    "senses": [
+      "darkvision 60 ft."
+    ],
+    "passive": 12,
+    "languages": [
+      "speaks the languages you know"
+    ],
+    "trait": [
+      {
+        "name": "Pact Bond",
+        "entries": [
+          "Add your {@rule Proficiency|Proficiency Bonus} to any ability check or saving throw the vestige makes."
+        ]
+      }
+    ],
+    "action": [
+      {
+        "name": "Vestige's Strike",
+        "entries": [
+          "{@atkr m,r} Bonus equals your spell attack modifier, reach 5 ft. or range 60 ft. {@h}{@damage 1d6 + 3} plus your Charisma modifier Fire (Fiend), Necrotic (Undead), or Radiant (Celestial) damage."
+        ]
+      }
+    ],
+    "bonus": [
+      {
+        "name": "Divine Power (1/Day)",
+        "entries": [
+          "Your vestige manifests a remnant of its divine power in one of the following ways, based on its form:",
+          {
+            "type": "entries",
+            "name": "Cursed Invocation (Undead Only)",
+            "entries": [
+              "The vestige places a curse on a creature you can see within 30 feet of the vestige for 1 minute. While cursed, the target has {@rule Disadvantage} on attack rolls against you and the vestige."
+            ]
+          },
+          {
+            "type": "entries",
+            "name": "Fiendish Swap (Fiend Only)",
+            "entries": [
+              "If you and the vestige are within 60 feet of each other, you both teleport, swapping places."
+            ]
+          },
+          {
+            "type": "entries",
+            "name": "Healing Touch (Celestial Only)",
+            "entries": [
+              "The vestige touches another creature. The target regains {@rule Hit Points} equal to {@dice 2d8} plus your Charisma modifier and ends one condition on it: {@condition Blinded}, {@condition Deafened}, or {@condition Poisoned}."
+            ]
+          }
+        ]
+      }
+    ],
+    "hasToken": true
+  }
+]

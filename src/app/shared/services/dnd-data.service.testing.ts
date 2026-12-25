@@ -11,6 +11,7 @@ export function emptyDataServiceMock(overrides: DataServiceMock = {}): DataServi
     getSpells: () => of([]),
     getClasses: () => of([]),
     getMonsters: () => of([]),
+    getMonsterLore: () => of([]),
     getItems: () => of([]),
     getFeats: () => of([]),
     getEpicBoons: () => of([]),

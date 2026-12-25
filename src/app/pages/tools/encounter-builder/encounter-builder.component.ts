@@ -143,7 +143,7 @@ export class EncounterBuilderComponent implements OnInit {
       label: 'CR',
       width: '17%',
       align: 'center',
-      value: m => m.cr,
+      value: m => m.crLabel,
       sortValue: m => getSortCr(m.cr)
     },
     {
@@ -169,7 +169,7 @@ export class EncounterBuilderComponent implements OnInit {
       label: 'Src',
       width: '6%',
       align: 'right',
-      value: m => m.source || '',
+      value: m => m.source,
       cellClass: m => sourceColorClass(m.source)
     }
   ];
@@ -318,7 +318,7 @@ export class EncounterBuilderComponent implements OnInit {
     const header = `${title} (${mode} DMG) — ${size}× Level ${level}`;
     const lines = this.currEncounter().map(
       e =>
-        `- ${e.number}× ${e.monster.name} (CR ${e.monster.cr}, ${getXpByCr(e.monster.cr).toLocaleString('en-US')} XP)`
+        `- ${e.number}× ${e.monster.name} (CR ${e.monster.crLabel}, ${getXpByCr(e.monster.cr).toLocaleString('en-US')} XP)`
     );
     const totalXp = this.encounterXp();
     const adjXp = this.adjustedXp();
@@ -493,9 +493,6 @@ export class EncounterBuilderComponent implements OnInit {
   }
 
   getMonsterDifficulty(cr: string): MonsterTier {
-    if (!cr || cr === 'N/A') {
-      return 'trivial';
-    }
     const monsterXp = getXpByCr(cr);
     if (!monsterXp) {
       return 'trivial';

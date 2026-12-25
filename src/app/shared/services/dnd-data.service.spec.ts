@@ -3,6 +3,7 @@ import { TestBed } from '@angular/core/testing';
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 
+import { Monster } from 'src/app/models/monster';
 import { DndDataService } from './dnd-data.service';
 
 describe('DndDataService', () => {
@@ -60,6 +61,25 @@ describe('DndDataService', () => {
     http.expectOne('assets/data/2026/weaponMasteries.json').flush([{ name: 'Topple', source: "PHB'24", ruleType: 'WM' }]);
 
     expect(names).toEqual(['Blindsight', 'Cover', 'Stealth', 'Topple']);
+  });
+
+  it('gathers monsters from every book, and loads lore only for the book asked about', () => {
+    const stats = { cr: '1', size: ['M'], ac: [12], hp: { average: 10, formula: '3d6' }, speed: { walk: 30 } };
+    let monsters: Monster[] = [];
+    service.getMonsters().subscribe(list => (monsters = list));
+    http.expectOne('assets/data/2026/bestiary/index.json').flush([
+      { name: 'Monster Manual (2024)', source: "MM'24", file: 'xmm.json' },
+      { name: "Boo's Astral Menagerie", source: 'BAM', file: 'bam.json' }
+    ]);
+    http.expectOne('assets/data/2026/bestiary/xmm.json').flush([{ name: 'Goblin Warrior', source: "MM'24", hasLore: true, ...stats }]);
+    http.expectOne('assets/data/2026/bestiary/bam.json').flush([{ name: 'Aartuk Elder', source: 'BAM', ...stats }]);
+    expect(monsters.map(monster => monster.name)).toEqual(['Aartuk Elder', 'Goblin Warrior']);
+
+    const lore: unknown[] = [];
+    monsters.forEach(monster => service.getMonsterLore(monster).subscribe(entries => lore.push(entries)));
+    http.expectOne('assets/data/2026/bestiary/lore/xmm.json').flush({ 'goblin-warrior': ['Goblins excel at mischief.'] });
+    http.verify();
+    expect(lore).toEqual([[], ['Goblins excel at mischief.']]);
   });
 
   it('treats the brew subclass file as optional', () => {

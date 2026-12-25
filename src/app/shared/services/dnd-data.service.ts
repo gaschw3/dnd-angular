@@ -5,6 +5,7 @@ import { catchError, map, shareReplay, switchMap } from 'rxjs/operators';
 
 import { RawSpell, RawSpellSource, Spell, normalizeSpell } from 'src/app/models/spell';
 import { DndClass, RawClassFeature, RawClassFile, Subclass, normalizeClass } from 'src/app/models/dnd-class';
+import { Entry } from 'src/app/models/entry';
 import { Monster, RawMonster, normalizeMonster } from 'src/app/models/monster';
 import { Item, RawItem, isItem, normalizeItem } from 'src/app/models/item';
 import { Ancestry, RawAncestry, normalizeAncestry } from 'src/app/models/ancestry';
@@ -96,10 +97,30 @@ export class DndDataService {
 
   getMonsters(): Observable<Monster[]> {
     return this.cached('monsters', () =>
-      this.getJson<{ monsters: RawMonster[] }>('2023/bestiary.json').pipe(
-        map(bestiary => bestiary.monsters.map(normalizeMonster))
+      this.getBestiaryIndex().pipe(
+        switchMap(books => (books.length ? forkJoin(books.map(book => this.getJson<RawMonster[]>(`2026/bestiary/${book.file}`))) : of([]))),
+        map(files => files.flat().map(normalizeMonster).sort((a, b) => a.name.localeCompare(b.name)))
       )
     );
+  }
+
+  // a monster's description; its book's lore loads the first time one is asked for
+  getMonsterLore(monster: Monster): Observable<Entry[]> {
+    return this.getBestiaryIndex().pipe(
+      switchMap(books => {
+        const book = books.find(candidate => candidate.source === monster.source);
+        return book && monster.hasLore ? this.getBestiaryLore(book.file) : of<Record<string, Entry[]>>({});
+      }),
+      map(lore => lore[monster.id] ?? [])
+    );
+  }
+
+  private getBestiaryIndex(): Observable<BestiaryIndexEntry[]> {
+    return this.cached('bestiary-index', () => this.getJson<BestiaryIndexEntry[]>('2026/bestiary/index.json'));
+  }
+
+  private getBestiaryLore(file: string): Observable<Record<string, Entry[]>> {
+    return this.cached(`bestiary-lore:${file}`, () => this.getJson<Record<string, Entry[]>>(`2026/bestiary/lore/${file}`));
   }
 
   getItems(): Observable<Item[]> {
@@ -289,6 +310,12 @@ export class DndDataService {
     }
     return entry;
   }
+}
+
+export interface BestiaryIndexEntry {
+  name: string; // the book's title
+  source: string;
+  file: string;
 }
 
 export interface ClassIndexEntry {

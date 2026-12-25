@@ -1,15 +1,32 @@
 .monster-token-avatar {
+  flex-shrink: 0;
   object-fit: contain;
   filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.35));
+  transform-origin: top right;
+  transition: transform 0.15s ease-out;
+
+  &:hover {
+    transform: scale(3);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+// an enlarged token covers the stats below the header
+app-detail-header {
+  position: relative;
+  z-index: 1;
 }
 
 $token-sizes: (
   t: 42px,
   s: 52px,
   m: 64px,
-  l: 80px,
-  h: 96px,
-  g: 112px
+  l: 72px,
+  h: 80px,
+  g: 88px
 );
 
 @each $size, $dim in $token-sizes {
@@ -19,65 +36,176 @@ $token-sizes: (
   }
 }
 
-.monster-ability-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.45rem;
+.monster-stats {
+  container-type: inline-size;
+  line-height: 1.55;
+}
 
-  @media (min-width: 576px) {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
+// AC and Initiative share a line, each always starting in the same place
+.monster-stat-pair {
+  display: flex;
+  gap: 0.75rem;
+
+  > :first-child {
+    flex: 1;
+  }
+
+  > :nth-child(2) {
+    flex: 0 0 max(50%, 9.75rem); // the least that fits "Initiative +16 (26)"
   }
 }
 
-.monster-ability-cell {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 0.45rem 0.25rem;
-  border-radius: 0.4rem;
-  background-color: var(--theme-input-bg, rgba(0, 0, 0, 0.16));
-  border: 1px solid var(--theme-input-border, rgba(255, 255, 255, 0.14));
+// reads across as Str Dex Con over Int Wis Cha; narrow cards read the same two groups down instead
+.monster-ability-grid {
+  display: grid;
+  grid-template: repeat(3, auto) / repeat(2, minmax(0, 1fr));
+  grid-auto-flow: column;
+  gap: 0.2rem 0.6rem;
+  margin: 0.35rem 0 0.6rem;
+
+  @container (min-width: 26rem) {
+    grid-template: auto / repeat(3, minmax(0, 1fr));
+    grid-auto-flow: row;
+  }
+}
+
+.monster-ability {
+  display: grid;
+  grid-template: 'label score mod save' auto / 1.35fr 1fr 1.1fr 1.1fr;
+  align-items: stretch;
+  position: relative;
+  text-align: center;
+
+  > :not(.monster-ability-heading) {
+    padding: 0.1rem 0.2rem;
+    background-color: var(--theme-input-bg, rgba(0, 0, 0, 0.16));
+  }
+
+  > .monster-ability-mod,
+  > .monster-ability-save {
+    background-color: color-mix(in srgb, var(--theme-primary) 12%, var(--theme-input-bg, rgba(0, 0, 0, 0.16)));
+  }
 }
 
 .monster-ability-label {
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.05em;
-  color: var(--theme-primary);
-}
-
-.monster-ability-mod {
-  font-size: 1.15rem;
-  font-weight: 700;
-  line-height: 1.25;
-  color: var(--theme-text-link-color, var(--theme-text-color));
+  grid-area: label;
+  text-transform: capitalize;
 }
 
 .monster-ability-score {
-  font-size: 0.82rem;
-  opacity: 0.75;
+  grid-area: score;
 }
 
-.monster-props-box {
-  padding: 0.6rem 0.85rem;
-  border-radius: 0.4rem;
-  background-color: var(--theme-input-bg, rgba(0, 0, 0, 0.14));
-  border: 1px solid var(--theme-input-border, rgba(255, 255, 255, 0.14));
+.monster-ability-mod {
+  grid-area: mod;
+}
 
-  &:empty {
-    display: none;
+.monster-ability-save {
+  grid-area: save;
+
+  &.is-proficient {
+    font-weight: 700;
   }
 }
 
-.monster-prop-line {
-  margin-bottom: 0.2rem;
+// only the top row shows its column headings; screen readers get them all
+.monster-ability-heading {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  font-size: 0.72rem;
+  line-height: 1.4;
+  text-transform: uppercase;
+  opacity: 0.8;
+}
 
-  &:last-child {
-    margin-bottom: 0;
+@mixin show-headings {
+  grid-template: '. . mod-heading save-heading' auto 'label score mod save' auto / 1.35fr 1fr 1.1fr 1.1fr;
+
+  .monster-ability-heading {
+    position: static;
+    width: auto;
+    height: auto;
+    clip-path: none;
+  }
+
+  .monster-ability-mod-heading {
+    grid-area: mod-heading;
+  }
+
+  .monster-ability-save-heading {
+    grid-area: save-heading;
   }
 }
 
-.monster-section:last-child,
-.monster-entry:last-child {
+@container (max-width: 25.99rem) {
+  .monster-ability:nth-child(3n + 1) {
+    @include show-headings;
+  }
+}
+
+@container (min-width: 26rem) {
+  .monster-ability:nth-child(-n + 3) {
+    @include show-headings;
+  }
+}
+
+.monster-gear {
+  text-transform: capitalize;
+}
+
+.monster-entry {
+  margin-bottom: 0.4rem;
+}
+
+.monster-section:last-child {
   margin-bottom: 0;
+}
+
+// A strip along the card's top edge. The open tab has no background or bottom line of its own, so it's simply
+// part of the card, whatever the theme puts behind it.
+.monster-tabs {
+  --tab-line: color-mix(in srgb, var(--theme-text-color) 22%, transparent);
+  --tab-strip: color-mix(in srgb, #000 22%, transparent);
+  display: flex;
+  overflow: hidden;
+  border-radius: var(--bs-card-inner-border-radius) var(--bs-card-inner-border-radius) 0 0;
+
+  &::after {
+    content: '';
+    flex: 1;
+    border-bottom: 1px solid var(--tab-line);
+    background-color: var(--tab-strip);
+  }
+}
+
+.monster-tab {
+  padding: 0.4rem 1rem;
+  border: solid var(--tab-line);
+  border-width: 0 1px 1px 0;
+  background-color: var(--tab-strip);
+  color: color-mix(in srgb, var(--theme-text-color) 80%, transparent);
+  font-size: 0.9rem;
+  font-weight: 600;
+
+  &:hover {
+    color: var(--theme-text-link-color, var(--theme-text-color));
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--theme-primary);
+    outline-offset: -3px;
+  }
+
+  &.is-active {
+    border-bottom-color: transparent;
+    background-color: transparent;
+    color: var(--theme-text-link-color, var(--theme-text-color));
+  }
+}
+
+:host-context(.theme-light) .monster-tabs {
+  --tab-strip: color-mix(in srgb, #000 7%, transparent);
 }

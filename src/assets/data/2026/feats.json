@@ -4445,59 +4445,6 @@
         "changeNote": "Make available as an origin feat; add a skill proficiency and first level spell as a sidegrade to Magic Initiate."
     },
     {
-        "name": "Collegiate Mascot",
-        "source": "SCC",
-        "page": 37,
-        "category": "G",
-        "edition": "2014",
-        "prerequisite": [
-            {
-                "level": 4,
-                "feat": [
-                    "collegiate initiate"
-                ]
-            }
-        ],
-        "entries": [
-            "You have learned how to summon an arcane mascot tied to your scholarly discipline, granting you the following benefits.",
-            {
-                "type": "entries",
-                "name": "Mascot Familiar",
-                "entries": [
-                    "You always have the {@spell Find Familiar} spell prepared and can cast it as a {@rule Ritual}. Your familiar can take the form of the mascot associated with the discipline you chose for the {@feat Collegiate Initiate} feat: a {@creature spirit statue mascot} (Lore), an {@creature art elemental mascot} (Expression), a {@creature fractal mascot} (Geometry), an {@creature inkling mascot} (Rhetoric), or a {@creature pest mascot} (Alchemy). Its {@rule Hit Points|Hit Point} maximum increases by an amount equal to your character level."
-                ]
-            },
-            {
-                "type": "entries",
-                "name": "Coordinated Strike",
-                "entries": [
-                    "When you take the {@action Attack} action on your turn, you can forgo one attack to allow your mascot familiar to make one attack of its own using its {@rule Reaction}."
-                ]
-            },
-            {
-                "type": "entries",
-                "name": "Transpose",
-                "entries": [
-                    "If your mascot familiar is within 60 feet of you, you can teleport as a {@rule Bonus Action}, swapping places with the familiar. If your destination space is too small for you to occupy, the teleportation fails and is wasted. Once you teleport in this way, you can't do so again until you finish a {@rule Long Rest}, unless you expend a spell slot of level 2 or higher to do it again."
-                ]
-            }
-        ],
-        "ability": [
-            {
-                "choose": {
-                    "from": [
-                        "int",
-                        "wis",
-                        "cha"
-                    ],
-                    "amount": 1
-                }
-            }
-        ],
-        "change": "buff",
-        "changeNote": "Update to General standard, scale mascot HP by character level, and change swap teleport to a Bonus Action."
-    },
-    {
         "name": "Artificer Initiate",
         "source": "TCE",
         "page": 79,

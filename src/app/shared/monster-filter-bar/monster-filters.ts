@@ -1,6 +1,6 @@
 import { Monster } from 'src/app/models/monster';
 import { matchesPhrase, titleCase } from 'src/app/shared/helpers/format.utils';
-import { CR_NOT_APPLICABLE, getSortCr } from 'src/app/shared/helpers/monster/monster.utils';
+import { getSortCr } from 'src/app/shared/helpers/monster/monster.utils';
 import { QueryFilters, createQueryFilters, flagParam, listParam, stepParam, textParam } from 'src/app/shared/list-page/query-filters';
 
 export const CR_STEPS = [
@@ -55,13 +55,13 @@ export function createMonsterFilters(): MonsterFilterSet {
 
       return monsters.filter(monster => {
         if (crFiltered) {
-          const cr = getSortCr(monster.cr || 'N/A');
-          if (cr < 0 || cr >= CR_NOT_APPLICABLE || cr < minCr || cr > maxCr) {
+          const cr = getSortCr(monster.cr);
+          if (cr < minCr || cr > maxCr) {
             return false;
           }
         }
         return (
-          (types.length === 0 || types.includes(monster.baseType)) &&
+          (types.length === 0 || monster.baseTypes.some(type => types.includes(type))) &&
           (!onlyLegendary || monster.isLegendary) &&
           (!onlySpellcasters || monster.isSpellcaster) &&
           (!nameTerm || monster.name.toLowerCase().includes(nameTerm)) &&

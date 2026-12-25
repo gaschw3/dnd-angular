@@ -13,32 +13,7 @@ const ENTRY_TEXT_KEYS = [
   'column2',
   'headerEntries',
   'footerEntries',
-  'will',
-  'daily',
-  'spells',
-  'once',
-  'twice',
-  'thrice',
-  'cantrip',
-  'first',
-  'second',
-  'third',
-  'fourth',
-  'fifth',
-  'sixth',
-  'seventh',
-  'eighth',
-  'ninth',
-  '0',
-  '1',
-  '2',
-  '3',
-  '4',
-  '5',
-  '6',
-  '7',
-  '8',
-  '9'
+  'spells'
 ] as const;
 
 const WORD_RE = /[\p{L}\p{N}']+/gu;
@@ -129,6 +104,18 @@ export function abilityModifier(score: string | number): number {
   return Math.floor((Number(score) - 10) / 2);
 }
 
+// 3 -> "+3", 0 -> "+0", -1 -> "-1"
+export function formatBonus(bonus: number): string {
+  return bonus < 0 ? String(bonus) : `+${bonus}`;
+}
+
+// a heading that runs into its text: "Multiattack" -> "Multiattack."
+export function formatEntryName(name: string | undefined): string {
+  const trimmed = name?.trim() ?? '';
+  return !trimmed || /[:.!?]$/.test(trimmed) ? trimmed : `${trimmed}.`;
+}
+
+// leaves 0 unsigned ("0") for the character builder, unlike formatBonus ("+0")
 export function formatAbilityModifier(score: string | number): string {
   const mod = abilityModifier(score);
   return mod > 0 ? `+${mod}` : String(mod);

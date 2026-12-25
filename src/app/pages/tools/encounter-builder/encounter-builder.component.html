@@ -217,7 +217,7 @@
                   >
                     <div class="eb-monster-name">{{ entry.monster.name }}</div>
                     <small class="opacity-75">
-                      CR {{ entry.monster.cr }} · {{ getXpByCr(entry.monster.cr) | number }} XP
+                      CR {{ entry.monster.crLabel }} · {{ getXpByCr(entry.monster.cr) | number }} XP
                     </small>
                   </div>
                   <div class="eb-qty-controls">
@@ -401,7 +401,10 @@
                 (rowClick)="setCurrMonster($event)"
               >
                 <ng-template appTableCell="cr" let-monster>
-                  <span [class]="'cr-pill cr-pill--' + getMonsterDifficulty(monster.cr)">{{ monster.cr }}</span>
+                  <span
+                    [class]="'cr-pill cr-pill--' + getMonsterDifficulty(monster.cr)"
+                    [title]="'CR ' + monster.crLabel"
+                  >{{ monster.cr }}</span>
                 </ng-template>
               </app-reference-table>
             </div>

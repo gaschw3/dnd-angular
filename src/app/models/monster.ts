@@ -1,64 +1,71 @@
 import { slugify } from 'src/app/shared/helpers/text';
-import { buildSearchText, extractEntryText, toPlainSearchText } from 'src/app/shared/helpers/format.utils';
+import { buildSearchText, capitalize, extractEntryText, titlecaseExcept, toPlainSearchText } from 'src/app/shared/helpers/format.utils';
 import { Entry } from './entry';
-import { Trait } from './trait';
 
 export type MonsterType = string | { type: string | { choose: string[] }; tags?: string[]; swarmSize?: string };
 export type MonsterAlignment = string | { alignment?: string[]; chance?: number; special?: string };
 export type MonsterAc = number | AC;
-export type MonsterSpeed = Record<string, number | boolean | { number: number; condition?: string }>;
+export type MonsterSpeed = Record<string, number | { number: number; condition?: string }>;
 export type DamageEntry =
   | string
-  | { resist?: string[]; immune?: string[]; vulnerable?: string[]; note?: string; special?: string };
+  | { resist?: string[]; immune?: string[]; vulnerable?: string[]; conditionImmune?: string[]; note?: string; special?: string };
 
-// shape of 2023/bestiary.json (fields the app reads)
+// one entry of a 2026/bestiary/<book>.json file, written by scripts/convert-bestiary.mjs
 export interface RawMonster {
   name: string;
-  id?: string;
+  aliases?: string[]; // other names global search finds it by
   source: string;
   cr: string;
-  size: string | string[];
-  type: MonsterType;
+  crNote?: string; // "24 in lair", when it has a second rating
+  xpLair?: number;
+  size: string[];
+  type?: MonsterType; // missing for forms that keep PC type
+  notes?: string[]; // for forms that keep PC statistics
   alignment?: MonsterAlignment[];
-  ac?: MonsterAc[];
-  hp?: HP;
-  speed?: MonsterSpeed;
-  str: number;
-  dex: number;
-  con: number;
-  int: number;
-  wis: number;
-  cha: number;
+  ac: MonsterAc[];
+  hp: HP;
+  speed: MonsterSpeed;
+  initiative?: number; // if something besides DEX is added
+  str?: number; // forms that use PC scores have none
+  dex?: number;
+  con?: number;
+  int?: number;
+  wis?: number;
+  cha?: number;
   save?: Record<string, string>;
   skill?: Record<string, string>;
   senses?: string[];
-  passive: number | string; // some monsters (like companions/summons) have a string like '10 + (PB × 2)'
+  passive?: number;
   languages?: string[];
-  conditionImmune?: string[];
+  gear?: string[];
+  conditionImmune?: DamageEntry[];
   immune?: DamageEntry[];
   resist?: DamageEntry[];
   vulnerable?: DamageEntry[];
-  trait?: Trait[];
+  trait?: Action[];
   spellcasting?: Spellcasting[];
   action?: Action[];
   bonus?: Action[];
   reaction?: Action[];
   legendary?: Action[];
-  other?: string;
-  hasToken?: boolean;
-  token?: { name: string; source: string };
+  legendaryHeader?: string[]; // only when it isn't the usual text
+  legendaryUses?: string; // "3, or 4 in lair"
+  mythic?: Action[];
+  mythicHeader?: string[];
+  variant?: Entry[];
+  hasToken: boolean;
+  hasLore?: boolean; // has an entry in the lore JSONs
 }
 
-export interface Monster extends Omit<RawMonster, 'size'> {
+export interface Monster extends RawMonster {
   id: string;
-  size: string;
-  baseType: string;
+  crLabel: string; // "23 (24 in lair)"
+  baseTypes: string[]; // more than one when the summoner picks
 
   // Normalized display fields populated by normalizeMonster()
   hpText: string;
   acText: string;
   speedText: string;
-  savesText: string;
   skillsText: string;
   sensesText: string;
   resistText: string;
@@ -70,205 +77,154 @@ export interface Monster extends Omit<RawMonster, 'size'> {
   searchText: string;
 }
 
-interface Action {
+export interface Action {
   name: string;
   entries: Entry[];
 }
 
-interface HP {
-  average?: number;
-  formula?: string;
-  special?: string; // specific hack to work with TCE summons
-}
+// summons and forms spell theirs out, since it depends on you
+type HP = { average: number; formula: string } | { special: string };
 
-interface AC {
-  ac?: number;
-  from?: string[];
-  condition?: string;
-  braces?: boolean;
-  special?: string;
-}
+type AC = { ac: number; from?: string[]; condition?: string } | { special: string };
 
 export interface Spellcasting {
   name: string;
   headerEntries?: string[];
   footerEntries?: string[];
-  spells?: Record<string, SpellLevelGroup>; // keyed by name ("first") or number ("1")
-  will?: string[];
-  daily?: Daily;
+  rows: SpellRow[];
 }
 
-interface Daily {
-  once?: string[];
-  twice?: string[];
-  thrice?: string[];
-}
-
-export interface SpellLevelGroup {
+// "At will", "2/day each", "3rd level (3 slots)"...
+export interface SpellRow {
+  label: string;
   spells: string[];
-  slots?: number;
 }
 
 export function normalizeMonster(raw: RawMonster): Monster {
-  const size = Array.isArray(raw.size) ? raw.size.join(',') : String(raw.size || 'M');
-  const baseType = extractMonsterBaseType(raw.type);
+  const crLabel = raw.crNote ? `${raw.cr} (${raw.crNote})` : raw.cr;
+  const baseTypes = extractMonsterBaseTypes(raw.type);
   const hpText = formatMonsterHp(raw.hp);
   const acText = formatMonsterAc(raw.ac);
   const speedText = formatMonsterSpeed(raw.speed);
-  const savesText = formatKeyValueMap(raw.save);
   const skillsText = formatKeyValueMap(raw.skill);
-  const sensesText = [...(raw.senses ?? []), `passive Perception ${raw.passive}`].join(', ');
+  const passiveText = raw.passive === undefined ? [] : [`Passive Perception ${raw.passive}`];
+  const sensesText = [...(raw.senses?.length ? [raw.senses.map(capitalize).join(', ')] : []), ...passiveText].join('; ');
   const resistText = formatMonsterDamageList(raw.resist);
   const immuneText = formatMonsterDamageList(raw.immune);
   const vulnerableText = formatMonsterDamageList(raw.vulnerable);
-  const conditionImmuneText = (raw.conditionImmune ?? []).map(name => `{@condition ${name}}`).join(', ');
-  const typeTags = typeof raw.type !== 'object'
-    ? ''
-    : Array.isArray(raw.type.tags)
-      ? raw.type.tags.join(' ')
-      : typeof raw.type.type === 'object' && Array.isArray(raw.type.type.choose)
-        ? raw.type.type.choose.join(' ')
-        : '';
+  const conditionImmuneText = formatConditionImmunities(raw.conditionImmune);
+  const typeTags = typeof raw.type === 'object' ? (raw.type.tags ?? []).join(' ') : '';
 
   return {
     ...raw,
-    id: raw.id || slugify(raw.name),
-    size,
-    baseType,
+    id: slugify(raw.name),
+    crLabel,
+    baseTypes,
     hpText,
     acText,
     speedText,
-    savesText,
     skillsText,
     sensesText,
     resistText,
     immuneText,
     conditionImmuneText,
     vulnerableText,
-    isLegendary: Array.isArray(raw.legendary) && raw.legendary.length > 0,
-    isSpellcaster: Array.isArray(raw.spellcasting) && raw.spellcasting.length > 0,
+    isLegendary: Boolean(raw.legendary?.length),
+    isSpellcaster: Boolean(raw.spellcasting?.length),
     searchText: buildSearchText([
-      raw.name || '',
-      raw.source || '',
-      raw.cr ? `cr ${raw.cr}` : '',
-      baseType,
+      raw.name,
+      raw.source,
+      `cr ${crLabel}`,
+      baseTypes.join(' '),
       typeTags,
-      raw.other || '',
       // these can hold {@tag}s, e.g. AC from '{@item plate armor|plate}'
       toPlainSearchText(acText),
       hpText,
       speedText,
-      savesText,
+      formatKeyValueMap(raw.save),
       skillsText,
       toPlainSearchText(resistText),
       toPlainSearchText(immuneText),
       toPlainSearchText(vulnerableText),
-      Array.isArray(raw.languages) ? toPlainSearchText(raw.languages.join(' ')) : '',
-      Array.isArray(raw.senses) ? raw.senses.join(' ') : '',
-      Array.isArray(raw.conditionImmune) ? raw.conditionImmune.join(' ') : '',
+      toPlainSearchText((raw.languages ?? []).join(' ')),
+      (raw.senses ?? []).join(' '),
+      toPlainSearchText(conditionImmuneText),
+      toPlainSearchText((raw.gear ?? []).join(' ')),
       extractEntryText(raw.trait),
       extractEntryText(raw.spellcasting),
       extractEntryText(raw.action),
       extractEntryText(raw.bonus),
       extractEntryText(raw.reaction),
-      extractEntryText(raw.legendary)
+      extractEntryText(raw.legendary),
+      extractEntryText(raw.mythic),
+      extractEntryText(raw.variant)
     ])
   };
 }
 
-function extractMonsterBaseType(type: MonsterType | undefined): string {
+function extractMonsterBaseTypes(type: MonsterType | undefined): string[] {
   if (!type) {
-    return '';
+    return [];
   }
-  if (typeof type === 'string') {
-    return type.toLowerCase();
-  }
-  if (typeof type.type === 'string') {
-    return type.type.toLowerCase();
-  }
-  return '';
+  const base = typeof type === 'string' ? type : type.type;
+  return (typeof base === 'string' ? [base] : base.choose).map(name => name.toLowerCase());
 }
 
-function formatMonsterHp(hp: HP | undefined): string {
-  if (!hp) {
-    return '';
-  }
-  if (hp.average) {
-    return hp.formula ? `${hp.average} (${hp.formula})` : String(hp.average);
-  }
-  return hp.special || '';
+function formatMonsterHp(hp: HP): string {
+  return 'special' in hp ? hp.special : `${hp.average} (${hp.formula})`;
 }
 
-function formatMonsterAc(acList: MonsterAc[] | undefined): string {
-  if (!Array.isArray(acList) || acList.length === 0) {
-    return '';
-  }
+function formatMonsterAc(acList: MonsterAc[]): string {
   return acList
     .map(entry => {
-      if (typeof entry === 'object' && entry !== null) {
-        // special case for spell summons from TCE, working this in as a backwards compatible patch because of how the source JSON did it
-        if (entry.special) {
-          return entry.special;
-        }
-        const details = [
-          Array.isArray(entry.from) ? entry.from.join(', ') : entry.from,
-          entry.condition
-        ]
-          .filter(Boolean)
-          .join(' ');
-        return details ? `${entry.ac} (${details})` : String(entry.ac ?? '');
+      if (typeof entry === 'number') {
+        return String(entry);
       }
-      return String(entry);
+      if ('special' in entry) {
+        return entry.special;
+      }
+      const details = [entry.from?.join(', '), entry.condition].filter(Boolean).join(' ');
+      return details ? `${entry.ac} (${details})` : String(entry.ac);
     })
-    .filter(Boolean)
     .join(', ');
 }
 
-function formatMonsterSpeed(speed: MonsterSpeed | undefined): string {
-  if (!speed || typeof speed !== 'object') {
-    return '';
-  }
+function formatMonsterSpeed(speed: MonsterSpeed): string {
   return Object.entries(speed)
     .map(([key, val]) => {
-      if (typeof val === 'object' && val !== null) {
-        return `${key} ${val.number} ft.${val.condition ? ' ' + val.condition : ''}`;
+      const kind = key === 'walk' ? '' : `${capitalize(key)} `;
+      if (typeof val === 'object') {
+        return `${kind}${val.number} ft.${val.condition ? ' ' + val.condition : ''}`;
       }
-      return `${key} ${val} ft.`;
+      return `${kind}${val} ft.`;
     })
     .join(', ');
 }
 
-function formatKeyValueMap(map: Record<string, string> | undefined): string {
-  if (!map || typeof map !== 'object' || Array.isArray(map)) {
-    return '';
-  }
+function formatKeyValueMap(map: Record<string, string> = {}): string {
   return Object.entries(map)
-    .map(([k, v]) => `${capitalizeWords(k)} ${v}`)
+    .map(([k, v]) => `${titlecaseExcept(k)} ${v}`)
     .join(', ');
 }
 
-function formatMonsterDamageList(list?: DamageEntry[]): string {
-  if (!Array.isArray(list) || list.length === 0) {
-    return '';
-  }
-  return list
+// "Cold, Fire; Bludgeoning, Piercing, Slashing from nonmagical attacks"
+function formatMonsterDamageList(list: DamageEntry[] = []): string {
+  const plain = list.filter(entry => typeof entry === 'string').map(capitalize).join(', ');
+  const qualified = list
+    .filter(entry => typeof entry !== 'string')
     .map(entry => {
-      if (typeof entry === 'string') {
-        return entry;
-      }
-      if (entry && typeof entry === 'object') {
-        if (entry.special) {
-          return entry.special;
-        }
-        const vals = (entry.resist ?? entry.immune ?? entry.vulnerable ?? []).join(', ');
-        return entry.note ? `${vals} ${entry.note}`.trim() : vals;
-      }
-      return '';
-    })
-    .filter(Boolean)
-    .join('; ');
+      const types = (entry.resist ?? entry.immune ?? entry.vulnerable ?? []).map(capitalize).join(', ');
+      return entry.special ?? [types, entry.note].filter(Boolean).join(' ');
+    });
+  return [plain, ...qualified].filter(Boolean).join('; ');
 }
 
-function capitalizeWords(text: string): string {
-  return text.replace(/\b[a-z]/g, ch => ch.toUpperCase());
+// "charmed", or { conditionImmune: ['charmed'], note: '(with Mind Blank)' }
+function formatConditionImmunities(list: DamageEntry[] = []): string {
+  const link = (name: string) => `{@condition ${capitalize(name)}}`;
+  return list
+    .map(entry =>
+      typeof entry === 'string' ? link(entry) : [(entry.conditionImmune ?? []).map(link).join(', '), entry.note].filter(Boolean).join(' ')
+    )
+    .join(', ');
 }

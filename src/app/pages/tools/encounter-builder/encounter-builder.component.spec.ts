@@ -7,12 +7,14 @@ import { EncounterBuilderComponent } from './encounter-builder.component';
 import { DndDataService } from 'src/app/shared/services/dnd-data.service';
 import { Monster } from 'src/app/models/monster';
 
-const makeMonster = (id: string, name: string, cr: string): Monster =>
+const makeMonster = (id: string, name: string, cr: string, crNote?: string): Monster =>
   ({
     id,
     name,
+    baseTypes: ['humanoid'],
     cr,
-    size: 'M',
+    crLabel: crNote ? `${cr} (${crNote})` : cr,
+    size: ['M'],
     type: 'humanoid',
     alignment: ['N'],
     source: 'MM'
@@ -23,7 +25,7 @@ describe('EncounterBuilderComponent', () => {
   const mockMonsters: Monster[] = [
     makeMonster('goblin', 'Goblin', '1/4'),
     makeMonster('ogre', 'Ogre', '2'),
-    makeMonster('aboleth', 'Aboleth', '10 (11 in lair)'),
+    makeMonster('aboleth', 'Aboleth', '10', '11 in lair'),
     makeMonster('dragon', 'Adult Red Dragon', '17'),
     makeMonster('summon', 'Spirit', 'N/A')
   ];

@@ -4,6 +4,7 @@ import { faGhost } from '@fortawesome/free-solid-svg-icons';
 import { LoreBlock, LoreWidget } from 'src/app/models/lore';
 import { RichTextPipe } from 'src/app/pipes/rich-text.pipe';
 import { IconComponent } from 'src/app/shared/icon/icon.component';
+import { TabListDirective, uniqueTabsId } from 'src/app/shared/tab-list/tab-list.directive';
 
 interface FlameTrial {
   id: string;
@@ -24,7 +25,7 @@ interface FlameEntry {
 //   tones: mundane, holy, forge, ghost, fel, faerie, witch
 @Component({
   selector: 'app-lore-flame-test',
-  imports: [IconComponent, RichTextPipe],
+  imports: [IconComponent, RichTextPipe, TabListDirective],
   template: `
     @if (flames().length) {
       @let flame = activeFlame();
@@ -34,7 +35,7 @@ interface FlameEntry {
           <span class="lore-flame-title">{{ title() }}</span>
         </header>
 
-        <div class="lore-flame-tabs" role="tablist" aria-label="Flames">
+        <div class="lore-flame-tabs" appTabList aria-label="Flames">
           @for (entry of flames(); track entry.index) {
             <button
               type="button"
@@ -42,6 +43,9 @@ interface FlameEntry {
               [class]="'lore-flame-tab tone-' + entry.tone"
               [class.is-active]="selectedFlame() === entry.index"
               [attr.aria-selected]="selectedFlame() === entry.index"
+              [id]="tabsId + '-' + entry.index"
+              [attr.aria-controls]="tabsId + '-panel'"
+              [tabindex]="selectedFlame() === entry.index ? 0 : -1"
               (click)="selectFlame(entry.index)"
             >{{ entry.name }}</button>
           }
@@ -49,6 +53,9 @@ interface FlameEntry {
 
         @if (flame) {
           <div
+            role="tabpanel"
+            [id]="tabsId + '-panel'"
+            [attr.aria-labelledby]="tabsId + '-' + flame.index"
             [class]="'lore-flame-body tone-' + flame.tone"
             [class.is-water-trial]="isWaterTrial()"
             [class.is-undead-trial]="isUndeadTrial()"
@@ -136,6 +143,7 @@ interface FlameEntry {
 })
 export class LoreFlameTestComponent {
   readonly widget = input.required<LoreWidget>();
+  readonly tabsId = uniqueTabsId();
   readonly selectedFlame = signal(0);
 
   readonly faGhost = faGhost;

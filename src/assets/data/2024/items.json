@@ -4209,7 +4209,7 @@
           ],
           [
             "41-50",
-            "1d6 + 6 {@creature shrieker|shriekers} sprout."
+            "1d6 + 6 {@creature Shrieker Fungus|shriekers} sprout."
           ],
           [
             "51-60",
@@ -5390,7 +5390,7 @@
         "type": "entries",
         "name": "Animate Walking Statues",
         "entries": [
-          "You can expend 1 or more of the staff's charges as an action to animate or deactivate one or more of the {@creature walking statue of Waterdeep|walking statues of Waterdeep}. You must be in the city to use this property, and you can animate or deactivate one statue for each charge expended. An animated statue obeys the telepathic commands of Khelben Arunsun's spirit, which is trapped inside the staff (see \"Personality\" below). A walking statue becomes inanimate if deactivated or if the staff is broken."
+          "You can expend 1 or more of the staff's charges as an action to animate or deactivate one or more of the walking statues of Waterdeep. You must be in the city to use this property, and you can animate or deactivate one statue for each charge expended. An animated statue obeys the telepathic commands of Khelben Arunsun's spirit, which is trapped inside the staff (see \"Personality\" below). A walking statue becomes inanimate if deactivated or if the staff is broken."
         ]
       },
       {
@@ -5878,7 +5878,7 @@
     "dmgType": "P",
     "bonusWeapon": "+3",
     "entries": [
-      "This +3 dagger belongs to {@creature Artus Cimber}. While you have the dagger drawn, you can use a bonus action to activate one of the following properties:",
+      "This +3 dagger belongs to Artus Cimber. While you have the dagger drawn, you can use a bonus action to activate one of the following properties:",
       {
         "type": "list",
         "items": [
@@ -8226,7 +8226,7 @@
                 "entry": "Eight of hearts"
               }
             },
-            "{@creature Bugbear}"
+            "{@creature Bugbear Warrior|Bugbear}"
           ],
           [
             {
@@ -8236,7 +8236,7 @@
                 "entry": "Two of hearts"
               }
             },
-            "{@creature Goblin}"
+            "{@creature Goblin Warrior|Goblin}"
           ],
           [
             {
@@ -8306,7 +8306,7 @@
                 "entry": "Eight of diamonds"
               }
             },
-            "{@creature Gnoll}"
+            "{@creature Gnoll Warrior|Gnoll}"
           ],
           [
             {
@@ -8316,7 +8316,7 @@
                 "entry": "Two of diamonds"
               }
             },
-            "{@creature Kobold}"
+            "{@creature Kobold Warrior|Kobold}"
           ],
           [
             {
@@ -8336,7 +8336,7 @@
                 "entry": "King of spades"
               }
             },
-            "{@creature Priest} and two {@creature acolyte|acolytes}"
+            "{@creature Priest} and two {@creature Priest Acolyte|acolytes}"
           ],
           [
             {
@@ -8356,7 +8356,7 @@
                 "entry": "Jack of spades"
               }
             },
-            "{@creature Veteran}"
+            "{@creature Warrior Veteran|Veteran}"
           ],
           [
             {
@@ -8386,7 +8386,7 @@
                 "entry": "Eight of spades"
               }
             },
-            "{@creature Hobgoblin}"
+            "{@creature Hobgoblin Warrior|Hobgoblin}"
           ],
           [
             {
@@ -8396,7 +8396,7 @@
                 "entry": "Two of spades"
               }
             },
-            "{@creature Goblin}"
+            "{@creature Goblin Warrior|Goblin}"
           ],
           [
             {
@@ -8466,7 +8466,7 @@
                 "entry": "Eight of clubs"
               }
             },
-            "{@creature Orc}"
+            "{@creature Tough|Orc}"
           ],
           [
             {
@@ -8476,7 +8476,7 @@
                 "entry": "Two of clubs"
               }
             },
-            "{@creature Kobold}"
+            "{@creature Kobold Warrior|Kobold}"
           ],
           [
             {
@@ -9420,7 +9420,7 @@
     "value": 3500,
     "poison": true,
     "entries": [
-      "This poison is typically made only by the {@creature drow}, and only in a place far removed from sunlight. A creature subjected to this poison must succeed on a DC 13 Constitution saving throw or be {@condition poisoned} for 1 hour. If the saving throw fails by 5 or more, the creature is also {@condition unconscious} while {@condition poisoned} in this way. The creature wakes up if it takes damage or if another creature takes an action to shake it awake."
+      "This poison is typically made only by the {@creature Drow of Lolth|drow}, and only in a place far removed from sunlight. A creature subjected to this poison must succeed on a DC 13 Constitution saving throw or be {@condition poisoned} for 1 hour. If the saving throw fails by 5 or more, the creature is also {@condition unconscious} while {@condition poisoned} in this way. The creature wakes up if it takes damage or if another creature takes an action to shake it awake."
     ],
     "poisonTypes": [
       "injury"
@@ -9452,7 +9452,7 @@
     "grantsProficiency": true,
     "bonusWeapon": "+1",
     "entries": [
-      "A steel trident decorated with bronze barnacles along the upper part of its haft, Drown has a sea-green jewel just below the tines and a silver shell at the end of its haft. It floats on the surface if dropped onto water, and it floats in place if it is released underwater. The trident is always cool to the touch, and it is immune to any damage due to exposure to water. Drown contains a spark of {@creature Olhydra}, the Princess of Evil Water.",
+      "A steel trident decorated with bronze barnacles along the upper part of its haft, Drown has a sea-green jewel just below the tines and a silver shell at the end of its haft. It floats on the surface if dropped onto water, and it floats in place if it is released underwater. The trident is always cool to the touch, and it is immune to any damage due to exposure to water. Drown contains a spark of Olhydra, the Princess of Evil Water.",
       "You gain a +1 bonus to attack and damage rolls made with this magic weapon. When you hit with it, the targets take an extra 1d8 cold damage.",
       {
         "name": "Water Mastery",
@@ -12273,7 +12273,7 @@
             "items": [
               "The AC bonus of the armor increases to +2.",
               "While you are transformed by an effect that replaces any of your game statistics with those of another creature, your bonus to melee attack and damage rolls increases by 1 (to +2).",
-              "When you cast the {@spell polymorph} spell using this armor, you can transform into a {@creature cave bear}."
+              "When you cast the {@spell polymorph} spell using this armor, you can transform into a {@creature Polar Bear|cave bear}."
             ]
           }
         ]
@@ -12288,7 +12288,7 @@
             "items": [
               "The AC bonus of the armor increases to +3.",
               "While you are transformed by an effect that replaces any of your game statistics with those of another creature, your bonus to melee attack and damage rolls increases by 1 (to +3).",
-              "When you cast the {@spell polymorph} spell using this armor, you can transform into a {@creature guardian wolf}."
+              "When you cast the {@spell polymorph} spell using this armor, you can transform into a guardian wolf."
             ]
           }
         ]
@@ -13885,7 +13885,7 @@
     "recharge": "dawn",
     "charges": 3,
     "entries": [
-      "A {@item war pick} forged from a single piece of iron, Ironfang has a fang-like head inscribed with ancient runes. The pick is heavy in the hand, but when the wielder swings the pick in anger, the weapon seems almost weightless. This weapon is immune to any form of rust, acid, or corrosion—nothing seems to mark it. Ironfang contains a spark of {@creature Ogrémoch}, the Prince of Evil Earth.",
+      "A {@item war pick} forged from a single piece of iron, Ironfang has a fang-like head inscribed with ancient runes. The pick is heavy in the hand, but when the wielder swings the pick in anger, the weapon seems almost weightless. This weapon is immune to any form of rust, acid, or corrosion—nothing seems to mark it. Ironfang contains a spark of Ogrémoch, the Prince of Evil Earth.",
       "You gain a +2 bonus to attack and damage rolls made with this magic weapon. When you hit with it, the target takes an extra 1d8 thunder damage.",
       {
         "type": "entries",
@@ -15104,7 +15104,7 @@
     "reqAttune": true,
     "wondrous": true,
     "entries": [
-      "Individually, the seven dragon masks resemble the dragons they are named for. When two or more of the dragon masks are assembled, however, they transform magically into the Mask of the Dragon Queen. Each mask shrinks to become the modeled head of a chromatic dragon, appearing to roar its devotion to {@creature Tiamat} where all the masks brought together are arranged crown-like on the wearer's head. Below the five masks, a new mask shapes itself, granting the wearer a draconic visage that covers the face, neck, and shoulders.",
+      "Individually, the seven dragon masks resemble the dragons they are named for. When two or more of the dragon masks are assembled, however, they transform magically into the Mask of the Dragon Queen. Each mask shrinks to become the modeled head of a chromatic dragon, appearing to roar its devotion to Tiamat where all the masks brought together are arranged crown-like on the wearer's head. Below the five masks, a new mask shapes itself, granting the wearer a draconic visage that covers the face, neck, and shoulders.",
       "While you are attuned to and wear this mask, you can have any of the properties from any one mask. Additionally, you gain the Damage Absorption from each of the seven dragon masks, and you gain seven uses of the Legendary Resistance property."
     ],
     "_pricing": {
@@ -15219,7 +15219,7 @@
     "dmgType": "B",
     "dmg2": "1d10",
     "entries": [
-      "Matalotok, the Frosthammer, is an ancient hammer fashioned by Thrym, the god of frost giants. The favored weapon of the demon lord {@creature Kostchtchie}, Matalotok is frigid to the touch and wreathed in mist.",
+      "Matalotok, the Frosthammer, is an ancient hammer fashioned by Thrym, the god of frost giants. The favored weapon of the demon lord Kostchtchie, Matalotok is frigid to the touch and wreathed in mist.",
       "You are immune to cold damage while holding Matalotok. Whenever it deals damage to a creature, the hammer radiates a burst of intense cold in a 30-foot-radius sphere. Each creature in that area takes 10 (3d6) cold damage."
     ],
     "_pricing": {
@@ -16001,7 +16001,7 @@
     "wondrous": true,
     "weight": 1,
     "entries": [
-      "This whistle is carved from transparent crystal, and it resembles a tiny dragon curled up like a snail. The name Night Caller is etched on the whistle in Dwarvish runes. If a character succeeds on a DC 20 Intelligence (Arcana or History) check, the character recalls lore that says the {@creature duergar} made several such whistles for various groups in an age past.",
+      "This whistle is carved from transparent crystal, and it resembles a tiny dragon curled up like a snail. The name Night Caller is etched on the whistle in Dwarvish runes. If a character succeeds on a DC 20 Intelligence (Arcana or History) check, the character recalls lore that says the {@creature Duergar Stone Guard|duergar} made several such whistles for various groups in an age past.",
       "If you blow the whistle in darkness or under the night sky, it allows you to cast the {@spell animate dead} spell. The target can be affected through up to 10 feet of soft earth or similar material, and if it is, it takes 1 minute to claw its way to the surface to serve you. Once the whistle has animated an undead creature, it can't do so again until 7 days have passed.",
       "Once every 24 hours, you can blow the whistle to reassert control over one or two creatures you animated with it."
     ],
@@ -16372,7 +16372,7 @@
         "type": "entries",
         "name": "Call Dragons",
         "entries": [
-          "While you control the orb, you can use an action to cause the artifact to issue a telepathic call that extends in all directions for 40 miles. Evil dragons in range feel compelled to come to the orb as soon as possible by the most direct route. Dragon deities such as {@creature Tiamat} are unaffected by this call. Dragons drawn to the orb might be hostile toward you for compelling them against their will. Once you have used this property, it can't be used again for 1 hour."
+          "While you control the orb, you can use an action to cause the artifact to issue a telepathic call that extends in all directions for 40 miles. Evil dragons in range feel compelled to come to the orb as soon as possible by the most direct route. Dragon deities such as Tiamat are unaffected by this call. Dragons drawn to the orb might be hostile toward you for compelling them against their will. Once you have used this property, it can't be used again for 1 hour."
         ]
       },
       {
@@ -19451,7 +19451,7 @@
     "recharge": "dawn",
     "charges": 12,
     "entries": [
-      "{@creature Artus Cimber} has kept this item in his possession for over a century. The Ring of Winter is a golden band that resizes to fit snugly on the finger of its wearer. A thin layer of frost coats the outside of the ring, which normal heat can't melt. The ring feels ice cold to the touch and initially numbs the hand that wears it, but this cold ceases to be felt by one who is attuned to this ring.",
+      "Artus Cimber has kept this item in his possession for over a century. The Ring of Winter is a golden band that resizes to fit snugly on the finger of its wearer. A thin layer of frost coats the outside of the ring, which normal heat can't melt. The ring feels ice cold to the touch and initially numbs the hand that wears it, but this cold ceases to be felt by one who is attuned to this ring.",
       "The Ring of Winter is sentient and tries to take control of any creature that wears it (see \"Sentient Magic Items\" chapter 7 of the Dungeon Master's Guide). If it succeeds, the ring compels its wearer to cause undue harm to everyone and everything around it, in a cold-hearted attempt to incur the wrath of enemies and bring the wearer's doom.",
       {
         "type": "entries",
@@ -19614,7 +19614,7 @@
     "wondrous": true,
     "entries": [
       "A robe of serpents is a stylish silk garment that is popular among wealthy nobles and retired assassins. The robe is emblazoned with 1d4 + 3 stylized serpents, all brightly colored.",
-      "As a bonus action on your turn, you can transform one of the robe's serpents into a {@creature giant poisonous snake}. The snake instantly falls from the robe, slithers into an unoccupied space next to you, and acts on your initiative count. The snake can tell friendly creatures from hostile ones and attacks the latter. The snake disappears in a harmless puff of smoke after 1 hour, when it drops to 0 hit points, or when you dismiss it (no action required). Once detached, a snake can't return to the robe. When all of the robe's snakes have detached, the robe becomes a nonmagical garment."
+      "As a bonus action on your turn, you can transform one of the robe's serpents into a {@creature Giant Venomous Snake|giant poisonous snake}. The snake instantly falls from the robe, slithers into an unoccupied space next to you, and acts on your initiative count. The snake can tell friendly creatures from hostile ones and attacks the latter. The snake disappears in a harmless puff of smoke after 1 hour, when it drops to 0 hit points, or when you dismiss it (no action required). Once detached, a snake can't return to the robe. When all of the robe's snakes have detached, the robe becomes a nonmagical garment."
     ],
     "_pricing": {
       "price": "no price -> 150 gp",
@@ -20505,7 +20505,7 @@
     "value": 5000,
     "poison": true,
     "entries": [
-      "This poison must be harvested from a dead or {@condition incapacitated} {@creature giant poisonous snake}. A creature subjected to this poison must succeed on a DC 11 Constitution saving throw, taking 10 (3d6) poison damage on a failed save, or half as much damage on a successful one."
+      "This poison must be harvested from a dead or {@condition incapacitated} {@creature Giant Venomous Snake|giant poisonous snake}. A creature subjected to this poison must succeed on a DC 11 Constitution saving throw, taking 10 (3d6) poison damage on a failed save, or half as much damage on a successful one."
     ],
     "poisonTypes": [
       "injury"
@@ -23148,7 +23148,7 @@
     "reqAttune": true,
     "weight": 2,
     "entries": [
-      "Made by the {@creature drow}, this rod is a magic weapon that ends in three rubbery tentacles. While holding the rod, you can use an action to direct each tentacle to attack a creature you can see within 15 feet of you. Each tentacle makes a melee attack roll with a +9 bonus. On a hit, the tentacle deals 1d6 bludgeoning damage. If you hit a target with all three tentacles, it must make a DC 15 Constitution saving throw. On a failure, the creature's speed is halved, it has disadvantage on Dexterity saving throws, and it can't use reactions for 1 minute. Moreover, on each of its turns, it can take either an action or a bonus action, but not both. At the end of each of its turns, it can repeat the saving throw, ending the effect on itself on a success."
+      "Made by the {@creature Drow of Lolth|drow}, this rod is a magic weapon that ends in three rubbery tentacles. While holding the rod, you can use an action to direct each tentacle to attack a creature you can see within 15 feet of you. Each tentacle makes a melee attack roll with a +9 bonus. On a hit, the tentacle deals 1d6 bludgeoning damage. If you hit a target with all three tentacles, it must make a DC 15 Constitution saving throw. On a failure, the creature's speed is halved, it has disadvantage on Dexterity saving throws, and it can't use reactions for 1 minute. Moreover, on each of its turns, it can take either an action or a bonus action, but not both. At the end of each of its turns, it can repeat the saving throw, ending the effect on itself on a success."
     ],
     "lootTables": [
       "Magic Item Table G"
@@ -23411,7 +23411,7 @@
     "grantsProficiency": true,
     "bonusWeapon": "+2",
     "entries": [
-      "A flint dagger, Tinderstrike is uncommonly sharp, and sparks cascade off its edge whenever it strikes something solid. Its handle is always warm to the touch, and the blade smolders for 1d4 minutes after it is used to deal damage. It contains a spark of {@creature Imix}, Prince of Evil Fire.",
+      "A flint dagger, Tinderstrike is uncommonly sharp, and sparks cascade off its edge whenever it strikes something solid. Its handle is always warm to the touch, and the blade smolders for 1d4 minutes after it is used to deal damage. It contains a spark of Imix, Prince of Evil Fire.",
       "You gain a +2 bonus to attack and damage rolls made with this magic weapon. When you hit with it, the target takes an extra 2d6 fire damage.",
       {
         "name": "Fire Mastery",
@@ -23680,7 +23680,7 @@
     },
     "entries": [
       "A {@creature hunter shark} trained to carry a rider. Riding it requires an {@item Exotic Saddle}. The shark can breathe only underwater, so its rider needs their own way to breathe there.",
-      "Use this price as a guide for other aquatic mounts, such as a {@creature giant sea horse}."
+      "Use this price as a guide for other aquatic mounts, such as a {@creature Giant Seahorse|giant sea horse}."
     ],
     "_pricing": {
       "notes": "New item: a guide price for aquatic mounts."
@@ -26769,7 +26769,7 @@
     "weight": 0.1,
     "value": 100,
     "entries": [
-      "These fist-sized nuts grow on wukka trees, which are popular haunts for {@creature jaculi}, {@creature su-monster|su-monsters}, and {@creature zorbo|zorbos}. A wukka nut rattles when shaken, causing its shell to shed bright light in a 10-foot radius and dim light for an additional 10 feet. This magical light fades after 1 minute, but shaking the nut again causes the light to reappear. If the shell of the nut is cracked open, it loses its magic."
+      "These fist-sized nuts grow on wukka trees, which are popular haunts for jaculi, su-monsters, and zorbos. A wukka nut rattles when shaken, causing its shell to shed bright light in a 10-foot radius and dim light for an additional 10 feet. This magical light fades after 1 minute, but shaking the nut again causes the light to reappear. If the shell of the nut is cracked open, it loses its magic."
     ],
     "_pricing": {
       "rarity": "unknown -> common",

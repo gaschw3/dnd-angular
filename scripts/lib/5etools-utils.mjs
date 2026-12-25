@@ -256,6 +256,9 @@ function convertSingleTag(tag, rawBody, ctx) {
     }
 
     case 'chance': {
+      if (ctx.keepChance) {
+        return `{@chance ${rawBody}}`;
+      }
       // {@chance 50|50 percent} -> 50 percent or 50%
       return parts[1] || `${parts[0]}%`;
     }

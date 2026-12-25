@@ -1,8 +1,14 @@
 @if (monster(); as m) {
   <div class="pb-4">
     <div class="card monster-card">
+      @if (m.hasLore) {
+        <div class="monster-tabs" appTabList aria-label="Monster details">
+          <button type="button" role="tab" class="monster-tab" [class.is-active]="tab() === 'stats'" [attr.aria-selected]="tab() === 'stats'" [id]="tabsId + '-stats'" [attr.aria-controls]="tabsId + '-panel'" [tabindex]="tab() === 'stats' ? 0 : -1" (click)="tab.set('stats')">Stat Block</button>
+          <button type="button" role="tab" class="monster-tab" [class.is-active]="tab() === 'lore'" [attr.aria-selected]="tab() === 'lore'" [id]="tabsId + '-lore'" [attr.aria-controls]="tabsId + '-panel'" [tabindex]="tab() === 'lore' ? 0 : -1" (click)="tab.set('lore')">Lore</button>
+        </div>
+      }
       <div class="card-body">
-        <app-detail-header [title]="m.name" [source]="m.source">
+        <app-detail-header [title]="m.name" [subtitle]="subtitle()" [source]="m.source">
           @if (showToken()) {
             <img
               detail-actions
@@ -12,191 +18,120 @@
               (error)="onTokenError()"
             />
           }
-
-          @if (sizeLabel() || typeLabel() || alignmentLabel()) {
-            <div detail-description class="display-header-pills">
-              @if (sizeLabel(); as size) {
-                <span class="display-meta-pill">
-                  <span class="display-meta-label">Size</span>
-                  <span class="display-meta-value">{{ size }}</span>
-                </span>
-              }
-              @if (typeLabel(); as type) {
-                <span class="display-meta-pill">
-                  <span class="display-meta-label">Type</span>
-                  <span class="display-meta-value">{{ type }}</span>
-                </span>
-              }
-              @if (alignmentLabel(); as alignment) {
-                <span class="display-meta-pill">
-                  <span class="display-meta-label">Alignment</span>
-                  <span class="display-meta-value">{{ alignment }}</span>
-                </span>
-              }
-            </div>
-          }
-
-          @if (crText()) {
-            <span detail-meta class="display-meta-pill">
-              <span class="display-meta-label">CR</span>
-              <span class="display-meta-value">{{ crText() }}</span>
-            </span>
-          }
-          @if (m.acText) {
-            <span detail-meta class="display-meta-pill">
-              <span class="display-meta-label">AC</span>
-              <span class="display-meta-value" [innerHtml]="m.acText | richText"></span>
-            </span>
-          }
-          @if (m.hpText) {
-            <span detail-meta class="display-meta-pill">
-              <span class="display-meta-label">HP</span>
-              <span class="display-meta-value">{{ m.hpText }}</span>
-            </span>
-          }
         </app-detail-header>
 
-        <div class="monster-ability-grid mb-3">
-          @for (stat of abilities(); track stat.label) {
-            <div class="monster-ability-cell">
-              <span class="monster-ability-label">{{ stat.label }}</span>
-              <span class="monster-ability-mod">{{ stat.mod }}</span>
-              <span class="monster-ability-score">{{ stat.score }}</span>
+        <!-- the stat block stays up while lore loads, so the card doesn't collapse and flash -->
+        @let loreState = lore();
+        <div [id]="tabsId + '-panel'" [attr.role]="m.hasLore ? 'tabpanel' : null" [attr.aria-labelledby]="m.hasLore ? tabsId + '-' + tab() : null">
+          @if (tab() === 'lore' && loreState.status === 'ready') {
+            <app-entry-renderer [entries]="loreState.entries" />
+          } @else if (tab() === 'lore' && loreState.status === 'failed') {
+            <p class="mb-0">Couldn't load the lore. Switch tabs to try again.</p>
+          } @else {
+            <div class="monster-stats mb-3">
+              <div class="monster-stat-pair">
+                <div><strong>AC </strong><span [innerHtml]="m.acText | richText"></span></div>
+                @if (initiativeText(); as initiative) {
+                  <div><strong>Initiative </strong><span [innerHtml]="initiative | richText"></span></div>
+                }
+              </div>
+              <div><strong>HP </strong>{{ m.hpText }}</div>
+              <div><strong>Speed </strong>{{ m.speedText }}</div>
+
+              @if (abilities().length) {
+                <div class="monster-ability-grid">
+                  @for (stat of abilities(); track stat.label) {
+                    <div class="monster-ability">
+                      <strong class="monster-ability-label">{{ stat.label }}</strong>
+                      <span class="monster-ability-score">{{ stat.score }}</span>
+                      <span class="monster-ability-heading monster-ability-mod-heading">Mod</span>
+                      <span class="monster-ability-mod">{{ stat.mod }}</span>
+                      <span class="monster-ability-heading monster-ability-save-heading">Save</span>
+                      <span class="monster-ability-save" [class.is-proficient]="stat.proficient">{{ stat.save }}</span>
+                    </div>
+                  }
+                </div>
+              }
+
+              @for (note of m.notes; track $index) {
+                <div>{{ note }}</div>
+              }
+              @if (m.skillsText) {
+                <div><strong>Skills </strong>{{ m.skillsText }}</div>
+              }
+              @if (m.vulnerableText) {
+                <div><strong>Vulnerabilities </strong><span [innerHtml]="m.vulnerableText | richText"></span></div>
+              }
+              @if (m.resistText) {
+                <div><strong>Resistances </strong><span [innerHtml]="m.resistText | richText"></span></div>
+              }
+              @if (immunitiesText(); as immunities) {
+                <div><strong>Immunities </strong><span [innerHtml]="immunities | richText"></span></div>
+              }
+              @if (m.gear?.length) {
+                <div><strong>Gear </strong><span class="monster-gear" [innerHtml]="m.gear.join(', ') | richText"></span></div>
+              }
+              @if (m.sensesText) {
+                <div><strong>Senses </strong>{{ m.sensesText }}</div>
+              }
+              <div><strong>Languages </strong><span [innerHtml]="languagesText() | richText"></span></div>
+              <div><strong>CR </strong>{{ crText() }}</div>
             </div>
+
+            @if (m.trait?.length) {
+              <section class="monster-section mb-3">
+                <h3 class="display-section-heading">Traits</h3>
+                @for (trait of m.trait; track trait.name + '-' + $index) {
+                  <div class="entry-title monster-entry">
+                    @if (trait.name) {
+                      <strong><em [innerHtml]="formatEntryName(trait.name) | richText"></em></strong>&ngsp;
+                    }<app-entry-renderer [entries]="trait.entries" parent="entries" />
+                  </div>
+                }
+              </section>
+            }
+
+            @if (m.spellcasting?.length) {
+              @for (sc of m.spellcasting; track sc.name + '-' + $index) {
+                <section class="monster-section mb-3">
+                  <h3 class="display-section-heading">{{ sc.name }}</h3>
+                  @for (line of sc.headerEntries; track $index) {
+                    <p class="mb-1" [innerHtml]="line | richText"></p>
+                  }
+                  @for (row of sc.rows; track row.label) {
+                    <p class="mb-1 ps-2">
+                      <strong>{{ row.label }}: </strong>
+                      <span [innerHtml]="row.spells.join(', ') | richText"></span>
+                    </p>
+                  }
+                  @for (line of sc.footerEntries; track $index) {
+                    <p class="mb-1" [innerHtml]="line | richText"></p>
+                  }
+                </section>
+              }
+            }
+
+            @for (section of actionSections(); track section.title) {
+              <section class="monster-section mb-3">
+                <h3 class="display-section-heading">{{ section.title }}</h3>
+                @for (line of section.intro; track $index) {
+                  <p class="mb-2" [innerHtml]="line | richText"></p>
+                }
+                @for (action of section.actions; track action.name + '-' + $index) {
+                  <div class="entry-title monster-entry">
+                    @if (action.name) {
+                      <strong><em [innerHtml]="formatEntryName(action.name) | richText"></em></strong>&ngsp;
+                    }<app-entry-renderer [entries]="action.entries" parent="entries" />
+                  </div>
+                }
+              </section>
+            }
+
+            @if (m.variant?.length) {
+              <app-entry-renderer [entries]="m.variant" />
+            }
           }
         </div>
-
-        <div class="monster-props-box mb-3">
-          @if (m.speedText) {
-            <div class="monster-prop-line"><strong>Speed:</strong> {{ m.speedText }}</div>
-          }
-          @if (m.savesText) {
-            <div class="monster-prop-line"><strong>Saving Throws:</strong> {{ m.savesText }}</div>
-          }
-          @if (m.skillsText) {
-            <div class="monster-prop-line"><strong>Skills:</strong> {{ m.skillsText }}</div>
-          }
-          @if (m.vulnerableText) {
-            <div class="monster-prop-line"><strong>Damage Vulnerabilities: </strong><span [innerHtml]="m.vulnerableText | richText"></span></div>
-          }
-          @if (m.resistText) {
-            <div class="monster-prop-line"><strong>Damage Resistances: </strong><span [innerHtml]="m.resistText | richText"></span></div>
-          }
-          @if (m.immuneText) {
-            <div class="monster-prop-line"><strong>Damage Immunities: </strong><span [innerHtml]="m.immuneText | richText"></span></div>
-          }
-          @if (m.conditionImmuneText) {
-            <div class="monster-prop-line"><strong>Condition Immunities: </strong><span [innerHtml]="m.conditionImmuneText | richText"></span></div>
-          }
-          <div class="monster-prop-line"><strong>Senses:</strong> {{ m.sensesText }}</div>
-          @if (m.languages?.length) {
-            <div class="monster-prop-line"><strong>Languages: </strong><span [innerHtml]="m.languages.join(', ') | richText"></span></div>
-          }
-        </div>
-
-        @if (m.trait?.length) {
-          <section class="monster-section mb-3">
-            <h3 class="display-section-heading">Special Traits</h3>
-            @for (trait of m.trait; track trait.name + '-' + $index) {
-              <div class="monster-entry mb-2">
-                <strong [innerHtml]="trait.name | richText"></strong>
-                <app-entry-renderer [entries]="trait.entries" />
-              </div>
-            }
-          </section>
-        }
-
-        @if (m.spellcasting?.length) {
-          @for (sc of m.spellcasting; track sc.name + '-' + $index) {
-            <section class="monster-section mb-3">
-              <h3 class="display-section-heading">{{ sc.name }}</h3>
-              @for (line of sc.headerEntries; track $index) {
-                <p class="mb-1" [innerHtml]="line | richText"></p>
-              }
-              @for (row of getSpellLevelRows(sc); track row.label) {
-                <p class="mb-1 ps-2">
-                  <strong>{{ row.label }}: </strong>
-                  <span [innerHtml]="row.spells | richText"></span>
-                </p>
-              }
-              @if (sc.will?.length) {
-                <p class="mb-1 ps-2">
-                  <strong>At will: </strong>
-                  <span [innerHtml]="sc.will.join(', ') | richText"></span>
-                </p>
-              }
-              @if (sc.daily?.once?.length) {
-                <p class="mb-1 ps-2">
-                  <strong>1/day each: </strong>
-                  <span [innerHtml]="sc.daily.once.join(', ') | richText"></span>
-                </p>
-              }
-              @if (sc.daily?.twice?.length) {
-                <p class="mb-1 ps-2">
-                  <strong>2/day each: </strong>
-                  <span [innerHtml]="sc.daily.twice.join(', ') | richText"></span>
-                </p>
-              }
-              @if (sc.daily?.thrice?.length) {
-                <p class="mb-1 ps-2">
-                  <strong>3/day each: </strong>
-                  <span [innerHtml]="sc.daily.thrice.join(', ') | richText"></span>
-                </p>
-              }
-              @for (line of sc.footerEntries; track $index) {
-                <p class="mb-1" [innerHtml]="line | richText"></p>
-              }
-            </section>
-          }
-        }
-
-        @if (m.action?.length) {
-          <section class="monster-section mb-3">
-            <h3 class="display-section-heading">Actions</h3>
-            @for (action of m.action; track action.name + '-' + $index) {
-              <div class="monster-entry mb-2">
-                <strong [innerHtml]="action.name | richText"></strong>
-                <app-entry-renderer [entries]="action.entries" />
-              </div>
-            }
-          </section>
-        }
-
-        @if (m.bonus?.length) {
-          <section class="monster-section mb-3">
-            <h3 class="display-section-heading">Bonus Actions</h3>
-            @for (action of m.bonus; track action.name + '-' + $index) {
-              <div class="monster-entry mb-2">
-                <strong [innerHtml]="action.name | richText"></strong>
-                <app-entry-renderer [entries]="action.entries" />
-              </div>
-            }
-          </section>
-        }
-
-        @if (m.reaction?.length) {
-          <section class="monster-section mb-3">
-            <h3 class="display-section-heading">Reactions</h3>
-            @for (action of m.reaction; track action.name + '-' + $index) {
-              <div class="monster-entry mb-2">
-                <strong [innerHtml]="action.name | richText"></strong>
-                <app-entry-renderer [entries]="action.entries" />
-              </div>
-            }
-          </section>
-        }
-
-        @if (m.legendary?.length) {
-          <section class="monster-section">
-            <h3 class="display-section-heading">Legendary Actions</h3>
-            @for (action of m.legendary; track action.name + '-' + $index) {
-              <div class="monster-entry mb-2">
-                <strong [innerHtml]="action.name | richText"></strong>
-                <app-entry-renderer [entries]="action.entries" />
-              </div>
-            }
-          </section>
-        }
       </div>
     </div>
   </div>

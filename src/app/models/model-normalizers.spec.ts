@@ -34,10 +34,19 @@ describe('Model normalizers', () => {
     expect(gems.raritySort).toBeLessThan(potion.raritySort);
   });
 
+  it('writes an item subtitle from its type, rarity, attunement and use', () => {
+    const subtitle = (raw: Partial<RawItem>) => normalizeItem({ name: 'Test', source: 'DMG', rarity: 'rare', ...raw }).subtitleText;
+    expect(subtitle({ wondrous: true, reqAttune: true })).toBe('Wondrous Item, Rare (requires attunement)');
+    expect(subtitle({ wondrous: true, reqAttune: 'by a wizard' })).toBe('Wondrous Item, Rare (requires attunement by a wizard)');
+    expect(subtitle({ name: 'Potion of Healing', type: 'P', rarity: 'common', consumable: true })).toBe('Potion, Common, Consumable');
+    expect(subtitle({ type: 'P', consumable: true })).toBe('Consumable, Rare');
+  });
+
   it('normalizes Monster array sizes, structured resistances, AC, and HP', () => {
     const monster = normalizeMonster(fixture<RawMonster>({
       name: 'Aartuk Elder',
       source: 'BAM',
+      cr: '2',
       size: ['L'],
       type: 'plant',
       alignment: ['L', 'E'],
@@ -47,51 +56,60 @@ describe('Model normalizers', () => {
       save: { wis: '+4' },
       skill: { perception: '+4' },
       resist: ['cold', { resist: ['bludgeoning', 'piercing'], note: 'from nonmagical attacks' }],
-      conditionImmune: ['charmed', 'prone'],
-      spellcasting: [{ name: 'Spellcasting (Psionics)', will: ['{@spells ray of frost}'] }],
+      conditionImmune: ['charmed', 'prone', { conditionImmune: ['frightened'], note: '(while raging)' }],
+      spellcasting: [{ name: 'Spellcasting (Psionics)', rows: [{ label: 'At will', spells: ['{@spells ray of frost}'] }] }],
       action: [
         { name: 'Breath Weapon {@recharge 5}', entries: ['{@atk mw} {@hit 6} to hit, {@h} {@damage 2d6} cold damage.'] }
       ],
-      legendary: []
+      legendary: [],
+      mythic: [{ name: 'Overgrowth', entries: ['The aartuk regrows its limbs.'] }]
     }));
 
     expect(monster.id).toBe('aartuk-elder');
-    expect(monster.size).toBe('L');
-    expect(monster.baseType).toBe('plant');
+    expect(monster.crLabel).toBe('2');
+    expect(monster.baseTypes).toEqual(['plant']);
     expect(monster.acText).toBe('16 (natural armor)');
     expect(monster.hpText).toBe('75 (10d10 + 20)');
-    expect(monster.speedText).toBe('walk 20 ft., climb 20 ft.');
-    expect(monster.savesText).toBe('Wis +4');
+    expect(monster.speedText).toBe('20 ft., Climb 20 ft.');
     expect(monster.skillsText).toBe('Perception +4');
-    expect(monster.resistText).toBe('cold; bludgeoning, piercing from nonmagical attacks');
-    expect(monster.conditionImmuneText).toBe('{@condition charmed}, {@condition prone}');
+    expect(monster.resistText).toBe('Cold; Bludgeoning, Piercing from nonmagical attacks');
+    expect(monster.conditionImmuneText).toBe('{@condition Charmed}, {@condition Prone}, {@condition Frightened} (while raging)');
     expect(monster.isSpellcaster).toBe(true);
     expect(monster.isLegendary).toBe(false);
     expect(monster.searchText).toContain('melee weapon attack');
     expect(monster.searchText).toContain('recharge 5–6');
     expect(monster.searchText).toContain('ray of frost');
+    expect(monster.searchText).toContain('wis +4');
+    expect(monster.searchText).toContain('regrows its limbs');
     expect(monster.searchText).not.toContain('{@atk');
+  });
 
-    const numericCaster = normalizeMonster(fixture<RawMonster>({
-      name: 'Acererak',
-      source: 'ToA',
-      size: 'M',
-      type: 'undead',
-      spellcasting: [{ name: 'Spellcasting', spells: { '0': { spells: ['{@spells mage hand}'] }, '9': { spells: ['{@spells time stop}'] } } }]
-    }));
-    expect(numericCaster.searchText).toContain('mage hand');
-    expect(numericCaster.searchText).toContain('time stop');
+  it('normalizes a form that borrows statistics and a summon with a choice of types', () => {
+    const form = normalizeMonster(fixture<RawMonster>({ name: 'Cat Form', source: 'WoW', cr: 'N/A', size: ['M'], ac: [{ special: 'your AC' }], hp: { special: 'your Hit Points' }, speed: { walk: 40 }, senses: ['Darkvision 60 ft.'] }));
+    expect([form.acText, form.hpText]).toEqual(['your AC', 'your Hit Points']);
+    expect(form.baseTypes).toEqual([]);
+    expect(form.sensesText).toBe('Darkvision 60 ft.');
+
+    const steed = normalizeMonster(fixture<RawMonster>({ name: 'Otherworldly Steed', source: "PHB'24", cr: 'N/A', size: ['L'], ac: [10], hp: { special: '5 + 10 per spell level' }, speed: { walk: 60 }, type: { type: { choose: ['celestial', 'fey'] } }, passive: 11 }));
+    expect(steed.sensesText).toBe('Passive Perception 11');
+    expect(steed.baseTypes).toEqual(['celestial', 'fey']);
+    expect(steed.searchText).toContain('celestial fey');
   });
 
   it('keeps Monster AC tags for display but indexes their plain text', () => {
     const monster = normalizeMonster(fixture<RawMonster>({
       name: 'Champion',
       source: 'MPMM',
-      size: 'M',
+      cr: '9',
+      crNote: '10 in lair',
+      size: ['M'],
       type: 'humanoid',
-      ac: [{ ac: 20, from: ['{@item plate armor|plate}', '{@item shield}'] }]
+      ac: [{ ac: 20, from: ['{@item plate armor|plate}', '{@item shield}'] }],
+      hp: { average: 143, formula: '22d8 + 44' },
+      speed: { walk: 30 }
     }));
 
+    expect(monster.crLabel).toBe('9 (10 in lair)');
     expect(monster.acText).toBe('20 ({@item plate armor|plate}, {@item shield})'); // rendered with richText
     expect(monster.searchText).toContain('plate');
     expect(monster.searchText).toContain('shield');

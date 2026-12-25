@@ -89,10 +89,12 @@ h1 .text--op,
 .color-phb {
   color: rgb(96, 178, 255) !important;
 }
-.color-phb\'24 {
+.color-phb\'24,
+.color-mm\'24 {
   color: rgb(68, 186, 238) !important;
 }
-.color-frhof {
+.color-frhof,
+.color-fraif {
   color: rgb(72, 179, 224) !important;
 }
 .color-au {
@@ -146,7 +148,8 @@ h1 .text--op,
 .color-toa {
   color: rgb(255, 144, 77) !important;
 }
-.color-dmg {
+.color-dmg,
+.color-dmg\'24 {
   color: rgb(235, 100, 100) !important;
 }
 .color-ftd {
@@ -252,12 +255,12 @@ h1 .text--op,
   .color-divination { color: #46505c !important; }
 
   .color-phb, .color-mm { color: #0b57a4 !important; }
-  .color-phb\'24, .color-frhof, .color-sato, .color-idrotf { color: #0b648f !important; }
+  .color-phb\'24, .color-mm\'24, .color-frhof, .color-fraif, .color-sato, .color-idrotf { color: #0b648f !important; }
   .color-ggr, .color-skt, .color-bgg, .color-gos, .color-pota { color: #0a6e66 !important; }
   .color-xge, .color-vgm, .color-lfl, .color-ai, .color-mot { color: #146e3c !important; }
   .color-scag, .color-wdh, .color-mtf { color: #7d6400 !important; }
   .color-efa, .color-bmt, .color-toa, .color-tce, .color-hotdq, .color-rot { color: #8f470c !important; }
-  .color-ua, .color-dmg, .color-ftd, .color-sotdq, .color-dsotdq, .color-tftyp, .color-erlw, .color-vrgr, .color-vamp { color: #a61e28 !important; }
+  .color-ua, .color-dmg, .color-dmg\'24, .color-ftd, .color-sotdq, .color-dsotdq, .color-tftyp, .color-erlw, .color-vrgr, .color-vamp { color: #a61e28 !important; }
   .color-wow, .color-brew, .color-scc, .color-cos { color: #8c227e !important; }
   .color-au, .color-rhw, .color-pl, .color-bam, .color-crcotn, .color-oota { color: #5b3896 !important; }
   .color-mpmm, .color-egw, .color-other { color: #4a5568 !important; }

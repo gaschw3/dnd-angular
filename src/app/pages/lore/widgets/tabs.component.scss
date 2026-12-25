@@ -30,6 +30,12 @@
     background: color-mix(in srgb, var(--theme-primary) 8%, transparent);
   }
 
+  // inset, since .lore-tabs clips what's outside it
+  &:focus-visible {
+    outline: 2px solid var(--theme-primary);
+    outline-offset: -3px;
+  }
+
   &.is-active {
     color: var(--theme-header-color);
     border-bottom-color: var(--theme-primary);

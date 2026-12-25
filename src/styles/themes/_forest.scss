@@ -55,8 +55,7 @@ $glow: radial-gradient(ellipse 70% 50% at 50% 30%, rgba(190, 215, 120, 0.08), tr
 
   // Fondamento only comes in one weight, so headings use it as is rather than a faked bold
   h1, h2, h3, h4, h5, h6,
-  .display-title,
-  .display-subtitle {
+  .display-title {
     font-weight: 400;
   }
 

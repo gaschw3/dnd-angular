@@ -138,7 +138,8 @@ function convertBackground(rawBg, fluffBg, legacyBg) {
     ...(tool ? { tool: convertInlineTags(tool) } : {}),
     ...(feat ? { feat: convertInlineTags(feat) } : {}),
     ...(info ? { info } : {}),
-    entries: cleanedEntries
+    // the raw list of ability scores, feat, equipment and so on becomes plain labelled lines
+    entries: cleanedEntries.flatMap(entry => (entry?.type === 'list' ? entry.items : [entry]))
   };
 
   return out;

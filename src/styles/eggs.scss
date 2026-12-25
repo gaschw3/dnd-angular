@@ -2288,15 +2288,6 @@ main.egg-turned {
   margin: 0;
 }
 
-// the detail pane scrolls on its own (_display.scss), which clips glows and spawns scrollbars whenever a card tilts,
-// jumps or is dragged; while a spell effect is acting on it, let it overflow freely (.theme-container clips horizontally)
-@media (min-width: 1200px) {
-  .display-detail-pane:has(.card[class*='egg-']),
-  :is(.egg-dancing, .egg-animated) .display-detail-pane {
-    overflow: visible;
-  }
-}
-
 @keyframes egg-fade-in {
   from {
     opacity: 0;

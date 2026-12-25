@@ -30,8 +30,8 @@ export class MonsterFilterBarComponent {
   readonly availableTypes = computed(() => {
     const types = new Set<string>();
     for (const monster of this.monsters()) {
-      if (monster.baseType) {
-        types.add(titleCase(monster.baseType));
+      for (const type of monster.baseTypes) {
+        types.add(titleCase(type));
       }
     }
     return [...types].sort((left, right) => left.localeCompare(right));

@@ -3,7 +3,7 @@ import { TestBed } from '@angular/core/testing';
 import { ActivatedRoute, Params, Router, provideRouter } from '@angular/router';
 import { BehaviorSubject } from 'rxjs';
 import { describe, expect, it } from 'vitest';
-import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 import { routes } from 'src/app/app.routes';
@@ -50,7 +50,7 @@ function buildIdIndex(): Record<string, Set<string>> {
   return {
     spells: ids(readJson('2024/spells.json').spell.map((s: any) => normalizeSpell(s, spellSource[s.name.toLowerCase()]))),
     classes: ids(classIndex.map(entry => normalizeClass(readJson(`2026/classes/${entry.file}`)))),
-    bestiary: ids(readJson('2023/bestiary.json').monsters.map(normalizeMonster)),
+    bestiary: ids(bestiaryFiles().flatMap(readJson).map(normalizeMonster)),
     items: ids(readJson('2024/items.json').filter(isItem).map(normalizeItem)),
     feats: ids(readJson('2026/feats.json').map((f: any) => normalizeFeat(f))),
     'epic-boons': ids(readJson('2026/epic-boons.json').map((f: any) => normalizeFeat(f))),
@@ -62,6 +62,10 @@ function buildIdIndex(): Record<string, Set<string>> {
     map: new Set(mapEntryNames().map(mapEntryId)),
     lore: ids(readLoreIndex())
   };
+}
+
+function bestiaryFiles(): string[] {
+  return readJson('2026/bestiary/index.json').map((book: { file: string }) => `2026/bestiary/${book.file}`);
 }
 
 function readLoreIndex(): { id: string }[] {
@@ -80,7 +84,8 @@ function dataFiles(): string[] {
   const gazetteerIndex: { file: string }[] = readJson('brew/gazetteer/index.json');
   return [
     '2024/spells.json',
-    '2023/bestiary.json',
+    ...bestiaryFiles(),
+    ...readdirSync(resolve(DATA_DIR, '2026/bestiary/lore')).map(file => `2026/bestiary/lore/${file}`),
     '2024/items.json',
     '2024/ancestry.json',
     '2026/feats.json',

@@ -20,6 +20,7 @@ import { usableTemplates } from 'src/app/models/name-generator/generate';
 import { DAMAGE_TYPES } from 'src/app/pages/compendium/spells/spell-filters';
 import { capitalize, extractEntryText } from 'src/app/shared/helpers/format.utils';
 import { parseJsonc } from 'src/app/shared/helpers/jsonc';
+import { slugify } from 'src/app/shared/helpers/text';
 import { normalizeRule, ruleTypeLabel } from 'src/app/models/rule';
 import { spellSchool } from 'src/app/models/spell';
 import { crXpMap } from './helpers/monster/experienceMaps';
@@ -147,19 +148,27 @@ describe('JSON data asset integrity', () => {
     }
   });
 
-  it('validates 2023/bestiary.json monsters and CR values', () => {
-    const data = readJson('2023/bestiary.json');
-    expect(Array.isArray(data.monsters)).toBe(true);
-    expect(data.monsters.length).toBeGreaterThan(0);
+  it('validates every 2026/bestiary book, its CR values and its lore', () => {
+    const books = readJson('2026/bestiary/index.json');
+    const monsters = books.flatMap((book: any) => {
+      const list = readJson(`2026/bestiary/${book.file}`);
+      expect(list.length, book.file).toBeGreaterThan(0);
+      expect(list.every((monster: any) => monster.source === book.source), book.file).toBe(true);
+
+      const withLore = list.filter((monster: any) => monster.hasLore).map((monster: any) => slugify(monster.name));
+      const lore = withLore.length ? readJson(`2026/bestiary/lore/${book.file}`) : {};
+      expect(Object.keys(lore).sort(), `${book.file} lore`).toEqual(withLore.sort());
+      return list;
+    });
+
+    const ids = monsters.map((monster: any) => slugify(monster.name));
+    expect(ids.filter((id: string, index: number) => ids.indexOf(id) !== index)).toEqual([]);
 
     const validCrs = new Set([...crXpMap.map(entry => entry.cr), 'N/A']);
-    for (const monster of data.monsters) {
+    for (const monster of monsters) {
       expect(typeof monster.name).toBe('string');
       expect(monster.name.trim().length).toBeGreaterThan(0);
-      const baseCr = typeof monster.cr === 'string' && monster.cr.includes('(')
-        ? monster.cr.split(' (')[0]
-        : String(monster.cr);
-      expect(validCrs.has(baseCr)).toBe(true);
+      expect(validCrs.has(monster.cr), `${monster.name} CR`).toBe(true);
     }
   });
 
