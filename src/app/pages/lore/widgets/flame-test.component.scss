@@ -1,23 +1,15 @@
+@use '../lore-shared' as lore;
+
 .lore-flame-test {
-  clear: both;
-  margin: 1.6rem 0;
-  border: 1px solid color-mix(in srgb, var(--theme-text-color) 16%, transparent);
-  border-radius: 0.65rem;
-  overflow: hidden;
-  background: color-mix(in srgb, var(--theme-surface-subtle) 48%, transparent);
+  @include lore.widget-box;
 }
 
 .lore-flame-header {
-  padding: 0.7rem 1.1rem;
-  border-bottom: 1px solid color-mix(in srgb, var(--theme-text-color) 12%, transparent);
-  background: color-mix(in srgb, var(--theme-surface-subtle) 82%, transparent);
+  @include lore.widget-header;
 }
 
 .lore-flame-title {
-  font-weight: 700;
-  font-size: 0.92rem;
-  letter-spacing: 0.03em;
-  color: var(--theme-header-color);
+  @include lore.widget-title;
 }
 
 // Flame visuals keep their in-world colors; button/UI accents map to the seven spell schools
@@ -28,7 +20,7 @@
     --flame-mid: #f59e2d;
     --flame-core: #fff1b8;
     --flame-glow: rgba(245, 140, 35, 0.34);
-    --flame-accent: var(--school-evocation);
+    --flame-accent: var(--school-evocation-fg);
   }
 
   .tone-holy {
@@ -36,7 +28,7 @@
     --flame-mid: #fffbe6;
     --flame-core: #ffffff;
     --flame-glow: rgba(255, 248, 200, 0.42);
-    --flame-accent: var(--school-abjuration);
+    --flame-accent: var(--school-abjuration-fg);
   }
 
   .tone-forge {
@@ -44,7 +36,7 @@
     --flame-mid: #f06818;
     --flame-core: #ffd76a;
     --flame-glow: rgba(232, 92, 24, 0.42);
-    --flame-accent: var(--school-transmutation);
+    --flame-accent: var(--school-transmutation-fg);
   }
 
   .tone-ghost {
@@ -52,7 +44,7 @@
     --flame-mid: #1d1f26;
     --flame-core: #575c6b;
     --flame-glow: rgba(110, 120, 145, 0.12);
-    --flame-accent: var(--school-conjuration);
+    --flame-accent: var(--school-conjuration-fg);
   }
 
   .tone-fel {
@@ -60,7 +52,7 @@
     --flame-mid: #b5182d;
     --flame-core: #17081c;
     --flame-glow: rgba(168, 24, 96, 0.4);
-    --flame-accent: var(--school-necromancy-rim);
+    --flame-accent: var(--school-necromancy-subtitle);
   }
 
   .tone-faerie {
@@ -68,7 +60,7 @@
     --flame-mid: #e66be0;
     --flame-core: #f5f7a1;
     --flame-glow: rgba(185, 118, 245, 0.38);
-    --flame-accent: var(--school-illusion);
+    --flame-accent: var(--school-illusion-fg);
   }
 
   .tone-witch {
@@ -76,18 +68,8 @@
     --flame-mid: #47d156;
     --flame-core: #d4ff8a;
     --flame-glow: rgba(71, 209, 86, 0.36);
-    --flame-accent: var(--school-enchantment);
+    --flame-accent: var(--school-enchantment-fg);
   }
-}
-
-.theme-light .lore-flame-test {
-  .tone-mundane { --flame-accent: #b51f1f; }
-  .tone-holy { --flame-accent: #7a5c00; }
-  .tone-forge { --flame-accent: #9c4a08; }
-  .tone-ghost { --flame-accent: #197312; }
-  .tone-fel { --flame-accent: #24212b; }
-  .tone-faerie { --flame-accent: #0e5aa6; }
-  .tone-witch { --flame-accent: #8f1d89; }
 }
 
 .lore-flame-tabs {

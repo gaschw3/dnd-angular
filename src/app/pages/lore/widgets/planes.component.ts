@@ -271,8 +271,7 @@ const plainText = (html: string) => html.replace(/<[^>]+>/g, '').trim();
 @Component({
   selector: 'app-lore-planes',
   imports: [forwardRef(() => LoreBlocksComponent)],
-  templateUrl: './planes.component.html',
-  styleUrls: ['./planes.component.scss']
+  templateUrl: './planes.component.html'
 })
 export class LorePlanesComponent {
   readonly widget = input.required<LoreWidget>();

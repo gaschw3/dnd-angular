@@ -1,10 +1,10 @@
 .map-scale-bar,
 .map-ruler-toggle,
 .map-ruler-panel {
-  border: 1px solid var(--theme-input-border, rgba(127, 127, 127, 0.4));
-  background: color-mix(in srgb, var(--theme-card-color, #2b3036) 92%, transparent);
-  color: var(--theme-text-color, #f1f3f5);
-  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.35);
+  border: var(--map-border);
+  background: var(--map-surface);
+  color: var(--theme-text-color);
+  box-shadow: var(--map-shadow-sm);
 }
 
 // sits directly under the bottom-right zoom buttons and above Leaflet's attribution bar
@@ -51,7 +51,7 @@
   flex: 1;
 
   &:nth-child(odd) {
-    background: var(--theme-primary, #f5cb5c);
+    background: var(--theme-primary);
   }
 
   &:nth-child(even) {
@@ -93,7 +93,7 @@
 
   &:hover,
   &:focus-visible {
-    background: var(--theme-card-hover, var(--theme-card-color));
+    background: var(--theme-card-hover);
     color: var(--theme-primary);
   }
 
@@ -160,27 +160,6 @@
   display: flex;
   align-items: center;
   gap: 0.25rem;
-}
-
-.map-ruler-icon-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 26px;
-  height: 26px;
-  border: 0;
-  border-radius: var(--bs-border-radius-sm);
-  background: transparent;
-  color: inherit;
-  opacity: 0.78;
-  cursor: pointer;
-
-  &:hover,
-  &:focus-visible {
-    opacity: 1;
-    color: var(--theme-primary);
-    background: color-mix(in srgb, var(--theme-text-color) 10%, transparent);
-  }
 }
 
 .map-ruler-hint {

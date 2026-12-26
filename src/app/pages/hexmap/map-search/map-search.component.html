@@ -37,7 +37,7 @@
           </span>
           <span class="text-truncate">{{ loc.name }}</span>
           @if (hasLore(loc.id)) {
-            <fa-icon class="map-result-lore" [icon]="faBookOpen" title="Has a gazetteer entry" aria-label="Has a gazetteer entry" />
+            <fa-icon class="map-lore-dot" [icon]="faBookOpen" title="Has a gazetteer entry" aria-label="Has a gazetteer entry" />
           }
         </span>
         <small class="opacity-75 text-end text-nowrap">{{ loc.category }}{{ loc.region !== loc.name ? ' · ' + loc.region : '' }}</small>

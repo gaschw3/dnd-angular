@@ -30,8 +30,7 @@ import { IconComponent } from 'src/app/shared/icon/icon.component';
       </div>
       <div [innerHtml]="table() | richText"></div>
     </div>
-  `,
-  styleUrls: ['./roll-table.component.scss']
+  `
 })
 export class LoreRollTableComponent {
   readonly widget = input.required<LoreWidget>();

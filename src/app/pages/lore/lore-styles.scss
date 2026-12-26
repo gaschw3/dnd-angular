@@ -1,11 +1,24 @@
 // Styles for /lore and /lore/:slug, built as lore.css (angular.json) and loaded on first visit via loadStylesheet('lore.css').
 // These are global, so link classes need the a. prefix (a.lore-card-link) to beat ".theme-container a" in overrides.scss.
 
+@use './lore-shared';
 @use './lore.component.scss';
 @use './lore-reader/lore-reader.component.scss';
 @use './lore-blocks/lore-blocks.component.scss';
+@use './widgets/callout.component.scss';
+@use './widgets/censor.component.scss';
+@use './widgets/figure.component.scss';
 @use './widgets/flame-test.component.scss';
 @use './widgets/heptagram.component.scss';
+@use './widgets/koan.component.scss';
+@use './widgets/letter.component.scss';
+@use './widgets/map-inset.component.scss';
+@use './widgets/piety.component.scss';
+@use './widgets/planes.component.scss';
+@use './widgets/quote.component.scss';
+@use './widgets/roll-table.component.scss';
+@use './widgets/spoiler.component.scss';
+@use './widgets/tabs.component.scss';
 
 // the planes widget's fullscreen sits under the navbar, so keep the back-to-top button off its info card
 body.lore-planes-fullscreen .scrolltop-button {

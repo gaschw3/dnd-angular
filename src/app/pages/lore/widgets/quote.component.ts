@@ -26,8 +26,7 @@ import { LoreBlocksComponent } from '../lore-blocks/lore-blocks.component';
         </footer>
       }
     </blockquote>
-  `,
-  styleUrls: ['./quote.component.scss']
+  `
 })
 export class LoreQuoteComponent {
   readonly widget = input.required<LoreWidget>();

@@ -1,13 +1,18 @@
 // the map fills the window below the navbar; --map-top is the navbar's height, kept up to date by the component,
 // and --theme-nav-overhang is any decoration a theme hangs below it (Arkhos's rim)
 .map-container {
+  --map-surface: color-mix(in srgb, var(--theme-card-color) 94%, transparent);
+  --map-border: 1px solid var(--theme-input-border);
+  --map-shadow-sm: 0 3px 12px rgba(0, 0, 0, 0.35);
+  --map-shadow-lg: 0 6px 20px rgba(0, 0, 0, 0.44);
+
   position: fixed;
   // isolate map controls below navbar and global trays
   isolation: isolate;
   z-index: 0;
   // shows around a local map while it grows or shrinks
-  background: var(--theme-bg-color, #272b30);
-  top: calc(var(--map-top, 56px) + var(--theme-nav-overhang, 0px));
+  background: var(--theme-bg-color);
+  top: calc(var(--map-top, var(--nav-height)) + var(--theme-nav-overhang, 0px));
   left: 0;
   right: 0;
   bottom: 0;
@@ -31,11 +36,11 @@
   align-items: center;
   gap: 0.75rem;
   padding: 0.75rem 1rem;
-  border: 1px solid var(--theme-input-border);
+  border: var(--map-border);
   border-radius: var(--bs-border-radius);
   background: var(--theme-card-color);
   color: var(--theme-text-color);
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+  box-shadow: var(--map-shadow-lg);
 }
 
 .map-local-bar {
@@ -48,11 +53,11 @@
   gap: 0.45rem;
   max-width: calc(100% - 80px);
   padding: 0.28rem 0.65rem 0.28rem 0.45rem;
-  border: 1px solid var(--theme-input-border);
+  border: var(--map-border);
   border-radius: 999px;
-  background: color-mix(in srgb, var(--theme-card-color) 95%, transparent);
+  background: var(--map-surface);
   color: var(--theme-text-color);
-  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.35);
+  box-shadow: var(--map-shadow-sm);
   font-size: 0.82rem;
 }
 
@@ -119,13 +124,4 @@ $pane-fade: 0.45s;
   .map-pane {
     transition: none;
   }
-}
-
-.leaflet-container {
-  background: var(--theme-bg-color, #272b30);
-  outline: 0;
-}
-
-.map-container.measuring .leaflet-container {
-  cursor: crosshair;
 }

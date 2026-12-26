@@ -73,8 +73,7 @@ import { LoreBlocksComponent } from '../lore-blocks/lore-blocks.component';
         </div>
       }
     </section>
-  `,
-  styleUrls: ['./letter.component.scss']
+  `
 })
 export class LoreLetterComponent {
   readonly widget = input.required<LoreWidget>();

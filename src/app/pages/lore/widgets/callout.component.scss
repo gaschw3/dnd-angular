@@ -7,7 +7,7 @@
   background: color-mix(in srgb, var(--theme-surface-subtle) 65%, transparent);
 
   &.lore-callout-warning {
-    border-color: color-mix(in srgb, #e09f3e 65%, transparent);
+    border-color: color-mix(in srgb, var(--lore-draft-accent) 65%, transparent);
   }
 
   &.lore-callout-secret {

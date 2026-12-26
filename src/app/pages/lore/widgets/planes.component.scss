@@ -1,30 +1,22 @@
+@use '../lore-shared' as lore;
+
 .lore-planes {
-  --planes-line: color-mix(in srgb, var(--theme-text-color) 16%, transparent);
+  --planes-line: var(--lore-border);
   --planes-dream: #e879f9;
 
-  clear: both;
-  margin: 1.6rem 0;
-  border: 1px solid var(--planes-line);
-  border-radius: 0.65rem;
-  overflow: hidden;
-  background: color-mix(in srgb, var(--theme-surface-subtle) 48%, transparent);
+  @include lore.widget-box;
 }
 
-:host-context(.theme-light) .lore-planes {
+.theme-light .lore-planes {
   --planes-dream: #a21caf;
 }
 
 .lore-planes-header {
-  padding: 0.7rem 1.1rem;
-  border-bottom: 1px solid color-mix(in srgb, var(--theme-text-color) 12%, transparent);
-  background: color-mix(in srgb, var(--theme-surface-subtle) 82%, transparent);
+  @include lore.widget-header;
 }
 
 .lore-planes-title {
-  font-weight: 700;
-  font-size: 0.92rem;
-  letter-spacing: 0.03em;
-  color: var(--theme-header-color);
+  @include lore.widget-title;
 }
 
 // The model keeps its in-world colors, so the stage stays dark in every theme

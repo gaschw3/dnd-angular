@@ -1,3 +1,5 @@
+@use '../lore-shared' as lore;
+
 .lore-figure {
   margin: 1.35rem auto;
   max-width: 100%;
@@ -7,11 +9,7 @@
     text-align: center;
   }
 
-  &.lore-align-wide {
-    clear: both;
-    width: 100%;
-  }
-
+  &.lore-align-wide,
   &.lore-align-full {
     clear: both;
     width: 100%;
@@ -21,25 +19,24 @@
   &.lore-align-right {
     width: 100%;
     max-width: 24rem;
+  }
 
-    @media (min-width: 768px) {
+  @media (min-width: 768px) {
+    &.lore-align-left,
+    &.lore-align-right {
       width: 42%;
       max-width: 22rem;
       margin-top: 0.25rem;
       margin-bottom: 1rem;
     }
-  }
 
-  &.lore-align-left {
-    @media (min-width: 768px) {
+    &.lore-align-left {
       float: left;
       margin-right: 1.5rem;
       margin-left: 0;
     }
-  }
 
-  &.lore-align-right {
-    @media (min-width: 768px) {
+    &.lore-align-right {
       float: right;
       margin-left: 1.5rem;
       margin-right: 0;
@@ -48,14 +45,7 @@
 }
 
 .lore-figure-trigger {
-  position: relative;
-  display: block;
-  width: 100%;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  cursor: zoom-in;
-  overflow: hidden;
+  @include lore.zoom-trigger('.lore-figure-zoom');
   border-radius: 0.4rem;
 
   img {
@@ -64,34 +54,11 @@
     height: auto;
     transition: transform 0.28s ease, filter 0.28s ease;
   }
-
-  &:hover img,
-  &:focus-visible img {
-    transform: scale(1.015);
-  }
-
-  &:hover .lore-figure-zoom,
-  &:focus-visible .lore-figure-zoom {
-    opacity: 1;
-  }
 }
 
 .lore-figure-zoom {
-  position: absolute;
-  right: 0.55rem;
-  bottom: 0.55rem;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 2rem;
-  height: 2rem;
-  border-radius: 999px;
-  background: rgba(0, 0, 0, 0.62);
-  color: #fff;
+  @include lore.zoom-badge(2rem, 0.55rem);
   font-size: 0.82rem;
-  opacity: 0;
-  transition: opacity 0.18s ease;
-  pointer-events: none;
 }
 
 .lore-frame-bevel .lore-figure-trigger {
@@ -112,8 +79,8 @@
 
 .lore-frame-parchment .lore-figure-trigger {
   padding: 0.5rem;
-  background: color-mix(in srgb, #e6d5b2 20%, var(--theme-surface-subtle));
-  border: 1px solid color-mix(in srgb, #b89554 45%, transparent);
+  background: var(--lore-parchment-bg);
+  border: 1px solid var(--lore-parchment-border);
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
 }
 

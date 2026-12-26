@@ -33,8 +33,7 @@ import { LoreBlocksComponent } from '../lore-blocks/lore-blocks.component';
         </div>
       }
     </section>
-  `,
-  styleUrls: ['./tabs.component.scss']
+  `
 })
 export class LoreTabsComponent {
   readonly widget = input.required<LoreWidget>();

@@ -93,13 +93,13 @@
   --octarine-rim: #bbff00;
 
   .tone-abjuration { --node-color: var(--school-abjuration); --node-rim: #c9b468; }
-  .tone-transmutation { --node-color: var(--school-transmutation); --node-rim: var(--school-transmutation); }
-  .tone-illusion { --node-color: var(--school-illusion); --node-rim: var(--school-illusion); }
+  .tone-transmutation { --node-color: var(--school-transmutation); --node-rim: var(--school-transmutation-fg); }
+  .tone-illusion { --node-color: var(--school-illusion); --node-rim: var(--school-illusion-fg); }
   .tone-necromancy { --node-color: var(--school-necromancy); --node-rim: var(--school-necromancy-rim); }
-  .tone-enchantment { --node-color: var(--school-enchantment); --node-rim: var(--school-enchantment); }
-  .tone-evocation { --node-color: var(--school-evocation); --node-rim: var(--school-evocation); }
-  .tone-conjuration { --node-color: var(--school-conjuration); --node-rim: var(--school-conjuration); }
-  .tone-divination { --node-color: var(--school-divination); --node-rim: var(--school-divination); }
+  .tone-enchantment { --node-color: var(--school-enchantment); --node-rim: var(--school-enchantment-fg); }
+  .tone-evocation { --node-color: var(--school-evocation); --node-rim: var(--school-evocation-fg); }
+  .tone-conjuration { --node-color: var(--school-conjuration); --node-rim: var(--school-conjuration-fg); }
+  .tone-divination { --node-color: var(--school-divination); --node-rim: var(--school-divination-fg); }
   .tone-octarine { --node-color: var(--octarine-color); --node-rim: var(--octarine-rim); }
 }
 
@@ -107,14 +107,14 @@
   --octarine-color: #9e2bb8;
   --octarine-rim: #0c9c87;
 
-  .tone-abjuration { --node-color: #b8911a; --node-rim: #7a5c00; }
-  .tone-transmutation { --node-color: #c25e10; --node-rim: #9c4a08; }
-  .tone-illusion { --node-color: #166ec7; --node-rim: #0e5aa6; }
+  .tone-abjuration { --node-color: #b8911a; --node-rim: var(--school-abjuration-fg); }
+  .tone-transmutation { --node-color: #c25e10; }
+  .tone-illusion { --node-color: #166ec7; }
   .tone-necromancy { --node-color: #24212b; --node-rim: #524c63; }
-  .tone-enchantment { --node-color: #a6259f; --node-rim: #8f1d89; }
-  .tone-evocation { --node-color: #c92a2a; --node-rim: #b51f1f; }
-  .tone-conjuration { --node-color: #218c19; --node-rim: #197312; }
-  .tone-divination { --node-color: #5b6673; --node-rim: #46505c; }
+  .tone-enchantment { --node-color: #a6259f; }
+  .tone-evocation { --node-color: #c92a2a; }
+  .tone-conjuration { --node-color: #218c19; }
+  .tone-divination { --node-color: #5b6673; }
 }
 
 .lore-heptagram-node {
