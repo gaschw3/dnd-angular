@@ -1,7 +1,7 @@
 @use '../lore-shared' as lore;
 
 .lore-tabs {
-  @include lore.widget-box(0.55rem, 35%, 16%, 1.45rem 0);
+  @include lore.widget-box($margin: 1.45rem 0);
 }
 
 .lore-tab-list {

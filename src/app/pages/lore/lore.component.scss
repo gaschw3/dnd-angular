@@ -107,7 +107,7 @@
   &:hover {
     transform: translateY(-2px);
     border-color: var(--theme-primary);
-    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.24);
+    box-shadow: var(--shadow-md);
   }
 }
 
@@ -209,7 +209,7 @@ a.lore-featured-link {
   &:hover {
     transform: translateY(-3px);
     border-color: color-mix(in srgb, var(--theme-primary) 65%, transparent);
-    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+    box-shadow: var(--shadow-md);
   }
 }
 
@@ -340,7 +340,7 @@ a.lore-card-link {
 .lore-card-tag {
   font-size: 0.72rem;
   padding: 0.1rem 0.45rem;
-  border-radius: 0.25rem;
+  border-radius: var(--bs-border-radius-sm);
   background: color-mix(in srgb, var(--theme-surface-subtle) 85%, transparent);
   color: color-mix(in srgb, var(--theme-text-color) 82%, transparent);
 }

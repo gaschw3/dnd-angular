@@ -1,15 +1,15 @@
 @use '../lore-shared' as lore;
 
 .lore-koan {
-  --koan-ink: color-mix(in srgb, var(--theme-text-color) 20%, transparent);
+  --koan-rule: color-mix(in srgb, var(--theme-text-color) 20%, transparent);
 
   position: relative;
   clear: both;
   margin: 2rem auto;
   padding: 1.5rem 1.75rem 1.4rem;
-  border-top: 1px solid var(--koan-ink);
-  border-bottom: 1px solid var(--koan-ink);
-  background: color-mix(in srgb, var(--theme-surface-subtle) 42%, transparent);
+  border-top: 1px solid var(--koan-rule);
+  border-bottom: 1px solid var(--koan-rule);
+  background: var(--lore-surface);
 
   @media (max-width: 600px) {
     padding: 1.2rem 1rem 1.1rem;

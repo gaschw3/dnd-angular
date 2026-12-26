@@ -2,9 +2,9 @@
   clear: both;
   margin: 1.6rem 0;
   padding: 1.15rem 1.25rem;
-  border: 1px solid color-mix(in srgb, var(--theme-text-color) 16%, transparent);
-  border-radius: 0.65rem;
-  background: color-mix(in srgb, var(--theme-surface-subtle) 45%, transparent);
+  border: 1px solid var(--lore-border);
+  border-radius: var(--bs-border-radius-lg);
+  background: var(--lore-surface);
   display: grid;
   grid-template-columns: minmax(260px, 340px) minmax(0, 1fr);
   gap: 1.25rem 1.5rem;
@@ -230,7 +230,7 @@
 
 .lore-heptagram-panel {
   padding: 1rem 1.15rem;
-  border-radius: 0.55rem;
+  border-radius: var(--bs-border-radius-lg);
   border: 1px solid color-mix(in srgb, var(--node-rim, var(--theme-text-color)) 32%, transparent);
   background: color-mix(in srgb, var(--theme-surface-subtle) 72%, transparent);
   min-height: 220px;
@@ -266,7 +266,7 @@
   flex-wrap: wrap;
   gap: 0.5rem 1.1rem;
   padding: 0.45rem 0.7rem;
-  border-radius: 0.4rem;
+  border-radius: var(--bs-border-radius);
   background: color-mix(in srgb, var(--theme-text-color) 6%, transparent);
   font-size: 0.86rem;
 }

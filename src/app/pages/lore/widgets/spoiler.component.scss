@@ -4,8 +4,8 @@
   clear: both;
   margin: 1.25rem 0;
   border: 1px solid var(--lore-border);
-  border-radius: 0.5rem;
-  background: color-mix(in srgb, var(--theme-surface-subtle) 45%, transparent);
+  border-radius: var(--bs-border-radius-lg);
+  background: var(--lore-surface);
 }
 
 .lore-spoiler-trigger {

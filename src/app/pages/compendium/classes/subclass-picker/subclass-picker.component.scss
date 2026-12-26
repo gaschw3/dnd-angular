@@ -39,11 +39,11 @@
 
 // border tint: 2024 rules use blue vs 2014 stuff in yellow
 .display-chip-btn.subclass-new {
-  --edition-color: #38bdf8;
+  --edition-color: var(--edition-2024);
 }
 
 .display-chip-btn.subclass-old {
-  --edition-color: #e5a93c;
+  --edition-color: var(--edition-2014);
 }
 
 .display-chip-btn.subclass-new,

@@ -4,9 +4,9 @@
   clear: both;
   margin: 1.4rem 0;
   padding: 0.95rem 1.2rem;
-  border-radius: 0.55rem;
+  border-radius: var(--bs-border-radius-lg);
   border: 1px solid color-mix(in srgb, var(--theme-primary) 32%, transparent);
-  background: color-mix(in srgb, var(--theme-surface-subtle) 65%, transparent);
+  background: var(--lore-surface);
 }
 
 .lore-map-inset-head {

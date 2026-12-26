@@ -6,6 +6,11 @@
 :root {
   --nav-height: 56px;
 
+  // shared elevation shadows
+  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.22);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.28);
+  --shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.5);
+
   // global stacking ladder (Bootstrap sticky-top navbar is 1020)
   --z-sidebar: 800;
   --z-mirage: 899;

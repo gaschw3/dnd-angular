@@ -46,7 +46,7 @@
 
 .lore-figure-trigger {
   @include lore.zoom-trigger('.lore-figure-zoom');
-  border-radius: 0.4rem;
+  border-radius: var(--bs-border-radius);
 
   img {
     display: block;
@@ -63,17 +63,17 @@
 
 .lore-frame-bevel .lore-figure-trigger {
   border: 2px solid color-mix(in srgb, var(--theme-text-color) 20%, transparent);
-  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.28);
+  box-shadow: var(--shadow-md);
 }
 
 .lore-frame-plate .lore-figure-trigger {
   padding: 0.55rem;
   background: color-mix(in srgb, var(--theme-surface-subtle) 85%, transparent);
   border: 1px solid color-mix(in srgb, var(--theme-primary) 35%, transparent);
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+  box-shadow: var(--shadow-md);
 
   img {
-    border-radius: 0.2rem;
+    border-radius: var(--bs-border-radius-sm);
   }
 }
 
@@ -81,7 +81,7 @@
   padding: 0.5rem;
   background: var(--lore-parchment-bg);
   border: 1px solid var(--lore-parchment-border);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+  box-shadow: var(--shadow-md);
 }
 
 .lore-frame-engraving .lore-figure-trigger {

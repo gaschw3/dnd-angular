@@ -12,7 +12,7 @@
   order: 1;
   flex: 1 0 100%;
   padding: 0.65rem;
-  border-radius: 0.5rem;
+  border-radius: var(--bs-border-radius-lg);
   background-color: var(--theme-input-bg);
   border: 1px solid var(--theme-input-border);
 }
@@ -34,7 +34,7 @@
     overflow-y: auto;
     background-color: var(--theme-card-color);
     border-color: color-mix(in srgb, var(--theme-primary) 30%, var(--theme-input-border));
-    box-shadow: 0 0.35rem 1rem rgba(0, 0, 0, 0.35);
+    box-shadow: var(--shadow-md);
 
     &.align-end {
       left: auto;

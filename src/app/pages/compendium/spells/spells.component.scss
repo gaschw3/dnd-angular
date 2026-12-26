@@ -39,7 +39,7 @@
 
 .spell-caius-banner {
   padding: 0.65rem 1rem;
-  border-radius: 0.375rem;
+  border-radius: var(--bs-border-radius);
   background-color: var(--theme-card-color);
   border: 1px solid var(--theme-secondary);
   color: var(--theme-text-color);

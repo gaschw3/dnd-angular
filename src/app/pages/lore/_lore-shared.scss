@@ -6,18 +6,19 @@
   --lore-draft-accent: #e09f3e;
   --lore-border: color-mix(in srgb, var(--theme-text-color) 16%, transparent);
   --lore-border-subtle: color-mix(in srgb, var(--theme-text-color) 12%, transparent);
+  --lore-surface: color-mix(in srgb, var(--theme-surface-subtle) 50%, transparent);
   --lore-parchment-bg: color-mix(in srgb, #e6d5b2 20%, var(--theme-surface-subtle));
   --lore-parchment-border: color-mix(in srgb, #b89554 45%, transparent);
 }
 
 // Block-level framed widget container
-@mixin widget-box($radius: 0.65rem, $bg-alpha: 48%, $border-alpha: 16%, $margin: 1.6rem 0) {
+@mixin widget-box($radius: var(--bs-border-radius-lg), $bg: var(--lore-surface), $border: var(--lore-border), $margin: 1.5rem 0) {
   clear: both;
   margin: $margin;
-  border: 1px solid color-mix(in srgb, var(--theme-text-color) $border-alpha, transparent);
+  border: 1px solid $border;
   border-radius: $radius;
   overflow: hidden;
-  background: color-mix(in srgb, var(--theme-surface-subtle) $bg-alpha, transparent);
+  background: $bg;
 }
 
 // Title bar atop interactive widgets (flame-test, planes)

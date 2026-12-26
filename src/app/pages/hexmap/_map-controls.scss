@@ -172,7 +172,7 @@ $layers-icon: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' 
     flex: 1 1 0;
     padding: 0.2rem 0.45rem;
     border: $control-border;
-    border-radius: var(--bs-border-radius-sm, 0.25rem);
+    border-radius: var(--bs-border-radius-sm);
     background: transparent;
     color: var(--theme-text-color);
     font-size: 0.78rem;

@@ -127,7 +127,7 @@
   justify-content: flex-end;
   min-height: 225px;
   padding: 1rem 0.85rem 0.85rem;
-  border-radius: 0.55rem;
+  border-radius: var(--bs-border-radius-lg);
   border: 1px solid color-mix(in srgb, var(--flame-accent) 30%, transparent);
   background: radial-gradient(circle at 50% 42%, color-mix(in srgb, #23202a 75%, var(--theme-surface-subtle)), #131118 88%);
   overflow: hidden;
@@ -588,7 +588,7 @@
 
 .lore-trial-btn {
   padding: 0.42rem 0.78rem;
-  border-radius: 0.45rem;
+  border-radius: var(--bs-border-radius);
   border: 1px solid color-mix(in srgb, var(--theme-text-color) 18%, transparent);
   background: color-mix(in srgb, var(--theme-surface-subtle) 72%, transparent);
   color: var(--theme-text-color);
@@ -612,7 +612,7 @@
 .lore-trial-readout {
   flex: 1;
   padding: 0.95rem 1.1rem;
-  border-radius: 0.5rem;
+  border-radius: var(--bs-border-radius-lg);
   border: 1px solid color-mix(in srgb, var(--flame-accent) 34%, transparent);
   background: color-mix(in srgb, var(--theme-surface-subtle) 75%, transparent);
   display: flex;

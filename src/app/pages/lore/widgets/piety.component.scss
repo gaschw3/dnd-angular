@@ -16,9 +16,9 @@
 
 .lore-piety-col {
   padding: 1rem 1.15rem;
-  border-radius: 0.55rem;
-  border: 1px solid color-mix(in srgb, var(--theme-text-color) 14%, transparent);
-  background: color-mix(in srgb, var(--theme-surface-subtle) 55%, transparent);
+  border-radius: var(--bs-border-radius-lg);
+  border: 1px solid var(--lore-border);
+  background: var(--lore-surface);
 }
 
 .lore-piety-earn {
@@ -67,7 +67,7 @@
   gap: 0.75rem;
   padding: 0.7rem 1rem;
   margin-bottom: 0.9rem;
-  border-radius: 0.55rem;
+  border-radius: var(--bs-border-radius-lg);
   border: 1px solid color-mix(in srgb, var(--theme-primary) 30%, transparent);
   background: color-mix(in srgb, var(--theme-surface-subtle) 75%, transparent);
 }
@@ -119,8 +119,8 @@
 
 .lore-piety-tier {
   padding: 0.95rem 1.15rem;
-  border-radius: 0.55rem;
-  border: 1px solid color-mix(in srgb, var(--theme-text-color) 14%, transparent);
+  border-radius: var(--bs-border-radius-lg);
+  border: 1px solid var(--lore-border);
   background: color-mix(in srgb, var(--theme-surface-subtle) 32%, transparent);
   opacity: 0.62;
   transition: opacity 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
@@ -162,7 +162,7 @@
   justify-content: center;
   min-width: 2.85rem;
   padding: 0.22rem 0.55rem;
-  border-radius: 0.35rem;
+  border-radius: var(--bs-border-radius);
   background: color-mix(in srgb, var(--theme-primary) 20%, transparent);
   color: var(--theme-primary);
   font-weight: 700;

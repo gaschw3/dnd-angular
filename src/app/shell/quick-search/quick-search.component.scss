@@ -19,8 +19,7 @@
   max-height: 78vh;
   display: flex;
   flex-direction: column;
-  border-radius: 0.6rem;
-  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.55);
+  box-shadow: var(--shadow-lg);
   overflow: hidden;
 }
 
@@ -55,7 +54,7 @@
 .qs-clear,
 .qs-close {
   border: 1px solid var(--theme-input-border);
-  border-radius: 0.25rem;
+  border-radius: var(--bs-border-radius-sm);
   font-size: 0.75rem;
   line-height: 1.2;
   cursor: pointer;
@@ -169,7 +168,7 @@
   opacity: 0.55;
   cursor: pointer;
   padding: 0.25rem 0.4rem;
-  border-radius: 0.25rem;
+  border-radius: var(--bs-border-radius-sm);
   transition: color 0.15s ease, opacity 0.15s ease, transform 0.15s ease;
 
   fa-icon {

@@ -90,7 +90,7 @@
     width: 1.9rem;
     height: 1.9rem;
     padding: 0;
-    border-radius: 0.4rem;
+    border-radius: var(--bs-border-radius);
     border: 1px solid #2c3545;
     background: rgba(20, 24, 34, 0.85);
     color: #e2e8f0;
@@ -136,7 +136,7 @@
   select {
     min-width: 0;
     padding: 0.25rem 0.4rem;
-    border-radius: 0.35rem;
+    border-radius: var(--bs-border-radius);
     border: 1px solid color-mix(in srgb, var(--theme-text-color) 22%, transparent);
     background: var(--theme-surface-subtle);
     color: var(--theme-text-color);
@@ -184,7 +184,7 @@
 
 .lore-planes-toggle {
   padding: 0.28rem 0.6rem;
-  border-radius: 0.4rem;
+  border-radius: var(--bs-border-radius);
   border: 1px solid color-mix(in srgb, var(--theme-text-color) 18%, transparent);
   background: color-mix(in srgb, var(--theme-surface-subtle) 72%, transparent);
   color: color-mix(in srgb, var(--theme-text-color) 70%, transparent);
@@ -248,7 +248,7 @@
 
 .lore-planes-preset {
   padding: 0.12rem 0.45rem;
-  border-radius: 0.3rem;
+  border-radius: var(--bs-border-radius-sm);
   border: 1px solid color-mix(in srgb, var(--theme-text-color) 18%, transparent);
   background: color-mix(in srgb, var(--theme-surface-subtle) 65%, transparent);
   color: color-mix(in srgb, var(--theme-text-color) 72%, transparent);
@@ -348,7 +348,7 @@
   width: 1.65rem;
   height: 1.65rem;
   padding: 0;
-  border-radius: 0.35rem;
+  border-radius: var(--bs-border-radius);
   border: 1px solid transparent;
   background: transparent;
   color: color-mix(in srgb, var(--theme-text-color) 65%, transparent);

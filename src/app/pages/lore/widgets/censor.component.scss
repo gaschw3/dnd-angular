@@ -2,7 +2,7 @@
   clear: both;
   margin: 1.45rem 0;
   padding: 0.9rem 1.15rem;
-  border-radius: 0.5rem;
+  border-radius: var(--bs-border-radius-lg);
   border: 1px dashed color-mix(in srgb, var(--change-nerf) 55%, var(--theme-text-color));
   background: color-mix(in srgb, var(--change-nerf) 8%, var(--theme-input-bg));
 }

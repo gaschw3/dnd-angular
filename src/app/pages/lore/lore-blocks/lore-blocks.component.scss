@@ -104,8 +104,8 @@
     margin: 1.25rem 0;
     padding: 0.85rem 1.2rem;
     border: 1px solid color-mix(in srgb, var(--theme-primary) 45%, transparent);
-    background: color-mix(in srgb, var(--theme-surface-subtle) 55%, transparent);
-    border-radius: 0.4rem;
+    background: var(--lore-surface);
+    border-radius: var(--bs-border-radius);
     font-style: italic;
 
     > :last-child {
@@ -116,9 +116,9 @@
   pre {
     margin: 1.25rem 0;
     padding: 0.85rem 1.1rem;
-    border: 1px solid color-mix(in srgb, var(--theme-text-color) 16%, transparent);
-    border-radius: 0.4rem;
-    background: color-mix(in srgb, var(--theme-surface-subtle) 55%, transparent);
+    border: 1px solid var(--lore-border);
+    border-radius: var(--bs-border-radius);
+    background: var(--lore-surface);
   }
 
   img {
@@ -185,7 +185,7 @@
   .lore-redacted-inline {
     display: inline-block;
     padding: 0 0.35em;
-    border-radius: 0.2rem;
+    border-radius: var(--bs-border-radius-sm);
     background: color-mix(in srgb, var(--theme-text-color) 92%, #000);
     color: transparent;
     cursor: pointer;
@@ -238,7 +238,7 @@
 
 // Tables; the roll-table widget shares these
 .lore-table-wrap {
-  @include lore.widget-box(0.5rem, 35%, 16%, 1.35rem 0);
+  @include lore.widget-box($margin: 1.35rem 0);
 }
 
 .lore-table-bar {
