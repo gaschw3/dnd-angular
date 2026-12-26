@@ -1,0 +1,1201 @@
+// Keyframe animations for the easter-egg spell effects (imported by ../eggs.scss).
+@keyframes egg-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes egg-flash {
+  0% {
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes egg-wipe {
+  from {
+    background-position: 100% 0;
+  }
+}
+
+@keyframes egg-flicker {
+  to {
+    opacity: 0.6;
+  }
+}
+
+@keyframes egg-shake {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  25% {
+    transform: translate(-2px, 1px);
+  }
+  75% {
+    transform: translate(2px, -1px);
+  }
+}
+
+@keyframes egg-quake {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(0);
+  }
+  25% {
+    transform: translate(-7px, 3px) rotate(-0.4deg);
+  }
+  50% {
+    transform: translate(5px, -4px) rotate(0.3deg);
+  }
+  75% {
+    transform: translate(6px, 4px) rotate(-0.2deg);
+  }
+}
+
+@keyframes egg-retreat {
+  to {
+    opacity: 0;
+    transform: translateX(-60vw) skewX(12deg);
+  }
+}
+
+@keyframes egg-ripple {
+  from {
+    opacity: 1;
+    transform: scale(0.25);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.85);
+  }
+}
+
+@keyframes egg-hue {
+  to {
+    filter: hue-rotate(360deg) saturate(1.6);
+  }
+}
+
+@keyframes egg-faerie {
+  to {
+    box-shadow:
+      0 0 0 1px var(--egg-faerie),
+      0 0 28px 6px var(--egg-faerie),
+      0 0 56px 14px color-mix(in srgb, var(--egg-faerie) 55%, transparent),
+      inset 0 0 32px color-mix(in srgb, var(--egg-faerie) 26%, transparent);
+  }
+}
+
+@keyframes egg-mirror {
+  from {
+    transform: translateX(calc(var(--egg-side) * 12px));
+  }
+  to {
+    transform: translateX(calc(var(--egg-side) * 36px)) translateY(-6px);
+  }
+}
+
+@keyframes egg-crumble {
+  0%,
+  100% {
+    --egg-grain: 4px;
+  }
+  35%,
+  75% {
+    --egg-grain: 0px;
+    filter: sepia(0.8) brightness(0.9) blur(1px);
+    transform: translateY(14px);
+  }
+}
+
+@keyframes egg-poof {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+    filter: none;
+  }
+  4%,
+  94% {
+    opacity: 0.9;
+    transform: scale(1.03);
+    filter: brightness(1.7) blur(2px);
+  }
+  9%,
+  89% {
+    opacity: 0;
+    transform: scale(0.68);
+    filter: brightness(1.8) blur(10px);
+  }
+}
+
+@keyframes egg-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes egg-crackle {
+  50% {
+    opacity: 0.35;
+    scale: calc(1.7 * var(--egg-size));
+  }
+}
+
+@keyframes egg-twinkle {
+  to {
+    opacity: 0.55;
+    scale: calc(0.75 * var(--egg-size));
+  }
+}
+
+@keyframes egg-fall {
+  from {
+    opacity: 0;
+    transform: translate(0, 0) rotate(0);
+  }
+  10% {
+    opacity: 1;
+  }
+  86% {
+    opacity: 0.9;
+  }
+  to {
+    opacity: 0;
+    transform: translate(var(--egg-drift, 40px), 110vh) rotate(300deg);
+  }
+}
+
+@keyframes egg-rise {
+  from {
+    opacity: 0;
+    transform: translate(0, 0);
+  }
+  15% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: translate(var(--egg-drift, 0), -60vh);
+  }
+}
+
+@keyframes egg-burst {
+  from {
+    opacity: 1;
+    scale: 0.25;
+  }
+  to {
+    opacity: 0;
+    scale: 1.55;
+  }
+}
+
+@keyframes egg-toll {
+  0%,
+  100% {
+    filter: none;
+  }
+  35%,
+  55% {
+    filter: grayscale(0.7) brightness(0.75);
+  }
+}
+
+@keyframes egg-writhe {
+  from {
+    translate: -4px 3px;
+  }
+  to {
+    translate: 4px -3px;
+  }
+}
+
+@keyframes egg-crack {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes egg-pulse {
+  to {
+    opacity: 0.35;
+  }
+}
+
+@keyframes egg-drift {
+  to {
+    background-position: 100% 60%;
+  }
+}
+
+@keyframes egg-drift-reverse {
+  from {
+    background-position: 100% 80%;
+  }
+  to {
+    background-position: 0% 10%;
+  }
+}
+
+@keyframes egg-aura {
+  to {
+    text-shadow: 0 0 14px rgb(var(--egg-aura)), 0 0 2px #fff;
+  }
+}
+
+@keyframes egg-aura-icon {
+  to {
+    filter: drop-shadow(0 0 12px rgb(var(--egg-aura))) drop-shadow(0 0 2px #fff);
+  }
+}
+
+@keyframes egg-giggle {
+  from {
+    transform: rotate(-0.6deg) translateY(1px);
+  }
+  to {
+    transform: rotate(0.6deg) translateY(-1px);
+  }
+}
+
+@keyframes egg-grovel {
+  0%,
+  100% {
+    transform: none;
+  }
+  20%,
+  80% {
+    transform: perspective(900px) rotateX(28deg) translateY(30px) scale(0.96);
+  }
+}
+
+@keyframes egg-blink {
+  0%,
+  14%,
+  38%,
+  58%,
+  80%,
+  93% {
+    opacity: 1;
+  }
+  8%,
+  30%,
+  52%,
+  71%,
+  88% {
+    opacity: 0;
+  }
+}
+
+@keyframes egg-waver {
+  from {
+    transform: skewX(-2deg) translateY(-3px);
+  }
+  to {
+    transform: skewX(2deg) translateY(3px);
+  }
+}
+
+@keyframes egg-fly {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0);
+  }
+  25% {
+    transform: translateY(-28px) rotate(-1deg);
+    filter: drop-shadow(0 24px 16px rgba(0, 0, 0, 0.25));
+  }
+  75% {
+    transform: translateY(-14px) rotate(1deg);
+    filter: drop-shadow(0 14px 10px rgba(0, 0, 0, 0.18));
+  }
+}
+
+@keyframes egg-feather {
+  0%,
+  100% {
+    transform: none;
+  }
+  12% {
+    transform: translate(0, -28px) rotate(-2deg);
+  }
+  32% {
+    transform: translate(20px, -4px) rotate(2deg);
+  }
+  52% {
+    transform: translate(-16px, 22px) rotate(-2deg);
+  }
+  72% {
+    transform: translate(12px, 38px) rotate(1.2deg);
+  }
+  88% {
+    transform: translate(-4px, 16px) rotate(-0.5deg);
+  }
+}
+
+@keyframes egg-shield {
+  to {
+    box-shadow:
+      0 0 0 1px rgba(140, 200, 255, 0.65),
+      0 0 14px 2px rgba(95, 175, 255, 0.34),
+      0 0 30px 6px rgba(75, 155, 255, 0.14),
+      inset 0 0 20px rgba(125, 195, 255, 0.14);
+  }
+}
+
+@keyframes egg-misty {
+  0%,
+  100% {
+    opacity: 1;
+    filter: none;
+    translate: 0 0;
+  }
+  7%,
+  94% {
+    opacity: 0;
+    filter: brightness(1.35) saturate(0.5) blur(10px);
+    translate: 0 0;
+  }
+  12% {
+    opacity: 0;
+    filter: brightness(1.35) saturate(0.5) blur(10px);
+    translate: 48px 0;
+  }
+  20%,
+  88% {
+    opacity: 1;
+    filter: none;
+    translate: 48px 0;
+  }
+}
+
+@keyframes egg-gust {
+  0%,
+  100% {
+    transform: none;
+  }
+  15%,
+  70% {
+    transform: translateX(40px) skewX(-8deg);
+  }
+  40% {
+    transform: translateX(55px) skewX(-11deg);
+  }
+}
+
+@keyframes egg-heat {
+  from {
+    box-shadow: 0 0 0 1px rgba(255, 140, 40, 0.3);
+  }
+  40% {
+    box-shadow: 0 0 0 2px #ff9a3c, 0 0 24px 6px rgba(255, 120, 30, 0.5);
+  }
+  to {
+    box-shadow: 0 0 0 3px #ff3b1f, 0 0 40px 12px rgba(255, 40, 10, 0.6), inset 0 0 40px rgba(255, 60, 20, 0.25);
+  }
+}
+
+@keyframes egg-shove {
+  0%,
+  100% {
+    translate: 0 0;
+    scale: 1;
+  }
+  25% {
+    translate: 0 -12px;
+    scale: 0.96;
+  }
+}
+
+@keyframes egg-wave {
+  0% {
+    transform: translateX(-110%) scaleY(0.96);
+  }
+  50% {
+    transform: translateX(0%) scaleY(1.04);
+  }
+  100% {
+    transform: translateX(110%) scaleY(0.96);
+  }
+}
+
+@keyframes egg-rain {
+  from {
+    opacity: 0;
+    transform: translate(0, 0) rotate(8deg);
+  }
+  10% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0.4;
+    transform: translate(-40px, 110vh) rotate(8deg);
+  }
+}
+
+@keyframes egg-spark-fly {
+  from {
+    opacity: 1;
+    transform: translate(0, 0) scale(1.15);
+  }
+  to {
+    opacity: 0;
+    transform: translate(var(--egg-dx), var(--egg-dy)) scale(0.15);
+  }
+}
+
+@keyframes egg-spark-fly-vivid {
+  from {
+    transform: translate(0, 0) scale(1.2);
+  }
+  75% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: translate(var(--egg-dx), var(--egg-dy)) scale(0.4);
+  }
+}
+
+@keyframes egg-sleep {
+  0%,
+  100% {
+    filter: none;
+  }
+  20%,
+  85% {
+    filter: brightness(0.45) saturate(0.6);
+  }
+}
+
+@keyframes egg-wake {
+  from {
+    filter: brightness(0.45) saturate(0.6);
+  }
+  to {
+    filter: none;
+  }
+}
+
+@keyframes egg-staff-glow {
+  from {
+    filter: none;
+  }
+  to {
+    filter: drop-shadow(0 0 8px #7dff9a) drop-shadow(0 0 20px rgba(63, 209, 58, 0.7));
+  }
+}
+
+// a slow wind-up, then the swing down onto the card
+@keyframes egg-staff-swing {
+  0% {
+    rotate: 25deg;
+  }
+  55% {
+    rotate: 42deg;
+  }
+  90% {
+    rotate: -52deg;
+  }
+  100% {
+    rotate: -48deg;
+  }
+}
+
+@keyframes egg-sprout {
+  from {
+    opacity: 0;
+    scale: 0.2;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+@keyframes egg-glitch {
+  0% {
+    transform: translate(0, 0);
+    filter: none;
+  }
+  25% {
+    transform: translate(-3px, 1px);
+    filter: hue-rotate(90deg);
+  }
+  50% {
+    transform: translate(2px, -2px);
+    filter: none;
+  }
+  75% {
+    transform: translate(1px, 2px) skewX(2deg);
+    filter: hue-rotate(-90deg) saturate(2);
+  }
+}
+
+@keyframes egg-fire-flicker {
+  to {
+    box-shadow:
+      0 0 0 1px rgba(255, 200, 100, 0.9),
+      0 0 34px 10px rgba(255, 80, 15, 0.5),
+      0 0 60px 18px rgba(235, 50, 10, 0.22),
+      inset 0 0 40px rgba(255, 110, 25, 0.3);
+  }
+}
+
+@keyframes egg-breeze {
+  from {
+    transform: translate(-6px, -2px) skewX(1deg);
+  }
+  to {
+    transform: translate(6px, 2px) skewX(-1deg);
+  }
+}
+
+@keyframes egg-fling {
+  0%,
+  100% {
+    transform: none;
+  }
+  30%,
+  55% {
+    transform: translate(40vw, -130vh) rotate(35deg);
+  }
+  56% {
+    transform: translate(0, -130vh) rotate(-12deg);
+  }
+  85% {
+    transform: translate(0, 12px) rotate(1deg);
+  }
+}
+
+@keyframes egg-push {
+  0%,
+  100% {
+    transform: none;
+  }
+  20%,
+  70% {
+    transform: translateX(var(--egg-push, 70px));
+  }
+}
+
+@keyframes egg-keel {
+  0%,
+  100% {
+    transform: none;
+    filter: none;
+  }
+  15% {
+    transform: rotate(-4deg);
+  }
+  25%,
+  80% {
+    transform: rotate(8deg) translateY(24px);
+    filter: grayscale(1) brightness(0.8);
+  }
+  91% {
+    transform: rotate(-1.5deg) translateY(-8px);
+    filter: none;
+  }
+}
+
+@keyframes egg-float-up {
+  from {
+    opacity: 0;
+    transform: translate(0, 0);
+  }
+  15% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: translate(var(--egg-dx), -180px);
+  }
+}
+
+@keyframes egg-sigil-in {
+  from {
+    opacity: 0;
+    scale: 0.2;
+  }
+}
+
+@keyframes egg-lock-on {
+  from {
+    opacity: 0;
+    scale: 2.4;
+    rotate: -90deg;
+  }
+  55% {
+    opacity: 1;
+    scale: 1;
+    rotate: 0deg;
+  }
+  70% {
+    scale: 0.85;
+  }
+  to {
+    opacity: 0;
+    scale: 1;
+  }
+}
+
+@keyframes egg-reach {
+  0%,
+  100% {
+    opacity: 0;
+    transform: translateY(5rem);
+  }
+  35%,
+  70% {
+    opacity: 0.75;
+    transform: translateY(var(--egg-reach));
+  }
+}
+
+@keyframes egg-bigby {
+  0% {
+    opacity: 0;
+    transform: translateX(-60vw);
+  }
+  30% {
+    opacity: 0.7;
+    transform: translateX(0);
+  }
+  38% {
+    transform: translateX(30px);
+  }
+  70% {
+    opacity: 0.7;
+    transform: translateX(10px);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(-60vw);
+  }
+}
+
+@keyframes egg-talk {
+  to {
+    scale: 1 0.85;
+  }
+}
+
+@keyframes egg-puff {
+  from {
+    opacity: 0;
+    transform: scale(0.35);
+  }
+  22% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.48);
+  }
+}
+
+@keyframes egg-puff-alt {
+  from {
+    opacity: 0;
+    transform: translate(16px, -10px) scale(0.3);
+  }
+  24% {
+    opacity: 0.9;
+  }
+  to {
+    opacity: 0;
+    transform: translate(-18px, -24px) scale(1.55);
+  }
+}
+
+@keyframes egg-spikes-grow {
+  from {
+    translate: 0 70px;
+  }
+}
+
+@keyframes egg-rope {
+  from {
+    background-size: 6px 0, 100% 0;
+  }
+  12% {
+    background-size: 6px var(--egg-y), 100% var(--egg-y);
+  }
+}
+
+@keyframes egg-spider {
+  0%,
+  100% {
+    translate: 0 -3rem;
+  }
+  40%,
+  60% {
+    translate: 0 45vh;
+  }
+}
+
+@keyframes egg-thread {
+  0%,
+  100% {
+    scale: 1 0;
+  }
+  40%,
+  60% {
+    scale: 1 1;
+  }
+}
+
+@keyframes egg-fly-across {
+  from {
+    translate: 105vw 0;
+  }
+  to {
+    translate: calc(-1 * min(55vw, 720px) - 5vw) -20vh;
+  }
+}
+
+@keyframes egg-sliver {
+  20% {
+    filter: blur(0.6px);
+    text-shadow: -4px 0 rgba(200, 120, 255, 0.8), 4px 0 rgba(120, 200, 255, 0.8);
+  }
+}
+
+@keyframes egg-parch {
+  0%,
+  100% {
+    filter: none;
+  }
+  30%,
+  70% {
+    filter: sepia(0.7) saturate(0.6) brightness(1.05) contrast(1.1);
+  }
+}
+
+@keyframes egg-tilt {
+  0%,
+  100% {
+    rotate: 0deg;
+  }
+  15% {
+    rotate: 1.2deg;
+  }
+  40% {
+    rotate: -0.8deg;
+  }
+  65% {
+    rotate: 1.4deg;
+  }
+  85% {
+    rotate: -0.5deg;
+  }
+}
+
+@keyframes egg-confuse {
+  0%,
+  100% {
+    scale: 1 1;
+  }
+  12%,
+  88% {
+    scale: -1 1;
+  }
+}
+
+@keyframes egg-dance {
+  from {
+    translate: 0 0;
+    rotate: -2deg;
+  }
+  to {
+    translate: 0 -6px;
+    rotate: 2deg;
+  }
+}
+
+@keyframes egg-hop {
+  to {
+    translate: 0 -5px;
+    rotate: 4deg;
+  }
+}
+
+@keyframes egg-disguise {
+  from {
+    opacity: 0;
+    filter: blur(4px);
+  }
+}
+
+@keyframes egg-chill {
+  0%,
+  100% {
+    filter: none;
+    box-shadow: none;
+  }
+  20%,
+  75% {
+    filter: grayscale(0.7) brightness(0.85);
+    box-shadow: 0 0 24px rgba(140, 200, 255, 0.5);
+  }
+}
+
+@keyframes egg-rebuke {
+  15% {
+    box-shadow: 0 0 0 3px #ff7a1a, 0 0 40px 14px rgba(255, 80, 10, 0.7);
+  }
+}
+
+@keyframes egg-wither {
+  0%,
+  100% {
+    filter: none;
+  }
+  25%,
+  70% {
+    filter: grayscale(0.5) sepia(0.6) hue-rotate(230deg) brightness(0.75);
+  }
+}
+
+@keyframes egg-jump {
+  0%,
+  100% {
+    translate: 0 0;
+    scale: 1;
+  }
+  15% {
+    translate: 0 0;
+    scale: 1.03 0.94;
+  }
+  45% {
+    translate: 0 -90px;
+    scale: 0.97 1.05;
+  }
+  75% {
+    translate: 0 0;
+    scale: 1.05 0.93;
+  }
+  90% {
+    scale: 1;
+  }
+}
+
+@keyframes egg-glimmer {
+  from {
+    box-shadow: 0 0 0 1px rgba(255, 240, 180, 0.5), 0 0 12px rgba(255, 230, 150, 0.35);
+  }
+  to {
+    box-shadow: 0 0 0 2px rgba(255, 245, 200, 0.9), 0 0 28px 6px rgba(255, 230, 150, 0.6);
+  }
+}
+
+@keyframes egg-stagger {
+  0%,
+  100% {
+    rotate: 0deg;
+    translate: 0 0;
+  }
+  20% {
+    rotate: -3deg;
+    translate: -10px 0;
+  }
+  45% {
+    rotate: 2.5deg;
+    translate: 8px 4px;
+  }
+  70% {
+    rotate: -1.5deg;
+    translate: -4px 0;
+  }
+}
+
+@keyframes egg-queasy {
+  0%,
+  100% {
+    rotate: 0deg;
+    filter: none;
+  }
+  25% {
+    rotate: -1.5deg;
+    filter: sepia(0.3) hue-rotate(60deg) saturate(1.5);
+  }
+  50% {
+    rotate: 1.5deg;
+  }
+  75% {
+    rotate: -1deg;
+    filter: sepia(0.3) hue-rotate(60deg) saturate(1.5);
+  }
+}
+
+@keyframes egg-heartbeat {
+  0%,
+  44%,
+  100% {
+    scale: 1;
+    box-shadow: none;
+  }
+  10% {
+    scale: 1.022;
+    box-shadow: 0 0 28px 5px rgba(255, 80, 105, 0.55);
+  }
+  20% {
+    scale: 1.004;
+    box-shadow: 0 0 10px 2px rgba(255, 80, 105, 0.25);
+  }
+  29% {
+    scale: 1.015;
+    box-shadow: 0 0 20px 3px rgba(255, 80, 105, 0.42);
+  }
+}
+
+@keyframes egg-rope-trick {
+  0%,
+  100% {
+    opacity: 1;
+    translate: 0 0;
+  }
+  35% {
+    opacity: 1;
+    translate: 0 -110vh;
+  }
+  40%,
+  75% {
+    opacity: 0;
+    translate: 0 -110vh;
+  }
+  76% {
+    opacity: 1;
+  }
+  92% {
+    translate: 0 10px;
+  }
+}
+
+@keyframes egg-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes egg-levitate {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+    filter: drop-shadow(0 14px 12px rgba(0, 0, 0, 0.2));
+  }
+}
+
+@keyframes egg-breathe {
+  from {
+    opacity: 0.85;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes egg-flame-breathe {
+  from {
+    opacity: 0.82;
+    filter: brightness(0.96);
+  }
+  to {
+    opacity: 1;
+    filter: brightness(1.08);
+  }
+}
+
+@keyframes egg-boom {
+  0% {
+    opacity: 0;
+    transform: scale(0.75);
+  }
+  14% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.22);
+  }
+}
+
+@keyframes egg-surge-up {
+  0% {
+    opacity: 0;
+    transform: translateY(14%) scaleY(0.72);
+  }
+  18% {
+    opacity: 1;
+    transform: translateY(0) scaleY(1.04);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(0) scale(1.04, 1.18);
+  }
+}
+
+@keyframes egg-color-spray {
+  0% {
+    opacity: 0;
+    transform: scale(0.78) rotate(-10deg);
+  }
+  16% {
+    opacity: 0.92;
+    transform: scale(1.02) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.18) rotate(12deg);
+  }
+}
+
+@keyframes egg-stream-sweep {
+  0% {
+    opacity: 0;
+    clip-path: inset(0 100% 0 0);
+  }
+  18% {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+  }
+  100% {
+    opacity: 0;
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes egg-pillar-drop {
+  0% {
+    opacity: 0;
+    clip-path: inset(0 0 100% 0);
+  }
+  14% {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+  }
+  100% {
+    opacity: 0;
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes egg-cone-blast {
+  0% {
+    opacity: 0;
+    transform: scale(0.45);
+  }
+  16% {
+    opacity: 1;
+    transform: scale(1.02);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.12);
+  }
+}
+
+@keyframes egg-wall-flame {
+  from {
+    opacity: 0.84;
+    background-position: 0% 100%, 20% 100%, 40% 100%, 60% 100%, 0 0;
+  }
+  to {
+    opacity: 1;
+    background-position: 100% 100%, 80% 100%, 60% 100%, 40% 100%, 0 0;
+  }
+}
+
+@keyframes egg-mote-pulse {
+  from {
+    opacity: 0.72;
+    scale: calc(0.92 * var(--egg-size));
+  }
+  to {
+    opacity: 1;
+    scale: calc(1.08 * var(--egg-size));
+  }
+}
+
+@keyframes egg-flame-dance {
+  from {
+    transform: scale(0.94, 0.92) skewX(-3deg);
+    opacity: 0.86;
+  }
+  to {
+    transform: scale(1.04, 1.1) skewX(3deg);
+    opacity: 1;
+  }
+}
+
+@keyframes egg-words-in {
+  from {
+    opacity: 0;
+    transform: scale(var(--egg-words-scale, 0.94));
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+    filter: none;
+  }
+}
+
+@keyframes egg-lightning-flash {
+  0% {
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  18% {
+    opacity: 0.32;
+  }
+  28% {
+    opacity: 0.96;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes egg-slash-fade {
+  0%,
+  45% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes egg-smite-strike {
+  0% {
+    opacity: 0;
+    transform: scaleY(0.15);
+  }
+  18% {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scaleY(1);
+  }
+}
