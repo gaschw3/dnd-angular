@@ -70,7 +70,7 @@
 .dice-tray-mode {
   margin-right: 0.35rem;
   padding: 0 0.35rem;
-  border-radius: 0.25rem;
+  border-radius: var(--bs-border-radius-sm);
   background: var(--theme-table-hover);
 }
 

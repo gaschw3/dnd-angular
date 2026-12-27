@@ -113,9 +113,9 @@
 .detail-change-note {
   margin-bottom: 0.85rem;
   padding: 0.45rem 0.75rem;
-  border-radius: 0.375rem;
-  background-color: var(--theme-input-bg, rgba(0, 0, 0, 0.18));
-  border: 1px solid var(--theme-input-border, rgba(255, 255, 255, 0.16));
+  border-radius: var(--bs-border-radius);
+  background-color: var(--theme-input-bg);
+  border: 1px solid var(--theme-input-border);
   font-size: 0.9rem;
 }
 

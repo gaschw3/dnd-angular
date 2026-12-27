@@ -68,8 +68,7 @@ const isCase = (s: LoreSection) => /^case$/i.test(s.titles[0]?.trim() ?? '');
         <app-lore-blocks [blocks]="part.body" [nested]="true" />
       </div>
     </ng-template>
-  `,
-  styleUrls: ['./koan.component.scss']
+  `
 })
 export class LoreKoanComponent {
   readonly widget = input.required<LoreWidget>();

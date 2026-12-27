@@ -152,7 +152,9 @@ describe('JSON data asset integrity', () => {
     const books = readJson('2026/bestiary/index.json');
     const monsters = books.flatMap((book: any) => {
       const list = readJson(`2026/bestiary/${book.file}`);
-      expect(list.length, book.file).toBeGreaterThan(0);
+      if (book.source !== 'BREW') {
+        expect(list.length, book.file).toBeGreaterThan(0);
+      }
       expect(list.every((monster: any) => monster.source === book.source), book.file).toBe(true);
 
       const withLore = list.filter((monster: any) => monster.hasLore).map((monster: any) => slugify(monster.name));

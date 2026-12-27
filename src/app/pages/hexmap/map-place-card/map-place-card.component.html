@@ -19,7 +19,7 @@
     @if (hasMore()) {
       <button
         type="button"
-        class="map-card-icon-btn"
+        class="map-icon-btn"
         [class.active]="expanded()"
         (click)="expandedChange.emit(!expanded())"
         [title]="expanded() ? 'Back to summary' : 'Read gazetteer entry'"
@@ -29,10 +29,10 @@
         <fa-icon [icon]="faBookOpen" aria-hidden="true" />
       </button>
     }
-    <button type="button" class="map-card-icon-btn" (click)="goTo.emit(loc)" title="Center and zoom" aria-label="Center and zoom on location">
+    <button type="button" class="map-icon-btn" (click)="goTo.emit(loc)" title="Center and zoom" aria-label="Center and zoom on location">
       <fa-icon [icon]="faCrosshairs" aria-hidden="true" />
     </button>
-    <button type="button" class="map-card-icon-btn" (click)="dismiss.emit()" title="Close" aria-label="Close place details">
+    <button type="button" class="map-icon-btn" (click)="dismiss.emit()" title="Close" aria-label="Close place details">
       <fa-icon [icon]="faXmark" aria-hidden="true" />
     </button>
   </div>
@@ -76,7 +76,7 @@
           </span>
           <span>{{ item.name }}</span>
           @if (hasLore(item.id)) {
-            <fa-icon class="map-chip-lore" [icon]="faBookOpen" aria-hidden="true" />
+            <fa-icon class="map-lore-dot" [icon]="faBookOpen" aria-hidden="true" />
           }
         </button>
       }

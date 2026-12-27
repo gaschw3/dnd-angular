@@ -1,0 +1,191 @@
+<div class="pb-3">
+  <h1 class="mb-3">Monster Creator</h1>
+  @if (copyFailed()) {
+    <p role="alert">Couldn't load that monster right now. Refresh to try again.</p>
+  }
+
+  <div class="row g-3">
+    <div class="col-xl-6">
+      <div class="card display-form-card mb-3">
+        <div class="card-body">
+          <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+            <h2 class="h5 mb-0">Template</h2>
+            <div class="d-flex flex-wrap gap-1">
+              <button type="button" class="btn btn-sm display-clear-btn" title="Undo (Ctrl+Z)" aria-label="Undo" [disabled]="!store.canUndo()" (click)="store.undo()">
+                <fa-icon [icon]="faRotateLeft" aria-hidden="true" />
+              </button>
+              <button type="button" class="btn btn-sm display-clear-btn" title="Redo (Ctrl+Shift+Z)" aria-label="Redo" [disabled]="!store.canRedo()" (click)="store.redo()">
+                <fa-icon [icon]="faRotateRight" aria-hidden="true" />
+              </button>
+              <button type="button" class="btn btn-primary" title="Keep the role, style and CR, and clear the rest" (click)="store.startOver()">
+                Start Over
+              </button>
+            </div>
+          </div>
+
+          <div class="display-form-grid">
+            <span class="display-filter-label">Role</span>
+            <div>
+              <div class="display-chip-row" role="group" aria-label="Role">
+                @for (option of roles; track option.id) {
+                  <button type="button" class="display-chip-btn" [class.active]="option.id === store.role().id" [attr.aria-pressed]="option.id === store.role().id" [title]="option.summary" (click)="store.setRole(option.id)">
+                    {{ option.name }}
+                  </button>
+                }
+              </div>
+            </div>
+
+            <span class="display-filter-label">Style</span>
+            <div>
+              <div class="display-chip-row" role="group" aria-label="Style">
+                @for (option of store.role().styles; track option.id) {
+                  <button type="button" class="display-chip-btn" [class.active]="option.id === store.style().id" [attr.aria-pressed]="option.id === store.style().id" [title]="option.summary" (click)="store.setStyle(option.id)">
+                    {{ option.name }}
+                  </button>
+                }
+              </div>
+              <small class="mc-style-summary opacity-75">{{ store.style().summary }}</small>
+            </div>
+
+            <label class="display-filter-label" for="mc-cr">CR</label>
+            <div class="mc-cr">
+              <button type="button" class="btn btn-sm btn-primary display-step-btn" [disabled]="store.crIndex() <= 0" aria-label="Lower CR" (click)="store.setCrIndex(store.crIndex() - 1)">
+                <fa-icon [icon]="faMinus" aria-hidden="true" />
+              </button>
+              <strong class="mc-cr-value">{{ store.choices().cr }}</strong>
+              <button type="button" class="btn btn-sm btn-primary display-step-btn" [disabled]="store.crIndex() >= crSteps.length - 1" aria-label="Raise CR" (click)="store.setCrIndex(store.crIndex() + 1)">
+                <fa-icon [icon]="faPlus" aria-hidden="true" />
+              </button>
+              <input id="mc-cr" type="range" class="mc-cr-slider" min="0" [max]="crSteps.length - 1" [value]="store.crIndex()" [attr.aria-valuetext]="'CR ' + store.choices().cr" (input)="store.setCrIndex($any($event.target).valueAsNumber, 'cr')" />
+            </div>
+
+            <span class="display-filter-label">Rank</span>
+            <div>
+              <div class="display-chip-row" role="group" aria-label="Rank">
+                @for (option of ranks; track option.id) {
+                  <button type="button" class="display-chip-btn" [class.active]="option.id === store.rank().id" [attr.aria-pressed]="option.id === store.rank().id" [title]="option.summary" (click)="store.choose({ rank: option.id })">
+                    {{ option.name }}
+                  </button>
+                }
+              </div>
+              <small class="mc-style-summary opacity-75">{{ store.rank().summary }}. {{ store.worthText() }}.</small>
+            </div>
+
+            <label class="display-filter-label" for="mc-name">Name</label>
+            <div>
+              <input id="mc-name" type="text" class="form-control" placeholder="Bandit Bruiser" autocomplete="off" [value]="store.choices().name" (input)="store.choose({ name: $any($event.target).value }, 'name')" />
+              <div class="form-check mt-1">
+                <input id="mc-named" type="checkbox" class="form-check-input" [checked]="store.choices().named" (change)="store.choose({ named: $any($event.target).checked })" />
+                <label class="form-check-label" for="mc-named">Named character, so leave out "the"</label>
+              </div>
+            </div>
+
+            <span class="display-filter-label">Creature</span>
+            <div class="display-select-row mc-creature">
+              <select class="form-select" aria-label="Size" (change)="store.choose({ size: $any($event.target).value })">
+                @for (size of sizes; track size.code) {
+                  <option [value]="size.code" [selected]="size.code === store.choices().size">{{ size.label }}</option>
+                }
+              </select>
+              <select class="form-select" aria-label="Creature type" (change)="store.choose({ type: $any($event.target).value })">
+                @for (option of types; track option.type) {
+                  <option [value]="option.type" [selected]="option.type === store.choices().type">{{ option.label }}</option>
+                }
+              </select>
+              <select class="form-select" aria-label="Kind of creature" (change)="store.choose({ kind: $any($event.target).value || undefined })">
+                <option value="" [selected]="!store.choices().kind">Any kind</option>
+                @for (kind of creatureKinds; track kind.id) {
+                  <option [value]="kind.id" [selected]="kind.id === store.choices().kind">{{ kind.name }}</option>
+                }
+              </select>
+              <select class="form-select" aria-label="Shape" title="How it's built, for animals and monsters" (change)="store.choose({ shape: $any($event.target).value || undefined })">
+                <option value="" [selected]="!store.choices().shape">Any shape</option>
+                @for (shape of shapes; track shape.id) {
+                  <option [value]="shape.id" [selected]="shape.id === store.choices().shape">{{ shape.name }}</option>
+                }
+              </select>
+              <select class="form-select" aria-label="Alignment" (change)="store.choose({ alignment: $any($event.target).value })">
+                @for (option of alignments; track option[0]) {
+                  <option [value]="option[0]" [selected]="option[0] === store.choices().alignment">{{ option[1] }}</option>
+                }
+              </select>
+            </div>
+
+            <span class="display-filter-label">Attacks</span>
+            <div class="display-chip-row" role="group" aria-label="Kind of attacks">
+              <button type="button" class="display-chip-btn" [class.active]="!store.choices().natural" [attr.aria-pressed]="!store.choices().natural" (click)="store.choose({ natural: false })">Weapons</button>
+              <button type="button" class="display-chip-btn" title="Claws, teeth and the like" [class.active]="store.choices().natural" [attr.aria-pressed]="store.choices().natural" (click)="store.choose({ natural: true })">Natural</button>
+            </div>
+
+            <span class="display-filter-label">Main ability</span>
+            <div class="display-chip-row" role="group" aria-label="Ability used for attacks and save DCs">
+              @for (ability of abilityKeys; track ability) {
+                <button type="button" class="display-chip-btn display-chip-fixed text-uppercase" [class.active]="ability === store.choices().mainAbility" [attr.aria-pressed]="ability === store.choices().mainAbility" (click)="store.choose({ mainAbility: ability })">
+                  {{ ability }}
+                </button>
+              }
+            </div>
+
+            <span class="display-filter-label">Spells</span>
+            <div class="display-chip-row" role="group" aria-label="Spell list">
+              @for (option of spellListOptions; track option.id) {
+                <button type="button" class="display-chip-btn" [class.active]="option.id === store.choices().spellList" [attr.aria-pressed]="option.id === store.choices().spellList" (click)="store.choose({ spellList: option.id })">
+                  {{ option.label }}
+                </button>
+              }
+            </div>
+
+            @if (store.choices().spellList !== 'none') {
+              <label class="display-filter-label" for="mc-theme">Spell theme</label>
+              <select id="mc-theme" class="form-select" (change)="store.choose({ spellTheme: $any($event.target).value || undefined })">
+                <option value="" [selected]="!store.choices().spellTheme">Any theme</option>
+                @for (theme of spellThemes; track theme.id) {
+                  <option [value]="theme.id" [selected]="theme.id === store.choices().spellTheme">{{ theme.name }}</option>
+                }
+              </select>
+            }
+          </div>
+        </div>
+      </div>
+
+      <app-monster-abilities />
+      <app-monster-spells />
+      <app-monster-numbers />
+    </div>
+
+    <div class="col-xl-6">
+      <div class="mc-actions mb-2">
+        <button type="button" class="btn btn-primary" [disabled]="!store.choices().name.trim() || store.isSaved()" [title]="store.choices().name.trim() ? '' : 'Name it first'" (click)="store.save()">
+          <fa-icon [icon]="store.isSaved() ? faCheck : faFloppyDisk" aria-hidden="true" /> {{ store.isSaved() ? 'Saved' : 'Save' }}
+        </button>
+        <button type="button" class="btn btn-success" title="Also works with Foundry's 5e Statblock Importer" (click)="copyText()">
+          <fa-icon [icon]="copiedKey() === 'text' ? faCheck : faCopy" aria-hidden="true" /> {{ copiedKey() === 'text' ? 'Copied!' : 'Copy Text' }}
+        </button>
+        <button type="button" class="btn btn-success" title="In the bestiary's format, for brew.json" (click)="copyJson()">
+          <fa-icon [icon]="copiedKey() === 'json' ? faCheck : faCopy" aria-hidden="true" /> {{ copiedKey() === 'json' ? 'Copied!' : 'Copy JSON' }}
+        </button>
+      </div>
+
+      <app-monster [monster]="store.monster()" />
+
+      @if (store.saved().length) {
+        <div class="card mb-3">
+          <div class="card-body">
+            <h2 class="h5 mb-2">Saved Monsters</h2>
+            @for (entry of store.saved(); track entry.choices.name.toLowerCase()) {
+              <div class="mc-saved display-result-row">
+                <button type="button" class="mc-saved-open" (click)="store.openSaved(entry)">
+                  <span class="fw-semibold">{{ entry.choices.name }}</span>
+                  <small class="opacity-75">CR {{ entry.choices.cr }} {{ styleName(entry.choices) }}</small>
+                </button>
+                <button type="button" class="btn btn-sm btn-outline-danger display-step-btn" title="Delete" [attr.aria-label]="'Delete ' + entry.choices.name" (click)="store.removeSaved(entry.choices.name)">
+                  <fa-icon [icon]="faXmark" aria-hidden="true" />
+                </button>
+              </div>
+            }
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</div>

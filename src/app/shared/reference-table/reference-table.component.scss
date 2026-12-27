@@ -41,7 +41,7 @@
   font: inherit;
   text-align: inherit;
   cursor: pointer;
-  border-radius: 0.15rem;
+  border-radius: var(--bs-border-radius-sm);
 
   &:focus-visible {
     outline: 2px solid var(--theme-primary);
@@ -77,7 +77,7 @@
   font: inherit;
   text-align: inherit;
   cursor: pointer;
-  border-radius: 0.15rem;
+  border-radius: var(--bs-border-radius-sm);
 
   &:hover,
   &:focus-visible {
@@ -109,8 +109,8 @@
 
 .ref-page-btn {
   background: transparent;
-  border: 1px solid var(--theme-input-border, rgba(151, 151, 151, 0.5));
-  border-radius: 0.2rem;
+  border: 1px solid var(--theme-input-border);
+  border-radius: var(--bs-border-radius-sm);
   color: var(--theme-text-color);
   cursor: pointer;
   padding: 0.2rem 0.55rem;

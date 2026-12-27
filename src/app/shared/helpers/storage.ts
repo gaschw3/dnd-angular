@@ -3,6 +3,7 @@
 
 export const CHARACTER_STORAGE_KEY = 'eotcc_character_builder_v1';
 export const ENCOUNTERS_STORAGE_KEY = 'eotcc_encounters_v1';
+export const MONSTERS_STORAGE_KEY = 'eotcc_monsters_v1';
 
 export interface StoredCharacterBuilderState {
   totalPoints: number;

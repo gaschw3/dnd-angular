@@ -30,8 +30,7 @@ import { LoreBlocksComponent } from '../lore-blocks/lore-blocks.component';
         <app-lore-blocks [blocks]="widget().body" [nested]="true" />
       </div>
     </aside>
-  `,
-  styleUrls: ['./censor.component.scss']
+  `
 })
 export class LoreCensorComponent {
   readonly widget = input.required<LoreWidget>();

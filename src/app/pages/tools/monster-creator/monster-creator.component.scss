@@ -1,0 +1,53 @@
+.mc-style-summary {
+  display: block;
+  margin-top: 0.3rem;
+}
+
+.mc-cr {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.mc-cr-slider {
+  flex: 1;
+  min-width: 0;
+  margin-left: 0.4rem;
+  accent-color: var(--theme-primary);
+}
+
+.mc-cr-value {
+  min-width: 2rem;
+  text-align: center;
+}
+
+.mc-creature > * {
+  flex-basis: 40%;
+}
+
+.mc-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.mc-saved {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.6rem;
+  margin-bottom: 0.4rem;
+}
+
+.mc-saved-open {
+  flex: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.6rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  text-align: left;
+}

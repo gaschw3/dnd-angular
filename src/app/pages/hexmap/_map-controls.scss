@@ -1,14 +1,52 @@
-// Leaflet's controls and popups in the site's theme colours. Global because Leaflet builds these
-// elements outside the component; each rule is nested under .map-container .leaflet-container so it
-// outranks leaflet.css, which loads after the app's styles.
+// Leaflet's controls and popups in theme colours, plus shared overlay stuff.
+// Global because Leaflet builds controls outside the components
+// Nested under .map-container .leaflet-container so these rules outrank Leaflet selectors.
 
-$control-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
-$control-border: 1px solid var(--theme-input-border, rgba(127, 127, 127, 0.4));
+$control-shadow: var(--map-shadow-sm, 0 3px 12px rgba(0, 0, 0, 0.35));
+$control-border: var(--map-border, 1px solid var(--theme-input-border));
 
 // three stacked sheets, drawn in the text colour through a mask
 $layers-icon: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linejoin='round'%3e%3cpath d='M12 2.5 2.5 7.5l9.5 5 9.5-5z'/%3e%3cpath d='m2.5 12 9.5 5 9.5-5'/%3e%3cpath d='m2.5 16.5 9.5 5 9.5-5'/%3e%3c/svg%3e");
 
+// Little icon buttons in map overlay (place card + travel ruler)
+.map-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: var(--bs-border-radius-sm);
+  background: transparent;
+  color: inherit;
+  opacity: 0.78;
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s, opacity 0.15s;
+
+  &:hover,
+  &:focus-visible,
+  &.active {
+    opacity: 1;
+    color: var(--theme-primary);
+    background: color-mix(in srgb, var(--theme-text-color) 10%, transparent);
+  }
+
+  @media (pointer: coarse) {
+    width: 36px;
+    height: 36px;
+  }
+}
+
+// Small book icon marking entries with gazetteer lore in search results and place chips
+.map-lore-dot {
+  flex-shrink: 0;
+  font-size: 0.65rem;
+  opacity: 0.65;
+}
+
 .map-container .leaflet-container {
+  background: var(--theme-bg-color);
+  outline: 0;
   font-family: var(--bs-body-font-family);
   font-size: 0.85rem;
 
@@ -42,7 +80,7 @@ $layers-icon: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' 
 
       &:hover,
       &:focus-visible {
-        background-color: var(--theme-card-hover, var(--theme-card-color));
+        background-color: var(--theme-card-hover);
         color: var(--theme-primary);
       }
 
@@ -98,6 +136,11 @@ $layers-icon: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' 
       background-color: currentColor;
       mask: $layers-icon center / contain no-repeat;
     }
+
+    @media (pointer: coarse) {
+      width: 40px;
+      height: 40px;
+    }
   }
 
   .leaflet-control-layers-expanded {
@@ -129,7 +172,7 @@ $layers-icon: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' 
     flex: 1 1 0;
     padding: 0.2rem 0.45rem;
     border: $control-border;
-    border-radius: var(--bs-border-radius-sm, 0.25rem);
+    border-radius: var(--bs-border-radius-sm);
     background: transparent;
     color: var(--theme-text-color);
     font-size: 0.78rem;
@@ -141,7 +184,7 @@ $layers-icon: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' 
 
     &:hover:not(:disabled),
     &:focus-visible:not(:disabled) {
-      background-color: var(--theme-card-hover, color-mix(in srgb, var(--theme-primary) 14%, transparent));
+      background-color: var(--theme-card-hover);
       border-color: var(--theme-primary);
       color: var(--theme-primary);
     }
@@ -180,6 +223,10 @@ $layers-icon: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' 
   a.leaflet-popup-close-button {
     color: var(--theme-text-color);
   }
+}
+
+.map-container.measuring .leaflet-container {
+  cursor: crosshair;
 }
 
 .map-container.in-local-map .leaflet-container .leaflet-bottom.leaflet-right .leaflet-control-zoom {

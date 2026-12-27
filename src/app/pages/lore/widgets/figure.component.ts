@@ -45,8 +45,7 @@ import { LoreLightbox } from '../lore-lightbox';
         </figcaption>
       }
     </figure>
-  `,
-  styleUrls: ['./figure.component.scss']
+  `
 })
 export class LoreFigureComponent {
   readonly widget = input.required<LoreWidget>();

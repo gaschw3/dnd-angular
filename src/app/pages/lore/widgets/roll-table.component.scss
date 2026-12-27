@@ -1,3 +1,5 @@
+@use '../lore-shared' as lore;
+
 .lore-table-roll-controls {
   display: inline-flex;
   align-items: center;
@@ -15,23 +17,10 @@
 }
 
 .lore-roll-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  padding: 0.28rem 0.7rem;
-  border: 1px solid color-mix(in srgb, var(--theme-primary) 55%, transparent);
-  border-radius: 999px;
+  @include lore.action-pill(0.28rem 0.7rem, 55%, 16%);
   background: color-mix(in srgb, var(--theme-primary) 16%, var(--theme-card-color));
-  color: var(--theme-text-color);
-  font-size: 0.82rem;
-  font-weight: 600;
   cursor: pointer;
   transition: background-color 0.15s ease, transform 0.12s ease;
-
-  &:hover {
-    background: var(--theme-primary);
-    color: var(--theme-on-primary);
-  }
 
   &:active {
     transform: scale(0.97);
@@ -39,7 +28,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .lore-roll-result {
+  .lore-roll-badge {
     animation: none;
   }
 }

@@ -30,6 +30,8 @@ const loadEncounterBuilder = () =>
   import('./pages/tools/encounter-builder/encounter-builder.component').then(m => m.EncounterBuilderComponent);
 const loadHoardBuilder = () =>
   import('./pages/tools/hoard-builder/hoard-builder.component').then(m => m.HoardBuilderComponent);
+const loadMonsterCreator = () =>
+  import('./pages/tools/monster-creator/monster-creator.component').then(m => m.MonsterCreatorComponent);
 const loadNameGenerator = () =>
   import('./pages/tools/name-generator/name-generator.component').then(m => m.NameGeneratorComponent);
 const loadHexmap = () =>
@@ -74,6 +76,7 @@ export const routes: Routes = [
   { path: 'rules/:ruleName', loadComponent: loadRules },
   { path: 'character-builder', title: 'Character Builder', loadComponent: loadCharacterBuilder },
   { path: 'encounter-builder', title: 'Encounter Builder', loadComponent: loadEncounterBuilder },
+  { path: 'monster-creator', title: 'Monster Creator', loadComponent: loadMonsterCreator },
   { path: 'hoard-builder', title: 'Hoard Builder', loadComponent: loadHoardBuilder },
   { path: 'name-generator', title: 'Name Generator', loadComponent: loadNameGenerator },
   { path: 'lore', title: 'Lore', loadComponent: loadLore },

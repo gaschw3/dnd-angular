@@ -88,7 +88,6 @@
 
   @if (featuredEntry(); as featured) {
     <article
-      class="lore-featured card"
       [class]="'lore-featured card lore-card-cat-' + featured.category + (featured.motif ? ' lore-card-motif-' + featured.motif : '') + (featured.draft ? ' lore-card-draft' : '')"
     >
       <a class="lore-featured-link" [routerLink]="['/lore', featured.id]">
@@ -212,10 +211,10 @@
       }
     </section>
   } @else if (!featuredEntry()) {
-    <div class="lore-empty">
+    <div class="display-empty-state">
       <p class="mb-2">No lore entries match those filters.</p>
       @if (hasActiveFilter()) {
-        <button type="button" class="btn btn-sm btn-outline-primary" (click)="clearFilters()">
+        <button type="button" class="btn btn-sm display-action-btn" (click)="clearFilters()">
           Show all entries
         </button>
       }

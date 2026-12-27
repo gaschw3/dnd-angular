@@ -1,29 +1,21 @@
+@use '../lore-shared' as lore;
+
 .lore-spoiler {
   clear: both;
   margin: 1.25rem 0;
-  border: 1px solid color-mix(in srgb, var(--theme-text-color) 16%, transparent);
-  border-radius: 0.5rem;
-  background: color-mix(in srgb, var(--theme-surface-subtle) 45%, transparent);
+  border: 1px solid var(--lore-border);
+  border-radius: var(--bs-border-radius-lg);
+  background: var(--lore-surface);
 }
 
 .lore-spoiler-trigger {
-  display: flex;
-  align-items: center;
+  @include lore.disclosure-trigger;
   gap: 0.55rem;
-  width: 100%;
   padding: 0.65rem 1rem;
-  border: 0;
-  background: transparent;
   color: var(--theme-header-color);
   font-weight: 600;
   font-size: 0.94rem;
   text-align: left;
-  cursor: pointer;
-  list-style: none;
-
-  &::-webkit-details-marker {
-    display: none;
-  }
 }
 
 .lore-spoiler-chevron {
@@ -36,7 +28,6 @@
 }
 
 .lore-spoiler-body {
-  padding: 0 1rem 0.9rem;
+  padding: 0.8rem 1rem 0.9rem;
   border-top: 1px solid color-mix(in srgb, var(--theme-text-color) 10%, transparent);
-  padding-top: 0.8rem;
 }

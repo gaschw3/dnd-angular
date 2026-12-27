@@ -45,17 +45,17 @@
   justify-content: space-between;
   gap: 1rem;
   padding: 1.25rem 1.5rem;
-  border-radius: 0.55rem;
+  border-radius: var(--bs-border-radius-lg);
   border: 1px solid var(--sheet-border);
   background: var(--sheet-bg);
-  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.22);
+  box-shadow: var(--shadow-md);
   transition: border-radius 0.2s ease, box-shadow 0.2s ease;
 }
 
 .lore-letter.is-open .lore-letter-header {
-  border-radius: 0.55rem 0.55rem 0 0;
+  border-radius: var(--bs-border-radius-lg) var(--bs-border-radius-lg) 0 0;
   border-bottom: 1px dashed color-mix(in srgb, var(--theme-text-color) 24%, transparent);
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.14);
+  box-shadow: var(--shadow-sm);
 }
 
 .lore-envelope-meta {
@@ -166,11 +166,11 @@
 .lore-letter-fold-wrap {
   display: grid;
   grid-template-rows: 1fr;
-  border-radius: 0 0 0.55rem 0.55rem;
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.2);
+  border-radius: 0 0 var(--bs-border-radius-lg) var(--bs-border-radius-lg);
+  box-shadow: var(--shadow-md);
 
   &:first-child {
-    border-radius: 0.55rem;
+    border-radius: var(--bs-border-radius-lg);
   }
 }
 
@@ -217,7 +217,7 @@
   padding: 1.25rem 1.5rem 1.35rem;
   border: 1px solid var(--sheet-border);
   border-top: 0;
-  border-radius: 0 0 0.55rem 0.55rem;
+  border-radius: 0 0 var(--bs-border-radius-lg) var(--bs-border-radius-lg);
   background: var(--sheet-bg);
   transform-origin: top center;
   backface-visibility: hidden;
@@ -226,7 +226,7 @@
   .lore-letter-fold-wrap:first-child & {
     padding-top: 1.35rem;
     border-top: 1px solid var(--sheet-border);
-    border-radius: 0.55rem;
+    border-radius: var(--bs-border-radius-lg);
   }
 
   // alternating accordion pleat shadows that relax as the letter unfolds and re-crease as it closes
@@ -270,14 +270,14 @@
   }
   100% {
     grid-template-rows: 1fr;
-    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.2);
+    box-shadow: var(--shadow-md);
   }
 }
 
 @keyframes lore-height-close {
   0% {
     grid-template-rows: 1fr;
-    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.2);
+    box-shadow: var(--shadow-md);
   }
   100% {
     grid-template-rows: 0fr;

@@ -46,8 +46,7 @@ const FACTS_LIMIT = 3;
         </dl>
       }
     </aside>
-  `,
-  styleUrls: ['./map-inset.component.scss']
+  `
 })
 export class LoreMapInsetComponent {
   readonly widget = input.required<LoreWidget>();

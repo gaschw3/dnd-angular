@@ -1,9 +1,8 @@
 // Full-page editorial reader layout, format skins, regional motifs, and lightbox
 
-.lore-reader {
-  // Vermilion for the chop seals on koan posts and the koan widget
-  --lore-seal: color-mix(in srgb, #a8322d 82%, var(--theme-primary));
+@use '../lore-shared' as lore;
 
+.lore-reader {
   max-width: 78rem;
   margin: 0 auto 3rem;
   padding-top: 0.35rem;
@@ -64,23 +63,15 @@ a.lore-crumb-cat {
 
 .lore-sheet {
   overflow: hidden;
-  border: 1px solid color-mix(in srgb, var(--theme-text-color) 14%, transparent);
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.2);
+  border: 1px solid var(--lore-border);
+  box-shadow: var(--shadow-md);
 }
 
 .lore-draft-tag {
   display: inline-block;
   margin-left: 0.4rem;
-  padding: 0.04rem 0.4rem;
-  border-radius: 999px;
-  border: 1px dashed color-mix(in srgb, #e09f3e 70%, transparent);
-  background: color-mix(in srgb, #e09f3e 16%, transparent);
-  color: color-mix(in srgb, #e09f3e 72%, var(--theme-text-color));
+  @include lore.draft-badge(0.04rem 0.4rem, 0.66rem);
   font-family: var(--bs-body-font-family);
-  font-size: 0.66rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
   vertical-align: middle;
 }
 
@@ -92,14 +83,7 @@ a.lore-crumb-cat {
 }
 
 .lore-hero-trigger {
-  position: relative;
-  display: block;
-  width: 100%;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  cursor: zoom-in;
-  overflow: hidden;
+  @include lore.zoom-trigger('.lore-hero-zoom');
 
   img {
     display: block;
@@ -108,31 +92,10 @@ a.lore-crumb-cat {
     object-fit: cover;
     transition: transform 0.35s ease;
   }
-
-  &:hover img {
-    transform: scale(1.015);
-  }
-
-  &:hover .lore-hero-zoom,
-  &:focus-visible .lore-hero-zoom {
-    opacity: 1;
-  }
 }
 
 .lore-hero-zoom {
-  position: absolute;
-  right: 0.9rem;
-  bottom: 0.9rem;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 2.25rem;
-  height: 2.25rem;
-  border-radius: 999px;
-  background: rgba(0, 0, 0, 0.65);
-  color: #fff;
-  opacity: 0;
-  transition: opacity 0.2s ease;
+  @include lore.zoom-badge(2.25rem, 0.9rem);
 }
 
 .lore-hero-caption {
@@ -154,9 +117,9 @@ a.lore-crumb-cat {
 // Collapsible At a Glance / On This Page drawer below the header on narrower viewports
 .lore-mobile-meta {
   margin-bottom: 1.5rem;
-  border-radius: 0.55rem;
-  border: 1px solid color-mix(in srgb, var(--theme-text-color) 16%, transparent);
-  background: color-mix(in srgb, var(--theme-surface-subtle) 55%, transparent);
+  border-radius: var(--bs-border-radius-lg);
+  border: 1px solid var(--lore-border);
+  background: var(--lore-surface);
 
   @media (min-width: 1200px) {
     display: none;
@@ -164,17 +127,9 @@ a.lore-crumb-cat {
 }
 
 .lore-mobile-meta-trigger {
-  display: flex;
-  align-items: center;
+  @include lore.disclosure-trigger;
   gap: 0.55rem;
-  width: 100%;
   padding: 0.65rem 0.95rem;
-  cursor: pointer;
-  list-style: none;
-
-  &::-webkit-details-marker {
-    display: none;
-  }
 }
 
 .lore-mobile-meta-icon {
@@ -302,9 +257,9 @@ a.lore-tag {
   align-items: center;
   gap: 0.32rem;
   padding: 0.16rem 0.58rem;
-  border-radius: 0.35rem;
+  border-radius: var(--bs-border-radius);
   border: 1px solid color-mix(in srgb, var(--theme-text-color) 18%, transparent);
-  background: color-mix(in srgb, var(--theme-surface-subtle) 50%, transparent);
+  background: var(--lore-surface);
   color: var(--theme-text-color);
   font-size: 0.78rem;
   text-decoration: none;
@@ -381,12 +336,15 @@ a.lore-tag {
   }
 }
 
-.lore-margin-notes {
+.lore-margin-notes,
+.lore-rail-box {
   padding: 1rem 1.1rem;
-  border-radius: 0.55rem;
-  border: 1px solid color-mix(in srgb, var(--theme-text-color) 14%, transparent);
-  background: color-mix(in srgb, var(--theme-surface-subtle) 55%, transparent);
+  border-radius: var(--bs-border-radius-lg);
+  border: 1px solid var(--lore-border);
+  background: var(--lore-surface);
+}
 
+.lore-margin-notes {
   .lore-sidenotes {
     list-style: none;
     margin: 0;
@@ -417,11 +375,46 @@ a.lore-tag {
   }
 }
 
-.lore-rail-box {
-  padding: 1rem 1.1rem;
-  border-radius: 0.55rem;
-  border: 1px solid color-mix(in srgb, var(--theme-text-color) 14%, transparent);
-  background: color-mix(in srgb, var(--theme-surface-subtle) 55%, transparent);
+// Margin note cards rendered in the reader's right rail
+.lore-sidenote {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 0;
+  padding: 0.5rem 0.7rem;
+  border: 1px solid var(--lore-border);
+  background: var(--lore-surface);
+  border-radius: var(--bs-border-radius);
+  font-size: 0.83rem;
+  line-height: 1.48;
+  color: color-mix(in srgb, var(--theme-text-color) 86%, transparent);
+  cursor: pointer;
+  scroll-margin-top: 5.25rem;
+  transition: border-color 0.18s ease, background-color 0.18s ease;
+
+  &:hover,
+  &:focus-visible {
+    border-color: color-mix(in srgb, var(--theme-primary) 55%, transparent);
+    background: color-mix(in srgb, var(--theme-primary) 8%, var(--theme-surface-subtle));
+  }
+
+  &.is-active {
+    border-color: var(--theme-primary);
+    background: color-mix(in srgb, var(--theme-primary) 14%, var(--theme-surface-subtle));
+    color: var(--theme-text-color);
+  }
+}
+
+.lore-sidenote-num {
+  flex: 0 0 auto;
+  min-width: 1.25rem;
+  font-weight: 700;
+  font-size: 0.78rem;
+  color: var(--theme-primary);
+}
+
+.lore-sidenote-body {
+  flex: 1 1 auto;
 }
 
 .lore-infobox .lore-rail-heading {
@@ -509,21 +502,9 @@ a.lore-tag {
 }
 
 a.lore-place-chip {
-  display: inline-flex;
-  align-items: center;
+  @include lore.action-pill(0.24rem 0.62rem, 35%, 10%);
   gap: 0.35rem;
-  padding: 0.24rem 0.62rem;
-  border-radius: 999px;
-  border: 1px solid color-mix(in srgb, var(--theme-primary) 35%, transparent);
-  background: color-mix(in srgb, var(--theme-primary) 10%, transparent);
-  color: var(--theme-text-color);
-  font-size: 0.82rem;
-  text-decoration: none;
-
-  &:hover {
-    background: var(--theme-primary);
-    color: var(--theme-on-primary);
-  }
+  font-weight: 400;
 }
 
 .lore-backlink-list {
@@ -555,9 +536,9 @@ a.lore-seq-card {
   flex-direction: column;
   gap: 0.25rem;
   padding: 0.9rem 1.1rem;
-  border-radius: 0.55rem;
-  border: 1px solid color-mix(in srgb, var(--theme-text-color) 16%, transparent);
-  background: color-mix(in srgb, var(--theme-surface-subtle) 50%, transparent);
+  border-radius: var(--bs-border-radius-lg);
+  border: 1px solid var(--lore-border);
+  background: var(--lore-surface);
   text-decoration: none;
   color: var(--theme-text-color);
   transition: border-color 0.16s ease, transform 0.16s ease;
@@ -672,18 +653,9 @@ a.lore-seq-card {
     // Quiet vermilion chop seal closing the post
     &::after {
       content: '无';
-      display: grid;
-      place-items: center;
-      width: 2.1rem;
-      height: 2.1rem;
+      @include lore.chop-seal(2.1rem, 0.18rem);
       margin: 2.25rem auto 0.25rem;
-      border: 1.5px solid var(--lore-seal);
-      border-radius: 0.18rem;
-      color: var(--lore-seal);
-      background: color-mix(in srgb, var(--lore-seal) 8%, transparent);
       font-size: 1rem;
-      font-weight: 700;
-      line-height: 1;
       opacity: 0.85;
     }
   }
@@ -762,9 +734,9 @@ a.lore-seq-card {
   margin: 2rem auto;
   padding: 2rem;
   text-align: center;
-  border-radius: 0.6rem;
+  border-radius: var(--bs-border-radius-lg);
   background: var(--theme-card-color);
-  border: 1px solid color-mix(in srgb, var(--theme-text-color) 14%, transparent);
+  border: 1px solid var(--lore-border);
 }
 
 // Lightbox modal
@@ -793,8 +765,8 @@ a.lore-seq-card {
   img {
     max-width: 100%;
     max-height: calc(90vh - 4rem);
-    border-radius: 0.4rem;
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+    border-radius: var(--bs-border-radius);
+    box-shadow: var(--shadow-lg);
   }
 }
 

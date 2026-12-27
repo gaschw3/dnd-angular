@@ -1,10 +1,7 @@
+@use '../lore-shared' as lore;
+
 .lore-tabs {
-  clear: both;
-  margin: 1.45rem 0;
-  border: 1px solid color-mix(in srgb, var(--theme-text-color) 16%, transparent);
-  border-radius: 0.55rem;
-  overflow: hidden;
-  background: color-mix(in srgb, var(--theme-surface-subtle) 35%, transparent);
+  @include lore.widget-box($margin: 1.45rem 0);
 }
 
 .lore-tab-list {

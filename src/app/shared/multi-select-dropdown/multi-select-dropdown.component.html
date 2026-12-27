@@ -44,9 +44,9 @@
       </div>
       <div class="multi-select-footer">
         @if (selected().length) {
-          <button type="button" class="btn btn-sm btn-link display-clear-btn" (click)="clear()">Clear</button>
+          <button type="button" class="btn btn-sm display-clear-btn" (click)="clear()">Clear</button>
         }
-        <button #doneButton type="button" class="btn btn-sm btn-link display-clear-btn ms-auto" (click)="close()">Done</button>
+        <button #doneButton type="button" class="btn btn-sm display-clear-btn ms-auto" (click)="close()">Done</button>
       </div>
     </div>
   }

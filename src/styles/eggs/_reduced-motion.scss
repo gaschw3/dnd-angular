@@ -1,0 +1,125 @@
+// Reduced-motion fallbacks for easter-egg spell effects (included at the end of ../eggs.scss).
+@mixin reduced-motion {
+  @media (prefers-reduced-motion: reduce) {
+    // Base primitives: stop continuous motion, rapid flashing, and screen-crossing particles/sparks/bursts
+    .egg-overlay,
+    .egg-mote,
+    .egg-mote::before,
+    .egg-mark,
+    .egg-mark::before,
+    .egg-mark::after,
+    .egg-projectile,
+    .egg-projectile::before,
+    .egg-impact,
+    .egg-particle,
+    .egg-spark-bit,
+    .egg-floater,
+    .egg-continual-flame,
+    .egg-staff,
+    .egg-staff::after,
+    .egg-fog::before {
+      animation: none;
+    }
+
+    // SVG overlays: render lines/shapes immediately without strobing or drawing motion
+    :is(.egg-vines, .egg-tentacles, .egg-shatter, .egg-slash) polyline {
+      stroke-dashoffset: 0;
+      animation: none;
+    }
+
+    :is(.egg-lightning, .egg-crackle, .egg-chain, .egg-beam, .egg-smite, .egg-spikes, .egg-prismatic-spray) polyline {
+      animation: none;
+    }
+
+    // Whole-page and card animations: settle to a still state
+    .egg-tremor main,
+    .egg-quake main,
+    .egg-retreat main,
+    .egg-hypnotic main,
+    .egg-tint .theme-container :is(h1, h2, h3, .display-title),
+    .egg-tint :is(h1, h2, h3),
+    .egg-laughing main,
+    .egg-grovel main,
+    .egg-afraid main,
+    .egg-haywire main,
+    .egg-mind-sliver main,
+    .egg-mind-spike main,
+    .egg-tilted main,
+    .egg-dancing main :is(.card, h1, h2, .badge, .btn),
+    .egg-animated main :is(.btn, .badge, button, .page-link),
+    :is(.egg-detect-magic, .egg-detect-otherworldly, .egg-detect-evil, .egg-detect-poison) main a,
+    :is(.egg-detect-magic, .egg-detect-otherworldly, .egg-detect-evil, .egg-detect-poison) main .spell-cast-mark,
+    .egg-detect-magic :is(main .spell-caius-chip, .egg-book-btn),
+    .egg-levitate,
+    .egg-faerie-fire,
+    .egg-fly,
+    .egg-gaseous,
+    .egg-feather-fall,
+    .egg-gust,
+    .egg-shoved,
+    .egg-hit,
+    .egg-shielded,
+    .egg-illusion,
+    .egg-become-fire,
+    .egg-become-water,
+    .egg-become-wind,
+    .egg-heartbeat,
+    .egg-stagger,
+    .egg-queasy,
+    .egg-held,
+    .egg-glimmer {
+      animation: none;
+    }
+
+    // Words fade in gently rather than scaling or blurring
+    .egg-words,
+    .egg-command {
+      animation: egg-fade-in 0.3s ease-out both;
+    }
+
+    // Full-screen moving/flashing bursts and falling particles are hidden when motion is reduced
+    .egg-particle,
+    .egg-spark-bit,
+    .egg-floater,
+    .egg-impact,
+    .egg-chill-hand,
+    .egg-bigby,
+    .egg-major-image::before,
+    .egg-spider::before,
+    .egg-spider::after,
+    .egg-crosshair {
+      display: none;
+    }
+
+    // Cards/pages that would otherwise jump, fly, keel, flicker, or vanish use a steady fade instead
+    .egg-jump,
+    .egg-rope-trick,
+    .egg-confused main,
+    .egg-flung,
+    .egg-pushed,
+    .egg-dead,
+    .egg-great-wave,
+    .egg-blink,
+    .egg-misty-step {
+      animation: none;
+      opacity: 0.4;
+    }
+
+    .egg-hypnotic main {
+      filter: hue-rotate(120deg);
+    }
+
+    .egg-mirror-image {
+      animation: none;
+      transform: translateX(calc(var(--egg-side) * 24px));
+    }
+
+    // these two fade out and back rather than moving
+    .egg-disintegrate,
+    .egg-banished {
+      animation: none;
+      opacity: 0;
+      mask-image: none;
+    }
+  }
+}

@@ -1,0 +1,39 @@
+<input
+  #box
+  type="text"
+  class="form-control"
+  placeholder="Add a spell..."
+  autocomplete="off"
+  role="combobox"
+  aria-label="Add a spell"
+  aria-autocomplete="list"
+  aria-controls="spell-search-results"
+  [attr.aria-expanded]="results().length > 0"
+  [attr.aria-activedescendant]="results()[activeIndex()] ? 'spell-search-result-' + activeIndex() : null"
+  [value]="query()"
+  (focus)="open()"
+  (click)="open()"
+  (input)="onInput($any($event.target).value)"
+  (keydown)="onKeydown($event)"
+/>
+@if (results().length) {
+  <div id="spell-search-results" class="spell-search-results list-group" role="listbox" aria-label="Spells">
+    @for (spell of results(); track spell.id; let i = $index) {
+      <!-- arrow keys in the box move through these, so they stay out of the tab order -->
+      <button
+        type="button"
+        role="option"
+        tabindex="-1"
+        class="list-group-item list-group-item-action py-1 px-2 d-flex justify-content-between align-items-center gap-2"
+        [id]="'spell-search-result-' + i"
+        [class.active]="i === activeIndex()"
+        [attr.aria-selected]="i === activeIndex()"
+        (mouseenter)="activeIndex.set(i)"
+        (click)="choose(spell); box.focus(); close()"
+      >
+        <span class="text-truncate">{{ spell.name }}</span>
+        <small class="opacity-75 text-nowrap">{{ levelName(spell) }}</small>
+      </button>
+    }
+  </div>
+}

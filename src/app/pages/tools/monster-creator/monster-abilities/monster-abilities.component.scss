@@ -1,0 +1,73 @@
+.mc-add-menu {
+  width: auto;
+  max-width: 10.5rem;
+  field-sizing: content; // as wide as what it shows, not its longest option
+}
+
+.mc-ability {
+  padding: 0.35rem 0.6rem;
+  margin-bottom: 0.4rem;
+}
+
+.mc-ability-row {
+  display: flex;
+  align-items: center;
+}
+
+.mc-ability-title {
+  flex: 1;
+  min-width: 0;
+  line-height: 1.25;
+
+  > :not(.mc-ability-choice) {
+    display: block;
+  }
+}
+
+.mc-ability-name {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+// its menu is an invisible select over the whole thing
+.mc-ability-choice {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: fit-content;
+  max-width: 100%;
+
+  &:hover {
+    color: var(--theme-primary);
+  }
+
+  &:has(:focus-visible) {
+    outline: 1px solid var(--theme-primary);
+    outline-offset: 1px;
+    border-radius: var(--bs-border-radius-sm);
+  }
+
+  fa-icon {
+    margin-left: 0.3rem;
+    font-size: 0.7rem;
+  }
+
+  select {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  option {
+    color: var(--theme-text-color);
+    background-color: var(--theme-card-color);
+  }
+}
+
+.mc-ability-form {
+  display: grid;
+  gap: 0.4rem;
+  padding: 0.4rem 0;
+}

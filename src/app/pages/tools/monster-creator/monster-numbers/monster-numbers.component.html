@@ -1,0 +1,59 @@
+<div class="card display-form-card mb-3">
+  <div class="card-body">
+    <div class="d-flex justify-content-between align-items-center gap-2 mb-1">
+      <h2 class="h5 mb-0">Numbers</h2>
+      <button type="button" class="btn btn-sm display-clear-btn" [disabled]="!store.hasEdits()" (click)="store.resetEdits()">Reset all</button>
+    </div>
+    <p class="mb-3 opacity-75"><small>Anything you change here stays put when the role, style, CR or rank changes.</small></p>
+
+    <div class="mc-numbers">
+      <div>
+        <div class="mc-field-label"><label for="mc-hp">HP</label><app-field-reset key="hp" label="HP" /></div>
+        <input #hp id="mc-hp" [class.mc-usual]="!store.isEdited('hp')" type="number" min="1" class="form-control display-number-input" [value]="store.stats().hp" (change)="setNumber('hp', hp)" />
+      </div>
+      <div>
+        <div class="mc-field-label"><label for="mc-ac">AC</label><app-field-reset key="ac" label="AC" /></div>
+        <input #ac id="mc-ac" [class.mc-usual]="!store.isEdited('ac')" type="number" min="1" class="form-control display-number-input" [value]="store.stats().ac" (change)="setNumber('ac', ac)" />
+      </div>
+      <div>
+        <div class="mc-field-label"><label for="mc-init">Initiative</label><app-field-reset key="initiative" label="Initiative" /></div>
+        <input #init id="mc-init" [class.mc-usual]="!store.isEdited('initiative')" type="number" class="form-control display-number-input" [value]="store.stats().initiative" (change)="setInitiative(init)" />
+      </div>
+      <div class="mc-wide">
+        <div class="mc-field-label"><label for="mc-speed">Speed</label><app-field-reset key="speed" label="Speed" /></div>
+        <input #speed id="mc-speed" [class.mc-usual]="!store.isEdited('speed')" type="text" class="form-control" placeholder="e.g. 30, fly 60" [value]="store.stats().speed" (change)="setSpeed(speed)" />
+      </div>
+    </div>
+
+    <div class="mc-field-label mt-3"><span>Scores</span><app-field-reset key="scores" label="scores" /></div>
+    <div class="mc-scores">
+      @for (ability of abilityKeys; track ability) {
+        <div>
+          <label class="text-uppercase" [for]="'mc-' + ability">{{ ability }}</label>
+          <input #score [id]="'mc-' + ability" [class.mc-usual]="store.draft().edits.scores?.[ability] === undefined" type="number" min="1" max="30" class="form-control text-center display-number-input" [value]="store.stats().scores[ability]" (change)="setScore(ability, score)" />
+        </div>
+      }
+    </div>
+
+    <div class="mc-field-label mt-3"><span>Save proficiencies</span><app-field-reset key="saves" label="saves" /></div>
+    <div class="display-chip-row" role="group" aria-label="Save proficiencies">
+      @for (ability of abilityKeys; track ability) {
+        <button type="button" class="display-chip-btn display-chip-fixed text-uppercase" [class.active]="store.stats().saves.includes(ability)" [attr.aria-pressed]="store.stats().saves.includes(ability)" (click)="store.toggleSave(ability)">
+          {{ ability }}
+        </button>
+      }
+    </div>
+
+    <div class="mc-lists mt-3">
+      @for (field of listFields; track field.key) {
+        <div>
+          <div class="mc-field-label"><label [for]="'mc-' + field.key">{{ field.label }}</label><app-field-reset [key]="field.key" [label]="field.label" /></div>
+          <input #listInput [class.mc-usual]="!store.isEdited(field.key)" [id]="'mc-' + field.key" type="text" class="form-control" autocomplete="off" [placeholder]="field.placeholder" [value]="listText(field.key)" (change)="setList(field.key, listInput)" />
+          @if (field.key === 'skills' && unknownSkills().length) {
+            <small>Not a skill, so it's left out: {{ unknownSkills().join(', ') }}</small>
+          }
+        </div>
+      }
+    </div>
+  </div>
+</div>

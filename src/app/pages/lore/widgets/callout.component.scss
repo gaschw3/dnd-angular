@@ -2,12 +2,12 @@
   clear: both;
   margin: 1.35rem 0;
   padding: 0.95rem 1.2rem;
-  border-radius: 0.5rem;
+  border-radius: var(--bs-border-radius-lg);
   border: 1px solid color-mix(in srgb, var(--theme-secondary) 65%, transparent);
-  background: color-mix(in srgb, var(--theme-surface-subtle) 65%, transparent);
+  background: var(--lore-surface);
 
   &.lore-callout-warning {
-    border-color: color-mix(in srgb, #e09f3e 65%, transparent);
+    border-color: color-mix(in srgb, var(--lore-draft-accent) 65%, transparent);
   }
 
   &.lore-callout-secret {

@@ -20,8 +20,7 @@ import { LoreBlocksComponent } from '../lore-blocks/lore-blocks.component';
         <app-lore-blocks [blocks]="widget().body" [nested]="true" />
       </div>
     </details>
-  `,
-  styleUrls: ['./spoiler.component.scss']
+  `
 })
 export class LoreSpoilerComponent {
   readonly widget = input.required<LoreWidget>();

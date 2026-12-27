@@ -1,0 +1,29 @@
+.ap-selects {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.9rem;
+}
+
+.ap-field {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+
+  .form-select {
+    width: auto;
+  }
+}
+
+.ap-result {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  padding: 0.5rem 0.6rem;
+  margin-bottom: 0.4rem;
+}
+
+.ap-result-text {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}

@@ -1981,7 +1981,9 @@
     },
     {
       "name": "Befuddlement",
-      "aliases": ["Feeblemind"],
+      "aliases": [
+        "Feeblemind"
+      ],
       "source": "PHB'24",
       "page": 245,
       "level": 8,
@@ -28955,7 +28957,7 @@
         }
       ],
       "entries": [
-        "You flourish the weapon used before vanishing, instantly teleporting and striking up to 5 targets within range. Choose up to three creatures you can see within range. Make a melee weapon attack against each target. On a hit, a target takes an extra {@damage 2d8} Force damage.",
+        "You flourish the weapon used before vanishing, instantly teleporting and attacking. Choose up to three creatures you can see within range. Make a melee weapon attack against each target. On a hit, a target takes an extra {@damage 2d8} Force damage.",
         "You then teleport to an unoccupied space you can see within 5 feet of one of the targets.",
         {
           "type": "inset",
@@ -34065,7 +34067,7 @@
     },
     {
       "name": "Maximilian's Earthen Grasp",
-      "replaced": "Caius' Earthen Ripple",
+      "replaced": "Caius' Earthen Embrace",
       "source": "XGE",
       "page": 161,
       "level": 2,
@@ -35565,7 +35567,7 @@
           "type": "entries",
           "name": "Using a Higher-Level Spell Slot",
           "entries": [
-            "The damage increases by {@damage 1d20} for each spell slot level above 2."
+            "The damage increases by {@damage 1d10} for each spell slot level above 2."
           ]
         }
       ],
@@ -35905,6 +35907,4178 @@
         "fire",
         "lightning",
         "thunder"
+      ]
+    },
+    {
+      "name": "Frostbite",
+      "source": "XGE",
+      "page": 156,
+      "level": 0,
+      "school": "V",
+      "time": [
+        {
+          "number": 1,
+          "unit": "action"
+        }
+      ],
+      "range": {
+        "type": "point",
+        "distance": {
+          "type": "feet",
+          "amount": 60
+        }
+      },
+      "components": {
+        "v": true,
+        "s": true
+      },
+      "duration": [
+        {
+          "type": "instant"
+        }
+      ],
+      "change": "buff",
+      "changeNote": "Damage increased from 1d6->1d8 and applies to any attack roll.",
+      "entries": [
+        "You cause numbing frost to form on one creature that you can see within range. The target must succeed on a Constitution saving throw or take {@damage 1d8} Cold damage and have {@rule Disadvantage} on the next attack roll it makes before the end of its next turn."
+      ],
+      "entriesHigherLevel": [
+        {
+          "type": "entries",
+          "name": "Cantrip Upgrade",
+          "entries": [
+            "The damage increases by {@dice 1d8} when you reach levels 5 ({@damage 2d8}), 11 ({@damage 3d8}), and 17 ({@damage 4d8})."
+          ]
+        }
+      ],
+      "scalingLevelDice": {
+        "label": "Cold damage",
+        "scaling": {
+          "1": "1d8",
+          "5": "2d8",
+          "11": "3d8",
+          "17": "4d8"
+        }
+      },
+      "damageInflict": [
+        "cold"
+      ],
+      "savingThrow": [
+        "constitution"
+      ],
+      "miscTags": [
+        "SCL",
+        "SGT"
+      ],
+      "areaTags": [
+        "ST"
+      ]
+    },
+    {
+      "name": "Frost Fingers",
+      "source": "IDRotF",
+      "page": 318,
+      "level": 1,
+      "school": "V",
+      "time": [
+        {
+          "number": 1,
+          "unit": "action"
+        }
+      ],
+      "range": {
+        "type": "cone",
+        "distance": {
+          "type": "feet",
+          "amount": 15
+        }
+      },
+      "components": {
+        "v": true,
+        "s": true
+      },
+      "duration": [
+        {
+          "type": "instant"
+        }
+      ],
+      "entries": [
+        "Freezing cold blasts from your fingertips in a 15-foot {@rule Cone [Area of Effect]|Cone}. Each creature in that area makes a Constitution saving throw, taking {@damage 3d6} Cold damage on a failed save or half as much damage on a successful one.",
+        "The cold freezes nonmagical liquids in the area that aren't being worn or carried.",
+        {
+          "type": "inset",
+          "name": "Inversus",
+          "entries": [
+            "{@spell Burning Hands}"
+          ]
+        }
+      ],
+      "entriesHigherLevel": [
+        {
+          "type": "entries",
+          "name": "Using a Higher-Level Spell Slot",
+          "entries": [
+            "The damage increases by {@damage 1d6} and the {@rule Cone [Area of Effect]|Cone} length increases by 5 feet for each spell slot level above 1."
+          ]
+        }
+      ],
+      "damageInflict": [
+        "cold"
+      ],
+      "savingThrow": [
+        "constitution"
+      ],
+      "areaTags": [
+        "N"
+      ]
+    },
+    {
+      "name": "Rime's Binding Ice",
+      "source": "FTD",
+      "page": 21,
+      "level": 2,
+      "school": "V",
+      "time": [
+        {
+          "number": 1,
+          "unit": "action"
+        }
+      ],
+      "range": {
+        "type": "cone",
+        "distance": {
+          "type": "feet",
+          "amount": 30
+        }
+      },
+      "components": {
+        "s": true,
+        "m": "a vial of meltwater"
+      },
+      "duration": [
+        {
+          "type": "instant"
+        }
+      ],
+      "entries": [
+        "A burst of cold energy emanates from you in a 30-foot {@rule Cone [Area of Effect]|Cone}. Each creature in that area makes a Constitution saving throw. On a failed save, a creature takes {@damage 3d8} Cold damage and is hindered by ice formations for 1 minute, or until it or another creature within reach of it takes an action to break away the ice. A creature hindered by ice has its {@rule Speed} reduced to 0. On a successful save, a creature takes half as much damage only."
+      ],
+      "entriesHigherLevel": [
+        {
+          "type": "entries",
+          "name": "Using a Higher-Level Spell Slot",
+          "entries": [
+            "The Cold damage increases by {@damage 1d8} for each spell slot level above 2."
+          ]
+        }
+      ],
+      "damageInflict": [
+        "cold"
+      ],
+      "savingThrow": [
+        "constitution"
+      ],
+      "areaTags": [
+        "N"
+      ]
+    },
+    {
+      "name": "Tasha's Caustic Brew",
+      "source": "TCE",
+      "page": 115,
+      "level": 1,
+      "school": "T",
+      "time": [
+        {
+          "number": 1,
+          "unit": "action"
+        }
+      ],
+      "range": {
+        "type": "line",
+        "distance": {
+          "type": "feet",
+          "amount": 30
+        }
+      },
+      "components": {
+        "v": true,
+        "s": true,
+        "m": "a bit of rotten food"
+      },
+      "duration": [
+        {
+          "type": "timed",
+          "duration": {
+            "type": "minute",
+            "amount": 1
+          },
+          "concentration": true
+        }
+      ],
+      "change": "buff",
+      "changeNote": "Deals 2d4 Acid damage immediately on a failed save in addition to ongoing damage at the start of each turn.",
+      "entries": [
+        "A stream of acid emanates from you in a {@rule Line [Area of Effect]|Line} 30 feet long and 5 feet wide in a direction you choose. Each creature in the Line must succeed on a Dexterity saving throw or take {@damage 2d4} Acid damage and be covered in acid for the duration or until a creature takes an action to scrape or wash the acid off itself or another creature. A creature covered in the acid takes {@damage 2d4} Acid damage at the start of each of its turns.",
+        {
+          "type": "inset",
+          "name": "Notes from the Most Recent Magisterial Conclave",
+          "entries": [
+            "Moved from conjuration. Acid is not an energy. Creating acid from the air is clearly transmutation."
+          ]
+        }
+      ],
+      "entriesHigherLevel": [
+        {
+          "type": "entries",
+          "name": "Using a Higher-Level Spell Slot",
+          "entries": [
+            "Both the initial and ongoing damage increase by {@damage 2d4} for each spell slot level above 1."
+          ]
+        }
+      ],
+      "damageInflict": [
+        "acid"
+      ],
+      "savingThrow": [
+        "dexterity"
+      ],
+      "areaTags": [
+        "L"
+      ]
+    },
+    {
+      "name": "Primal Savagery",
+      "source": "XGE",
+      "page": 163,
+      "level": 0,
+      "school": "T",
+      "time": [
+        {
+          "number": 1,
+          "unit": "action"
+        }
+      ],
+      "range": {
+        "type": "point",
+        "distance": {
+          "type": "self"
+        }
+      },
+      "components": {
+        "s": true
+      },
+      "duration": [
+        {
+          "type": "instant"
+        }
+      ],
+      "entries": [
+        "You channel primal magic to cause your teeth or fingernails to sharpen, ready to deliver a corrosive attack. Make a melee spell attack against one creature within 5 feet of you. On a hit, the target takes {@damage 1d10} Acid damage. After you make the attack, your teeth or fingernails return to normal."
+      ],
+      "entriesHigherLevel": [
+        {
+          "type": "entries",
+          "name": "Cantrip Upgrade",
+          "entries": [
+            "The damage increases by {@dice 1d10} when you reach levels 5 ({@damage 2d10}), 11 ({@damage 3d10}), and 17 ({@damage 4d10})."
+          ]
+        }
+      ],
+      "scalingLevelDice": {
+        "label": "Acid damage",
+        "scaling": {
+          "1": "1d10",
+          "5": "2d10",
+          "11": "3d10",
+          "17": "4d10"
+        }
+      },
+      "damageInflict": [
+        "acid"
+      ],
+      "spellAttack": [
+        "M"
+      ],
+      "miscTags": [
+        "SCL"
+      ],
+      "areaTags": [
+        "ST"
+      ]
+    },
+    {
+      "name": "Infestation",
+      "source": "XGE",
+      "page": 158,
+      "level": 0,
+      "school": "C",
+      "time": [
+        {
+          "number": 1,
+          "unit": "action"
+        }
+      ],
+      "range": {
+        "type": "point",
+        "distance": {
+          "type": "feet",
+          "amount": 30
+        }
+      },
+      "components": {
+        "v": true,
+        "s": true,
+        "m": "a living flea"
+      },
+      "duration": [
+        {
+          "type": "instant"
+        }
+      ],
+      "change": "buff",
+      "changeNote": "Target moves 5 feet in a direction of your choice instead of a random direction.",
+      "entries": [
+        "You cause a cloud of mites, fleas, and other parasites to appear momentarily on one creature you can see within range. The target must succeed on a Constitution saving throw or take {@damage 1d6} Poison damage and move 5 feet in a direction of your choice. This movement doesn't provoke {@rule Opportunity Attack|Opportunity Attacks}, and the creature won't move into obviously dangerous ground, such as a fire or a pit."
+      ],
+      "entriesHigherLevel": [
+        {
+          "type": "entries",
+          "name": "Cantrip Upgrade",
+          "entries": [
+            "The damage increases by {@dice 1d6} when you reach levels 5 ({@damage 2d6}), 11 ({@damage 3d6}), and 17 ({@damage 4d6})."
+          ]
+        }
+      ],
+      "scalingLevelDice": {
+        "label": "Poison damage",
+        "scaling": {
+          "1": "1d6",
+          "5": "2d6",
+          "11": "3d6",
+          "17": "4d6"
+        }
+      },
+      "damageInflict": [
+        "poison"
+      ],
+      "savingThrow": [
+        "constitution"
+      ],
+      "miscTags": [
+        "SCL",
+        "SGT"
+      ],
+      "areaTags": [
+        "ST"
+      ]
+    },
+    {
+      "name": "Magnify Gravity",
+      "source": "EGW",
+      "page": 188,
+      "level": 1,
+      "school": "T",
+      "time": [
+        {
+          "number": 1,
+          "unit": "action"
+        }
+      ],
+      "range": {
+        "type": "point",
+        "distance": {
+          "type": "feet",
+          "amount": 60
+        }
+      },
+      "components": {
+        "v": true,
+        "s": true
+      },
+      "duration": [
+        {
+          "type": "timed",
+          "duration": {
+            "type": "round",
+            "amount": 1
+          }
+        }
+      ],
+      "entries": [
+        "The gravity in a 10-foot-radius {@rule Sphere [Area of Effect]|Sphere} centered on a point you can see within range increases for a moment. Each creature in the Sphere when you cast the spell makes a Constitution saving throw. On a failed save, a creature takes {@damage 2d8} Force damage, and its {@rule Speed} is halved until the end of its next turn. On a successful save, a creature takes half as much damage only.",
+        "Until the start of your next turn, any object in the Sphere that isn't being worn or carried requires a successful Strength check against your spell save DC to pick up or move."
+      ],
+      "entriesHigherLevel": [
+        {
+          "type": "entries",
+          "name": "Using a Higher-Level Spell Slot",
+          "entries": [
+            "The damage increases by {@damage 1d8} for each spell slot level above 1."
+          ]
+        }
+      ],
+      "damageInflict": [
+        "force"
+      ],
+      "savingThrow": [
+        "constitution"
+      ],
+      "miscTags": [
+        "SGT"
+      ],
+      "areaTags": [
+        "S"
+      ]
+    },
+    {
+      "name": "Gravity Pulse",
+      "source": "BREW",
+      "level": 1,
+      "school": "V",
+      "time": [
+        {
+          "number": 1,
+          "unit": "action"
+        }
+      ],
+      "range": {
+        "type": "emanation",
+        "distance": {
+          "type": "feet",
+          "amount": 15
+        }
+      },
+      "components": {
+        "v": true,
+        "s": true
+      },
+      "duration": [
+        {
+          "type": "instant"
+        }
+      ],
+      "entries": [
+        "You concentrate gravity around your body. Each creature in a 15-foot {@rule Emanation [Area of Effect]|Emanation} originating from you makes a Strength saving throw. On a failed save, a creature takes {@damage 2d8} Bludgeoning damage and is pulled up to 10 feet toward you. On a successful save, it takes half as much damage only."
+      ],
+      "entriesHigherLevel": [
+        {
+          "type": "entries",
+          "name": "Using a Higher-Level Spell Slot",
+          "entries": [
+            "The damage increases by {@damage 1d8} for each spell slot level above 1."
+          ]
+        }
+      ],
+      "damageInflict": [
+        "bludgeoning"
+      ],
+      "savingThrow": [
+        "strength"
+      ],
+      "miscTags": [
+        "FMV"
+      ],
+      "areaTags": [
+        "S"
+      ]
+    },
+    {
+      "name": "Thunder Step",
+      "source": "XGE",
+      "page": 168,
+      "level": 3,
+      "school": "C",
+      "time": [
+        {
+          "number": 1,
+          "unit": "action"
+        }
+      ],
+      "range": {
+        "type": "point",
+        "distance": {
+          "type": "feet",
+          "amount": 90
+        }
+      },
+      "components": {
+        "v": true
+      },
+      "duration": [
+        {
+          "type": "instant"
+        }
+      ],
+      "entries": [
+        "You teleport yourself to an unoccupied space you can see within range. Immediately after you disappear, a thunderous boom sounds, and each creature within 10 feet of the space you left makes a Constitution saving throw, taking {@damage 3d10} Thunder damage on a failed save or half as much damage on a successful one. The thunder can be heard from up to 300 feet away.",
+        "You can bring along objects as long as their weight doesn't exceed what you can carry. You can also teleport one willing creature of your size or smaller who is carrying gear up to its carrying capacity. The creature must be within 5 feet of you when you cast this spell, and there must be an unoccupied space within 5 feet of your destination space for the creature to appear in; otherwise, the creature is left behind."
+      ],
+      "entriesHigherLevel": [
+        {
+          "type": "entries",
+          "name": "Using a Higher-Level Spell Slot",
+          "entries": [
+            "The damage increases by {@damage 1d10} for each spell slot level above 3."
+          ]
+        }
+      ],
+      "damageInflict": [
+        "thunder"
+      ],
+      "savingThrow": [
+        "constitution"
+      ],
+      "miscTags": [
+        "SGT",
+        "TP"
+      ],
+      "areaTags": [
+        "S"
+      ]
+    },
+    {
+      "name": "Pulse Wave",
+      "source": "EGW",
+      "page": 188,
+      "level": 3,
+      "school": "V",
+      "time": [
+        {
+          "number": 1,
+          "unit": "action"
+        }
+      ],
+      "range": {
+        "type": "cone",
+        "distance": {
+          "type": "feet",
+          "amount": 30
+        }
+      },
+      "components": {
+        "v": true,
+        "s": true
+      },
+      "duration": [
+        {
+          "type": "instant"
+        }
+      ],
+      "entries": [
+        "You create intense pressure, unleash it in a 30-foot {@rule Cone [Area of Effect]|Cone}, and decide whether the pressure pulls or pushes creatures and objects. Each creature in the Cone makes a Constitution saving throw. On a failed save, a creature takes {@damage 6d6} Force damage and is either pulled 15 feet toward you or pushed 15 feet away from you, depending on the choice you made for the spell. On a successful save, a creature takes half as much damage only.",
+        "In addition, unsecured objects that are completely within the Cone are likewise pulled or pushed 15 feet."
+      ],
+      "entriesHigherLevel": [
+        {
+          "type": "entries",
+          "name": "Using a Higher-Level Spell Slot",
+          "entries": [
+            "The damage increases by {@damage 1d6} and the distance pulled or pushed increases by 5 feet for each spell slot level above 3."
+          ]
+        }
+      ],
+      "damageInflict": [
+        "force"
+      ],
+      "savingThrow": [
+        "constitution"
+      ],
+      "miscTags": [
+        "FMV"
+      ],
+      "areaTags": [
+        "N"
+      ]
+    },
+    {
+      "name": "Gravity Sinkhole",
+      "source": "EGW",
+      "page": 187,
+      "level": 4,
+      "school": "V",
+      "time": [
+        {
+          "number": 1,
+          "unit": "action"
+        }
+      ],
+      "range": {
+        "type": "point",
+        "distance": {
+          "type": "feet",
+          "amount": 120
+        }
+      },
+      "components": {
+        "v": true,
+        "s": true,
+        "m": "a black marble"
+      },
+      "duration": [
+        {
+          "type": "instant"
+        }
+      ],
+      "entries": [
+        "A 20-foot-radius {@rule Sphere [Area of Effect]|Sphere} of crushing force forms at a point you can see within range and tugs at the creatures there. Each creature in the Sphere makes a Constitution saving throw. On a failed save, the creature takes {@damage 5d10} Force damage and is pulled in a straight line toward the center of the Sphere, ending in an unoccupied space as close to the center as possible (even if that space is in the air). On a successful save, the creature takes half as much damage only."
+      ],
+      "entriesHigherLevel": [
+        {
+          "type": "entries",
+          "name": "Using a Higher-Level Spell Slot",
+          "entries": [
+            "The damage increases by {@damage 1d10} for each spell slot level above 4."
+          ]
+        }
+      ],
+      "damageInflict": [
+        "force"
+      ],
+      "savingThrow": [
+        "constitution"
+      ],
+      "miscTags": [
+        "SGT"
+      ],
+      "areaTags": [
+        "S"
+      ]
+    },
+    {
+      "name": "Temporal Shunt",
+      "source": "EGW",
+      "page": 189,
+      "level": 5,
+      "school": "D",
+      "time": [
+        {
+          "number": 1,
+          "unit": "reaction",
+          "condition": "which you take when a creature you can see makes an attack roll or starts to cast a spell"
+        }
+      ],
+      "range": {
+        "type": "point",
+        "distance": {
+          "type": "feet",
+          "amount": 120
+        }
+      },
+      "components": {
+        "v": true,
+        "s": true
+      },
+      "duration": [
+        {
+          "type": "timed",
+          "duration": {
+            "type": "round",
+            "amount": 1
+          }
+        }
+      ],
+      "change": "change",
+      "changeNote": "Spell school changed. Updated to 2024 Counterspell wording: if a spell is wasted, its spell slot isn't expended.",
+      "entries": [
+        "You target the triggering creature, which must succeed on a Wisdom saving throw or vanish, being thrown to another point in time and causing the attack to miss or the spell to fail and its action to be wasted. If the spell was cast with a spell slot, the slot isn't expended. At the start of its next turn, the target reappears where it was or in the closest unoccupied space. The target doesn't remember you casting the spell or being affected by it."
+      ],
+      "entriesHigherLevel": [
+        {
+          "type": "entries",
+          "name": "Using a Higher-Level Spell Slot",
+          "entries": [
+            "You can target one additional creature for each spell slot level above 5. All targets must be within 30 feet of each other."
+          ]
+        }
+      ],
+      "savingThrow": [
+        "wisdom"
+      ],
+      "areaTags": [
+        "ST"
+      ]
+    },
+    {
+      "name": "Magic Stone",
+      "source": "XGE",
+      "page": 160,
+      "level": 0,
+      "school": "A",
+      "time": [
+        {
+          "number": 1,
+          "unit": "bonus"
+        }
+      ],
+      "range": {
+        "type": "point",
+        "distance": {
+          "type": "touch"
+        }
+      },
+      "components": {
+        "v": true,
+        "s": true
+      },
+      "duration": [
+        {
+          "type": "timed",
+          "duration": {
+            "type": "minute",
+            "amount": 1
+          }
+        }
+      ],
+      "change": "buff",
+      "changeNote": "Damage die scales at levels 5 (1d8), 11 (1d10), and 17 (1d12), matching 2024 Shillelagh.",
+      "entries": [
+        "You touch one to three pebbles and imbue them with magic. You or someone else can make a ranged spell attack with one of the pebbles by throwing it or hurling it with a {@item Sling}. If thrown, a pebble has a range of 60 feet. If someone else attacks with a pebble, that attacker adds your spellcasting ability modifier, not the attacker's, to the attack roll. On a hit, the target takes Bludgeoning damage equal to {@damage 1d6} plus your spellcasting ability modifier. Whether the attack hits or misses, the spell then ends on the stone.",
+        "If you cast this spell again, the spell ends on any pebbles still affected by your previous casting.",
+        {
+          "type": "inset",
+          "name": "Notes from the Most Recent Magisterial Conclave",
+          "entries": [
+            "Binding unformed magical essence is one of the lesser known properties of abjuration magic."
+          ]
+        }
+      ],
+      "entriesHigherLevel": [
+        {
+          "type": "entries",
+          "name": "Cantrip Upgrade",
+          "entries": [
+            "The damage die changes when you reach levels 5 ({@damage 1d8}), 11 ({@damage 1d10}), and 17 ({@damage 1d12})."
+          ]
+        }
+      ],
+      "scalingLevelDice": {
+        "label": "Bludgeoning damage",
+        "scaling": {
+          "1": "1d6",
+          "5": "1d8",
+          "11": "1d10",
+          "17": "1d12"
+        }
+      },
+      "damageInflict": [
+        "bludgeoning"
+      ],
+      "spellAttack": [
+        "R"
+      ],
+      "miscTags": [
+        "SCL"
+      ],
+      "areaTags": [
+        "ST"
+      ]
+    },
+    {
+      "name": "Stone Forming",
+      "source": "BREW",
+      "page": 30,
+      "level": 0,
+      "school": "T",
+      "time": [
+        {
+          "number": 1,
+          "unit": "bonus"
+        }
+      ],
+      "range": {
+        "type": "point",
+        "distance": {
+          "type": "touch"
+        }
+      },
+      "components": {
+        "v": true,
+        "s": true
+      },
+      "duration": [
+        {
+          "type": "instant"
+        }
+      ],
+      "entries": [
+        "You touch a stone surface or the ground and call forth stone that shapes itself to your command. You can make any roughly shaped Small or Tiny item from the stone, including functional Simple or Martial melee weapons (for Medium or smaller creatures). Items created this way possess magical durability to resist shattering or breaking.",
+        "Alternatively, you can encase your limbs in stone, causing your {@rule Unarmed Strike|Unarmed Strikes} to deal {@damage 1d8} Bludgeoning damage for 1 hour.",
+        "Items made this way lose their magical durability after 1 hour and become easily broken if they would not normally be functional in that shape. You can have up to three items or effects created by this cantrip at a time; creating a fourth causes the oldest one to lose its magical durability and become easily broken."
+      ],
+      "damageInflict": [
+        "bludgeoning"
+      ]
+    },
+    {
+      "name": "Wall of Sand",
+      "source": "XGE",
+      "page": 170,
+      "level": 3,
+      "school": "T",
+      "time": [
+        {
+          "number": 1,
+          "unit": "action"
+        }
+      ],
+      "range": {
+        "type": "point",
+        "distance": {
+          "type": "feet",
+          "amount": 90
+        }
+      },
+      "components": {
+        "v": true,
+        "s": true,
+        "m": "a handful of sand"
+      },
+      "duration": [
+        {
+          "type": "timed",
+          "duration": {
+            "type": "minute",
+            "amount": 10
+          },
+          "concentration": true
+        }
+      ],
+      "change": "buff",
+      "changeNote": "Increased movement cost inside the wall from 3:1 to 4:1 so that a creature usually can't cross it and still have a turn left.",
+      "entries": [
+        "You create a wall of swirling sand on the ground at a point you can see within range. You can make the wall up to 30 feet long, 10 feet high, and 10 feet thick, and it vanishes when the spell ends. It blocks line of sight but not movement. A creature has the {@condition Blinded} condition while in the wall's space and must spend 4 feet of movement for every 1 foot it moves there.",
+        {
+          "type": "inset",
+          "name": "Notes from the Most Recent Magisterial Conclave",
+          "entries": [
+            "Unlike walls of various types of heat, force, or energy, this wall is sand particles transmuted from air."
+          ]
+        }
+      ],
+      "conditionInflict": [
+        "blinded"
+      ],
+      "miscTags": [
+        "SGT"
+      ],
+      "areaTags": [
+        "W"
+      ]
+    },
+    {
+      "name": "Decaying Touch",
+      "source": "BREW",
+      "level": 0,
+      "school": "N",
+      "time": [
+        {
+          "number": 1,
+          "unit": "action"
+        }
+      ],
+      "range": {
+        "type": "point",
+        "distance": {
+          "type": "touch"
+        }
+      },
+      "components": {
+        "v": true,
+        "s": true,
+        "m": "powdered remains of a dead animal"
+      },
+      "duration": [
+        {
+          "type": "instant"
+        }
+      ],
+      "entries": [
+        "You wreathe your hand in necrotic decay that causes anything you touch to wither and die. Make a melee spell attack against the target. On a hit, the target takes {@damage 1d6} Necrotic damage and begins to flake and decay. The first time it takes damage from another source before the start of your next turn, it takes an extra {@damage 1d6} Necrotic damage."
+      ],
+      "entriesHigherLevel": [
+        {
+          "type": "entries",
+          "name": "Cantrip Upgrade",
+          "entries": [
+            "Both the initial and extra damage increase by {@dice 1d6} when you reach levels 5 ({@damage 2d6}), 11 ({@damage 3d6}), and 17 ({@damage 4d6})."
+          ]
+        }
+      ],
+      "scalingLevelDice": {
+        "label": "Necrotic damage",
+        "scaling": {
+          "1": "1d6",
+          "5": "2d6",
+          "11": "3d6",
+          "17": "4d6"
+        }
+      },
+      "damageInflict": [
+        "necrotic"
+      ],
+      "spellAttack": [
+        "M"
+      ],
+      "miscTags": [
+        "SCL"
+      ],
+      "areaTags": [
+        "ST"
+      ]
+    },
+    {
+      "name": "Wither and Bloom",
+      "source": "SCC",
+      "page": 38,
+      "level": 2,
+      "school": "N",
+      "time": [
+        {
+          "number": 1,
+          "unit": "action"
+        }
+      ],
+      "range": {
+        "type": "point",
+        "distance": {
+          "type": "feet",
+          "amount": 60
+        }
+      },
+      "components": {
+        "v": true,
+        "s": true,
+        "m": "a withered vine twisted into a loop"
+      },
+      "duration": [
+        {
+          "type": "instant"
+        }
+      ],
+      "change": "buff",
+      "changeNote": "Damage increased from 2d6 to 2d8; healing changed from spending a Hit Die to 2d8 + spellcasting ability modifier.",
+      "entries": [
+        "You invoke both death and life upon a 10-foot-radius {@rule Sphere [Area of Effect]|Sphere} centered on a point within range. Each creature of your choice in that area makes a Constitution saving throw, taking {@damage 2d8} Necrotic damage on a failed save or half as much damage on a successful one. Nonmagical vegetation in that area withers.",
+        "In addition, one creature of your choice in that area regains {@rule Hit Points} equal to {@dice 2d8} plus your spellcasting ability modifier."
+      ],
+      "entriesHigherLevel": [
+        {
+          "type": "entries",
+          "name": "Using a Higher-Level Spell Slot",
+          "entries": [
+            "The damage and healing each increase by {@dice 1d8} for each spell slot level above 2."
+          ]
+        }
+      ],
+      "damageInflict": [
+        "necrotic"
+      ],
+      "savingThrow": [
+        "constitution"
+      ],
+      "miscTags": [
+        "HL"
+      ],
+      "areaTags": [
+        "S"
+      ]
+    },
+    {
+      "name": "Corpse Burst",
+      "source": "BREW",
+      "page": 29,
+      "level": 2,
+      "school": "N",
+      "time": [
+        {
+          "number": 1,
+          "unit": "action"
+        }
+      ],
+      "range": {
+        "type": "point",
+        "distance": {
+          "type": "feet",
+          "amount": 30
+        }
+      },
+      "components": {
+        "v": true,
+        "s": true
+      },
+      "duration": [
+        {
+          "type": "instant"
+        }
+      ],
+      "entries": [
+        "You cause the corpse of a creature to explode in a burst of necrotic energy. Choose a corpse within range. The corpse and everything it is wearing and carrying, except magic items, are reduced to black dust. The creature can be restored to life only by means of a {@spell Reincarnate}, {@spell True Resurrection}, or {@spell Wish} spell. Each creature within 10 feet of the corpse makes a Dexterity saving throw, taking {@damage 4d8} Necrotic damage on a failed save or half as much damage on a successful one."
+      ],
+      "entriesHigherLevel": [
+        {
+          "type": "entries",
+          "name": "Using a Higher-Level Spell Slot",
+          "entries": [
+            "The damage increases by {@damage 1d8} for each spell slot level above 2."
+          ]
+        }
+      ],
+      "damageInflict": [
+        "necrotic"
+      ],
+      "savingThrow": [
+        "dexterity"
+      ],
+      "miscTags": [
+        "PRM"
+      ],
+      "areaTags": [
+        "S"
+      ]
+    },
+    {
+      "name": "Hallucination",
+      "source": "BREW",
+      "level": 2,
+      "school": "I",
+      "time": [
+        {
+          "number": 1,
+          "unit": "action"
+        }
+      ],
+      "range": {
+        "type": "point",
+        "distance": {
+          "type": "feet",
+          "amount": 60
+        }
+      },
+      "components": {
+        "v": true,
+        "s": true,
+        "m": "a small glass bottle"
+      },
+      "duration": [
+        {
+          "type": "timed",
+          "duration": {
+            "type": "minute",
+            "amount": 1
+          },
+          "concentration": true
+        }
+      ],
+      "entries": [
+        "You afflict a creature you can see within range with an illusory phantasm. The target immediately perceives an object, creature, or other phenomenon that you specify. The phantasm lasts for the duration, must fit within a 10-foot {@rule Cube [Area of Effect]|Cube}, and is imperceptible except to the target. It seems real, including sound, smell, and any other sensory properties as needed. The spell has no effect on Undead or Constructs, and it can't cause damage or inflict conditions. The target behaves as if the phantasm is real, and can take a {@action Study} action to examine it, making an Intelligence ({@skill Investigation}) check against your spell save DC. If it is close enough to touch the phantasm, it has {@rule Advantage} on this check. On a success, the spell ends.",
+        "As a Bonus Action while you are within range, you can adjust the phantasm (for instance, moving a creature up to 30 feet, opening a door, or shattering a window).",
+        {
+          "type": "inset",
+          "name": "Caius' Notes: Phantasmal Force Variant",
+          "entries": [
+            "The spell {@spell Phantasmal Force} is more concerned with dealing damage or restricting targets with illusion. I found this interesting variant in a Shuriman school of mirage that acts as a single-target stepping stone on the way to {@spell Major Image}."
+          ]
+        }
+      ],
+      "abilityCheck": [
+        "intelligence"
+      ],
+      "miscTags": [
+        "SGT"
+      ],
+      "areaTags": [
+        "ST"
+      ]
+    },
+    {
+      "name": "Illusory Fireball",
+      "source": "BREW",
+      "level": 3,
+      "school": "I",
+      "time": [
+        {
+          "number": 1,
+          "unit": "action"
+        }
+      ],
+      "range": {
+        "type": "point",
+        "distance": {
+          "type": "feet",
+          "amount": 120
+        }
+      },
+      "components": {
+        "v": true,
+        "s": true,
+        "m": "something that looks like bat guano"
+      },
+      "duration": [
+        {
+          "type": "instant"
+        }
+      ],
+      "entries": [
+        "A bright streak flashes from your pointing finger to a point you choose within range and then blossoms with a low roar into an illusory explosion of flame. Each creature of your choice in a 20-foot-radius {@rule Sphere [Area of Effect]|Sphere} centered on that point must succeed on a Wisdom saving throw or take {@damage 6d6} Psychic damage. A creature that succeeds realizes the fire is illusory and takes no damage.",
+        "You can instead make the illusory effect an explosion of ice, lightning, or pure force energy.",
+        {
+          "type": "inset",
+          "name": "Caius' Notes: Spellform Chicanery",
+          "entries": [
+            "Cleverly, because this is an illusion instead of actual fire, it only hits targets of your choice, making it safe to use among allies. It does deal less overall damage and never grazes targets, but it is an interesting tradeoff I found in a well-concealed illusionist's grotto."
+          ]
+        }
+      ],
+      "entriesHigherLevel": [
+        {
+          "type": "entries",
+          "name": "Using a Higher-Level Spell Slot",
+          "entries": [
+            "The damage increases by {@damage 1d6} for each spell slot level above 3."
+          ]
+        }
+      ],
+      "damageInflict": [
+        "psychic"
+      ],
+      "savingThrow": [
+        "wisdom"
+      ],
+      "areaTags": [
+        "S"
+      ]
+    },
+    {
+      "name": "Illusory Dragon",
+      "source": "XGE",
+      "page": 157,
+      "level": 8,
+      "school": "I",
+      "time": [
+        {
+          "number": 1,
+          "unit": "action"
+        }
+      ],
+      "range": {
+        "type": "point",
+        "distance": {
+          "type": "feet",
+          "amount": 120
+        }
+      },
+      "components": {
+        "s": true
+      },
+      "duration": [
+        {
+          "type": "timed",
+          "duration": {
+            "type": "minute",
+            "amount": 1
+          },
+          "concentration": true
+        }
+      ],
+      "entries": [
+        "By gathering threads of shadow material from the Shadowfell, you create a Huge shadowy dragon in an unoccupied space that you can see within range. The illusion lasts for the duration and occupies its space as if it were a creature.",
+        "When the illusion appears, any of your enemies that can see it must succeed on a Wisdom saving throw or have the {@condition Frightened} condition for 1 minute. If a {@condition Frightened} creature ends its turn in a location where it doesn't have line of sight to the illusion, it repeats the save, ending the effect on itself on a success.",
+        "As a Bonus Action on your turn, you can move the illusion up to 60 feet. At any point during its movement, you can cause it to exhale a blast of energy in a 60-foot {@rule Cone [Area of Effect]|Cone} originating from its space. When you create the dragon, choose a damage type: Acid, Cold, Fire, Lightning, Necrotic, or Poison. Each creature in the Cone makes an Intelligence saving throw, taking {@damage 7d6} damage of the chosen type on a failed save or half as much damage on a successful one.",
+        "The illusion is tangible because of the shadow stuff used to create it, but attacks miss it automatically, it succeeds on all saving throws, and it has {@rule Immunity} to all damage and conditions. A creature that takes a {@action Study} action to examine the dragon can determine that it is an illusion by succeeding on an Intelligence ({@skill Investigation}) check against your spell save DC. If a creature discerns the illusion for what it is, the creature can see through it and has {@rule Advantage} on saving throws against its breath."
+      ],
+      "damageInflict": [
+        "acid",
+        "cold",
+        "fire",
+        "lightning",
+        "necrotic",
+        "poison"
+      ],
+      "conditionInflict": [
+        "frightened"
+      ],
+      "savingThrow": [
+        "wisdom",
+        "intelligence"
+      ],
+      "abilityCheck": [
+        "intelligence"
+      ],
+      "miscTags": [
+        "SGT",
+        "UBA"
+      ],
+      "areaTags": [
+        "N"
+      ]
+    },
+    {
+      "name": "Raulothim's Psychic Lance",
+      "source": "FTD",
+      "page": 21,
+      "level": 4,
+      "school": "E",
+      "time": [
+        {
+          "number": 1,
+          "unit": "action"
+        }
+      ],
+      "range": {
+        "type": "point",
+        "distance": {
+          "type": "feet",
+          "amount": 120
+        }
+      },
+      "components": {
+        "v": true
+      },
+      "duration": [
+        {
+          "type": "instant"
+        }
+      ],
+      "entries": [
+        "You unleash a shimmering lance of psychic power from your forehead at a creature that you can see within range. Alternatively, you can utter a creature's name. If the named target is within range, it becomes the spell's target even if you can't see it. If the named target isn't within range, the lance dissipates without effect.",
+        "The target makes an Intelligence saving throw. On a failed save, the target takes {@damage 7d6} Psychic damage and has the {@condition Incapacitated} condition until the start of your next turn. On a successful save, the target takes half as much damage only."
+      ],
+      "entriesHigherLevel": [
+        {
+          "type": "entries",
+          "name": "Using a Higher-Level Spell Slot",
+          "entries": [
+            "The damage increases by {@damage 1d6} for each spell slot level above 4."
+          ]
+        }
+      ],
+      "damageInflict": [
+        "psychic"
+      ],
+      "conditionInflict": [
+        "incapacitated"
+      ],
+      "savingThrow": [
+        "intelligence"
+      ],
+      "miscTags": [
+        "SGT"
+      ],
+      "areaTags": [
+        "ST"
+      ]
+    },
+    {
+      "name": "Umbraturgy",
+      "source": "BREW",
+      "level": 0,
+      "school": "T",
+      "time": [
+        {
+          "number": 1,
+          "unit": "action"
+        }
+      ],
+      "range": {
+        "type": "point",
+        "distance": {
+          "type": "feet",
+          "amount": 15
+        }
+      },
+      "components": {
+        "v": true,
+        "s": true
+      },
+      "duration": [
+        {
+          "type": "timed",
+          "duration": {
+            "type": "hour",
+            "amount": 1,
+            "upTo": true
+          }
+        }
+      ],
+      "entries": [
+        "You compel shadows to create one of the following effects at a point you can see within range:",
+        {
+          "type": "list",
+          "items": [
+            "The shadow of a creature or object changes size or shape, up to double or half its normal size. This effect lasts for up to 1 hour.",
+            "You cause shadows to conceal up to two creatures within a 15-foot-radius area of {@rule Dim Light} or {@rule Darkness}, allowing them to take the {@action Hide} action as a Bonus Action on their next turn if they remain in the area.",
+            "The shadow of a creature or object becomes either blurred or unblurred, making its form either easier or harder to discern from the shape of the shadow. This effect lasts for up to 1 hour."
+          ]
+        },
+        "If you cast this spell multiple times, you can have no more than two of its non-instantaneous effects active at a time, and you can dismiss such an effect as a {@action Magic} action."
+      ],
+      "miscTags": [
+        "UBA"
+      ]
+    },
+    {
+      "name": "Shadow Blade",
+      "source": "XGE",
+      "page": 164,
+      "level": 2,
+      "school": "C",
+      "time": [
+        {
+          "number": 1,
+          "unit": "bonus"
+        }
+      ],
+      "range": {
+        "type": "point",
+        "distance": {
+          "type": "self"
+        }
+      },
+      "components": {
+        "v": true,
+        "s": true
+      },
+      "duration": [
+        {
+          "type": "timed",
+          "duration": {
+            "type": "minute",
+            "amount": 1
+          },
+          "concentration": true
+        }
+      ],
+      "entries": [
+        "You weave together threads of shadow to create a sword of solidified gloom in your hand. This magic sword lasts until the spell ends. It counts as a Simple melee weapon with which you have proficiency. It deals {@damage 2d8} Psychic damage on a hit and has the Finesse, Light, and Thrown properties (range 20/60). In addition, when you use the sword to attack a target that is in {@rule Dim Light} or {@rule Darkness}, you have {@rule Advantage} on the attack roll.",
+        "If you drop the weapon or throw it, it dissipates at the end of the turn. Thereafter, while the spell persists, you can use a Bonus Action to cause the sword to reappear in your hand.",
+        {
+          "type": "inset",
+          "name": "Notes from the Most Recent Magisterial Conclave",
+          "entries": [
+            "This blade is summoned from the Shadowfell and anyone on the receiving end of its attacks can tell you there is nothing illusory about it."
+          ]
+        }
+      ],
+      "entriesHigherLevel": [
+        {
+          "type": "entries",
+          "name": "Using a Higher-Level Spell Slot",
+          "entries": [
+            "When you use a level 3 or 4 spell slot, the damage increases to {@damage 3d8}. When you use a level 5 or 6 spell slot, the damage increases to {@damage 4d8}. When you use a level 7+ spell slot, the damage increases to {@damage 5d8}."
+          ]
+        }
+      ],
+      "damageInflict": [
+        "psychic"
+      ],
+      "miscTags": [
+        "UBA"
+      ]
+    },
+    {
+      "name": "Zephyr Strike",
+      "source": "XGE",
+      "page": 171,
+      "level": 1,
+      "school": "T",
+      "time": [
+        {
+          "number": 1,
+          "unit": "bonus"
+        }
+      ],
+      "range": {
+        "type": "point",
+        "distance": {
+          "type": "self"
+        }
+      },
+      "components": {
+        "v": true
+      },
+      "duration": [
+        {
+          "type": "timed",
+          "duration": {
+            "type": "minute",
+            "amount": 1
+          }
+        }
+      ],
+      "change": "buff",
+      "changeNote": "Removed Concentration.",
+      "entries": [
+        "You move like the wind. Until the spell ends, your movement doesn't provoke {@rule Opportunity Attack|Opportunity Attacks}.",
+        "Once before the spell ends, you can give yourself {@rule Advantage} on one weapon attack roll on your turn. That attack deals an extra {@damage 1d8} Force damage on a hit. Whether you hit or miss, your {@rule Speed} increases by 30 feet until the end of that turn."
+      ],
+      "damageInflict": [
+        "force"
+      ]
+    },
+    {
+      "name": "Wall of Water",
+      "source": "XGE",
+      "page": 170,
+      "level": 2,
+      "school": "T",
+      "time": [
+        {
+          "number": 1,
+          "unit": "action"
+        }
+      ],
+      "range": {
+        "type": "point",
+        "distance": {
+          "type": "feet",
+          "amount": 60
+        }
+      },
+      "components": {
+        "v": true,
+        "s": true,
+        "m": "a drop of water"
+      },
+      "duration": [
+        {
+          "type": "timed",
+          "duration": {
+            "type": "minute",
+            "amount": 10
+          },
+          "concentration": true
+        }
+      ],
+      "change": "buff",
+      "changeNote": "Lowered from level 3 to level 2 and applies Disadvantage to any ranged attack roll.",
+      "entries": [
+        "You create a wall of water on the ground at a point you can see within range. You can make the wall up to 30 feet long, 10 feet high, and 1 foot thick, or you can make a ringed wall up to 20 feet in diameter, 20 feet high, and 1 foot thick. The wall vanishes when the spell ends. The wall's space is {@rule Difficult Terrain}.",
+        "Any ranged attack roll that enters the wall's space has {@rule Disadvantage}, and Fire damage is halved if the Fire effect passes through the wall to reach its target. Spells that deal Cold damage that pass through the wall cause the area of the wall they pass through to freeze solid (at least a 5-foot-square section is frozen). Each 5-foot-square frozen section has AC 5 and 15 {@rule Hit Points}. Reducing a frozen section to 0 {@rule Hit Points} destroys it. When a section is destroyed, the wall's water doesn't fill it.",
+        {
+          "type": "inset",
+          "name": "Notes from the Most Recent Magisterial Conclave",
+          "entries": [
+            "Unlike walls of various types of heat, force, or energy, this wall is water and transmuted from air or other ambient materia."
+          ]
+        }
+      ],
+      "miscTags": [
+        "SGT"
+      ],
+      "areaTags": [
+        "W"
+      ]
+    },
+    {
+      "name": "Time Skip",
+      "source": "BREW",
+      "level": 2,
+      "school": "D",
+      "time": [
+        {
+          "number": 1,
+          "unit": "action"
+        }
+      ],
+      "range": {
+        "type": "point",
+        "distance": {
+          "type": "touch"
+        }
+      },
+      "components": {
+        "v": true,
+        "s": true,
+        "m": "a small symbol made of two connected triangles"
+      },
+      "duration": [
+        {
+          "type": "timed",
+          "duration": {
+            "type": "round",
+            "amount": 1
+          }
+        }
+      ],
+      "entries": [
+        "You touch a willing creature, sending it a step forward in time. The target vanishes, then reappears in the same space (or the nearest unoccupied space) at the start of its next turn."
+      ],
+      "entriesHigherLevel": [
+        {
+          "type": "entries",
+          "name": "Using a Higher-Level Spell Slot",
+          "entries": [
+            "The target vanishes for 1 additional round for each spell slot level above 2. If you cast this spell using a level 9 spell slot, the target is sent 24 hours into the future instead."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Time Loop",
+      "source": "BREW",
+      "level": 4,
+      "school": "D",
+      "time": [
+        {
+          "number": 1,
+          "unit": "action"
+        }
+      ],
+      "range": {
+        "type": "point",
+        "distance": {
+          "type": "feet",
+          "amount": 60
+        }
+      },
+      "components": {
+        "v": true,
+        "s": true,
+        "m": "a small brass loop"
+      },
+      "duration": [
+        {
+          "type": "timed",
+          "duration": {
+            "type": "round",
+            "amount": 1
+          }
+        }
+      ],
+      "entries": [
+        "You force one creature you can see within range to repeat its previous turn. The target must succeed on a Wisdom saving throw or have its personal timeline snared in a loop on its next turn.",
+        "While trapped in the loop, the target repeats the movement and actions it took on its previous turn as closely as possible — moving the same distance in the same direction, targeting the same creatures or spaces, and taking the same actions. Where parts of the loop conflict because the battlefield has changed, you decide which part takes precedence. If a repeated target is no longer valid or a repeated action or resource is no longer available, the target instead spends its action attempting the motion to no effect. The loop cannot compel the target to move into an obvious hazard, such as a fire or off a cliff.",
+        {
+          "type": "inset",
+          "name": "Caius' Notes: Temporal Bookkeeping",
+          "entries": [
+            "Chronomancers are notorious note-takers, and this spell is half the reason why. You cannot snag a rival's past few seconds cleanly if you were not paying attention to where their feet went — though rumor has it one careless apprentice at the Magisterium forgot his own ledger and accidentally looped himself into an afternoon of endlessly sharpening the same quill."
+          ]
+        }
+      ],
+      "savingThrow": [
+        "wisdom"
+      ],
+      "miscTags": [
+        "SGT"
+      ]
+    },
+    {
+      "name": "Split Timeline",
+      "source": "BREW",
+      "level": 6,
+      "school": "D",
+      "time": [
+        {
+          "number": 1,
+          "unit": "action"
+        }
+      ],
+      "range": {
+        "type": "point",
+        "distance": {
+          "type": "feet",
+          "amount": 60
+        }
+      },
+      "components": {
+        "v": true,
+        "s": true
+      },
+      "duration": [
+        {
+          "type": "timed",
+          "duration": {
+            "type": "round",
+            "amount": 1
+          }
+        }
+      ],
+      "entries": [
+        "You split the timeline of one willing creature you can see within range. At the start of that creature's next turn, a temporal duplicate of it appears in an unoccupied space within 5 feet of it, lasting until the end of that turn or until the duplicate drops to 0 {@rule Hit Points}.",
+        "The duplicate is an exact copy of the target, sharing all of its statistics, abilities, equipment, and resources, and acts on the same turn under the target's control. Any limited-use ability, spell slot, or item charge expended by either the target or its duplicate is depleted for both, and the duplicate cannot maintain a separate {@status Concentration} spell from the original. At the end of the turn, the duplicate vanishes along with any copied equipment."
+      ],
+      "miscTags": [
+        "SGT"
+      ]
+    },
+    {
+      "name": "Rock Slam",
+      "source": "BREW",
+      "level": 0,
+      "school": "T",
+      "time": [
+        {
+          "number": 1,
+          "unit": "action"
+        }
+      ],
+      "range": {
+        "type": "point",
+        "distance": {
+          "type": "feet",
+          "amount": 30
+        }
+      },
+      "components": {
+        "v": true,
+        "s": true
+      },
+      "duration": [
+        {
+          "type": "instant"
+        }
+      ],
+      "entries": [
+        "You conjure and hurl a heavy stone at a creature you can see within range. Make a ranged spell attack against the target. On a hit, the target takes {@damage 1d10} Bludgeoning damage. On a {@rule Critical Hit}, the target either has the {@condition Prone} condition or is pushed 10 feet straight away from you (your choice)."
+      ],
+      "entriesHigherLevel": [
+        {
+          "type": "entries",
+          "name": "Cantrip Upgrade",
+          "entries": [
+            "The damage increases by {@dice 1d10} when you reach levels 5 ({@damage 2d10}), 11 ({@damage 3d10}), and 17 ({@damage 4d10})."
+          ]
+        }
+      ],
+      "damageInflict": [
+        "bludgeoning"
+      ],
+      "conditionInflict": [
+        "prone"
+      ],
+      "spellAttack": [
+        "R"
+      ],
+      "miscTags": [
+        "SGT",
+        "FMV"
+      ]
+    },
+    {
+      "name": "Create Pit",
+      "source": "BREW",
+      "level": 1,
+      "school": "T",
+      "time": [
+        {
+          "number": 1,
+          "unit": "action"
+        }
+      ],
+      "range": {
+        "type": "point",
+        "distance": {
+          "type": "feet",
+          "amount": 60
+        }
+      },
+      "components": {
+        "v": true,
+        "s": true
+      },
+      "duration": [
+        {
+          "type": "instant"
+        }
+      ],
+      "entries": [
+        "You choose a point on the ground in an area of dirt, sand, or natural stone you can see within range. The ground buckles and opens into a 5-foot-radius, 10-foot-deep pit centered on that point. If the surface isn't large enough or deep enough to contain the pit, the spell fails.",
+        "Each creature in the pit's area makes a Dexterity saving throw. On a failed save, a creature falls to the bottom of the pit, taking {@damage 1d6} Bludgeoning damage and landing with the {@condition Prone} condition. On a successful save, a creature moves 5 feet to an unoccupied space outside the pit's radius; if it cannot move 5 feet out of the area, it instead falls {@condition Prone} clinging to the edge and can't stand until it moves out of the pit's area or falls in. The pit's sides are rough and climbable, and the pit remains until filled."
+      ],
+      "entriesHigherLevel": [
+        {
+          "type": "entries",
+          "name": "Using a Higher-Level Spell Slot",
+          "entries": [
+            "The pit's depth increases by 5 feet for each spell slot level above 1, to a maximum depth of 20 feet."
+          ]
+        }
+      ],
+      "damageInflict": [
+        "bludgeoning"
+      ],
+      "conditionInflict": [
+        "prone"
+      ],
+      "savingThrow": [
+        "dexterity"
+      ],
+      "miscTags": [
+        "SGT"
+      ],
+      "areaTags": [
+        "C"
+      ]
+    },
+    {
+      "name": "Stone Coffin",
+      "source": "BREW",
+      "level": 4,
+      "school": "T",
+      "time": [
+        {
+          "number": 1,
+          "unit": "action"
+        }
+      ],
+      "range": {
+        "type": "point",
+        "distance": {
+          "type": "feet",
+          "amount": 60
+        }
+      },
+      "components": {
+        "v": true,
+        "s": true
+      },
+      "duration": [
+        {
+          "type": "timed",
+          "duration": {
+            "type": "minute",
+            "amount": 1
+          },
+          "concentration": true
+        }
+      ],
+      "entries": [
+        "A surge of stone erupts around one Large or smaller creature you can see within range, attempting to entomb it. The target makes a Dexterity saving throw (which it can choose to fail). On a failed save, the target is encased in a stone coffin and has the {@condition Restrained} and {@condition Blinded} conditions for the duration.",
+        "While trapped inside, the target has {@rule Cover|Total Cover} against attacks and other effects outside the coffin. The coffin has AC 15, 50 {@rule Hit Points}, and {@rule Resistance} to all damage except Bludgeoning and Thunder damage. When the spell ends or the coffin drops to 0 {@rule Hit Points}, it crumbles to fragments and the target is freed.",
+        "Until the spell ends, you can take a {@rule Bonus Action} to constrict the coffin, dealing {@damage 1d10} Bludgeoning damage to the encased creature."
+      ],
+      "entriesHigherLevel": [
+        {
+          "type": "entries",
+          "name": "Using a Higher-Level Spell Slot",
+          "entries": [
+            "The stone coffin gains 10 additional {@rule Hit Points} for each spell slot level above 4."
+          ]
+        }
+      ],
+      "damageInflict": [
+        "bludgeoning"
+      ],
+      "conditionInflict": [
+        "restrained",
+        "blinded"
+      ],
+      "savingThrow": [
+        "dexterity"
+      ],
+      "miscTags": [
+        "SGT"
+      ]
+    },
+    {
+      "name": "Seeping Venom",
+      "source": "BREW",
+      "level": 1,
+      "school": "T",
+      "time": [
+        {
+          "number": 1,
+          "unit": "action"
+        }
+      ],
+      "range": {
+        "type": "point",
+        "distance": {
+          "type": "feet",
+          "amount": 60
+        }
+      },
+      "components": {
+        "v": true,
+        "s": true,
+        "m": "a drop of venom or a pinch of spoiled meat"
+      },
+      "duration": [
+        {
+          "type": "timed",
+          "duration": {
+            "type": "minute",
+            "amount": 1
+          },
+          "concentration": true
+        }
+      ],
+      "entries": [
+        "You infect one creature you can see within range with a creeping, virulent toxin. The target makes a Constitution saving throw. On a failed save, it takes {@damage 1d12} Poison damage and has the {@condition Poisoned} condition for the duration.",
+        "At the end of each of its turns, the target repeats the saving throw, ending the spell on a success or taking {@damage 1d4} Poison damage on a failure."
+      ],
+      "entriesHigherLevel": [
+        {
+          "type": "entries",
+          "name": "Using a Higher-Level Spell Slot",
+          "entries": [
+            "You can target one additional creature within 30 feet of the first for each spell slot level above 1."
+          ]
+        }
+      ],
+      "damageInflict": [
+        "poison"
+      ],
+      "conditionInflict": [
+        "poisoned"
+      ],
+      "savingThrow": [
+        "constitution"
+      ],
+      "miscTags": [
+        "SGT"
+      ]
+    },
+    {
+      "name": "Poison Dart",
+      "source": "BREW",
+      "level": 2,
+      "school": "T",
+      "time": [
+        {
+          "number": 1,
+          "unit": "action"
+        }
+      ],
+      "range": {
+        "type": "point",
+        "distance": {
+          "type": "feet",
+          "amount": 60
+        }
+      },
+      "components": {
+        "v": true,
+        "s": true
+      },
+      "duration": [
+        {
+          "type": "instant"
+        }
+      ],
+      "entries": [
+        "You conjure a needle-thin dart of concentrated venom and hurl it at a creature you can see within range. Make a ranged spell attack against the target. On a hit, the target takes {@damage 3d12} Poison damage and must succeed on a Constitution saving throw or have the {@condition Poisoned} condition until the start of your next turn."
+      ],
+      "entriesHigherLevel": [
+        {
+          "type": "entries",
+          "name": "Using a Higher-Level Spell Slot",
+          "entries": [
+            "The damage increases by {@dice 1d12} for each spell slot level above 2."
+          ]
+        }
+      ],
+      "damageInflict": [
+        "poison"
+      ],
+      "conditionInflict": [
+        "poisoned"
+      ],
+      "spellAttack": [
+        "R"
+      ],
+      "savingThrow": [
+        "constitution"
+      ],
+      "miscTags": [
+        "SGT"
+      ]
+    },
+    {
+      "name": "Melting Glob",
+      "source": "BREW",
+      "level": 1,
+      "school": "T",
+      "time": [
+        {
+          "number": 1,
+          "unit": "action"
+        }
+      ],
+      "range": {
+        "type": "point",
+        "distance": {
+          "type": "feet",
+          "amount": 60
+        }
+      },
+      "components": {
+        "v": true,
+        "s": true
+      },
+      "duration": [
+        {
+          "type": "timed",
+          "duration": {
+            "type": "minute",
+            "amount": 1
+          }
+        }
+      ],
+      "entries": [
+        "You hurl a viscous glob of acid at a creature you can see within range. Make a ranged spell attack against the target. On a hit, the target takes {@damage 4d4} Acid damage and is coated in clinging acid for the duration.",
+        "While coated, the target takes {@damage 1d4} Acid damage at the end of each of its turns. The target or a creature within 5 feet of it can take an action to scrape off the acid, ending the spell."
+      ],
+      "entriesHigherLevel": [
+        {
+          "type": "entries",
+          "name": "Using a Higher-Level Spell Slot",
+          "entries": [
+            "The initial damage increases by {@dice 2d4} for each spell slot level above 1."
+          ]
+        }
+      ],
+      "damageInflict": [
+        "acid"
+      ],
+      "spellAttack": [
+        "R"
+      ],
+      "miscTags": [
+        "SGT"
+      ]
+    },
+    {
+      "name": "Acidic Pit",
+      "source": "BREW",
+      "level": 3,
+      "school": "T",
+      "time": [
+        {
+          "number": 1,
+          "unit": "action"
+        }
+      ],
+      "range": {
+        "type": "point",
+        "distance": {
+          "type": "feet",
+          "amount": 120
+        }
+      },
+      "components": {
+        "v": true,
+        "s": true
+      },
+      "duration": [
+        {
+          "type": "instant"
+        }
+      ],
+      "entries": [
+        "You open a 10-foot-radius, 5-foot-deep pit brimming with caustic acid centered on a point on the ground you can see within range. Each creature in the area makes a Dexterity saving throw. On a failed save, a creature falls into the pit and takes {@damage 6d4 + 6} Acid damage. On a successful save, a creature takes half as much damage and moves to the nearest unoccupied space outside the pit's area.",
+        "A creature that ends its turn in the pit takes {@damage 2d4} Acid damage. The acid remains potent for 1 minute, after which it degrades into harmless sludge that remains until cleared."
+      ],
+      "damageInflict": [
+        "acid"
+      ],
+      "savingThrow": [
+        "dexterity"
+      ],
+      "miscTags": [
+        "SGT"
+      ],
+      "areaTags": [
+        "C"
+      ]
+    },
+    {
+      "name": "Shadow Bind",
+      "source": "BREW",
+      "level": 1,
+      "school": "C",
+      "time": [
+        {
+          "number": 1,
+          "unit": "action"
+        }
+      ],
+      "range": {
+        "type": "point",
+        "distance": {
+          "type": "feet",
+          "amount": 60
+        }
+      },
+      "components": {
+        "v": true,
+        "s": true
+      },
+      "duration": [
+        {
+          "type": "timed",
+          "duration": {
+            "type": "minute",
+            "amount": 1
+          },
+          "concentration": true
+        }
+      ],
+      "entries": [
+        "Solidified tendrils of darkness erupt from the shadow of one Medium or smaller creature you can see within range, wrapping tightly around it. The target must succeed on a Strength saving throw or have the {@condition Restrained} condition for the duration. At the end of each of its turns, the target repeats the saving throw, ending the spell on a success."
+      ],
+      "entriesHigherLevel": [
+        {
+          "type": "entries",
+          "name": "Using a Higher-Level Spell Slot",
+          "entries": [
+            "For each spell slot level above 1, you can either target one additional creature or increase the maximum size category of the target by one step (for example, Large with a level 2 slot)."
+          ]
+        }
+      ],
+      "conditionInflict": [
+        "restrained"
+      ],
+      "savingThrow": [
+        "strength"
+      ],
+      "miscTags": [
+        "SGT"
+      ]
+    },
+    {
+      "name": "Devour Shadow",
+      "source": "BREW",
+      "level": 4,
+      "school": "N",
+      "time": [
+        {
+          "number": 1,
+          "unit": "action"
+        }
+      ],
+      "range": {
+        "type": "point",
+        "distance": {
+          "type": "feet",
+          "amount": 60
+        }
+      },
+      "components": {
+        "v": true,
+        "s": true
+      },
+      "duration": [
+        {
+          "type": "timed",
+          "duration": {
+            "type": "minute",
+            "amount": 1
+          },
+          "concentration": true
+        }
+      ],
+      "entries": [
+        "Your shadow elongates into a ravenous shape and lunges to consume the shadow of one creature you can see within range. If either you or the target has no shadow, the spell fails.",
+        "The target makes a Charisma saving throw. On a failed save, its shadow is devoured: it takes {@damage 6d6} Necrotic damage, has no shadow for the duration, and subtracts {@dice 1d4} from its {@rule D20 Test|D20 Tests} until the spell ends, while you add {@dice 1d4} to your {@rule D20 Test|D20 Tests} for the duration. On a successful save, the target takes half as much damage only."
+      ],
+      "entriesHigherLevel": [
+        {
+          "type": "entries",
+          "name": "Using a Higher-Level Spell Slot",
+          "entries": [
+            "You can target one additional creature for each spell slot level above 4. Your bonus from devouring shadows doesn't increase beyond {@dice 1d4}, even if you devour multiple shadows."
+          ]
+        }
+      ],
+      "damageInflict": [
+        "necrotic"
+      ],
+      "savingThrow": [
+        "charisma"
+      ],
+      "miscTags": [
+        "SGT"
+      ]
+    },
+    {
+      "name": "Illusory Pit",
+      "source": "BREW",
+      "level": 1,
+      "school": "I",
+      "time": [
+        {
+          "number": 1,
+          "unit": "action"
+        }
+      ],
+      "range": {
+        "type": "point",
+        "distance": {
+          "type": "feet",
+          "amount": 60
+        }
+      },
+      "components": {
+        "v": true,
+        "s": true
+      },
+      "duration": [
+        {
+          "type": "timed",
+          "duration": {
+            "type": "minute",
+            "amount": 1
+          },
+          "concentration": true
+        }
+      ],
+      "entries": [
+        "You conjure the illusion of a deep pit in a 5-foot radius centered on a point on the ground you can see within range. Creatures with a {@variantrule Fly Speed} are unaffected.",
+        "Each creature in the area when you cast the spell makes a Wisdom saving throw. On a failed save, a creature believes it has plummeted into the pit: it falls {@condition Prone}, can't stand up, and has the {@condition Blinded} condition regarding anything more than 5 feet outside the pit's radius (though it can still crawl within the pit's spaces).",
+        "An affected creature can take an action to try to climb out, repeating the Wisdom saving throw. On a success, it spends its remaining movement to stand up and sees through the illusion, ending the spell for itself. Each time an affected creature takes damage, it also repeats the Wisdom saving throw, ending the effect on itself on a success."
+      ],
+      "entriesHigherLevel": [
+        {
+          "type": "entries",
+          "name": "Using a Higher-Level Spell Slot",
+          "entries": [
+            "The radius of the illusory pit increases by 5 feet for each spell slot level above 1, to a maximum radius of 20 feet."
+          ]
+        }
+      ],
+      "conditionInflict": [
+        "prone",
+        "blinded"
+      ],
+      "savingThrow": [
+        "wisdom"
+      ],
+      "miscTags": [
+        "SGT"
+      ],
+      "areaTags": [
+        "C"
+      ]
+    },
+    {
+      "name": "Phantasmal Predator",
+      "source": "BREW",
+      "level": 2,
+      "school": "I",
+      "time": [
+        {
+          "number": 1,
+          "unit": "action"
+        }
+      ],
+      "range": {
+        "type": "point",
+        "distance": {
+          "type": "feet",
+          "amount": 120
+        }
+      },
+      "components": {
+        "v": true,
+        "s": true,
+        "m": "a fang or claw"
+      },
+      "duration": [
+        {
+          "type": "timed",
+          "duration": {
+            "type": "minute",
+            "amount": 1
+          },
+          "concentration": true
+        }
+      ],
+      "entries": [
+        "You conjure a terrifying illusory predator that relentlessly pursues one creature you can see within range. Only the target can see the predator. If the target doesn't move at least 30 feet away from where it started its turn by the end of its turn, the predator catches and mauls it, dealing {@damage 3d8} Psychic damage at the end of that turn. The spell ends early if the target moves more than 120 feet away from you.",
+        "At the end of each of its turns, the target makes a Wisdom saving throw. On a success, it recognizes the predator as an illusion, ending the spell."
+      ],
+      "entriesHigherLevel": [
+        {
+          "type": "entries",
+          "name": "Using a Higher-Level Spell Slot",
+          "entries": [
+            "The distance the target must flee each turn increases by 10 feet for each spell slot level above 2."
+          ]
+        }
+      ],
+      "damageInflict": [
+        "psychic"
+      ],
+      "savingThrow": [
+        "wisdom"
+      ],
+      "miscTags": [
+        "SGT"
+      ]
+    },
+    {
+      "name": "Water Bullet",
+      "source": "BREW",
+      "level": 0,
+      "school": "C",
+      "time": [
+        {
+          "number": 1,
+          "unit": "action"
+        }
+      ],
+      "range": {
+        "type": "point",
+        "distance": {
+          "type": "feet",
+          "amount": 90
+        }
+      },
+      "components": {
+        "v": true,
+        "s": true
+      },
+      "duration": [
+        {
+          "type": "instant"
+        }
+      ],
+      "entries": [
+        "You compress a bead of water under immense pressure and fire it at a creature you can see within range. Make a ranged spell attack against the target. On a hit, the target takes Piercing damage equal to {@damage 1d4} plus your spellcasting ability modifier."
+      ],
+      "entriesHigherLevel": [
+        {
+          "type": "entries",
+          "name": "Cantrip Upgrade",
+          "entries": [
+            "The damage increases by {@dice 1d4} when you reach levels 5 ({@damage 2d4}), 11 ({@damage 3d4}), and 17 ({@damage 4d4})."
+          ]
+        }
+      ],
+      "damageInflict": [
+        "piercing"
+      ],
+      "spellAttack": [
+        "R"
+      ],
+      "miscTags": [
+        "SGT"
+      ]
+    },
+    {
+      "name": "Crashing Wave",
+      "source": "BREW",
+      "level": 1,
+      "school": "C",
+      "time": [
+        {
+          "number": 1,
+          "unit": "action"
+        }
+      ],
+      "range": {
+        "type": "cone",
+        "distance": {
+          "type": "feet",
+          "amount": 20
+        }
+      },
+      "components": {
+        "v": true,
+        "s": true
+      },
+      "duration": [
+        {
+          "type": "instant"
+        }
+      ],
+      "entries": [
+        "A surging wave of water sweeps outward from you in a 20-foot {@rule Cone [Area of Effect]|Cone}. Each creature in the Cone makes a Strength saving throw. On a failed save, a creature takes {@damage 2d6} Bludgeoning damage and is pushed 10 feet straight away from you. If a creature is pushed into a wall or another creature, or fails its save by 5 or more, it also has the {@condition Prone} condition. On a successful save, a creature takes half as much damage only.",
+        "If at least 5 cubic feet of water is within 5 feet of you when you cast this spell, you can sweep that water into the wave, expanding the area to a 25-foot {@rule Cone [Area of Effect]|Cone}."
+      ],
+      "entriesHigherLevel": [
+        {
+          "type": "entries",
+          "name": "Using a Higher-Level Spell Slot",
+          "entries": [
+            "The damage increases by {@dice 1d6} for each spell slot level above 1."
+          ]
+        }
+      ],
+      "damageInflict": [
+        "bludgeoning"
+      ],
+      "conditionInflict": [
+        "prone"
+      ],
+      "savingThrow": [
+        "strength"
+      ],
+      "miscTags": [
+        "FMV"
+      ],
+      "areaTags": [
+        "N"
+      ]
+    },
+    {
+      "name": "Dancing Wave",
+      "source": "BREW",
+      "level": 2,
+      "school": "C",
+      "time": [
+        {
+          "number": 1,
+          "unit": "action"
+        }
+      ],
+      "range": {
+        "type": "point",
+        "distance": {
+          "type": "feet",
+          "amount": 30
+        }
+      },
+      "components": {
+        "v": true,
+        "s": true
+      },
+      "duration": [
+        {
+          "type": "timed",
+          "duration": {
+            "type": "minute",
+            "amount": 1
+          },
+          "concentration": true
+        }
+      ],
+      "entries": [
+        "You conjure a cohesive, churning mass of water at a point on the ground you can see within range. The wave fills a 5-foot radius, rises 3 feet high, and is {@rule Difficult Terrain} for any creature without a {@variantrule Swim Speed}.",
+        "As a {@rule Bonus Action} on each of your turns for the duration, you can move the wave up to 30 feet along a surface in any direction. The first time the wave enters a creature's space on your turn, that creature makes a Strength saving throw (a creature with the {@condition Prone} condition automatically fails). On a failed save, the creature takes {@damage 2d6} Bludgeoning damage and has the {@condition Prone} condition."
+      ],
+      "damageInflict": [
+        "bludgeoning"
+      ],
+      "conditionInflict": [
+        "prone"
+      ],
+      "savingThrow": [
+        "strength"
+      ],
+      "miscTags": [
+        "SGT"
+      ],
+      "areaTags": [
+        "C"
+      ]
+    },
+    {
+      "name": "Geyser",
+      "source": "BREW",
+      "level": 4,
+      "school": "C",
+      "time": [
+        {
+          "number": 1,
+          "unit": "action"
+        }
+      ],
+      "range": {
+        "type": "point",
+        "distance": {
+          "type": "feet",
+          "amount": 120
+        }
+      },
+      "components": {
+        "v": true,
+        "s": true
+      },
+      "duration": [
+        {
+          "type": "instant"
+        }
+      ],
+      "entries": [
+        "A violent column of water erupts from a point on the ground you can see within range. Each creature within 10 feet of that point makes a Dexterity saving throw. On a failed save, a creature takes {@damage 4d6} Bludgeoning damage and is launched 30 feet straight up into the air. On a successful save, a creature takes half as much damage and is pushed 10 feet away from the point or 10 feet upward (its choice)."
+      ],
+      "entriesHigherLevel": [
+        {
+          "type": "entries",
+          "name": "Using a Higher-Level Spell Slot",
+          "entries": [
+            "The damage increases by {@dice 1d6} for each spell slot level above 4."
+          ]
+        }
+      ],
+      "damageInflict": [
+        "bludgeoning"
+      ],
+      "savingThrow": [
+        "dexterity"
+      ],
+      "miscTags": [
+        "SGT",
+        "FMV"
+      ],
+      "areaTags": [
+        "C"
+      ]
+    },
+    {
+      "name": "Commandment",
+      "source": "BREW",
+      "level": 4,
+      "school": "E",
+      "time": [
+        {
+          "number": 1,
+          "unit": "action"
+        }
+      ],
+      "range": {
+        "type": "point",
+        "distance": {
+          "type": "feet",
+          "amount": 60
+        }
+      },
+      "components": {
+        "v": true,
+        "s": true
+      },
+      "duration": [
+        {
+          "type": "timed",
+          "duration": {
+            "type": "minute",
+            "amount": 1
+          },
+          "concentration": true
+        }
+      ],
+      "entries": [
+        "You issue a binding divine edict to one creature you can see within range that can hear and understand you, invoking sacred authority to punish transgression. State a simple prohibition or order that is possible for the target to attempt to obey (for example, not to attack, not to move, or not to speak); if the order is impossible to attempt, the spell ends.",
+        "Whenever the target intentionally violates your order, it takes {@damage 4d6} Radiant damage. Once a creature takes this damage, it can't take damage from this spell again until the start of your next turn."
+      ],
+      "entriesHigherLevel": [
+        {
+          "type": "entries",
+          "name": "Using a Higher-Level Spell Slot",
+          "entries": [
+            "You can target one additional creature for each spell slot level above 4."
+          ]
+        }
+      ],
+      "damageInflict": [
+        "radiant"
+      ],
+      "miscTags": [
+        "SGT"
+      ]
+    },
+    {
+      "name": "Grasping Roots",
+      "source": "BREW",
+      "level": 1,
+      "school": "T",
+      "time": [
+        {
+          "number": 1,
+          "unit": "action"
+        }
+      ],
+      "range": {
+        "type": "point",
+        "distance": {
+          "type": "feet",
+          "amount": 30
+        }
+      },
+      "components": {
+        "v": true,
+        "s": true
+      },
+      "duration": [
+        {
+          "type": "instant"
+        }
+      ],
+      "entries": [
+        "A twisting surge of roots bursts forth to seize one Large or smaller creature you can see within range. The target makes a Strength saving throw (which it can choose to fail). On a failed save, the target takes {@damage 2d6} Bludgeoning damage (or no damage if it chose to fail) and is moved 20 feet in a direction of your choice. On a successful save, the target takes half as much damage and is moved 5 feet in a direction of your choice."
+      ],
+      "entriesHigherLevel": [
+        {
+          "type": "entries",
+          "name": "Using a Higher-Level Spell Slot",
+          "entries": [
+            "The damage increases by {@dice 1d6} and the distance moved on a failed save increases by 5 feet for each spell slot level above 1."
+          ]
+        }
+      ],
+      "damageInflict": [
+        "bludgeoning"
+      ],
+      "savingThrow": [
+        "strength"
+      ],
+      "miscTags": [
+        "SGT",
+        "FMV"
+      ]
+    },
+    {
+      "name": "Instant Bulwark",
+      "source": "BREW",
+      "level": 3,
+      "school": "T",
+      "time": [
+        {
+          "number": 1,
+          "unit": "reaction",
+          "condition": "which you take when you or a creature you can see within range is targeted by an attack or caught in an area of effect"
+        }
+      ],
+      "range": {
+        "type": "point",
+        "distance": {
+          "type": "feet",
+          "amount": 60
+        }
+      },
+      "components": {
+        "v": true,
+        "s": true
+      },
+      "duration": [
+        {
+          "type": "instant"
+        }
+      ],
+      "entries": [
+        "You call up a 10-foot-long, 10-foot-tall, several-inch-thick wall of earth and stone from the ground at a point you can see within range. The wall grants {@rule Cover|Total Cover} and intercepts any damage from ranged attacks or areas of effect whose point of origin lies on the far side of the wall until the wall breaks.",
+        "The wall has {@rule Hit Points} equal to {@dice 4d10} plus your spellcasting ability modifier. All damage the wall intercepts is dealt to the wall instead (even damage that normally affects only creatures), though the wall takes damage from a single area of effect only once even if shielding multiple creatures. If the wall drops to 0 {@rule Hit Points}, it crumbles to dust and any remaining damage carries through as normal. If not destroyed, the wall crumbles at the start of your next turn."
+      ],
+      "entriesHigherLevel": [
+        {
+          "type": "entries",
+          "name": "Using a Higher-Level Spell Slot",
+          "entries": [
+            "The wall gains {@dice 1d10} additional {@rule Hit Points} and becomes 5 feet longer for each spell slot level above 3."
+          ]
+        }
+      ],
+      "miscTags": [
+        "SGT"
+      ],
+      "areaTags": [
+        "W"
+      ]
+    },
+    {
+      "name": "Orbital Stones",
+      "source": "BREW",
+      "level": 4,
+      "school": "V",
+      "time": [
+        {
+          "number": 1,
+          "unit": "action"
+        }
+      ],
+      "range": {
+        "type": "point",
+        "distance": {
+          "type": "self"
+        }
+      },
+      "components": {
+        "v": true,
+        "s": true
+      },
+      "duration": [
+        {
+          "type": "timed",
+          "duration": {
+            "type": "minute",
+            "amount": 1
+          },
+          "concentration": true
+        }
+      ],
+      "entries": [
+        "You lift three inanimate Small or Medium rocks (or similar stone objects) from within 10 feet of you, setting them into a protective orbit around yourself. While all three stones orbit you, you have {@rule Cover|Three-Quarters Cover}; while one or two stones remain, you have {@rule Cover|Half Cover}.",
+        "As a {@rule Bonus Action} while at least one stone remains in orbit, you can hurl one at a target you can see within 60 feet. Make a ranged spell attack against the target. On a hit, the target takes {@damage 3d10} Bludgeoning damage and is pushed 5 feet straight away from you. The spell ends early if you have no stones remaining."
+      ],
+      "damageInflict": [
+        "bludgeoning"
+      ],
+      "spellAttack": [
+        "R"
+      ],
+      "miscTags": [
+        "SGT",
+        "FMV"
+      ]
+    },
+    {
+      "name": "Electric Arc",
+      "source": "BREW",
+      "level": 0,
+      "school": "V",
+      "time": [
+        {
+          "number": 1,
+          "unit": "action"
+        }
+      ],
+      "range": {
+        "type": "point",
+        "distance": {
+          "type": "feet",
+          "amount": 60
+        }
+      },
+      "components": {
+        "v": true,
+        "s": true
+      },
+      "duration": [
+        {
+          "type": "instant"
+        }
+      ],
+      "entries": [
+        "You loose a crackling jolt of lightning at a creature you can see within range. Make a ranged spell attack against the target. On a hit, the target takes {@damage 1d8} Lightning damage, and an arc leaps to a second creature of your choice within 15 feet of the first; using the same attack roll against the second creature's AC, it takes {@damage 1d4} Lightning damage on a hit."
+      ],
+      "entriesHigherLevel": [
+        {
+          "type": "entries",
+          "name": "Cantrip Upgrade",
+          "entries": [
+            "Both damages increase when you reach levels 5 ({@damage 2d8} and {@damage 2d4}), 11 ({@damage 3d8} and {@damage 3d4}), and 17 ({@damage 4d8} and {@damage 4d4})."
+          ]
+        }
+      ],
+      "damageInflict": [
+        "lightning"
+      ],
+      "spellAttack": [
+        "R"
+      ],
+      "miscTags": [
+        "SGT"
+      ]
+    },
+    {
+      "name": "Static Field",
+      "source": "BREW",
+      "level": 3,
+      "school": "V",
+      "time": [
+        {
+          "number": 1,
+          "unit": "action"
+        }
+      ],
+      "range": {
+        "type": "point",
+        "distance": {
+          "type": "feet",
+          "amount": 60
+        }
+      },
+      "components": {
+        "v": true,
+        "s": true
+      },
+      "duration": [
+        {
+          "type": "timed",
+          "duration": {
+            "type": "minute",
+            "amount": 1
+          },
+          "concentration": true
+        }
+      ],
+      "entries": [
+        "A visible 20-foot-radius {@rule Sphere [Area of Effect]|Sphere} of crackling static energy springs to life centered on a point you can see within range. Each time a creature moves more than 5 feet or takes an action while inside the Sphere, it takes {@damage 1d12} Lightning damage."
+      ],
+      "damageInflict": [
+        "lightning"
+      ],
+      "miscTags": [
+        "SGT"
+      ],
+      "areaTags": [
+        "S"
+      ]
+    },
+    {
+      "name": "Instant Counter",
+      "source": "BREW",
+      "level": 2,
+      "school": "C",
+      "time": [
+        {
+          "number": 1,
+          "unit": "reaction",
+          "condition": "which you take when a creature you can see within 30 feet damages you"
+        }
+      ],
+      "range": {
+        "type": "point",
+        "distance": {
+          "type": "feet",
+          "amount": 30
+        }
+      },
+      "components": {
+        "v": true,
+        "s": true,
+        "m": {
+          "text": "a melee weapon worth 1+ SP",
+          "cost": 10
+        }
+      },
+      "duration": [
+        {
+          "type": "instant"
+        }
+      ],
+      "entries": [
+        "You blink across space, teleporting to an unoccupied space within 5 feet of the creature that damaged you, and immediately make one melee weapon attack against it with the weapon used in the spell's casting. This spell doesn't reduce or prevent the triggering damage."
+      ],
+      "entriesHigherLevel": [
+        {
+          "type": "entries",
+          "name": "Using a Higher-Level Spell Slot",
+          "entries": [
+            "The attack deals an extra {@damage 1d8} Force damage on a hit for each spell slot level above 2."
+          ]
+        }
+      ],
+      "damageInflict": [
+        "force"
+      ],
+      "miscTags": [
+        "SGT",
+        "PRM"
+      ]
+    },
+    {
+      "name": "Clay Touch",
+      "source": "BREW",
+      "level": 2,
+      "school": "T",
+      "time": [
+        {
+          "number": 1,
+          "unit": "action"
+        }
+      ],
+      "range": {
+        "type": "point",
+        "distance": {
+          "type": "touch"
+        }
+      },
+      "components": {
+        "v": true,
+        "s": true,
+        "m": "a small clump of clay"
+      },
+      "duration": [
+        {
+          "type": "timed",
+          "duration": {
+            "type": "minute",
+            "amount": 1
+          },
+          "concentration": true
+        }
+      ],
+      "entries": [
+        "You reach out to touch a creature within reach. The target makes a Dexterity saving throw. On a failed save, the target's armor (including natural armor and magical armor defenses) softens like wet clay while retaining its shape, reducing the target's AC by 5 (to a minimum of 10 plus its Dexterity modifier) for the duration.",
+        "Alternatively, you can touch a nonmagical object that isn't being worn or carried and fits within a 2-foot cube, reducing its AC to 5 and the Strength DC required to break it to 5 for the duration."
+      ],
+      "savingThrow": [
+        "dexterity"
+      ]
+    },
+    {
+      "name": "Iron Garden",
+      "source": "BREW",
+      "level": 4,
+      "school": "T",
+      "time": [
+        {
+          "number": 1,
+          "unit": "action"
+        }
+      ],
+      "range": {
+        "type": "emanation",
+        "distance": {
+          "type": "feet",
+          "amount": 20
+        }
+      },
+      "components": {
+        "v": true,
+        "s": true
+      },
+      "duration": [
+        {
+          "type": "instant"
+        }
+      ],
+      "entries": [
+        "Jagged iron spikes erupt from the ground in a 20-foot {@rule Emanation [Area of Effect]|Emanation} originating from you. Each other creature in the area makes a Dexterity saving throw. On a failed save, a creature takes {@damage 6d8} Piercing damage and its {@rule Speed} drops to 0 until the end of its next turn. On a successful save, a creature takes half as much damage only.",
+        "Until the start of your next turn, any creature that moves into or within the area takes {@damage 1d8} Piercing damage for every 5 feet it travels. At the start of your next turn, the spikes rust away to dust."
+      ],
+      "entriesHigherLevel": [
+        {
+          "type": "entries",
+          "name": "Using a Higher-Level Spell Slot",
+          "entries": [
+            "The initial damage increases by {@dice 1d8} for each spell slot level above 4."
+          ]
+        }
+      ],
+      "damageInflict": [
+        "piercing"
+      ],
+      "savingThrow": [
+        "dexterity"
+      ],
+      "areaTags": [
+        "S"
+      ]
+    },
+    {
+      "name": "Vacuum Pull",
+      "source": "BREW",
+      "level": 2,
+      "school": "V",
+      "time": [
+        {
+          "number": 1,
+          "unit": "bonus"
+        }
+      ],
+      "range": {
+        "type": "point",
+        "distance": {
+          "type": "feet",
+          "amount": 30
+        }
+      },
+      "components": {
+        "v": true,
+        "s": true
+      },
+      "duration": [
+        {
+          "type": "instant"
+        }
+      ],
+      "entries": [
+        "A sudden, savage vacuum of howling air snaps toward you, attempting to yank one Huge or smaller creature you can see within range. The target makes a Strength saving throw (flying creatures make this save with {@rule Disadvantage}). On a failed save, the target is pulled to an unoccupied space within 5 feet of you and lands with the {@condition Prone} condition."
+      ],
+      "entriesHigherLevel": [
+        {
+          "type": "entries",
+          "name": "Using a Higher-Level Spell Slot",
+          "entries": [
+            "The range increases by 10 feet for each spell slot level above 2."
+          ]
+        }
+      ],
+      "conditionInflict": [
+        "prone"
+      ],
+      "savingThrow": [
+        "strength"
+      ],
+      "miscTags": [
+        "SGT",
+        "FMV"
+      ]
+    },
+    {
+      "name": "Searing Shackles",
+      "source": "BREW",
+      "level": 2,
+      "school": "V",
+      "time": [
+        {
+          "number": 1,
+          "unit": "action"
+        }
+      ],
+      "range": {
+        "type": "point",
+        "distance": {
+          "type": "feet",
+          "amount": 60
+        }
+      },
+      "components": {
+        "v": true,
+        "s": true,
+        "m": "a link of blackened iron chain"
+      },
+      "duration": [
+        {
+          "type": "timed",
+          "duration": {
+            "type": "minute",
+            "amount": 1
+          },
+          "concentration": true
+        }
+      ],
+      "entries": [
+        "White-hot chains of blackened iron erupt from the ground to bind one creature you can see within range. The target makes a Strength saving throw. On a failed save, it takes {@damage 3d6} Fire damage and its {@rule Speed} becomes 0 for the duration. On a successful save, it takes half as much damage only.",
+        "At the end of each of its turns, a bound target repeats the saving throw, breaking free and ending the spell on itself on a success, or taking {@damage 2d6} Fire damage on a failure."
+      ],
+      "entriesHigherLevel": [
+        {
+          "type": "entries",
+          "name": "Using a Higher-Level Spell Slot",
+          "entries": [
+            "You can target one additional creature for each spell slot level above 2."
+          ]
+        }
+      ],
+      "damageInflict": [
+        "fire"
+      ],
+      "savingThrow": [
+        "strength"
+      ],
+      "miscTags": [
+        "SGT"
+      ]
+    },
+    {
+      "name": "Sprout Tree",
+      "source": "BREW",
+      "level": 2,
+      "school": "T",
+      "time": [
+        {
+          "number": 1,
+          "unit": "action"
+        }
+      ],
+      "range": {
+        "type": "point",
+        "distance": {
+          "type": "feet",
+          "amount": 30
+        }
+      },
+      "components": {
+        "v": true,
+        "s": true
+      },
+      "duration": [
+        {
+          "type": "instant"
+        }
+      ],
+      "entries": [
+        "You target a 5-foot square on a surface through which a tree could grow (not solid rock) that you can see within range, causing a sturdy tree to erupt 20 feet into the air with a 2-foot-radius trunk. At the DM's discretion, the tree can burst through up to 6 inches of paved stone or similar cover, and it stops growing if blocked by a ceiling or heavy structure.",
+        "Any Large or smaller creature in the target square makes a Dexterity saving throw (which it can choose to fail). On a failed save, it is lifted 20 feet into the air in the tree's branches. On a successful save, it moves 5 feet to an unoccupied space of its choice (or automatically fails if no space is available). A Huge or larger creature automatically succeeds.",
+        "The tree has AC 13 and 50 {@rule Hit Points}, grants {@rule Cover|Half Cover} to creatures in its branches, and grants {@rule Cover|Three-Quarters Cover} behind its trunk. It remains permanently, though it may wither if sprouted in inhospitable soil."
+      ],
+      "savingThrow": [
+        "dexterity"
+      ],
+      "miscTags": [
+        "SGT"
+      ]
+    },
+    {
+      "name": "Crystalline Shield",
+      "source": "BREW",
+      "level": 2,
+      "school": "V",
+      "time": [
+        {
+          "number": 1,
+          "unit": "reaction",
+          "condition": "which you take when a creature you can see within range is hit by a melee attack"
+        }
+      ],
+      "range": {
+        "type": "point",
+        "distance": {
+          "type": "feet",
+          "amount": 60
+        }
+      },
+      "components": {
+        "v": true,
+        "s": true
+      },
+      "duration": [
+        {
+          "type": "instant"
+        }
+      ],
+      "entries": [
+        "A jagged barrier of translucent ice erupts to intercept the blow. Roll {@dice 1d8} and add your spellcasting ability modifier; the damage of the triggering attack is reduced by that total. If the attack's damage is not completely prevented, the ice shatters outward, dealing Cold damage to the attacker equal to the amount of damage blocked. Otherwise, the shield melts away harmlessly."
+      ],
+      "entriesHigherLevel": [
+        {
+          "type": "entries",
+          "name": "Using a Higher-Level Spell Slot",
+          "entries": [
+            "The damage reduction increases by {@dice 1d8} for each spell slot level above 2."
+          ]
+        }
+      ],
+      "damageInflict": [
+        "cold"
+      ],
+      "miscTags": [
+        "SGT"
+      ]
+    },
+    {
+      "name": "Divide Self",
+      "source": "BREW",
+      "level": 5,
+      "school": "I",
+      "time": [
+        {
+          "number": 1,
+          "unit": "bonus"
+        }
+      ],
+      "range": {
+        "type": "point",
+        "distance": {
+          "type": "self"
+        }
+      },
+      "components": {
+        "s": true
+      },
+      "duration": [
+        {
+          "type": "timed",
+          "duration": {
+            "type": "minute",
+            "amount": 1
+          },
+          "concentration": true
+        }
+      ],
+      "entries": [
+        "You split into two identical selves, creating an exact duplicate in an unoccupied space you can see within 30 feet. When you cast this spell and at the start of each of your turns for the duration, you can swap places with your duplicate.",
+        "Your current {@rule Hit Points} are split evenly between you and your duplicate (rounding down for the duplicate). The duplicate has all of your statistics, abilities, and equipment, acts on your initiative with its own actions, and shares your {@status Concentration} on this spell (if either loses {@status Concentration}, the spell ends). Any limited-use resource, spell slot, or item charge used by either of you is depleted for both.",
+        "The duplicate can deal a maximum of 15 damage on its turn (excess damage has no effect; area-of-effect damage is divided evenly among affected targets up to that cap). If either you or the duplicate drops to 0 {@rule Hit Points}, the spell ends and you become the surviving copy. When the spell otherwise ends, choose which copy is the real you; the other vanishes along with any copied equipment."
+      ],
+      "entriesHigherLevel": [
+        {
+          "type": "entries",
+          "name": "Using a Higher-Level Spell Slot",
+          "entries": [
+            "Both you and the duplicate start with 15 additional {@rule Hit Points} (up to your current {@rule Hit Points} when you cast the spell), and the duplicate's maximum damage per turn increases by 10 for each spell slot level above 5."
+          ]
+        }
+      ],
+      "miscTags": [
+        "SGT"
+      ]
+    },
+    {
+      "name": "Shadow Lash",
+      "source": "BREW",
+      "level": 0,
+      "school": "I",
+      "time": [
+        {
+          "number": 1,
+          "unit": "action"
+        }
+      ],
+      "range": {
+        "type": "point",
+        "distance": {
+          "type": "feet",
+          "amount": 10
+        }
+      },
+      "components": {
+        "v": true,
+        "s": true
+      },
+      "duration": [
+        {
+          "type": "instant"
+        }
+      ],
+      "entries": [
+        "You conjure a whip of coalesced shadow and lash out at a creature within range. Make a melee spell attack against the target, with {@rule Advantage} if the target is in {@rule Dim Light} or {@rule Darkness}. On a hit, the target takes {@damage 2d4} Psychic damage."
+      ],
+      "entriesHigherLevel": [
+        {
+          "type": "entries",
+          "name": "Cantrip Upgrade",
+          "entries": [
+            "The damage increases by {@dice 2d4} when you reach levels 5 ({@damage 4d4}), 11 ({@damage 6d4}), and 17 ({@damage 8d4})."
+          ]
+        }
+      ],
+      "damageInflict": [
+        "psychic"
+      ],
+      "spellAttack": [
+        "M"
+      ]
+    },
+    {
+      "name": "Concussive Chord",
+      "source": "BREW",
+      "level": 0,
+      "school": "V",
+      "time": [
+        {
+          "number": 1,
+          "unit": "action"
+        }
+      ],
+      "range": {
+        "type": "point",
+        "distance": {
+          "type": "feet",
+          "amount": 60
+        }
+      },
+      "components": {
+        "v": true,
+        "s": true
+      },
+      "duration": [
+        {
+          "type": "instant"
+        }
+      ],
+      "entries": [
+        "You strike a sharp, localized sonic bang on a creature you can see within range. The target must succeed on a Constitution saving throw or take {@damage 1d8} Thunder damage and have the {@condition Deafened} condition until the start of its next turn. A Constitution saving throw to maintain {@status Concentration} triggered by this damage is made with {@rule Disadvantage}."
+      ],
+      "entriesHigherLevel": [
+        {
+          "type": "entries",
+          "name": "Cantrip Upgrade",
+          "entries": [
+            "The damage increases by {@dice 1d8} when you reach levels 5 ({@damage 2d8}), 11 ({@damage 3d8}), and 17 ({@damage 4d8})."
+          ]
+        }
+      ],
+      "damageInflict": [
+        "thunder"
+      ],
+      "conditionInflict": [
+        "deafened"
+      ],
+      "savingThrow": [
+        "constitution"
+      ],
+      "miscTags": [
+        "SGT"
+      ]
+    },
+    {
+      "name": "Awaken Rope",
+      "source": "BREW",
+      "level": 1,
+      "school": "T",
+      "time": [
+        {
+          "number": 1,
+          "unit": "action"
+        }
+      ],
+      "range": {
+        "type": "point",
+        "distance": {
+          "type": "touch"
+        }
+      },
+      "components": {
+        "v": true,
+        "s": true,
+        "m": "a rope 10 to 60 feet long"
+      },
+      "duration": [
+        {
+          "type": "instant"
+        }
+      ],
+      "entries": [
+        "You touch a length of rope (10 to 60 feet long) and animate it to carry out one of the following commands:",
+        {
+          "type": "entries",
+          "name": "Bind",
+          "entries": [
+            "The rope lashes out to coil around one creature you can see within 20 feet of you. The target must succeed on a Dexterity saving throw or have the {@condition Restrained} condition until freed. A creature can take an action to make a DC 10 Strength check, freeing itself or another creature within reach on a success. Dealing 5 Slashing damage to the rope (AC 10) also frees the creature and destroys the rope."
+          ]
+        },
+        {
+          "type": "entries",
+          "name": "Fasten",
+          "entries": [
+            "The rope flies up to 60 feet and ties one end securely to an object or surface capable of holding a knot, then hangs inanimate."
+          ]
+        },
+        {
+          "type": "entries",
+          "name": "Grab",
+          "entries": [
+            "The rope snaps out to seize one Small or smaller object not being worn within a distance equal to the rope's length and pulls it back to your hand. If a creature is carrying the object, it makes a Strength saving throw, keeping the object on a success or losing it on a failure."
+          ]
+        }
+      ],
+      "entriesHigherLevel": [
+        {
+          "type": "entries",
+          "name": "Using a Higher-Level Spell Slot",
+          "entries": [
+            "When cast using a level 2+ spell slot, you can target a chain instead of a rope (Bind escape DC 15, AC 15, and {@rule Resistance} to Slashing damage). When cast using a level 3+ spell slot on a rope, the rope is magically reinforced for 1 minute (Bind escape DC 15, AC 20, and 20 {@rule Hit Points})."
+          ]
+        }
+      ],
+      "conditionInflict": [
+        "restrained"
+      ],
+      "savingThrow": [
+        "dexterity",
+        "strength"
+      ],
+      "miscTags": [
+        "OBJ"
+      ]
+    },
+    {
+      "name": "Mutate",
+      "source": "BREW",
+      "level": 3,
+      "school": "T",
+      "time": [
+        {
+          "number": 1,
+          "unit": "action"
+        }
+      ],
+      "range": {
+        "type": "point",
+        "distance": {
+          "type": "self"
+        }
+      },
+      "components": {
+        "v": true,
+        "s": true,
+        "m": "a bone or fossil from an extinct creature"
+      },
+      "duration": [
+        {
+          "type": "timed",
+          "duration": {
+            "type": "minute",
+            "amount": 10
+          },
+          "concentration": true
+        }
+      ],
+      "entries": [
+        "You reshape your physiology with volatile transmutation magic, choosing three of the following adaptations for the duration:",
+        {
+          "type": "list",
+          "items": [
+            "{@b Amorphous.} You have {@rule Advantage} on saving throws and ability checks to avoid or escape being {@condition Grappled} or {@condition Restrained}, and you can squeeze through spaces up to two sizes smaller than you without penalty.",
+            "{@b Extra Limb.} You grow an extra arm, tentacle, or similar appendage that functions as a hand.",
+            "{@b Long Limbs.} Your reach with melee attacks, touch spells, and object interactions increases by 5 feet.",
+            "{@b Hardened Hide.} Your base AC becomes 14 plus your Dexterity modifier if it isn't already higher.",
+            "{@b Adaptive Resilience.} Choose one ability; you have {@rule Advantage} on saving throws made with that ability.",
+            "{@b Aquatic.} You sprout gills and webbing, gaining the ability to breathe underwater and a {@variantrule Swim Speed} equal to your {@rule Speed}.",
+            "{@b Ablative Carapace.} You gain {@variantrule Temporary Hit Points} equal to your spellcasting ability modifier at the start of each of your turns.",
+            "{@b Size Shift.} You grow one size category larger or shrink one size category smaller.",
+            "{@b Wings.} You sprout wings, gaining a {@variantrule Fly Speed} of 30 feet.",
+            "{@b Natural Weapon.} You grow a magical natural weapon with the statistics of any non-Thrown martial melee weapon. You have proficiency with it, can use your spellcasting ability modifier for its attack and damage rolls, and gain a +1 bonus to its attack and damage rolls."
+          ]
+        },
+        "As a {@action Magic} action on your later turns, you can swap any or all of your chosen adaptations for different ones from the list."
+      ],
+      "entriesHigherLevel": [
+        {
+          "type": "entries",
+          "name": "Using a Higher-Level Spell Slot",
+          "entries": [
+            "You choose one additional adaptation for each spell slot level above 3."
+          ]
+        }
+      ],
+      "miscTags": [
+        "THP",
+        "MAC"
+      ]
+    },
+    {
+      "name": "Blade Vortex",
+      "source": "BREW",
+      "level": 3,
+      "school": "V",
+      "time": [
+        {
+          "number": 1,
+          "unit": "action"
+        }
+      ],
+      "range": {
+        "type": "emanation",
+        "distance": {
+          "type": "feet",
+          "amount": 10
+        }
+      },
+      "components": {
+        "v": true,
+        "s": true,
+        "m": "a spinning top"
+      },
+      "duration": [
+        {
+          "type": "timed",
+          "duration": {
+            "type": "round",
+            "amount": 1
+          }
+        }
+      ],
+      "entries": [
+        "You fill the air in a 10-foot {@rule Emanation [Area of Effect]|Emanation} originating from you with whirling spectral blades until the start of your next turn.",
+        "When a creature enters the Emanation for the first time on a turn (including when you cast the spell) or starts its turn there, it takes {@damage 4d4} Slashing damage. Until the spell ends, you also have {@rule Cover|Half Cover} against ranged attacks."
+      ],
+      "entriesHigherLevel": [
+        {
+          "type": "entries",
+          "name": "Using a Higher-Level Spell Slot",
+          "entries": [
+            "The damage increases by {@dice 1d4} for each spell slot level above 3."
+          ]
+        }
+      ],
+      "damageInflict": [
+        "slashing"
+      ],
+      "areaTags": [
+        "S"
+      ]
+    },
+    {
+      "name": "Flash Freeze",
+      "source": "BREW",
+      "level": 1,
+      "school": "V",
+      "time": [
+        {
+          "number": 1,
+          "unit": "action"
+        }
+      ],
+      "range": {
+        "type": "point",
+        "distance": {
+          "type": "feet",
+          "amount": 60
+        }
+      },
+      "components": {
+        "v": true,
+        "s": true
+      },
+      "duration": [
+        {
+          "type": "timed",
+          "duration": {
+            "type": "minute",
+            "amount": 1
+          },
+          "concentration": true
+        }
+      ],
+      "entries": [
+        "A shell of jagged ice snaps around one Medium or smaller creature you can see within range. The target must succeed on a Strength saving throw or have the {@condition Restrained} condition for the duration.",
+        "At the end of each of its turns, a restrained target takes {@damage 1d8} Cold damage and repeats the Strength saving throw, ending the spell on a success. If the target takes more than 5 Fire or Bludgeoning damage from a single damage roll while {@condition Restrained}, the ice shatters and the spell ends."
+      ],
+      "entriesHigherLevel": [
+        {
+          "type": "entries",
+          "name": "Using a Higher-Level Spell Slot",
+          "entries": [
+            "The damage increases by {@dice 1d8} for each spell slot level above 1."
+          ]
+        }
+      ],
+      "damageInflict": [
+        "cold"
+      ],
+      "conditionInflict": [
+        "restrained"
+      ],
+      "savingThrow": [
+        "strength"
+      ],
+      "miscTags": [
+        "SGT"
+      ]
+    },
+    {
+      "name": "Mind Ray",
+      "source": "BREW",
+      "level": 1,
+      "school": "E",
+      "time": [
+        {
+          "number": 1,
+          "unit": "action"
+        }
+      ],
+      "range": {
+        "type": "point",
+        "distance": {
+          "type": "feet",
+          "amount": 60
+        }
+      },
+      "components": {
+        "v": true,
+        "s": true
+      },
+      "duration": [
+        {
+          "type": "instant"
+        }
+      ],
+      "entries": [
+        "You project a piercing ray of mental energy straight into the mind of one creature within range. The ray ignores {@variantrule Cover} and passes unimpeded through physical barriers.",
+        "The target makes a Wisdom saving throw. On a failed save, it takes {@damage 2d8} Psychic damage and has {@rule Disadvantage} on the next attack roll or ability check it makes before the start of your next turn. On a successful save, it takes half as much damage only."
+      ],
+      "entriesHigherLevel": [
+        {
+          "type": "entries",
+          "name": "Using a Higher-Level Spell Slot",
+          "entries": [
+            "The damage increases by {@dice 1d8} for each spell slot level above 1."
+          ]
+        }
+      ],
+      "damageInflict": [
+        "psychic"
+      ],
+      "savingThrow": [
+        "wisdom"
+      ]
+    },
+    {
+      "name": "Reverberating Dash",
+      "source": "BREW",
+      "level": 2,
+      "school": "V",
+      "time": [
+        {
+          "number": 1,
+          "unit": "action"
+        }
+      ],
+      "range": {
+        "type": "point",
+        "distance": {
+          "type": "feet",
+          "amount": 5
+        }
+      },
+      "components": {
+        "v": true,
+        "s": true,
+        "m": {
+          "text": "a melee weapon worth 1+ SP",
+          "cost": 10
+        }
+      },
+      "duration": [
+        {
+          "type": "instant"
+        }
+      ],
+      "entries": [
+        "You channel a rising resonant chord into a melee weapon you are holding and immediately make a melee weapon attack against a creature within 5 feet. On a hit, the blow rings out and deals an extra {@damage 1d6} Thunder damage, and you can immediately dash up to 15 feet in a straight line without provoking {@action Opportunity Attack|Opportunity Attacks}.",
+        "If that dash brings you within 5 feet of a creature you haven't already targeted with this casting of the spell, you can make another melee weapon attack against it as part of the same action. Each time you dash in this way, the chord builds in intensity, increasing the extra Thunder damage by {@dice 1d6} (to {@damage 2d6} on the second strike and {@damage 3d6} on the third). On a hit, you can dash and strike again, up to a maximum of 2 dashes after your initial attack. The spell ends if you miss, reach the maximum number of dashes, or dash to a space with no new target within 5 feet."
+      ],
+      "entriesHigherLevel": [
+        {
+          "type": "entries",
+          "name": "Using a Higher-Level Spell Slot",
+          "entries": [
+            "You can dash and attack one additional time for each spell slot level above 2, to a maximum of 5 dashes with a level 5 spell slot."
+          ]
+        }
+      ],
+      "damageInflict": [
+        "thunder"
+      ],
+      "miscTags": [
+        "PRM"
+      ]
+    },
+    {
+      "name": "Force Spray",
+      "source": "BREW",
+      "level": 2,
+      "school": "V",
+      "time": [
+        {
+          "number": 1,
+          "unit": "action"
+        }
+      ],
+      "range": {
+        "type": "cone",
+        "distance": {
+          "type": "feet",
+          "amount": 30
+        }
+      },
+      "components": {
+        "v": true,
+        "s": true
+      },
+      "duration": [
+        {
+          "type": "instant"
+        }
+      ],
+      "entries": [
+        "You unleash a glittering fan of pure force motes in a 30-foot {@rule Cone [Area of Effect]|Cone} originating from you. Each creature in the Cone takes {@damage 3d4} Force damage, and the next attack roll made against it before the start of your next turn has {@rule Advantage}."
+      ],
+      "damageInflict": [
+        "force"
+      ],
+      "areaTags": [
+        "N"
+      ]
+    },
+    {
+      "name": "Spatial Compression",
+      "source": "BREW",
+      "level": 4,
+      "school": "C",
+      "time": [
+        {
+          "number": 1,
+          "unit": "action"
+        }
+      ],
+      "range": {
+        "type": "point",
+        "distance": {
+          "type": "feet",
+          "amount": 30
+        }
+      },
+      "components": {
+        "v": true,
+        "s": true
+      },
+      "duration": [
+        {
+          "type": "instant"
+        }
+      ],
+      "entries": [
+        "You fold space sharply inward around one Large or smaller creature or object you can see within range, crushing it from every direction at once. The target makes a Strength saving throw. On a failed save, it takes {@damage 6d12} Bludgeoning damage and has the {@condition Prone} condition. On a successful save, it takes half as much damage only."
+      ],
+      "entriesHigherLevel": [
+        {
+          "type": "entries",
+          "name": "Using a Higher-Level Spell Slot",
+          "entries": [
+            "The damage increases by {@dice 1d12} for each spell slot level above 4."
+          ]
+        }
+      ],
+      "damageInflict": [
+        "bludgeoning"
+      ],
+      "conditionInflict": [
+        "prone"
+      ],
+      "savingThrow": [
+        "strength"
+      ],
+      "miscTags": [
+        "SGT",
+        "OBJ"
+      ]
+    },
+    {
+      "name": "Inner World",
+      "source": "BREW",
+      "level": 8,
+      "school": "I",
+      "time": [
+        {
+          "number": 1,
+          "unit": "action"
+        }
+      ],
+      "range": {
+        "type": "point",
+        "distance": {
+          "type": "self"
+        }
+      },
+      "components": {
+        "s": true
+      },
+      "duration": [
+        {
+          "type": "timed",
+          "duration": {
+            "type": "minute",
+            "amount": 1
+          },
+          "concentration": true
+        }
+      ],
+      "entries": [
+        "You unfurl a sprawling illusory realm drawn from your imagination, pulling yourself and each creature of your choice within 60 feet of you into a 100-foot-radius {@rule Sphere [Area of Effect]|Sphere} of sculpted phantasm. Unwilling creatures can make a Charisma saving throw to resist being drawn in, though their physical bodies remain motionless on the real plane while their minds are trapped within the realm until the spell ends or they are ejected.",
+        "When you cast the spell, you shape the realm's terrain, creating up to twenty 5-foot-cube obstacles or structures and up to five 5-foot-square mental hazards (such as illusory fire, spikes, or snapping maws). A creature that enters a hazard's space for the first time on a turn or starts its turn there takes {@damage 4d4 + 4} Psychic damage. While inside the Inner World, you gain the following benefits:",
+        {
+          "type": "list",
+          "items": [
+            "{@b Sovereign Mind.} Up to three times during the spell's duration, when you fail a saving throw, you can choose to succeed instead.",
+            "{@b Master of Phantasm.} You have {@rule Advantage} on Constitution saving throws to maintain {@status Concentration} on this spell, and other creatures inside the realm have {@rule Disadvantage} on ability checks and saving throws made to see through or resist your other Illusion spells.",
+            "{@b Mind Shatter.} As a {@action Magic} action, you can turn the realm violently against one creature inside it. The target makes an Intelligence saving throw, taking {@damage 8d8 + 8} Psychic damage and being forcibly ejected from the Inner World on a failed save, or taking half as much damage only on a successful save."
+          ]
+        }
+      ],
+      "damageInflict": [
+        "psychic"
+      ],
+      "savingThrow": [
+        "charisma",
+        "intelligence"
+      ],
+      "areaTags": [
+        "S"
+      ]
+    },
+    {
+      "name": "Sticks to Snakes",
+      "source": "BREW",
+      "hidden": true,
+      "level": 1,
+      "school": "T",
+      "time": [
+        {
+          "number": 1,
+          "unit": "action"
+        }
+      ],
+      "range": {
+        "type": "point",
+        "distance": {
+          "type": "feet",
+          "amount": 60
+        }
+      },
+      "components": {
+        "v": true,
+        "s": true,
+        "m": "a small piece of bark and several snake scales"
+      },
+      "duration": [
+        {
+          "type": "timed",
+          "duration": {
+            "type": "minute",
+            "amount": 1
+          },
+          "concentration": true
+        }
+      ],
+      "entries": [
+        "You choose either up to two unattended or willingly held nonmagical wooden sticks no longer than a Quarterstaff (such as branches, torches, clubs, wooden spears, bows, or similar elongated pieces of mostly wood) or one such object held by an unwilling creature that you can see within range, and shape-shift them into snakes. An unwilling creature holding a targeted object makes a Charisma saving throw, preventing the object from shape-shifting on a success. Each shape-shifted object uses the {@creature Venomous Snake} stat block.",
+        "Each snake is Friendly to you and your allies and Hostile to any creature that was holding it or that threatens you. In combat, each snake shares your {@variantrule Initiative} count and takes its turn immediately after yours, but isn't under your direct control; on its turn, it moves toward and attacks the nearest hostile creature it can reach, or takes the {@action Dodge} action if none are nearby. A snake reverts to its original object form when it drops to 0 {@rule Hit Points} or when the spell ends."
+      ],
+      "entriesHigherLevel": [
+        {
+          "type": "entries",
+          "name": "Using a Higher-Level Spell Slot",
+          "entries": [
+            "You can target one additional object for each spell slot level above 1 (increasing the limit for either unattended/willingly held objects or unwillingly held objects by one)."
+          ]
+        }
+      ],
+      "savingThrow": [
+        "charisma"
+      ],
+      "miscTags": [
+        "SGT",
+        "OBJ"
+      ]
+    },
+    {
+      "name": "Lethal Dose",
+      "source": "BREW",
+      "level": 3,
+      "school": "T",
+      "time": [
+        {
+          "number": 1,
+          "unit": "action"
+        }
+      ],
+      "range": {
+        "type": "point",
+        "distance": {
+          "type": "touch"
+        }
+      },
+      "components": {
+        "v": true,
+        "s": true
+      },
+      "duration": [
+        {
+          "type": "instant"
+        }
+      ],
+      "entries": [
+        "You condense a lethal dose of magically distilled toxin at your fingertips and strike at a creature within reach. Make a melee spell attack against the target. On a hit, the target takes {@damage 4d12} Poison damage and must succeed on a Constitution saving throw or have the {@condition Poisoned} condition for 1 minute. At the end of each of its turns, a poisoned target repeats the saving throw, ending the effect on itself on a success.",
+        "If your attack misses, you can hold the charge as if maintaining {@status Concentration} on a spell, allowing you to make another melee spell attack as an action on your next turn (and subsequent turns until you hit or lose {@status Concentration})."
+      ],
+      "entriesHigherLevel": [
+        {
+          "type": "entries",
+          "name": "Using a Higher-Level Spell Slot",
+          "entries": [
+            "The damage increases by {@dice 1d12} for each spell slot level above 3."
+          ]
+        }
+      ],
+      "damageInflict": [
+        "poison"
+      ],
+      "conditionInflict": [
+        "poisoned"
+      ],
+      "spellAttack": [
+        "M"
+      ],
+      "savingThrow": [
+        "constitution"
+      ]
+    },
+    {
+      "name": "Toxic Miasma",
+      "source": "BREW",
+      "level": 4,
+      "school": "T",
+      "time": [
+        {
+          "number": 1,
+          "unit": "action"
+        }
+      ],
+      "range": {
+        "type": "cone",
+        "distance": {
+          "type": "feet",
+          "amount": 30
+        }
+      },
+      "components": {
+        "v": true,
+        "s": true
+      },
+      "duration": [
+        {
+          "type": "timed",
+          "duration": {
+            "type": "round",
+            "amount": 1
+          }
+        }
+      ],
+      "entries": [
+        "A billowing wave of virulent fumes erupts from your outstretched hand in a 30-foot {@rule Cone [Area of Effect]|Cone}. Each creature in the Cone makes a Constitution saving throw. On a failed save, a creature takes {@damage 4d12} Poison damage and has the {@condition Poisoned} condition until the start of its next turn. On a successful save, a creature takes half as much damage only.",
+        "The Cone remains {@variantrule Lightly Obscured} by lingering fumes until the start of your next turn, and any creature that ends its turn in the area takes {@damage 2d4} Poison damage."
+      ],
+      "damageInflict": [
+        "poison"
+      ],
+      "conditionInflict": [
+        "poisoned"
+      ],
+      "savingThrow": [
+        "constitution"
+      ],
+      "areaTags": [
+        "N"
+      ]
+    },
+    {
+      "name": "Water Cannon",
+      "source": "BREW",
+      "level": 3,
+      "school": "C",
+      "time": [
+        {
+          "number": 1,
+          "unit": "action"
+        }
+      ],
+      "range": {
+        "type": "line",
+        "distance": {
+          "type": "feet",
+          "amount": 40
+        }
+      },
+      "components": {
+        "v": true,
+        "s": true
+      },
+      "duration": [
+        {
+          "type": "instant"
+        }
+      ],
+      "entries": [
+        "You unleash a pressurized torrent of water in a 40-foot-long, 5-foot-wide {@rule Line [Area of Effect]|Line} originating from you. Each creature in the Line makes a Strength saving throw. On a failed save, a creature takes {@damage 6d6} Bludgeoning damage and is pushed to an unoccupied space at the far end of the Line; if its path is blocked by a wall or another creature, it stops in the closest unoccupied space, takes an extra {@damage 2d6} Bludgeoning damage, and has the {@condition Prone} condition. On a successful save, a creature takes half as much damage only."
+      ],
+      "entriesHigherLevel": [
+        {
+          "type": "entries",
+          "name": "Using a Higher-Level Spell Slot",
+          "entries": [
+            "The initial damage increases by {@dice 1d6} for each spell slot level above 3."
+          ]
+        }
+      ],
+      "damageInflict": [
+        "bludgeoning"
+      ],
+      "conditionInflict": [
+        "prone"
+      ],
+      "savingThrow": [
+        "strength"
+      ],
+      "miscTags": [
+        "FMV"
+      ],
+      "areaTags": [
+        "L"
+      ]
+    },
+    {
+      "name": "Mirror Army",
+      "source": "BREW",
+      "level": 4,
+      "school": "I",
+      "time": [
+        {
+          "number": 1,
+          "unit": "action"
+        }
+      ],
+      "range": {
+        "type": "point",
+        "distance": {
+          "type": "feet",
+          "amount": 30
+        }
+      },
+      "components": {
+        "v": true,
+        "s": true
+      },
+      "duration": [
+        {
+          "type": "timed",
+          "duration": {
+            "type": "minute",
+            "amount": 1
+          }
+        }
+      ],
+      "entries": [
+        "An illusory duplicate appears in the space of each ally of your choice that you can see within range. Until the spell ends, each duplicate moves with its creature and mimics its actions, shifting position so it's impossible to track which image is real.",
+        "Each time a creature hits an affected ally with an attack roll during the spell's duration, roll a {@dice d6} if that ally still has a duplicate. On a roll of 4 or higher, the duplicate is hit instead of the ally, and the duplicate is destroyed. The duplicates otherwise ignore all other damage and effects. The spell ends when all duplicates are destroyed.",
+        "A creature is unaffected by this spell if it has the {@condition Blinded} condition, {@sense Blindsight}, or {@sense Truesight}."
+      ],
+      "miscTags": [
+        "SGT"
+      ]
+    },
+    {
+      "name": "Deja Vu",
+      "source": "BREW",
+      "level": 0,
+      "school": "D",
+      "time": [
+        {
+          "number": 1,
+          "unit": "action"
+        }
+      ],
+      "range": {
+        "type": "point",
+        "distance": {
+          "type": "feet",
+          "amount": 60
+        }
+      },
+      "components": {
+        "v": true,
+        "s": true
+      },
+      "duration": [
+        {
+          "type": "instant"
+        }
+      ],
+      "entries": [
+        "You fracture a sliver of time around one creature you can see within range. The target must succeed on a Wisdom saving throw or take {@damage 1d6} Force damage. Until the start of your next turn, the first time the target takes damage from a source other than this spell, the fractured moment snaps back, dealing an extra {@damage 1d4} Force damage."
+      ],
+      "entriesHigherLevel": [
+        {
+          "type": "entries",
+          "name": "Cantrip Upgrade",
+          "entries": [
+            "Both damages increase when you reach levels 5 ({@damage 2d6} and {@damage 2d4}), 11 ({@damage 3d6} and {@damage 3d4}), and 17 ({@damage 4d6} and {@damage 4d4})."
+          ]
+        }
+      ],
+      "damageInflict": [
+        "force"
+      ],
+      "savingThrow": [
+        "wisdom"
+      ],
+      "miscTags": [
+        "SGT"
+      ]
+    },
+    {
+      "name": "Temporal Stutter",
+      "source": "BREW",
+      "level": 1,
+      "school": "D",
+      "time": [
+        {
+          "number": 1,
+          "unit": "action"
+        }
+      ],
+      "range": {
+        "type": "point",
+        "distance": {
+          "type": "feet",
+          "amount": 60
+        }
+      },
+      "components": {
+        "v": true,
+        "s": true
+      },
+      "duration": [
+        {
+          "type": "instant"
+        }
+      ],
+      "entries": [
+        "You jolt one creature you can see within range out of time's flow. The target makes a Constitution saving throw. On a failed save, it takes {@damage 2d8} Force damage and falls briefly out of sync: until the end of its next turn, it can't take {@rule Reaction|Reactions}, and on its turn it can take either an action or a {@rule Bonus Action}, not both. On a successful save, it takes half as much damage only."
+      ],
+      "entriesHigherLevel": [
+        {
+          "type": "entries",
+          "name": "Using a Higher-Level Spell Slot",
+          "entries": [
+            "The damage increases by {@dice 1d8} for each spell slot level above 1."
+          ]
+        }
+      ],
+      "damageInflict": [
+        "force"
+      ],
+      "savingThrow": [
+        "constitution"
+      ],
+      "miscTags": [
+        "SGT"
+      ]
+    },
+    {
+      "name": "Stone Fist",
+      "source": "BREW",
+      "level": 1,
+      "school": "T",
+      "time": [
+        {
+          "number": 1,
+          "unit": "action"
+        }
+      ],
+      "range": {
+        "type": "point",
+        "distance": {
+          "type": "self"
+        }
+      },
+      "components": {
+        "v": true,
+        "s": true
+      },
+      "duration": [
+        {
+          "type": "timed",
+          "duration": {
+            "type": "round",
+            "amount": 1
+          }
+        }
+      ],
+      "entries": [
+        "You turn your hand and forearm (or a similar appendage) to solid stone until the start of your next turn. As part of casting the spell, make a melee spell attack against one creature within your reach. On a hit, the target takes {@damage 2d10} Bludgeoning damage.",
+        "Until the start of your next turn, when you take Piercing or Slashing damage from an attack, you can take a {@rule Reaction} to gain {@rule Resistance} to damage from that attack."
+      ],
+      "entriesHigherLevel": [
+        {
+          "type": "entries",
+          "name": "Using a Higher-Level Spell Slot",
+          "entries": [
+            "The damage increases by {@dice 1d10} for each spell slot level above 1."
+          ]
+        }
+      ],
+      "damageInflict": [
+        "bludgeoning"
+      ],
+      "spellAttack": [
+        "M"
+      ]
+    },
+    {
+      "name": "Fire Cyclone",
+      "source": "BREW",
+      "level": 3,
+      "school": "V",
+      "time": [
+        {
+          "number": 1,
+          "unit": "action"
+        }
+      ],
+      "range": {
+        "type": "point",
+        "distance": {
+          "type": "feet",
+          "amount": 60
+        }
+      },
+      "components": {
+        "v": true,
+        "s": true,
+        "m": "a pinch of ashes from a forest fire"
+      },
+      "duration": [
+        {
+          "type": "timed",
+          "duration": {
+            "type": "minute",
+            "amount": 1
+          },
+          "concentration": true
+        }
+      ],
+      "entries": [
+        "A cyclone of whipping flames forms at a point you can see within range, with a radius of 5 feet and a height of 30 feet.",
+        "When a creature enters the cyclone for the first time on a turn or starts its turn there, it makes a Strength saving throw. On a failed save, the creature takes {@damage 3d6} Fire damage and, if it is entirely inside the cyclone, is flung 15 feet straight up and lands 15 feet away in a random horizontal direction. On a successful save, the creature takes half as much damage only.",
+        "The cyclone also draws in creatures outside it. A creature that starts its turn within 30 feet of the cyclone's center must spend 2 feet of movement (or 3 feet if it is flying) for every 1 foot it moves away from the cyclone. A creature that starts its turn outside the cyclone but within 10 feet of its center must also succeed on a Strength saving throw or be pulled 5 feet toward the center."
+      ],
+      "entriesHigherLevel": [
+        {
+          "type": "entries",
+          "name": "Using a Higher-Level Spell Slot",
+          "entries": [
+            "The damage increases by {@damage 1d6}, and both the height of the cyclone and the distance a creature is flung upward increase by 5 feet, for each spell slot level above 3."
+          ]
+        }
+      ],
+      "damageInflict": [
+        "fire"
+      ],
+      "savingThrow": [
+        "strength"
+      ],
+      "miscTags": [
+        "FMV",
+        "SGT"
+      ],
+      "areaTags": [
+        "Y"
+      ]
+    },
+    {
+      "name": "Acid Rain",
+      "source": "BREW",
+      "level": 5,
+      "school": "T",
+      "time": [
+        {
+          "number": 1,
+          "unit": "action"
+        }
+      ],
+      "range": {
+        "type": "point",
+        "distance": {
+          "type": "feet",
+          "amount": 300
+        }
+      },
+      "components": {
+        "v": true,
+        "s": true
+      },
+      "duration": [
+        {
+          "type": "timed",
+          "duration": {
+            "type": "minute",
+            "amount": 1
+          },
+          "concentration": true
+        }
+      ],
+      "entries": [
+        "Acid rain falls in a 40-foot-radius, 60-foot-high {@rule Cylinder [Area of Effect]|Cylinder} centered on a point you choose within range. When a creature enters the Cylinder for the first time on a turn or starts its turn there, it makes a Dexterity saving throw. On a failed save, the creature takes {@damage 6d4} Acid damage and is covered in acid. On a successful save, the creature takes half as much damage only.",
+        "A creature covered in acid takes {@damage 3d4} Acid damage at the end of each of its turns. The creature, or another creature within 5 feet of it, can take an action to clear away the acid."
+      ],
+      "damageInflict": [
+        "acid"
+      ],
+      "savingThrow": [
+        "dexterity"
+      ],
+      "areaTags": [
+        "Y"
       ]
     }
   ]

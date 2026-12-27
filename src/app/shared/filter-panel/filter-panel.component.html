@@ -17,7 +17,7 @@
   </button>
   <!-- the open panel has its own reset -->
   @if (active() && !open()) {
-    <button type="button" class="btn btn-sm btn-link display-clear-btn filter-panel-reset d-lg-none" (click)="cleared.emit()">
+    <button type="button" class="btn btn-sm display-clear-btn filter-panel-reset d-lg-none" (click)="cleared.emit()">
       Reset
     </button>
   }

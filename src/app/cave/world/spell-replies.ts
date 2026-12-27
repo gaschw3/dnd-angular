@@ -9,7 +9,7 @@ const ANTIMAGIC_TURNS = 4;
 const SCRATCHED = 'You leave a mark on the rock. Somebody might wonder about it one day.';
 
 export const SPELLS: CaveWorld['spells'] = {
-  likeCommands: ['force dart', 'force push', 'move earth', 'play dead', 'read object', 'remove curse', 'dust cyclone', 'speak with animals', 'speak with dead', 'speak with nature', 'speak with plants', 'stoke fury', 'turn aside'],
+  likeCommands: ['force dart', 'force push', 'force spray', 'move earth', 'play dead', 'read object', 'remove curse', 'dust cyclone', 'speak with animals', 'speak with dead', 'speak with nature', 'speak with plants', 'stoke fury', 'turn aside'],
   tags: tagsOf,
   before: ctx => payMana(ctx) ?? feedEngine(ctx),
 

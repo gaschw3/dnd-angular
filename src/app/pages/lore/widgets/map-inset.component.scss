@@ -1,10 +1,12 @@
+@use '../lore-shared' as lore;
+
 .lore-map-inset {
   clear: both;
   margin: 1.4rem 0;
   padding: 0.95rem 1.2rem;
-  border-radius: 0.55rem;
+  border-radius: var(--bs-border-radius-lg);
   border: 1px solid color-mix(in srgb, var(--theme-primary) 32%, transparent);
-  background: color-mix(in srgb, var(--theme-surface-subtle) 65%, transparent);
+  background: var(--lore-surface);
 }
 
 .lore-map-inset-head {
@@ -26,24 +28,9 @@
   color: var(--theme-header-color);
 }
 
-.lore-map-inset-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  padding: 0.26rem 0.72rem;
-  border-radius: 999px;
-  border: 1px solid color-mix(in srgb, var(--theme-primary) 50%, transparent);
-  background: color-mix(in srgb, var(--theme-primary) 14%, transparent);
-  color: var(--theme-text-color);
-  font-size: 0.82rem;
-  font-weight: 600;
-  text-decoration: none;
-  transition: background-color 0.15s ease, color 0.15s ease;
-
-  &:hover {
-    background: var(--theme-primary);
-    color: var(--theme-on-primary);
-  }
+// a. prefix beats ".theme-container a"
+a.lore-map-inset-link {
+  @include lore.action-pill;
 }
 
 .lore-map-inset-summary {

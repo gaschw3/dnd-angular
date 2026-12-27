@@ -70,8 +70,7 @@ import { LoreBlocksComponent } from '../lore-blocks/lore-blocks.component';
         }
       </div>
     </section>
-  `,
-  styleUrls: ['./piety.component.scss']
+  `
 })
 export class LorePietyComponent {
   readonly widget = input.required<LoreWidget>();

@@ -22,8 +22,7 @@ import { LoreBlocksComponent } from '../lore-blocks/lore-blocks.component';
       }
       <app-lore-blocks [blocks]="widget().body" [nested]="true" />
     </aside>
-  `,
-  styleUrls: ['./callout.component.scss']
+  `
 })
 export class LoreCalloutComponent {
   readonly widget = input.required<LoreWidget>();

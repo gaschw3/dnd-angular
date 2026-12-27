@@ -1,0 +1,144 @@
+// Shared tokens and mixins for /lore and /lore/:slug (loaded lazily via lore-styles.scss).
+
+:root {
+  // Vermilion for the chop seals on koan posts and the koan widget
+  --lore-seal: color-mix(in srgb, #a8322d 82%, var(--theme-primary));
+  --lore-draft-accent: #e09f3e;
+  --lore-border: color-mix(in srgb, var(--theme-text-color) 16%, transparent);
+  --lore-border-subtle: color-mix(in srgb, var(--theme-text-color) 12%, transparent);
+  --lore-surface: color-mix(in srgb, var(--theme-surface-subtle) 50%, transparent);
+  --lore-parchment-bg: color-mix(in srgb, #e6d5b2 20%, var(--theme-surface-subtle));
+  --lore-parchment-border: color-mix(in srgb, #b89554 45%, transparent);
+}
+
+// Block-level framed widget container
+@mixin widget-box($radius: var(--bs-border-radius-lg), $bg: var(--lore-surface), $border: var(--lore-border), $margin: 1.5rem 0) {
+  clear: both;
+  margin: $margin;
+  border: 1px solid $border;
+  border-radius: $radius;
+  overflow: hidden;
+  background: $bg;
+}
+
+// Title bar atop interactive widgets (flame-test, planes)
+@mixin widget-header {
+  padding: 0.7rem 1.1rem;
+  border-bottom: 1px solid var(--lore-border-subtle);
+  background: color-mix(in srgb, var(--theme-surface-subtle) 82%, transparent);
+}
+
+@mixin widget-title {
+  font-weight: 700;
+  font-size: 0.92rem;
+  letter-spacing: 0.03em;
+  color: var(--theme-header-color);
+}
+
+// Small uppercase section/meta label
+@mixin micro-label($size: 0.74rem, $spacing: 0.06em) {
+  font-size: $size;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: $spacing;
+}
+
+// Dashed amber draft indicator (hub card pill and inline reader tag)
+@mixin draft-badge($padding: 0.14rem 0.55rem, $size: 0.7rem) {
+  padding: $padding;
+  border-radius: 999px;
+  border: 1px dashed color-mix(in srgb, var(--lore-draft-accent) 72%, transparent);
+  background: color-mix(in srgb, var(--lore-draft-accent) 16%, transparent);
+  color: color-mix(in srgb, var(--lore-draft-accent) 72%, var(--theme-text-color));
+  @include micro-label($size, 0.05em);
+}
+
+// Primary-tinted pill link or action button that fills with --theme-primary on hover
+@mixin action-pill($padding: 0.26rem 0.72rem, $border-alpha: 50%, $bg-alpha: 14%) {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: $padding;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--theme-primary) $border-alpha, transparent);
+  background: color-mix(in srgb, var(--theme-primary) $bg-alpha, transparent);
+  color: var(--theme-text-color);
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.15s ease, color 0.15s ease;
+
+  &:hover,
+  &:focus-visible {
+    background: var(--theme-primary);
+    color: var(--theme-on-primary);
+  }
+}
+
+// Click-to-zoom image wrapper with circular zoom badge in the bottom-right corner
+@mixin zoom-trigger($zoom-selector) {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: zoom-in;
+  overflow: hidden;
+
+  &:hover img,
+  &:focus-visible img {
+    transform: scale(1.015);
+  }
+
+  &:hover #{$zoom-selector},
+  &:focus-visible #{$zoom-selector} {
+    opacity: 1;
+  }
+}
+
+@mixin zoom-badge($size: 2rem, $inset: 0.55rem) {
+  position: absolute;
+  right: $inset;
+  bottom: $inset;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: $size;
+  height: $size;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.64);
+  color: #fff;
+  opacity: 0;
+  transition: opacity 0.18s ease;
+  pointer-events: none;
+}
+
+// Reset for <summary> disclosure triggers
+@mixin disclosure-trigger {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  list-style: none;
+
+  &::-webkit-details-marker {
+    display: none;
+  }
+}
+
+// Vermilion chop seal stamp (koan post footer and koan widget header)
+@mixin chop-seal($size: 2rem, $radius: 0.16rem) {
+  display: grid;
+  place-items: center;
+  width: $size;
+  height: $size;
+  border: 1.5px solid var(--lore-seal);
+  border-radius: $radius;
+  color: var(--lore-seal);
+  background: color-mix(in srgb, var(--lore-seal) 8%, transparent);
+  font-weight: 700;
+  line-height: 1;
+}
