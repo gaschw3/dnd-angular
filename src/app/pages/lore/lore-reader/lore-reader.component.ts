@@ -19,21 +19,18 @@ import {
   faList,
   faLocationDot,
   faTag,
-  faThumbtack,
   faXmark
 } from '@fortawesome/free-solid-svg-icons';
 
 import {
   LORE_CATEGORY_LABELS,
   LORE_CATEGORY_SINGULAR,
-  LoreArticle,
-  loreSubtitle
+  LoreArticle
 } from 'src/app/models/lore';
 import { RichTextPipe } from 'src/app/pipes/rich-text.pipe';
 import { IconComponent } from 'src/app/shared/icon/icon.component';
 import { showServerError } from 'src/app/shared/helpers/navigation';
 import { loadStylesheet } from 'src/app/shared/helpers/stylesheet';
-import { BookmarksService } from 'src/app/shared/services/bookmarks.service';
 import { DndDataService } from 'src/app/shared/services/dnd-data.service';
 import { LoreBlocksComponent } from '../lore-blocks/lore-blocks.component';
 import { LoreLightbox } from '../lore-lightbox';
@@ -59,7 +56,6 @@ export class LoreReaderComponent {
   readonly faList = faList;
   readonly faLocationDot = faLocationDot;
   readonly faTag = faTag;
-  readonly faThumbtack = faThumbtack;
   readonly faXmark = faXmark;
 
   readonly categoryLabels = LORE_CATEGORY_LABELS;
@@ -70,7 +66,6 @@ export class LoreReaderComponent {
   private readonly data = inject(DndDataService);
   private readonly titleService = inject(Title);
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
-  readonly bookmarks = inject(BookmarksService);
 
   readonly loading = signal(true);
   readonly lightbox = inject(LoreLightbox).image;
@@ -134,11 +129,6 @@ export class LoreReaderComponent {
   private readonly proseCol = viewChild<ElementRef<HTMLElement>>('proseCol');
   private readonly railEl = viewChild<ElementRef<HTMLElement>>('railEl');
   private readonly railMeta = viewChild<ElementRef<HTMLElement>>('railMeta');
-
-  readonly isPinned = computed(() => {
-    const art = this.article();
-    return art ? this.bookmarks.isBookmarked(`/lore/${art.id}`) : false;
-  });
 
   constructor() {
     loadStylesheet('lore.css').pipe(catchError(() => EMPTY), takeUntilDestroyed()).subscribe();
@@ -261,20 +251,6 @@ export class LoreReaderComponent {
 
     this.notePositions.set(positions);
     this.railMinHeight.set(Math.ceil(minTop));
-  }
-
-  togglePin(): void {
-    const art = this.article();
-    if (!art) {
-      return;
-    }
-    this.bookmarks.toggle({
-      id: `lore:${art.id}`,
-      name: art.title,
-      category: 'Lore',
-      route: `/lore/${art.id}`,
-      subtitle: loreSubtitle(art)
-    });
   }
 
   openHeroLightbox(): void {

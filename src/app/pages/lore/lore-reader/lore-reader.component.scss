@@ -14,7 +14,7 @@
   align-items: center;
   gap: 0.5rem;
   margin-bottom: 0.85rem;
-  font-size: 0.9rem;
+  font-size: var(--text-sm);
 }
 
 a.lore-back-link,
@@ -35,32 +35,6 @@ a.lore-crumb-cat {
   opacity: 0.5;
 }
 
-.lore-pin-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  padding: 0.28rem 0.78rem;
-  border-radius: 999px;
-  border: 1px solid color-mix(in srgb, var(--theme-text-color) 24%, transparent);
-  background: color-mix(in srgb, var(--theme-surface-subtle) 60%, transparent);
-  color: var(--theme-text-color);
-  font-size: 0.82rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
-
-  &:hover {
-    border-color: var(--theme-primary);
-    color: var(--theme-primary);
-  }
-
-  &.is-pinned {
-    border-color: var(--theme-primary);
-    background: var(--theme-primary);
-    color: var(--theme-on-primary);
-  }
-}
-
 .lore-sheet {
   overflow: hidden;
   border: 1px solid var(--lore-border);
@@ -70,7 +44,7 @@ a.lore-crumb-cat {
 .lore-draft-tag {
   display: inline-block;
   margin-left: 0.4rem;
-  @include lore.draft-badge(0.04rem 0.4rem, 0.66rem);
+  @include lore.draft-badge(0.04rem 0.4rem);
   font-family: var(--bs-body-font-family);
   vertical-align: middle;
 }
@@ -100,7 +74,7 @@ a.lore-crumb-cat {
 
 .lore-hero-caption {
   padding: 0.55rem 1.25rem;
-  font-size: 0.84rem;
+  font-size: var(--text-sm);
   font-style: italic;
   text-align: center;
   color: color-mix(in srgb, var(--theme-text-color) 78%, transparent);
@@ -134,7 +108,7 @@ a.lore-crumb-cat {
 
 .lore-mobile-meta-icon {
   color: var(--theme-primary);
-  font-size: 0.86rem;
+  font-size: var(--text-sm);
   flex-shrink: 0;
 }
 
@@ -142,14 +116,14 @@ a.lore-crumb-cat {
   flex: 1;
   min-width: 0;
   font-family: var(--theme-header-font);
-  font-size: 0.84rem;
+  font-size: var(--text-sm);
   text-transform: uppercase;
   letter-spacing: 0.06em;
   color: var(--theme-header-color);
 }
 
 .lore-mobile-meta-chevron {
-  font-size: 0.78rem;
+  font-size: var(--text-xs);
   opacity: 0.75;
   flex-shrink: 0;
   transition: transform 0.2s ease;
@@ -201,14 +175,14 @@ a.lore-crumb-cat {
   background: color-mix(in srgb, var(--theme-primary) 18%, transparent);
   border: 1px solid color-mix(in srgb, var(--theme-primary) 42%, transparent);
   color: var(--theme-primary);
-  font-size: 0.76rem;
+  font-size: var(--text-xs);
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.08em;
 }
 
 .lore-meta-chip {
-  font-size: 0.82rem;
+  font-size: var(--text-sm);
   padding: 0.16rem 0.58rem;
   border-radius: 999px;
   background: color-mix(in srgb, var(--theme-surface-subtle) 75%, transparent);
@@ -235,7 +209,7 @@ a.lore-crumb-cat {
   flex-wrap: wrap;
   align-items: center;
   gap: 0.45rem 1.2rem;
-  font-size: 0.88rem;
+  font-size: var(--text-sm);
   color: color-mix(in srgb, var(--theme-text-color) 76%, transparent);
 }
 
@@ -261,7 +235,7 @@ a.lore-tag {
   border: 1px solid color-mix(in srgb, var(--theme-text-color) 18%, transparent);
   background: var(--lore-surface);
   color: var(--theme-text-color);
-  font-size: 0.78rem;
+  font-size: var(--text-xs);
   text-decoration: none;
 
   &:hover {
@@ -385,7 +359,7 @@ a.lore-tag {
   border: 1px solid var(--lore-border);
   background: var(--lore-surface);
   border-radius: var(--bs-border-radius);
-  font-size: 0.83rem;
+  font-size: var(--text-sm);
   line-height: 1.48;
   color: color-mix(in srgb, var(--theme-text-color) 86%, transparent);
   cursor: pointer;
@@ -409,7 +383,7 @@ a.lore-tag {
   flex: 0 0 auto;
   min-width: 1.25rem;
   font-weight: 700;
-  font-size: 0.78rem;
+  font-size: var(--text-xs);
   color: var(--theme-primary);
 }
 
@@ -427,7 +401,7 @@ a.lore-tag {
   gap: 0.45rem;
   margin: 0 0 0.75rem;
   font-family: var(--theme-header-font);
-  font-size: 0.92rem;
+  font-size: 1rem;
   text-transform: uppercase;
   letter-spacing: 0.06em;
   color: var(--theme-header-color);
@@ -450,7 +424,7 @@ a.lore-tag {
   }
 
   dt {
-    font-size: 0.74rem;
+    font-size: var(--text-xs);
     text-transform: uppercase;
     letter-spacing: 0.07em;
     opacity: 0.72;
@@ -459,7 +433,7 @@ a.lore-tag {
 
   dd {
     margin: 0;
-    font-size: 0.92rem;
+    font-size: var(--text-sm);
     line-height: 1.45;
   }
 }
@@ -471,7 +445,7 @@ a.lore-tag {
   display: flex;
   flex-direction: column;
   gap: 0.35rem;
-  font-size: 0.88rem;
+  font-size: var(--text-sm);
 
   a {
     color: color-mix(in srgb, var(--theme-text-color) 85%, transparent);
@@ -485,12 +459,12 @@ a.lore-tag {
 
   .lore-toc-lvl-3 {
     padding-left: 0.85rem;
-    font-size: 0.84rem;
+    font-size: var(--text-sm);
   }
 
   .lore-toc-lvl-4 {
     padding-left: 1.55rem;
-    font-size: 0.8rem;
+    font-size: var(--text-xs);
     opacity: 0.88;
   }
 }
@@ -510,7 +484,7 @@ a.lore-place-chip {
 .lore-backlink-list {
   margin: 0;
   padding-left: 1.1rem;
-  font-size: 0.88rem;
+  font-size: var(--text-sm);
 
   li {
     margin-bottom: 0.3rem;
@@ -557,7 +531,7 @@ a.lore-seq-card {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  font-size: 0.76rem;
+  font-size: var(--text-xs);
   text-transform: uppercase;
   letter-spacing: 0.08em;
   color: var(--theme-primary);
@@ -803,14 +777,14 @@ a.lore-seq-card {
 .lore-lightbox-caption {
   margin: 0;
   color: #e6eaef;
-  font-size: 0.92rem;
+  font-size: var(--text-sm);
   font-style: italic;
 }
 
 .lore-lightbox-credit {
   margin: 0;
   color: rgba(230, 234, 239, 0.72);
-  font-size: 0.8rem;
+  font-size: var(--text-xs);
 
   a {
     color: inherit;

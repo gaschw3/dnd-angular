@@ -15,16 +15,6 @@
       <a class="lore-crumb-cat" routerLink="/lore" [queryParams]="{ category: art.category }">
         {{ categoryLabels[art.category] }}
       </a>
-      <button
-        type="button"
-        class="lore-pin-btn ms-auto"
-        [class.is-pinned]="isPinned()"
-        [attr.aria-pressed]="isPinned()"
-        (click)="togglePin()"
-      >
-        <fa-icon [icon]="faThumbtack" aria-hidden="true" />
-        <span>{{ isPinned() ? 'Pinned' : 'Pin' }}</span>
-      </button>
     </nav>
 
     <div class="lore-sheet card">

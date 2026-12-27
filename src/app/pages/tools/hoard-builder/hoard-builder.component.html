@@ -172,20 +172,11 @@
             </div>
             @if (hasResults()) {
               <div class="d-flex flex-wrap align-items-center gap-2">
-                <button
-                  type="button"
-                  class="display-chip-btn"
-                  [class.active]="showDetails()"
-                  [attr.aria-pressed]="showDetails()"
-                  (click)="toggleDetails()"
-                >
-                  Roll Details
-                </button>
-                <button type="button" class="btn btn-sm btn-success d-inline-flex align-items-center gap-1" (click)="copyResults()">
+                <button type="button" class="btn btn-success d-inline-flex align-items-center gap-1" (click)="copyResults()">
                   <fa-icon [icon]="copied() ? faCheck : faCopy" aria-hidden="true" />
                   {{ copied() ? 'Copied!' : 'Copy' }}
                 </button>
-                <button type="button" class="btn btn-sm btn-warning d-inline-flex align-items-center gap-1" (click)="clear()">
+                <button type="button" class="btn btn-warning d-inline-flex align-items-center gap-1" (click)="clear()">
                   <fa-icon [icon]="faRotateLeft" aria-hidden="true" />
                   Clear
                 </button>
@@ -196,7 +187,7 @@
           @if (!hasResults()) {
             <p class="opacity-75 mb-0">Roll a trove or single valuable to see it here.</p>
           } @else {
-            <div class="tr-total display-result-row mb-3">
+            <div class="tr-total display-result-row mb-2">
               <span class="tr-total-label">Total</span>
               <strong><span [class]="'text--' + totalDisplay().coin">{{ totalDisplay().text }}</span></strong>
               @if (coinRows().length && rows().length) {
@@ -205,6 +196,18 @@
                   <span [class]="'text--' + itemsTotalDisplay().coin">{{ itemsTotalDisplay().text }}</span> in valuables
                 </small>
               }
+            </div>
+
+            <div class="form-check form-switch mb-2">
+              <input
+                class="form-check-input"
+                type="checkbox"
+                role="switch"
+                id="tr-show-details"
+                [checked]="showDetails()"
+                (change)="toggleDetails()"
+              />
+              <label class="form-check-label" for="tr-show-details">Roll Details</label>
             </div>
 
             @if (coinViews().length) {

@@ -153,27 +153,27 @@
       <!-- Current Encounter Card -->
       <div class="card mb-3">
         <div class="card-body">
-          <div class="d-flex justify-content-between align-items-center mb-2 gap-2">
-            <h2 class="h5 mb-0">
-              Current Encounter
-              @if (totalMonsterCount() > 0) {
-                <small class="opacity-75 ms-1">({{ totalMonsterCount() }})</small>
+          <div class="d-flex flex-wrap justify-content-between align-items-center mb-2 gap-2">
+            <div>
+              <h2 class="h5 mb-0">Current Encounter</h2>
+              @if (totalMonsterCount(); as count) {
+                <small class="opacity-75">{{ count }} {{ count === 1 ? 'monster' : 'monsters' }}</small>
               }
-            </h2>
+            </div>
             <div class="d-flex gap-1">
               <button
                 type="button"
-                class="btn btn-sm btn-success"
+                class="btn btn-success d-inline-flex align-items-center gap-1"
                 [disabled]="currEncounter().length === 0"
                 (click)="copyEncounterSummary()"
                 title="Copy encounter summary"
               >
                 <fa-icon [icon]="copied() ? faCheck : faCopy" aria-hidden="true" />
-                {{ copied() ? ' Copied!' : ' Copy' }}
+                {{ copied() ? 'Copied!' : 'Copy' }}
               </button>
               <button
                 type="button"
-                class="btn btn-sm display-reset-btn"
+                class="btn display-reset-btn d-inline-flex align-items-center gap-1"
                 [class.btn-warning]="currEncounter().length > 0"
                 [class.btn-outline-secondary]="currEncounter().length === 0"
                 [disabled]="currEncounter().length === 0"
