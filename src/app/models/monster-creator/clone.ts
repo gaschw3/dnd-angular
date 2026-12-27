@@ -2,29 +2,30 @@ import { Action, DamageEntry, MonsterSpeed, RawMonster } from 'src/app/models/mo
 import { abilityModifier } from 'src/app/shared/helpers/format.utils';
 import { getProficiencyBonus } from 'src/app/shared/helpers/monster/monster.utils';
 import { isBaselineCr } from './baseline';
-import { isNamed, selfReplacer } from './borrow';
 import { mapEntryText } from './entry-text';
 import { CREATURE_TYPES, defaultsFor } from './kinds';
+import { isNamed, selfReplacer } from './names';
 import { styleOf } from './roles';
-import { HIT_DICE, SKILL_ABILITIES, draftBasis, usualAc, usualHp, usualInitiative, usualScores } from './stats';
+import { originSpells } from './spells';
+import { HIT_DICE, SKILL_ABILITIES, combatNumbers, usualAc, usualHp, usualInitiative, usualScores } from './stats';
 import {
   ABILITIES,
   ABILITY_KINDS,
+  ALIGNMENT_CODES,
   Ability,
   AbilityKind,
   AddedSpell,
+  DEFENSE_KEYS,
+  DefenseKey,
   DraftAbility,
-  DraftSpells,
   MonsterChoices,
   MonsterDraft,
   MonsterOrigin,
-  RoleId,
   Scores,
   SpellBucket,
-  SpellListId
+  SpellListId,
+  StyleId
 } from './types';
-
-const VALID_ALIGNMENTS = new Set(['A', 'U', 'LG', 'NG', 'CG', 'LN', 'N', 'CN', 'LE', 'NE', 'CE']);
 
 function primaryType(type: RawMonster['type']): string {
   const base = type && typeof type === 'object' ? type.type : type;
@@ -38,7 +39,7 @@ function alignmentCode(alignment: RawMonster['alignment']): string {
     return 'N';
   }
   const code = alignment.join('').toUpperCase();
-  return VALID_ALIGNMENTS.has(code) ? code : 'N';
+  return ALIGNMENT_CODES.has(code) ? code : 'N';
 }
 
 function formatRawSpeed(speed: MonsterSpeed): string {
@@ -60,35 +61,28 @@ function defenseList(list: DamageEntry[] | undefined): string[] {
       return [entry.special];
     }
     const note = entry.note?.replace(/^\((.*)\)$/, '$1');
-    const types = [...(entry.resist ?? []), ...(entry.immune ?? []), ...(entry.vulnerable ?? []), ...(entry.conditionImmune ?? [])];
+    const types = DEFENSE_KEYS.flatMap(key => entry[key] ?? []);
     return types.map(type => `${type.toLowerCase()}${note ? ` (${note})` : ''}`);
   });
 }
 
-function inferSpellList(raw: RawMonster, type: string): SpellListId {
-  if (!raw.spellcasting?.length) {
-    return 'none';
-  }
-  const header = (raw.spellcasting[0].headerEntries ?? []).join(' ');
-  if (/Intelligence/i.test(header)) {
-    return 'arcane';
-  }
-  if (/Wisdom/i.test(header)) {
-    return type === 'beast' || type === 'plant' || type === 'fey' || type === 'elemental' ? 'primal' : 'divine';
-  }
-  if (/Charisma/i.test(header)) {
-    return 'arcane';
-  }
-  return 'arcane';
-}
-
-const CASTING_ABILITIES: Readonly<Record<string, Ability>> = { Intelligence: 'int', Wisdom: 'wis', Charisma: 'cha' };
+const CASTING_ABILITIES: Readonly<Record<string, Ability>> = { intelligence: 'int', wisdom: 'wis', charisma: 'cha' };
 
 function castingOf(raw: RawMonster): { ability?: Ability; dc?: number } {
   const header = (raw.spellcasting?.[0].headerEntries ?? []).join(' ');
-  const ability = /Intelligence|Wisdom|Charisma/.exec(header)?.[0];
+  const ability = /Intelligence|Wisdom|Charisma/i.exec(header)?.[0];
   const dc = /save {@dc (\d+)}/.exec(header)?.[1];
-  return { ability: ability ? CASTING_ABILITIES[ability] : undefined, dc: dc ? Number(dc) : undefined };
+  return { ability: ability ? CASTING_ABILITIES[ability.toLowerCase()] : undefined, dc: dc ? Number(dc) : undefined };
+}
+
+function inferSpellList(raw: RawMonster, type: string, ability?: Ability): SpellListId {
+  if (!raw.spellcasting?.length) {
+    return 'none';
+  }
+  if (ability === 'wis') {
+    return type === 'beast' || type === 'plant' || type === 'fey' || type === 'elemental' ? 'primal' : 'divine';
+  }
+  return 'arcane';
 }
 
 function inferMainAbility(raw: RawMonster, spellList: SpellListId): Ability {
@@ -96,18 +90,18 @@ function inferMainAbility(raw: RawMonster, spellList: SpellListId): Ability {
   return candidates.reduce((best, ability) => ((raw[ability] ?? 10) > (raw[best] ?? 10) ? ability : best), candidates[0]);
 }
 
-function inferRoleAndStyle(raw: RawMonster, spellList: SpellListId, mainAbility: Ability): { role: RoleId; style: string } {
+function inferStyle(raw: RawMonster, spellList: SpellListId, mainAbility: Ability): StyleId {
   if (spellList !== 'none' && (mainAbility === 'int' || mainAbility === 'wis' || mainAbility === 'cha')) {
-    return { role: 'caster', style: 'blaster' };
+    return 'blaster';
   }
   const walk = typeof raw.speed.walk === 'number' ? raw.speed.walk : (raw.speed.walk?.number ?? 0);
   if (raw.speed.fly || walk >= 40) {
-    return { role: 'skirmisher', style: 'hit-and-run' };
+    return 'hit-and-run';
   }
   if ((raw.dex ?? 10) > (raw.str ?? 10)) {
-    return { role: 'striker', style: 'ambusher' };
+    return 'ambusher';
   }
-  return { role: 'bastion', style: 'guard' };
+  return 'guard';
 }
 
 function spellBucketOf(label: string): SpellBucket {
@@ -129,7 +123,7 @@ function readSpell(raw: string): { name: string; note?: string } {
   return { name: (name ?? raw).trim(), ...(note ? { note } : {}) };
 }
 
-function extractSpells(raw: RawMonster): DraftSpells | undefined {
+function extractSpells(raw: RawMonster): AddedSpell[] | undefined {
   if (!raw.spellcasting?.length) {
     return undefined;
   }
@@ -148,7 +142,7 @@ function extractSpells(raw: RawMonster): DraftSpells | undefined {
       }
     }
   }
-  return added.length ? { added, onlyAdded: true } : undefined;
+  return added.length ? added : undefined;
 }
 
 // one of its sizes, preferably the one its Hit Dice are for
@@ -165,18 +159,23 @@ function acOf([ac]: RawMonster['ac']): number | undefined {
   return ac && 'ac' in ac ? ac.ac : undefined;
 }
 
-function originOf(raw: RawMonster, choices: MonsterChoices): MonsterOrigin {
+function originOf(
+  raw: RawMonster,
+  choices: MonsterChoices,
+  { ability: casting, dc }: { ability?: Ability; dc?: number },
+  spells?: AddedSpell[]
+): MonsterOrigin {
   const proficiency = getProficiencyBonus(choices.cr);
   const scoreOf = (ability: Ability) => raw[ability] ?? 10;
   // how many proficiency bonuses a save or skill has on top of the score
   const timesOf = (bonus: string, ability: Ability) => (Number.parseInt(bonus, 10) - abilityModifier(scoreOf(ability))) / proficiency;
 
-  const { ability: casting, dc } = castingOf(raw);
   const usual = usualScores(choices, casting);
   const hp = 'average' in raw.hp ? raw.hp.average : undefined;
   const ac = acOf(raw.ac);
   const initiative = raw.initiative ?? abilityModifier(scoreOf('dex'));
   const styleDc = styleOf(choices).dc;
+  const defenses = Object.fromEntries(DEFENSE_KEYS.map(key => [key, defenseList(raw[key])])) as Record<DefenseKey, string[]>;
   return {
     hp: hp ? hp / usualHp(choices) : 1,
     ac: ac === undefined ? 0 : ac - usualAc(choices),
@@ -195,13 +194,11 @@ function originOf(raw: RawMonster, choices: MonsterChoices): MonsterOrigin {
     ),
     casting,
     spellDc: casting && dc ? dc - (8 + proficiency + abilityModifier(scoreOf(casting)) + styleDc) : -styleDc,
+    ...(spells ? { spellList: choices.spellList, spells } : {}),
     speed: formatRawSpeed(raw.speed),
     senses: (raw.senses ?? []).map(sense => sense.toLowerCase()),
     languages: [...(raw.languages ?? [])],
-    resist: defenseList(raw.resist),
-    immune: defenseList(raw.immune),
-    vulnerable: defenseList(raw.vulnerable),
-    conditionImmune: defenseList(raw.conditionImmune)
+    ...defenses
   };
 }
 
@@ -210,12 +207,13 @@ export function draftFromMonster(raw: RawMonster): MonsterDraft {
   const lists = ABILITY_KINDS.map(kind => [kind, raw[kind] ?? []] as [AbilityKind, Action[]]);
   const headers = (raw.spellcasting ?? []).map(({ headerEntries }) => headerEntries);
   const type = primaryType(raw.type);
-  const spellList = inferSpellList(raw, type);
+  const casting = castingOf(raw);
+  const spellList = inferSpellList(raw, type, casting.ability);
   const mainAbility = inferMainAbility(raw, spellList);
   const choices: MonsterChoices = {
     name: raw.name,
     named: isNamed(raw.name, JSON.stringify([lists, headers])),
-    ...inferRoleAndStyle(raw, spellList, mainAbility),
+    style: inferStyle(raw, spellList, mainAbility),
     stylePicked: true,
     cr: isBaselineCr(raw.cr) ? raw.cr : '1',
     rank: raw.legendary?.length ? 'boss' : 'normal',
@@ -226,10 +224,11 @@ export function draftFromMonster(raw: RawMonster): MonsterDraft {
     natural: !!defaultsFor({ type }).natural,
     spellList
   };
-  const draft: MonsterDraft = { choices, edits: {}, origin: originOf(raw, choices), abilities: [], spells: extractSpells(raw) };
+  const origin = originOf(raw, choices, casting, extractSpells(raw));
+  const draft: MonsterDraft = { choices, edits: {}, origin, abilities: [], spells: originSpells(origin) };
 
   const generic = selfReplacer(raw.name, JSON.stringify(lists));
-  const basis = draftBasis(draft);
+  const { basis } = combatNumbers(draft);
   const abilities = lists
     .flatMap(([kind, items]) => items.filter(item => item.name && item.entries?.length).map(item => ({ kind, item })))
     .map(

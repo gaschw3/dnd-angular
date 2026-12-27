@@ -1,7 +1,7 @@
 import { Signature } from './signatures';
 import { SELF, defineRecords } from './types';
 
-export interface LegendaryAction extends Omit<Signature, 'kind'> {
+interface LegendaryAction extends Omit<Signature, 'kind'> {
   needs?: 'melee' | 'ranged' | 'spells';
 }
 
@@ -178,29 +178,3 @@ export const LEGENDARY_ACTIONS = defineRecords<LegendaryAction>()({
 });
 
 export type LegendaryId = keyof typeof LEGENDARY_ACTIONS;
-
-// best picks first; the rest are there to be swapped in
-export const STYLE_LEGENDARY: Readonly<Record<string, readonly LegendaryId[]>> = {
-  guard: ['guardAlly', 'strike', 'shoveAside', 'brace', 'roar'],
-  berserker: ['strike', 'roar', 'rush', 'shoveAside', 'brace'],
-  grappler: ['snatch', 'squeeze', 'haul', 'strike', 'brace'],
-  // without an extra attack, since each of its attacks is a whole turn's damage
-  heavy: ['rush', 'backhand', 'roar', 'shoveAside', 'brace'],
-  sniper: ['quickShot', 'dartAway', 'vanish', 'tangle', 'feint'],
-  ambusher: ['vanish', 'strike', 'dartAway', 'feint', 'tangle'],
-  duelist: ['strike', 'feint', 'dartAway', 'backhand', 'brace'],
-  'hit-and-run': ['strike', 'dartAway', 'feint', 'vanish', 'tangle'],
-  trickster: ['quickTeleport', 'strike', 'feint', 'vanish', 'jinx'],
-  harrier: ['quickShot', 'dartAway', 'tangle', 'feint', 'vanish'],
-  trapper: ['tangle', 'quickShot', 'dartAway', 'strike', 'pullClose'],
-  poisoner: ['toxicMist', 'strike', 'dartAway', 'tangle', 'quickShot'],
-  shover: ['shoveAside', 'strike', 'pullClose', 'backhand', 'roar'],
-  bombardier: ['blast', 'dartAway', 'quickShot', 'strike', 'tangle'],
-  blaster: ['quickShot', 'blast', 'quickTeleport', 'cantrip', 'jinx'],
-  warder: ['shieldAlly', 'quickShot', 'quickTeleport', 'cantrip', 'brace'],
-  controller: ['tangle', 'jinx', 'quickShot', 'quickTeleport', 'cantrip'],
-  summoner: ['giveOrder', 'callCloser', 'quickShot', 'quickTeleport', 'cantrip'],
-  healer: ['healAlly', 'strike', 'shieldAlly', 'cantrip', 'regroup'],
-  commander: ['giveOrder', 'strike', 'regroup', 'roar', 'shieldAlly'],
-  warchief: ['strike', 'giveOrder', 'roar', 'regroup', 'rush']
-};

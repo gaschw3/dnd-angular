@@ -1,7 +1,9 @@
 import { isBaselineCr } from './baseline';
-import { ROLES, SPELL_ATTACKS, styleOf } from './roles';
-import { HIT_DICE, templateOf } from './stats';
-import { ABILITIES, DraftAbility, DraftSpells, MonsterDraft, MonsterOrigin, SPELL_BUCKETS } from './types';
+import { rankOf } from './ranks';
+import { SPELL_ATTACKS, isStyleId, styleOf } from './roles';
+import { HIT_DICE } from './stats';
+import { templateOf } from './templates';
+import { ABILITIES, ABILITY_KINDS, AddedSpell, CREATURE_LIST_KEYS, DraftAbility, DraftSpells, MonsterDraft, MonsterOrigin, SPELL_BUCKETS } from './types';
 
 const isRecord = (value: unknown): value is Record<string, unknown> => !!value && typeof value === 'object' && !Array.isArray(value);
 
@@ -14,7 +16,7 @@ function isDraft(value: unknown): value is MonsterDraft {
     typeof choices.name === 'string' &&
     typeof choices.alignment === 'string' &&
     isBaselineCr(choices.cr) &&
-    ROLES.some(role => role.id === choices.role && role.styles.some(style => style.id === choices.style)) &&
+    isStyleId(choices.style) &&
     choices.size in HIT_DICE &&
     (ABILITIES as readonly string[]).includes(choices.mainAbility)
   );
@@ -22,36 +24,65 @@ function isDraft(value: unknown): value is MonsterDraft {
 
 // an ability that's no longer in the lists is left out, unless its text was written
 function restoreAbility(ability: DraftAbility): DraftAbility[] {
-  if (!isRecord(ability) || typeof ability.name !== 'string') {
+  if (
+    !isRecord(ability) ||
+    typeof ability.id !== 'number' ||
+    typeof ability.name !== 'string' ||
+    !(ABILITY_KINDS as readonly string[]).includes(ability.kind)
+  ) {
     return [];
   }
   if (ability.text && (!Array.isArray(ability.text.entries) || !isBaselineCr(ability.text.basis?.cr))) {
     return [];
   }
-  const { signatureId, legendaryId, traitId, oddFeatureId, ...others } = ability;
-  if (!(signatureId ?? legendaryId ?? traitId ?? oddFeatureId) || templateOf(ability)) {
+  if (!ability.templateId || templateOf(ability)) {
     return [ability];
   }
-  return ability.text ? [others] : [];
+  if (!ability.text) {
+    return [];
+  }
+  const rest = { ...ability };
+  delete rest.templateId;
+  return [rest];
+}
+
+function restoreAddedSpells(value: unknown): AddedSpell[] | undefined {
+  if (!Array.isArray(value)) {
+    return undefined;
+  }
+  const added = value.filter(
+    entry =>
+      isRecord(entry) &&
+      typeof entry['name'] === 'string' &&
+      entry['name'].trim().length > 0 &&
+      (SPELL_BUCKETS as readonly string[]).includes(entry['label'] as string)
+  );
+  return added.length ? added : undefined;
 }
 
 function restoreSpells(spells: DraftSpells | undefined): DraftSpells | undefined {
   if (!spells || !isRecord(spells)) {
     return undefined;
   }
-  const added = Array.isArray(spells.added)
-    ? spells.added.filter(
-        entry =>
-          isRecord(entry) &&
-          typeof entry['name'] === 'string' &&
-          entry['name'].trim().length > 0 &&
-          (SPELL_BUCKETS as readonly string[]).includes(entry['label'] as string)
-      )
-    : undefined;
-  return { ...spells, added: added?.length ? added : undefined };
+  return { ...spells, added: restoreAddedSpells(spells.added) };
 }
 
-const ORIGIN_LISTS = ['senses', 'languages', 'resist', 'immune', 'vulnerable', 'conditionImmune'] as const;
+function restoreOrigin(value: unknown): MonsterOrigin | undefined {
+  if (!isOrigin(value)) {
+    return undefined;
+  }
+  const origin: MonsterOrigin = { ...value };
+  const spells = restoreAddedSpells(value.spells);
+  if (spells) {
+    origin.spells = spells;
+  } else {
+    delete origin.spells;
+  }
+  if (!value.spellList || !(value.spellList in SPELL_ATTACKS)) {
+    delete origin.spellList;
+  }
+  return origin;
+}
 
 function isOrigin(value: unknown): value is MonsterOrigin {
   if (!isRecord(value) || !isRecord(value['scores']) || !isRecord(value['saves']) || !isRecord(value['skills'])) {
@@ -62,7 +93,7 @@ function isOrigin(value: unknown): value is MonsterOrigin {
     ['hp', 'ac', 'initiative', 'spellDc'].every(key => Number.isFinite(value[key])) &&
     ABILITIES.every(ability => Number.isFinite((scores as Record<string, unknown>)[ability])) &&
     typeof value['speed'] === 'string' &&
-    ORIGIN_LISTS.every(key => Array.isArray(value[key]))
+    CREATURE_LIST_KEYS.every(key => Array.isArray(value[key]))
   );
 }
 
@@ -73,10 +104,11 @@ export function restoreDraft(value: unknown): MonsterDraft | undefined {
   }
   const { choices } = value;
   const spellList = choices.spellList in SPELL_ATTACKS ? choices.spellList : styleOf(choices).spellList;
+  const rank = rankOf(choices).id;
   return {
     ...value,
-    choices: { ...choices, spellList },
-    origin: isOrigin(value.origin) ? value.origin : undefined,
+    choices: { ...choices, rank, spellList },
+    origin: restoreOrigin(value.origin),
     spells: restoreSpells(value.spells),
     abilities: value.abilities.flatMap(restoreAbility)
   };

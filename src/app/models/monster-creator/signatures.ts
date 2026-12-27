@@ -2,7 +2,7 @@ import { Entry } from 'src/app/models/entry';
 import { AbilityKind, SELF, defineRecords } from './types';
 
 // numbers a signature ability can use
-export interface SignatureContext {
+interface SignatureContext {
   dc: number;
   hit: number;
   damageType: string; // of the monster's usual attack, melee if it has one
@@ -490,3 +490,4 @@ export const SIGNATURES = defineRecords<Signature>()({
 });
 
 export type SignatureId = keyof typeof SIGNATURES;
+export const SIGNATURE_IDS = Object.keys(SIGNATURES) as SignatureId[];

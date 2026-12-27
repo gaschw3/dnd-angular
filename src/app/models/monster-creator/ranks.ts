@@ -1,3 +1,4 @@
+import { getXpByCr } from 'src/app/shared/helpers/monster/monster.utils';
 import type { MonsterChoices, RankId } from './types';
 
 export interface Rank {
@@ -23,3 +24,14 @@ export const RANKS: readonly Rank[] = [
 const NORMAL = RANKS[1];
 
 export const rankOf = ({ rank }: Pick<MonsterChoices, 'rank'>): Rank => RANKS.find(({ id }) => id === rank) ?? NORMAL;
+
+export function worthText(choices: Pick<MonsterChoices, 'cr' | 'rank'>): string {
+  const { worth } = rankOf(choices);
+  const amount =
+    worth < 1
+      ? `Worth about 1/${Math.round(1 / worth)} of a CR ${choices.cr} monster`
+      : worth > 1
+        ? `Worth about ${worth} CR ${choices.cr} monsters`
+        : `Worth one CR ${choices.cr} monster`;
+  return `${amount} (${Math.round(getXpByCr(choices.cr) * worth).toLocaleString('en-US')} XP)`;
+}

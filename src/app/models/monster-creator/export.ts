@@ -2,8 +2,8 @@ import { Monster, RawMonster, normalizeMonster } from 'src/app/models/monster';
 import { abilityModifier, capitalize, formatBonus, formatEntryName, titlecaseExcept } from 'src/app/shared/helpers/format.utils';
 import { transformLinks } from 'src/app/shared/helpers/linkmaker';
 import { getMonsterType, getProficiencyBonus, getXpByCr, translateAlignment, translateSize } from 'src/app/shared/helpers/monster/monster.utils';
-import { entriesToLines } from './abilities';
-import { fillName } from './stats';
+import { entriesToLines } from './ability-text';
+import { fillName } from './names';
 import { ABILITIES, SELF } from './types';
 
 const ATTACK_LABELS: Readonly<Record<string, string>> = { m: 'Melee', r: 'Ranged' };

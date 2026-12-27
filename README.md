@@ -21,6 +21,29 @@ Every Markdown file in `src/content/lore/` is a post, whatever it's called, in f
 
 `src/content/lore/widget-sampler.md` uses every widget and setting, and shows how to add a new widget. Read it at `/lore/widget-sampler` while `npm start` is running. It has `draft: true`, so it stays out of builds and deploys.
 
+## Making Monsters
+The Monster Creator (`/monster-creator`) fills in a stat block from a role, a style, a CR and a rank. Everything it starts from is in `src/app/models/monster-creator/`:
+
+- `baseline.ts`: the usual numbers for each CR
+- `roles.ts`: the roles and their styles, with their changes to those numbers and their attacks
+- `signatures.ts`: the abilities that styles start with
+- `ranks.ts`: how minions, elites and bosses differ from normal monsters
+- `legendary.ts`: the legendary actions bosses start with
+- `kinds.ts`: what each creature type and kind (goblin, zombie) usually has, with their abilities in `traits.ts`
+- `shapes.ts`: how animals and monsters are built (wolf, spider), for any creature type
+- `spell-lists.ts`: the arcane, divine and primal spells each style picks from, with the best picks first
+- `spell-themes.ts`: which spells suit fire, death and so on
+- `odd-features.ts`: what the Odd Feature menu adds
+
+To get a monster out of it:
+
+- **Copy Text** gives a plain stat block, which Foundry's 5e Statblock Importer can also read.
+- **Copy JSON** gives an entry for `src/assets/data/2026/bestiary/brew.json`. Paste it into the list there to add the monster to the Bestiary and Encounter Builder.
+
+**Tweak in Monster Creator**, on any monster in the Bestiary, starts from a copy of it. The copy keeps how it differs from the usual numbers for its CR (`clone.ts`), so it matches the original until its CR, role, style or rank changes, and then scales from there.
+
+Abilities can be borrowed from any monster in the bestiary. `npm start` also adds the ones from Conflux Creatures, which `scripts/convert-conflux.mjs` pulls out of `foundry-homebrew/`. Those stay out of builds and deploys.
+
 ## Data Link Checking
 `src/app/shared/link-integrity.spec.ts` runs as part of `npm test`. It checks that every `{@tag ...}` in the JSON (e.g. `{@spell Fireball}`) points to another entry with a matching id.
 

@@ -1,0 +1,35 @@
+.mc-field-label {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 1.6rem;
+  font-weight: 600;
+}
+
+// values that haven't been changed from the default have a placeholder look
+.mc-usual:not(:focus) {
+  color: color-mix(in srgb, var(--theme-text-color) 60%, var(--theme-input-bg));
+}
+
+.mc-numbers {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(6rem, 1fr));
+  gap: 0.5rem 0.75rem;
+}
+
+.mc-wide {
+  grid-column: span 2;
+}
+
+.mc-scores {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(3.5rem, 1fr));
+  gap: 0.4rem;
+  text-align: center;
+}
+
+.mc-lists {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: 0.5rem 0.75rem;
+}

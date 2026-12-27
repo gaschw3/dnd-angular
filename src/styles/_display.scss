@@ -279,6 +279,18 @@
   }
 }
 
+// selects and text boxes that share a row and wrap when it's narrow
+.display-select-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+
+  > * {
+    flex: 1 1 8rem;
+    width: auto;
+  }
+}
+
 .display-result-row {
   border-radius: var(--bs-border-radius);
   background-color: var(--theme-input-bg);
@@ -295,6 +307,13 @@
   &.active {
     opacity: 1;
     color: var(--theme-primary);
+  }
+
+  // Bootstrap outlines a disabled button
+  &:disabled {
+    border-color: transparent;
+    color: inherit;
+    opacity: 0.25;
   }
 }
 
@@ -344,6 +363,8 @@
 }
 
 .display-clear-btn {
+  --bs-btn-active-border-color: transparent;
+  --bs-btn-disabled-border-color: transparent;
   padding: 0 0.35rem;
   color: var(--theme-link-color);
   text-decoration: none;
@@ -354,6 +375,7 @@
   }
 
   &:disabled {
+    color: var(--theme-link-color);
     opacity: 0.4;
     pointer-events: none;
   }

@@ -19,18 +19,37 @@ export const ABILITY_KIND_LABELS: Readonly<Record<AbilityKind, string>> = {
   legendary: 'Legendary Action'
 };
 
+export const ALIGNMENTS = [
+  ['A', 'Any'], ['U', 'Unaligned'], ['LG', 'Lawful good'], ['NG', 'Neutral good'], ['CG', 'Chaotic good'], ['LN', 'Lawful neutral'],
+  ['N', 'Neutral'], ['CN', 'Chaotic neutral'], ['LE', 'Lawful evil'], ['NE', 'Neutral evil'], ['CE', 'Chaotic evil']
+] as const;
+export const ALIGNMENT_CODES = new Set<string>(ALIGNMENTS.map(([code]) => code));
+
+export const DEFENSE_KEYS = ['resist', 'immune', 'vulnerable', 'conditionImmune'] as const;
+export type DefenseKey = (typeof DEFENSE_KEYS)[number];
+export const CREATURE_LIST_KEYS = ['senses', 'languages', ...DEFENSE_KEYS] as const;
+export type CreatureListKey = (typeof CREATURE_LIST_KEYS)[number];
+
 export type RoleId = 'bastion' | 'striker' | 'skirmisher' | 'specialist' | 'caster' | 'leader';
+export type StyleId =
+  | 'guard' | 'berserker' | 'grappler'
+  | 'heavy' | 'sniper' | 'ambusher' | 'duelist'
+  | 'hit-and-run' | 'trickster' | 'harrier'
+  | 'trapper' | 'poisoner' | 'shover' | 'bombardier'
+  | 'blaster' | 'warder' | 'controller' | 'summoner'
+  | 'healer' | 'commander' | 'warchief';
 export type RankId = 'minion' | 'normal' | 'elite' | 'boss';
 export type SpellListId = 'none' | 'arcane' | 'divine' | 'primal';
+export type TemplateId = SignatureId | LegendaryId | TraitId | OddFeatureId;
+export type InsertTag = 'hit' | 'dc' | 'damage' | 'save';
 
 export interface MonsterChoices {
   name: string;
   named?: boolean; // goes by its name alone: 'Strahd' instead of 'the strahd'
-  role: RoleId;
-  style: string; // one of the role's styles
+  style: StyleId; // also decides the role
   stylePicked?: boolean; // a kind only brings its usual style until one is picked
   cr: string;
-  rank?: RankId; // normal when missing
+  rank: RankId;
   size: string; // one sizeMap code
   type: string;
   kind?: string; // goblin, zombie...
@@ -60,7 +79,7 @@ export interface MonsterEdits {
 }
 
 // How a copied monster differs from the usual one with its choices, so that it keeps its character at any CR
-export interface MonsterOrigin extends Required<Pick<MonsterEdits, 'speed' | 'senses' | 'languages' | 'resist' | 'immune' | 'vulnerable' | 'conditionImmune'>> {
+export interface MonsterOrigin extends Required<Pick<MonsterEdits, 'speed' | CreatureListKey>> {
   hp: number; // multiplier
   ac: number; // added
   scores: Scores; // added
@@ -69,6 +88,8 @@ export interface MonsterOrigin extends Required<Pick<MonsterEdits, 'speed' | 'se
   skills: Record<string, number>; // the same, with 2 for Expertise
   casting?: Ability;
   spellDc: number; // added
+  spellList?: SpellListId; // inferred list for the original spells
+  spells?: AddedSpell[]; // original spells, kept so they can be restored after overriding
 }
 
 // what an ability's numbers were written for
@@ -86,10 +107,7 @@ export interface DraftAbility {
   kind: AbilityKind;
   name: string;
   slot?: StarterSlot;
-  signatureId?: SignatureId;
-  legendaryId?: LegendaryId;
-  traitId?: TraitId;
-  oddFeatureId?: OddFeatureId;
+  templateId?: TemplateId;
   picked?: boolean; // a trait chosen from the list, which stays when the creature changes
   text?: { entries: Entry[]; basis: NumberBasis }; // missing while a starter ability is unedited
   borrowedFrom?: string;

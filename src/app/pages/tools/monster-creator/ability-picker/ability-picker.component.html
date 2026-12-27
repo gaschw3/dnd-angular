@@ -4,7 +4,7 @@
       <h2 class="h5 mb-0">From a Monster</h2>
       <div class="d-flex flex-wrap gap-1">
         <button type="button" class="btn btn-sm display-clear-btn" [disabled]="!hasActiveFilters()" (click)="resetFilters()">Reset</button>
-        <button type="button" class="btn btn-sm btn-primary" (click)="closed.emit()">Hide</button>
+        <button type="button" class="btn btn-primary" (click)="closed.emit()">Hide</button>
       </div>
     </div>
     <app-search-bar
@@ -32,7 +32,7 @@
       <div class="ap-selects">
         <label class="ap-field">
           <span class="display-filter-label">CR from</span>
-          <select class="form-select form-select-sm" (change)="setCrMin($any($event.target).value)">
+          <select class="form-select" (change)="setCrMin($any($event.target).value)">
             @for (cr of crSteps; track cr) {
               <option [value]="cr" [selected]="cr === crMin()">{{ cr }}</option>
             }
@@ -40,7 +40,7 @@
         </label>
         <label class="ap-field">
           <span class="display-filter-label">to</span>
-          <select class="form-select form-select-sm" (change)="setCrMax($any($event.target).value)">
+          <select class="form-select" (change)="setCrMax($any($event.target).value)">
             @for (cr of crSteps; track cr) {
               <option [value]="cr" [selected]="cr === crMax()">{{ cr }}</option>
             }
@@ -48,7 +48,7 @@
         </label>
         <label class="ap-field">
           <span class="display-filter-label">Type</span>
-          <select class="form-select form-select-sm" (change)="set(type, $any($event.target).value)">
+          <select class="form-select" (change)="set(type, $any($event.target).value)">
             <option value="" [selected]="!type()">Any</option>
             @for (option of types(); track option) {
               <option [value]="option" [selected]="option === type()">{{ option }}</option>
@@ -57,7 +57,7 @@
         </label>
         <label class="ap-field">
           <span class="display-filter-label">Book</span>
-          <select class="form-select form-select-sm" (change)="set(source, $any($event.target).value)">
+          <select class="form-select" (change)="set(source, $any($event.target).value)">
             <option value="" [selected]="!source()">Any</option>
             @for (option of sources(); track option) {
               <option [value]="option" [selected]="option === source()">{{ option }}</option>
@@ -91,9 +91,9 @@
       @if (results().length) {
         <div class="d-flex flex-wrap gap-1 mt-2">
           @if (matches().length > shown()) {
-            <button type="button" class="btn btn-primary btn-sm" (click)="showMore()">Show more</button>
+            <button type="button" class="btn btn-primary" (click)="showMore()">Show more</button>
           }
-          <button type="button" class="btn btn-primary btn-sm" (click)="closed.emit()">Hide</button>
+          <button type="button" class="btn btn-primary" (click)="closed.emit()">Hide</button>
         </div>
       }
     }

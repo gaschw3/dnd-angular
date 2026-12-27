@@ -1,7 +1,7 @@
 import { shapeById } from './shapes';
 import { SignatureId } from './signatures';
 import { TraitId } from './traits';
-import { MonsterChoices, RoleId, SpellListId } from './types';
+import { MonsterChoices, SpellListId, StyleId } from './types';
 
 // what most monsters of a type or kind have in the bestiary and Conflux Creatures
 interface Defaults {
@@ -25,7 +25,7 @@ export interface Kind extends Defaults {
   name: string;
   type: string;
   size: string;
-  usual?: { role: RoleId; style: string };
+  usual?: StyleId;
   spellTheme?: string;
   signature?: SignatureId; // goes better with its traits than the style's first one
 }
@@ -72,75 +72,75 @@ export const CREATURE_TYPES: readonly string[] = Object.keys(TYPE_DEFAULTS);
 export const KINDS: readonly Kind[] = [
   {
     id: 'bugbear', name: 'Bugbear', type: 'fey', size: 'M', languages: ['Common', 'Goblin'], traits: ['surpriseAttack'],
-    usual: { role: 'striker', style: 'ambusher' }, signature: 'firstBlood'
+    usual: 'ambusher', signature: 'firstBlood'
   },
   { id: 'demon', name: 'Demon', type: 'fiend', size: 'M', spellTheme: 'fire' },
   { id: 'devil', name: 'Devil', type: 'fiend', size: 'M', spellTheme: 'fire', languages: ['Infernal', 'telepathy 120 ft.'], resist: ['cold'], immune: ['fire', 'poison'] },
   {
     id: 'drow', name: 'Drow', type: 'humanoid', size: 'M', spellTheme: 'shadow', senses: [FAR_DARKVISION], languages: ['Elvish', 'Undercommon'],
-    traits: ['feyAncestry', 'sunlightSensitivity'], usual: { role: 'striker', style: 'ambusher' }
+    traits: ['feyAncestry', 'sunlightSensitivity'], usual: 'ambusher'
   },
   {
     id: 'duergar', name: 'Duergar', type: 'humanoid', size: 'M', senses: [FAR_DARKVISION], languages: ['Dwarvish', 'Undercommon'],
-    resist: ['poison'], traits: ['duergarResilience', 'sunlightSensitivity'], usual: { role: 'bastion', style: 'guard' }
+    resist: ['poison'], traits: ['duergarResilience', 'sunlightSensitivity'], usual: 'guard'
   },
   {
     id: 'ghost', name: 'Ghost', type: 'undead', size: 'M', spellTheme: 'death', natural: true, hp: 0.75, walk: 5, otherSpeeds: 'fly 40 (hover)',
     resist: ['acid', 'bludgeoning', 'cold', 'fire', 'lightning', 'piercing', 'slashing', 'thunder'], immune: ['necrotic', 'poison'],
     conditionImmune: ['charmed', 'exhaustion', 'frightened', 'grappled', 'paralyzed', 'petrified', 'poisoned', 'prone', 'restrained'],
-    traits: ['incorporealMovement'], usual: { role: 'skirmisher', style: 'trickster' }
+    traits: ['incorporealMovement'], usual: 'trickster'
   },
   {
     id: 'gnoll', name: 'Gnoll', type: 'fiend', size: 'M', senses: [DARKVISION], languages: ['Gnoll'], resist: [], immune: [],
-    conditionImmune: [], traits: ['rampage'], usual: { role: 'bastion', style: 'berserker' }
+    conditionImmune: [], traits: ['rampage'], usual: 'berserker'
   },
   {
     id: 'goblin', name: 'Goblin', type: 'fey', size: 'S', languages: ['Common', 'Goblin'], traits: ['nimbleEscape'],
-    usual: { role: 'skirmisher', style: 'hit-and-run' }
+    usual: 'hit-and-run'
   },
   {
     id: 'hobgoblin', name: 'Hobgoblin', type: 'fey', size: 'M', languages: ['Common', 'Goblin'], traits: ['packTactics'],
-    usual: { role: 'leader', style: 'commander' }
+    usual: 'commander'
   },
   {
     id: 'kobold', name: 'Kobold', type: 'dragon', size: 'S', natural: false, otherSpeeds: '', senses: [DARKVISION],
-    traits: ['packTactics', 'sunlightSensitivity'], usual: { role: 'specialist', style: 'trapper' }
+    traits: ['packTactics', 'sunlightSensitivity'], usual: 'trapper'
   },
   {
     id: 'kuo-toa', name: 'Kuo-toa', type: 'aberration', size: 'M', spellTheme: 'water', natural: false, otherSpeeds: 'swim 30', senses: [FAR_DARKVISION],
-    languages: ['Undercommon'], traits: ['amphibious'], usual: { role: 'specialist', style: 'trapper' }
+    languages: ['Undercommon'], traits: ['amphibious'], usual: 'trapper'
   },
   {
     id: 'lizardfolk', name: 'Lizardfolk', type: 'elemental', size: 'M', spellList: 'primal', spellTheme: 'nature', natural: false, otherSpeeds: 'swim 30', senses: [],
-    languages: ['Common', 'Draconic'], immune: [], conditionImmune: [], traits: ['holdBreath'], usual: { role: 'bastion', style: 'guard' }
+    languages: ['Common', 'Draconic'], immune: [], conditionImmune: [], traits: ['holdBreath'], usual: 'guard'
   },
   {
     id: 'lycanthrope', name: 'Lycanthrope', type: 'monstrosity', size: 'M', spellList: 'primal', spellTheme: 'nature', languages: ['Common'], traits: ['shapeShift'],
-    usual: { role: 'striker', style: 'ambusher' }
+    usual: 'ambusher'
   },
   {
     id: 'orc', name: 'Orc', type: 'humanoid', size: 'M', senses: [DARKVISION], languages: ['Common', 'Orc'], traits: ['aggressive'],
-    usual: { role: 'bastion', style: 'berserker' }, signature: 'reckless' // Aggressive and Rage both take a Bonus Action
+    usual: 'berserker', signature: 'reckless' // Aggressive and Rage both take a Bonus Action
   },
   {
     id: 'skeleton', name: 'Skeleton', type: 'undead', size: 'M', spellTheme: 'death', languages: [SILENT], vulnerable: ['bludgeoning'],
-    usual: { role: 'striker', style: 'sniper' }
+    usual: 'sniper'
   },
   {
     id: 'troll', name: 'Troll', type: 'giant', size: 'L', natural: true, languages: ['Giant'], traits: ['regeneration'],
-    usual: { role: 'bastion', style: 'berserker' }, signature: 'bloodiedFury'
+    usual: 'berserker', signature: 'bloodiedFury'
   },
   {
     id: 'vampire', name: 'Vampire', type: 'undead', size: 'M', spellTheme: 'shadow', natural: true, otherSpeeds: 'climb 30', senses: [FAR_DARKVISION],
-    resist: ['necrotic'], traits: ['spiderClimb'], usual: { role: 'striker', style: 'duelist' }
+    resist: ['necrotic'], traits: ['spiderClimb'], usual: 'duelist'
   },
   {
     id: 'yuan-ti', name: 'Yuan-ti', type: 'monstrosity', size: 'M', spellTheme: 'poison', natural: false, languages: ['Abyssal', 'Common', 'Draconic'],
-    immune: ['poison'], conditionImmune: ['poisoned'], traits: ['magicResistance'], usual: { role: 'specialist', style: 'poisoner' }
+    immune: ['poison'], conditionImmune: ['poisoned'], traits: ['magicResistance'], usual: 'poisoner'
   },
   {
     id: 'zombie', name: 'Zombie', type: 'undead', size: 'M', spellTheme: 'death', natural: true, walk: 20, languages: [SILENT], traits: ['undeadFortitude'],
-    usual: { role: 'bastion', style: 'grappler' }
+    usual: 'grappler'
   }
 ];
 

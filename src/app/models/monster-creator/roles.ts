@@ -1,6 +1,7 @@
+import { LegendaryId } from './legendary';
 import { SignatureId } from './signatures';
-import { SpellUse } from './spells';
-import { Ability, RoleId, Scores, SpellListId } from './types';
+import { SpellUse } from './spell-lists';
+import { Ability, MonsterChoices, RoleId, Scores, SpellListId, StyleId } from './types';
 
 export interface RoleAttack {
   name: string;
@@ -20,7 +21,7 @@ export interface RoleAttacks {
 }
 
 export interface Style {
-  id: string;
+  id: StyleId;
   name: string;
   summary: string;
   hp: number; // multiplier
@@ -41,6 +42,7 @@ export interface Style {
   weapons: RoleAttacks;
   natural: RoleAttacks;
   signatures: readonly SignatureId[]; // default first
+  legendary: readonly LegendaryId[]; // best picks first; the rest are there to be swapped in
   suits: RegExp; // ability text that fits the style, for the picker
 }
 
@@ -143,6 +145,7 @@ export const ROLES: readonly Role[] = [
         weapons: { melee: melee('Warhammer', 8, 'Bludgeoning') },
         natural: { melee: melee('Slam', 8, 'Bludgeoning') },
         signatures: ['intercept', 'punishingGuard', 'holdTheLine', 'challenge'],
+        legendary: ['guardAlly', 'strike', 'shoveAside', 'brace', 'roar'],
         suits: /instead of (?:the|its) (?:ally|target)|allies? within|adds? \d+ to its ac|opportunity attack|speed (?:becomes|is reduced to|is) 0|temporary hit points|attack rolls against (?:creatures|targets) other than/
       },
       {
@@ -152,6 +155,7 @@ export const ROLES: readonly Role[] = [
         weapons: { melee: melee('Greataxe', 12, 'Slashing') },
         natural: { melee: melee('Claw', 10, 'Slashing') },
         signatures: ['rage', 'reckless', 'bloodiedFury', 'allOutAttack'],
+        legendary: ['strike', 'roar', 'rush', 'shoveAside', 'brace'],
         suits: /\brages?\b|reckless|bloodied|below half|half its hit points|resistance to (?:all|bludgeoning)|regains? .*hit points|advantage on (?:melee |the )?attack rolls?/
       },
       {
@@ -161,6 +165,7 @@ export const ROLES: readonly Role[] = [
         weapons: { melee: melee('Hooked Chain', 8, 'Piercing', { ...REACH_10, ...GRAPPLES }) },
         natural: { melee: melee('Grab', 8, 'Bludgeoning', GRAPPLES) },
         signatures: ['crushingHold', 'livingShield', 'dragAlong', 'holdTheLine'],
+        legendary: ['snatch', 'squeeze', 'haul', 'strike', 'brace'],
         suits: /grappled|grappling|restrained|swallow|pulled/
       }
     ]
@@ -179,6 +184,8 @@ export const ROLES: readonly Role[] = [
         weapons: { melee: melee('Maul', 6, 'Bludgeoning'), ranged: { ...JAVELIN, share: 0.5 } },
         natural: { melee: melee('Bite', 12, 'Piercing') },
         signatures: ['windUp', 'allOutAttack', 'followThrough', 'charge', 'bloodiedFury'],
+        // without an extra attack, since each of its attacks is a whole turn's damage
+        legendary: ['rush', 'backhand', 'roar', 'shoveAside', 'brace'],
         suits: /extra \d|additional \d|critical hit|moves? at least \d+ feet|straight toward|reduces? a creature to 0/
       },
       {
@@ -190,6 +197,7 @@ export const ROLES: readonly Role[] = [
         weapons: { melee: melee('Dagger', 4, 'Piercing', { share: 0.5 }), ranged: ranged('Longbow', 8, 'Piercing', '150/600') },
         natural: { melee: melee('Claw', 6, 'Slashing', { share: 0.5 }), ranged: ranged('Spine', 8, 'Piercing', '150/600') },
         signatures: ['steadyAim', 'pinningShot', 'hiddenShot', 'findTheGap'],
+        legendary: ['quickShot', 'dartAway', 'vanish', 'tangle', 'feint'],
         suits: /ranged (?:weapon |spell )?attack|\brange \d+|\bcover\b|within (?:1[02]0|150|[23]00|600) feet/
       },
       {
@@ -201,6 +209,7 @@ export const ROLES: readonly Role[] = [
         weapons: { melee: melee('Shortsword', 6, 'Piercing'), ranged: ranged('Hand Crossbow', 6, 'Piercing', '30/120') },
         natural: { melee: melee('Bite', 6, 'Piercing') },
         signatures: ['openingStrike', 'firstBlood', 'quickEscape', 'charge'],
+        legendary: ['vanish', 'strike', 'dartAway', 'feint', 'tangle'],
         suits: /surprise|first round|\bhide\b|\bhidden\b|invisible|hasn't taken a turn|stealth|sneak attack|if (?:it|the monster) had advantage/
       },
       {
@@ -212,6 +221,7 @@ export const ROLES: readonly Role[] = [
         weapons: { melee: melee('Longsword', 8, 'Slashing') },
         natural: { melee: melee('Claw', 8, 'Slashing') },
         signatures: ['riposte', 'parry', 'singleOut', 'followThrough'],
+        legendary: ['strike', 'feint', 'dartAway', 'backhand', 'brace'],
         suits: /parry|riposte|adds? \d+ to its ac|misses (?:it|the monster)|missed by|disarm|makes? (?:one|a) melee attack against/
       }
     ]
@@ -228,6 +238,7 @@ export const ROLES: readonly Role[] = [
         weapons: { melee: melee('Shortsword', 6, 'Piercing'), ranged: ranged('Shortbow', 6, 'Piercing', '80/320') },
         natural: { melee: melee('Claw', 6, 'Slashing') },
         signatures: ['slipAway', 'quickEscape', 'hitAndRun', 'dirtyTrick'],
+        legendary: ['strike', 'dartAway', 'feint', 'vanish', 'tangle'],
         suits: /disengage|\bdash\b|without provoking|doesn't provoke|moves? up to (?:half )?its/
       },
       {
@@ -237,6 +248,7 @@ export const ROLES: readonly Role[] = [
         weapons: { melee: melee('Dagger', 4, 'Piercing', { codes: 'm,r', range: 'reach 5 ft. or range 20/60 ft.' }) },
         natural: { melee: melee('Claw', 6, 'Slashing') },
         signatures: ['decoy', 'swapPlaces', 'misdirect', 'dirtyTrick'],
+        legendary: ['quickTeleport', 'strike', 'feint', 'vanish', 'jinx'],
         suits: /illusion|illusory|invisible|teleports?|swap|duplicate|disguise|\bshape(?:-shifts|changer)|charmed/
       },
       {
@@ -246,6 +258,7 @@ export const ROLES: readonly Role[] = [
         weapons: { ranged: ranged('Shortbow', 6, 'Piercing', '80/320') },
         natural: { ranged: ranged('Spine', 6, 'Piercing', '80/320') },
         signatures: ['shootAndMove', 'movingTarget', 'scatterShot', 'slipAway'],
+        legendary: ['quickShot', 'dartAway', 'tangle', 'feint', 'vanish'],
         suits: /\brange \d+|ranged (?:weapon )?attack|flyby|\bfly\b|flies|without provoking|doesn't provoke/
       }
     ]
@@ -263,6 +276,7 @@ export const ROLES: readonly Role[] = [
         weapons: { melee: melee('Barbed Whip', 6, 'Slashing', REACH_10), ranged: ranged('Hand Crossbow', 6, 'Piercing', '30/120') },
         natural: { melee: melee('Tentacle', 6, 'Bludgeoning', REACH_10), ranged: ranged('Spit', 6, 'Acid', '60') },
         signatures: ['snare', 'roughGround', 'tripUp'],
+        legendary: ['tangle', 'quickShot', 'dartAway', 'strike', 'pullClose'],
         suits: /restrained|difficult terrain|\bwebs?\b|\bnets?\b|\btraps?\b|speed (?:becomes|is reduced to|is) (?:0|halved)/
       },
       {
@@ -273,6 +287,7 @@ export const ROLES: readonly Role[] = [
         weapons: { melee: melee('Poisoned Blade', 6, 'Piercing', { plus: 'Poison' }), ranged: ranged('Poisoned Dart', 4, 'Piercing', '20/60', { plus: 'Poison' }) },
         natural: { melee: melee('Stinger', 6, 'Piercing', { plus: 'Poison' }) },
         signatures: ['creepingVenom', 'chokingCloud', 'numbingPoison'],
+        legendary: ['toxicMist', 'strike', 'dartAway', 'tangle', 'quickShot'],
         suits: /poison|disease|paralyzed|exhaustion|petrified|hit point maximum/
       },
       {
@@ -283,6 +298,7 @@ export const ROLES: readonly Role[] = [
         weapons: { melee: melee('Heavy Flail', 8, 'Bludgeoning', PUSHES) },
         natural: { melee: melee('Tail', 8, 'Bludgeoning', { ...REACH_10, ...PUSHES }) },
         signatures: ['shockwave', 'hurl', 'reelIn'],
+        legendary: ['shoveAside', 'strike', 'pullClose', 'backhand', 'roar'],
         suits: /pushed|pulled|knocked prone|\bprone\b|\bhurls?\b|\bthrown?\b (?:up to )?\d+ feet/
       },
       {
@@ -293,6 +309,7 @@ export const ROLES: readonly Role[] = [
         weapons: { melee: melee('Dagger', 4, 'Piercing', { share: 0.75 }), ranged: ranged('Small Bomb', 6, 'Fire', '30/90') },
         natural: { melee: melee('Bite', 6, 'Piercing'), ranged: ranged('Fire Spit', 6, 'Fire', '60') },
         signatures: ['firebomb', 'fireBreath', 'flash', 'smokeCloud', 'deathBurst'],
+        legendary: ['blast', 'dartAway', 'quickShot', 'strike', 'tangle'],
         suits: /each creature (?:in|within)|-foot-radius|-foot[- ](?:cone|line|cube)|foot (?:cone|line|cube)|\bexplodes?\b/
       }
     ]
@@ -307,6 +324,7 @@ export const ROLES: readonly Role[] = [
         summary: 'Puts everything into damage',
         hp: 0.7, ac: -1, damage: 1.1, spells: 'ranged',
         signatures: ['backlash', 'overcharge', 'shortStep', 'ward'],
+        legendary: ['quickShot', 'blast', 'quickTeleport', 'cantrip', 'jinx'],
         suits: /(?:force|fire|cold|lightning|thunder|necrotic|radiant|psychic|acid) damage/
       },
       {
@@ -314,6 +332,7 @@ export const ROLES: readonly Role[] = [
         summary: 'Shields its allies and stops enemy spells',
         hp: 0.85, ac: 1, damage: 0.7, spells: 'support',
         signatures: ['sharedWard', 'protectiveShell', 'breakSpell', 'ward'],
+        legendary: ['shieldAlly', 'quickShot', 'quickTeleport', 'cantrip', 'brace'],
         suits: /casts? a spell|against spells|spell (?:fails|has no effect|ends)|temporary hit points|allies? within|adds? \d+ to its ac|resistance to/
       },
       {
@@ -321,6 +340,7 @@ export const ROLES: readonly Role[] = [
         summary: 'Splits up the party and slows it down',
         hp: 0.75, ac: -1, damage: 0.75, spells: 'control',
         signatures: ['shortStep', 'slowingHex', 'curse', 'backlash'],
+        legendary: ['tangle', 'jinx', 'quickShot', 'quickTeleport', 'cantrip'],
         suits: /saving throw.*(?:blinded|charmed|frightened|paralyzed|petrified|restrained|stunned|incapacitated|speed)|\bcursed?\b|disadvantage on/
       },
       {
@@ -328,6 +348,7 @@ export const ROLES: readonly Role[] = [
         summary: 'Weak alone, but brings help',
         hp: 0.8, ac: -1, damage: 0.6, spells: 'summon',
         signatures: ['callServant', 'tradePlaces', 'sharedPain', 'shortStep'],
+        legendary: ['giveOrder', 'callCloser', 'quickShot', 'quickTeleport', 'cantrip'],
         suits: /\bsummons?\b|\bconjures?\b|\bservants?\b|\bminions?\b|raises?\b.*(?:dead|corpse|zombie|skeleton)|appears? in (?:an )?unoccupied/
       }
     ]
@@ -346,6 +367,7 @@ export const ROLES: readonly Role[] = [
         weapons: { melee: melee('Mace', 6, 'Bludgeoning'), ranged: JAVELIN },
         natural: { melee: melee('Bite', 6, 'Piercing') },
         signatures: ['rally', 'stayUp', 'steadyPresence'],
+        legendary: ['healAlly', 'strike', 'shieldAlly', 'cantrip', 'regroup'],
         suits: /regains? .*hit points|temporary hit points|\bheals?\b|ends? (?:one|the|any) .*condition/
       },
       {
@@ -357,6 +379,7 @@ export const ROLES: readonly Role[] = [
         weapons: { melee: melee('Longsword', 8, 'Slashing'), ranged: JAVELIN },
         natural: { melee: melee('Claw', 6, 'Slashing') },
         signatures: ['pressTheAttack', 'moveOut', 'pickATarget', 'steadyPresence'],
+        legendary: ['giveOrder', 'strike', 'regroup', 'roar', 'shieldAlly'],
         suits: /\b(?:all(?:y|ies)|friendly creatures?)\b.*(?:\battacks?\b|\bmoves?\b|advantage|reaction)/
       },
       {
@@ -369,15 +392,19 @@ export const ROLES: readonly Role[] = [
         weapons: { melee: melee('Greatsword', 6, 'Slashing'), ranged: JAVELIN },
         natural: { melee: melee('Bite', 10, 'Piercing') },
         signatures: ['warCry', 'leadTheCharge', 'dreadfulShout', 'pressTheAttack'],
+        legendary: ['strike', 'giveOrder', 'roar', 'regroup', 'rush'],
         suits: /\ball(?:y|ies)\b|frightened|pack tactics|temporary hit points/
       }
     ]
   }
 ];
 
-export const roleById = (id: RoleId): Role => ROLES.find(role => role.id === id) ?? ROLES[0];
+export const ALL_STYLES: readonly Style[] = ROLES.flatMap(role => role.styles);
 
-export const styleOf = ({ role, style }: { role: RoleId; style: string }): Style => {
-  const { styles } = roleById(role);
-  return styles.find(other => other.id === style) ?? styles[0];
-};
+const STYLE_BY_ID = new Map<StyleId, Style>(ALL_STYLES.map(style => [style.id, style]));
+const ROLE_BY_STYLE = new Map<StyleId, Role>(ROLES.flatMap(role => role.styles.map(style => [style.id, role] as const)));
+
+export const isStyleId = (id: unknown): id is StyleId => typeof id === 'string' && STYLE_BY_ID.has(id as StyleId);
+export const roleById = (id: RoleId): Role => ROLES.find(role => role.id === id) ?? ROLES[0];
+export const styleOf = ({ style }: Pick<MonsterChoices, 'style'>): Style => STYLE_BY_ID.get(style) ?? ROLES[0].styles[0];
+export const roleOf = ({ style }: Pick<MonsterChoices, 'style'>): Role => ROLE_BY_STYLE.get(style) ?? ROLES[0];

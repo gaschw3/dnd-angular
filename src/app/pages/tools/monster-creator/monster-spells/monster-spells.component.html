@@ -1,0 +1,58 @@
+@if (store.spellRows(); as rows) {
+  <div class="card mb-3">
+    <div class="card-body">
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+        <div class="d-flex flex-wrap align-items-center gap-2">
+          <h2 class="h5 mb-0">Spells</h2>
+          @if (store.hasOriginSpells()) {
+            <div class="display-chip-row" role="group" aria-label="Spell source">
+              <button type="button" class="display-chip-btn" [class.active]="store.usingOriginSpells()" [attr.aria-pressed]="store.usingOriginSpells()" title="Use the monster's original spells" (click)="store.useOriginSpells()">
+                Original
+              </button>
+              <button type="button" class="display-chip-btn" [class.active]="!store.usingOriginSpells()" [attr.aria-pressed]="!store.usingOriginSpells()" title="Generate spells for the style, list and theme" (click)="store.useGeneratedSpells()">
+                Generated
+              </button>
+            </div>
+          }
+        </div>
+        <div class="d-flex flex-wrap gap-1">
+          <button type="button" class="btn btn-sm display-clear-btn" [title]="store.hasOriginSpells() ? 'Go back to the monster\'s original spells' : 'Go back to the style\'s usual spells'" [disabled]="!store.hasSpellChanges()" (click)="store.resetSpells()">Reset</button>
+          <button type="button" class="btn btn-primary" title="Pick other spells that suit the style and theme" (click)="store.shuffleSpells()">
+            <fa-icon [icon]="faShuffle" aria-hidden="true" /> Shuffle
+          </button>
+        </div>
+      </div>
+
+      @for (row of rows; track row.label) {
+        <div class="mc-spell-row">
+          <span class="mc-spell-label">{{ row.label }}</span>
+          <ul class="mc-spells">
+            @for (spell of row.spells; track spell.name) {
+              <li class="mc-spell">
+                <span>{{ spell.name }}@if (spell.note) {<small class="opacity-75">&ngsp;{{ plainText(spell.note) }}</small>}</span>
+                <button type="button" class="btn display-icon-btn" title="Try another" [attr.aria-label]="'Swap ' + spell.name + ' for another'" [disabled]="!spell.canSwap" (click)="store.swapSpell(spell)">
+                  <fa-icon [icon]="faShuffle" aria-hidden="true" />
+                </button>
+                <button type="button" class="btn display-icon-btn" title="Remove" [attr.aria-label]="'Remove ' + spell.name" (click)="store.removeSpell(spell)">
+                  <fa-icon [icon]="faXmark" aria-hidden="true" />
+                </button>
+              </li>
+            }
+          </ul>
+        </div>
+      } @empty {
+        <p class="mb-0 opacity-75"><small>Every spell was removed.</small></p>
+      }
+
+      <div class="mc-add-spell mt-2">
+        <app-spell-search [spells]="allSpells()" [suggested]="store.suggestedSpells()" [query]="query()" (opened)="loadAllSpells()" (queryChange)="onQueryChange($event)" (entered)="addCustomSpell()" />
+        <select class="form-select" aria-label="Spell frequency" [value]="bucket()" (change)="setBucket($any($event.target).value)">
+          @for (option of spellBuckets; track option) {
+            <option [value]="option" [selected]="option === bucket()">{{ option }}</option>
+          }
+        </select>
+        <button type="button" class="btn btn-success" (click)="addCustomSpell()">Add</button>
+      </div>
+    </div>
+  </div>
+}

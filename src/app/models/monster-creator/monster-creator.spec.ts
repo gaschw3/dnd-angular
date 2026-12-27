@@ -12,11 +12,9 @@ import {
   KINDS,
   MonsterDraft,
   RANKS,
-  ROLES,
   SELF,
   SHAPES,
   SPELL_THEMES,
-  SPELLS,
   abilityEntries,
   abilityText,
   addSpell,
@@ -26,10 +24,14 @@ import {
   draftFromMonster,
   monsterStats,
   monsterToText,
-  newDraft,
   newOddFeatures,
+  newSignatures,
   newTraits,
+  originSpells,
+  plainText,
   removeSpell,
+  restoreDraft,
+  roleOf,
   shuffleSpells,
   spellPlan,
   spellRows,
@@ -37,17 +39,18 @@ import {
   suggestedSpells,
   swapOptions,
   swapSpell,
-  parseSpeed,
-  restoreDraft,
-  roleById,
-  usualBasis,
   withChoices,
   withText
 } from '.';
-import { plainText } from './export';
-import { nounFor, replaceNoun, rescaleText } from './rescale';
-import { LEGENDARY_ACTIONS, STYLE_LEGENDARY } from './legendary';
+import { usualBasis } from './baseline';
+import { newDraft } from './create';
+import { LEGENDARY_ACTIONS } from './legendary';
+import { nounFor, replaceNoun } from './names';
+import { rescaleText } from './rescale';
+import { ALL_STYLES } from './roles';
 import { SIGNATURES } from './signatures';
+import { SPELLS } from './spell-lists';
+import { parseSpeed } from './stats';
 
 const averageOf = (formula: string): number => {
   const [, count, sides, sign, modifier = '0'] = /^(\d+)d(\d+)(?: ([+-]) (\d+))?$/.exec(formula) ?? [];
@@ -58,11 +61,11 @@ const source = (monster: Partial<AbilitySource>): AbilitySource => ({ name: 'Mag
 const addAbility = (draft: MonsterDraft, ability: DraftAbility): MonsterDraft => ({ ...draft, abilities: [...draft.abilities, ability] });
 
 describe('monster templates', () => {
-  const styles = ROLES.flatMap(role => role.styles.map(style => ({ role: role.id, style: style.id })));
+  const styles = ALL_STYLES.map(style => style.id);
   const everyDraft = styles.flatMap(style =>
     CR_STEPS.flatMap(cr =>
       [false, true].flatMap(natural =>
-        (['none', 'arcane', 'divine', 'primal'] as const).map(spellList => newDraft({ name: 'Test Guard', ...style, cr, natural, spellList }))
+        (['none', 'arcane', 'divine', 'primal'] as const).map(spellList => newDraft({ name: 'Test Guard', style, cr, natural, spellList }))
       )
     )
   );
@@ -93,10 +96,10 @@ describe('monster templates', () => {
 
   it('never loses HP or AC as CR rises', () => {
     for (const style of styles) {
-      const stats = CR_STEPS.map(cr => monsterStats(newDraft({ ...style, cr })));
+      const stats = CR_STEPS.map(cr => monsterStats(newDraft({ style, cr })));
       stats.slice(1).forEach((next, i) => {
-        expect(next.hp, `${style.style} HP at CR ${CR_STEPS[i + 1]}`).toBeGreaterThanOrEqual(stats[i].hp);
-        expect(next.ac, `${style.style} AC at CR ${CR_STEPS[i + 1]}`).toBeGreaterThanOrEqual(stats[i].ac);
+        expect(next.hp, `${style} HP at CR ${CR_STEPS[i + 1]}`).toBeGreaterThanOrEqual(stats[i].hp);
+        expect(next.ac, `${style} AC at CR ${CR_STEPS[i + 1]}`).toBeGreaterThanOrEqual(stats[i].ac);
       });
     }
   });
@@ -144,7 +147,7 @@ describe('monster templates', () => {
       for (const spellList of ['arcane', 'divine', 'primal'] as const) {
         for (let seed = 0; seed < 20; seed++) {
           for (const cr of ['1', '5', '13', '20']) {
-            const names = namesOf({ ...newDraft({ ...style, cr, spellList }), spells: shuffleSpells(undefined, seed) });
+            const names = namesOf({ ...newDraft({ style, cr, spellList }), spells: shuffleSpells(undefined, seed) });
             for (const pair of [['Memento Mori', 'Chill Touch'], ['Scintillating Bolt', 'Prismatic Bolt']]) {
               expect(pair.every(name => names.includes(name)), pair.join()).toBe(false);
             }
@@ -192,11 +195,11 @@ describe('monster templates', () => {
     for (const { id, spells, onlyThemed } of SPELL_THEMES) {
       spells.forEach(name => expect(all.has(name), `${id} ${name}`).toBe(true));
       const allThemed = [...spells, ...Object.values(onlyThemed ?? {}).flat()];
-      for (const style of styles.filter(choice => styleOf(choice).fullCaster)) {
+      for (const style of styles.filter(id => styleOf({ style: id }).fullCaster)) {
         for (const spellList of ['arcane', 'divine', 'primal'] as const) {
           for (const cr of ['1/8', '2', '5', '9', '13', '17']) {
-            const names = namesOf(newDraft({ ...style, cr, spellList, spellTheme: id }));
-            expect(names.some(name => allThemed.includes(name)), `${id} ${style.style} ${spellList} ${cr}`).toBe(true);
+            const names = namesOf(newDraft({ style, cr, spellList, spellTheme: id }));
+            expect(names.some(name => allThemed.includes(name)), `${id} ${style} ${spellList} ${cr}`).toBe(true);
           }
         }
       }
@@ -204,7 +207,7 @@ describe('monster templates', () => {
   });
 
   it('keeps theme-exclusive spells out of unthemed casters, while letting their theme roll them', () => {
-    const support = newDraft({ role: 'caster', style: 'warder', cr: '9' });
+    const support = newDraft({ style: 'warder', cr: '9' });
     for (let seed = 0; seed < 30; seed++) {
       expect(namesOf({ ...support, spells: shuffleSpells(undefined, seed) })).not.toContain('Modify Memory');
     }
@@ -214,7 +217,7 @@ describe('monster templates', () => {
   });
 
   it('puts themed spells first and changes the magic attack to match', () => {
-    const mage = newDraft({ role: 'caster', cr: '4' });
+    const mage = newDraft({ style: 'blaster', cr: '4' });
     const fiery = withChoices(mage, { spellTheme: 'fire' });
     expect(namesOf(fiery)).toEqual(expect.arrayContaining(['Fire Bolt', 'Scorching Ray', "Caius' Searing Stream", 'Fireball']));
     expect(extractEntryText(createMonster(fiery).action?.find(action => action.name === 'Fire Blast')?.entries)).toContain('Fire damage');
@@ -222,14 +225,14 @@ describe('monster templates', () => {
   });
 
   it('shuffles with a bias toward earlier spells, always the same way for one seed, and never into repeats', () => {
-    const mage = newDraft({ role: 'caster', cr: '9' });
+    const mage = newDraft({ style: 'blaster', cr: '9' });
     const shuffled = [1, 2, 3, 4, 5, 6].map(seed => namesOf({ ...mage, spells: shuffleSpells(undefined, seed) }));
     expect(new Set(shuffled.map(names => names.join())).size).toBe(6);
     shuffled.forEach(names => expect(new Set(names).size).toBe(8));
     expect(namesOf({ ...mage, spells: shuffleSpells(undefined, 3) })).toEqual(shuffled[2]);
 
     // staples near the top of a pool show up much more often than spells pushed to the back (like Counterspell on Blaster)
-    const blaster5 = newDraft({ role: 'caster', style: 'blaster', cr: '5' });
+    const blaster5 = newDraft({ style: 'blaster', cr: '5' });
     let fireballs = 0;
     let counterspells = 0;
     for (let seed = 0; seed < 200; seed++) {
@@ -246,7 +249,7 @@ describe('monster templates', () => {
 
   it('varies the spells of a themed caster, even at low levels', () => {
     for (const { id } of SPELL_THEMES) {
-      const caster = newDraft({ role: 'caster', style: 'blaster', cr: '1/2', spellTheme: id });
+      const caster = newDraft({ style: 'blaster', cr: '1/2', spellTheme: id });
       const seen = new Set<string>();
       for (let seed = 0; seed < 40; seed++) {
         const levelOne = spellRows(spellPlan({ ...caster, spells: shuffleSpells(undefined, seed) })!).flatMap(row => row.spells).filter(spell => spell.level === 1);
@@ -257,7 +260,7 @@ describe('monster templates', () => {
   });
 
   it('suggests a few spells the monster can cast and does not have', () => {
-    const mage = newDraft({ role: 'caster', cr: '5' });
+    const mage = newDraft({ style: 'blaster', cr: '5' });
     const plan = spellPlan(mage)!;
     const suggested = suggestedSpells(plan, 8);
     expect(suggested.length).toBe(8);
@@ -268,13 +271,13 @@ describe('monster templates', () => {
 
   it('leaves healers a healing spell however they are shuffled', () => {
     for (let seed = 0; seed < 30; seed++) {
-      const healer = { ...newDraft({ role: 'leader', style: 'healer', cr: '5', spellTheme: 'death' }), spells: shuffleSpells(undefined, seed) };
+      const healer = { ...newDraft({ style: 'healer', cr: '5', spellTheme: 'death' }), spells: shuffleSpells(undefined, seed) };
       expect(namesOf(healer).join(), String(seed)).toMatch(/Heal|Cure|Aid|Aura of Vitality/);
     }
   });
 
   it('swaps and removes single spells until the style changes', () => {
-    const mage = newDraft({ role: 'caster', cr: '5' });
+    const mage = newDraft({ style: 'blaster', cr: '5' });
     const fireball = { name: 'Fireball', level: 3 };
     const swapped = { ...mage, spells: swapSpell(spellPlan(mage)!, fireball) };
     expect(namesOf(swapped)).not.toContain('Fireball');
@@ -294,15 +297,15 @@ describe('monster templates', () => {
   });
 
   it('scales 2024-style Initiative by role and rank, with overrides when edited', () => {
-    const guard = newDraft({ role: 'bastion', cr: '5' });
+    const guard = newDraft({ style: 'guard', cr: '5' });
     expect(createMonster(guard).initiative).toBeUndefined(); // plain DEX mod
 
-    const skirmisher = newDraft({ role: 'skirmisher', cr: '5' });
+    const skirmisher = newDraft({ style: 'hit-and-run', cr: '5' });
     expect(createMonster(skirmisher).initiative).toBe(monsterStats(skirmisher).initiative);
     expect(monsterStats(skirmisher).initiative).toBeGreaterThan(Math.floor((monsterStats(skirmisher).scores.dex - 10) / 2));
 
-    const lowBoss = newDraft({ role: 'bastion', cr: '3', rank: 'boss' });
-    const highBoss = newDraft({ role: 'bastion', cr: '5', rank: 'boss' });
+    const lowBoss = newDraft({ style: 'guard', cr: '3', rank: 'boss' });
+    const highBoss = newDraft({ style: 'guard', cr: '5', rank: 'boss' });
     expect(monsterStats(lowBoss).initiative).toBe(Math.floor((monsterStats(lowBoss).scores.dex - 10) / 2) + 2);
     expect(monsterStats(highBoss).initiative).toBe(Math.floor((monsterStats(highBoss).scores.dex - 10) / 2) + 6);
 
@@ -350,18 +353,18 @@ describe('monster templates', () => {
   });
 
   it('gives nature-minded creatures primal spells, but only when their style casts any', () => {
-    const lizard = newDraft({ role: 'caster', type: 'elemental', kind: 'lizardfolk', stylePicked: true });
+    const lizard = newDraft({ style: 'blaster', type: 'elemental', kind: 'lizardfolk', stylePicked: true });
     expect(lizard.choices).toMatchObject({ spellList: 'primal', mainAbility: 'wis' });
     expect(withChoices(lizard, { kind: 'goblin' }).choices).toMatchObject({ spellList: 'arcane', mainAbility: 'int' });
-    expect(withChoices(lizard, { role: 'bastion' }).choices.spellList).toBe('none');
-    expect(withChoices(newDraft({ role: 'leader', style: 'healer' }), { type: 'plant' }).choices.spellList).toBe('primal');
-    const chosen = withChoices(newDraft({ role: 'caster', stylePicked: true }), { spellList: 'divine' });
+    expect(withChoices(lizard, { style: 'guard' }).choices.spellList).toBe('none');
+    expect(withChoices(newDraft({ style: 'healer' }), { type: 'plant' }).choices.spellList).toBe('primal');
+    const chosen = withChoices(newDraft({ style: 'blaster', stylePicked: true }), { spellList: 'divine' });
     expect(chosen.choices.mainAbility).toBe('wis');
     expect(withChoices(chosen, { kind: 'lizardfolk' }).choices.spellList).toBe('divine');
   });
 
   it('gives casters the skill that goes with their spells, unless the skills were typed', () => {
-    const mage = newDraft({ role: 'caster' });
+    const mage = newDraft({ style: 'blaster' });
     expect(monsterStats(mage).skills).toEqual(['arcana', 'perception']);
     const cleric = withChoices(mage, { spellList: 'divine' });
     expect(monsterStats(cleric).skills).toEqual(['perception', 'religion']);
@@ -370,7 +373,7 @@ describe('monster templates', () => {
   });
 
   it('lets a themed cleric borrow from primal, but not a plain one', () => {
-    const cleric = newDraft({ role: 'caster', cr: '4', spellList: 'divine' });
+    const cleric = newDraft({ style: 'blaster', cr: '4', spellList: 'divine' });
     expect(namesOf(withChoices(cleric, { spellTheme: 'storm' }))).toContain('Call Lightning');
     for (let seed = 0; seed < 30; seed++) {
       expect(namesOf({ ...cleric, spells: shuffleSpells(undefined, seed) })).not.toContain('Call Lightning');
@@ -378,7 +381,7 @@ describe('monster templates', () => {
   });
 
   it('gives a kind its usual spell theme until one is picked', () => {
-    const drow = withChoices(newDraft({ role: 'caster' }), { kind: 'drow' });
+    const drow = withChoices(newDraft({ style: 'blaster' }), { kind: 'drow' });
     expect(drow.choices.spellTheme).toBe('shadow');
     expect(withChoices(drow, { kind: 'demon' }).choices.spellTheme).toBe('fire');
     const picked = withChoices(drow, { spellTheme: 'cold' });
@@ -386,18 +389,18 @@ describe('monster templates', () => {
   });
 
   it('keeps typed values when the CR and role change', () => {
-    const draft: MonsterDraft = { ...newDraft({ role: 'bastion', cr: '3' }), edits: { hp: 100, scores: { cha: 18 } } };
-    const later = withChoices(withChoices(draft, { cr: '9' }), { role: 'caster' });
+    const draft: MonsterDraft = { ...newDraft({ style: 'guard', cr: '3' }), edits: { hp: 100, scores: { cha: 18 } } };
+    const later = withChoices(withChoices(draft, { cr: '9' }), { style: 'blaster' });
     expect(monsterStats(later).hp).toBe(100);
     expect(monsterStats(later).scores.cha).toBe(18);
     expect(createMonster(later).hp).toMatchObject({ average: 100 });
   });
 
   it('swaps starter abilities with the role, but keeps written ones and renamed attacks', () => {
-    const draft = newDraft({ role: 'bastion', cr: '5', name: 'Guard' });
+    const draft = newDraft({ style: 'guard', cr: '5', name: 'Guard' });
     const [, warhammer, signature] = draft.abilities;
     const written = { ...draft, abilities: draft.abilities.map(ability => (ability === signature ? withText(ability, 'The guard shouts.', draft) : ability)) };
-    const striker = withChoices(written, { role: 'striker' });
+    const striker = withChoices(written, { style: 'heavy' });
     expect(striker.abilities.map(ability => ability.name)).toEqual(['Multiattack', 'Maul', 'Javelin', signature.name]);
     expect(new Set(striker.abilities.map(ability => ability.id)).size).toBe(4);
 
@@ -408,13 +411,13 @@ describe('monster templates', () => {
   });
 
   it('offers the other signature abilities of a style by name', () => {
-    const draft = newDraft({ role: 'caster', style: 'controller' });
+    const draft = newDraft({ style: 'controller' });
     const signature = draft.abilities.find(ability => ability.slot === 'signature')!;
     const options = swapOptions(signature, draft);
     expect(options).toContain(signature);
     expect(options.map(option => option.name)).toEqual(expect.arrayContaining(['Short Step (3/Day)', 'Slowing Hex']));
 
-    const elite = newDraft({ role: 'caster', style: 'controller', rank: 'elite' });
+    const elite = newDraft({ style: 'controller', rank: 'elite' });
     const [first, extra] = ['signature', 'extra'].map(slot => elite.abilities.find(ability => ability.slot === slot)!);
     expect(swapOptions(first, elite).map(option => option.name)).not.toContain(extra.name);
     expect(swapOptions(withText(signature, 'Something else.', draft), draft)).toEqual([]);
@@ -423,17 +426,17 @@ describe('monster templates', () => {
 
   it('tries every signature ability of every style', () => {
     for (const { choices } of everyDraft.filter(draft => draft.choices.cr === '5')) {
-      for (const signatureId of roleById(choices.role).styles.find(style => style.id === choices.style)!.signatures) {
-        const { name, kind } = SIGNATURES[signatureId];
-        const text = monsterToText(createMonster({ choices, edits: {}, abilities: [{ id: 1, slot: 'signature', signatureId, name, kind }] }));
-        expect(text, signatureId).toContain(plainText(name));
-        expect(text, signatureId).not.toMatch(/undefined|NaN|[{}]/);
+      for (const templateId of styleOf(choices).signatures) {
+        const { name, kind } = SIGNATURES[templateId];
+        const text = monsterToText(createMonster({ choices, edits: {}, abilities: [{ id: 1, slot: 'signature', templateId, name, kind }] }));
+        expect(text, templateId).toContain(plainText(name));
+        expect(text, templateId).not.toMatch(/undefined|NaN|[{}]/);
       }
     }
   });
 
   it('gives fewer HP while Rage adds its resistance, until Rage is rewritten', () => {
-    const draft = newDraft({ role: 'bastion', style: 'berserker', cr: '5' });
+    const draft = newDraft({ style: 'berserker', cr: '5' });
     const calm = { ...draft, abilities: draft.abilities.filter(ability => ability.slot !== 'signature') };
     expect(monsterStats(draft).hp).toBeLessThan(monsterStats(calm).hp);
     const rewritten = {
@@ -450,7 +453,7 @@ describe('monster templates', () => {
   });
 
   it('starts beasts with natural attacks, unless weapons were chosen', () => {
-    const wolf = withChoices(newDraft({ role: 'specialist', style: 'bombardier' }), { type: 'beast' });
+    const wolf = withChoices(newDraft({ style: 'bombardier' }), { type: 'beast' });
     expect(wolf.abilities.map(ability => ability.name)).toEqual(['Multiattack', 'Bite', 'Fire Spit', 'Fire Breath {@recharge 5}']);
     const guard = withChoices(wolf, { type: 'humanoid' });
     expect(guard.abilities.map(ability => ability.name)).toEqual(['Multiattack', 'Dagger', 'Small Bomb', 'Firebomb {@recharge 5}']);
@@ -459,7 +462,7 @@ describe('monster templates', () => {
   });
 
   it('adds and drops attacks that only one choice has', () => {
-    const caster = newDraft({ role: 'caster' });
+    const caster = newDraft({ style: 'blaster' });
     const clawed = withChoices(caster, { natural: true });
     expect(clawed.abilities.filter(ability => ability.slot === 'melee' || ability.slot === 'ranged').map(ability => ability.name)).toEqual(['Arcane Burst', 'Claw']);
     expect(new Set(clawed.abilities.map(ability => ability.id)).size).toBe(clawed.abilities.length);
@@ -467,7 +470,7 @@ describe('monster templates', () => {
   });
 
   it('keeps chosen spells and abilities when the style changes, and moves the defaults', () => {
-    const healer = newDraft({ role: 'leader', style: 'healer' });
+    const healer = newDraft({ style: 'healer' });
     expect(withChoices(healer, { style: 'warchief' }).choices).toMatchObject({ mainAbility: 'str', spellList: 'none' });
     const chosen = withChoices(healer, { mainAbility: 'int', spellList: 'arcane' });
     expect(withChoices(chosen, { style: 'warchief' }).choices).toMatchObject({ mainAbility: 'int', spellList: 'arcane' });
@@ -475,17 +478,17 @@ describe('monster templates', () => {
 
   it('gives fighters weaker spells, cast with a mental ability', () => {
     const spellsOf = (draft: MonsterDraft) => createMonster(draft).spellcasting![0];
-    const guard = newDraft({ role: 'bastion', cr: '9', spellList: 'arcane' });
+    const guard = newDraft({ style: 'guard', cr: '9', spellList: 'arcane' });
     expect(spellsOf(guard).headerEntries?.[0]).toContain('using Intelligence');
     expect(monsterStats(guard).scores).toMatchObject({ str: 20, int: 18 });
     expect(spellsOf(guard).rows?.map(row => row.label)).toEqual(['At will', '1/day each']);
     expect(JSON.stringify(spellsOf(guard))).toContain('Reposition');
 
-    const divine = newDraft({ role: 'bastion', cr: '9', spellList: 'divine' });
+    const divine = newDraft({ style: 'guard', cr: '9', spellList: 'divine' });
     expect(spellsOf(divine).headerEntries?.[0]).toContain('using Wisdom');
     expect(spellsOf({ ...divine, edits: { scores: { cha: 20 } } }).headerEntries?.[0]).toContain('using Charisma');
 
-    const mage = newDraft({ role: 'caster', cr: '9' });
+    const mage = newDraft({ style: 'blaster', cr: '9' });
     expect(JSON.stringify(spellsOf(mage))).toContain('Cone of Cold');
   });
 
@@ -505,11 +508,13 @@ describe('monster templates', () => {
     expect(goblin.abilities.at(-1)?.name).toBe('Nimble Escape');
     expect(monsterStats(goblin).languages).toEqual(['Common', 'Goblin']);
 
-    const guard = withChoices(withChoices(newDraft(), { role: 'striker', style: 'sniper' }), { kind: 'goblin' });
-    expect(guard.choices).toMatchObject({ type: 'fey', role: 'striker', style: 'sniper' });
+    const guard = withChoices(withChoices(newDraft(), { style: 'sniper' }), { kind: 'goblin' });
+    expect(guard.choices).toMatchObject({ type: 'fey', style: 'sniper' });
+    expect(roleOf(guard.choices).id).toBe('striker');
 
     const zombie = withChoices(goblin, { kind: 'zombie' });
-    expect(zombie.choices).toMatchObject({ role: 'bastion', style: 'grappler', natural: true });
+    expect(zombie.choices).toMatchObject({ style: 'grappler', natural: true });
+    expect(roleOf(zombie.choices).id).toBe('bastion');
     expect(zombie.abilities.filter(ability => ability.slot === 'trait').map(ability => ability.name)).toEqual(['Undead Fortitude']);
     expect(new Set(zombie.abilities.map(ability => ability.id)).size).toBe(zombie.abilities.length);
   });
@@ -519,8 +524,8 @@ describe('monster templates', () => {
     expect(ooze.abilities.at(-1)?.name).toBe('Amorphous');
     expect(monsterStats(ooze).conditionImmune).toContain('prone');
     const without = { ...ooze, abilities: ooze.abilities.slice(0, -1) };
-    expect(withChoices(without, { role: 'caster' }).abilities.map(ability => ability.name)).not.toContain('Amorphous');
-    const rewritten = { ...ooze, abilities: ooze.abilities.map(ability => (ability.traitId ? withText(ability, 'The blob flows.', ooze) : ability)) };
+    expect(withChoices(without, { style: 'blaster' }).abilities.map(ability => ability.name)).not.toContain('Amorphous');
+    const rewritten = { ...ooze, abilities: ooze.abilities.map(ability => (ability.slot === 'trait' ? withText(ability, 'The blob flows.', ooze) : ability)) };
     expect(withChoices(rewritten, { type: 'beast' }).abilities.at(-1)?.name).toBe('Amorphous');
   });
 
@@ -538,9 +543,9 @@ describe('monster templates', () => {
   it('fills in a stat block for every shape in every style', () => {
     for (const { id, attack } of SHAPES) {
       for (const style of styles) {
-        const draft = withChoices(newDraft({ name: 'Test Guard', cr: '5', ...style }), { shape: id });
-        const raw = createMonster(withChoices(draft, style));
-        const label = `${id} ${style.style}`;
+        const draft = withChoices(newDraft({ name: 'Test Guard', cr: '5', style }), { shape: id });
+        const raw = createMonster(withChoices(draft, { style }));
+        const label = `${id} ${style}`;
         expect(JSON.stringify(raw) + monsterToText(raw), label).not.toMatch(/undefined|NaN|\{self\}/);
         expect(raw.action?.map(action => action.name), label).toContain(attack.name);
       }
@@ -567,7 +572,7 @@ describe('monster templates', () => {
   });
 
   it('lets the style decide what a shape\'s attack does', () => {
-    const wolf = withChoices(withChoices(newDraft(), { role: 'bastion', style: 'grappler' }), { shape: 'wolf' });
+    const wolf = withChoices(withChoices(newDraft(), { style: 'grappler' }), { shape: 'wolf' });
     expect(extractEntryText(createMonster(wolf).action?.find(action => action.name === 'Bite')?.entries)).toContain('Grappled');
   });
 
@@ -590,38 +595,38 @@ describe('monster templates', () => {
     }
     expect(newOddFeatures(draft.abilities)).toEqual([]);
     expect(monsterToText(createMonster(draft))).not.toMatch(/undefined|NaN|[{}]/);
-    expect(withChoices(draft, { role: 'caster', type: 'ooze' }).abilities.filter(ability => ability.slot === 'odd').length).toBe(count);
+    expect(withChoices(draft, { style: 'blaster', type: 'ooze' }).abilities.filter(ability => ability.slot === 'odd').length).toBe(count);
   });
 
   it('never lists the same ability text twice, for any kind, style and rank', () => {
     for (const { id: kind } of KINDS) {
       for (const style of styles) {
         for (const { id: rank } of RANKS) {
-          const draft = withChoices(newDraft({ ...style, cr: '5', rank, stylePicked: true }), { kind });
+          const draft = withChoices(newDraft({ style, cr: '5', rank, stylePicked: true }), { kind });
           const texts = draft.abilities.map(ability => abilityText(ability, draft)).filter(Boolean);
-          expect(new Set(texts).size, `${kind} ${style.style} ${rank}`).toBe(texts.length);
+          expect(new Set(texts).size, `${kind} ${style} ${rank}`).toBe(texts.length);
         }
       }
     }
   });
 
   it('gives ranged abilities the damage type of the ranged attack', () => {
-    const sniper = newDraft({ role: 'striker', style: 'sniper', natural: true, cr: '5' });
+    const sniper = newDraft({ style: 'sniper', natural: true, cr: '5' });
     expect(monsterToText(createMonster(sniper))).toMatch(/Steady Aim\..*Piercing damage/);
-    const harrier = withChoices(newDraft({ role: 'skirmisher', style: 'harrier', cr: '5', stylePicked: true }), { shape: 'bear' });
-    const scatter = { id: 99, slot: 'signature', signatureId: 'scatterShot', kind: 'action', name: 'Scatter Shot' } as const;
+    const harrier = withChoices(newDraft({ style: 'harrier', cr: '5', stylePicked: true }), { shape: 'bear' });
+    const scatter = { id: 99, slot: 'signature', templateId: 'scatterShot', kind: 'action', name: 'Scatter Shot' } as const;
     expect(abilityText(scatter, harrier)).toContain('Piercing damage');
   });
 
   it('uses one save DC for a style\'s attacks and abilities', () => {
-    const trapper = withChoices(newDraft({ role: 'specialist', style: 'trapper', cr: '5', stylePicked: true }), { shape: 'insect' });
+    const trapper = withChoices(newDraft({ style: 'trapper', cr: '5', stylePicked: true }), { shape: 'insect' });
     const dcs = [...JSON.stringify(createMonster(trapper).action).matchAll(/{@dc (\d+)}/g)].map(match => match[1]);
     expect(dcs.length).toBeGreaterThan(1);
     expect(new Set(dcs).size).toBe(1);
   });
 
   it('restores stored monsters without what the creator no longer has', () => {
-    const draft = newDraft({ role: 'caster', cr: '5' });
+    const draft = newDraft({ style: 'blaster', cr: '5' });
     expect(restoreDraft(draft)).toEqual(draft);
     expect(restoreDraft({ ...draft, choices: { ...draft.choices, style: 'gone' } })).toBeUndefined();
 
@@ -629,7 +634,7 @@ describe('monster templates', () => {
     const stale = (ability: DraftAbility) => ({
       ...draft,
       choices: { ...draft.choices, spellList: 'gone' },
-      abilities: draft.abilities.map(other => (other === signature ? { ...ability, signatureId: 'gone' } : other))
+      abilities: draft.abilities.map(other => (other === signature ? { ...ability, templateId: 'gone' } : other))
     });
     const restored = restoreDraft(stale(signature))!;
     expect(restored.choices.spellList).toBe('arcane');
@@ -658,7 +663,7 @@ describe('monster templates', () => {
 });
 
 describe('ranks', () => {
-  const styles = ROLES.flatMap(role => role.styles.map(style => ({ role: role.id, style: style.id })));
+  const styles = ALL_STYLES.map(style => style.id);
   const names = (draft: MonsterDraft, slot: string) => draft.abilities.filter(ability => ability.slot === slot).map(ability => ability.name);
   const actionText = (draft: MonsterDraft, name: string) =>
     extractEntryText(createMonster(draft).action?.find(action => action.name === name)?.entries);
@@ -668,9 +673,9 @@ describe('ranks', () => {
       for (const style of styles) {
         for (const cr of CR_STEPS) {
           for (const spellList of ['none', 'arcane'] as const) {
-            const draft = newDraft({ name: 'Test Guard', ...style, cr, rank, spellList });
+            const draft = newDraft({ name: 'Test Guard', style, cr, rank, spellList });
             const raw = createMonster(draft);
-            const label = `${rank} CR ${cr} ${style.style} ${spellList}`;
+            const label = `${rank} CR ${cr} ${style} ${spellList}`;
             expect(JSON.stringify(raw) + monsterToText(raw), label).not.toMatch(/undefined|NaN|\{self\}/);
             expect(raw.legendary?.length, label).toBe(rank === 'boss' ? 3 : undefined);
             expect(new Set(draft.abilities.map(ability => ability.name)).size, label).toBe(draft.abilities.length);
@@ -681,29 +686,29 @@ describe('ranks', () => {
   });
 
   it('gives every style legendary actions, and uses all of them', () => {
-    expect(Object.keys(STYLE_LEGENDARY).sort()).toEqual(styles.map(({ style }) => style).sort());
-    expect(new Set(Object.values(STYLE_LEGENDARY).flat())).toEqual(new Set(Object.keys(LEGENDARY_ACTIONS)));
+    expect(ALL_STYLES.every(style => style.legendary.length > 0)).toBe(true);
+    expect(new Set(ALL_STYLES.flatMap(style => style.legendary))).toEqual(new Set(Object.keys(LEGENDARY_ACTIONS)));
   });
 
   it('starts out normal, and comes back to that', () => {
     for (const style of styles) {
-      const normal = newDraft({ ...style, cr: '5' });
+      const normal = newDraft({ style, cr: '5' });
       for (const { id: rank } of RANKS) {
         const back = withChoices(withChoices(normal, { rank }), { rank: 'normal' });
-        expect(createMonster(back), `${style.style} ${rank}`).toEqual(createMonster(normal));
+        expect(createMonster(back), `${style} ${rank}`).toEqual(createMonster(normal));
       }
     }
   });
 
   it('keeps minions simple', () => {
-    const minion = newDraft({ role: 'caster', cr: '10', rank: 'minion' });
+    const minion = newDraft({ style: 'blaster', cr: '10', rank: 'minion' });
     const raw = createMonster(minion);
     expect(raw.spellcasting).toBeUndefined();
     expect(names(minion, 'signature')).toEqual(['Backlash']);
     expect(raw.action?.map(action => action.name)).not.toContain('Multiattack');
     expect(JSON.stringify(raw)).not.toMatch(/@damage/);
     expect(JSON.stringify(createMonster(minion, { keepDice: true }))).toMatch(/@damage/);
-    expect(monsterStats(minion).hp).toBeLessThan(monsterStats(newDraft({ role: 'caster', cr: '10' })).hp / 4);
+    expect(monsterStats(minion).hp).toBeLessThan(monsterStats(newDraft({ style: 'blaster', cr: '10' })).hp / 4);
   });
 
   it('gives elites twice the HP, a second style ability and one resistance', () => {
@@ -725,7 +730,7 @@ describe('ranks', () => {
   });
 
   it('swaps legendary actions without repeating one, and drops those that need spells it lost', () => {
-    let boss = newDraft({ role: 'caster', rank: 'boss' });
+    let boss = newDraft({ style: 'blaster', rank: 'boss' });
     const id = boss.abilities.find(ability => ability.slot === 'legendary')!.id;
     const current = boss.abilities.find(ability => ability.id === id)!;
     const options = swapOptions(current, boss);
@@ -741,7 +746,7 @@ describe('ranks', () => {
     const target = boss.abilities.find(ability => ability.slot === 'legendary')!;
     const written = { ...boss, abilities: boss.abilities.map(ability => (ability === target ? withText(ability, 'It shouts.', boss) : ability)) };
     expect(names(withChoices(written, { rank: 'normal' }), 'legendary')).toEqual([target.name]);
-    const trickster = withChoices(written, { role: 'skirmisher', style: 'trickster' });
+    const trickster = withChoices(written, { style: 'trickster' });
     expect(names(trickster, 'legendary')).toHaveLength(3);
     expect(names(trickster, 'legendary')).toContain(target.name);
   });
@@ -784,7 +789,7 @@ describe('rescaling abilities', () => {
   it('fits the damage of borrowed and rewritten abilities to the style and rank', () => {
     const [ability] = collectAbilities([source({ cr: '5', action: [{ name: 'Breath', entries: ['30 ({@damage 6d8 + 3}) Fire damage.'] }] })]);
     const averageFor = (draft: MonsterDraft) => Number(/^\d+/.exec(abilityText(draft.abilities.find(({ text }) => text)!, draft))![0]);
-    const usual = addAbility(newDraft({ role: 'bastion', style: 'berserker', cr: '5' }), borrow(ability, 99));
+    const usual = addAbility(newDraft({ style: 'berserker', cr: '5' }), borrow(ability, 99));
     expect(averageFor(usual)).toBe(30);
     expect(averageFor(withChoices(usual, { rank: 'minion' }))).toBeLessThan(22);
     expect(averageFor(withChoices(usual, { rank: 'elite' }))).toBeGreaterThan(40);
@@ -849,7 +854,7 @@ describe('text export', () => {
 
   it("keeps the layout Foundry's 5e Statblock Importer reads", () => {
     const draft: MonsterDraft = {
-      ...newDraft({ name: 'Chapel Warden', role: 'leader', style: 'healer', mainAbility: 'cha', cr: '5', alignment: 'LG' }),
+      ...newDraft({ name: 'Chapel Warden', style: 'healer', mainAbility: 'cha', cr: '5', alignment: 'LG' }),
       edits: { scores: { str: 7 }, conditionImmune: ['charmed'], immune: ['poison'] }
     };
     const raw = createMonster(draft);
@@ -925,7 +930,7 @@ describe('borrowing from the bestiary', () => {
       const copy = draftFromMonster(raw);
       const count = countOf(raw);
       const spells = JSON.stringify(createMonster(copy).spellcasting?.[0].rows);
-      for (const change of [{ role: 'bastion', style: 'berserker' }, { role: 'caster' }, { cr: '12' }, { natural: !copy.choices.natural }] as const) {
+      for (const change of [{ style: 'berserker' }, { style: 'blaster' }, { cr: '12' }, { natural: !copy.choices.natural }] as const) {
         const changed = createMonster(withChoices(copy, change));
         expect(countOf(changed), `${raw.name} ${JSON.stringify(change)}`).toBe(count);
         expect(JSON.stringify(changed.spellcasting?.[0].rows), raw.name).toBe(spells);
@@ -994,12 +999,114 @@ describe('borrowing from the bestiary', () => {
     const abilities = collectAbilities(monsters);
     expect(abilities.length).toBeGreaterThan(1000);
 
-    const draft = newDraft({ role: 'striker', cr: '10' });
+    const draft = newDraft({ style: 'heavy', cr: '10' });
     const broken = abilities.filter((ability, i) => {
       const entries = abilityEntries(borrow(ability, i), draft);
       const serialized = JSON.stringify(entries);
       return !entries?.length || /NaN|undefined|Infinity|\{@[^}]*\{self\}/.test(serialized) || /\b(?:a|the) the \{self\}/i.test(serialized);
     });
     expect(broken.map((ability) => `${ability.monsters[0]}: ${ability.name}`)).toEqual([]);
+  });
+
+  it('picks a random eligible signature when given a random source, while honoring kind/shape overrides', () => {
+    const slotId = (draft: MonsterDraft, slot: 'signature' | 'extra') => draft.abilities.find(ability => ability.slot === slot)?.templateId;
+
+    const first = newDraft({ style: 'guard' }, () => 0);
+    const last = newDraft({ style: 'guard' }, () => 0.99);
+    expect(slotId(first, 'signature')).toBe('intercept');
+    expect(slotId(last, 'signature')).toBe('challenge');
+
+    // switching style uses the random picker for the new signature
+    const switched = withChoices(first, { style: 'duelist' }, () => 0.99);
+    expect(slotId(switched, 'signature')).toBe('followThrough');
+
+    // promoting to elite keeps the existing signature and randomizes the extra signature
+    const eliteFirst = withChoices(first, { rank: 'elite' }, () => 0);
+    const eliteLast = withChoices(first, { rank: 'elite' }, () => 0.99);
+    expect(slotId(eliteFirst, 'signature')).toBe('intercept');
+    expect(slotId(eliteLast, 'signature')).toBe('intercept');
+    expect(slotId(eliteFirst, 'extra')).not.toBe(slotId(eliteLast, 'extra'));
+
+    // kind/shape preferred signatures still win over random
+    const orc = newDraft({ style: 'berserker', kind: 'orc' }, () => 0.99);
+    expect(slotId(orc, 'signature')).toBe('reckless');
+  });
+
+  it('offers signature abilities grouped with the current style first, and keeps picked ones across changes', () => {
+    const ogre = draftFromMonster(copyable().find(({ name }) => name === 'Ogre')!);
+    const groups = newSignatures(ogre);
+    expect(groups[0].label).toBe(styleOf(ogre.choices).name);
+    const ids = groups.flatMap(group => group.options.map(option => option.templateId));
+    expect(new Set(ids).size).toBe(ids.length);
+    // Overcharge only shows for casters
+    expect(ids).not.toContain('overcharge');
+
+    const windUp = groups.flatMap(group => group.options).find(option => option.templateId === 'windUp')!;
+    expect(windUp.picked).toBe(true);
+    const withWindUp = addAbility(ogre, { ...windUp, id: 99 });
+    expect(newSignatures(withWindUp).flatMap(group => group.options).map(option => option.templateId)).not.toContain('windUp');
+    expect(withChoices(withWindUp, { style: 'blaster', rank: 'boss', natural: !ogre.choices.natural }).abilities.map(ability => ability.templateId)).toContain('windUp');
+    expect(swapOptions(withWindUp.abilities.at(-1)!, withWindUp).every(option => option.picked)).toBe(true);
+
+    // scratch monsters keep a picked signature when switching styles while still getting the new style's starter
+    const guard = newDraft({ style: 'guard', cr: '5' });
+    const guardWithWindUp = addAbility(guard, { ...windUp, id: 99 });
+    const duelist = withChoices(guardWithWindUp, { style: 'duelist' });
+    expect(duelist.abilities.filter(ability => ability.slot === 'signature').map(ability => ability.templateId)).toEqual(
+      expect.arrayContaining(['riposte', 'windUp'])
+    );
+  });
+
+  it('overrides cloned caster spells when picking a theme, another spell list, or shuffling, while keeping origin spells to restore', () => {
+    const ogreMage = draftFromMonster({
+      name: 'Ogre Mage',
+      source: 'MM',
+      cr: '5',
+      size: ['L'],
+      type: 'giant',
+      alignment: ['C', 'E'],
+      ac: [14],
+      hp: { average: 85, formula: '10d10 + 30' },
+      speed: { walk: 40 },
+      str: 10, dex: 12, con: 14, int: 18, wis: 12, cha: 10,
+      spellcasting: [
+        {
+          name: 'Spellcasting',
+          headerEntries: ['The ogre mage casts spells using Intelligence:'],
+          rows: [{ label: '1/day each', spells: ['{@spell Cone of Cold}'] }]
+        }
+      ],
+      hasToken: false
+    });
+    const spellsOf = (draft: MonsterDraft) => spellRows(spellPlan(draft)!).flatMap(row => row.spells.map(spell => spell.name));
+    expect(ogreMage.origin?.spells).toEqual([{ name: 'Cone of Cold', label: '1/day each' }]);
+    expect(ogreMage.origin?.spellList).toBe('arcane');
+    expect(spellsOf(ogreMage)).toEqual(['Cone of Cold']);
+
+    // picking a spell theme switches to generated themed spells instead of staying stuck on original spells
+    const fiery = withChoices(ogreMage, { spellTheme: 'fire' });
+    expect(fiery.spells).toBeUndefined();
+    expect(spellsOf(fiery)).toContain('Fireball');
+    expect(spellsOf(fiery)).not.toContain('Cone of Cold');
+
+    // changing spell list to another tradition also overrides with generated spells
+    const divine = withChoices(ogreMage, { spellList: 'divine' });
+    expect(divine.spells).toBeUndefined();
+    expect(spellsOf(divine)).not.toContain('Cone of Cold');
+
+    // shuffling from original spells replaces them cleanly instead of stacking both lists
+    const shuffled = { ...ogreMage, spells: shuffleSpells(ogreMage.spells, 42) };
+    expect(shuffled.spells?.onlyAdded).toBeUndefined();
+    expect(shuffled.spells?.added).toBeUndefined();
+    expect(spellsOf(shuffled).length).toBe(8);
+
+    // turning spells off and back to the monster's own list keeps its original spells
+    const toggledBack = withChoices(withChoices(ogreMage, { spellList: 'none' }), { spellList: 'arcane' });
+    expect(spellsOf(toggledBack)).toEqual(['Cone of Cold']);
+
+    // origin spells survive JSON round-trip restoration
+    const restored = restoreDraft(JSON.parse(JSON.stringify(ogreMage)))!;
+    expect(restored.origin?.spells).toEqual(ogreMage.origin?.spells);
+    expect(originSpells(restored.origin)).toEqual(ogreMage.spells);
   });
 });

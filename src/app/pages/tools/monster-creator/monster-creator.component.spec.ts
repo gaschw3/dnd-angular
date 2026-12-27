@@ -1,11 +1,16 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { By } from '@angular/platform-browser';
 import { ActivatedRoute, convertToParamMap, provideRouter } from '@angular/router';
 import { of, throwError } from 'rxjs';
 import { beforeEach, describe, expect, it } from 'vitest';
 
 import { normalizeMonster } from 'src/app/models/monster';
 import { DndDataService } from 'src/app/shared/services/dnd-data.service';
+import { MonsterAbilitiesComponent } from './monster-abilities/monster-abilities.component';
 import { MonsterCreatorComponent } from './monster-creator.component';
+import { MonsterCreatorStore } from './monster-creator.store';
+import { MonsterNumbersComponent } from './monster-numbers/monster-numbers.component';
+import { MonsterSpellsComponent } from './monster-spells/monster-spells.component';
 
 const ogre = normalizeMonster({
   name: 'Ogre',
@@ -20,16 +25,42 @@ const ogre = normalizeMonster({
   hasToken: false
 });
 
+const mage = normalizeMonster({
+  name: 'Mage',
+  source: 'MM',
+  cr: '6',
+  size: ['M'],
+  type: 'humanoid',
+  ac: [15],
+  hp: { average: 81, formula: '18d8' },
+  speed: { walk: 30 },
+  int: 17,
+  spellcasting: [
+    {
+      name: 'Spellcasting',
+      headerEntries: ['The mage casts spells using Intelligence (spell save {@dc 14}):'],
+      rows: [{ label: '1/day each', spells: ['{@spell Cone of Cold}'] }]
+    }
+  ],
+  action: [{ name: 'Arcane Burst', entries: ['{@atkr m,r} {@hit 6}, range 120 ft. {@h}16 ({@damage 3d10}) Force damage.'] }],
+  hasToken: false
+});
+
 describe('MonsterCreatorComponent', () => {
   let fixture: ComponentFixture<MonsterCreatorComponent>;
   let component: MonsterCreatorComponent;
+  let store: MonsterCreatorStore;
 
   const create = () => {
     fixture = TestBed.createComponent(MonsterCreatorComponent);
     component = fixture.componentInstance;
+    store = component.store;
     fixture.detectChanges();
   };
   const cardText = () => (fixture.nativeElement as HTMLElement).querySelector('app-monster')?.textContent ?? '';
+  const abilitiesCard = () => fixture.debugElement.query(By.directive(MonsterAbilitiesComponent)).componentInstance as MonsterAbilitiesComponent;
+  const spellsCard = () => fixture.debugElement.query(By.directive(MonsterSpellsComponent)).componentInstance as MonsterSpellsComponent;
+  const numbersCard = () => fixture.debugElement.query(By.directive(MonsterNumbersComponent)).componentInstance as MonsterNumbersComponent;
 
   beforeEach(async () => {
     localStorage.clear();
@@ -52,7 +83,7 @@ describe('MonsterCreatorComponent', () => {
   });
 
   it('shows the stat block for the chosen role, CR and name', () => {
-    component.choose({ name: 'Gate Guard', cr: '5' });
+    store.choose({ name: 'Gate Guard', cr: '5' });
     fixture.detectChanges();
     expect(cardText()).toContain('Gate Guard');
     expect(cardText()).toContain('Warhammer');
@@ -60,7 +91,7 @@ describe('MonsterCreatorComponent', () => {
   });
 
   it('offers the styles of the chosen role', () => {
-    component.setRole('striker');
+    store.setRole('striker');
     fixture.detectChanges();
     const button = [...(fixture.nativeElement as HTMLElement).querySelectorAll<HTMLButtonElement>('[aria-label="Style"] button')].find(
       option => option.textContent?.trim() === 'Sniper'
@@ -72,16 +103,16 @@ describe('MonsterCreatorComponent', () => {
   });
 
   it('keeps a role that was clicked when a kind is chosen', () => {
-    component.setRole('bastion');
-    component.choose({ kind: 'goblin' });
-    expect(component.role().id).toBe('bastion');
-    component.startOver();
-    component.choose({ kind: 'kobold' });
-    expect(component.style().id).toBe('trapper');
+    store.setRole('bastion');
+    store.choose({ kind: 'goblin' });
+    expect(store.role().id).toBe('bastion');
+    store.startOver();
+    store.choose({ kind: 'kobold' });
+    expect(store.style().id).toBe('trapper');
   });
 
   it('shows what a rank is worth and its legendary actions', () => {
-    component.choose({ cr: '5' });
+    store.choose({ cr: '5' });
     const button = [...(fixture.nativeElement as HTMLElement).querySelectorAll<HTMLButtonElement>('[aria-label="Rank"] button')].find(
       option => option.textContent?.trim() === 'Boss'
     );
@@ -89,66 +120,66 @@ describe('MonsterCreatorComponent', () => {
     fixture.detectChanges();
     expect(button?.getAttribute('aria-pressed')).toBe('true');
     expect(cardText()).toContain('Legendary Actions');
-    expect(component.styleName(component.choices())).toBe('Boss Guard');
-    component.choose({ rank: 'elite' });
-    expect(component.worthText()).toBe('Worth about 2 CR 5 monsters (3,600 XP)');
-    component.choose({ rank: 'minion' });
-    expect(component.worthText()).toBe('Worth about 1/5 of a CR 5 monster (360 XP)');
+    expect(component.styleName(store.choices())).toBe('Boss Guard');
+    store.choose({ rank: 'elite' });
+    expect(store.worthText()).toBe('Worth about 2 CR 5 monsters (3,600 XP)');
+    store.choose({ rank: 'minion' });
+    expect(store.worthText()).toBe('Worth about 1/5 of a CR 5 monster (360 XP)');
   });
 
   it('starts over with only the role, style and CR', () => {
-    component.choose({ role: 'caster', style: 'controller', cr: '7' });
-    component.choose({ kind: 'zombie', shape: 'spider', size: 'H', alignment: 'LE', rank: 'boss', natural: true, spellList: 'divine', spellTheme: 'death', mainAbility: 'cha' });
-    component.edit({ ac: 25 });
-    component.startOver();
-    const { role, style, cr, kind, shape, size, type, alignment, natural, spellList, spellTheme, mainAbility } = component.choices();
-    expect([role, style, cr]).toEqual(['caster', 'controller', '7']);
+    store.choose({ style: 'controller', cr: '7' });
+    store.choose({ kind: 'zombie', shape: 'spider', size: 'H', alignment: 'LE', rank: 'boss', natural: true, spellList: 'divine', spellTheme: 'death', mainAbility: 'cha' });
+    store.edit({ ac: 25 });
+    store.startOver();
+    const { style, cr, kind, shape, size, type, alignment, natural, spellList, spellTheme, mainAbility } = store.choices();
+    expect([store.role().id, style, cr]).toEqual(['caster', 'controller', '7']);
     expect([kind, shape, size, type, alignment]).toEqual([undefined, undefined, 'M', 'humanoid', 'N']);
     expect([natural, spellList, spellTheme, mainAbility]).toEqual([false, 'arcane', undefined, 'int']);
-    expect(component.rank().id).toBe('normal');
-    expect(component.hasEdits()).toBe(false);
+    expect(store.rank().id).toBe('normal');
+    expect(store.hasEdits()).toBe(false);
   });
 
   it('shuffles, removes and resets spells', () => {
-    component.choose({ role: 'caster', cr: '5' });
-    const names = () => component.spellRows()!.flatMap(row => row.spells.map(spell => spell.name));
-    component.resetSpells();
+    store.choose({ style: 'blaster', cr: '5' });
+    const names = () => store.spellRows()!.flatMap(row => row.spells.map(spell => spell.name));
+    store.resetSpells();
     const usual = names();
-    expect(component.hasSpellChanges()).toBe(false);
-    component.shuffleSpells();
-    component.removeSpell(component.spellRows()![1].spells[0]);
+    expect(store.hasSpellChanges()).toBe(false);
+    store.shuffleSpells();
+    store.removeSpell(store.spellRows()![1].spells[0]);
     expect(names().length).toBe(usual.length - 1);
-    expect(component.hasSpellChanges()).toBe(true);
-    component.resetSpells();
+    expect(store.hasSpellChanges()).toBe(true);
+    store.resetSpells();
     expect(names()).toEqual(usual);
-    component.choose({ spellList: 'none' });
-    expect(component.spellRows()).toBeUndefined();
+    store.choose({ spellList: 'none' });
+    expect(store.spellRows()).toBeUndefined();
   });
 
   it('resets a typed value to the usual one', () => {
-    const usual = component.stats().ac;
+    const usual = store.stats().ac;
     const isDim = (id: string) => (fixture.nativeElement as HTMLElement).querySelector(id)!.classList.contains('mc-usual');
     expect(isDim('#mc-ac')).toBe(true);
-    component.edit({ ac: 25 });
-    expect(component.stats().ac).toBe(25);
+    store.edit({ ac: 25 });
+    expect(store.stats().ac).toBe(25);
     fixture.detectChanges();
     expect(isDim('#mc-ac')).toBe(false);
     expect(isDim('#mc-hp')).toBe(true);
-    component.resetEdit('ac');
+    store.resetEdit('ac');
     fixture.detectChanges();
     expect(isDim('#mc-ac')).toBe(true);
-    expect(component.stats().ac).toBe(usual);
-    expect(component.hasEdits()).toBe(false);
+    expect(store.stats().ac).toBe(usual);
+    expect(store.hasEdits()).toBe(false);
   });
 
   it('borrows an ability from the picker', () => {
-    component.choose({ name: 'Guard', cr: '10', style: 'grappler' });
-    component.showPicker.set(true);
+    store.choose({ name: 'Guard', cr: '10', style: 'grappler' });
+    abilitiesCard().showPicker.set(true);
     fixture.detectChanges();
     const add = (fixture.nativeElement as HTMLElement).querySelector<HTMLButtonElement>('button[aria-label="Add Grab"]');
     add?.click();
     fixture.detectChanges();
-    expect(component.abilities().at(-1)).toMatchObject({ name: 'Grab', borrowedFrom: 'Ogre' });
+    expect(store.abilities().at(-1)).toMatchObject({ name: 'Grab', borrowedFrom: 'Ogre' });
     expect(cardText()).toContain('The guard makes the target');
     expect(cardText()).toContain('DC 17');
     expect((fixture.nativeElement as HTMLElement).querySelector('app-ability-picker')?.textContent).toContain('Added');
@@ -163,19 +194,19 @@ describe('MonsterCreatorComponent', () => {
       fixture.detectChanges();
       return menu;
     };
-    component.choose({ role: 'caster', style: 'controller' });
+    store.choose({ style: 'controller' });
     fixture.detectChanges();
-    const current = component.abilities().find(ability => ability.slot === 'signature')!;
-    const other = component.swapOptions(current).find(option => option.name !== current.name)!;
-    const menu = pick(`Swap ${current.name} for another`, other.name);
-    expect(menu.selectedOptions[0].textContent?.trim()).toBe(component.describe(other));
-    expect(menu.parentElement!.querySelector('.mc-ability-name')!.textContent).toBe(component.nameOf(other));
-    expect(cardText()).toContain(other.name);
-    expect(cardText()).not.toContain(current.name);
+    const row = abilitiesCard().rows().find(item => item.ability.slot === 'signature')!;
+    const other = row.options.find(entry => entry.option.name !== row.ability.name)!;
+    const menu = pick(`Swap ${row.displayName} for another`, other.option.name);
+    expect(menu.selectedOptions[0].textContent?.trim()).toBe(other.label);
+    expect(menu.parentElement!.querySelector('.mc-ability-name')!.textContent).toBe(other.option.name.replace(/\s*\{@[^}]*\}/, ''));
+    expect(cardText()).toContain(other.option.name);
+    expect(cardText()).not.toContain(row.ability.name);
 
     expect(pick('Add: Trait', 'Pack Tactics').value).toBe('');
     expect(cardText()).toContain('Pack Tactics');
-    expect(component.addMenus()[0].options.map(option => option.name)).not.toContain('Pack Tactics');
+    expect(abilitiesCard().addMenus()[0].options.map(entry => entry.option.name)).not.toContain('Pack Tactics');
   });
 
   it('hides the monsters from their own card', () => {
@@ -192,7 +223,7 @@ describe('MonsterCreatorComponent', () => {
   });
 
   it('finds a spell to add from the first few letters', () => {
-    component.choose({ role: 'caster', cr: '1' });
+    store.choose({ style: 'blaster', cr: '1' });
     fixture.detectChanges();
     const input = (fixture.nativeElement as HTMLElement).querySelector<HTMLInputElement>('app-spell-search input')!;
     const press = (key: string) => {
@@ -208,59 +239,63 @@ describe('MonsterCreatorComponent', () => {
     expect(input.value).toBe('Counterspell');
     press('Enter');
     expect(input.value).toBe('');
-    expect(component.spellRows()!.flatMap(row => row.spells.map(spell => spell.name))).toContain('Counterspell');
+    expect(store.spellRows()!.flatMap(row => row.spells.map(spell => spell.name))).toContain('Counterspell');
   });
 
-  it('keeps the monster in progress and saved ones after a reload', () => {
-    component.choose({ name: 'Guard' });
-    component.save();
-    expect(component.isSaved()).toBe(true);
-    component.choose({ name: 'Second Guard' });
+  it('keeps the monster in progress and saved ones after a reload, regardless of edit key order', () => {
+    store.choose({ name: 'Guard' });
+    store.edit({ hp: 50, ac: 16 });
+    store.save();
+    expect(store.isSaved()).toBe(true);
+    store.resetEdit('hp');
+    store.edit({ hp: 50 });
+    expect(store.isSaved()).toBe(true);
+    store.choose({ name: 'Second Guard' });
     fixture.detectChanges();
 
     create();
-    expect(component.choices().name).toBe('Second Guard');
-    expect(component.saved().map(entry => entry.draft.choices.name)).toEqual(['Guard']);
-    component.open(component.saved()[0]);
-    expect(component.choices().name).toBe('Guard');
+    expect(store.choices().name).toBe('Second Guard');
+    expect(store.saved().map(entry => entry.choices.name)).toEqual(['Guard']);
+    store.openSaved(store.saved()[0]);
+    expect(store.choices().name).toBe('Guard');
   });
 
   it('closes the editor when its ability goes away', () => {
-    const last = component.abilities().at(-1)!;
-    component.editingId.set(last.id);
-    component.removeAbility(last.id);
-    component.add(component.addMenus()[1].options[0]);
-    expect(component.abilities().at(-1)?.id).toBe(last.id);
-    expect(component.editingId()).toBeUndefined();
+    const last = store.abilities().at(-1)!;
+    store.editingId.set(last.id);
+    store.removeAbility(last.id);
+    store.addAbility(abilitiesCard().addMenus()[1].options[0].option);
+    expect(store.abilities().at(-1)?.id).toBe(last.id);
+    expect(store.editingId()).toBeUndefined();
 
-    component.choose({ rank: 'boss' });
-    component.editingId.set(component.abilities().find(ability => ability.slot === 'legendary')!.id);
-    component.choose({ rank: 'normal' });
-    expect(component.editingId()).toBeUndefined();
+    store.choose({ rank: 'boss' });
+    store.editingId.set(store.abilities().find(ability => ability.slot === 'legendary')!.id);
+    store.choose({ rank: 'normal' });
+    expect(store.editingId()).toBeUndefined();
 
     // Multiattack disappears at CR 1 even though it stays in draft.abilities
-    component.choose({ cr: '3' });
-    const multiattack = component.abilities().find(ability => ability.slot === 'multiattack')!;
-    component.editingId.set(multiattack.id);
-    component.choose({ cr: '1' });
-    expect(component.editingId()).toBeUndefined();
+    store.choose({ cr: '3' });
+    const multiattack = store.abilities().find(ability => ability.slot === 'multiattack')!;
+    store.editingId.set(multiattack.id);
+    store.choose({ cr: '1' });
+    expect(store.editingId()).toBeUndefined();
   });
 
   it('syncs normalized text back to ability name and list inputs', () => {
-    const first = component.abilities()[0];
+    const first = store.abilities()[0];
     const nameInput = document.createElement('input');
     nameInput.value = '   ';
-    component.rename(first.id, nameInput);
+    abilitiesCard().rename(first.id, nameInput);
     expect(nameInput.value).toBe(first.name);
 
     const listInput = document.createElement('input');
     listInput.value = 'fire, , cold';
-    component.setList('resist', listInput);
+    numbersCard().setList('resist', listInput);
     expect(listInput.value).toBe('Fire, Cold');
   });
 
   it('keeps picker filters when hidden and normalizes CR bounds', () => {
-    component.showPicker.set(true);
+    abilitiesCard().showPicker.set(true);
     fixture.detectChanges();
     const pickerEl = () => (fixture.nativeElement as HTMLElement).querySelector('app-ability-picker') as HTMLElement;
     const selects = () => [...pickerEl().querySelectorAll<HTMLSelectElement>('select')];
@@ -272,10 +307,10 @@ describe('MonsterCreatorComponent', () => {
     expect(selects()[0].value).toBe('5');
     expect(selects()[1].value).toBe('5');
 
-    component.showPicker.set(false);
+    abilitiesCard().showPicker.set(false);
     fixture.detectChanges();
     expect(pickerEl().hidden).toBe(true);
-    component.showPicker.set(true);
+    abilitiesCard().showPicker.set(true);
     fixture.detectChanges();
     expect(selects()[0].value).toBe('5');
 
@@ -286,49 +321,79 @@ describe('MonsterCreatorComponent', () => {
     expect(selects()[1].value).toBe('30');
   });
 
-  it('supports undo and redo, plus reverting edited starter abilities and inserting tags', () => {
-    const startRole = component.role().id;
-    component.setRole('striker');
-    expect(component.canUndo()).toBe(true);
-    component.undo();
-    expect(component.role().id).toBe(startRole);
-    expect(component.canRedo()).toBe(true);
-    component.redo();
-    expect(component.role().id).toBe('striker');
+  it('supports undo and redo, plus reverting edited starter abilities, toggling recharge, and inserting tags', () => {
+    const startRole = store.role().id;
+    store.setRole('striker');
+    expect(store.canUndo()).toBe(true);
+    store.undo();
+    expect(store.role().id).toBe(startRole);
+    expect(store.canRedo()).toBe(true);
+    store.redo();
+    expect(store.role().id).toBe('striker');
 
-    const melee = component.abilities().find(ability => ability.slot === 'melee')!;
+    const melee = store.abilities().find(ability => ability.slot === 'melee')!;
     const textarea = document.createElement('textarea');
     textarea.value = 'Deals ';
     textarea.selectionStart = textarea.value.length;
     textarea.selectionEnd = textarea.value.length;
-    component.insertTag(melee.id, 'dc', textarea);
-    expect(component.draft().abilities.find(ability => ability.id === melee.id)?.text?.entries[0]).toMatch(/Deals \{@dc \d+\}/);
+    abilitiesCard().insertTag(melee.id, 'dc', textarea);
+    expect(store.draft().abilities.find(ability => ability.id === melee.id)?.text?.entries[0]).toMatch(/Deals \{@dc \d+\}/);
 
-    component.revertAbility(melee.id);
-    expect(component.draft().abilities.find(ability => ability.id === melee.id)?.text).toBeUndefined();
+    store.toggleRecharge(melee.id);
+    expect(store.draft().abilities.find(ability => ability.id === melee.id)?.name).toContain('{@recharge 5}');
+    store.toggleRecharge(melee.id);
+    expect(store.draft().abilities.find(ability => ability.id === melee.id)?.name).not.toContain('{@recharge');
+
+    store.revertAbility(melee.id);
+    expect(store.draft().abilities.find(ability => ability.id === melee.id)?.text).toBeUndefined();
+  });
+
+  it('leaves undo and redo alone when picking what is already picked', () => {
+    store.setCrIndex(store.crIndex() + 1);
+    store.undo();
+    store.choose({ rank: 'normal' });
+    store.choose({ natural: store.choices().natural });
+    store.choose({ mainAbility: store.choices().mainAbility });
+    expect(store.canUndo()).toBe(false);
+    expect(store.canRedo()).toBe(true);
+  });
+
+  it('keeps the cursor and the space after an inserted tag', async () => {
+    store.addBlankAbility();
+    const id = store.editingId()!;
+    store.setAbilityText(id, 'First line.\nSecond line.');
+    fixture.detectChanges();
+    const textarea = (fixture.nativeElement as HTMLElement).querySelector('textarea')!;
+    textarea.setSelectionRange(11, 11);
+    abilitiesCard().insertTag(id, 'save', textarea);
+    await fixture.whenStable();
+    expect(textarea.value).toMatch(/^First line\..*\{@actSaveFail\} \nSecond line\.$/);
+    expect(textarea.selectionStart).toBe(textarea.value.indexOf('\n'));
+
+    textarea.setRangeText('Half damage. ', textarea.selectionStart, textarea.selectionStart, 'end');
+    abilitiesCard().insertTag(id, 'hit', textarea);
+    await fixture.whenStable();
+    expect(textarea.value).toMatch(/\{@actSaveFail\} Half damage\. \{@hit \d+\}\nSecond line\.$/);
+    expect(cardText()).toContain('Half damage.');
   });
 
   it('adds specific spells and sets Initiative overrides', () => {
-    component.choose({ role: 'caster', cr: '5' });
-    component.loadAllSpells();
-    const input = document.createElement('input');
-    const bucket = document.createElement('select');
-    for (const label of ['At will', '2/day each', '1/day each']) {
-      bucket.add(new Option(label, label));
-    }
-    input.value = 'fire bolt';
-    component.syncSpellBucket(input.value, bucket);
-    expect(bucket.value).toBe('At will');
-    component.addCustomSpell(input.value, bucket);
-    expect(component.spellRows()?.[0].spells.map(spell => spell.name)).toContain('Fire Bolt');
+    store.choose({ style: 'blaster', cr: '5' });
+    fixture.detectChanges();
+    const spells = spellsCard();
+    spells.loadAllSpells();
+    spells.onQueryChange('fire bolt');
+    expect(spells.bucket()).toBe('At will');
+    spells.addCustomSpell();
+    expect(store.spellRows()?.[0].spells.map(spell => spell.name)).toContain('Fire Bolt');
 
     const init = document.createElement('input');
     init.type = 'number';
     init.value = '-2';
-    component.setInitiative(init);
-    expect(component.stats().initiative).toBe(-2);
-    component.resetEdit('initiative');
-    expect(component.isEdited('initiative')).toBe(false);
+    numbersCard().setInitiative(init);
+    expect(store.stats().initiative).toBe(-2);
+    store.resetEdit('initiative');
+    expect(store.isEdited('initiative')).toBe(false);
   });
 
   it('clones a bestiary monster when opened with ?from=<id>', async () => {
@@ -342,9 +407,9 @@ describe('MonsterCreatorComponent', () => {
       ]
     }).compileComponents();
     create();
-    expect(component.choices().name).toBe('Ogre');
-    expect(component.draft().edits.hp).toBeUndefined();
-    expect(component.abilities().map(ability => ability.name)).toContain('Grab');
+    expect(store.choices().name).toBe('Ogre');
+    expect(store.draft().edits.hp).toBeUndefined();
+    expect(store.abilities().map(ability => ability.name)).toContain('Grab');
   });
 
   it('says so when the monster to tweak fails to load', async () => {
@@ -362,14 +427,14 @@ describe('MonsterCreatorComponent', () => {
   });
 
   it('undoes with Ctrl+Z from the CR slider, but leaves text boxes to the browser', () => {
-    component.setCrIndex(10);
+    store.setCrIndex(10);
     const press = (selector: string) =>
       (fixture.nativeElement as HTMLElement).querySelector(selector)!.dispatchEvent(new KeyboardEvent('keydown', { key: 'z', ctrlKey: true, bubbles: true }));
     document.body.appendChild(fixture.nativeElement);
     press('#mc-name');
-    expect(component.crIndex()).toBe(10);
+    expect(store.crIndex()).toBe(10);
     press('#mc-cr');
-    expect(component.crIndex()).not.toBe(10);
+    expect(store.crIndex()).not.toBe(10);
   });
 
   it('shows an inline error when borrowing fails to load monsters', async () => {
@@ -385,16 +450,72 @@ describe('MonsterCreatorComponent', () => {
       ]
     }).compileComponents();
     create();
-    component.showPicker.set(true);
+    abilitiesCard().showPicker.set(true);
     fixture.detectChanges();
     expect((fixture.nativeElement as HTMLElement).querySelector('app-ability-picker')?.textContent).toContain("Couldn't load monsters");
   });
 
   it('moves an ability within its own kind', () => {
-    component.setRole('striker');
-    const [melee, ranged] = component.abilities().filter(ability => ability.slot === 'melee' || ability.slot === 'ranged');
-    component.moveAbility(ranged.id, -1);
-    const ids = component.abilities().map(ability => ability.id);
+    store.setRole('striker');
+    const [melee, ranged] = store.abilities().filter(ability => ability.slot === 'melee' || ability.slot === 'ranged');
+    store.moveAbility(ranged.id, -1);
+    const ids = store.abilities().map(ability => ability.id);
     expect(ids.indexOf(ranged.id)).toBeLessThan(ids.indexOf(melee.id));
+  });
+
+  it('adds a predefined signature ability to a tweaked monster', () => {
+    store.loadFromMonster(ogre);
+    fixture.detectChanges();
+    const page = fixture.nativeElement as HTMLElement;
+    const menu = page.querySelector<HTMLSelectElement>('select[aria-label="Add: Signature"]')!;
+    const windUp = [...menu.options].find(option => option.textContent?.trim().startsWith('Wind Up: '))!;
+    menu.value = windUp.value;
+    menu.dispatchEvent(new Event('change'));
+    fixture.detectChanges();
+
+    expect(menu.value).toBe('');
+    expect(cardText()).toContain('Wind Up');
+    expect(store.abilities().at(-1)).toMatchObject({ slot: 'signature', templateId: 'windUp', picked: true });
+  });
+
+  it('lets a tweaked caster override spells and spell theme, or return to its original spells', () => {
+    store.loadFromMonster(mage);
+    fixture.detectChanges();
+    const names = () => store.spellRows()!.flatMap(row => row.spells.map(spell => spell.name));
+    const page = fixture.nativeElement as HTMLElement;
+    const sourceBtn = (label: string) =>
+      [...page.querySelectorAll<HTMLButtonElement>('[aria-label="Spell source"] button')].find(btn => btn.textContent?.trim() === label)!;
+
+    expect(store.hasOriginSpells()).toBe(true);
+    expect(store.usingOriginSpells()).toBe(true);
+    expect(store.hasSpellChanges()).toBe(false);
+    expect(names()).toEqual(['Cone of Cold']);
+
+    // switching to Generated replaces original spells with generated ones
+    sourceBtn('Generated').click();
+    fixture.detectChanges();
+    expect(store.usingOriginSpells()).toBe(false);
+    expect(store.hasSpellChanges()).toBe(true);
+    expect(names().length).toBeGreaterThan(1);
+
+    // picking a spell theme and another list, then returning to Original restores the monster's default
+    store.choose({ spellList: 'divine', spellTheme: 'fire' });
+    fixture.detectChanges();
+    expect(store.choices().spellTheme).toBe('fire');
+    sourceBtn('Original').click();
+    fixture.detectChanges();
+    expect(store.usingOriginSpells()).toBe(true);
+    expect(store.hasSpellChanges()).toBe(false);
+    expect(store.choices().spellList).toBe('arcane');
+    expect(store.choices().spellTheme).toBeUndefined();
+    expect(names()).toEqual(['Cone of Cold']);
+
+    // removing an original spell enables Reset, and Reset restores it
+    store.removeSpell(store.spellRows()![0].spells[0]);
+    expect(store.usingOriginSpells()).toBe(true);
+    expect(store.hasSpellChanges()).toBe(true);
+    store.resetSpells();
+    expect(store.hasSpellChanges()).toBe(false);
+    expect(names()).toEqual(['Cone of Cold']);
   });
 });

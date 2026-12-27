@@ -4,7 +4,7 @@ import { extractEntryText, titleCase } from 'src/app/shared/helpers/format.utils
 import { getSortCr } from 'src/app/shared/helpers/monster/monster.utils';
 import { isBaselineCr, usualBasis } from './baseline';
 import { mapEntryText } from './entry-text';
-import { countThe, firstNameOf, nounFor, replaceNoun, replaceProperName } from './rescale';
+import { selfReplacer } from './names';
 import { ABILITY_KINDS, AbilityKind, DraftAbility, SELF } from './types';
 
 // the parts of a monster that abilities are borrowed from; the local Conflux file holds only these
@@ -30,26 +30,6 @@ const LEFT_OUT = /^(?:multiattack|legendary resistances?)\b/i;
 function typesOf({ type }: AbilitySource): string[] {
   const base = type && typeof type === 'object' ? type.type : (type ?? '');
   return (typeof base === 'string' ? [base] : (base?.choose ?? [])).filter(Boolean).map(name => titleCase(name));
-}
-
-// whether its text calls it 'Strahd' instead of 'the vampire'
-export function isNamed(name: string, allText: string): boolean {
-  return countThe(allText, nounFor(name, allText)) === 0 && selfReplacer(name, allText)(allText) !== allText;
-}
-
-// replaces a monster's own name (or first name for named NPCs) with SELF across its ability text
-export function selfReplacer(name: string, allText: string): (text: string) => string {
-  const noun = nounFor(name, allText);
-  if (countThe(allText, noun) > 0) {
-    return text => replaceNoun(text, noun);
-  }
-  const shortName = name.replace(/\s*\(.*\)$/, '');
-  const firstName = firstNameOf(shortName);
-  const usesFirst = firstName && countThe(allText, firstName.toLowerCase()) === 0;
-  return text => {
-    const replaced = replaceProperName(text, shortName);
-    return usesFirst ? replaceProperName(replaced, firstName) : replaced;
-  };
 }
 
 export function collectAbilities(monsters: readonly AbilitySource[]): BorrowableAbility[] {

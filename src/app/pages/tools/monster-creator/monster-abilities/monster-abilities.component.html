@@ -1,0 +1,106 @@
+<div class="card mb-3">
+  <div class="card-body">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+      <h2 class="h5 mb-0">Abilities</h2>
+      <div class="d-flex flex-wrap gap-1">
+        <button type="button" class="btn btn-success" (click)="store.addBlankAbility()">
+          <fa-icon [icon]="faPlus" aria-hidden="true" /> Blank
+        </button>
+        <select #signatureMenu class="form-select mc-add-menu" aria-label="Add: Signature" [disabled]="!signatureGroups().flat.length" (change)="addSignature(signatureMenu)">
+          <option value="" selected>Signature</option>
+          @for (group of signatureGroups().groups; track group.label) {
+            <optgroup [label]="group.label">
+              @for (entry of group.options; track entry.option.templateId) {
+                <option [value]="entry.index">{{ entry.label }}</option>
+              }
+            </optgroup>
+          }
+        </select>
+        @for (menu of addMenus(); track menu.label) {
+          <select #addMenu class="form-select mc-add-menu" [attr.aria-label]="'Add: ' + menu.label" [disabled]="!menu.options.length" (change)="store.addAbility(menu.options[$any($event.target).value].option); addMenu.value = ''">
+            <option value="" selected>{{ menu.label }}</option>
+            @for (entry of menu.options; track entry.option.templateId ?? i; let i = $index) {
+              <option [value]="i">{{ entry.label }}</option>
+            }
+          </select>
+        }
+        <button #pickerButton type="button" class="btn btn-primary" [attr.aria-expanded]="showPicker()" (click)="showPicker.set(!showPicker())">
+          {{ showPicker() ? 'Hide Monsters' : 'From a Monster' }}
+        </button>
+      </div>
+    </div>
+
+    @for (row of rows(); track row.ability.id) {
+      <div class="mc-ability display-result-row">
+        <div class="mc-ability-row">
+          <div class="mc-ability-title">
+            @if (row.options.length) {
+              <div class="mc-ability-choice">
+                <span class="mc-ability-name">{{ row.displayName }}</span>
+                <fa-icon [icon]="faChevronDown" aria-hidden="true" />
+                <!-- covers the name, so the menu can say more than the name does -->
+                <select title="Choose another" [attr.aria-label]="'Swap ' + row.displayName + ' for another'" (change)="store.swapAbility(row.ability.id, row.options[$any($event.target).value].option)">
+                  @for (entry of row.options; track entry.option.templateId ?? i; let i = $index) {
+                    <option [value]="i" [selected]="entry.option === row.ability">{{ entry.label }}</option>
+                  }
+                </select>
+              </div>
+            } @else {
+              <span class="mc-ability-name">{{ row.displayName }}</span>
+            }
+            <small class="opacity-75">{{ kindLabels[row.ability.kind] }}{{ row.ability.borrowedFrom ? ' · from ' + row.ability.borrowedFrom : '' }}</small>
+          </div>
+          <div class="d-flex">
+            <button type="button" class="btn display-icon-btn" title="Move up" [attr.aria-label]="'Move ' + row.displayName + ' up'" [disabled]="!row.canMoveUp" (click)="store.moveAbility(row.ability.id, -1)">
+              <fa-icon [icon]="faAngleUp" aria-hidden="true" />
+            </button>
+            <button type="button" class="btn display-icon-btn" title="Move down" [attr.aria-label]="'Move ' + row.displayName + ' down'" [disabled]="!row.canMoveDown" (click)="store.moveAbility(row.ability.id, 1)">
+              <fa-icon [icon]="faAngleDown" aria-hidden="true" />
+            </button>
+            <button type="button" class="btn display-icon-btn" title="Edit" [class.active]="store.editingId() === row.ability.id" [attr.aria-label]="'Edit ' + row.displayName" [attr.aria-expanded]="store.editingId() === row.ability.id" (click)="toggleEdit(row.ability.id)">
+              <fa-icon [icon]="faPen" aria-hidden="true" />
+            </button>
+            <button type="button" class="btn display-icon-btn" title="Remove" [attr.aria-label]="'Remove ' + row.displayName" (click)="store.removeAbility(row.ability.id)">
+              <fa-icon [icon]="faXmark" aria-hidden="true" />
+            </button>
+          </div>
+        </div>
+        @if (store.editingId() === row.ability.id) {
+          <div class="mc-ability-form">
+            <div class="display-select-row">
+              <input #abilityName type="text" class="form-control" aria-label="Ability name" [value]="row.ability.name" (change)="rename(row.ability.id, abilityName)" />
+              <select class="form-select" aria-label="Kind of ability" (change)="store.setAbilityKind(row.ability.id, $any($event.target).value)">
+                @for (kind of kinds; track kind) {
+                  <option [value]="kind" [selected]="kind === row.ability.kind">{{ kindLabels[kind] }}</option>
+                }
+              </select>
+            </div>
+            <textarea #abilityBody class="form-control" rows="5" aria-label="Ability text" [value]="editingText()" (change)="store.setAbilityText(row.ability.id, $any($event.target).value)"></textarea>
+            <div class="d-flex flex-wrap align-items-center justify-content-between gap-1">
+              <div class="d-flex flex-wrap align-items-center gap-1">
+                <small class="opacity-75">Insert:</small>
+                @for (tag of insertTags; track tag.kind) {
+                  <!-- keeps the cursor in the box, since leaving it trims the text -->
+                  <button type="button" class="btn btn-sm display-clear-btn" (mousedown)="$event.preventDefault()" (click)="insertTag(row.ability.id, tag.kind, abilityBody)">{{ tag.label }}</button>
+                }
+                <button type="button" class="btn btn-sm display-clear-btn" title="Toggle Recharge 5-6 on the ability name" (click)="store.toggleRecharge(row.ability.id)">Recharge</button>
+              </div>
+              @if (row.ability.text && row.ability.slot) {
+                <button type="button" class="btn btn-sm display-clear-btn" title="Back to the usual template text" (click)="store.revertAbility(row.ability.id)">
+                  <fa-icon [icon]="faRotateLeft" aria-hidden="true" /> Revert
+                </button>
+              }
+            </div>
+            <small class="opacity-75">
+              Numbers in <code>{{ '{@hit 5}' }}</code>, <code>{{ '{@dc 13}' }}</code> and <code>{{ '{@damage 2d6 + 3}' }}</code> change with the CR. Anything typed plainly stays as it is.
+            </small>
+          </div>
+        }
+      </div>
+    }
+  </div>
+</div>
+
+@if (pickerOpened()) {
+  <app-ability-picker [hidden]="!showPicker()" [draft]="store.draft()" (picked)="store.addBorrowedAbility($event)" (closed)="hidePicker()" />
+}

@@ -1,0 +1,39 @@
+.mc-spell-row + .mc-spell-row {
+  margin-top: 0.5rem;
+}
+
+.mc-spell-label {
+  font-weight: 600;
+}
+
+.mc-spells {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  padding: 0;
+  margin: 0.2rem 0 0;
+  list-style: none;
+}
+
+.mc-spell {
+  display: flex;
+  align-items: center;
+  padding-left: 0.6rem;
+  border: 1px solid var(--theme-input-border);
+  border-radius: var(--bs-border-radius);
+}
+
+.mc-add-spell {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+
+  app-spell-search {
+    flex: 1 1 10rem;
+    min-width: 0;
+  }
+
+  select {
+    width: auto;
+  }
+}

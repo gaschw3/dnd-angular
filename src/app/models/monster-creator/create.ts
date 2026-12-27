@@ -2,25 +2,28 @@ import { Entry } from 'src/app/models/entry';
 import { Action, DamageEntry, RawMonster, Spellcasting } from 'src/app/models/monster';
 import { abilityModifier, capitalize, formatBonus } from 'src/app/shared/helpers/format.utils';
 import { getProficiencyBonus } from 'src/app/shared/helpers/monster/monster.utils';
-import { abilityEntries, fillSelf, starterAbilities, usualAbility, usualSpellList, withUsualTraits } from './abilities';
+import { abilityEntries } from './ability-text';
 import { saveDc } from './baseline';
+import { withUsualChoices, withUsualTraits } from './choices';
 import { mapEntryText } from './entry-text';
-import { defaultsFor, kindById } from './kinds';
 import { LEGENDARY_ACTION_USES } from './legendary';
-import { roleById, styleOf } from './roles';
-import { SpellPick, SpellPlan, spellRows } from './spells';
-import { ABILITY_NAMES, MonsterStats, SKILL_ABILITIES, castingAbility, castingBasis, fillName, hpFormula, monsterStats, parseSpeed } from './stats';
-import { Ability, AbilityKind, MonsterChoices, MonsterDraft, SELF } from './types';
+import { fillName, fillSelf } from './names';
+import { rankOf } from './ranks';
+import { ROLES, styleOf } from './roles';
+import { SpellPick, SpellPlan, shuffleSpells, spellRows } from './spells';
+import { starterAbilities } from './starters';
+import { ABILITY_NAMES, MonsterStats, SKILL_ABILITIES, castingAbility, castingBasis, castsSpells, hpFormula, monsterStats, parseSpeed } from './stats';
+import { Ability, AbilityKind, DEFENSE_KEYS, DefenseKey, MonsterChoices, MonsterDraft, SELF } from './types';
 
-export const BREW_SOURCE = 'BREW';
+const BREW_SOURCE = 'BREW';
 
 const spellTag = ({ name, note }: SpellPick): string => `{@spell ${name}}${note ? ` ${note}` : ''}`;
 
 // undefined when it doesn't cast spells
 export function spellPlan({ choices, spells }: MonsterDraft): SpellPlan | undefined {
-  const { cr, rank, spellList: list, spellTheme: theme } = choices;
+  const { cr, spellList: list, spellTheme: theme } = choices;
   const { spells: use, fullCaster } = styleOf(choices);
-  return list !== 'none' && rank !== 'minion' ? { use, list, cr, fullCaster, theme, spells } : undefined;
+  return castsSpells(choices) ? { use, list: list as Exclude<typeof list, 'none'>, cr, fullCaster, theme, spells } : undefined;
 }
 
 function spellcasting(draft: MonsterDraft, stats: MonsterStats): Spellcasting[] {
@@ -47,8 +50,6 @@ function spellcasting(draft: MonsterDraft, stats: MonsterStats): Spellcasting[] 
 
 const optional = <T>(list: T[]): T[] | undefined => (list.length ? list : undefined);
 
-type DefenseKey = 'resist' | 'immune' | 'vulnerable' | 'conditionImmune';
-
 // 'cold (from nonmagical attacks)' and others with the same note go together, as the bestiary has them
 function defenses(key: DefenseKey, list: readonly string[]): DamageEntry[] | undefined {
   const plain: string[] = [];
@@ -64,6 +65,9 @@ function defenses(key: DefenseKey, list: readonly string[]): DamageEntry[] | und
   const noted = [...byNote].map(([note, types]) => ({ [key]: types, note: key === 'conditionImmune' ? `(${note})` : note }));
   return optional<DamageEntry>([...plain, ...noted]);
 }
+
+const allDefenses = (stats: MonsterStats): Pick<RawMonster, DefenseKey> =>
+  Object.fromEntries(DEFENSE_KEYS.map(key => [key, defenses(key, stats[key])]));
 
 // minions deal the same damage every time, so there's less to roll for a crowd
 const flatDamage = (entries: Entry[]): Entry[] =>
@@ -111,10 +115,7 @@ export function createMonster(draft: MonsterDraft, { keepDice = false } = {}): R
     senses: optional(stats.senses),
     passive: 10 + modifier('wis') + (skills.includes('perception') ? Math.round(proficiency * (origin?.skills['perception'] ?? 1)) : 0),
     languages: optional(stats.languages.map(capitalize)),
-    resist: defenses('resist', stats.resist),
-    immune: defenses('immune', stats.immune),
-    vulnerable: defenses('vulnerable', stats.vulnerable),
-    conditionImmune: defenses('conditionImmune', stats.conditionImmune),
+    ...allDefenses(stats),
     trait: actionsOf('trait'),
     spellcasting: optional(spellcasting(draft, stats)),
     action: actionsOf('action'),
@@ -127,25 +128,18 @@ export function createMonster(draft: MonsterDraft, { keepDice = false } = {}): R
   return Object.fromEntries(Object.entries(monster).filter(([, value]) => value !== undefined)) as unknown as RawMonster;
 }
 
-export function newDraft(choices: Partial<MonsterChoices> = {}): MonsterDraft {
-  const role = roleById(choices.role ?? 'bastion');
-  const style = choices.style ? styleOf({ role: role.id, style: choices.style }) : role.styles[0];
-  const type = choices.type ?? 'humanoid';
-  const full: MonsterChoices = {
-    name: '',
-    role: role.id,
-    style: style.id,
-    cr: '3',
-    size: 'M',
-    type,
-    natural: !!defaultsFor({ type, kind: choices.kind, shape: choices.shape }).natural,
-    spellTheme: kindById(choices.kind)?.spellTheme,
-    alignment: 'N',
-    mainAbility: style.mainAbilities[0],
-    spellList: style.spellList,
-    ...choices
-  };
-  full.spellList = choices.spellList ?? usualSpellList(full);
-  full.mainAbility = choices.mainAbility ?? usualAbility(full);
-  return { choices: full, edits: {}, abilities: withUsualTraits(starterAbilities(full), full) };
+export function newDraft(choices: Partial<MonsterChoices> = {}, random: () => number = () => 0): MonsterDraft {
+  const full = withUsualChoices({ name: '', style: ROLES[0].styles[0].id, cr: '3', rank: 'normal', size: 'M', type: 'humanoid', alignment: 'N', ...choices });
+  return { choices: full, edits: {}, abilities: withUsualTraits(starterAbilities(full, 1, random), full) };
+}
+
+export const freshDraft = (choices: Partial<MonsterChoices> = {}): MonsterDraft => ({
+  ...newDraft(choices, Math.random),
+  spells: shuffleSpells(undefined)
+});
+
+// 'Elite Guard', or just 'Guard' for a normal one
+export function styleName(choices: Pick<MonsterChoices, 'style' | 'rank'>): string {
+  const rank = rankOf(choices);
+  return [rank.id === 'normal' ? '' : rank.name, styleOf(choices).name].filter(Boolean).join(' ');
 }

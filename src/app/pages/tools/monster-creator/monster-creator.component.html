@@ -11,13 +11,13 @@
           <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
             <h2 class="h5 mb-0">Template</h2>
             <div class="d-flex flex-wrap gap-1">
-              <button type="button" class="btn btn-sm display-clear-btn" title="Undo (Ctrl+Z)" aria-label="Undo" [disabled]="!canUndo()" (click)="undo()">
+              <button type="button" class="btn btn-sm display-clear-btn" title="Undo (Ctrl+Z)" aria-label="Undo" [disabled]="!store.canUndo()" (click)="store.undo()">
                 <fa-icon [icon]="faRotateLeft" aria-hidden="true" />
               </button>
-              <button type="button" class="btn btn-sm display-clear-btn" title="Redo (Ctrl+Shift+Z)" aria-label="Redo" [disabled]="!canRedo()" (click)="redo()">
+              <button type="button" class="btn btn-sm display-clear-btn" title="Redo (Ctrl+Shift+Z)" aria-label="Redo" [disabled]="!store.canRedo()" (click)="store.redo()">
                 <fa-icon [icon]="faRotateRight" aria-hidden="true" />
               </button>
-              <button type="button" class="btn btn-sm btn-primary" title="Keep the role, style and CR, and clear the rest" (click)="startOver()">
+              <button type="button" class="btn btn-primary" title="Keep the role, style and CR, and clear the rest" (click)="store.startOver()">
                 Start Over
               </button>
             </div>
@@ -28,7 +28,7 @@
             <div>
               <div class="display-chip-row" role="group" aria-label="Role">
                 @for (option of roles; track option.id) {
-                  <button type="button" class="display-chip-btn" [class.active]="option.id === role().id" [attr.aria-pressed]="option.id === role().id" [title]="option.summary" (click)="setRole(option.id)">
+                  <button type="button" class="display-chip-btn" [class.active]="option.id === store.role().id" [attr.aria-pressed]="option.id === store.role().id" [title]="option.summary" (click)="store.setRole(option.id)">
                     {{ option.name }}
                   </button>
                 }
@@ -38,89 +38,89 @@
             <span class="display-filter-label">Style</span>
             <div>
               <div class="display-chip-row" role="group" aria-label="Style">
-                @for (option of role().styles; track option.id) {
-                  <button type="button" class="display-chip-btn" [class.active]="option.id === style().id" [attr.aria-pressed]="option.id === style().id" [title]="option.summary" (click)="setStyle(option.id)">
+                @for (option of store.role().styles; track option.id) {
+                  <button type="button" class="display-chip-btn" [class.active]="option.id === store.style().id" [attr.aria-pressed]="option.id === store.style().id" [title]="option.summary" (click)="store.setStyle(option.id)">
                     {{ option.name }}
                   </button>
                 }
               </div>
-              <small class="mc-style-summary opacity-75">{{ style().summary }}</small>
+              <small class="mc-style-summary opacity-75">{{ store.style().summary }}</small>
             </div>
 
             <label class="display-filter-label" for="mc-cr">CR</label>
             <div class="mc-cr">
-              <button type="button" class="btn btn-sm btn-primary display-step-btn" [disabled]="crIndex() <= 0" aria-label="Lower CR" (click)="setCrIndex(crIndex() - 1)">
+              <button type="button" class="btn btn-sm btn-primary display-step-btn" [disabled]="store.crIndex() <= 0" aria-label="Lower CR" (click)="store.setCrIndex(store.crIndex() - 1)">
                 <fa-icon [icon]="faMinus" aria-hidden="true" />
               </button>
-              <strong class="mc-cr-value">{{ choices().cr }}</strong>
-              <button type="button" class="btn btn-sm btn-primary display-step-btn" [disabled]="crIndex() >= crSteps.length - 1" aria-label="Raise CR" (click)="setCrIndex(crIndex() + 1)">
+              <strong class="mc-cr-value">{{ store.choices().cr }}</strong>
+              <button type="button" class="btn btn-sm btn-primary display-step-btn" [disabled]="store.crIndex() >= crSteps.length - 1" aria-label="Raise CR" (click)="store.setCrIndex(store.crIndex() + 1)">
                 <fa-icon [icon]="faPlus" aria-hidden="true" />
               </button>
-              <input id="mc-cr" type="range" class="mc-cr-slider" min="0" [max]="crSteps.length - 1" [value]="crIndex()" [attr.aria-valuetext]="'CR ' + choices().cr" (input)="setCrIndex($any($event.target).valueAsNumber, 'cr')" />
+              <input id="mc-cr" type="range" class="mc-cr-slider" min="0" [max]="crSteps.length - 1" [value]="store.crIndex()" [attr.aria-valuetext]="'CR ' + store.choices().cr" (input)="store.setCrIndex($any($event.target).valueAsNumber, 'cr')" />
             </div>
 
             <span class="display-filter-label">Rank</span>
             <div>
               <div class="display-chip-row" role="group" aria-label="Rank">
                 @for (option of ranks; track option.id) {
-                  <button type="button" class="display-chip-btn" [class.active]="option.id === rank().id" [attr.aria-pressed]="option.id === rank().id" [title]="option.summary" (click)="choose({ rank: option.id })">
+                  <button type="button" class="display-chip-btn" [class.active]="option.id === store.rank().id" [attr.aria-pressed]="option.id === store.rank().id" [title]="option.summary" (click)="store.choose({ rank: option.id })">
                     {{ option.name }}
                   </button>
                 }
               </div>
-              <small class="mc-style-summary opacity-75">{{ rank().summary }}. {{ worthText() }}.</small>
+              <small class="mc-style-summary opacity-75">{{ store.rank().summary }}. {{ store.worthText() }}.</small>
             </div>
 
             <label class="display-filter-label" for="mc-name">Name</label>
             <div>
-              <input id="mc-name" type="text" class="form-control form-control-sm" placeholder="Bandit Bruiser" autocomplete="off" [value]="choices().name" (input)="choose({ name: $any($event.target).value }, 'name')" />
+              <input id="mc-name" type="text" class="form-control" placeholder="Bandit Bruiser" autocomplete="off" [value]="store.choices().name" (input)="store.choose({ name: $any($event.target).value }, 'name')" />
               <div class="form-check mt-1">
-                <input id="mc-named" type="checkbox" class="form-check-input" [checked]="choices().named" (change)="choose({ named: $any($event.target).checked })" />
-                <label class="form-check-label small" for="mc-named">Named character, so leave out "the"</label>
+                <input id="mc-named" type="checkbox" class="form-check-input" [checked]="store.choices().named" (change)="store.choose({ named: $any($event.target).checked })" />
+                <label class="form-check-label" for="mc-named">Named character, so leave out "the"</label>
               </div>
             </div>
 
             <span class="display-filter-label">Creature</span>
-            <div class="mc-selects mc-creature">
-              <select class="form-select form-select-sm" aria-label="Size" (change)="choose({ size: $any($event.target).value })">
+            <div class="display-select-row mc-creature">
+              <select class="form-select" aria-label="Size" (change)="store.choose({ size: $any($event.target).value })">
                 @for (size of sizes; track size.code) {
-                  <option [value]="size.code" [selected]="size.code === choices().size">{{ size.label }}</option>
+                  <option [value]="size.code" [selected]="size.code === store.choices().size">{{ size.label }}</option>
                 }
               </select>
-              <select class="form-select form-select-sm" aria-label="Creature type" (change)="choose({ type: $any($event.target).value })">
+              <select class="form-select" aria-label="Creature type" (change)="store.choose({ type: $any($event.target).value })">
                 @for (option of types; track option.type) {
-                  <option [value]="option.type" [selected]="option.type === choices().type">{{ option.label }}</option>
+                  <option [value]="option.type" [selected]="option.type === store.choices().type">{{ option.label }}</option>
                 }
               </select>
-              <select class="form-select form-select-sm" aria-label="Kind of creature" (change)="choose({ kind: $any($event.target).value || undefined })">
-                <option value="" [selected]="!choices().kind">Any kind</option>
+              <select class="form-select" aria-label="Kind of creature" (change)="store.choose({ kind: $any($event.target).value || undefined })">
+                <option value="" [selected]="!store.choices().kind">Any kind</option>
                 @for (kind of creatureKinds; track kind.id) {
-                  <option [value]="kind.id" [selected]="kind.id === choices().kind">{{ kind.name }}</option>
+                  <option [value]="kind.id" [selected]="kind.id === store.choices().kind">{{ kind.name }}</option>
                 }
               </select>
-              <select class="form-select form-select-sm" aria-label="Shape" title="How it's built, for animals and monsters" (change)="choose({ shape: $any($event.target).value || undefined })">
-                <option value="" [selected]="!choices().shape">Any shape</option>
+              <select class="form-select" aria-label="Shape" title="How it's built, for animals and monsters" (change)="store.choose({ shape: $any($event.target).value || undefined })">
+                <option value="" [selected]="!store.choices().shape">Any shape</option>
                 @for (shape of shapes; track shape.id) {
-                  <option [value]="shape.id" [selected]="shape.id === choices().shape">{{ shape.name }}</option>
+                  <option [value]="shape.id" [selected]="shape.id === store.choices().shape">{{ shape.name }}</option>
                 }
               </select>
-              <select class="form-select form-select-sm" aria-label="Alignment" (change)="choose({ alignment: $any($event.target).value })">
+              <select class="form-select" aria-label="Alignment" (change)="store.choose({ alignment: $any($event.target).value })">
                 @for (option of alignments; track option[0]) {
-                  <option [value]="option[0]" [selected]="option[0] === choices().alignment">{{ option[1] }}</option>
+                  <option [value]="option[0]" [selected]="option[0] === store.choices().alignment">{{ option[1] }}</option>
                 }
               </select>
             </div>
 
             <span class="display-filter-label">Attacks</span>
             <div class="display-chip-row" role="group" aria-label="Kind of attacks">
-              <button type="button" class="display-chip-btn" [class.active]="!choices().natural" [attr.aria-pressed]="!choices().natural" (click)="choose({ natural: false })">Weapons</button>
-              <button type="button" class="display-chip-btn" title="Claws, teeth and the like" [class.active]="choices().natural" [attr.aria-pressed]="choices().natural" (click)="choose({ natural: true })">Natural</button>
+              <button type="button" class="display-chip-btn" [class.active]="!store.choices().natural" [attr.aria-pressed]="!store.choices().natural" (click)="store.choose({ natural: false })">Weapons</button>
+              <button type="button" class="display-chip-btn" title="Claws, teeth and the like" [class.active]="store.choices().natural" [attr.aria-pressed]="store.choices().natural" (click)="store.choose({ natural: true })">Natural</button>
             </div>
 
             <span class="display-filter-label">Main ability</span>
             <div class="display-chip-row" role="group" aria-label="Ability used for attacks and save DCs">
               @for (ability of abilityKeys; track ability) {
-                <button type="button" class="display-chip-btn display-chip-fixed mc-upper" [class.active]="ability === choices().mainAbility" [attr.aria-pressed]="ability === choices().mainAbility" (click)="choose({ mainAbility: ability })">
+                <button type="button" class="display-chip-btn display-chip-fixed text-uppercase" [class.active]="ability === store.choices().mainAbility" [attr.aria-pressed]="ability === store.choices().mainAbility" (click)="store.choose({ mainAbility: ability })">
                   {{ ability }}
                 </button>
               }
@@ -129,18 +129,18 @@
             <span class="display-filter-label">Spells</span>
             <div class="display-chip-row" role="group" aria-label="Spell list">
               @for (option of spellListOptions; track option.id) {
-                <button type="button" class="display-chip-btn" [class.active]="option.id === choices().spellList" [attr.aria-pressed]="option.id === choices().spellList" (click)="choose({ spellList: option.id })">
+                <button type="button" class="display-chip-btn" [class.active]="option.id === store.choices().spellList" [attr.aria-pressed]="option.id === store.choices().spellList" (click)="store.choose({ spellList: option.id })">
                   {{ option.label }}
                 </button>
               }
             </div>
 
-            @if (choices().spellList !== 'none') {
+            @if (store.choices().spellList !== 'none') {
               <label class="display-filter-label" for="mc-theme">Spell theme</label>
-              <select id="mc-theme" class="form-select form-select-sm" (change)="choose({ spellTheme: $any($event.target).value || undefined })">
-                <option value="" [selected]="!choices().spellTheme">Any theme</option>
+              <select id="mc-theme" class="form-select" (change)="store.choose({ spellTheme: $any($event.target).value || undefined })">
+                <option value="" [selected]="!store.choices().spellTheme">Any theme</option>
                 @for (theme of spellThemes; track theme.id) {
-                  <option [value]="theme.id" [selected]="theme.id === choices().spellTheme">{{ theme.name }}</option>
+                  <option [value]="theme.id" [selected]="theme.id === store.choices().spellTheme">{{ theme.name }}</option>
                 }
               </select>
             }
@@ -148,216 +148,15 @@
         </div>
       </div>
 
-      <div class="card mb-3">
-        <div class="card-body">
-          <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
-            <h2 class="h5 mb-0">Abilities</h2>
-            <div class="d-flex flex-wrap gap-1">
-              <button type="button" class="btn btn-sm btn-success" (click)="addBlank()">
-                <fa-icon [icon]="faPlus" aria-hidden="true" /> Blank
-              </button>
-              @for (menu of addMenus(); track menu.label) {
-                <select #addMenu class="form-select form-select-sm mc-add-menu" [attr.aria-label]="'Add: ' + menu.label" [disabled]="!menu.options.length" (change)="add(menu.options[$any($event.target).value]); addMenu.value = ''">
-                  <option value="" selected>{{ menu.label }}</option>
-                  @for (option of menu.options; track option.name; let i = $index) {
-                    <option [value]="i">{{ describe(option) }}</option>
-                  }
-                </select>
-              }
-              <button #pickerButton type="button" class="btn btn-sm btn-primary" [attr.aria-expanded]="showPicker()" (click)="showPicker.set(!showPicker())">
-                {{ showPicker() ? 'Hide Monsters' : 'From a Monster' }}
-              </button>
-            </div>
-          </div>
-
-          @for (ability of abilities(); track ability.id) {
-            <div class="mc-ability display-result-row">
-              <div class="mc-ability-row">
-                <div class="mc-ability-title">
-                  @let options = swapOptions(ability);
-                  @if (options.length) {
-                    <div class="mc-ability-choice">
-                      <span class="mc-ability-name">{{ nameOf(ability) }}</span>
-                      <fa-icon [icon]="faChevronDown" aria-hidden="true" />
-                      <!-- covers the name, so the menu can say more than the name does -->
-                      <select title="Choose another" [attr.aria-label]="'Swap ' + nameOf(ability) + ' for another'" (change)="swap(ability.id, options[$any($event.target).value])">
-                        @for (option of options; track option.name; let i = $index) {
-                          <option [value]="i" [selected]="option === ability">{{ describe(option) }}</option>
-                        }
-                      </select>
-                    </div>
-                  } @else {
-                    <span class="mc-ability-name">{{ nameOf(ability) }}</span>
-                  }
-                  <small class="opacity-75">{{ kindLabels[ability.kind] }}{{ ability.borrowedFrom ? ' · from ' + ability.borrowedFrom : '' }}</small>
-                </div>
-                <div class="d-flex">
-                  <button type="button" class="btn display-icon-btn" title="Move up" [attr.aria-label]="'Move ' + nameOf(ability) + ' up'" [disabled]="!neighborOf(ability.id, -1)" (click)="moveAbility(ability.id, -1)">
-                    <fa-icon [icon]="faAngleUp" aria-hidden="true" />
-                  </button>
-                  <button type="button" class="btn display-icon-btn" title="Move down" [attr.aria-label]="'Move ' + nameOf(ability) + ' down'" [disabled]="!neighborOf(ability.id, 1)" (click)="moveAbility(ability.id, 1)">
-                    <fa-icon [icon]="faAngleDown" aria-hidden="true" />
-                  </button>
-                  <button type="button" class="btn display-icon-btn" title="Edit" [class.active]="editingId() === ability.id" [attr.aria-label]="'Edit ' + nameOf(ability)" [attr.aria-expanded]="editingId() === ability.id" (click)="editingId.set(editingId() === ability.id ? undefined : ability.id)">
-                    <fa-icon [icon]="faPen" aria-hidden="true" />
-                  </button>
-                  <button type="button" class="btn display-icon-btn" title="Remove" [attr.aria-label]="'Remove ' + nameOf(ability)" (click)="removeAbility(ability.id)">
-                    <fa-icon [icon]="faXmark" aria-hidden="true" />
-                  </button>
-                </div>
-              </div>
-              @if (editingId() === ability.id) {
-                <div class="mc-ability-form">
-                  <div class="mc-selects">
-                    <input #abilityName type="text" class="form-control form-control-sm" aria-label="Ability name" [value]="ability.name" (change)="rename(ability.id, abilityName)" />
-                    <select class="form-select form-select-sm" aria-label="Kind of ability" (change)="setKind(ability.id, $any($event.target).value)">
-                      @for (kind of kinds; track kind) {
-                        <option [value]="kind" [selected]="kind === ability.kind">{{ kindLabels[kind] }}</option>
-                      }
-                    </select>
-                  </div>
-                  <textarea #abilityBody class="form-control form-control-sm" rows="5" aria-label="Ability text" [value]="textOf(ability)" (change)="setText(ability.id, $any($event.target).value)"></textarea>
-                  <div class="d-flex flex-wrap align-items-center justify-content-between gap-1">
-                    <div class="d-flex flex-wrap align-items-center gap-1">
-                      <small class="opacity-75">Insert:</small>
-                      <button type="button" class="btn btn-sm display-clear-btn" (click)="insertTag(ability.id, 'hit', abilityBody)">Hit</button>
-                      <button type="button" class="btn btn-sm display-clear-btn" (click)="insertTag(ability.id, 'dc', abilityBody)">DC</button>
-                      <button type="button" class="btn btn-sm display-clear-btn" (click)="insertTag(ability.id, 'damage', abilityBody)">Damage</button>
-                      <button type="button" class="btn btn-sm display-clear-btn" (click)="insertTag(ability.id, 'save', abilityBody)">Save</button>
-                      <button type="button" class="btn btn-sm display-clear-btn" title="Toggle Recharge 5-6 on the ability name" (click)="toggleRecharge(ability.id, abilityName)">Recharge</button>
-                    </div>
-                    @if (ability.text && ability.slot) {
-                      <button type="button" class="btn btn-sm display-clear-btn" title="Back to the usual template text" (click)="revertAbility(ability.id)">
-                        <fa-icon [icon]="faRotateLeft" aria-hidden="true" /> Revert
-                      </button>
-                    }
-                  </div>
-                  <small class="opacity-75">
-                    Numbers in <code>{{ '{@hit 5}' }}</code>, <code>{{ '{@dc 13}' }}</code> and <code>{{ '{@damage 2d6 + 3}' }}</code> change with the CR. Anything typed plainly stays as it is.
-                  </small>
-                </div>
-              }
-            </div>
-          }
-        </div>
-      </div>
-
-      @if (pickerOpened()) {
-        <app-ability-picker [hidden]="!showPicker()" [draft]="draft()" (picked)="addBorrowed($event)" (closed)="hidePicker()" />
-      }
-
-      @if (spellRows(); as rows) {
-        <div class="card mb-3">
-          <div class="card-body">
-            <div class="d-flex justify-content-between align-items-center gap-2 mb-2">
-              <h2 class="h5 mb-0">Spells</h2>
-              <div class="d-flex flex-wrap gap-1">
-                <button type="button" class="btn btn-sm display-clear-btn" title="Go back to the style's usual spells" [disabled]="!hasSpellChanges()" (click)="resetSpells()">Reset</button>
-                <button type="button" class="btn btn-sm btn-primary" title="Pick other spells that suit the style and theme" (click)="shuffleSpells()">
-                  <fa-icon [icon]="faShuffle" aria-hidden="true" /> Shuffle
-                </button>
-              </div>
-            </div>
-
-            @for (row of rows; track row.label) {
-              <div class="mc-spell-row">
-                <span class="mc-spell-label">{{ row.label }}</span>
-                <ul class="mc-spells">
-                  @for (spell of row.spells; track spell.name) {
-                    <li class="mc-spell">
-                      <span>{{ spell.name }}@if (spell.note) {<small class="opacity-75">&ngsp;{{ plainText(spell.note) }}</small>}</span>
-                      <button type="button" class="btn display-icon-btn" title="Try another" [attr.aria-label]="'Swap ' + spell.name + ' for another'" [disabled]="!spell.canSwap" (click)="swapSpell(spell)">
-                        <fa-icon [icon]="faShuffle" aria-hidden="true" />
-                      </button>
-                      <button type="button" class="btn display-icon-btn" title="Remove" [attr.aria-label]="'Remove ' + spell.name" (click)="removeSpell(spell)">
-                        <fa-icon [icon]="faXmark" aria-hidden="true" />
-                      </button>
-                    </li>
-                  }
-                </ul>
-              </div>
-            } @empty {
-              <p class="mb-0 opacity-75"><small>Every spell was removed.</small></p>
-            }
-
-            <div class="mc-add-spell mt-2">
-              <app-spell-search #spellInput [spells]="allSpells()" [suggested]="suggestedSpells()" (opened)="loadAllSpells()" (queryChange)="syncSpellBucket($event, spellBucket)" (entered)="addCustomSpell(spellInput.query(), spellBucket); spellInput.clear()" />
-              <select #spellBucket class="form-select form-select-sm" aria-label="Spell frequency">
-                @for (bucket of spellBuckets; track bucket) {
-                  <option [value]="bucket" [selected]="bucket === '1/day each'">{{ bucket }}</option>
-                }
-              </select>
-              <button type="button" class="btn btn-sm btn-success" (click)="addCustomSpell(spellInput.query(), spellBucket); spellInput.clear()">Add</button>
-            </div>
-          </div>
-        </div>
-      }
-
-      <div class="card display-form-card mb-3">
-        <div class="card-body">
-          <div class="d-flex justify-content-between align-items-center gap-2 mb-1">
-            <h2 class="h5 mb-0">Numbers</h2>
-            <button type="button" class="btn btn-sm display-clear-btn" [disabled]="!hasEdits()" (click)="resetEdits()">Reset all</button>
-          </div>
-          <p class="mb-3 opacity-75"><small>Anything you change here stays put when the role, style, CR or rank changes.</small></p>
-
-          <div class="mc-numbers">
-            <div>
-              <div class="mc-field-label"><label for="mc-hp">HP</label><ng-container [ngTemplateOutlet]="reset" [ngTemplateOutletContext]="{ key: 'hp', label: 'HP' }" /></div>
-              <input #hp id="mc-hp" [class.mc-usual]="!isEdited('hp')" type="number" min="1" class="form-control form-control-sm display-number-input" [value]="stats().hp" (change)="setNumber('hp', hp)" />
-            </div>
-            <div>
-              <div class="mc-field-label"><label for="mc-ac">AC</label><ng-container [ngTemplateOutlet]="reset" [ngTemplateOutletContext]="{ key: 'ac', label: 'AC' }" /></div>
-              <input #ac id="mc-ac" [class.mc-usual]="!isEdited('ac')" type="number" min="1" class="form-control form-control-sm display-number-input" [value]="stats().ac" (change)="setNumber('ac', ac)" />
-            </div>
-            <div>
-              <div class="mc-field-label"><label for="mc-init">Initiative</label><ng-container [ngTemplateOutlet]="reset" [ngTemplateOutletContext]="{ key: 'initiative', label: 'Initiative' }" /></div>
-              <input #init id="mc-init" [class.mc-usual]="!isEdited('initiative')" type="number" class="form-control form-control-sm display-number-input" [value]="stats().initiative" (change)="setInitiative(init)" />
-            </div>
-            <div class="mc-wide">
-              <div class="mc-field-label"><label for="mc-speed">Speed</label><ng-container [ngTemplateOutlet]="reset" [ngTemplateOutletContext]="{ key: 'speed', label: 'Speed' }" /></div>
-              <input #speed id="mc-speed" [class.mc-usual]="!isEdited('speed')" type="text" class="form-control form-control-sm" placeholder="e.g. 30, fly 60" [value]="stats().speed" (change)="setSpeed(speed)" />
-            </div>
-          </div>
-
-          <div class="mc-field-label mt-3"><span>Scores</span><ng-container [ngTemplateOutlet]="reset" [ngTemplateOutletContext]="{ key: 'scores', label: 'scores' }" /></div>
-          <div class="mc-scores">
-            @for (ability of abilityKeys; track ability) {
-              <div>
-                <label class="mc-upper small" [for]="'mc-' + ability">{{ ability }}</label>
-                <input #score [id]="'mc-' + ability" [class.mc-usual]="draft().edits.scores?.[ability] === undefined" type="number" min="1" max="30" class="form-control form-control-sm text-center display-number-input" [value]="stats().scores[ability]" (change)="setScore(ability, score)" />
-              </div>
-            }
-          </div>
-
-          <div class="mc-field-label mt-3"><span>Save proficiencies</span><ng-container [ngTemplateOutlet]="reset" [ngTemplateOutletContext]="{ key: 'saves', label: 'saves' }" /></div>
-          <div class="display-chip-row" role="group" aria-label="Save proficiencies">
-            @for (ability of abilityKeys; track ability) {
-              <button type="button" class="display-chip-btn display-chip-fixed mc-upper" [class.active]="stats().saves.includes(ability)" [attr.aria-pressed]="stats().saves.includes(ability)" (click)="toggleSave(ability)">
-                {{ ability }}
-              </button>
-            }
-          </div>
-
-          <div class="mc-lists mt-3">
-            @for (field of listFields; track field.key) {
-              <div>
-                <div class="mc-field-label"><label [for]="'mc-' + field.key">{{ field.label }}</label><ng-container [ngTemplateOutlet]="reset" [ngTemplateOutletContext]="{ key: field.key, label: field.label }" /></div>
-                <input #listInput [class.mc-usual]="!isEdited(field.key)" [id]="'mc-' + field.key" type="text" class="form-control form-control-sm" autocomplete="off" [placeholder]="field.placeholder" [value]="listText(field.key)" (change)="setList(field.key, listInput)" />
-                @if (field.key === 'skills' && unknownSkills().length) {
-                  <small>Not a skill, so it's left out: {{ unknownSkills().join(', ') }}</small>
-                }
-              </div>
-            }
-          </div>
-        </div>
-      </div>
+      <app-monster-abilities />
+      <app-monster-spells />
+      <app-monster-numbers />
     </div>
 
     <div class="col-xl-6">
       <div class="mc-actions mb-2">
-        <button type="button" class="btn btn-primary" [disabled]="!choices().name.trim() || isSaved()" [title]="choices().name.trim() ? '' : 'Name it first'" (click)="save()">
-          <fa-icon [icon]="isSaved() ? faCheck : faFloppyDisk" aria-hidden="true" /> {{ isSaved() ? 'Saved' : 'Save' }}
+        <button type="button" class="btn btn-primary" [disabled]="!store.choices().name.trim() || store.isSaved()" [title]="store.choices().name.trim() ? '' : 'Name it first'" (click)="store.save()">
+          <fa-icon [icon]="store.isSaved() ? faCheck : faFloppyDisk" aria-hidden="true" /> {{ store.isSaved() ? 'Saved' : 'Save' }}
         </button>
         <button type="button" class="btn btn-success" title="Also works with Foundry's 5e Statblock Importer" (click)="copyText()">
           <fa-icon [icon]="copiedKey() === 'text' ? faCheck : faCopy" aria-hidden="true" /> {{ copiedKey() === 'text' ? 'Copied!' : 'Copy Text' }}
@@ -367,19 +166,19 @@
         </button>
       </div>
 
-      <app-monster [monster]="monster()" />
+      <app-monster [monster]="store.monster()" />
 
-      @if (saved().length) {
+      @if (store.saved().length) {
         <div class="card mb-3">
           <div class="card-body">
             <h2 class="h5 mb-2">Saved Monsters</h2>
-            @for (entry of saved(); track entry.id) {
+            @for (entry of store.saved(); track entry.choices.name.toLowerCase()) {
               <div class="mc-saved display-result-row">
-                <button type="button" class="mc-saved-open" (click)="open(entry)">
-                  <span class="fw-semibold">{{ entry.draft.choices.name }}</span>
-                  <small class="opacity-75">CR {{ entry.draft.choices.cr }} {{ styleName(entry.draft.choices) }}</small>
+                <button type="button" class="mc-saved-open" (click)="store.openSaved(entry)">
+                  <span class="fw-semibold">{{ entry.choices.name }}</span>
+                  <small class="opacity-75">CR {{ entry.choices.cr }} {{ styleName(entry.choices) }}</small>
                 </button>
-                <button type="button" class="btn btn-sm btn-outline-danger display-step-btn" title="Delete" [attr.aria-label]="'Delete ' + entry.draft.choices.name" (click)="remove(entry.id)">
+                <button type="button" class="btn btn-sm btn-outline-danger display-step-btn" title="Delete" [attr.aria-label]="'Delete ' + entry.choices.name" (click)="store.removeSaved(entry.choices.name)">
                   <fa-icon [icon]="faXmark" aria-hidden="true" />
                 </button>
               </div>
@@ -390,11 +189,3 @@
     </div>
   </div>
 </div>
-
-<ng-template #reset let-key="key" let-label="label">
-  @if (isEdited(key)) {
-    <button type="button" class="btn btn-sm mc-reset" title="Back to the usual value" [attr.aria-label]="'Reset ' + label" (click)="resetEdit(key)">
-      <fa-icon [icon]="faRotateLeft" aria-hidden="true" />
-    </button>
-  }
-</ng-template>
