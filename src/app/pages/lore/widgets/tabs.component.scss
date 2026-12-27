@@ -7,7 +7,7 @@
 .lore-tab-list {
   display: flex;
   flex-wrap: wrap;
-  border-bottom: 1px solid color-mix(in srgb, var(--theme-text-color) 14%, transparent);
+  border-bottom: 1px solid var(--border-subtle);
   background: color-mix(in srgb, var(--theme-surface-subtle) 80%, transparent);
 }
 
@@ -20,7 +20,7 @@
   font-size: var(--text-sm);
   font-weight: 600;
   cursor: pointer;
-  transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+  transition: color var(--transition-fast), border-color var(--transition-fast), background-color var(--transition-fast);
 
   &:hover {
     color: var(--theme-text-color);

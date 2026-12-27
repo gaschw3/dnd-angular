@@ -132,7 +132,7 @@
         @if (moreCount()) {
           <span class="badge text-bg-success">{{ moreCount() }}</span>
         }
-        <fa-icon class="display-chevron spell-more-chevron" [class.collapsed]="!moreOpen()" [icon]="faChevronDown" />
+        <fa-icon class="display-chevron spell-more-chevron" [class.open]="moreOpen()" [icon]="faChevronDown" />
       </button>
       @if (filters.active()) {
         <button

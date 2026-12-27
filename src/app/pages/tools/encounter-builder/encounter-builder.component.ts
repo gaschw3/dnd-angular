@@ -1,4 +1,4 @@
-import { Component, DestroyRef, OnInit, computed, inject, signal } from '@angular/core';
+import { Component, DestroyRef, OnInit, computed, effect, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { DecimalPipe, TitleCasePipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -35,11 +35,18 @@ import {
 } from 'src/app/shared/reference-table/reference-table.component';
 
 const PARTY_STORAGE_KEY = 'eotcc_encounter_party_v1';
+const CURRENT_STORAGE_KEY = 'eotcc_encounter_current_v1';
 
 type Ruleset = '2024' | '2014';
 
 interface EncounterMonster {
   monster: Monster;
+  number: number;
+}
+
+interface StoredMonster {
+  monsterId: string;
+  monsterName: string;
   number: number;
 }
 
@@ -49,7 +56,13 @@ interface SavedEncounter {
   ruleset: Ruleset;
   partySize: number;
   partyLevel: number;
-  entries: { monsterId: string; monsterName: string; number: number }[];
+  entries: StoredMonster[];
+}
+
+// the encounter being built, kept so leaving the page doesn't lose it
+interface StoredCurrentEncounter {
+  name: string;
+  entries: StoredMonster[];
 }
 
 interface StoredPartySettings {
@@ -294,6 +307,16 @@ export class EncounterBuilderComponent implements OnInit {
     }
   });
 
+  constructor() {
+    // holds off until the monsters load, since the stored encounter can't be restored before then
+    effect(() => {
+      if (this.monsters().length) {
+        const current: StoredCurrentEncounter = { name: this.encounterName(), entries: this.toStored(this.currEncounter()) };
+        writeJson(CURRENT_STORAGE_KEY, current);
+      }
+    });
+  }
+
   ngOnInit(): void {
     this.restorePartySettings();
     this.savedEncounters.set(this.loadSavedEncounters());
@@ -301,7 +324,10 @@ export class EncounterBuilderComponent implements OnInit {
       .getMonsters()
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
-        next: monsters => this.monsters.set(monsters.filter(monster => monster.cr !== 'N/A')),
+        next: monsters => {
+          this.monsters.set(monsters.filter(monster => monster.cr !== 'N/A'));
+          this.restoreCurrentEncounter();
+        },
         error: () => showServerError(this.router)
       });
   }
@@ -419,11 +445,7 @@ export class EncounterBuilderComponent implements OnInit {
       ruleset: this.ruleset(),
       partySize: this.partySize(),
       partyLevel: this.partyLevel(),
-      entries: current.map(e => ({
-        monsterId: e.monster.id,
-        monsterName: e.monster.name,
-        number: e.number
-      }))
+      entries: this.toStored(current)
     };
     this.savedEncounters.update(list => {
       const existingIdx = list.findIndex(e => e.name.toLowerCase() === name.toLowerCase());
@@ -443,16 +465,7 @@ export class EncounterBuilderComponent implements OnInit {
       partyLevel: saved.partyLevel
     });
     this.encounterName.set(saved.name);
-    const allMonsters = this.monsters();
-    const loaded: EncounterMonster[] = [];
-    for (const entry of saved.entries) {
-      const found = allMonsters.find(m => m.id === entry.monsterId || m.name === entry.monsterName);
-      const count = typeof entry.number === 'number' && Number.isFinite(entry.number) ? Math.max(1, Math.round(entry.number)) : 1;
-      if (found) {
-        loaded.push({ monster: found, number: count });
-      }
-    }
-    this.currEncounter.set(loaded);
+    this.currEncounter.set(this.fromStored(saved.entries));
     this.persistPartySettings();
   }
 
@@ -498,6 +511,33 @@ export class EncounterBuilderComponent implements OnInit {
       return 'trivial';
     }
     return this.tierThresholds().find(([, threshold]) => monsterXp > threshold)?.[0] ?? 'trivial';
+  }
+
+  private toStored(encounter: EncounterMonster[]): StoredMonster[] {
+    return encounter.map(({ monster, number }) => ({ monsterId: monster.id, monsterName: monster.name, number }));
+  }
+
+  // skips monsters that are no longer in the bestiary
+  private fromStored(entries: StoredMonster[]): EncounterMonster[] {
+    const allMonsters = this.monsters();
+    const loaded: EncounterMonster[] = [];
+    for (const entry of entries) {
+      const found = allMonsters.find(m => m.id === entry.monsterId || m.name === entry.monsterName);
+      const count = typeof entry.number === 'number' && Number.isFinite(entry.number) ? Math.max(1, Math.round(entry.number)) : 1;
+      if (found) {
+        loaded.push({ monster: found, number: count });
+      }
+    }
+    return loaded;
+  }
+
+  private restoreCurrentEncounter(): void {
+    const stored = readJson(CURRENT_STORAGE_KEY) as Partial<StoredCurrentEncounter> | undefined;
+    if (!Array.isArray(stored?.entries)) {
+      return;
+    }
+    this.currEncounter.set(this.fromStored(stored.entries));
+    this.encounterName.set(typeof stored.name === 'string' ? stored.name : '');
   }
 
   private loadSavedEncounters(): SavedEncounter[] {

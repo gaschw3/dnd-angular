@@ -56,7 +56,7 @@
     @if (monsters.selected(); as monster) {
       @if (monster.cr !== 'N/A') {
         <div class="d-flex justify-content-end mb-2">
-          <a class="btn btn-sm btn-primary" routerLink="/monster-creator" [queryParams]="{ from: monster.id }">Tweak in Monster Creator</a>
+          <a class="btn btn-primary" routerLink="/monster-creator" [queryParams]="{ from: monster.id }">Tweak in Monster Creator</a>
         </div>
       }
       <app-monster [monster]="monster" />

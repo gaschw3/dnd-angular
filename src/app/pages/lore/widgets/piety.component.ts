@@ -36,8 +36,8 @@ import { LoreBlocksComponent } from '../lore-blocks/lore-blocks.component';
           @for (pill of pills(); track $index) {
             <button
               type="button"
-              class="lore-piety-pill"
-              [class.is-active]="score() === pill.score"
+              class="display-chip-btn lore-piety-pill"
+              [class.active]="score() === pill.score"
               [class.is-unlocked]="pill.score > 0 && score() >= pill.score"
               [attr.aria-pressed]="score() === pill.score"
               (click)="score.set(pill.score)"

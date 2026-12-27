@@ -24,13 +24,6 @@
   font-weight: 600;
 }
 
-.dice-tray-icon-btn {
-  border: 0;
-  background: transparent;
-  color: inherit;
-  padding: 0 0.25rem;
-}
-
 .dice-tray-result {
   display: flex;
   align-items: baseline;
@@ -59,7 +52,7 @@
 .dice-tray-breakdown,
 .dice-tray-note {
   font-size: var(--text-sm);
-  opacity: 0.85;
+  opacity: var(--opacity-muted);
 }
 
 .dice-tray-formula {
@@ -76,7 +69,7 @@
 
 .dice-tray-die-dropped {
   text-decoration: line-through;
-  opacity: 0.6;
+  opacity: var(--opacity-subtle);
 }
 
 .dice-tray-die-max {

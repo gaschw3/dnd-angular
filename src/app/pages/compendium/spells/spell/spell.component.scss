@@ -27,7 +27,7 @@
   gap: 0.3rem;
 
   strong {
-    opacity: 0.6;
+    opacity: var(--opacity-subtle);
   }
 }
 
@@ -37,8 +37,8 @@
   border: 1px solid var(--theme-input-border);
   color: var(--theme-text-color);
   text-decoration: none;
-  opacity: 0.7;
-  transition: opacity 0.15s ease, border-color 0.15s ease;
+  opacity: var(--opacity-muted);
+  transition: opacity var(--transition-fast), border-color var(--transition-fast);
 
   &:hover,
   &:focus-visible {

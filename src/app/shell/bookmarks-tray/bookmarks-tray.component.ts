@@ -4,7 +4,7 @@ import { Location } from '@angular/common';
 import { NavigationEnd, Router } from '@angular/router';
 import { filter } from 'rxjs/operators';
 import { IconComponent } from 'src/app/shared/icon/icon.component';
-import { faPlus, faThumbtack } from '@fortawesome/free-solid-svg-icons';
+import { faPlus, faThumbtack, faXmark } from '@fortawesome/free-solid-svg-icons';
 import { QuickSearchService } from 'src/app/shell/quick-search/quick-search.service';
 import { BookmarkCategory, BookmarksService } from 'src/app/shared/services/bookmarks.service';
 
@@ -17,6 +17,7 @@ import { BookmarkCategory, BookmarksService } from 'src/app/shared/services/book
 export class BookmarksTrayComponent {
   readonly faThumbtack = faThumbtack;
   readonly faPlus = faPlus;
+  readonly faXmark = faXmark;
   readonly currentUrl = signal('/');
   readonly dragOffset = signal(0);
   readonly isDragging = signal(false);

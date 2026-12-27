@@ -3,15 +3,7 @@
 }
 
 .pb-stepper {
-  display: inline-flex;
-  align-items: center;
   justify-content: center;
-  gap: 0.3rem;
-}
-
-.pb-step-btn {
-  width: 2rem;
-  height: 2rem;
 }
 
 .pb-score-input {
@@ -82,7 +74,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: background 0.2s ease;
+  transition: background var(--transition-med);
 
   &.is-over-max {
     background: conic-gradient(var(--ring-overflow-color) var(--overflow), var(--ring-color) 0);
@@ -125,5 +117,5 @@
 .progress-label {
   color: var(--theme-text-color);
   font-size: var(--text-xs);
-  opacity: 0.85;
+  opacity: var(--opacity-muted);
 }

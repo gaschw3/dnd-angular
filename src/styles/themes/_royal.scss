@@ -45,7 +45,6 @@ $banner-height: min(76vh, 640px);
 // where the torches hang below the banners, a little closer on short screens so they stay in view (matches
 // torchDrop in royal-effect.ts, which reads the banners' size)
 $torch-y: calc(#{$banner-height} + min(150px, 18vh));
-$nav-height: 3.5rem;
 $cloth-gold: #8d7438;
 $cloth-black: #0d0a10;
 $royal-purple: #3a1e52;
@@ -95,7 +94,7 @@ $houses: (
     pointer-events: none;
     clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 16px), 0 100%);
     background:
-      var(--arms) center calc(#{$nav-height} + 16px) / 86% auto no-repeat,
+      var(--arms) center calc(var(--nav-height) + 16px) / 86% auto no-repeat,
       linear-gradient(90deg, var(--trim) 0 2px, transparent 2px calc(100% - 2px), var(--trim) calc(100% - 2px)),
       linear-gradient(transparent 45%, rgba(0, 0, 0, 0.55)),
       repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.24) 0, rgba(255, 255, 255, 0.035) 22%, rgba(0, 0, 0, 0.24) 44%),

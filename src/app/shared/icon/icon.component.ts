@@ -22,35 +22,7 @@ import type { IconDefinition } from '@fortawesome/free-solid-svg-icons';
       }
     </svg>
   `,
-  styles: `
-    .svg-inline--fa {
-      box-sizing: content-box;
-      display: var(--fa-display, inline-block);
-      height: 1em;
-      overflow: visible;
-      vertical-align: -0.125em;
-      width: var(--fa-width, 1.25em);
-    }
-
-    .fa-spin {
-      animation: fa-spin var(--fa-animation-duration, 2s) linear infinite;
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .fa-spin {
-        animation: none;
-      }
-    }
-
-    @keyframes fa-spin {
-      from {
-        transform: rotate(0deg);
-      }
-      to {
-        transform: rotate(360deg);
-      }
-    }
-  `
+  styleUrls: ['./icon.component.scss']
 })
 export class IconComponent {
   readonly icon = input.required<IconDefinition>();

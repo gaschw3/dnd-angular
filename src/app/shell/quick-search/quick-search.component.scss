@@ -33,7 +33,7 @@
 
 .qs-icon {
   color: var(--theme-primary);
-  font-size: 1.05rem;
+  font-size: var(--text-md);
 }
 
 .qs-input {
@@ -43,11 +43,11 @@
   border: none;
   outline: none;
   color: var(--theme-text-link-color);
-  font-size: 1.05rem;
+  font-size: var(--text-md);
 
   &::placeholder {
     color: var(--theme-text-color);
-    opacity: 0.7;
+    opacity: var(--opacity-subtle);
   }
 }
 
@@ -100,20 +100,8 @@
 }
 
 .qs-cat-pill {
-  background: transparent;
-  border: 1px solid var(--theme-input-border);
-  color: var(--theme-text-color);
-  border-radius: 999px;
   padding: 0.15rem 0.65rem;
   font-size: var(--text-xs);
-  cursor: pointer;
-
-  &.active {
-    background: var(--theme-primary);
-    border-color: var(--theme-primary);
-    color: var(--theme-on-primary);
-    font-weight: 600;
-  }
 }
 
 .qs-results {
@@ -125,7 +113,7 @@
 .qs-status {
   padding: 2rem 1rem;
   text-align: center;
-  opacity: 0.8;
+  opacity: var(--opacity-muted);
 }
 
 .qs-result-row {
@@ -158,38 +146,20 @@
 .qs-alias,
 .qs-sub {
   font-size: var(--text-sm);
-  opacity: 0.75;
+  opacity: var(--opacity-muted);
 }
 
 .qs-pin-btn {
-  background: transparent;
-  border: none;
-  color: var(--theme-text-color);
-  opacity: 0.55;
-  cursor: pointer;
   padding: 0.25rem 0.4rem;
-  border-radius: var(--bs-border-radius-sm);
-  transition: color 0.15s ease, opacity 0.15s ease, transform 0.15s ease;
 
   fa-icon {
     display: inline-block;
     transform: rotate(35deg);
-    transition: transform 0.15s ease;
+    transition: transform var(--transition-fast);
   }
 
-  &:hover,
-  &:focus-visible {
-    opacity: 0.95;
-    color: var(--theme-primary);
-  }
-
-  &.pinned {
-    opacity: 1;
-    color: var(--theme-primary);
-
-    fa-icon {
-      transform: rotate(0deg);
-    }
+  &.pinned fa-icon {
+    transform: rotate(0deg);
   }
 }
 
@@ -198,7 +168,7 @@
   gap: 1rem;
   padding: 0.45rem 1rem;
   font-size: var(--text-xs);
-  opacity: 0.75;
+  opacity: var(--opacity-muted);
   border-top: 1px solid var(--theme-input-border);
 
   kbd {
@@ -216,7 +186,7 @@
 
   .qs-close-x {
     display: inline;
-    font-size: 1.1rem;
+    font-size: var(--text-md);
     line-height: 1;
   }
 

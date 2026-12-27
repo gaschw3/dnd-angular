@@ -77,7 +77,7 @@
   flex-wrap: wrap;
   gap: 0.35rem;
   padding: 0.65rem 1rem;
-  border-bottom: 1px solid color-mix(in srgb, var(--theme-text-color) 12%, transparent);
+  border-bottom: 1px solid var(--border-subtle);
   background: color-mix(in srgb, var(--theme-surface-subtle) 60%, transparent);
 }
 
@@ -86,13 +86,13 @@
   align-items: center;
   padding: 0.32rem 0.78rem;
   border-radius: 999px;
-  border: 1px solid color-mix(in srgb, var(--theme-text-color) 18%, transparent);
+  border: 1px solid var(--border-muted);
   background: transparent;
   color: color-mix(in srgb, var(--theme-text-color) 82%, transparent);
   font-size: var(--text-sm);
   font-weight: 600;
   cursor: pointer;
-  transition: border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease;
+  transition: border-color var(--transition-fast), background-color var(--transition-fast), color var(--transition-fast);
 
   &:hover {
     border-color: color-mix(in srgb, var(--flame-accent) 65%, transparent);
@@ -113,7 +113,7 @@
   padding: 1.15rem 1.25rem;
   align-items: stretch;
 
-  @media (max-width: 720px) {
+  @media (max-width: 767.98px) {
     grid-template-columns: 1fr;
     padding: 1rem;
   }
@@ -589,13 +589,13 @@
 .lore-trial-btn {
   padding: 0.42rem 0.78rem;
   border-radius: var(--bs-border-radius);
-  border: 1px solid color-mix(in srgb, var(--theme-text-color) 18%, transparent);
+  border: 1px solid var(--border-muted);
   background: color-mix(in srgb, var(--theme-surface-subtle) 72%, transparent);
   color: var(--theme-text-color);
   font-size: var(--text-sm);
   font-weight: 600;
   cursor: pointer;
-  transition: border-color 0.16s ease, background-color 0.16s ease, transform 0.12s ease;
+  transition: border-color var(--transition-fast), background-color var(--transition-fast), transform var(--transition-fast);
 
   &:hover {
     border-color: var(--flame-accent);
@@ -621,10 +621,7 @@
 }
 
 .lore-trial-readout-head {
-  font-size: var(--text-xs);
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+  @include lore.micro-label;
   color: var(--flame-accent);
 }
 
@@ -637,7 +634,7 @@
 .lore-trial-placeholder {
   margin: 0;
   font-style: italic;
-  opacity: 0.7;
+  opacity: var(--opacity-muted);
 }
 
 @keyframes lore-flame-flicker {

@@ -123,7 +123,7 @@ $oil-film: linear-gradient(90deg,
       color: rgba(248, 80, 91, 0.78);
     }
 
-    &.navbar-brand-label::before {
+    &:is(.navbar-brand-label, .navbar-portal-label)::before {
       left: 0;
       right: 0;
     }

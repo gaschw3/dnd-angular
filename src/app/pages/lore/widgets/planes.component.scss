@@ -1,7 +1,7 @@
 @use '../lore-shared' as lore;
 
 .lore-planes {
-  --planes-line: var(--lore-border);
+  --planes-line: var(--border-muted);
   --planes-dream: #e879f9;
 
   @include lore.widget-box;
@@ -35,7 +35,7 @@
     box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--theme-primary) 55%, transparent);
   }
 
-  @media (max-width: 600px) {
+  @media (max-width: 575.98px) {
     aspect-ratio: 1;
   }
 }
@@ -71,7 +71,7 @@
   color: #94a3b8;
   pointer-events: none;
 
-  @media (max-width: 600px) {
+  @media (max-width: 575.98px) {
     display: none;
   }
 }
@@ -120,7 +120,7 @@
   flex-direction: column;
   gap: 1rem;
   padding: 1rem 1.1rem 1.1rem;
-  border-top: 1px solid color-mix(in srgb, var(--theme-text-color) 12%, transparent);
+  border-top: 1px solid var(--border-subtle);
 }
 
 .lore-planes-controls {
@@ -129,7 +129,7 @@
   gap: 0.85rem 1.5rem;
   font-size: var(--text-sm);
 
-  @media (max-width: 720px) {
+  @media (max-width: 767.98px) {
     grid-template-columns: minmax(0, 1fr);
   }
 
@@ -137,7 +137,7 @@
     min-width: 0;
     padding: 0.25rem 0.4rem;
     border-radius: var(--bs-border-radius);
-    border: 1px solid color-mix(in srgb, var(--theme-text-color) 22%, transparent);
+    border: 1px solid var(--border-muted);
     background: var(--theme-surface-subtle);
     color: var(--theme-text-color);
     font: inherit;
@@ -159,10 +159,7 @@
 .lore-planes-label {
   display: block;
   margin-bottom: 0.3rem;
-  font-size: var(--text-xs);
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+  @include lore.micro-label;
   color: color-mix(in srgb, var(--theme-text-color) 65%, transparent);
 }
 
@@ -185,13 +182,13 @@
 .lore-planes-toggle {
   padding: 0.28rem 0.6rem;
   border-radius: var(--bs-border-radius);
-  border: 1px solid color-mix(in srgb, var(--theme-text-color) 18%, transparent);
+  border: 1px solid var(--border-muted);
   background: color-mix(in srgb, var(--theme-surface-subtle) 72%, transparent);
   color: color-mix(in srgb, var(--theme-text-color) 70%, transparent);
   font-size: var(--text-sm);
   font-weight: 600;
   cursor: pointer;
-  transition: border-color 0.16s ease, background-color 0.16s ease;
+  transition: border-color var(--transition-fast), background-color var(--transition-fast);
 
   &:hover {
     border-color: var(--theme-primary);
@@ -216,7 +213,7 @@
 
 .lore-planes-count {
   font-weight: 400;
-  opacity: 0.65;
+  opacity: var(--opacity-subtle);
 }
 
 .lore-planes-row {
@@ -249,7 +246,7 @@
 .lore-planes-preset {
   padding: 0.12rem 0.45rem;
   border-radius: var(--bs-border-radius-sm);
-  border: 1px solid color-mix(in srgb, var(--theme-text-color) 18%, transparent);
+  border: 1px solid var(--border-muted);
   background: color-mix(in srgb, var(--theme-surface-subtle) 65%, transparent);
   color: color-mix(in srgb, var(--theme-text-color) 72%, transparent);
   font-size: var(--text-xs);
@@ -352,7 +349,7 @@
   border: 1px solid transparent;
   background: transparent;
   color: color-mix(in srgb, var(--theme-text-color) 65%, transparent);
-  font-size: 1.15rem;
+  font-size: var(--text-md);
   line-height: 1;
   cursor: pointer;
 
@@ -377,15 +374,14 @@
 }
 
 .lore-planes-tier {
-  font-size: var(--text-xs);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+  @include lore.micro-label;
+  font-weight: 600;
   color: color-mix(in srgb, var(--theme-text-color) 65%, transparent);
 }
 
 .lore-planes-name {
   margin: 0;
-  font-size: 1.05rem;
+  font-size: var(--text-md);
   color: var(--theme-header-color);
 }
 
@@ -404,7 +400,7 @@
   right: 0;
   bottom: 0;
   left: 0;
-  z-index: 1019;
+  z-index: var(--z-planes-fullscreen);
   width: 100vw;
   height: var(--planes-height);
   margin: 0;
@@ -476,7 +472,7 @@
     max-height: calc(var(--planes-height) - 5rem);
   }
 
-  @media (max-width: 720px) {
+  @media (max-width: 767.98px) {
     .lore-planes-controls {
       top: 0.75rem;
       left: 0.75rem;

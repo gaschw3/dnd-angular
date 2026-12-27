@@ -59,21 +59,13 @@
 
 .multi-select-chosen {
   .multi-select-icon {
-    opacity: 0.7;
-    transition: opacity 0.15s ease;
+    opacity: var(--opacity-muted);
+    transition: opacity var(--transition-fast);
   }
 
   &:hover .multi-select-icon,
   &:focus-visible .multi-select-icon {
     opacity: 1;
-  }
-}
-
-.multi-select-chevron {
-  transition: transform 0.2s ease;
-
-  .open & {
-    transform: rotate(180deg);
   }
 }
 

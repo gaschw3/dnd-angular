@@ -456,6 +456,9 @@
     "srd52": true,
     "basicRules2024": true,
     "ruleType": "C",
+    "aliases": [
+      "Death Saves"
+    ],
     "entries": [
       "A character must make a Death Saving Throw (also called a Death Save) if they start their turn with 0 {@variantrule Hit Points}."
     ]
@@ -4059,6 +4062,9 @@
     "page": 376,
     "ruleType": "C",
     "edition": "2024",
+    "aliases": [
+      "Temp HP"
+    ],
     "entries": [
       "Temporary Hit Points are granted by certain effects and act as a buffer against losing real {@rule Hit Points}."
     ]

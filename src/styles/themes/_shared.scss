@@ -37,6 +37,19 @@
     }
   }
 
+  // narrow screens only have a border on the left, so the page moves over to make room for it
+  @media (max-width: 575.98px) {
+    > main#main-content {
+      padding-left: 28px;
+    }
+  }
+
+  @media (min-width: 576px) and (max-width: 767.98px) {
+    > main#main-content {
+      padding-left: 34px;
+    }
+  }
+
   @media (min-width: 576px) {
     background-size: 26px, $cover;
   }

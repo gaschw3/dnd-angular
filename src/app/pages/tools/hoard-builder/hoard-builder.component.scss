@@ -93,7 +93,7 @@
 }
 
 .tr-row-working {
-  opacity: 0.75;
+  opacity: var(--opacity-muted);
 }
 
 .tr-row-trove {
@@ -106,7 +106,7 @@
   gap: 0.15rem 0.9rem;
 
   small {
-    opacity: 0.7;
+    opacity: var(--opacity-muted);
     margin-right: 0.15rem;
   }
 }

@@ -20,7 +20,7 @@
             <app-change-badge [change]="feature.change" [note]="feature.changeNote" />
           </h3>
           @if (feature.changeNote) {
-            <p class="small fst-italic mb-2 opacity-75" [innerHtml]="feature.changeNote | richText"></p>
+            <p class="feature-change-note fst-italic mb-2" [innerHtml]="feature.changeNote | richText"></p>
           }
           <div class="feature-text">
             <app-entry-renderer [entries]="feature.entries" />

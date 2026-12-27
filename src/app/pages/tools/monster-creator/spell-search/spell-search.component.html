@@ -17,7 +17,7 @@
   (keydown)="onKeydown($event)"
 />
 @if (results().length) {
-  <div id="spell-search-results" class="spell-search-results list-group" role="listbox" aria-label="Spells">
+  <div id="spell-search-results" class="spell-search-results display-dropdown-list list-group" role="listbox" aria-label="Spells">
     @for (spell of results(); track spell.id; let i = $index) {
       <!-- arrow keys in the box move through these, so they stay out of the tab order -->
       <button

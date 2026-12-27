@@ -10,6 +10,10 @@
   text-align: center;
 }
 
+.eb-progress-label {
+  font-size: var(--text-sm);
+}
+
 .eb-progress-track {
   height: 0.55rem;
   border-radius: 999px;
@@ -21,7 +25,7 @@
 .eb-progress-fill {
   height: 100%;
   border-radius: 999px;
-  transition: width 0.2s ease, background-color 0.2s ease;
+  transition: width var(--transition-med), background-color var(--transition-med);
 }
 
 .eb-budget-grid {
@@ -75,10 +79,17 @@
   flex: 1;
   min-width: 0;
   cursor: pointer;
+  border-radius: var(--bs-border-radius-sm);
 
-  &:hover .eb-monster-name {
+  &:hover .eb-monster-name,
+  &:focus-visible .eb-monster-name {
     color: var(--theme-link-hover);
     text-decoration: underline;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--theme-primary);
+    outline-offset: 2px;
   }
 }
 
@@ -88,16 +99,12 @@
 }
 
 .eb-qty-controls {
-  display: inline-flex;
-  align-items: center;
   gap: 0.25rem;
   flex-shrink: 0;
 }
 
 .eb-party-stepper {
   display: flex;
-  align-items: center;
-  gap: 0.3rem;
 
   .eb-qty-input {
     flex: 1;
@@ -123,20 +130,6 @@
 .eb-saved-row {
   justify-content: space-between;
   padding: 0.4rem 0.6rem;
-}
-
-.eb-saved-load {
-  background: transparent;
-  border: none;
-  padding: 0;
-  color: var(--theme-text-color);
-  cursor: pointer;
-
-  &:hover .fw-semibold,
-  &:focus-visible .fw-semibold {
-    color: var(--theme-link-hover);
-    text-decoration: underline;
-  }
 }
 
 .eb-legend-grid {

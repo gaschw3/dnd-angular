@@ -1,10 +1,37 @@
 /* App-wide Bootstrap 5 overrides */
 @use './form-icons' as *;
 
+// Solid button in one of the change colors
+@mixin filled-btn($color) {
+  --bs-btn-color: var(--change-on-fill);
+  --bs-btn-bg: #{$color};
+  --bs-btn-border-color: #{$color};
+  --bs-btn-hover-color: var(--change-on-fill);
+  --bs-btn-hover-bg: #{$color};
+  --bs-btn-hover-border-color: #{$color};
+  --bs-btn-active-color: var(--change-on-fill);
+  --bs-btn-active-bg: #{$color};
+  --bs-btn-active-border-color: #{$color};
+  --bs-btn-disabled-color: var(--change-on-fill);
+  --bs-btn-disabled-bg: #{$color};
+  --bs-btn-disabled-border-color: #{$color};
+  font-weight: 600;
+  transition: filter var(--transition-fast);
+
+  &:is(:hover, :focus-visible, :active):not(:disabled) {
+    filter: brightness(1.08);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--theme-text-color);
+    outline-offset: 2px;
+    box-shadow: none;
+  }
+}
 
 html {
   // keeps anchor targets and scrollIntoView clear of the sticky navbar
-  scroll-padding-top: 80px;
+  scroll-padding-top: var(--scroll-offset);
 }
 
 html,
@@ -140,7 +167,7 @@ app-root {
   .card {
     background-color: var(--theme-card-color);
     color: var(--theme-text-color);
-    border: 1px solid color-mix(in srgb, var(--theme-text-color) 12%, transparent);
+    border: 1px solid var(--border-subtle);
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
 
     &.border-0 {
@@ -159,6 +186,15 @@ app-root {
     color: var(--theme-primary) !important;
   }
 
+  .text-danger {
+    color: var(--change-nerf) !important;
+  }
+
+  .badge.text-bg-success {
+    background-color: var(--theme-primary) !important;
+    color: var(--theme-on-primary) !important;
+  }
+
   .form-control,
   .form-select {
     background-color: var(--theme-input-bg);
@@ -174,7 +210,7 @@ app-root {
 
     &::placeholder {
       color: var(--theme-text-color);
-      opacity: 0.65;
+      opacity: var(--opacity-subtle);
     }
   }
 
@@ -188,31 +224,42 @@ app-root {
     border-color: var(--theme-input-border);
   }
 
-  .form-switch .form-check-input {
-    width: 2.35em;
-    height: 1.25em;
-    margin-top: 0.15em;
+  .form-check-input {
     cursor: pointer;
     background-color: var(--theme-input-bg);
-    border: 1.5px solid var(--theme-input-border);
-    --bs-form-switch-bg: #{$switch-thumb-off};
+    border-color: var(--theme-input-border);
 
     &:focus {
       border-color: var(--theme-input-border);
       box-shadow: none;
-      --bs-form-switch-bg: #{$switch-thumb-off};
     }
 
     &:checked,
     &:checked:focus {
       background-color: var(--theme-primary);
       border-color: var(--theme-primary);
-      --bs-form-switch-bg: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='3' fill='%23fff'/%3e%3c/svg%3e");
     }
 
     &:focus-visible {
       border-color: var(--theme-secondary);
       box-shadow: 0 0 0 0.2rem color-mix(in srgb, var(--theme-secondary) 35%, transparent);
+    }
+  }
+
+  .form-switch .form-check-input {
+    width: 2.35em;
+    height: 1.25em;
+    margin-top: 0.15em;
+    border-width: 1.5px;
+    --bs-form-switch-bg: #{$switch-thumb-off};
+
+    &:focus {
+      --bs-form-switch-bg: #{$switch-thumb-off};
+    }
+
+    &:checked,
+    &:checked:focus {
+      --bs-form-switch-bg: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='3' fill='%23fff'/%3e%3c/svg%3e");
     }
   }
 
@@ -232,8 +279,56 @@ app-root {
       border-color: var(--theme-secondary);
     }
 
-    &:focus {
+    &:focus-visible {
       box-shadow: 0 0 0 0.2rem var(--theme-secondary) !important;
+    }
+  }
+
+  .btn-success {
+    @include filled-btn(var(--change-buff));
+  }
+
+  .btn-warning {
+    @include filled-btn(var(--change-modified));
+  }
+
+  .btn-outline-secondary {
+    --bs-btn-color: var(--theme-text-color);
+    --bs-btn-bg: transparent;
+    --bs-btn-border-color: var(--theme-input-border);
+    --bs-btn-hover-color: var(--theme-text-link-color);
+    --bs-btn-hover-bg: var(--theme-table-hover);
+    --bs-btn-hover-border-color: var(--theme-primary);
+    --bs-btn-active-color: var(--theme-text-link-color);
+    --bs-btn-active-bg: var(--theme-table-active);
+    --bs-btn-active-border-color: var(--theme-primary);
+    --bs-btn-disabled-color: var(--theme-text-color);
+    --bs-btn-disabled-border-color: var(--theme-input-border);
+
+    &:focus-visible {
+      outline: 2px solid var(--theme-primary);
+      outline-offset: 2px;
+      box-shadow: none;
+    }
+  }
+
+  .btn-outline-danger {
+    --bs-btn-color: var(--change-nerf);
+    --bs-btn-bg: transparent;
+    --bs-btn-border-color: color-mix(in srgb, var(--change-nerf) 65%, transparent);
+    --bs-btn-hover-color: var(--change-on-fill);
+    --bs-btn-hover-bg: var(--change-nerf);
+    --bs-btn-hover-border-color: var(--change-nerf);
+    --bs-btn-active-color: var(--change-on-fill);
+    --bs-btn-active-bg: var(--change-nerf);
+    --bs-btn-active-border-color: var(--change-nerf);
+    --bs-btn-disabled-color: var(--change-nerf);
+    --bs-btn-disabled-border-color: color-mix(in srgb, var(--change-nerf) 45%, transparent);
+
+    &:focus-visible {
+      outline: 2px solid var(--change-nerf);
+      outline-offset: 2px;
+      box-shadow: none;
     }
   }
 
@@ -267,7 +362,7 @@ app-root {
   .list-group-item {
     color: var(--theme-text-color);
     background-color: var(--theme-card-color);
-    border: 1px solid color-mix(in srgb, var(--theme-text-color) 14%, transparent);
+    border: 1px solid var(--border-subtle);
 
     &.active {
       background-color: var(--theme-table-hover);

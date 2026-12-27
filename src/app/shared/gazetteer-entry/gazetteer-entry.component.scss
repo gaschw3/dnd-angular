@@ -6,7 +6,7 @@
   margin: 0 0 0.55rem;
   font-style: italic;
   line-height: 1.45;
-  opacity: 0.92;
+  opacity: var(--opacity-muted);
 }
 
 // reuses the site's .display-meta-pill tokens from _display.scss inside a semantic <dl>

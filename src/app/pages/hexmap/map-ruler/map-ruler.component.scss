@@ -4,7 +4,7 @@
   border: var(--map-border);
   background: var(--map-surface);
   color: var(--theme-text-color);
-  box-shadow: var(--map-shadow-sm);
+  box-shadow: var(--shadow-sm);
 }
 
 // sits directly under the bottom-right zoom buttons and above Leaflet's attribution bar
@@ -87,9 +87,9 @@
   font-size: 1rem;
   cursor: pointer;
   transition:
-    background-color 0.15s,
-    color 0.15s,
-    border-color 0.15s;
+    background-color var(--transition-fast),
+    color var(--transition-fast),
+    border-color var(--transition-fast);
 
   &:hover,
   &:focus-visible {
@@ -141,7 +141,7 @@
   align-items: center;
   gap: 0.4rem;
   font-family: 'IM Fell English', serif;
-  font-size: 1.05rem;
+  font-size: var(--text-md);
   min-width: 0;
 
   span {
@@ -165,7 +165,7 @@
 .map-ruler-hint {
   margin: 0.35rem 0 0;
   font-size: var(--text-sm);
-  opacity: 0.82;
+  opacity: var(--opacity-muted);
 }
 
 .map-ruler-preview {
@@ -181,14 +181,14 @@
 }
 
 .map-ruler-total {
-  font-size: 1.2rem;
+  font-size: var(--text-lg);
   font-weight: 700;
   line-height: 1.1;
 }
 
 .map-ruler-next {
   font-size: var(--text-sm);
-  opacity: 0.75;
+  opacity: var(--opacity-muted);
 }
 
 .map-ruler-estimates {
@@ -216,7 +216,7 @@
 .map-ruler-est-label {
   white-space: nowrap;
   font-size: var(--text-xs);
-  opacity: 0.78;
+  opacity: var(--opacity-muted);
 }
 
 .map-ruler-est-time {
@@ -226,5 +226,5 @@
 
 .map-ruler-est-rate {
   font-size: var(--text-xs);
-  opacity: 0.62;
+  opacity: var(--opacity-subtle);
 }

@@ -10,7 +10,7 @@
   .nav-link {
     border-radius: var(--bs-border-radius);
     padding: 0.35rem 0.65rem;
-    transition: background-color 0.15s ease, color 0.15s ease;
+    transition: background-color var(--transition-fast), color var(--transition-fast);
 
     &:hover,
     &:focus-visible {
@@ -34,13 +34,13 @@
   }
 
   main#main-content {
-    transition: margin-right 0.2s ease, max-width 0.2s ease, width 0.2s ease;
+    transition: margin-right var(--transition-med), max-width var(--transition-med), width var(--transition-med);
 
     &.bookmarks-open {
       width: auto;
-      max-width: calc(100% - 340px);
+      max-width: calc(100% - var(--bookmarks-room));
       margin-left: 1.25rem;
-      margin-right: 332px;
+      margin-right: var(--bookmarks-room);
     }
   }
 }
@@ -57,8 +57,9 @@
   top: -4rem;
   z-index: var(--z-skip-link);
   padding: 0.5rem 0.75rem;
-  background: #fff;
-  color: #212529 !important;
+  background: var(--theme-primary);
+  color: var(--theme-on-primary) !important;
+  font-weight: 600;
   border-radius: var(--bs-border-radius-sm);
 }
 
@@ -77,6 +78,13 @@
   }
 }
 
+// the full search box and the Planar Portal label don't both fit until 1200px
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  .nav-search-group {
+    width: 160px;
+  }
+}
+
 .nav-search-trigger {
   height: 34px;
   padding: 0.2rem 0.55rem;
@@ -91,7 +99,7 @@
 }
 
 .nav-search-placeholder {
-  opacity: 0.72;
+  opacity: var(--opacity-muted);
   font-size: var(--text-sm);
 }
 
@@ -106,13 +114,18 @@
   background-color: transparent;
   border: 1px solid color-mix(in srgb, var(--theme-nav-text) 28%, transparent);
   color: var(--theme-nav-text);
-  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
 
   &:hover,
   &:focus-visible {
     background-color: color-mix(in srgb, var(--theme-nav-text) 12%, transparent);
     border-color: var(--theme-nav-hover);
     color: var(--theme-nav-text);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--theme-nav-hover);
+    outline-offset: 2px;
   }
 }
 
@@ -150,7 +163,7 @@
 
   .navbar .navbar-nav a.nav-group-toggle {
     font-family: var(--theme-header-font);
-    font-size: 1.15rem;
+    font-size: var(--text-md);
     font-weight: 700;
     letter-spacing: 0.02em;
     opacity: 1;

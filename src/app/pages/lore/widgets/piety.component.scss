@@ -1,3 +1,5 @@
+@use '../lore-shared' as lore;
+
 .lore-piety {
   clear: both;
   margin: 1.35rem 0;
@@ -17,23 +19,23 @@
 .lore-piety-col {
   padding: 1rem 1.15rem;
   border-radius: var(--bs-border-radius-lg);
-  border: 1px solid var(--lore-border);
+  border: 1px solid var(--border-muted);
   background: var(--lore-surface);
 }
 
 .lore-piety-earn {
-  border-color: color-mix(in srgb, #4caf73 60%, transparent);
+  border-color: color-mix(in srgb, var(--change-buff) 60%, transparent);
 
   .lore-piety-badge {
-    background: #3d9960;
+    background: var(--change-buff);
   }
 }
 
 .lore-piety-lose {
-  border-color: color-mix(in srgb, #d45d5d 60%, transparent);
+  border-color: color-mix(in srgb, var(--change-nerf) 60%, transparent);
 
   .lore-piety-badge {
-    background: #c44a4a;
+    background: var(--change-nerf);
   }
 }
 
@@ -56,7 +58,7 @@
   height: 1.5rem;
   border-radius: 999px;
   font-size: var(--text-xs);
-  color: #fff;
+  color: var(--change-on-fill);
 }
 
 .lore-piety-stepper {
@@ -90,24 +92,31 @@
 
 .lore-piety-pill {
   padding: 0.25rem 0.72rem;
-  border-radius: 999px;
-  border: 1px solid color-mix(in srgb, var(--theme-text-color) 24%, transparent);
-  background: transparent;
-  color: var(--theme-text-color);
   font-size: var(--text-sm);
   font-weight: 600;
-  cursor: pointer;
-  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+
+  // flat fills in place of the shared chip's gradients
+  &,
+  &:hover,
+  &:focus-visible,
+  &.active {
+    background-image: none;
+  }
 
   &.is-unlocked {
     border-color: color-mix(in srgb, var(--theme-primary) 55%, transparent);
-    background: color-mix(in srgb, var(--theme-primary) 16%, transparent);
+    background-color: color-mix(in srgb, var(--theme-primary) 16%, var(--theme-input-bg));
   }
 
-  &.is-active {
+  &:hover,
+  &:focus-visible {
+    border-color: color-mix(in srgb, var(--theme-primary) 70%, transparent);
+    background-color: color-mix(in srgb, var(--theme-primary) 24%, var(--theme-input-bg));
+  }
+
+  &.active {
     border-color: var(--theme-primary);
-    background: var(--theme-primary);
-    color: var(--theme-on-primary);
+    background-color: color-mix(in srgb, var(--theme-primary) 34%, var(--theme-input-bg));
   }
 }
 
@@ -120,10 +129,10 @@
 .lore-piety-tier {
   padding: 0.95rem 1.15rem;
   border-radius: var(--bs-border-radius-lg);
-  border: 1px solid var(--lore-border);
+  border: 1px solid var(--border-muted);
   background: color-mix(in srgb, var(--theme-surface-subtle) 32%, transparent);
-  opacity: 0.62;
-  transition: opacity 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+  opacity: var(--opacity-subtle);
+  transition: opacity var(--transition-med), border-color var(--transition-med), background-color var(--transition-med);
 
   &:hover {
     opacity: 0.92;
@@ -183,7 +192,7 @@
   display: block;
   margin: 0;
   font-family: var(--theme-header-font);
-  font-size: 1.05rem;
+  font-size: var(--text-md);
   font-weight: 700;
   color: var(--theme-header-color);
 }
@@ -192,12 +201,10 @@
   display: block;
   font-size: var(--text-sm);
   font-style: italic;
-  opacity: 0.78;
+  opacity: var(--opacity-muted);
 }
 
 .lore-piety-status {
-  font-size: var(--text-xs);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  opacity: 0.75;
+  @include lore.micro-label;
+  opacity: var(--opacity-muted);
 }

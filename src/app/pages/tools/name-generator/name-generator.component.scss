@@ -1,13 +1,13 @@
 .ng-pack-note {
   font-size: var(--text-sm);
-  opacity: 0.8;
+  opacity: var(--opacity-muted);
 }
 
 .ng-composed {
   display: block;
   margin-top: 0.2rem;
   font-style: italic;
-  opacity: 0.85;
+  opacity: var(--opacity-muted);
 }
 
 // the seed box with its clear button beside it
@@ -23,10 +23,10 @@
 
 // Starts With / Contains stay usable but recede until there are letters to place
 .ng-letter-modes {
-  transition: opacity 0.15s ease;
+  transition: opacity var(--transition-fast);
 
   &.ng-dim:not(:hover):not(:focus-within) {
-    opacity: 0.5;
+    opacity: var(--opacity-subtle);
   }
 }
 
@@ -50,7 +50,7 @@
   gap: 0.25rem;
   min-width: 0;
   padding-right: 0.3rem;
-  transition: background-color 0.15s ease, border-color 0.15s ease;
+  transition: background-color var(--transition-fast), border-color var(--transition-fast);
 
   &:hover,
   &:focus-within {
@@ -86,8 +86,8 @@
 
 .ng-row-copy-icon {
   flex-shrink: 0;
-  opacity: 0.4;
-  transition: opacity 0.15s ease, color 0.15s ease;
+  opacity: var(--opacity-disabled);
+  transition: opacity var(--transition-fast), color var(--transition-fast);
 }
 
 .ng-row-copy:hover .ng-row-copy-icon,
@@ -109,7 +109,7 @@
 }
 
 .ng-row-pack {
-  opacity: 0.7;
+  opacity: var(--opacity-muted);
 }
 
 .ng-row .display-icon-btn {

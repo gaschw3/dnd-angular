@@ -33,40 +33,17 @@
 }
 
 .lore-cat-tab {
-  display: inline-flex;
-  align-items: center;
   gap: 0.45rem;
-  padding: 0.42rem 0.9rem;
-  border-radius: 999px;
-  border: 1px solid color-mix(in srgb, var(--theme-text-color) 20%, transparent);
-  background: color-mix(in srgb, var(--theme-surface-subtle) 65%, transparent);
-  color: var(--theme-text-color);
+  padding: 0.35rem 0.85rem;
   font-size: var(--text-sm);
   font-weight: 600;
-  cursor: pointer;
-  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
-
-  &:hover {
-    border-color: var(--theme-primary);
-  }
-
-  &.is-active {
-    border-color: var(--theme-primary);
-    background: var(--theme-primary);
-    color: var(--theme-on-primary);
-
-    .lore-tab-count {
-      background: rgba(0, 0, 0, 0.22);
-      color: inherit;
-    }
-  }
 }
 
 .lore-tab-count {
   font-size: var(--text-xs);
   padding: 0.08rem 0.42rem;
   border-radius: 999px;
-  background: color-mix(in srgb, var(--theme-text-color) 12%, transparent);
+  background: color-mix(in srgb, currentColor 14%, transparent);
 }
 
 .lore-tag-bar {
@@ -80,10 +57,8 @@
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  font-size: var(--text-xs);
-  text-transform: uppercase;
-  letter-spacing: 0.07em;
-  opacity: 0.72;
+  @include lore.micro-label;
+  opacity: var(--opacity-muted);
 }
 
 .lore-tag-chips {
@@ -97,17 +72,23 @@
 .lore-featured,
 .lore-card {
   overflow: hidden;
-  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+  transition: transform var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
 }
 
 .lore-featured {
   margin-bottom: 1.5rem;
   border: 1px solid color-mix(in srgb, var(--theme-primary) 30%, transparent);
 
-  &:hover {
+  &:hover,
+  &:has(:focus-visible) {
     transform: translateY(-2px);
     border-color: var(--theme-primary);
     box-shadow: var(--shadow-md);
+  }
+
+  &:has(:focus-visible) {
+    outline: 2px solid var(--theme-primary);
+    outline-offset: 2px;
   }
 }
 
@@ -204,12 +185,18 @@ a.lore-featured-link {
 }
 
 .lore-card {
-  border: 1px solid color-mix(in srgb, var(--theme-text-color) 15%, transparent);
+  border: 1px solid var(--border-muted);
 
-  &:hover {
+  &:hover,
+  &:has(:focus-visible) {
     transform: translateY(-3px);
     border-color: color-mix(in srgb, var(--theme-primary) 65%, transparent);
     box-shadow: var(--shadow-md);
+  }
+
+  &:has(:focus-visible) {
+    outline: 2px solid var(--theme-primary);
+    outline-offset: 2px;
   }
 }
 
@@ -221,7 +208,7 @@ a.lore-card-link {
 
 .lore-card-media {
   height: 10.5rem;
-  border-bottom: 1px solid var(--lore-border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
 
   .lore-card:hover & img {
     transform: scale(1.04);
@@ -286,13 +273,13 @@ a.lore-card-link {
   display: inline-flex;
   align-items: center;
   gap: 0.28rem;
-  opacity: 0.74;
+  opacity: var(--opacity-muted);
 }
 
 .lore-card-title {
   margin: 0.5rem 0 0.2rem;
   font-family: var(--theme-header-font);
-  font-size: 1.2rem;
+  font-size: var(--text-lg);
   line-height: 1.25;
   color: var(--theme-header-color);
 }
@@ -301,7 +288,7 @@ a.lore-card-link {
   margin: 0 0 0.5rem;
   font-size: var(--text-sm);
   font-style: italic;
-  opacity: 0.78;
+  opacity: var(--opacity-muted);
 }
 
 .lore-card-excerpt {
@@ -323,12 +310,12 @@ a.lore-card-link {
   justify-content: space-between;
   gap: 0.45rem;
   padding-top: 0.65rem;
-  border-top: 1px solid color-mix(in srgb, var(--theme-text-color) 10%, transparent);
+  border-top: 1px solid var(--border-subtle);
 }
 
 .lore-card-date {
   font-size: var(--text-xs);
-  opacity: 0.72;
+  opacity: var(--opacity-muted);
 }
 
 .lore-card-tags {
@@ -343,4 +330,22 @@ a.lore-card-link {
   border-radius: var(--bs-border-radius-sm);
   background: color-mix(in srgb, var(--theme-surface-subtle) 85%, transparent);
   color: color-mix(in srgb, var(--theme-text-color) 82%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lore-featured,
+  .lore-card,
+  .lore-featured-media img,
+  .lore-card-media img {
+    transition: none;
+  }
+
+  .lore-featured:hover,
+  .lore-featured:has(:focus-visible),
+  .lore-card:hover,
+  .lore-card:has(:focus-visible),
+  .lore-featured:hover .lore-featured-media img,
+  .lore-card:hover .lore-card-media img {
+    transform: none;
+  }
 }

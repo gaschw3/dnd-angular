@@ -17,7 +17,7 @@
   />
 </div>
 @if (results().length > 0) {
-  <div id="map-search-results" class="map-search-results list-group" role="listbox" aria-label="Map locations">
+  <div id="map-search-results" class="map-search-results display-dropdown-list list-group" role="listbox" aria-label="Map locations">
     @for (loc of results(); track loc.id; let i = $index) {
       <!-- arrow keys in the search box move through these, so they stay out of the tab order -->
       <button

@@ -8,7 +8,7 @@ import { faFileLines, faSearch } from '@fortawesome/free-solid-svg-icons';
   imports: [IconComponent],
   template: `
     <div class="display-search-bar mb-2">
-      <div class="input-group input-group-sm">
+      <div class="input-group">
         <span class="input-group-text"><fa-icon [icon]="faSearch" aria-hidden="true" /></span>
         <input
           [id]="idPrefix() + '-name-filter'"
@@ -21,7 +21,7 @@ import { faFileLines, faSearch } from '@fortawesome/free-solid-svg-icons';
         />
       </div>
       @if (text() !== undefined) {
-        <div class="input-group input-group-sm">
+        <div class="input-group">
           <span class="input-group-text"><fa-icon [icon]="faFileLines" aria-hidden="true" /></span>
           <input
             [id]="idPrefix() + '-fulltext-filter'"

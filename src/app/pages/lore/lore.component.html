@@ -5,7 +5,7 @@
     </div>
 
     <div class="lore-hub-search">
-      <div class="input-group input-group-sm">
+      <div class="input-group">
         <span class="input-group-text">
           <fa-icon [icon]="faSearch" aria-hidden="true" />
         </span>
@@ -35,8 +35,8 @@
     <div class="lore-cat-tabs" role="tablist" aria-label="Lore categories">
       <button
         type="button"
-        class="lore-cat-tab"
-        [class.is-active]="selectedCategory() === 'all'"
+        class="display-chip-btn lore-cat-tab"
+        [class.active]="selectedCategory() === 'all'"
         [attr.aria-pressed]="selectedCategory() === 'all'"
         (click)="setCategory('all')"
       >
@@ -46,8 +46,8 @@
       @for (cat of categoryOrder; track cat) {
         <button
           type="button"
-          class="lore-cat-tab"
-          [class.is-active]="selectedCategory() === cat"
+          class="display-chip-btn lore-cat-tab"
+          [class.active]="selectedCategory() === cat"
           [attr.aria-pressed]="selectedCategory() === cat"
           (click)="setCategory(cat)"
         >
@@ -214,7 +214,7 @@
     <div class="display-empty-state">
       <p class="mb-2">No lore entries match those filters.</p>
       @if (hasActiveFilter()) {
-        <button type="button" class="btn btn-sm display-action-btn" (click)="clearFilters()">
+        <button type="button" class="btn display-action-btn" (click)="clearFilters()">
           Show all entries
         </button>
       }

@@ -21,7 +21,9 @@
       <h2 class="mb-0">
         <fa-icon [icon]="faThumbtack" class="me-2" aria-hidden="true" />Pinned Pages
       </h2>
-      <button type="button" class="bm-close" (click)="close()" aria-label="Close pinned pages">&times;</button>
+      <button type="button" class="btn display-icon-btn" (click)="close()" aria-label="Close pinned pages">
+        <fa-icon [icon]="faXmark" aria-hidden="true" />
+      </button>
     </div>
   </div>
 
@@ -32,7 +34,7 @@
       {{ currentPinned ? ' Unpin Current Page' : ' Pin Current Page' }}
     </button>
     @if (bookmarks.count() > 0) {
-      <button type="button" class="btn btn-sm btn-outline-secondary" (click)="bookmarks.clear()">
+      <button type="button" class="btn btn-sm btn-warning" (click)="bookmarks.clear()">
         Clear All
       </button>
     }
@@ -64,12 +66,14 @@
           </div>
           <button
             type="button"
-            class="bm-remove"
+            class="btn display-icon-btn display-icon-btn-danger"
             (click)="$event.stopPropagation(); bookmarks.remove(item.route)"
+            (keydown.enter)="$event.stopPropagation()"
+            (keydown.space)="$event.stopPropagation()"
             aria-label="Remove pin"
             title="Remove"
           >
-            &times;
+            <fa-icon [icon]="faXmark" aria-hidden="true" />
           </button>
         </div>
       }

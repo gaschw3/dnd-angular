@@ -12,7 +12,7 @@
 }
 
 .subclass-picker-title {
-  font-size: 1.25rem;
+  font-size: var(--text-lg);
 }
 
 .subclass-picker-inline-label {
@@ -27,7 +27,7 @@
 }
 
 .subclass-picker-sep {
-  opacity: 0.45;
+  opacity: var(--opacity-subtle);
 }
 
 // source after the subclass name, e.g. "XGE" or "PHB'24"
@@ -72,6 +72,6 @@
   }
 
   .form-check-input:disabled ~ .form-check-label {
-    opacity: 0.5;
+    opacity: var(--opacity-disabled);
   }
 }

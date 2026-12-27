@@ -79,12 +79,12 @@ $token-sizes: (
 
   > :not(.monster-ability-heading) {
     padding: 0.1rem 0.2rem;
-    background-color: var(--theme-input-bg, rgba(0, 0, 0, 0.16));
+    background-color: var(--theme-input-bg);
   }
 
   > .monster-ability-mod,
   > .monster-ability-save {
-    background-color: color-mix(in srgb, var(--theme-primary) 12%, var(--theme-input-bg, rgba(0, 0, 0, 0.16)));
+    background-color: color-mix(in srgb, var(--theme-primary) 12%, var(--theme-input-bg));
   }
 }
 
@@ -116,10 +116,8 @@ $token-sizes: (
   height: 1px;
   overflow: hidden;
   clip-path: inset(50%);
-  font-size: var(--text-xs);
   line-height: 1.4;
-  text-transform: uppercase;
-  opacity: 0.8;
+  opacity: var(--opacity-muted);
 }
 
 @mixin show-headings {

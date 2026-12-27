@@ -12,6 +12,7 @@ import { featCategory } from 'src/app/models/feat';
 import { Item } from 'src/app/models/item';
 import { loreSubtitle } from 'src/app/models/lore';
 import { titleCase } from 'src/app/shared/helpers/format.utils';
+import { getMonsterType } from 'src/app/shared/helpers/monster/monster.utils';
 import { QuickSearchService } from './quick-search.service';
 import { SearchKeys, buildSearchKeys, searchEntries } from './search-match';
 
@@ -186,6 +187,7 @@ export class QuickSearchComponent {
   }
 
   private onOpened(): void {
+    this.activeCategory.set('All');
     this.activeIndex.set(0);
     this.ensureIndexLoaded();
   }
@@ -282,7 +284,7 @@ export class QuickSearchComponent {
                   monster.name,
                   `/bestiary/${monster.id}`,
                   withSource(`CR ${monster.crLabel}`, monster.source),
-                  '',
+                  getMonsterType(monster.type), // 'beast cr 1'
                   monster.aliases
                 )
               )

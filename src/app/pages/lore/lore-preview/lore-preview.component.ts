@@ -20,7 +20,7 @@ const PREVIEW_FACTS_LIMIT = 4;
             [source]="categoryLabel()"
           />
           @if (lore.summary || lore.excerpt) {
-            <p class="mb-2 small" [innerHtml]="(lore.summary || lore.excerpt) | richText"></p>
+            <p class="mb-2" [innerHtml]="(lore.summary || lore.excerpt) | richText"></p>
           }
           @if (topFacts().length) {
             <dl class="display-header-pills mb-0">

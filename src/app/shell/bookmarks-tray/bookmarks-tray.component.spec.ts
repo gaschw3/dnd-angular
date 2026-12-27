@@ -1,6 +1,6 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { Location } from '@angular/common';
-import { TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { Router } from '@angular/router';
 import { Subject } from 'rxjs';
 
@@ -8,6 +8,7 @@ import { BookmarksTrayComponent } from './bookmarks-tray.component';
 import { BookmarksService } from 'src/app/shared/services/bookmarks.service';
 
 describe('BookmarksTrayComponent', () => {
+  let fixture: ComponentFixture<BookmarksTrayComponent>;
   let component: BookmarksTrayComponent;
   let bookmarks: BookmarksService;
   let currentPath: string;
@@ -39,7 +40,7 @@ describe('BookmarksTrayComponent', () => {
       ]
     }).compileComponents();
 
-    const fixture = TestBed.createComponent(BookmarksTrayComponent);
+    fixture = TestBed.createComponent(BookmarksTrayComponent);
     component = fixture.componentInstance;
     bookmarks = TestBed.inject(BookmarksService);
     fixture.detectChanges();
@@ -98,5 +99,25 @@ describe('BookmarksTrayComponent', () => {
     currentPath = reordered;
     component.pinCurrentPage();
     expect(bookmarks.count()).toBe(0);
+  });
+
+  it('opens a pinned page with Enter or Space on its row, but not on its remove button', () => {
+    component.pinCurrentPage();
+    fixture.detectChanges();
+    const row = fixture.nativeElement.querySelector('.bm-item') as HTMLElement;
+    const remove = row.querySelector('button') as HTMLButtonElement;
+
+    for (const key of ['Enter', ' ']) {
+      const press = new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true });
+      remove.dispatchEvent(press);
+      // a prevented keydown would stop the browser from clicking the button
+      expect(press.defaultPrevented).toBe(false);
+    }
+    expect(navigateByUrl).not.toHaveBeenCalled();
+
+    for (const key of ['Enter', ' ']) {
+      row.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true }));
+    }
+    expect(navigateByUrl).toHaveBeenCalledTimes(2);
   });
 });

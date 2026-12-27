@@ -13,7 +13,7 @@ import { LoreBlocksComponent } from '../lore-blocks/lore-blocks.component';
   template: `
     <details class="lore-spoiler">
       <summary class="lore-spoiler-trigger">
-        <fa-icon class="lore-spoiler-chevron" [icon]="faChevronDown" aria-hidden="true" />
+        <fa-icon class="display-chevron lore-spoiler-chevron" [icon]="faChevronDown" aria-hidden="true" />
         <span [innerHtml]="(widget().attrs['label'] || 'Reveal Hidden Lore') | richText"></span>
       </summary>
       <div class="lore-spoiler-body">

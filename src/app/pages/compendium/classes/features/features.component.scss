@@ -11,7 +11,7 @@
   }
 
   h3 {
-    font-size: 1.4rem;
+    font-size: var(--text-xl);
     border-bottom: 1px solid var(--theme-input-border);
     padding-bottom: 0.25rem;
     margin-bottom: 0.5rem;
@@ -20,6 +20,11 @@
 
 .feature-level-tag {
   margin-right: 0.25rem;
+}
+
+.feature-change-note {
+  font-size: var(--text-sm);
+  opacity: var(--opacity-muted);
 }
 
 .subclass {

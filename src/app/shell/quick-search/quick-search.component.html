@@ -33,7 +33,7 @@
         @for (cat of categories; track cat) {
           <button
             type="button"
-            class="qs-cat-pill"
+            class="display-chip-btn qs-cat-pill"
             [class.active]="activeCategory() === cat"
             (click)="setCategory(cat)"
           >
@@ -75,7 +75,8 @@
                 @let pinned = bookmarks.isBookmarked(item.route);
                 <button
                   type="button"
-                  class="qs-pin-btn"
+                  class="btn display-icon-btn qs-pin-btn"
+                  [class.active]="pinned"
                   [class.pinned]="pinned"
                   (click)="toggleBookmark(item, $event)"
                   [attr.aria-label]="pinned ? 'Remove Pin' : 'Add to Pinned Pages'"

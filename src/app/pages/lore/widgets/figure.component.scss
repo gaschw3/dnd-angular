@@ -62,7 +62,7 @@
 }
 
 .lore-frame-bevel .lore-figure-trigger {
-  border: 2px solid color-mix(in srgb, var(--theme-text-color) 20%, transparent);
+  border: 2px solid var(--border-muted);
   box-shadow: var(--shadow-md);
 }
 

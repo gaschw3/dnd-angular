@@ -14,21 +14,21 @@
 
   .display-empty-title {
     color: var(--theme-primary);
-    font-size: 1.15rem;
+    font-size: var(--text-md);
     font-weight: 600;
     margin-bottom: 0.35rem;
   }
 
   p {
     margin-bottom: 0;
-    opacity: 0.85;
+    opacity: var(--opacity-muted);
     max-width: 28rem;
   }
 }
 
 .display-section-heading {
   color: var(--theme-primary);
-  font-size: 1.25rem;
+  font-size: var(--text-lg);
   font-weight: 600;
   margin-bottom: 0.35rem;
   padding-bottom: 0.2rem;
@@ -62,7 +62,7 @@
   gap: 0.15rem 0.35rem;
   max-width: 100%;
   padding: 0.2rem 0.65rem;
-  border-radius: 0.75rem;
+  border-radius: var(--bs-border-radius-lg);
   background-color: var(--theme-input-bg);
   border: 1px solid var(--theme-input-border);
   color: var(--theme-text-color);
@@ -71,7 +71,7 @@
 
 .display-meta-label {
   font-weight: 600;
-  opacity: 0.78;
+  opacity: var(--opacity-muted);
 }
 
 .display-meta-value {
@@ -95,7 +95,7 @@
   border: 1px solid var(--theme-input-border);
   color: var(--theme-text-color);
   cursor: pointer;
-  transition: border-color 0.15s ease, background-image 0.15s ease, box-shadow 0.15s ease, color 0.15s ease;
+  transition: border-color var(--transition-fast), background-image var(--transition-fast), box-shadow var(--transition-fast), color var(--transition-fast);
 
   &:hover,
   &:focus-visible {
@@ -122,7 +122,7 @@
 
   // pointer-events pass through so a wrapper's tooltip works
   &:disabled {
-    opacity: 0.4;
+    opacity: var(--opacity-disabled);
     cursor: not-allowed;
     pointer-events: none;
   }
@@ -140,7 +140,7 @@
   border: 1px solid var(--theme-primary);
   color: var(--theme-on-primary);
   font-weight: 600;
-  transition: filter 0.15s ease;
+  transition: filter var(--transition-fast);
 
   &:is(:hover, :focus-visible, :active) {
     background: var(--theme-primary);
@@ -170,20 +170,34 @@
   display: inline-block;
   font-size: var(--text-xs);
   text-transform: uppercase;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.06em;
   padding: 0.08rem 0.42rem;
   border-radius: var(--bs-border-radius-sm);
   background: var(--theme-surface-subtle);
   color: var(--theme-surface-subtle-text);
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .display-chevron {
-  transition: transform 0.2s ease;
+  transition: transform var(--transition-med);
 
-  &.collapsed {
-    transform: rotate(-90deg);
+  &.open,
+  .open > &,
+  details[open] > summary & {
+    transform: rotate(180deg);
   }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+// Small uppercase heading or label
+.display-micro-label {
+  font-size: var(--text-xs);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
 }
 
 // Monochrome SVG tinted with --svg-mask-color (defaults to --theme-primary)
@@ -202,12 +216,17 @@
   border: 1px solid var(--theme-input-border);
   color: var(--theme-link-color);
   text-decoration: none;
-  transition: border-color 0.15s ease, color 0.15s ease;
+  transition: border-color var(--transition-fast), color var(--transition-fast);
 
   &:hover,
   &:focus-visible {
     border-color: var(--theme-primary);
     color: var(--theme-link-hover);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--theme-primary);
+    outline-offset: 2px;
   }
 }
 
@@ -227,7 +246,7 @@
   justify-content: center;
 
   &:disabled {
-    opacity: 0.35;
+    opacity: var(--opacity-disabled);
     background: transparent !important;
     background-image: none !important;
     border-color: var(--theme-input-border) !important;
@@ -237,7 +256,7 @@
 }
 
 .btn.display-reset-btn:disabled {
-  opacity: 0.4;
+  opacity: var(--opacity-disabled);
   border-color: var(--theme-input-border) !important;
   color: var(--theme-text-color) !important;
   cursor: not-allowed;
@@ -297,10 +316,45 @@
   border: 1px solid var(--theme-input-border);
 }
 
+// load/open button inside a saved-items .display-result-row (Encounter Builder, Monster Creator)
+.display-saved-open {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  border-radius: var(--bs-border-radius-sm);
+
+  &:hover .fw-semibold,
+  &:focus-visible .fw-semibold {
+    color: var(--theme-link-hover);
+    text-decoration: underline;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--theme-primary);
+    outline-offset: 2px;
+  }
+}
+
+// floating list-group dropdowns (Map Search, Spell Search); overrides.scss uses translucent --theme-table-hover
+.display-dropdown-list {
+  background-color: var(--theme-card-color);
+  border-radius: var(--bs-border-radius-sm);
+  box-shadow: var(--shadow-md);
+
+  .list-group-item.active {
+    background-color: color-mix(in srgb, var(--theme-primary) 18%, var(--theme-card-color));
+    border-color: var(--theme-primary);
+    color: var(--theme-text-link-color);
+  }
+}
+
 .btn.display-icon-btn {
   padding: 0.3rem 0.5rem;
   color: var(--theme-text-color);
-  opacity: 0.65;
+  opacity: var(--opacity-subtle);
 
   &:hover,
   &:focus-visible,
@@ -309,11 +363,23 @@
     color: var(--theme-primary);
   }
 
+  &:focus-visible {
+    outline: 2px solid var(--theme-primary);
+    outline-offset: 2px;
+  }
+
   // Bootstrap outlines a disabled button
   &:disabled {
     border-color: transparent;
     color: inherit;
     opacity: 0.25;
+  }
+}
+
+.btn.display-icon-btn-danger {
+  &:hover,
+  &:focus-visible {
+    color: var(--change-nerf);
   }
 }
 
@@ -351,7 +417,7 @@
 
 .display-filter-label {
   font-weight: 600;
-  opacity: 0.85;
+  opacity: var(--opacity-muted);
   margin-bottom: 0;
   white-space: nowrap;
 }
@@ -370,31 +436,27 @@
   text-decoration: none;
 
   &:hover:not(:disabled) {
-    color: var(--theme-link-hover, var(--theme-primary));
+    color: var(--theme-link-hover);
     text-decoration: underline;
   }
 
   // Bootstrap's focus ring needs a color variant, as on .display-primary-btn
   &:focus-visible {
-    outline: 2px solid var(--theme-text-color);
+    outline: 2px solid var(--theme-primary);
     outline-offset: 2px;
   }
 
   &:disabled {
     color: var(--theme-link-color);
-    opacity: 0.4;
+    opacity: var(--opacity-disabled);
     pointer-events: none;
   }
-}
-
-.display-detail-anchor {
-  scroll-margin-top: 85px;
 }
 
 .display-sticky-pane {
   @media (min-width: 1200px) {
     position: sticky;
-    top: 70px; // StickyPaneDirective moves this for panes longer than the window
+    top: var(--sticky-top); // StickyPaneDirective moves this for panes longer than the window
   }
 }
 
@@ -451,13 +513,13 @@ $change-variants: (
 .display-chip-btn[data-school],
 .display-chip-btn[data-rarity] {
   background-image: none;
-  background-color: color-mix(in srgb, var(--chip-color) 16%, var(--theme-input-bg, rgba(0, 0, 0, 0.18)));
-  border-color: color-mix(in srgb, var(--chip-color) 60%, var(--theme-input-border, rgba(255, 255, 255, 0.2)));
+  background-color: color-mix(in srgb, var(--chip-color) 16%, var(--theme-input-bg));
+  border-color: color-mix(in srgb, var(--chip-color) 60%, var(--theme-input-border));
 
   &:hover,
   &:focus-visible {
     background-image: none;
-    background-color: color-mix(in srgb, var(--chip-color) 28%, var(--theme-input-bg, rgba(0, 0, 0, 0.18)));
+    background-color: color-mix(in srgb, var(--chip-color) 28%, var(--theme-input-bg));
     border-color: var(--chip-color);
   }
 
@@ -510,13 +572,13 @@ $change-variants: (
   line-height: 1;
   text-decoration: none;
   vertical-align: middle;
-  background-color: var(--theme-input-bg, rgba(0, 0, 0, 0.25));
-  border: 1px solid var(--theme-input-border, rgba(255, 255, 255, 0.22));
+  background-color: var(--theme-input-bg);
+  border: 1px solid var(--theme-input-border);
   color: var(--theme-text-color);
 
   @each $type, $var in $change-variants {
     &.spell-tag-#{$type} {
-      background-color: color-mix(in srgb, var(#{$var}) 18%, var(--theme-input-bg, rgba(0, 0, 0, 0.25)));
+      background-color: color-mix(in srgb, var(#{$var}) 18%, var(--theme-input-bg));
       color: var(#{$var});
       font-size: var(--icon-xs);
     }
@@ -533,7 +595,7 @@ $change-variants: (
 
   @each $type, $var in $change-variants {
     &.spell-tag-#{$type} {
-      background-color: color-mix(in srgb, var(#{$var}) 16%, var(--theme-input-bg, rgba(0, 0, 0, 0.18)));
+      background-color: color-mix(in srgb, var(#{$var}) 16%, var(--theme-input-bg));
       color: var(#{$var});
     }
   }
@@ -571,8 +633,8 @@ $change-variants: (
 
 .item-use-attune,
 .item-use-consumable {
-  background-color: color-mix(in srgb, var(--use-color) 22%, var(--theme-input-bg, rgba(0, 0, 0, 0.18)));
-  border-color: color-mix(in srgb, var(--use-color) 70%, var(--theme-input-border, rgba(255, 255, 255, 0.2)));
+  background-color: color-mix(in srgb, var(--use-color) 22%, var(--theme-input-bg));
+  border-color: color-mix(in srgb, var(--use-color) 70%, var(--theme-input-border));
 }
 
 // Colored CR tier pills for Bestiary table

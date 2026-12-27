@@ -28,7 +28,7 @@
           <div class="row g-2 mb-3">
             <div class="col-6">
               <label for="partySizeInput" class="form-label mb-1">Players</label>
-              <div class="eb-party-stepper">
+              <div class="display-stepper eb-party-stepper">
                 <button
                   type="button"
                   class="btn btn-sm btn-primary display-step-btn"
@@ -44,7 +44,7 @@
                   type="number"
                   min="1"
                   max="10"
-                  class="form-control form-control-sm text-center display-number-input eb-qty-input"
+                  class="form-control text-center display-number-input eb-qty-input"
                   [ngModel]="partySize()"
                   (ngModelChange)="setPartySize($event)"
                 />
@@ -61,7 +61,7 @@
             </div>
             <div class="col-6">
               <label for="partyLevelInput" class="form-label mb-1">Level</label>
-              <div class="eb-party-stepper">
+              <div class="display-stepper eb-party-stepper">
                 <button
                   type="button"
                   class="btn btn-sm btn-primary display-step-btn"
@@ -77,7 +77,7 @@
                   type="number"
                   min="1"
                   max="20"
-                  class="form-control form-control-sm text-center display-number-input eb-qty-input"
+                  class="form-control text-center display-number-input eb-qty-input"
                   [ngModel]="partyLevel()"
                   (ngModelChange)="setPartyLevel($event)"
                 />
@@ -95,7 +95,7 @@
           </div>
 
           <div class="eb-progress-wrap mb-3">
-            <div class="d-flex justify-content-between small mb-1">
+            <div class="d-flex justify-content-between eb-progress-label mb-1">
               <span>{{ ruleset() === '2014' ? 'Adjusted XP' : 'Encounter XP' }}</span>
               <span>
                 <strong>{{ adjustedXp() | number }}</strong> / {{ maxBudgetXp() | number }} XP
@@ -220,7 +220,7 @@
                       CR {{ entry.monster.crLabel }} · {{ getXpByCr(entry.monster.cr) | number }} XP
                     </small>
                   </div>
-                  <div class="eb-qty-controls">
+                  <div class="display-stepper eb-qty-controls">
                     <button
                       type="button"
                       class="btn btn-sm btn-primary display-step-btn"
@@ -230,7 +230,7 @@
                       <fa-icon [icon]="faMinus" aria-hidden="true" />
                     </button>
                     <input
-                      class="form-control form-control-sm text-center display-number-input eb-qty-input"
+                      class="form-control text-center display-number-input eb-qty-input"
                       type="number"
                       min="1"
                       [ngModel]="entry.number"
@@ -294,7 +294,7 @@
                 <div class="eb-saved-row display-result-row">
                   <button
                     type="button"
-                    class="eb-saved-load text-start flex-grow-1"
+                    class="display-saved-open flex-grow-1"
                     (click)="loadEncounter(saved)"
                   >
                     <div class="fw-semibold">{{ saved.name }}</div>

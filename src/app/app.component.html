@@ -106,13 +106,12 @@
             </button>
           </li>
           <li class="nav-item dropdown" [class.show]="openDropdown() === 'portal'">
-            <a class="nav-link" href="#" id="navbarDropdownPortal" role="button" data-phy="PlanarPort"
+            <a class="nav-link" href="#" id="navbarDropdownPortal" role="button" aria-label="Planar Portal" title="Planar Portal"
               [attr.aria-expanded]="openDropdown() === 'portal'" aria-haspopup="true" (click)="toggleDropdown('portal', $event)">
-              Planar Portal
-              <fa-icon [icon]="faGear" aria-hidden="true" />
+              <span class="navbar-portal-label d-lg-none d-xl-inline" data-phy="PlanarPort">Planar Portal</span>&ngsp;<fa-icon [icon]="faGear" aria-hidden="true" />
             </a>
             <div class="dropdown-menu dropdown-menu-end" [class.show]="openDropdown() === 'portal'" aria-labelledby="navbarDropdownPortal" tabindex="-1" (click)="$event.stopPropagation()" (keydown.enter)="$event.stopPropagation()">
-              <form class="form-sm m-3">
+              <form class="m-3">
                 <div class="mb-3">
                   <label for="theme-select"><fa-icon [icon]="faSuperpowers" animation="spin" aria-hidden="true" /> Destination</label>
                   <select class="form-select form-select-sm mt-1" id="theme-select" #themeSelect [value]="theme()" (change)="setTheme(themeSelect.value)" name="theme">

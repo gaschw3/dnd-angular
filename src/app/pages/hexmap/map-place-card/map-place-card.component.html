@@ -67,7 +67,7 @@
 
 @if (related(); as related) {
   <div class="map-place-card-related">
-    <div class="map-place-card-heading">{{ related.heading }}</div>
+    <div class="display-micro-label map-place-card-heading">{{ related.heading }}</div>
     <div class="map-place-card-chips">
       @for (item of related.items; track item.id) {
         <button type="button" class="display-chip-btn map-place-chip" (click)="goTo.emit(item)">

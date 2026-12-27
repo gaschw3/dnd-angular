@@ -50,6 +50,14 @@
   &:hover {
     transform: scale(1.15);
   }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+
+    &:hover {
+      transform: none;
+    }
+  }
 }
 
 .cr-slider-input {
@@ -69,5 +77,19 @@
 
   &::-moz-range-thumb {
     @include slider-thumb;
+  }
+
+  &:focus-visible {
+    outline: none;
+
+    &::-webkit-slider-thumb {
+      outline: 2px solid var(--theme-text-color);
+      outline-offset: 2px;
+    }
+
+    &::-moz-range-thumb {
+      outline: 2px solid var(--theme-text-color);
+      outline-offset: 2px;
+    }
   }
 }

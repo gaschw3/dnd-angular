@@ -1,6 +1,6 @@
 @if (loading()) {
-  <div class="lore-state-card">
-    <p class="mb-0">Unrolling scroll...</p>
+  <div class="display-empty-state lore-state-card">
+    <p>Unrolling scroll...</p>
   </div>
 } @else if (article(); as art) {
   <article
@@ -102,7 +102,7 @@
             <summary class="lore-mobile-meta-trigger">
               <fa-icon class="lore-mobile-meta-icon" [icon]="faBookOpen" aria-hidden="true" />
               <span class="lore-mobile-meta-label">{{ mobileMetaLabel() }}</span>
-              <fa-icon class="lore-mobile-meta-chevron" [icon]="faChevronDown" aria-hidden="true" />
+              <fa-icon class="display-chevron lore-mobile-meta-chevron" [icon]="faChevronDown" aria-hidden="true" />
             </summary>
             <div class="lore-mobile-meta-body">
               <ng-container *ngTemplateOutlet="railPrimaryMeta" />
@@ -284,10 +284,10 @@
     </ng-template>
   </article>
 } @else {
-  <div class="lore-state-card">
-    <h2>Lore Entry Not Found</h2>
-    <p>This scroll isn’t in the archive yet.</p>
-    <a class="btn btn-primary btn-sm" routerLink="/lore">Back to Lore Archive</a>
+  <div class="display-empty-state lore-state-card">
+    <h2 class="display-empty-title">Lore Entry Not Found</h2>
+    <p class="mb-3">This scroll isn’t in the archive yet.</p>
+    <a class="btn btn-primary" routerLink="/lore">Back to Lore Archive</a>
   </div>
 }
 

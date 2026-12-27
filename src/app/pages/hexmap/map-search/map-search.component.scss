@@ -7,7 +7,7 @@
 }
 
 .input-group {
-  box-shadow: var(--map-shadow-sm);
+  box-shadow: var(--shadow-sm);
   border-radius: var(--bs-border-radius-sm);
 }
 
@@ -15,16 +15,6 @@
   max-height: 260px;
   overflow-y: auto;
   margin-top: 2px;
-  background-color: var(--theme-card-color);
-  border-radius: var(--bs-border-radius-sm);
-  box-shadow: var(--map-shadow-lg);
-
-  // overrides.scss uses semi-transparent --theme-table-hover for .active, which bleeds through over the map
-  .list-group-item.active {
-    background-color: color-mix(in srgb, var(--theme-primary) 18%, var(--theme-card-color));
-    border-color: var(--theme-primary);
-    color: var(--theme-text-link-color);
-  }
 }
 
 .map-result-icon {

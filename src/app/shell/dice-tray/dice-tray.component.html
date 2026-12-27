@@ -6,7 +6,7 @@
       <header class="dice-tray-head">
         <fa-icon [icon]="faDiceD20" aria-hidden="true" class="dice-tray-icon" />
         <span class="dice-tray-title text-truncate" [title]="titleOf(roll)">{{ titleOf(roll) }}</span>
-        <button type="button" class="dice-tray-icon-btn" aria-label="Close dice roller" (click)="dismiss()">
+        <button type="button" class="btn display-icon-btn" aria-label="Close dice roller" (click)="dismiss()">
           <fa-icon [icon]="faXmark" aria-hidden="true" />
         </button>
       </header>
@@ -49,7 +49,7 @@
             <fa-icon [icon]="faClockRotateLeft" aria-hidden="true" /> History
           </button>
         }
-        <button type="button" class="btn btn-sm btn-outline-secondary ms-auto" (click)="clear()">Clear</button>
+        <button type="button" class="btn btn-sm btn-warning ms-auto" (click)="clear()">Clear</button>
       </div>
 
       @if (showHistory() && history().length > 1) {

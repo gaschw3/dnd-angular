@@ -1,7 +1,7 @@
 @use '../lore-shared' as lore;
 
 .lore-koan {
-  --koan-rule: color-mix(in srgb, var(--theme-text-color) 20%, transparent);
+  --koan-rule: var(--border-muted);
 
   position: relative;
   clear: both;
@@ -11,7 +11,7 @@
   border-bottom: 1px solid var(--koan-rule);
   background: var(--lore-surface);
 
-  @media (max-width: 600px) {
+  @media (max-width: 575.98px) {
     padding: 1.2rem 1rem 1.1rem;
   }
 }
@@ -37,7 +37,7 @@
 
 .lore-koan-title {
   font-family: var(--theme-header-font);
-  font-size: 1.18rem;
+  font-size: var(--text-md);
   font-weight: 600;
   color: var(--theme-header-color);
   letter-spacing: 0.015em;
@@ -58,13 +58,13 @@
 .lore-koan-section {
   margin-top: 1.25rem;
   padding-top: 1rem;
-  border-top: 1px dashed var(--lore-border);
+  border-top: 1px dashed var(--border-muted);
 }
 
 .lore-koan-section-label {
   margin-bottom: 0.45rem;
   @include lore.micro-label(var(--text-xs), 0.12em);
-  opacity: 0.85;
+  opacity: var(--opacity-muted);
 }
 
 .lore-koan-veil {
@@ -79,8 +79,8 @@
   font-size: var(--text-sm);
   font-style: italic;
   letter-spacing: 0.02em;
-  opacity: 0.76;
-  transition: opacity 0.16s ease, color 0.16s ease;
+  opacity: var(--opacity-muted);
+  transition: opacity var(--transition-fast), color var(--transition-fast);
 
   &:hover,
   &:focus-visible {
@@ -126,7 +126,7 @@
   text-align: right;
   font-size: var(--text-sm);
   font-style: italic;
-  opacity: 0.78;
+  opacity: var(--opacity-muted);
 }
 
 @keyframes lore-koan-fade {

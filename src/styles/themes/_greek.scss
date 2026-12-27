@@ -2,6 +2,9 @@
 
 @use 'shared';
 
+// the clay rim band under the navbar
+$rim-height: 18px;
+
 .theme-greek {
   color-scheme: dark;
   --theme-bg-color: #1a120d;
@@ -35,6 +38,8 @@
   --theme-table-hover: rgba(224, 123, 69, 0.1);
   --theme-input-bg: #22170f;
   --theme-input-border: rgba(224, 123, 69, 0.32);
+  // how far the clay rim hangs below the navbar, so sticky panes and full-window pages clear it
+  --theme-nav-overhang: #{$rim-height};
 }
 
 $clay: #c8642b;
@@ -49,15 +54,11 @@ $frame-line: 2px;
 $frame-line-inset: 18px;
 $clay-fill: linear-gradient($clay, $clay);
 
-// the clay rim band under the navbar, and the rule under page titles
-$rim-height: 18px;
+// the pattern on the rim, and the rule under page titles
 $meander-rim: url(../images/arkhos/meander-rim.svg);
 $meander-rule: url(../images/arkhos/meander-rule.svg);
 
 .theme-greek .theme-container {
-  // how far the rim hangs below the navbar, for full-window pages (the map) that sit just under it
-  --theme-nav-overhang: #{$rim-height};
-
   // left and bottom clay band
   background-image: $clay-fill, $clay-fill, $clay-fill, $clay-fill, $glaze-sheen;
   background-repeat: no-repeat;

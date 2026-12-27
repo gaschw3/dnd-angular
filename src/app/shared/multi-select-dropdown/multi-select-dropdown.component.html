@@ -10,7 +10,7 @@
     (click)="toggleOpen()"
   >
     {{ selected().length ? addLabel() : emptyLabel() }}
-    <fa-icon class="multi-select-icon multi-select-chevron" [icon]="faChevronDown" />
+    <fa-icon class="multi-select-icon display-chevron" [icon]="faChevronDown" />
   </button>
 
   @if (isOpen()) {

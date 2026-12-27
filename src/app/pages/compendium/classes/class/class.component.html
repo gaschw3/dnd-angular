@@ -4,7 +4,7 @@
       <details class="card mb-3 class-overview" open>
         <summary class="class-overview-toggle">
           <span class="class-overview-title">Class Overview</span>
-          <fa-icon class="class-overview-chevron" [icon]="faChevronDown" aria-hidden="true" />
+          <fa-icon class="display-chevron" [icon]="faChevronDown" aria-hidden="true" />
         </summary>
         <div id="class-overview-body" class="card-body class-overview-card pt-2">
             <h3 class="display-section-heading">Hit Points</h3>
@@ -103,7 +103,7 @@
           <label for="mobile-feature-jump" class="visually-hidden">Jump to feature</label>
           <select
             id="mobile-feature-jump"
-            class="form-select form-select-sm"
+            class="form-select"
             (change)="onMobileJump($event)"
           >
             <option value="">Jump to feature...</option>

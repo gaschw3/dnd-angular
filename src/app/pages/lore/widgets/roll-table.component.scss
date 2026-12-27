@@ -20,7 +20,7 @@
   @include lore.action-pill(0.28rem 0.7rem, 55%, 16%);
   background: color-mix(in srgb, var(--theme-primary) 16%, var(--theme-card-color));
   cursor: pointer;
-  transition: background-color 0.15s ease, transform 0.12s ease;
+  transition: background-color var(--transition-fast), transform var(--transition-fast);
 
   &:active {
     transform: scale(0.97);

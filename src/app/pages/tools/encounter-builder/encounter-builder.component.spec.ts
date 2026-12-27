@@ -177,6 +177,27 @@ describe('EncounterBuilderComponent', () => {
       expect(component.currEncounter()[0].monster.id).toBe('ogre');
     });
 
+    it('keeps the encounter being built when the page is left and reopened', () => {
+      component.addMonster(mockMonsters[0]);
+      component.addMonster(mockMonsters[0]);
+      component.addMonster(mockMonsters[1]);
+      component.encounterName.set('Bridge Ambush');
+      TestBed.tick();
+
+      const reopen = () => {
+        const fixture = TestBed.createComponent(EncounterBuilderComponent);
+        fixture.detectChanges();
+        return fixture.componentInstance;
+      };
+      const reopened = reopen();
+      expect(reopened.currEncounter().map(e => [e.monster.id, e.number])).toEqual([['goblin', 2], ['ogre', 1]]);
+      expect(reopened.encounterName()).toBe('Bridge Ambush');
+
+      reopened.clearEncounter();
+      TestBed.tick();
+      expect(reopen().currEncounter()).toEqual([]);
+    });
+
     it('persists party size, level, and ruleset in localStorage', () => {
       component.setPartySize(3);
       component.setPartyLevel(12);

@@ -13,4 +13,10 @@ describe('clampPaneTop', () => {
     expect(clampPaneTop(-5000, 3000, 900)).toBe(-2115);
     expect(clampPaneTop(400, 3000, 900)).toBe(70);
   });
+
+  it('clears a taller top offset when a theme has a navbar overhang', () => {
+    expect(clampPaneTop(88, 500, 900, 88)).toBe(88);
+    expect(clampPaneTop(-200, 500, 900, 88)).toBe(88);
+    expect(clampPaneTop(400, 3000, 900, 88)).toBe(88);
+  });
 });

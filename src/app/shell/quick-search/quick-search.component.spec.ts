@@ -65,7 +65,11 @@ describe('QuickSearchComponent', () => {
             getItems: () => of([
               normalizeItem({ name: 'Dagger', source: "PHB'24", type: 'M', rarity: 'none' }),
               normalizeItem({ name: 'Psychic Blade', source: "PHB'24", type: 'M', rarity: 'none', hidden: true })
-            ])
+            ]),
+            getMonsters: () => of([
+              { id: 'brown-bear', name: 'Brown Bear', cr: '1', crLabel: '1', source: "MM'24", type: 'beast' },
+              { id: 'goblin-boss', name: 'Goblin Boss', cr: '1', crLabel: '1', source: "MM'24", type: { type: 'fey', tags: ['goblinoid'] } }
+            ] as Monster[])
           })
         },
         {
@@ -111,6 +115,22 @@ describe('QuickSearchComponent', () => {
   it('leaves out hidden items', () => {
     component.setCategory('Item');
     expect(component.results().map(r => r.name)).toEqual(['Dagger']);
+  });
+
+  it('finds monsters by creature type and CR', () => {
+    component.onQueryChange('beast cr 1');
+    expect(component.results().map(r => r.name)).toEqual(['Brown Bear']);
+    component.onQueryChange('cr 1 fey');
+    expect(component.results().map(r => r.name)).toEqual(['Goblin Boss']);
+  });
+
+  it('goes back to every category when reopened', () => {
+    component.setCategory('Spell');
+    component.close();
+    TestBed.tick();
+    component.open();
+    TestBed.tick();
+    expect(component.activeCategory()).toBe('All');
   });
 
   it('finds a rule by its aliases', () => {

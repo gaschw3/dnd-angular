@@ -4,15 +4,13 @@
   // Vermilion for the chop seals on koan posts and the koan widget
   --lore-seal: color-mix(in srgb, #a8322d 82%, var(--theme-primary));
   --lore-draft-accent: #e09f3e;
-  --lore-border: color-mix(in srgb, var(--theme-text-color) 16%, transparent);
-  --lore-border-subtle: color-mix(in srgb, var(--theme-text-color) 12%, transparent);
   --lore-surface: color-mix(in srgb, var(--theme-surface-subtle) 50%, transparent);
   --lore-parchment-bg: color-mix(in srgb, #e6d5b2 20%, var(--theme-surface-subtle));
   --lore-parchment-border: color-mix(in srgb, #b89554 45%, transparent);
 }
 
 // Block-level framed widget container
-@mixin widget-box($radius: var(--bs-border-radius-lg), $bg: var(--lore-surface), $border: var(--lore-border), $margin: 1.5rem 0) {
+@mixin widget-box($radius: var(--bs-border-radius-lg), $bg: var(--lore-surface), $border: var(--border-muted), $margin: 1.5rem 0) {
   clear: both;
   margin: $margin;
   border: 1px solid $border;
@@ -24,7 +22,7 @@
 // Title bar atop interactive widgets (flame-test, planes)
 @mixin widget-header {
   padding: 0.7rem 1.1rem;
-  border-bottom: 1px solid var(--lore-border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
   background: color-mix(in srgb, var(--theme-surface-subtle) 82%, transparent);
 }
 
@@ -66,7 +64,7 @@
   font-size: var(--text-sm);
   font-weight: 600;
   text-decoration: none;
-  transition: background-color 0.15s ease, color 0.15s ease;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
 
   &:hover,
   &:focus-visible {
@@ -110,7 +108,7 @@
   background: rgba(0, 0, 0, 0.64);
   color: #fff;
   opacity: 0;
-  transition: opacity 0.18s ease;
+  transition: opacity var(--transition-fast);
   pointer-events: none;
 }
 

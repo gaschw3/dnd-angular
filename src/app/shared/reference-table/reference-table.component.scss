@@ -59,7 +59,7 @@
 
 .sort-indicator {
   font-size: 0.72em;
-  opacity: 0.65;
+  opacity: var(--opacity-subtle);
   margin-left: 0.3rem;
 }
 
@@ -97,7 +97,7 @@
 }
 
 .ref-table-count {
-  opacity: 0.8;
+  opacity: var(--opacity-muted);
   font-size: var(--text-sm);
 }
 
@@ -115,27 +115,33 @@
   cursor: pointer;
   padding: 0.2rem 0.55rem;
   line-height: 1.3;
-  transition: background-color 0.15s ease, border-color 0.15s ease;
+  transition: background-color var(--transition-fast), border-color var(--transition-fast);
 
-  &:hover:not(:disabled) {
+  &:hover:not(:disabled, .current),
+  &:focus-visible:not(:disabled, .current) {
     color: var(--theme-text-link-color);
     background-color: var(--theme-table-hover);
     border-color: var(--theme-primary);
   }
 
+  &:focus-visible {
+    outline: 2px solid var(--theme-primary);
+    outline-offset: 2px;
+  }
+
   &.current {
     font-weight: 700;
-    color: var(--theme-paginate-selected-text, var(--theme-text-link-color));
+    color: var(--theme-paginate-selected-text);
     border-color: var(--theme-paginate-selected);
     background-color: var(--theme-paginate-selected);
   }
 
   &:disabled {
-    opacity: 0.35;
+    opacity: var(--opacity-disabled);
     cursor: default;
   }
 }
 
 .ref-empty {
-  opacity: 0.8;
+  opacity: var(--opacity-muted);
 }

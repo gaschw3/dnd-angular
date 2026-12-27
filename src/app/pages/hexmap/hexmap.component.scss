@@ -3,8 +3,6 @@
 .map-container {
   --map-surface: color-mix(in srgb, var(--theme-card-color) 94%, transparent);
   --map-border: 1px solid var(--theme-input-border);
-  --map-shadow-sm: 0 3px 12px rgba(0, 0, 0, 0.35);
-  --map-shadow-lg: 0 6px 20px rgba(0, 0, 0, 0.44);
 
   position: fixed;
   // isolate map controls below navbar and global trays
@@ -16,13 +14,13 @@
   left: 0;
   right: 0;
   bottom: 0;
-  transition: right 0.2s ease;
+  transition: right var(--transition-med);
 }
 
 // leave room for the pinned pages tray, as other pages do
 @media (min-width: 992px) {
   :host-context(main.bookmarks-open) .map-container {
-    right: 332px;
+    right: var(--bookmarks-room);
   }
 }
 
@@ -40,7 +38,7 @@
   border-radius: var(--bs-border-radius);
   background: var(--theme-card-color);
   color: var(--theme-text-color);
-  box-shadow: var(--map-shadow-lg);
+  box-shadow: var(--shadow-md);
 }
 
 .map-local-bar {
@@ -57,7 +55,7 @@
   border-radius: 999px;
   background: var(--map-surface);
   color: var(--theme-text-color);
-  box-shadow: var(--map-shadow-sm);
+  box-shadow: var(--shadow-sm);
   font-size: var(--text-sm);
 }
 
