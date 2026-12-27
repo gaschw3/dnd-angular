@@ -70,7 +70,7 @@ app-root {
     background-color: var(--theme-surface-subtle);
     color: var(--theme-surface-subtle-text);
     border: 1px solid var(--theme-input-border);
-    font-size: 0.75rem;
+    font-size: var(--text-xs);
     line-height: 1.2;
   }
 

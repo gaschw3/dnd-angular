@@ -31,7 +31,7 @@
 }
 
 .lore-koan-kicker {
-  @include lore.micro-label(0.72rem, 0.14em);
+  @include lore.micro-label(var(--text-xs), 0.14em);
   color: var(--lore-seal);
 }
 
@@ -46,7 +46,7 @@
 .lore-koan-seal {
   flex: 0 0 auto;
   @include lore.chop-seal(2rem, 0.16rem);
-  font-size: 0.98rem;
+  font-size: 1rem;
   user-select: none;
 }
 
@@ -63,7 +63,7 @@
 
 .lore-koan-section-label {
   margin-bottom: 0.45rem;
-  @include lore.micro-label(0.74rem, 0.12em);
+  @include lore.micro-label(var(--text-xs), 0.12em);
   opacity: 0.85;
 }
 
@@ -76,7 +76,7 @@
   gap: 0.85rem;
   padding: 0.45rem 0;
   color: var(--theme-text-color);
-  font-size: 0.84rem;
+  font-size: var(--text-sm);
   font-style: italic;
   letter-spacing: 0.02em;
   opacity: 0.76;
@@ -124,7 +124,7 @@
 .lore-koan-by {
   margin-top: 1.15rem;
   text-align: right;
-  font-size: 0.86rem;
+  font-size: var(--text-sm);
   font-style: italic;
   opacity: 0.78;
 }

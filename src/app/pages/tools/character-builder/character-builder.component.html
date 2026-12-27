@@ -8,7 +8,7 @@
         <div class="d-flex flex-wrap gap-2">
           <button
             type="button"
-            class="btn btn-sm display-reset-btn"
+            class="btn display-reset-btn"
             [class.btn-warning]="hasChanges()"
             [class.btn-outline-secondary]="!hasChanges()"
             [disabled]="!hasChanges()"
@@ -16,7 +16,7 @@
           >
             <fa-icon [icon]="faRotateLeft" aria-hidden="true" /> Reset
           </button>
-          <button type="button" class="btn btn-sm btn-success" (click)="copySummary()">
+          <button type="button" class="btn btn-success" (click)="copySummary()">
             <fa-icon [icon]="copied() ? faCheck : faCopy" aria-hidden="true" />
             {{ copied() ? ' Copied!' : ' Copy Summary' }}
           </button>

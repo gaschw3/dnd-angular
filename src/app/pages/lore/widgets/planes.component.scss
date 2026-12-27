@@ -67,7 +67,7 @@
   left: 0.75rem;
   bottom: 0.6rem;
   margin: 0;
-  font-size: 0.72rem;
+  font-size: var(--text-xs);
   color: #94a3b8;
   pointer-events: none;
 
@@ -127,7 +127,7 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.85rem 1.5rem;
-  font-size: 0.85rem;
+  font-size: var(--text-sm);
 
   @media (max-width: 720px) {
     grid-template-columns: minmax(0, 1fr);
@@ -159,7 +159,7 @@
 .lore-planes-label {
   display: block;
   margin-bottom: 0.3rem;
-  font-size: 0.72rem;
+  font-size: var(--text-xs);
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.06em;
@@ -188,7 +188,7 @@
   border: 1px solid color-mix(in srgb, var(--theme-text-color) 18%, transparent);
   background: color-mix(in srgb, var(--theme-surface-subtle) 72%, transparent);
   color: color-mix(in srgb, var(--theme-text-color) 70%, transparent);
-  font-size: 0.8rem;
+  font-size: var(--text-sm);
   font-weight: 600;
   cursor: pointer;
   transition: border-color 0.16s ease, background-color 0.16s ease;
@@ -252,7 +252,7 @@
   border: 1px solid color-mix(in srgb, var(--theme-text-color) 18%, transparent);
   background: color-mix(in srgb, var(--theme-surface-subtle) 65%, transparent);
   color: color-mix(in srgb, var(--theme-text-color) 72%, transparent);
-  font-size: 0.72rem;
+  font-size: var(--text-xs);
   font-weight: 600;
   font-variant-numeric: tabular-nums;
   cursor: pointer;
@@ -287,7 +287,7 @@
   margin: 0;
   padding: 0;
   list-style: none;
-  font-size: 0.78rem;
+  font-size: var(--text-xs);
   color: color-mix(in srgb, var(--theme-text-color) 72%, transparent);
 
   li {
@@ -377,7 +377,7 @@
 }
 
 .lore-planes-tier {
-  font-size: 0.72rem;
+  font-size: var(--text-xs);
   text-transform: uppercase;
   letter-spacing: 0.06em;
   color: color-mix(in srgb, var(--theme-text-color) 65%, transparent);
@@ -390,7 +390,7 @@
 }
 
 .lore-planes-desc {
-  font-size: 0.94rem;
+  font-size: 1rem;
   line-height: 1.55;
 }
 

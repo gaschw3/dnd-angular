@@ -55,7 +55,7 @@
 .qs-close {
   border: 1px solid var(--theme-input-border);
   border-radius: var(--bs-border-radius-sm);
-  font-size: 0.75rem;
+  font-size: var(--text-xs);
   line-height: 1.2;
   cursor: pointer;
   padding: 0.2rem 0.5rem;
@@ -105,7 +105,7 @@
   color: var(--theme-text-color);
   border-radius: 999px;
   padding: 0.15rem 0.65rem;
-  font-size: 0.78rem;
+  font-size: var(--text-xs);
   cursor: pointer;
 
   &.active {
@@ -157,7 +157,7 @@
 
 .qs-alias,
 .qs-sub {
-  font-size: 0.82rem;
+  font-size: var(--text-sm);
   opacity: 0.75;
 }
 
@@ -197,12 +197,12 @@
   display: flex;
   gap: 1rem;
   padding: 0.45rem 1rem;
-  font-size: 0.78rem;
+  font-size: var(--text-xs);
   opacity: 0.75;
   border-top: 1px solid var(--theme-input-border);
 
   kbd {
-    font-size: 0.72rem;
+    font-size: var(--text-xs);
     margin-right: 0.2rem;
   }
 }

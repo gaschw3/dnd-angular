@@ -95,7 +95,7 @@
   width: 34px;
   height: 34px;
   border: 1.5px solid color-mix(in srgb, var(--pin-color, #fff7e6) 65%, transparent);
-  font-size: 0.95rem;
+  font-size: 1rem;
 }
 
 .map-place-card-title {
@@ -115,7 +115,7 @@
   align-items: center;
   gap: 0.3rem;
   margin-top: 0.15rem;
-  font-size: 0.8rem;
+  font-size: var(--text-sm);
   opacity: 0.82;
 }
 
@@ -142,11 +142,11 @@
 
 .map-place-card-lore {
   margin-top: 0.6rem;
-  font-size: 0.88rem;
+  font-size: var(--text-sm);
 }
 
 .map-place-card-more {
-  font-size: 0.78rem;
+  font-size: var(--text-xs);
   padding: 0.2rem 0.55rem;
 }
 
@@ -157,7 +157,7 @@
   border-radius: 0 var(--bs-border-radius-sm) var(--bs-border-radius-sm) 0;
   background: rgba(114, 228, 214, 0.08);
   color: color-mix(in srgb, #9ef4eb 70%, var(--theme-text-color));
-  font-size: 0.78rem;
+  font-size: var(--text-xs);
   font-style: italic;
 }
 
@@ -197,7 +197,7 @@
   padding: 0.45rem 0.6rem 0.38rem;
   background: linear-gradient(to top, rgba(12, 10, 8, 0.88), rgba(12, 10, 8, 0.45) 70%, transparent);
   color: #fff;
-  font-size: 0.82rem;
+  font-size: var(--text-sm);
   font-weight: 500;
 
   small {
@@ -213,7 +213,7 @@
 }
 
 .map-place-card-heading {
-  font-size: 0.72rem;
+  font-size: var(--text-xs);
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.05em;
@@ -229,11 +229,11 @@
 
 .map-place-chip {
   padding: 0.18rem 0.5rem 0.18rem 0.3rem;
-  font-size: 0.78rem;
+  font-size: var(--text-xs);
 }
 
 .map-chip-icon {
   width: 16px;
   height: 16px;
-  font-size: 0.62rem;
+  font-size: var(--icon-xs);
 }

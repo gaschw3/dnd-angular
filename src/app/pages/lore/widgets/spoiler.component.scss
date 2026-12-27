@@ -14,12 +14,12 @@
   padding: 0.65rem 1rem;
   color: var(--theme-header-color);
   font-weight: 600;
-  font-size: 0.94rem;
+  font-size: 1rem;
   text-align: left;
 }
 
 .lore-spoiler-chevron {
-  font-size: 0.78rem;
+  font-size: var(--text-xs);
   transition: transform 0.2s ease;
 }
 

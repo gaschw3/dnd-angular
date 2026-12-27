@@ -58,7 +58,7 @@
   background: var(--map-surface);
   color: var(--theme-text-color);
   box-shadow: var(--map-shadow-sm);
-  font-size: 0.82rem;
+  font-size: var(--text-sm);
 }
 
 .map-local-back {
@@ -85,7 +85,7 @@
 
 .map-local-name {
   font-family: 'IM Fell English', serif;
-  font-size: 0.95rem;
+  font-size: 1rem;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;

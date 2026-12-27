@@ -30,13 +30,13 @@
 
 @mixin widget-title {
   font-weight: 700;
-  font-size: 0.92rem;
+  font-size: 1rem;
   letter-spacing: 0.03em;
   color: var(--theme-header-color);
 }
 
 // Small uppercase section/meta label
-@mixin micro-label($size: 0.74rem, $spacing: 0.06em) {
+@mixin micro-label($size: var(--text-xs), $spacing: 0.06em) {
   font-size: $size;
   font-weight: 700;
   text-transform: uppercase;
@@ -44,7 +44,7 @@
 }
 
 // Dashed amber draft indicator (hub card pill and inline reader tag)
-@mixin draft-badge($padding: 0.14rem 0.55rem, $size: 0.7rem) {
+@mixin draft-badge($padding: 0.14rem 0.55rem, $size: var(--text-xs)) {
   padding: $padding;
   border-radius: 999px;
   border: 1px dashed color-mix(in srgb, var(--lore-draft-accent) 72%, transparent);
@@ -63,7 +63,7 @@
   border: 1px solid color-mix(in srgb, var(--theme-primary) $border-alpha, transparent);
   background: color-mix(in srgb, var(--theme-primary) $bg-alpha, transparent);
   color: var(--theme-text-color);
-  font-size: 0.82rem;
+  font-size: var(--text-sm);
   font-weight: 600;
   text-decoration: none;
   transition: background-color 0.15s ease, color 0.15s ease;

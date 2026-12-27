@@ -58,7 +58,7 @@
 
 .dice-tray-breakdown,
 .dice-tray-note {
-  font-size: 0.85rem;
+  font-size: var(--text-sm);
   opacity: 0.85;
 }
 
@@ -96,7 +96,7 @@
   max-height: 10rem;
   overflow-y: auto;
   border-top: 1px solid var(--theme-input-border);
-  font-size: 0.85rem;
+  font-size: var(--text-sm);
 
   li {
     display: flex;

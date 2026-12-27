@@ -41,7 +41,7 @@
   border: 1px solid color-mix(in srgb, var(--theme-text-color) 20%, transparent);
   background: color-mix(in srgb, var(--theme-surface-subtle) 65%, transparent);
   color: var(--theme-text-color);
-  font-size: 0.88rem;
+  font-size: var(--text-sm);
   font-weight: 600;
   cursor: pointer;
   transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
@@ -63,7 +63,7 @@
 }
 
 .lore-tab-count {
-  font-size: 0.74rem;
+  font-size: var(--text-xs);
   padding: 0.08rem 0.42rem;
   border-radius: 999px;
   background: color-mix(in srgb, var(--theme-text-color) 12%, transparent);
@@ -80,7 +80,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  font-size: 0.78rem;
+  font-size: var(--text-xs);
   text-transform: uppercase;
   letter-spacing: 0.07em;
   opacity: 0.72;
@@ -183,7 +183,7 @@ a.lore-featured-link {
 
 .lore-featured-excerpt {
   margin: 0 0 1rem;
-  font-size: 0.96rem;
+  font-size: 1rem;
   line-height: 1.6;
   color: var(--theme-text-color);
 }
@@ -252,7 +252,7 @@ a.lore-card-link {
   flex-wrap: wrap;
   align-items: center;
   gap: 0.45rem;
-  font-size: 0.78rem;
+  font-size: var(--text-xs);
 }
 
 .lore-card-pill {
@@ -263,7 +263,7 @@ a.lore-card-link {
   border-radius: 999px;
   background: color-mix(in srgb, var(--theme-primary) 16%, transparent);
   color: var(--theme-primary);
-  @include lore.micro-label(0.7rem, 0.05em);
+  @include lore.micro-label(var(--text-xs), 0.05em);
 }
 
 .lore-draft-pill {
@@ -299,14 +299,14 @@ a.lore-card-link {
 
 .lore-card-sub {
   margin: 0 0 0.5rem;
-  font-size: 0.88rem;
+  font-size: var(--text-sm);
   font-style: italic;
   opacity: 0.78;
 }
 
 .lore-card-excerpt {
   margin: 0 0 0.9rem;
-  font-size: 0.9rem;
+  font-size: var(--text-sm);
   line-height: 1.55;
   color: color-mix(in srgb, var(--theme-text-color) 88%, transparent);
   display: -webkit-box;
@@ -327,7 +327,7 @@ a.lore-card-link {
 }
 
 .lore-card-date {
-  font-size: 0.78rem;
+  font-size: var(--text-xs);
   opacity: 0.72;
 }
 
@@ -338,7 +338,7 @@ a.lore-card-link {
 }
 
 .lore-card-tag {
-  font-size: 0.72rem;
+  font-size: var(--text-xs);
   padding: 0.1rem 0.45rem;
   border-radius: var(--bs-border-radius-sm);
   background: color-mix(in srgb, var(--theme-surface-subtle) 85%, transparent);

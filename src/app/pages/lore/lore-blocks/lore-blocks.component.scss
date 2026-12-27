@@ -23,7 +23,7 @@
 }
 
 .lore-blocks-nested {
-  font-size: var(--lore-nested-size, 0.96rem);
+  font-size: var(--lore-nested-size, 1rem);
   line-height: 1.65;
 
   > :first-child > :first-child {
@@ -72,7 +72,7 @@
   }
 
   h5 {
-    font-size: 0.96rem;
+    font-size: 1rem;
     text-transform: uppercase;
     letter-spacing: 0.06em;
     opacity: 0.9;
@@ -168,7 +168,7 @@
         padding: 0 0.65rem;
         background: var(--theme-card-color);
         color: var(--theme-primary);
-        font-size: 0.85rem;
+        font-size: var(--text-sm);
         line-height: 1;
       }
     }
@@ -255,7 +255,7 @@
 .lore-table-caption {
   font-family: var(--theme-header-font);
   font-weight: 700;
-  font-size: 0.98rem;
+  font-size: 1rem;
   color: var(--theme-header-color);
 }
 
@@ -273,7 +273,7 @@
   }
 
   th {
-    font-size: 0.82rem;
+    font-size: var(--text-sm);
     text-transform: uppercase;
     letter-spacing: 0.05em;
     color: var(--theme-header-color);

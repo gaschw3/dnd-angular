@@ -65,7 +65,7 @@
 
 .subclass-picker-subclass-only {
   margin: 0;
-  font-size: 0.9rem;
+  font-size: var(--text-sm);
 
   .form-check-input:disabled {
     pointer-events: none;

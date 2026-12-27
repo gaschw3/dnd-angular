@@ -27,7 +27,7 @@
 
 .pb-next-cost {
   display: block;
-  font-size: 0.78rem;
+  font-size: var(--text-xs);
   margin-top: 0.15rem;
 }
 
@@ -124,6 +124,6 @@
 
 .progress-label {
   color: var(--theme-text-color);
-  font-size: 0.78rem;
+  font-size: var(--text-xs);
   opacity: 0.85;
 }

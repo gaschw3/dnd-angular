@@ -132,12 +132,12 @@
               }
             </div>
             <div class="d-flex flex-wrap gap-2">
-              <button type="button" class="btn btn-sm btn-primary d-inline-flex align-items-center gap-1" [disabled]="!ready()" (click)="generate()">
+              <button type="button" class="btn btn-primary d-inline-flex align-items-center gap-1" [disabled]="!ready()" (click)="generate()">
                 <fa-icon [icon]="faDice" aria-hidden="true" />
                 Generate
               </button>
               @if (names().length) {
-                <button type="button" class="btn btn-sm btn-success d-inline-flex align-items-center gap-1" (click)="copyAll()">
+                <button type="button" class="btn btn-success d-inline-flex align-items-center gap-1" (click)="copyAll()">
                   <fa-icon [icon]="copiedAll() ? faCheck : faCopy" aria-hidden="true" />
                   {{ copiedAll() ? 'Copied!' : 'Copy All' }}
                 </button>
@@ -194,11 +194,11 @@
             <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
               <h2 class="h5 mb-0">Pinned</h2>
               <div class="d-flex flex-wrap gap-2">
-                <button type="button" class="btn btn-sm btn-success d-inline-flex align-items-center gap-1" (click)="copyAllPinned()">
+                <button type="button" class="btn btn-success d-inline-flex align-items-center gap-1" (click)="copyAllPinned()">
                   <fa-icon [icon]="copiedPinned() ? faCheck : faCopy" aria-hidden="true" />
                   {{ copiedPinned() ? 'Copied!' : 'Copy All' }}
                 </button>
-                <button type="button" class="btn btn-sm btn-warning d-inline-flex align-items-center gap-1" (click)="pinned.set([])">
+                <button type="button" class="btn btn-warning d-inline-flex align-items-center gap-1" (click)="pinned.set([])">
                   <fa-icon [icon]="faTrash" aria-hidden="true" />
                   Clear
                 </button>

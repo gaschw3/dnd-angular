@@ -123,7 +123,7 @@
     <div class="display-filter-group">
       <button
         type="button"
-        class="btn btn-sm btn-link display-clear-btn spell-more-toggle"
+        class="btn btn-sm display-clear-btn spell-more-toggle"
         aria-controls="spell-more-filters"
         [attr.aria-expanded]="moreOpen()"
         (click)="moreOpen.set(!moreOpen())"
@@ -137,7 +137,7 @@
       @if (filters.active()) {
         <button
           type="button"
-          class="btn btn-sm btn-link display-clear-btn"
+          class="btn btn-sm display-clear-btn"
           (click)="filters.reset()"
         >
           Reset
