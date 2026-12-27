@@ -1,4 +1,5 @@
 import { Component, computed, inject } from '@angular/core';
+import { RouterLink } from '@angular/router';
 
 import { MonsterComponent } from './monster/monster.component';
 import { Monster } from 'src/app/models/monster';
@@ -23,6 +24,7 @@ import {
     MonsterFilterBarComponent,
     SearchBarComponent,
     MonsterComponent,
+    RouterLink,
     StickyPaneDirective
   ],
   selector: 'app-bestiary',

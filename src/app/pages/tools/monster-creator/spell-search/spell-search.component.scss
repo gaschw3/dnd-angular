@@ -1,0 +1,22 @@
+:host {
+  position: relative;
+  min-width: 0;
+}
+
+.spell-search-results {
+  position: absolute;
+  top: calc(100% + 2px);
+  left: 0;
+  width: max(100%, 17rem);
+  z-index: var(--z-dropdown);
+  background-color: var(--theme-card-color);
+  border-radius: var(--bs-border-radius-sm);
+  box-shadow: var(--shadow-md);
+
+  // the usual active color is see-through
+  .list-group-item.active {
+    background-color: color-mix(in srgb, var(--theme-primary) 18%, var(--theme-card-color));
+    border-color: var(--theme-primary);
+    color: var(--theme-text-link-color);
+  }
+}

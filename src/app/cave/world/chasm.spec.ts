@@ -311,9 +311,9 @@ describe('the chasm', () => {
 
     it('drops you on a spell that does not exist', () => {
       for (const how of ['pull lever', 'use lever', 'push the lever', 'turn lever', 'eject']) {
-        start('engineRoom', [], { chasm: { school: 'illusion', level: 'any', damage: 'fire' } });
+        start('engineRoom', [], { chasm: { school: 'enchantment', level: 'any', damage: 'fire' } });
         expect(play(how).leave, how).toBeUndefined();
-        expect(play(how).leave, how).toEqual({ to: 'spells', done: true, filters: { schools: 'illusion', damage: 'fire' } });
+        expect(play(how).leave, how).toEqual({ to: 'spells', done: true, filters: { schools: 'enchantment', damage: 'fire' } });
       }
     });
 
@@ -321,7 +321,7 @@ describe('the chasm', () => {
       start('engineRoom');
       play('cast fireball at the engine. pull lever');
       expect(game.state.feats).not.toContain('engine');
-      play('set dials to illusion, 9 and fire');
+      play('set dials to enchantment, 9 and fire');
       const rewards = (command: string) => play(command).lines.filter(({ kind }) => kind === 'reward');
       expect(rewards('pull lever')).toHaveLength(1);
       expect(game.state).toMatchObject({ room: 'engineRoom', feats: ['engine'] });
@@ -330,15 +330,15 @@ describe('the chasm', () => {
 
     it('asks before it throws you out', () => {
       for (const how of ['yes', 'again', 'pull again', 'pull it again', 'pull lever again', 'use lever', 'look. pull lever']) {
-        start('engineRoom', [], { chasm: { school: 'illusion', level: '9', damage: 'fire' } });
+        start('engineRoom', [], { chasm: { school: 'enchantment', level: '9', damage: 'fire' } });
         expect(play('pull lever. pull lever').leave, how).toBeUndefined();
         expect(play(how).leave?.to, how).toBe('spells');
       }
     });
 
     it('asks all over again once you change something or walk off', () => {
-      for (const how of ['set level to 8', 'cast fireball at engine. set dials to illusion, 9 and fire', 'up. down']) {
-        start('engineRoom', [], { chasm: { school: 'illusion', level: '9', damage: 'fire' } });
+      for (const how of ['set level to 8', 'cast fireball at engine. set dials to enchantment, 9 and fire', 'up. down']) {
+        start('engineRoom', [], { chasm: { school: 'enchantment', level: '9', damage: 'fire' } });
         play('pull lever');
         expect(play(how).leave, how).toBeUndefined();
         expect(game.state.room, how).toBe('engineRoom');
@@ -348,7 +348,7 @@ describe('the chasm', () => {
     });
 
     it('does nothing when the spell list did not load', () => {
-      start('engineRoom', [], { chasm: { school: 'illusion', level: '9', damage: 'fire' } });
+      start('engineRoom', [], { chasm: { school: 'enchantment', level: '9', damage: 'fire' } });
       game.learn(new Map([['light', { id: 'light', name: 'light', level: 0, school: '', damage: [] }]]));
       expect(play('pull lever. pull lever').leave).toBeUndefined();
     });

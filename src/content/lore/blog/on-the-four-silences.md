@@ -6,6 +6,8 @@ format: koan
 motif: wordless
 date: 2026-12-23
 author: Wanshan
+hero: ./silence.png
+heroCaption: "'Silence' Chinese calligraphy scroll"
 summary: A short instruction on the Four Silences, occasioned by a sister who has not asked for help.
 tags:
   - The Wordless Word

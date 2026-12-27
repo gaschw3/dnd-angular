@@ -1,4 +1,4 @@
-import { Injectable, inject } from '@angular/core';
+import { Injectable, inject, isDevMode } from '@angular/core';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { forkJoin, Observable, of, throwError } from 'rxjs';
 import { catchError, map, shareReplay, switchMap } from 'rxjs/operators';
@@ -6,6 +6,7 @@ import { catchError, map, shareReplay, switchMap } from 'rxjs/operators';
 import { RawSpell, RawSpellSource, Spell, normalizeSpell } from 'src/app/models/spell';
 import { DndClass, RawClassFeature, RawClassFile, Subclass, normalizeClass } from 'src/app/models/dnd-class';
 import { Entry } from 'src/app/models/entry';
+import type { AbilitySource } from 'src/app/models/monster-creator';
 import { Monster, RawMonster, normalizeMonster } from 'src/app/models/monster';
 import { Item, RawItem, isItem, normalizeItem } from 'src/app/models/item';
 import { Ancestry, RawAncestry, normalizeAncestry } from 'src/app/models/ancestry';
@@ -101,6 +102,16 @@ export class DndDataService {
         switchMap(books => (books.length ? forkJoin(books.map(book => this.getJson<RawMonster[]>(`2026/bestiary/${book.file}`))) : of([]))),
         map(files => files.flat().map(normalizeMonster).sort((a, b) => a.name.localeCompare(b.name)))
       )
+    );
+  }
+
+  // creature abilities only available under npm start locally
+  getLocalAbilities(): Observable<AbilitySource[]> {
+    if (!isDevMode()) {
+      return of([]);
+    }
+    return this.cached('local-abilities', () =>
+      this.http.get<AbilitySource[]>('assets/local/conflux.json').pipe(catchError(() => of<AbilitySource[]>([])))
     );
   }
 

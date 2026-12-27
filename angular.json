@@ -105,6 +105,23 @@
               ]
             },
             "development": {
+              "assets": [
+                {
+                  "glob": "**/*",
+                  "input": "public"
+                },
+                {
+                  "glob": "**/*",
+                  "input": "src/assets",
+                  "output": "assets",
+                  "ignore": ["map/.build-cache.json"]
+                },
+                {
+                  "glob": "**/*",
+                  "input": "src/local-data",
+                  "output": "assets/local"
+                }
+              ],
               "optimization": false,
               "extractLicenses": false,
               "sourceMap": true

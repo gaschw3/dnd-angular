@@ -70,6 +70,9 @@ const NO_PAGE = {
   variantrule: new Set(['damage', 'grappling', 'object', 'player characters as lycanthropes', 'possession'])
 };
 
+// typed up by hand, so it's listed but never written
+const HOMEBREW = { name: 'Homebrew', source: 'BREW', file: 'brew.json' };
+
 const ABILITIES = Object.keys(ABILITY_NAMES);
 const SPELL_LEVELS = ['Cantrips (at will)', '1st level', '2nd level', '3rd level', '4th level', '5th level', '6th level', '7th level', '8th level', '9th level'];
 
@@ -435,6 +438,7 @@ function main() {
     index.push({ name, source: converted[0].source, file });
     console.log(`Converted ${file}: ${converted.length} monsters, ${Object.keys(lore).length} with lore`);
   }
+  index.push(HOMEBREW);
   writeJson(path.join(opts.out, 'index.json'), index);
 
   console.log(`${ids.size} monsters in ${index.length} files -> ${path.relative(ROOT_DIR, opts.out)}`);

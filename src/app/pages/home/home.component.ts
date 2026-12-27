@@ -88,6 +88,7 @@ const LOOKUP_CARDS: readonly LookupCard[] = [
     icon: faDragon,
     shortcuts: [
       { label: 'Encounter Builder', route: '/encounter-builder' },
+      { label: 'Monster Creator', route: '/monster-creator' },
       { label: 'CR 0–4', route: '/bestiary', queryParams: { crMax: '4' } },
       { label: 'Spellcasters', route: '/bestiary', queryParams: { spell: '1' } },
       { label: 'Legendary', route: '/bestiary', queryParams: { leg: '1' } }
